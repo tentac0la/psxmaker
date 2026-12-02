@@ -1,0 +1,19 @@
+# psxmaker: notes for Claude sessions
+
+PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDScript**. Read `README.md` for the full system list.
+
+## Ground rules
+- **Data first.** Content lives in `data/*.json` and `rooms/*.tscn`. Prefer a JSON field over new code.
+- **Optional rules are modules** in `scripts/modules/<id>/module.gd` (extend `RuleModule`), switched on in `data/rules.json`. Hook events are documented at the top of `autoload/rules.gd`.
+- **Never hand-edit `rooms/*.tscn` for layout**; rooms are built in the editor (PSX Room dock). `tools/build_demo_rooms.tscn` regenerates the three demo rooms and overwrites them.
+- GDScript: write explicit types when a value comes from a Dictionary or untyped var (`var x: int = d["x"]`); `:=` on Variant is a parse error here.
+- New persistent state must be added to `GameState.save_game`/`load_game` (or `Unit.to_save`/`from_save`) with a default, and to `GameState.migrate` if the format changes (`SAVE_VERSION`).
+- New cross-file references need a check in `scripts/data_validator.gd`.
+
+## Verify every change
+```
+godot --headless --import --path .
+godot --headless --path . --quit-after 300                 # title boot + data validator: expect "[data] 0 problem(s)"
+godot --headless --path . --quit-after 90000 -- --smoke    # full playthrough; all 17 "[P1] ... PASS", then "[smoke] DONE"
+```
+Run the smoke test 3+ times after AI or balance changes (dice). Screenshots: `godot --path . -- --shot <mode>` (needs a display; see README).

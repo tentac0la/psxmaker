@@ -1,0 +1,258 @@
+# PSX Tactics Skeleton (Godot 4.6)
+
+A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movement and rules,
+billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
+Everything is placeholder art generated in code, so there are no asset files yet.
+
+Open the folder in Godot 4.6.x and press Play (F5): you start at the title screen. To play the room you're editing, press F6.
+
+## Controls
+
+| Explore | Combat |
+|---|---|
+| Click ground: move leader (party follows) | Click ground: move (green = affordable, red = too far, orange = crosses a hazard) |
+| Click NPC: walk over and talk | 1-4 or action bar: pick ability, then click a target |
+| Click enemy: start a fight | Abilities can target units, objects (chandelier, barrel) or the ground (Fire Bolt) |
+| 1-4: use an ability out of combat. Hitting someone starts the fight, and whoever you hit is surprised (loses their first turn). Dropping the chandelier or igniting oil works too. | |
+| Tab: switch leader | Space: end turn · Right-click/Esc: cancel ability |
+| F5 save · F9 load · F12 screenshot | Q/E rotate camera · Wheel zoom (both modes) |
+| Esc: pause menu · C: party · I: inventory | Esc (no ability selected): menu. Using an item there costs the current unit's action |
+
+## What's in the slice
+
+- **Room A:** two hostile bandits start a fight when they see you. A mud patch costs 2x movement. A pillar blocks line of sight.
+- **Room B:** neutral bandits. Talking to the lieutenant gives two choices: pay (sets a flag) or refuse (the dialogue event turns the group hostile and starts combat).
+  There's a chandelier above the spot where you stand to talk, an oil barrel, and an oil puddle that Fire Bolt can ignite.
+- Leave a room through the blue marker. The whole party has to be gathered first.
+- Dead enemies and used objects stay that way when you come back, and they're included in saves.
+
+## Phase 1 systems
+
+| System | Where | Notes |
+| --- | --- | --- |
+| High ground + cover | module `terrain` | +2/-2 to hit for 1 m+ height difference; half (+2 AC) / three-quarter (+5) cover from obstacles near the target, ranged only. Units walk on platforms and ramps (PSX Room: Platform, Ramp). Shoving someone off a ledge = 1d6 per 3 m + prone |
+| Reactions | module `reactions` | One reaction per round. Leaving an enemy's melee reach provokes an opportunity attack; Disengage prevents it. Path preview warns "provokes N"; AI weighs it |
+| Spell slots | `classes.json` `slots`, abilities `slot` | Full casters (wizard, cleric), half caster (ranger). Spells use the lowest free slot of their level or higher; camp restores. Class features keep per-rest `uses` |
+| Stealth | module `stealth` | Z = sneak (slower). Enemies see in a 110 degree cone + 1.5 m around them; sneaking = Stealth vs passive Perception. Attacking unseen surprises every enemy. Cones shown while sneaking |
+| Doors, locks, keys, traps | `interactables.json` | Doors block movement + sight until opened. Locked: key item opens; otherwise pick (Sleight of Hand) / force (Athletics) menu with the visible roll. Traps hidden until passive Perception spots them; trigger on anyone; disarm when spotted |
+| Quests | `quests.json` | Number flag per quest; stage text; `auto` rules advance stages from conditions. Journal tab (J) |
+| Approval | `approval_<unit_id>` flags | Dialogue `add` changes it; log line "Cleric approves (+2)"; shown in the Journal |
+| Cutscenes | `data/cutscenes/*.json` | Steps: camera, move, face, anim, line, say, wait, fade, set, sfx, music, cinematic. Trigger with a Cutscene node in a room or a dialogue event `{"type": "cutscene", "id": ...}` |
+| Data validator | `scripts/data_validator.gd` | Cross-checks every JSON reference. Debug builds print problems at startup; F1 -> Validate |
+| Audio | `autoload/audio.gd`, `data/audio.json` | Buses Master/Music/SFX/UI. Placeholder SFX are synthesized; give an id a `file` to replace it. Music crossfades per room (`music` on the room root), combat, camp |
+| Input + gamepad | `autoload/controls.gd` | Everything is a named action; rebind in Settings -> Controls. Pad: stick = cursor, A select, B cancel, X sneak, Y end turn, LB/RB rotate, D-pad cycles abilities, Start menu, Back next leader |
+| Title, saves, settings, credits | `scenes/title.tscn`, `autoload/settings.gd`, `scripts/ui/` | 6 slots + autosave (room entry) + quicksave (F5/F9), versioned with migration and .bak backups. Settings persist (volumes, fullscreen, text speed, wobble/dither comfort toggles, shove rule, keys). Credits include sprite authors, SRD notice placeholder, Godot license |
+
+Rooms also carry their mood: select a room's root node to set music, ambient color/energy, sun color/energy and background.
+
+The **Watchpost** (`rooms/room_c.tscn`, south of the toll room) shows all of it together.
+
+## Rules (5e-style core)
+
+`autoload/rules.gd` + `data/rules.json`. SRD-style math with BG3-scale content:
+- **Six ability scores** (`stats` in units.json), modifiers, **proficiency by level**, **skills** (rules.json maps skill to stat), **saving throws**.
+- **Advantage/disadvantage** from conditions (prone, asleep, stunned...). **Crits** double the dice; weapon crit range can improve.
+- **Action economy:** action, **bonus action** (`"cost": "bonus"`), free abilities, movement. Abilities can have **uses per long rest** (camp restores them).
+- **Abilities:** attack rolls or **saving throws** (half on success), **area effects** (with or without friendly fire), heals, buffs, self effects, damage that **scales with level**.
+
+### Classes and levelling (1-10)
+- `data/classes.json`: hit die, saves, skills, spell stat, and per-level **abilities**, **passives**, **choices** (pick one option) and **ASIs** (+2 to a stat).
+- XP is shared by the party (BG3-style), from defeated enemies (`xp` in units.json), dialogue (`"xp"`), successful checks and clashes. The 5e thresholds are in rules.json.
+- When XP allows, the HUD says so. In the menu (C), the character sheet shows **Level up!**, and the dialog previews HP, new abilities and passives, then takes the choice and ASI.
+- Mechanics are placeholders with SRD-like names. Rename and rebalance freely in the data files.
+
+### Conditions (flags) language
+Used by dialogue `if`, clash `when`, and anything else that takes a condition:
+`bandits_paid`, `!bandits_paid`, `not a and (b or c)`, `gold >= 50`, `approval_wizard > 3`, `party_level >= 5`.
+Unknown flags are false/0. Dialogue can `set` flags, `add` to numeric ones (approval), give `xp`, and `give` items/gold.
+
+### Skill checks in dialogue
+```json
+{"text": "Talk your way past.", "check": {"skill": "persuasion", "dc": 14, "who": "best"},
+ "success": "node_a", "failure": "node_b", "xp": 50}
+```
+The choice shows `[Persuasion DC 14] ... (Fighter +3)`. The d20 spins in the dialogue box, then shows the total and SUCCESS or FAILURE.
+`who`: `best` (default), `leader`, or a unit id. `skill` can also be a stat (`str`) or a save (`save_wis`).
+
+## Rule modules (optional rules)
+
+Base engine vs add-ons: modules live in `scripts/modules/<id>/module.gd` (extend `RuleModule`) and are switched on in `rules.json -> modules`.
+They hook into events the base fires: `unit_abilities`, `perform_special`, `after_move`, `round_start`, `ai_special`, `dialogue_event`
+(documented at the top of `autoload/rules.gd`). To add a house rule, make a folder, write `register()`, and turn it on.
+
+### Shove (`modules.shove`)
+Everyone can shove an adjacent creature: an Athletics check against the target's better of Athletics or Acrobatics.
+- `"mode": "bg3"`: **bonus action**, push 1.5 m + 0.5 m per STR modifier.
+- `"mode": "5e"`: costs the **action**, flat 1.5 m.
+Slamming into a wall knocks the target prone with 1d4 damage. Landing in fire burns them. The AI shoves when there's a hazard or wall behind you.
+The mode can also be toggled live in the F1 dev overlay.
+
+### Clash (`modules.clash`, data in `data/clashes.json`)
+Big forced roll-offs between two champions:
+- A clash is **armed** while its `when` condition is true and hasn't happened yet.
+- It **fires** on `adjacent`, `round_start`, `hp_below`, or a dialogue event `{"type": "clash", "id": ...}`.
+- The fight freezes for the full-screen sequence: letterbox, anime speed lines, portraits slam in, **CLASH!**, best-of-N opposed rolls, then the winner's **ult** (name, color, attack frames, flash and shake).
+- **Outcomes usually end the conflict:** `surrender`, `defeat`, `flee`, `retreat`, or `none`. They can also do damage, apply statuses, set flags, give XP, and play a dialogue afterwards.
+
+Demo: in Room B, challenge the Lieutenant (Intimidation DC 12), then get the Fighter next to him.
+Or let the Lieutenant drop under 35% HP in a normal fight (the "Last Stand" clash).
+
+## Dev overlay (F1)
+View and set flags, evaluate conditions, add XP or gold, heal, toggle shove mode, fire any clash, jump rooms.
+Gate or remove it before release.
+
+## Character sprites
+
+Units use 2D sprite sheets from **LPC (Liberated Pixel Cup)**, a large free library of compatible character layers.
+They're animated billboards: idle, walk, slash, spellcast, shoot, and hurt (fall down).
+Each unit picks the frame row facing the camera, so rotating the camera turns the sprites too.
+
+- `data/sprites.json`: the frame map (atlas path, frame size, each animation's row, frame count, fps, loop).
+  Any sheet laid out the same way works (frames in columns; 4 rows for up/left/down/right, or 1 row): write an entry by hand.
+- A unit uses the sheet whose id matches its `units.json` key, or set `"sprite": "<id>"` to share one. Units without a sheet fall back to the placeholder art.
+- Abilities choose the animation with `"anim"` in `abilities.json`.
+- **Make or change characters:** edit `data/lpc_characters.json` (layers + `tint`/`hue` recolors), then:
+  ```
+  git clone --depth 1 https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator lpc
+  python3 tools/lpc_compose.py --lpc lpc        # needs Python with Pillow + numpy
+  ```
+  The repo has thousands of layers (hair styles, armor, robes, hats, weapons, non-human heads). Browse them in its web generator
+  and copy layer paths into a recipe.
+- **License:** LPC art is **CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0**. You must credit the artists: `art/sprites/CREDITS.md`
+  is generated with the authors and sources for every layer used, so ship it or put it in your credits screen. Share-alike applies to
+  the sprite art (and edits of it), not to your game code. Read the licenses before a commercial release.
+
+## Items, equipment and statuses
+
+Everything is data, like RPG Maker's database:
+
+- `data/items.json`: `slot` is weapon / armor / accessory / consumable.
+  - `mods`: stat changes (`hp ac speed str dex hit dmg`)
+  - `grants`: abilities while equipped (e.g. the Fire Wand gives Fire Bolt)
+  - `passives`: statuses while equipped (e.g. the ring gives Regeneration)
+  - `resist`: elements that do half damage
+  - `use`: consumable effect: `heal`, `status` + `rounds`, `cure`. Healing a downed ally revives them.
+  - `ability`: a consumable thrown from the action bar (Firebomb). It shows on every party member's bar while you have one, and each throw uses one up.
+- `data/statuses.json`: `mods`, `resist`, `on_turn_start` (`heal` / `damage` + `element`). Timed statuses count down at the start of the bearer's turn, and every 6 s while exploring.
+- `data/abilities.json` gained `auto_hit`, `apply_status` + `status_rounds`, and `consumes`.
+- `data/units.json`: `equipment` sets starting gear, and `loot` is what an enemy drops (once, since the dead list remembers).
+- `data/start.json`: the new-game inventory.
+- The inventory is shared by the party. Equipment is per character and can't be changed during combat.
+  Inventory, equipment and timed statuses are all saved.
+
+## Loot, chests, shops, camp
+
+- **Gold:** `"gold"` works as an item id in loot, chest contents and shops. The starting amount is in `data/start.json`.
+- **Chests:** place an **Object** with kind `chest`, and type its contents in the Inspector as `healing_potion:2, gold:30`.
+  While exploring, click it and the leader walks over and loots it. Opened chests stay opened.
+- **Ground drops:** when an enemy dies, its `loot` plus any carried `items` it didn't use drop as a bag you click to pick up.
+  **Drop one** in the Inventory tab puts an item on the floor. Bags are saved with the room.
+- **Shops:** `data/shops.json` sets the stock (`-1` = unlimited) and `sell_ratio`. Prices are each item's `price` in `items.json`, and items without a price can't be sold.
+  A dialogue choice opens a shop with the event `{"type": "open_shop", "shop": "<id>"}` (see `data/dialogue/merchant.json`). Stock changes are saved.
+- **Enemy items:** add `"items": {...}` to a unit in `units.json`. Enemies drink healing items when badly hurt, and throw bag items that have an `ability` (firebombs).
+  The AI avoids splashing its allies with fire, and is happy to catch extra enemies.
+- **Camp / long rest:** System tab, **Make camp**, or the dialogue event `{"type": "camp"}`. You can't camp mid-fight or with enemies in the room.
+  It's a short cutscene: fade out, the party sits around a fire on a small set with an orbiting camera, `data/dialogue/camp.json` plays (it can branch on story flags), then a full heal and timed statuses cleared.
+  Restyle it in `scripts/camp_scene.gd`: `_build_set()` and the constants at the top.
+
+## Game over screen
+
+`scripts/game_over.gd`: change the constants at the top (title, subtitle, colors, fade), or replace `_build()` with your own scene.
+It offers Load last save, Restart (new game) and Quit.
+
+## Building rooms in the editor
+
+Rooms are ordinary scenes in `rooms/`. The room id is the file name. Use the **PSX Room** panel (under the Inspector):
+
+1. Type an id in the box (e.g. `room_c`) and click **New room**. You get a floor, a navmesh region and a `start` spawn point.
+2. **Floor / Wall / Pillar / Crate** add blockout geometry where the 3D view is looking, snapped to 0.5 m.
+   Resize it with the orange handles and move it with W. Turn on grid snap (Y) in the 3D toolbar.
+3. **Unit / Surface / Object / Spawn point / Exit** add content. Set it up in the Inspector. The dropdowns are filled
+   from `data/*.json`, `data/dialogue/` and the room files, so new data shows up automatically.
+   - Units show their sprite, role and sight radius (red disc). Objects show their area of effect.
+   - Exits pick a target room and the spawn point to arrive at.
+4. **Validate** checks for a `start` spawn, unknown ids, missing dialogue files, and exits pointing at rooms or spawns that don't exist.
+5. **Save** (Ctrl+S). The navmesh re-bakes automatically when you save.
+6. **F6** plays the room straight away with the full party.
+
+Each node's name is its save id (`room_b_Chandelier`), so rename units and objects before people have save files, not after.
+Everything is a normal node, so Ctrl+D duplicate, undo and copy-paste between rooms all work.
+
+## File map
+
+```
+autoload/game_state.gd       flags, data tables, per-room persistence, save/load
+autoload/dialogue_manager.gd JSON dialogue box (swap for Dialogic/Ink later, see below)
+scripts/main.gd              viewport, party, room loading, modes, player input, picking
+scripts/combat.gd            initiative, turns, plan/execute move, abilities, end conditions
+scripts/move_rules.gd        0.5 m step path costing over the navmesh (surfaces, occupancy)
+scripts/ai_controller.gd     strategy role -> utility scoring -> fallback chain
+scripts/interactable.gd      smart objects: advertise() for AI, trigger() for everyone
+scripts/surface.gd           mud/oil/fire discs; reactions come from data
+scripts/room.gd              room base: reads placed nodes, navmesh, spawning, F6 hand-off
+scripts/room_nodes/          PSXBlock + UnitSpawn/SurfaceSpawn/InteractableSpawn/SpawnPoint/RoomExit
+scripts/game_data.gd         JSON access that also works in the editor (dropdowns, previews)
+addons/psx_room_tools/       the PSX Room editor panel
+rooms/*.tscn                 the rooms (edit these in Godot)
+tools/build_demo_rooms.*     generated the two demo rooms; not needed for new ones
+scripts/unit.gd              stats, equipment, statuses, path following
+scripts/sprite_animator.gd   directional sprite-sheet animation on a billboard
+art/sprites/                 composed LPC character sheets + CREDITS.md
+tools/lpc_compose.py         builds art/sprites from LPC layers + data/lpc_characters.json
+scripts/camera_rig.gd        orthographic iso camera, 90° rotation
+scripts/hud.gd               status, initiative, log, action bar, unit name tags
+scripts/pause_menu.gd        Party (sheet + equipment) / Inventory / System tabs
+scripts/item_rules.gd        using consumables, item and character descriptions
+scripts/game_over.gd         game over overlay
+scripts/shop_menu.gd         buy/sell screen
+scripts/camp_scene.gd        campfire long-rest cutscene
+scripts/level_up_dialog.gd   level-up screen
+scripts/dev_overlay.gd       F1 developer tools
+autoload/rules.gd            rules core, condition language, module loader
+scripts/modules/             rule modules (shove, clash)
+scripts/path_preview.gd      path line and range rings
+shaders/psx.gdshader         vertex snap, affine UVs, vertex lighting, color depth
+shaders/psx_post.gdshader    Bayer dither + quantize on the 320x240 image
+data/*.json                  units, abilities, surfaces (+ reactions), interactables
+data/dialogue/*.json         conversations
+```
+
+## Adding content (no code needed)
+
+- **New unit:** add an entry to `data/units.json`. It then appears in the UnitSpawn dropdown.
+- **New ability:** add it to `data/abilities.json` (`type` attack/heal, `range`, `damage`, optional `surface`), then list it on a unit.
+- **New surface or reaction:** add to `data/surfaces.json`. `"reactions": {"fire": {"oil": "fire"}}` means fire placed on oil turns the oil into fire, and it chains.
+- **New trick object:** add to `data/interactables.json` and place it with **Object**. The AI picks it up through `advertise()` automatically.
+  (New *visuals* go in `Interactable._build_visual()`.)
+- **New dialogue:** add a JSON file in `data/dialogue/` (the format is documented at the top of `dialogue_manager.gd`), then set `"dialogue": "<id>"` on a unit.
+- **New room:** PSX Room panel, then **New room** (see above). No registration needed.
+
+## AI roles (set per unit in room defs)
+
+`aggressive` (default) · `ranged` (keeps distance) · `trickster` (big bonus for hitting 2+ foes with environment objects) · `cautious` (flees under 25% HP) · `hold` (stays put).
+Every enemy shares a 2-round cooldown on environment tricks, so they stay rare. Tune it in `ai_controller.gd`.
+
+## Swapping in Dialogic 2 later
+
+Gameplay only uses `Dialogue.start(id)`, `Dialogue.finished`, and `Dialogue.event_triggered(dict)`.
+To switch, change `dialogue_manager.gd` to call `Dialogic.start(id)`, forward `Dialogic.timeline_ended` to `finished`,
+and forward `Dialogic.signal_event` to `event_triggered`. Point Dialogic's variables at `GameState.flags`, or sync the two.
+
+## Testing
+
+- `godot --headless --path . -- --smoke` ends with the **Phase 1 gate**: 17 `[P1]` checks (validator, audio, controls, settings, save slots, cutscene, quests, door/key, traps, stealth, high ground, cover, reactions, spell slots, quest completion, journal) that must all PASS.
+- The same command also runs both fights with the AI controlling both sides, including the dialogue-triggered fight and a save/load, then quits. Use it to check nothing broke after a change.
+- `godot --path . -- --shot` renders a frame to `screenshot.png` and quits. Add `party`, `inventory`, `gameover`, `shop`, `camp`, `rotate`, `levelup`, `check`, `clash`, `ult`, `journal` or `settings`, or `room=<id>` (plus `sneak`, `lock`, `tower`) to capture those screens.
+- `godot --editor --path . -- --psx-plugin-selftest` runs the panel's buttons, then saves `rooms/selftest_room.tscn` (delete it afterwards).
+
+## Known gaps / next steps
+
+- Surprise only comes from attacking out of combat. Being spotted gives nobody surprise, and units can't join a fight mid-combat yet. Downed party members get back up at 1 HP after a win.
+- Balance is untested. The chandelier (3d6) can wipe a level-1 party, so treat the numbers as placeholders.
+- No locked chests or keys yet, and merchants don't restock over time.
+- Not yet: multiclassing, upcasting spells, patrol routes for guards, portraits/expressions in dialogue, floating damage numbers, positional (3D) audio.
+- Room B is often a loss for the AI-controlled party in the smoke test (the chandelier plus firebombs). Treat the numbers as placeholders.
+- Turn order isn't shown as portraits, and there are no floating damage numbers (`Unit.update_label()` is the hook for those).
+- Units don't block each other's paths. You just can't end a move on top of another unit.
+- Party splitting is "option 1" (always together), but positions are stored per unit so splitting can be added later.
+- Geometry is CSG blockout. For final art, model rooms in Blender and import them, keeping them under `Geometry` with collision so they still bake into the navmesh.

@@ -1,0 +1,56 @@
+name: Smoke test
+
+# Runs the full headless playthrough (both fights, menus, shop, camp, levelling,
+# dialogue checks, shove, clash, save/load) and the 17-check Phase 1 gate.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: 4.6.2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+
+      - name: Import project
+        run: timeout 300 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --import --path . || true
+
+      - name: Data + title boot
+        run: |
+          timeout 120 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --quit-after 300 2>&1 | tee boot.log
+          if grep -E "SCRIPT ERROR|Parse Error|\[data\] [^0]" boot.log; then echo "::error::Boot or data validation failed"; exit 1; fi
+
+      - name: Smoke test + Phase 1 gate
+        run: |
+          timeout 600 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --quit-after 90000 -- --smoke 2>&1 | tee smoke.log
+          grep -E "\[P1\]" smoke.log
+          if grep -E "SCRIPT ERROR|Parse Error" smoke.log; then echo "::error::Script errors during smoke test"; exit 1; fi
+          if grep -E "\[P1\].*FAIL" smoke.log; then echo "::error::Phase 1 gate failed"; exit 1; fi
+          test "$(grep -c '\[P1\].*PASS' smoke.log)" -ge 17 || { echo "::error::Phase 1 gate incomplete"; exit 1; }
+          grep -q "\[smoke\] DONE" smoke.log || { echo "::error::Smoke test did not finish"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-logs
+          path: "*.log"
