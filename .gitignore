@@ -1,0 +1,25 @@
+# Godot 4 import cache and editor state (rebuilt on open)
+.godot/
+*.import.bak
+
+# Exports and builds
+/build/
+/export/
+*.pck
+*.exe
+*.x86_64
+*.dmg
+
+# Local test output
+screenshot.png
+rooms/selftest_room.tscn*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Third-party checkouts used by tools (e.g. the LPC generator repo for tools/lpc_compose.py)
+/lpc/
