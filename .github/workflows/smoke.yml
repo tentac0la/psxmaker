@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: true   # harmless today; needed once LFS is enabled for big assets
 
       - name: Cache Godot
         id: cache-godot

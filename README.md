@@ -6,7 +6,7 @@ Everything is placeholder art generated in code, so there are no asset files yet
 
 ## Getting the code
 
-Art and audio are stored with **Git LFS**. Install it once (`git lfs install`), then clone as usual. If you cloned without it, run `git lfs pull`. Otherwise the images are tiny text pointers, and the data validator reports "texture missing or unreadable".
+Clone and open in Godot 4.6.x. Art is stored directly in git while it's small. When large audio, music or models arrive, switch those file types to **Git LFS**: add rules to `.gitattributes` and run `git lfs migrate import --include="*.ogg,*.glb"`. Anyone cloning will then need `git lfs install`. The data validator reports textures it can't read, which catches a clone made without LFS.
 
 CI (`.github/workflows/smoke.yml`) runs the headless smoke test and the Phase 1 gate on every push and pull request.
 
