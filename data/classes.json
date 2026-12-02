@@ -1,0 +1,483 @@
+{
+	"_doc": "hit_die: HP per level (level 1 = max + CON, later levels = die/2+1 + CON). saves/skills: proficiencies. spell_stat: stat for 'spell' abilities. levels: per level -> abilities (granted), passives (status ids, always on), choose (pick one option; each option has name/desc/abilities/passives), asi (true = +2 to a stat of the player's choice). Every class gains its proficiency bonus from rules.json. slots: spell slots per class level, as counts per spell level (index 0 = 1st level). Spells name their level with 'slot' in abilities.json.",
+	"fighter": {
+		"name": "Fighter",
+		"hit_die": 10,
+		"saves": [
+			"str",
+			"con"
+		],
+		"skills": [
+			"athletics",
+			"intimidation",
+			"perception"
+		],
+		"spell_stat": "",
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"second_wind"
+				]
+			},
+			"2": {
+				"abilities": [
+					"action_surge"
+				]
+			},
+			"3": {
+				"choose": [
+					{
+						"id": "style_defense",
+						"name": "Defense Style",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_defense"
+						]
+					},
+					{
+						"id": "style_dueling",
+						"name": "Dueling Style",
+						"desc": "+2 weapon damage.",
+						"passives": [
+							"style_dueling"
+						]
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"passives": [
+					"extra_attack"
+				]
+			},
+			"6": {
+				"asi": true
+			},
+			"7": {
+				"passives": [
+					"hardened"
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"passives": [
+					"improved_critical"
+				]
+			},
+			"10": {
+				"choose": [
+					{
+						"id": "style_defense_2",
+						"name": "Second Style: Defense",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_defense"
+						]
+					},
+					{
+						"id": "style_dueling_2",
+						"name": "Second Style: Dueling",
+						"desc": "+2 weapon damage.",
+						"passives": [
+							"style_dueling"
+						]
+					}
+				]
+			}
+		}
+	},
+	"ranger": {
+		"name": "Ranger",
+		"hit_die": 10,
+		"saves": [
+			"str",
+			"dex"
+		],
+		"skills": [
+			"perception",
+			"stealth",
+			"survival",
+			"nature"
+		],
+		"spell_stat": "wis",
+		"levels": {
+			"1": {
+				"abilities": [
+					"bow",
+					"dagger"
+				]
+			},
+			"2": {
+				"abilities": [
+					"hunters_mark"
+				]
+			},
+			"3": {
+				"choose": [
+					{
+						"id": "style_archery",
+						"name": "Archery Style",
+						"desc": "+2 to hit.",
+						"passives": [
+							"style_archery"
+						]
+					},
+					{
+						"id": "fleet_foot",
+						"name": "Fleet Foot",
+						"desc": "+3 m movement.",
+						"passives": [
+							"fleet"
+						]
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"passives": [
+					"extra_attack"
+				]
+			},
+			"6": {
+				"passives": [
+					"fleet"
+				]
+			},
+			"7": {
+				"abilities": [
+					"volley"
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"passives": [
+					"improved_critical"
+				]
+			},
+			"10": {
+				"asi": true
+			}
+		},
+		"slots": {
+			"2": [
+				2
+			],
+			"3": [
+				3
+			],
+			"4": [
+				3
+			],
+			"5": [
+				4,
+				2
+			],
+			"6": [
+				4,
+				2
+			],
+			"7": [
+				4,
+				3
+			],
+			"8": [
+				4,
+				3
+			],
+			"9": [
+				4,
+				3,
+				2
+			],
+			"10": [
+				4,
+				3,
+				2
+			]
+		}
+	},
+	"wizard": {
+		"name": "Wizard",
+		"hit_die": 6,
+		"saves": [
+			"int",
+			"wis"
+		],
+		"skills": [
+			"arcana",
+			"history",
+			"investigation"
+		],
+		"spell_stat": "int",
+		"levels": {
+			"1": {
+				"abilities": [
+					"fire_bolt",
+					"magic_missile",
+					"dagger"
+				]
+			},
+			"2": {
+				"abilities": [
+					"sleep"
+				]
+			},
+			"3": {
+				"choose": [
+					{
+						"id": "learn_burning_hands",
+						"name": "Burning Hands",
+						"desc": "Fire burst around a nearby point.",
+						"abilities": [
+							"burning_hands"
+						]
+					},
+					{
+						"id": "learn_ray_of_frost",
+						"name": "Ray of Frost",
+						"desc": "Damage and slow.",
+						"abilities": [
+							"ray_of_frost"
+						]
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"fireball"
+				]
+			},
+			"6": {
+				"abilities": [
+					"haste"
+				]
+			},
+			"7": {
+				"passives": [
+					"arcane_ward"
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"choose": [
+					{
+						"id": "learn_fireball_plus",
+						"name": "Empowered Evocation",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"empowered"
+						]
+					},
+					{
+						"id": "learn_ward_plus",
+						"name": "Abjurer's Ward",
+						"desc": "+2 AC.",
+						"passives": [
+							"style_defense",
+							"style_defense"
+						]
+					}
+				]
+			},
+			"10": {
+				"asi": true
+			}
+		},
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		}
+	},
+	"cleric": {
+		"name": "Cleric",
+		"hit_die": 8,
+		"saves": [
+			"wis",
+			"cha"
+		],
+		"skills": [
+			"insight",
+			"medicine",
+			"religion",
+			"persuasion"
+		],
+		"spell_stat": "wis",
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"heal",
+					"sacred_flame"
+				]
+			},
+			"2": {
+				"abilities": [
+					"channel_divinity"
+				]
+			},
+			"3": {
+				"choose": [
+					{
+						"id": "learn_bless",
+						"name": "Bless",
+						"desc": "Ally gains +2 to hit for 3 rounds.",
+						"abilities": [
+							"bless"
+						]
+					},
+					{
+						"id": "learn_shield_of_faith",
+						"name": "Shield of Faith",
+						"desc": "Ally gains +2 AC for 3 rounds.",
+						"abilities": [
+							"shield_of_faith"
+						]
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"radiant_burst"
+				]
+			},
+			"6": {
+				"passives": [
+					"blessed_healer"
+				]
+			},
+			"7": {
+				"abilities": [
+					"mass_heal"
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"passives": [
+					"divine_strike"
+				]
+			},
+			"10": {
+				"asi": true
+			}
+		},
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		}
+	}
+}

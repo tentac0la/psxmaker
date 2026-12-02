@@ -1,0 +1,20 @@
+{
+	"_doc": "slot: weapon|armor|accessory|consumable. mods: hp ac speed str dex hit dmg. grants: ability ids while equipped. passives: status ids while equipped. resist: elements halved. price: base value (shops sell at this, buy at their sell_ratio; no price = can't be sold). use: consumable effect {heal, status, rounds, cure}. ability: consumable usable from the action bar (consumed on use).",
+
+	"rusty_sword":    {"name": "Rusty Sword", "price": 10, "slot": "weapon", "mods": {"dmg": 1}, "desc": "Better than nothing."},
+	"longbow":        {"name": "Longbow", "price": 40, "slot": "weapon", "mods": {"hit": 1}, "desc": "+1 to hit."},
+	"fire_wand":      {"name": "Fire Wand", "price": 120, "slot": "weapon", "grants": ["fire_bolt"], "desc": "Anyone holding it can cast Fire Bolt."},
+
+	"leather_armor":  {"name": "Leather Armor", "price": 25, "slot": "armor", "mods": {"ac": 1}, "desc": "+1 AC."},
+	"chain_shirt":    {"name": "Chain Shirt", "price": 75, "slot": "armor", "mods": {"ac": 3, "speed": -1}, "desc": "+3 AC, -1 m movement."},
+
+	"ring_of_regen":  {"name": "Ring of Regeneration", "price": 150, "slot": "accessory", "passives": ["regen"], "desc": "Heal a little at the start of each turn."},
+	"boots_of_speed": {"name": "Boots of Speed", "price": 120, "slot": "accessory", "mods": {"speed": 3}, "desc": "+3 m movement."},
+	"ember_amulet":   {"name": "Ember Amulet", "price": 90, "slot": "accessory", "passives": ["fire_ward"], "desc": "Halves fire damage."},
+
+	"healing_potion": {"name": "Healing Potion", "price": 25, "slot": "consumable", "use": {"heal": "2d4+2"}, "desc": "Restores 2d4+2 HP."},
+	"elixir_of_haste":{"name": "Elixir of Haste", "price": 40, "slot": "consumable", "use": {"status": "hasted", "rounds": 3}, "desc": "+4 m movement and +1 AC for 3 rounds."},
+	"antidote":       {"name": "Cooling Salve", "price": 15, "slot": "consumable", "use": {"cure": ["burning"], "heal": "1"}, "desc": "Removes Burning."},
+	"firebomb":       {"name": "Firebomb", "price": 30, "slot": "consumable", "ability": "throw_firebomb", "desc": "Throw from the action bar: 2d6 fire, sets the ground alight."},
+	"watch_key":      {"name": "Watchpost Key", "slot": "key", "desc": "Opens the watchpost door. Keys can't be sold."}
+}

@@ -1,0 +1,74 @@
+{
+	"_doc": "Core rule tables (5e SRD-style math) and which rule modules are on. Module options are read by each module.",
+	"level_cap": 10,
+	"xp_thresholds": [
+		0,
+		300,
+		900,
+		2700,
+		6500,
+		14000,
+		23000,
+		34000,
+		48000,
+		64000
+	],
+	"proficiency_by_level": [
+		2,
+		2,
+		2,
+		2,
+		3,
+		3,
+		3,
+		3,
+		4,
+		4
+	],
+	"asi_amount": 2,
+	"skills": {
+		"athletics": "str",
+		"acrobatics": "dex",
+		"sleight_of_hand": "dex",
+		"stealth": "dex",
+		"arcana": "int",
+		"history": "int",
+		"investigation": "int",
+		"nature": "int",
+		"religion": "int",
+		"animal_handling": "wis",
+		"insight": "wis",
+		"medicine": "wis",
+		"perception": "wis",
+		"survival": "wis",
+		"deception": "cha",
+		"intimidation": "cha",
+		"performance": "cha",
+		"persuasion": "cha"
+	},
+	"modules": {
+		"shove": {
+			"enabled": true,
+			"mode": "bg3",
+			"_modes": "bg3 = bonus action, push scales with STR. 5e = costs the action, flat 1.5 m push."
+		},
+		"clash": {
+			"enabled": true
+		},
+		"terrain": {
+			"enabled": true,
+			"high_ground_bonus": 2,
+			"half_cover": 2,
+			"three_quarter_cover": 5
+		},
+		"reactions": {
+			"enabled": true
+		},
+		"stealth": {
+			"enabled": true,
+			"cone_degrees": 110,
+			"close_radius": 1.5,
+			"reroll_seconds": 2.0
+		}
+	}
+}

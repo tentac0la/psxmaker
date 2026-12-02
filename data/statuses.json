@@ -1,0 +1,167 @@
+{
+	"_doc": "mods: stat deltas while active (hp ac speed str dex con int wis cha = score bonus; hit dmg spell_dmg attacks crit). on_turn_start: {heal|damage: dice, element}. resist: elements halved. skip_turn: loses turns. break_on_damage: removed when hurt. attackers_advantage: 'melee' (prone) / 'all' (asleep, stunned). ranged_attackers_disadvantage: true (prone). attack_disadvantage: own attacks at disadvantage. extra_damage_taken: dice added to hits against the bearer. stand_cost: movement spent at turn start to get up (prone).",
+	"regen": {
+		"name": "Regeneration",
+		"on_turn_start": {
+			"heal": "1d3"
+		},
+		"desc": "Heals 1d3 at the start of each turn."
+	},
+	"fire_ward": {
+		"name": "Fire Ward",
+		"resist": [
+			"fire"
+		],
+		"desc": "Fire damage halved."
+	},
+	"hasted": {
+		"name": "Hasted",
+		"mods": {
+			"speed": 4,
+			"ac": 2
+		},
+		"desc": "+4 m movement, +2 AC."
+	},
+	"burning": {
+		"name": "Burning",
+		"on_turn_start": {
+			"damage": "1d4",
+			"element": "fire"
+		},
+		"desc": "Takes 1d4 fire damage each turn."
+	},
+	"marked": {
+		"name": "Marked",
+		"extra_damage_taken": "1d6",
+		"desc": "Takes +1d6 from every hit."
+	},
+	"asleep": {
+		"name": "Asleep",
+		"skip_turn": true,
+		"break_on_damage": true,
+		"attackers_advantage": "all",
+		"desc": "Loses turns until hurt. Attacks against it have advantage."
+	},
+	"slowed": {
+		"name": "Slowed",
+		"mods": {
+			"speed": -3
+		},
+		"desc": "-3 m movement."
+	},
+	"prone": {
+		"name": "Prone",
+		"attackers_advantage": "melee",
+		"ranged_attackers_disadvantage": true,
+		"attack_disadvantage": true,
+		"stand_cost": 0.5,
+		"clear_on_turn_start": true,
+		"desc": "Melee attacks against it have advantage, ranged disadvantage. Standing up costs half movement."
+	},
+	"stunned": {
+		"name": "Stunned",
+		"skip_turn": true,
+		"attackers_advantage": "all",
+		"desc": "Loses its turn. Attacks against it have advantage."
+	},
+	"blessed": {
+		"name": "Blessed",
+		"mods": {
+			"hit": 2
+		},
+		"desc": "+2 to hit."
+	},
+	"shielded": {
+		"name": "Shield of Faith",
+		"mods": {
+			"ac": 2
+		},
+		"desc": "+2 AC."
+	},
+	"surrendered": {
+		"name": "Surrendered",
+		"desc": "Out of the fight."
+	},
+	"style_defense": {
+		"name": "Defense Style",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 AC."
+	},
+	"style_dueling": {
+		"name": "Dueling Style",
+		"mods": {
+			"dmg": 2
+		},
+		"desc": "+2 weapon damage."
+	},
+	"style_archery": {
+		"name": "Archery Style",
+		"mods": {
+			"hit": 2
+		},
+		"desc": "+2 to hit."
+	},
+	"fleet": {
+		"name": "Fleet",
+		"mods": {
+			"speed": 3
+		},
+		"desc": "+3 m movement."
+	},
+	"extra_attack": {
+		"name": "Extra Attack",
+		"mods": {
+			"attacks": 1
+		},
+		"desc": "Weapon attacks strike twice."
+	},
+	"hardened": {
+		"name": "Hardened",
+		"mods": {
+			"hp": 8
+		},
+		"desc": "+8 max HP."
+	},
+	"improved_critical": {
+		"name": "Improved Critical",
+		"mods": {
+			"crit": 1
+		},
+		"desc": "Weapon crits on 19-20."
+	},
+	"arcane_ward": {
+		"name": "Arcane Ward",
+		"resist": [
+			"force",
+			"fire"
+		],
+		"desc": "Halves fire and force damage."
+	},
+	"empowered": {
+		"name": "Empowered Evocation",
+		"mods": {
+			"spell_dmg": 3
+		},
+		"desc": "+3 spell damage."
+	},
+	"blessed_healer": {
+		"name": "Blessed Healer",
+		"mods": {
+			"heal_bonus": 3
+		},
+		"desc": "+3 to healing."
+	},
+	"divine_strike": {
+		"name": "Divine Strike",
+		"mods": {
+			"dmg": 3
+		},
+		"desc": "+3 weapon damage."
+	},
+	"disengaged": {
+		"name": "Disengaged",
+		"desc": "Moving away doesn't provoke opportunity attacks this turn."
+	}
+}

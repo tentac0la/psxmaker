@@ -1,0 +1,70 @@
+{
+	"_doc": "Recipes for tools/lpc_compose.py. Layers are drawn in order (first = bottom). path is relative to the LPC repo's spritesheets/ folder. tint: multiply by a color (best for light clothing). hue: degrees to rotate, sat/val: multipliers. Re-run the tool after editing; it rewrites art/sprites/ and data/sprites.json.",
+	"_animations": ["idle", "walk", "slash", "spellcast", "shoot", "hurt"],
+	"fighter": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#4a5a7a"},
+		{"path": "torso/armour/plate/male"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#7a4a2a"}
+	],
+	"ranger": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#5a4a32"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#3f7a3a"},
+		{"path": "torso/armour/leather/male"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#c9a040"}
+	],
+	"wizard": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#3a2a5a"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#6a3aa8"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "sat": 0.0, "val": 1.6}
+	],
+	"cleric": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#e8e0c8"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#e8c040"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#e8c870"}
+	],
+	"bandit": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#3a3030"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#a02a2a"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#3a2a20"}
+	],
+	"bandit_archer": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#3a3030"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#c0602a"},
+		{"path": "torso/armour/leather/male", "val": 0.7},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#5a3a20"}
+	],
+	"bandit_lieutenant": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#2a2020"},
+		{"path": "torso/armour/plate/male", "tint": "#b04040"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "tint": "#2a1a10"}
+	],
+	"merchant": [
+		{"path": "body/bodies/male"},
+		{"path": "feet/shoes/basic/male"},
+		{"path": "legs/pants/male", "tint": "#5a4a32"},
+		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#2a8a7a"},
+		{"path": "head/heads/human/male"},
+		{"path": "hair/plain/adult", "sat": 0.0, "val": 1.2}
+	]
+}

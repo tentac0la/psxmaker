@@ -1,0 +1,12 @@
+{
+	"start": "hello",
+	"nodes": {
+		"hello": {"speaker": "Merchant", "portrait": "#3a9a8a", "text": "[PLACEHOLDER] Merchant greeting.",
+		          "choices": [
+		              {"text": "[Trade]", "next": "trade"},
+		              {"text": "[Leave]", "next": ""}
+		          ]},
+		"trade": {"speaker": "Merchant", "portrait": "#3a9a8a", "text": "[PLACEHOLDER] Opens the shop.",
+		          "event": {"type": "open_shop", "shop": "traveling_merchant"}}
+	}
+}

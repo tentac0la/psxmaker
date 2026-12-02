@@ -1,0 +1,5 @@
+{
+	"_doc": "New-game state: shared party inventory (item id -> quantity) and gold.",
+	"gold": 50,
+	"inventory": {"healing_potion": 3, "firebomb": 2, "ring_of_regen": 1, "boots_of_speed": 1, "ember_amulet": 1, "antidote": 1}
+}

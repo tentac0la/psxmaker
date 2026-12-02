@@ -1,0 +1,10 @@
+{
+	"types": {
+		"mud":  {"cost": 2.0, "hazard": false, "color": "#5a4632"},
+		"oil":  {"cost": 1.0, "hazard": false, "color": "#2a2418"},
+		"fire": {"cost": 1.0, "hazard": true, "element": "fire", "damage": "1d4", "color": "#e8781e", "default_rounds": 3}
+	},
+	"reactions": {
+		"fire": {"oil": "fire"}
+	}
+}

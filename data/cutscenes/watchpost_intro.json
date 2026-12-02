@@ -1,0 +1,15 @@
+{
+	"_doc": "Placeholder intro for the Watchpost. Shows camera moves, single lines, a flag, and music.",
+	"once_flag": "seen_watchpost_intro",
+	"steps": [
+		{"cinematic": true},
+		{"camera": "Sentry1", "zoom": 8, "time": 0.8},
+		{"line": {"speaker": "", "text": "[PLACEHOLDER] A sentry watches from the tower.", "portrait": "#222222"}},
+		{"camera": "Sentry2", "time": 0.6},
+		{"line": {"speaker": "", "text": "[PLACEHOLDER] Another waits behind the locked door.", "portrait": "#222222"}},
+		{"camera": "leader", "zoom": 14, "time": 0.6},
+		{"line": {"speaker": "Ranger", "text": "[PLACEHOLDER] We could sneak in. (Z to sneak)", "portrait": "#4fa05a"}},
+		{"set": {"quest_watch": 1}},
+		{"cinematic": false}
+	]
+}

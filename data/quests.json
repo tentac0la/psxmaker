@@ -1,0 +1,43 @@
+{
+	"_doc": "Quests are number flags: 0/absent = unknown, 1+ = stage, 99 = done, -1 = failed. Dialogue, clashes and cutscenes set the flag ({\"set\": {\"quest_toll\": 2}}). auto: stages applied whenever their condition becomes true (checked on every flag change; only ever moves a quest forward, or to -1). Text is placeholder.",
+	"toll_road": {
+		"name": "The Toll Road",
+		"flag": "quest_toll",
+		"stages": {
+			"1": "[PLACEHOLDER] Bandits hold the road. Pay, talk, duel, or fight.",
+			"2": "[PLACEHOLDER] The toll turned violent.",
+			"99": "[PLACEHOLDER] The road is open.",
+			"-1": "[PLACEHOLDER] Failed."
+		},
+		"auto": [
+			{
+				"when": "quest_toll == 0 and room_a_cleared",
+				"stage": 1
+			},
+			{
+				"when": "bandits_paid or lt_beaten_in_duel or room_b_cleared",
+				"stage": 99
+			}
+		]
+	},
+	"watchpost": {
+		"name": "The Watchpost",
+		"flag": "quest_watch",
+		"stages": {
+			"1": "[PLACEHOLDER] A locked watchpost lies past the toll. Find a way in.",
+			"2": "[PLACEHOLDER] You're inside. Deal with the sentries.",
+			"99": "[PLACEHOLDER] The watchpost is clear.",
+			"-1": "[PLACEHOLDER] Failed."
+		},
+		"auto": [
+			{
+				"when": "quest_watch == 1 and watch_door_open",
+				"stage": 2
+			},
+			{
+				"when": "room_c_cleared",
+				"stage": 99
+			}
+		]
+	}
+}

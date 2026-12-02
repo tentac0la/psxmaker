@@ -1,0 +1,93 @@
+{
+	"_doc": "type: trap-object (default; advertised to AI: chandeliers, barrels) | container (click to loot) | door (blocks movement and sight until opened; locked doors take a key item, or a lockpick / force check) | trap (hidden until spotted by passive Perception >= detect_dc; triggers on anyone within trigger_radius; spotted traps can be disarmed with Sleight of Hand). Rotate a door's node to orient it (it spans its local X axis). set_on_open: flag set when the door opens.",
+	"chandelier": {
+		"name": "Chandelier",
+		"action": "Drop",
+		"triggers": [
+			"attack",
+			"fire"
+		],
+		"area_radius": 2.0,
+		"damage": "3d6",
+		"save_stat": "dex",
+		"save_dc": 12,
+		"height": 2.6,
+		"single_use": true
+	},
+	"oil_barrel": {
+		"name": "Oil barrel",
+		"action": "Explode",
+		"triggers": [
+			"attack",
+			"fire"
+		],
+		"area_radius": 2.5,
+		"damage": "2d6",
+		"element": "fire",
+		"save_stat": "dex",
+		"save_dc": 12,
+		"height": 0.45,
+		"single_use": true,
+		"surface": "fire",
+		"surface_radius": 2.5,
+		"surface_rounds": 3
+	},
+	"chest": {
+		"name": "Chest",
+		"type": "container",
+		"height": 0.4
+	},
+	"loot_bag": {
+		"name": "Dropped items",
+		"type": "container",
+		"height": 0.15
+	},
+	"door": {
+		"name": "Door",
+		"type": "door",
+		"width": 2.0,
+		"height": 1.0
+	},
+	"door_locked": {
+		"name": "Locked door",
+		"type": "door",
+		"locked": true,
+		"key": "watch_key",
+		"lock_dc": 13,
+		"break_dc": 15,
+		"width": 2.0,
+		"height": 1.0,
+		"xp": 25,
+		"set_on_open": "watch_door_open"
+	},
+	"spike_trap": {
+		"name": "Spike trap",
+		"type": "trap",
+		"detect_dc": 12,
+		"disarm_dc": 13,
+		"trigger_radius": 0.8,
+		"damage": "2d6",
+		"save_stat": "dex",
+		"save_dc": 12,
+		"status": "prone",
+		"status_rounds": 1,
+		"height": 0.1,
+		"xp": 50
+	},
+	"fire_rune": {
+		"name": "Fire rune",
+		"type": "trap",
+		"detect_dc": 14,
+		"disarm_dc": 14,
+		"trigger_radius": 1.0,
+		"damage": "3d6",
+		"element": "fire",
+		"save_stat": "dex",
+		"save_dc": 13,
+		"surface": "fire",
+		"surface_radius": 2.0,
+		"surface_rounds": 3,
+		"height": 0.1,
+		"xp": 75
+	}
+}

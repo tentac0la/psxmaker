@@ -1,0 +1,47 @@
+{
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Bandit Lieutenant",
+			"portrait": "#7a2020",
+			"text": "[PLACEHOLDER] Yields after the duel.",
+			"next": "b"
+		},
+		"b": {
+			"speaker": "Fighter",
+			"portrait": "#4a7ac9",
+			"text": "[PLACEHOLDER] Fighter responds.",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] Spare him.",
+					"set": {
+						"lt_spared": true
+					},
+					"add": {
+						"approval_cleric": 2
+					},
+					"next": ""
+				},
+				{
+					"text": "[PLACEHOLDER] Demand the gold.",
+					"add": {
+						"approval_cleric": -1
+					},
+					"next": "gold"
+				}
+			]
+		},
+		"gold": {
+			"speaker": "Bandit Lieutenant",
+			"portrait": "#7a2020",
+			"text": "[PLACEHOLDER] Hands over gold.",
+			"set": {
+				"lt_robbed": true
+			},
+			"xp": 25,
+			"give": {
+				"gold": 40
+			}
+		}
+	}
+}

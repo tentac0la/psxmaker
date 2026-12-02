@@ -1,0 +1,8 @@
+{
+	"_doc": "stock: item -> quantity (-1 = unlimited). sell_ratio: what the merchant pays for your items, as a fraction of price. Stock changes are saved.",
+	"traveling_merchant": {
+		"name": "Traveling Merchant",
+		"sell_ratio": 0.5,
+		"stock": {"healing_potion": -1, "firebomb": 4, "antidote": 3, "elixir_of_haste": 2, "leather_armor": 1, "longbow": 1, "ember_amulet": 1}
+	}
+}
