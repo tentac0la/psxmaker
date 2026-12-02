@@ -1,0 +1,1346 @@
+extends Node
+## Owns the low-res 3D viewport, the party, the current room, and mode switching:
+## EXPLORE <-> DIALOGUE <-> COMBAT. Player input lives here; rules live in Combat/MoveRules.
+
+enum Mode { EXPLORE, DIALOGUE, COMBAT, BUSY }
+
+const ROOM_DIR := "res://rooms/%s.tscn"   # room id = scene file name
+const PARTY_IDS := ["fighter", "ranger", "wizard", "cleric"]
+const LOW_RES := Vector2i(320, 240)
+const TALK_RANGE := 2.5
+const GATHER_RANGE := 6.0
+const EXPLORE_ROUND_SECONDS := 6.0   # surfaces tick once per "round" outside combat too
+
+var mode := Mode.BUSY
+var busy := false            # a player action is resolving
+var sneaking := false
+var _post: ShaderMaterial
+var smoke_test := false      # `-- --smoke`: AI plays the party, scripted run, then quits
+var selected_ability := ""
+
+var world: Node3D
+var subviewport: SubViewport
+var camera_rig: CameraRig
+var path_preview: PathPreview
+var hud: Hud
+var pause_menu: PauseMenu
+var shop_menu: ShopMenu
+var dev: DevOverlay
+var cutscenes: CutscenePlayer
+var environment: Environment
+var sun: DirectionalLight3D
+var game_over: GameOverScreen
+var combat: Combat
+var room: Room
+var party: Array = []
+var leader_index := 0
+
+var _pending_talk: Unit
+var _queued_dialogue := ""
+var _pending_open: Interactable
+const LOOT_RANGE := 1.6
+var _gather_msg_cooldown := 0.0
+var _follow_timer := 0.0
+var _explore_round_timer := 0.0
+
+
+func _ready() -> void:
+	smoke_test = "--smoke" in OS.get_cmdline_user_args()
+	if OS.is_debug_build():
+		var problems := DataValidator.validate()
+		for prob in problems:
+			push_warning("[data] " + prob)
+		print("[data] %d problem(s)" % problems.size())
+	_build_viewport()
+	hud = Hud.new()
+	add_child(hud)
+	combat = Combat.new()
+	combat.main = self
+	add_child(combat)
+	Dialogue.finished.connect(_on_dialogue_finished)
+	Dialogue.event_triggered.connect(_on_dialogue_event)
+	pause_menu = PauseMenu.new()
+	pause_menu.main = self
+	add_child(pause_menu)
+	cutscenes = CutscenePlayer.new()
+	cutscenes.main = self
+	add_child(cutscenes)
+	dev = DevOverlay.new()
+	dev.main = self
+	add_child(dev)
+	shop_menu = ShopMenu.new()
+	shop_menu.main = self
+	add_child(shop_menu)
+	game_over = GameOverScreen.new()
+	game_over.main = self
+	add_child(game_over)
+	GameState.inventory_changed.connect(_on_inventory_changed)
+	GameState.approval_changed.connect(func(who, delta):
+		var nm := str(GameState.units_db.get(who, {}).get("name", who.capitalize()))
+		hud.post("%s %s (%+d)" % [nm, "approves" if delta > 0 else "disapproves", delta]))
+	GameState.quest_changed.connect(func(qid, stage):
+		var q: Dictionary = GameState.quests_db.get(qid, {})
+		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
+		hud.post("%s: %s" % [tag, q.get("name", qid)]))
+	_create_party()
+	Settings.changed.connect(func(k): if k == "dither": _apply_dither())
+	_apply_dither()
+	if GameState.pending_load != "":
+		var slot := GameState.pending_load
+		GameState.pending_load = ""
+		await load_saved_game(slot)
+	else:
+		await load_room(GameState.current_room, "start")
+	if smoke_test:
+		_run_smoke_test()
+	elif "--shot" in OS.get_cmdline_user_args():
+		var args := OS.get_cmdline_user_args()
+		if "party" in args:
+			pause_menu.open(PauseMenu.TAB_PARTY)
+		elif "inventory" in args:
+			pause_menu._sel_item = "ring_of_regen"
+			pause_menu.open(PauseMenu.TAB_INVENTORY)
+		elif "gameover" in args:
+			game_over.show_screen()
+		elif "shop" in args:
+			shop_menu.open("traveling_merchant")
+		elif "rotate" in args:
+			camera_rig.rotate_step(1)
+			leader().follow_path(nav_path(leader().global_position, Vector3(2, 0, 2)))
+		elif "camp" in args:
+			room.get_units().map(func(u): u.faction = "neutral")   # let the camp start in room_a
+			start_camp()
+		for arg in args:
+			if arg.begins_with("room="):
+				GameState.set_flag("seen_watchpost_intro")
+				await load_room(arg.substr(5), "start")
+				if "sneak" in args:
+					set_sneaking(true)
+				if "tower" in args:
+					camera_rig.target = room.get_units()[0]
+		if "clash" in args or "ult" in args:
+			await load_room("room_b", "start")
+			GameState.set_flag("lt_duel_accepted")
+			var lt: Unit = room.get_units().filter(func(u): return u.unit_id == "bandit_lieutenant")[0]
+			party[0].global_position = _snap_to_nav(lt.global_position + Vector3(-1.2, 0, 0))
+			Rules.modules["clash"].run("lieutenant_duel", party[0], lt, self)
+			await get_tree().create_timer(1.6 if "clash" in args else float(OS.get_environment("ULT_T") if OS.get_environment("ULT_T") != "" else "4.4"), true, false, true).timeout
+			_screenshot("res://screenshot.png")
+			get_tree().quit()
+			return
+		if "journal" in args:
+			GameState.set_flag("quest_toll", 1)
+			GameState.set_flag("quest_watch", 2)
+			GameState.add_flag("approval_cleric", 3)
+			GameState.add_flag("approval_wizard", -2)
+			pause_menu.open(PauseMenu.TAB_JOURNAL)
+		if "settings" in args:
+			pause_menu.open(PauseMenu.TAB_SYSTEM)
+			pause_menu._settings.open()
+		if "lock" in args:
+			_door_interact(room.get_doors()[0])
+		if "levelup" in args:
+			GameState.add_xp(900)
+			pause_menu.open(PauseMenu.TAB_PARTY)
+			await get_tree().process_frame
+			pause_menu._level_dialog.open(party[0])
+		if "check" in args:
+			await load_room("room_b", "start")
+			_talk(room.get_units().filter(func(u): return u.dialogue_id != "")[0])
+		var frames := 260 if "camp" in args else 120
+		for i in frames:
+			await get_tree().process_frame
+		_screenshot("res://screenshot.png")
+		get_tree().quit()
+
+
+# --- Setup ---------------------------------------------------------------------------
+
+func _build_viewport() -> void:
+	var container := SubViewportContainer.new()
+	container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	container.stretch = true
+	container.stretch_shrink = 2                      # 640x480 window area -> 320x240 3D
+	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var post := ShaderMaterial.new()
+	post.shader = load("res://shaders/psx_post.gdshader")
+	container.material = post
+	_post = post
+	add_child(container)
+
+	subviewport = SubViewport.new()
+	subviewport.own_world_3d = true
+	subviewport.size = LOW_RES
+	container.add_child(subviewport)
+
+	world = Node3D.new()
+	world.name = "World"
+	subviewport.add_child(world)
+
+	var env := Environment.new()
+	environment = env
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#101018")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#8088a0")
+	env.ambient_light_energy = 0.6
+	var we := WorldEnvironment.new()
+	we.environment = env
+	world.add_child(we)
+
+	sun = DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, 30, 0)
+	sun.light_energy = 0.9
+	world.add_child(sun)
+
+	camera_rig = CameraRig.new()
+	world.add_child(camera_rig)
+	path_preview = PathPreview.new()
+	world.add_child(path_preview)
+
+
+func _create_party() -> void:
+	for id in PARTY_IDS:
+		var u := Unit.new()
+		u.setup(id, GameState.units_db.get(id, {}))
+		u.uid = id
+		u.faction = "party"
+		u.died.connect(_on_unit_died)
+		world.add_child(u)
+		party.append(u)
+	GameState.party_ref = party
+
+
+# --- Rooms ---------------------------------------------------------------------------
+
+## positions: optional [{id, pos:[x,z]}] from a save file.
+func load_room(id: String, spawn: String, positions: Array = []) -> void:
+	mode = Mode.BUSY
+	_pending_talk = null
+	path_preview.clear()
+	for u in party:
+		u.stop()
+	if room:
+		await hud.fade(true)
+		room.queue_free()
+		room = null
+		await get_tree().process_frame
+	if not ResourceLoader.exists(ROOM_DIR % id):
+		push_error("No room scene: " + ROOM_DIR % id)
+		id = "room_a"
+	room = load(ROOM_DIR % id).instantiate()
+	world.add_child(room)
+	await room.build()
+	var base: Vector3 = room.spawns.get(spawn, room.spawns.get("start", Vector3.ZERO))
+	# Wait until the navigation map has synced the freshly baked mesh
+	# (the first sync after a region is added can still be empty).
+	var nav_map := world.get_world_3d().navigation_map
+	for i in 120:
+		await get_tree().physics_frame
+		if NavigationServer3D.map_get_iteration_id(nav_map) > 0 \
+				and NavigationServer3D.map_get_closest_point(nav_map, base).distance_to(base) < 1.0:
+			break
+	room.spawn_contents(self)
+	GameState.current_room = id
+
+	var offsets := [Vector3.ZERO, Vector3(-0.8, 0, 0.8), Vector3(0.8, 0, 0.8), Vector3(0, 0, 1.6)]
+	for i in party.size():
+		var u: Unit = party[i]
+		var p: Vector3 = base + offsets[i % offsets.size()]
+		for saved in positions:
+			if saved["id"] == u.unit_id:
+				p = Vector3(saved["pos"][0], 0, saved["pos"][1])
+		u.global_position = _snap_to_nav(p)
+		u.snap_to_ground()
+	_ensure_leader_alive()
+	camera_rig.target = leader()
+	camera_rig.snap_to_target()
+	_update_highlights()
+	environment.ambient_light_color = room.ambient_color
+	environment.ambient_light_energy = room.ambient_energy
+	environment.background_color = room.background
+	sun.light_energy = room.sun_energy
+	sun.light_color = room.sun_color
+	hud.post("Entered %s." % id)
+	if not smoke_test and positions.is_empty():
+		GameState.save_game(party, "auto")   # autosave on entering a room
+	Audio.music(room.music if room.music != "" else "explore")
+	await hud.fade(false)
+	mode = Mode.EXPLORE
+
+
+## Navmesh path, cut short in front of closed doors (and spotted traps, for followers).
+func nav_path(from: Vector3, to: Vector3, avoid_known_traps := false) -> PackedVector3Array:
+	var raw := NavigationServer3D.map_get_path(world.get_world_3d().navigation_map, from, to, true)
+	if room == null or raw.size() < 2:
+		return raw
+	var out := PackedVector3Array([raw[0]])
+	for i in range(1, raw.size()):
+		var a := raw[i - 1]
+		var b := raw[i]
+		var n := maxi(1, ceili(a.distance_to(b) / 0.25))
+		for k in range(1, n + 1):
+			var p := a.lerp(b, float(k) / n)
+			if room.blocked_at(p, avoid_known_traps):
+				return out
+		out.append(b)
+	return out
+
+
+func _snap_to_nav(p: Vector3) -> Vector3:
+	var q := NavigationServer3D.map_get_closest_point(world.get_world_3d().navigation_map, p)
+	return q   # units glue themselves to the floor (snap_to_ground) once placed
+
+
+func all_units() -> Array:
+	var out: Array = party.duplicate()
+	if room:
+		out.append_array(room.get_units())
+	return out
+
+
+func leader() -> Unit:
+	return party[leader_index] if leader_index < party.size() else null
+
+
+func in_combat() -> bool:
+	return mode == Mode.COMBAT
+
+
+# --- Frame loop ------------------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	if room == null:
+		return
+	match mode:
+		Mode.EXPLORE:
+			_explore_process(delta)
+			_explore_hover()
+		Mode.COMBAT:
+			_combat_hover()
+	hud.refresh(self)
+
+
+## Play a dialogue as soon as the game is back in exploration (e.g. after a clash ends a fight).
+func queue_dialogue(id: String) -> void:
+	_queued_dialogue = id
+
+
+func _explore_process(delta: float) -> void:
+	var lead := leader()
+	if _queued_dialogue != "" and not Dialogue.active:
+		var id := _queued_dialogue
+		_queued_dialogue = ""
+		mode = Mode.DIALOGUE
+		Dialogue.start(id)
+		return
+	_follow_timer -= delta
+	if _follow_timer <= 0.0:
+		_follow_timer = 0.25
+		_update_followers()
+
+	_explore_round_timer += delta
+	if _explore_round_timer >= EXPLORE_ROUND_SECONDS:
+		_explore_round_timer = 0.0
+		for s in room.get_surfaces():
+			s.tick_round()
+		for u in party:   # regen, timed buffs etc. also run while exploring
+			for line in u.tick_statuses():
+				hud.post(line)
+
+	room.detect_traps(self)
+	for p in party:
+		room.check_traps(p, self)
+	for trig in room.cutscene_triggers:
+		if MoveRules.flat_dist(lead.global_position, trig["pos"]) <= float(trig["radius"]) and cutscenes.can_play(str(trig["cutscene"])):
+			cutscenes.play(str(trig["cutscene"]))
+			return
+	if _pending_open and is_instance_valid(_pending_open):
+		if MoveRules.flat_dist(lead.global_position, _pending_open.global_position) <= LOOT_RANGE:
+			lead.stop()
+			var box := _pending_open
+			_pending_open = null
+			interact(box)
+
+	if _pending_talk and is_instance_valid(_pending_talk):
+		if MoveRules.flat_dist(lead.global_position, _pending_talk.global_position) <= TALK_RANGE:
+			var npc := _pending_talk
+			_pending_talk = null
+			_talk(npc)
+			return
+
+	_gather_msg_cooldown -= delta
+	for ex in room.exits:
+		if MoveRules.flat_dist(lead.global_position, ex["pos"]) > ex["radius"]:
+			continue
+		var gathered := party.all(func(u): return not u.alive or MoveRules.flat_dist(u.global_position, lead.global_position) <= GATHER_RANGE)
+		if gathered:
+			load_room(ex["to_room"], ex["to_spawn"])
+			return
+		elif _gather_msg_cooldown <= 0.0:
+			hud.post("Gather your party before venturing forth.")
+			_gather_msg_cooldown = 2.0
+
+	_check_sight()
+	Rules.emit_sync("explore_tick", {"main": self})
+
+
+## Party option 1 from the design: one controller, followers trail the leader.
+## Positions are stored per unit, so real splitting can be added later.
+func _update_followers() -> void:
+	var lead := leader()
+	var back := -lead.facing
+	var right := lead.facing.cross(Vector3.UP).normalized()
+	var slots := [back * 1.2 + right * 0.8, back * 1.2 - right * 0.8, back * 2.2]
+	var i := 0
+	for u in party:
+		if u == lead or not u.alive:
+			continue
+		var target: Vector3 = lead.global_position + slots[i % slots.size()]
+		i += 1
+		if MoveRules.flat_dist(u.global_position, target) < 0.9:
+			continue
+		if u.is_moving() and u.follow_target.distance_to(target) < 0.75:
+			continue
+		u.follow_target = target
+		u.follow_path(nav_path(u.global_position, target, true))
+
+
+func _check_sight() -> void:
+	for e in room.get_units():
+		if e.faction != "enemy":
+			continue
+		for p in party:
+			if not p.alive:
+				continue
+			# modules (stealth) can take over detection; default = radius + line of sight
+			var ctx := Rules.emit_sync("sight_check", {"enemy": e, "unit": p, "main": self, "detected": false, "handled": false})
+			if not ctx["handled"]:
+				ctx["detected"] = MoveRules.flat_dist(e.global_position, p.global_position) <= e.sight_radius \
+					and combat.has_los(e.global_position, combat.aim(p))
+			if ctx["detected"]:
+				hud.post("%s spotted %s!" % [e.display_name, p.display_name])
+				Audio.sfx("spotted")
+				set_sneaking(false)
+				start_combat()
+				return
+
+
+func _apply_dither() -> void:
+	var on: bool = Settings.get_value("dither")
+	_post.set_shader_parameter("dither_strength", 1.0 if on else 0.0)
+	_post.set_shader_parameter("color_depth", 24.0 if on else 255.0)
+
+
+## Party-wide sneaking (Z). Slower movement; stealth module rolls against vision cones.
+func set_sneaking(on: bool) -> void:
+	sneaking = on
+	for u in party:
+		u.move_speed = 2.4 if on else 4.0
+
+
+# --- Mode switching --------------------------------------------------------------------
+
+## surprised: units that lose their first turn (they were hit before noticing you).
+func start_combat(surprised: Array = []) -> void:
+	if mode == Mode.COMBAT:
+		return
+	mode = Mode.COMBAT
+	_pending_talk = null
+	selected_ability = ""
+	for u in all_units():
+		u.stop()
+	# Everyone in the room joins (room-based combat, see design notes).
+	var participants: Array = party.filter(func(u): return u.alive)
+	participants.append_array(room.get_units().filter(func(u): return u.faction == "enemy"))
+	combat.start(participants, surprised)
+
+
+func on_turn_started(u: Unit) -> void:
+	selected_ability = ""
+	path_preview.clear()
+	hud.set_hover("")
+	camera_rig.target = u
+	for o in all_units():
+		o.set_highlight("")
+	u.set_highlight("turn")
+
+
+func on_combat_ended(victory: bool) -> void:
+	path_preview.clear()
+	hud.set_hover("")
+	for o in all_units():
+		o.set_highlight("")
+	Audio.music(str(room.get("music")) if room.get("music") else "explore")
+	if victory:
+		Audio.sfx("level_up")
+		hud.post("-- Victory.")
+		GameState.set_flag(room.room_id + "_cleared")
+		for u in party:
+			if not u.alive:
+				u.revive(1)   # downed members get back up after a won fight
+		_ensure_leader_alive()
+		camera_rig.target = leader()
+		mode = Mode.EXPLORE
+		_update_highlights()
+	else:
+		hud.post("-- Party defeated.")
+		mode = Mode.BUSY
+		if not smoke_test:
+			game_over.show_screen()
+
+
+## Long rest cutscene. Refused when enemies are around or mid-fight.
+func start_camp() -> bool:
+	if mode != Mode.EXPLORE:
+		hud.post("You can't make camp right now.")
+		return false
+	if room.get_units().any(func(u): return u.faction == "enemy"):
+		hud.post("You can't make camp with enemies nearby.")
+		return false
+	var camp := CampScene.new()
+	world.add_child(camp)
+	await camp.play(self)
+	return true
+
+
+## Drop one of an item at the leader's feet.
+func drop_item(id: String) -> void:
+	if mode != Mode.EXPLORE or not GameState.remove_item(id):
+		return
+	room.add_drop(leader().global_position + leader().facing * 0.6, {id: 1})
+	hud.post("Dropped %s." % GameState.item_name(id))
+
+
+## Using an object while exploring (the leader is next to it).
+func interact(it: Interactable) -> void:
+	if it.is_container():
+		it.open_container(self)
+	elif it.is_door():
+		_door_interact(it)
+	elif it.is_trap() and it.detected:
+		_trap_interact(it)
+
+
+func _door_interact(door: Interactable) -> void:
+	if door.open:
+		return
+	if not door.is_locked():
+		door.open_door(self)
+		return
+	var key := str(door.data.get("key", ""))
+	if key != "" and GameState.count(key) > 0:
+		hud.post("Used the %s." % GameState.item_name(key))
+		door.open_door(self)
+		return
+	var choices: Array = []
+	if door.data.has("lock_dc"):
+		choices.append({"text": "Pick the lock.", "check": {"skill": "sleight_of_hand", "dc": int(door.data["lock_dc"])}, "success": "ok", "failure": "fail"})
+	if door.data.has("break_dc"):
+		choices.append({"text": "Force it open.", "check": {"skill": "athletics", "dc": int(door.data["break_dc"])}, "success": "ok", "failure": "fail"})
+	choices.append({"text": "Leave it.", "next": ""})
+	mode = Mode.DIALOGUE
+	Dialogue.start_data({"start": "menu", "nodes": {
+		"menu": {"speaker": door.display_name(), "portrait": "#5a4a5a", "text": "It's locked." + ("" if key == "" else " (Needs: %s)" % GameState.item_name(key)), "choices": choices},
+		"ok": {"speaker": door.display_name(), "portrait": "#5a4a5a", "text": "The lock gives.", "event": {"type": "open_door", "uid": door.uid}},
+		"fail": {"speaker": door.display_name(), "portrait": "#5a4a5a", "text": "It holds. You can try again."}}})
+
+
+func _trap_interact(trap: Interactable) -> void:
+	mode = Mode.DIALOGUE
+	Dialogue.start_data({"start": "menu", "nodes": {
+		"menu": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "A trap. Carefully...", "choices": [
+			{"text": "Disarm it.", "check": {"skill": "sleight_of_hand", "dc": int(trap.data.get("disarm_dc", 12))}, "success": "ok", "failure": "fail"},
+			{"text": "Leave it.", "next": ""}]},
+		"ok": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Disarmed.", "event": {"type": "disarm_trap", "uid": trap.uid}},
+		"fail": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Click.", "event": {"type": "spring_trap", "uid": trap.uid}}}})
+
+
+func _find_interactable(uid: String) -> Interactable:
+	for it in room._interactables.get_children():
+		if it.uid == uid:
+			return it
+	return null
+
+
+func _talk(npc: Unit) -> void:
+	mode = Mode.DIALOGUE
+	for u in party:
+		u.stop()
+	Dialogue.start(npc.dialogue_id)
+
+
+func _on_dialogue_finished() -> void:
+	if mode == Mode.DIALOGUE:
+		mode = Mode.EXPLORE
+
+
+func _on_dialogue_event(ev: Dictionary) -> void:
+	match ev.get("type", ""):
+		"open_shop":
+			mode = Mode.BUSY
+			shop_menu.open(str(ev.get("shop", "")))
+			await shop_menu.closed
+			mode = Mode.EXPLORE
+		"camp":
+			start_camp()
+		"cutscene":
+			await get_tree().process_frame
+			cutscenes.play(str(ev.get("id", "")))
+		"open_door":
+			var d := _find_interactable(str(ev.get("uid", "")))
+			if d:
+				d.open_door(self)
+		"disarm_trap":
+			var t := _find_interactable(str(ev.get("uid", "")))
+			if t:
+				t.disarm(self)
+		"spring_trap":
+			var t := _find_interactable(str(ev.get("uid", "")))
+			if t:
+				t.spring(leader(), self)
+		"start_combat":
+			if ev.has("flag"):
+				GameState.set_flag(ev["flag"])
+			room.make_group_hostile(str(ev.get("group", "")))
+			start_combat()
+		_:
+			# rule modules (e.g. clash) can handle their own event types
+			var ctx: Dictionary = await Rules.emit("dialogue_event", {"event": ev, "main": self, "handled": false})
+			if not ctx["handled"]:
+				push_warning("Unhandled dialogue event: %s" % ev)
+
+
+func _on_unit_died(u: Unit) -> void:
+	hud.post("%s falls." % u.display_name)
+	if u.faction != "party" and room:
+		GameState.mark_dead(room.room_id, u.uid)
+		var xp := int(u.base.get("xp", 0))
+		if xp > 0:
+			GameState.add_xp(xp)
+			hud.post("  +%d XP" % xp)
+		# loot + unused carried items drop as a bag (the dead list stops it dropping twice)
+		var drop: Dictionary = u.loot.duplicate()
+		for k in u.bag:
+			drop[k] = int(drop.get(k, 0)) + int(u.bag[k])
+		if not drop.is_empty():
+			room.add_drop(u.global_position, drop)
+			hud.post("  %s dropped something." % u.display_name)
+
+
+## Quick-use consumables (firebombs) show on action bars only while you have some.
+func _on_inventory_changed() -> void:
+	for u in party:
+		u.recalc_stats()
+	if selected_ability != "" and acting_unit() and selected_ability not in acting_unit().abilities:
+		selected_ability = ""
+
+
+# --- Input -------------------------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("dev"):
+		dev.toggle()
+		get_viewport().set_input_as_handled()
+
+
+## All controls go through named actions (autoload/controls.gd), so they can be rebound
+## and work on a gamepad. The pause/shop menus handle their own close keys.
+func _unhandled_input(event: InputEvent) -> void:
+	if Dialogue.active or room == null or dev.visible:
+		return
+	if event is InputEventKey and event.echo:
+		return
+	if event.is_action_pressed("rotate_left"):
+		camera_rig.rotate_step(-1)
+	elif event.is_action_pressed("rotate_right"):
+		camera_rig.rotate_step(1)
+	elif event.is_action_pressed("next_leader"):
+		_cycle_leader()
+	elif event.is_action_pressed("end_turn"):
+		_player_end_turn()
+	elif event.is_action_pressed("menu"):
+		if selected_ability != "":
+			_cancel_ability()
+		elif not busy:
+			pause_menu.open(PauseMenu.TAB_PARTY)
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("party") and not busy:
+		pause_menu.open(PauseMenu.TAB_PARTY)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("inventory") and not busy:
+		pause_menu.open(PauseMenu.TAB_INVENTORY)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("journal") and not busy:
+		pause_menu.open(PauseMenu.TAB_JOURNAL)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("sneak") and mode == Mode.EXPLORE:
+		set_sneaking(not sneaking)
+		hud.post("Sneaking." if sneaking else "Stopped sneaking.")
+	elif event.is_action_pressed("quicksave"):
+		_save()
+	elif event.is_action_pressed("quickload"):
+		load_saved_game("quick")
+	elif event.is_action_pressed("screenshot"):
+		_screenshot("user://screenshot_%d.png" % Time.get_ticks_msec())
+	elif event.is_action_pressed("zoom_in"):
+		camera_rig.zoom(-1.0)
+	elif event.is_action_pressed("zoom_out"):
+		camera_rig.zoom(1.0)
+	elif event.is_action_pressed("cancel"):
+		_cancel_ability()
+	elif event.is_action_pressed("ability_next") or event.is_action_pressed("ability_prev"):
+		_cycle_ability(1 if event.is_action_pressed("ability_next") else -1)
+	elif event.is_action_pressed("select"):
+		if mode == Mode.EXPLORE:
+			_explore_click()
+		elif mode == Mode.COMBAT:
+			_combat_click()
+	else:
+		for i in 6:
+			if event.is_action_pressed("ability_%d" % (i + 1)):
+				_select_ability_index(i)
+				break
+
+
+## Gamepad: step through the acting unit's abilities (D-pad), then press A on a target.
+func _cycle_ability(dir: int) -> void:
+	var u := acting_unit()
+	if u == null or u.abilities.is_empty():
+		return
+	var i := u.abilities.find(selected_ability)
+	i = wrapi(i + dir, -1, u.abilities.size())
+	if i == -1:
+		selected_ability = ""
+		hud.post("No ability selected.")
+	else:
+		selected_ability = u.abilities[i]
+		hud.post("Selected: %s" % ItemRules.ability_name(selected_ability))
+
+
+func _explore_click() -> void:
+	var lead := leader()
+	if busy:
+		return
+	if selected_ability != "":
+		_explore_ability(lead)
+		return
+	var picked = _pick_object()
+	if picked is Unit and picked.faction == "neutral" and picked.dialogue_id != "":
+		_pending_talk = picked
+		if MoveRules.flat_dist(lead.global_position, picked.global_position) > TALK_RANGE:
+			lead.follow_path(nav_path(lead.global_position, picked.global_position))
+		return
+	if picked is Unit and picked.faction == "enemy":
+		hud.post("%s attacks!" % lead.display_name)
+		start_combat()
+		return
+	if picked is Interactable and (picked.is_container() or picked.is_door() or picked.is_trap()):
+		_pending_talk = null
+		_pending_open = picked
+		if MoveRules.flat_dist(lead.global_position, picked.global_position) > LOOT_RANGE:
+			lead.follow_path(nav_path(lead.global_position, picked.global_position))
+		return
+	_pending_talk = null
+	_pending_open = null
+	var hit := _ray_ground()
+	if not hit.is_empty():
+		lead.follow_path(nav_path(lead.global_position, hit["position"]))
+
+
+func _combat_click() -> void:
+	var u := combat.current
+	if busy or u == null or combat.is_ai_controlled(u):
+		return
+	var obj = _pick_object()
+	if selected_ability == "" and obj is Interactable and obj.is_door() and not obj.open \
+			and MoveRules.flat_dist(u.global_position, obj.global_position) <= LOOT_RANGE:
+		if obj.is_locked():
+			hud.post("Locked. No time to pick it mid-fight.")
+		elif u.has_action:
+			u.has_action = false
+			obj.open_door(self)
+		return
+	if selected_ability != "":
+		_use_selected_ability(u)
+		return
+	var hit := _ray_ground()
+	if hit.is_empty():
+		return
+	var plan := combat.plan_move(u, hit["position"])
+	if plan["points"].size() < 2:
+		return
+	busy = true
+	path_preview.clear()
+	await combat.execute_move(u, plan)
+	busy = false
+	_maybe_auto_end(u)
+
+
+## Shared by combat and exploration. Returns the target (Unit / Interactable / Vector3)
+## or null after posting why it's invalid.
+func _resolve_ability_target(u: Unit, ab: Dictionary):
+	if float(ab.get("range", 1.5)) == 0.0:
+		return u   # self / centered on self
+	var target = _pick_object()
+	if target == null and ab.get("can_target_ground", false):
+		var hit := _ray_ground()
+		if not hit.is_empty():
+			target = hit["position"]
+	if target == null:
+		hud.post("No target.")
+		return null
+	if target is Unit:
+		if ab.get("type") in ["heal", "buff"] and target.faction != "party":
+			hud.post("That targets allies.")
+			return null
+		if ab.get("type") == "attack" and target.faction == "party":
+			hud.post("Can't attack allies.")
+			return null
+	if not combat.in_range_and_los(u.global_position, ab, combat.aim(target)):
+		hud.post("Out of range or no line of sight.")
+		return null
+	return target
+
+
+func _use_selected_ability(u: Unit) -> void:
+	if not u.can_use(selected_ability):
+		hud.post("Can't use that now (no action / bonus action / uses left).")
+		return
+	var ab: Dictionary = GameState.abilities_db.get(selected_ability, {})
+	var target = _resolve_ability_target(u, ab)
+	if target == null:
+		return
+	busy = true
+	path_preview.clear()
+	var ab_id := selected_ability
+	selected_ability = ""
+	await combat.perform_ability(u, ab_id, target)
+	busy = false
+	_maybe_auto_end(u)
+
+
+## Using an ability while exploring. Attacking a unit, or hurting anyone with an
+## environment trick (shoot the chandelier, ignite oil), turns the victims and their
+## group hostile and starts combat; anyone hit first is surprised and loses turn 1.
+func _explore_ability(u: Unit) -> void:
+	var ab_id := selected_ability
+	var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+	var target = _resolve_ability_target(u, ab)
+	if target == null:
+		return
+	selected_ability = ""
+	await explore_ability_on(u, ab_id, target)
+
+
+func explore_ability_on(u: Unit, ab_id: String, target) -> void:
+	for p in party:
+		p.stop()
+	var hp_before := {}
+	for e in room.get_units():
+		hp_before[e] = e.hp
+	busy = true
+	path_preview.clear()
+	if target is Unit and target.faction != "party":
+		hud.post("%s strikes first!" % u.display_name)
+	await combat.perform_ability(u, ab_id, target)
+	busy = false
+
+	var provoked: Array = []
+	var ambush := sneaking   # attacking from hiding: everyone is caught off guard
+	for e in hp_before:
+		if is_instance_valid(e) and (e == target or e.hp < hp_before[e]):
+			provoked.append(e)
+	if provoked.is_empty():
+		return
+	for e in provoked:
+		_turn_hostile(e)
+	if ambush:
+		provoked = room.get_units().filter(func(e): return e.faction == "enemy")
+		hud.post("Ambush! The enemy is surprised.")
+		set_sneaking(false)
+	if room.get_units().any(func(e): return e.faction == "enemy"):
+		start_combat(provoked)
+
+
+func _turn_hostile(e: Unit) -> void:
+	e.faction = "enemy"
+	if e.hostile_flag != "":
+		GameState.set_flag(e.hostile_flag)
+	if e.group_tag != "":
+		room.make_group_hostile(e.group_tag)
+
+
+func _maybe_auto_end(u: Unit) -> void:
+	if combat.active and combat.current == u and u.movement_left < MoveRules.STEP \
+			and not u.abilities.any(func(a): return u.can_use(a) and GameState.abilities_db.get(a, {}).get("cost", "action") != "free"):
+		combat.end_turn()
+
+
+func _player_end_turn() -> void:
+	if mode == Mode.COMBAT and combat.active and not busy and not combat.is_ai_controlled(combat.current):
+		combat.end_turn()
+
+
+## The unit whose action bar is showing: current turn in combat, leader while exploring.
+func acting_unit() -> Unit:
+	if mode == Mode.COMBAT:
+		return combat.current if combat.current and not combat.is_ai_controlled(combat.current) else null
+	if mode == Mode.EXPLORE:
+		return leader()
+	return null
+
+
+func select_ability(ab_id: String) -> void:
+	var u := acting_unit()
+	if u == null or (mode == Mode.COMBAT and not u.can_use(ab_id)):
+		return
+	selected_ability = "" if selected_ability == ab_id else ab_id
+	# self-targeted abilities fire immediately
+	if selected_ability != "" and float(GameState.abilities_db.get(ab_id, {}).get("range", 1.5)) == 0.0 \
+			and GameState.abilities_db.get(ab_id, {}).get("type") in ["self", "heal", "attack"]:
+		if mode == Mode.COMBAT:
+			_use_selected_ability(u)
+		else:
+			_explore_ability(u)
+
+
+func _select_ability_index(i: int) -> void:
+	var u := acting_unit()
+	if u and i < u.abilities.size():
+		select_ability(u.abilities[i])
+
+
+func _cancel_ability() -> void:
+	selected_ability = ""
+
+
+func _cycle_leader() -> void:
+	if mode != Mode.EXPLORE:
+		return
+	for i in party.size():
+		leader_index = (leader_index + 1) % party.size()
+		if party[leader_index].alive:
+			break
+	camera_rig.target = leader()
+	_update_highlights()
+
+
+func _ensure_leader_alive() -> void:
+	if leader() and leader().alive:
+		return
+	for i in party.size():
+		if party[i].alive:
+			leader_index = i
+			return
+
+
+func _update_highlights() -> void:
+	for u in all_units():
+		u.set_highlight("leader" if u == leader() and mode != Mode.COMBAT else "")
+
+
+# --- Combat hover preview ------------------------------------------------------------------
+
+func _combat_hover() -> void:
+	var u := combat.current
+	if not combat.active or u == null or busy or combat.is_ai_controlled(u):
+		return
+	if selected_ability != "":
+		_ability_hover(u)
+		return
+	var hit := _ray_ground()
+	if hit.is_empty():
+		path_preview.clear()
+		return
+	var plan := combat.plan_move(u, hit["position"])
+	path_preview.draw_plan(plan)
+	var warn := " (!) crosses %s" % ", ".join(plan["hazards"].map(func(s): return s.type)) if not plan["hazards"].is_empty() else ""
+	for w in combat.plan_info(u, plan)["warnings"]:
+		warn += " (!) " + w
+	hud.set_hover("Move cost %.1fm / %.1fm left%s" % [plan["cost"], u.movement_left, warn])
+
+
+func _explore_hover() -> void:
+	if busy:
+		return
+	if selected_ability != "":
+		_ability_hover(leader())
+	else:
+		path_preview.clear()
+		hud.set_hover("")
+
+
+func _ability_hover(u: Unit) -> void:
+	var ab: Dictionary = GameState.abilities_db.get(selected_ability, {})
+	var rings := [[u.global_position, float(ab.get("range", 1.5)), Color("#ffd23f")]]
+	var t = _pick_object()
+	if t is Unit and ab.get("type") == "attack":
+		var mods := combat.attack_mods(u, ab, t)
+		hud.set_hover("%s -> %s: %d%% to hit%s%s" % [ab.get("name"), t.display_name,
+			roundi(combat.hit_chance(u, ab, t) * 100), "" if mods["notes"].is_empty() else " (" + ", ".join(mods["notes"]) + ")",
+			"" if in_combat() else " (starts combat)"])
+	elif t is Interactable:
+		rings.append([t.global_position, t.radius(), Color("#ff6a3f")])
+		hud.set_hover("%s: hits everything in the ring" % t.advertise().get("label", ""))
+	else:
+		hud.set_hover(str(ab.get("name", "")))
+	path_preview.draw_rings(rings)
+
+
+# --- Picking -----------------------------------------------------------------------------
+
+func _sv_mouse() -> Vector2:
+	# Root viewport (640x480) -> low-res subviewport coordinates
+	var root_size := get_viewport().get_visible_rect().size
+	return get_viewport().get_mouse_position() * Vector2(subviewport.size) / root_size
+
+
+func _ray_ground() -> Dictionary:
+	var cam := camera_rig.camera
+	var mp := _sv_mouse()
+	var from := cam.project_ray_origin(mp)
+	var to := from + cam.project_ray_normal(mp) * 300.0
+	return world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to))
+
+
+## Screen-space pick of units and interactables (sprites have no colliders).
+func _pick_object():
+	var cam := camera_rig.camera
+	var mp := _sv_mouse()
+	var best = null
+	var best_d := 10.0   # pixels in the 320x240 view
+	for u in all_units():
+		if not u.alive:
+			continue
+		var d := cam.unproject_position(u.global_position + Vector3(0, 0.75, 0)).distance_to(mp)
+		if d < best_d:
+			best_d = d
+			best = u
+	for it in room.get_interactables():
+		if it.is_trap() and not it.detected:
+			continue
+		var d := cam.unproject_position(it.target_point()).distance_to(mp)
+		if d < best_d:
+			best_d = d
+			best = it
+	return best
+
+
+func _screenshot(path: String) -> void:
+	get_viewport().get_texture().get_image().save_png(path)
+	hud.post("Screenshot: " + ProjectSettings.globalize_path(path))
+
+
+# --- Save / load ---------------------------------------------------------------------------
+
+func _save(slot := "quick") -> void:
+	if mode != Mode.EXPLORE:
+		hud.post("Can only save while exploring.")
+		return
+	GameState.save_game(party, slot)
+	hud.post("Saved (%s)." % slot)
+
+
+func load_saved_game(slot := "quick") -> void:
+	if slot == "":
+		slot = GameState.latest_slot()
+	if not GameState.load_game(slot):
+		hud.post("No save found.")
+		return
+	combat.abort()
+	selected_ability = ""
+	busy = false
+	for u in party:
+		for saved in GameState.party_saved:
+			if saved["id"] != u.unit_id:
+				continue
+			for eq_slot in saved.get("equipment", {}):
+				u.equipment[eq_slot] = str(saved["equipment"][eq_slot])
+			u.from_save(saved.get("progress", {}))
+			u.statuses = []
+			for st in saved.get("statuses", []):
+				u.statuses.append({"id": str(st["id"]), "rounds": int(st["rounds"])})
+			u.recalc_stats()
+			if int(saved["hp"]) > 0:
+				u.revive(int(saved["hp"]))
+			else:
+				u.take_damage(u.hp)
+	hud.post("Loaded.")
+	await load_room(GameState.current_room, "start", GameState.party_saved)
+
+
+# --- Smoke test (headless: godot --headless -- --smoke) --------------------------------------
+
+func _run_smoke_test() -> void:
+	Engine.time_scale = 6.0
+	# --- items / equipment / statuses / menu
+	var fighter: Unit = party[0]
+	var wizard: Unit = party[2]
+	var cleric: Unit = party[3]
+	hud.post("[smoke] fighter AC %d speed %.0f abilities %s (expect AC 16, speed 8, has throw_firebomb)" % [fighter.ac, fighter.speed, fighter.abilities])
+	wizard.equip("ring_of_regen")
+	cleric.equip("ember_amulet")
+	hud.post("[smoke] wizard statuses %s, cleric resists %s" % [wizard.all_status_ids(), cleric.resists])
+	var burn := cleric.take_damage(8, "fire")
+	hud.post("[smoke] cleric took %d from 8 fire (expect 4)" % burn)
+	fighter.take_damage(6)
+	hud.post("[smoke] " + ItemRules.use_consumable("healing_potion", fighter))
+	hud.post("[smoke] " + ItemRules.use_consumable("elixir_of_haste", fighter) + " (none left -> empty)")
+	cleric.add_status("burning", 1)
+	hud.post("[smoke] tick: %s" % [cleric.tick_statuses()])
+	pause_menu.open(PauseMenu.TAB_PARTY)
+	for t in 3:
+		pause_menu._tabs.current_tab = t
+		await get_tree().process_frame
+	pause_menu._sel_item = "healing_potion"
+	pause_menu.refresh()
+	pause_menu.close()
+	hud.post("[smoke] menu opened/closed; paused=%s" % get_tree().paused)
+	hud.post("[smoke] room_a: wizard opens with Fire Bolt from exploration (surprise)")
+	var wiz: Unit = party[2]
+	var bandit: Unit = room.get_units()[0]
+	wiz.global_position = _snap_to_nav(bandit.global_position + Vector3(-6, 0, 0))
+	await explore_ability_on(wiz, "fire_bolt", bandit)
+	hud.post("[smoke] mode after opener=%s" % Mode.keys()[mode])
+	if mode != Mode.COMBAT:
+		start_combat()
+	while combat.active:
+		await get_tree().process_frame
+	hud.post("[smoke] room_a combat over, mode=%s" % Mode.keys()[mode])
+	# --- containers, drops, shop, camp
+	var gold0 := GameState.gold
+	for it in room.get_interactables():
+		if it.is_container():
+			it.open_container(self)
+	hud.post("[smoke] looted chest+bags: gold %d -> %d, bags left %d" % [gold0, GameState.gold, GameState.room("room_a")["drops"].size()])
+	var merchant: Unit = room.get_units().filter(func(u): return u.unit_id == "merchant")[0]
+	_talk(merchant)
+	await get_tree().process_frame
+	Dialogue.debug_choose(0)   # [Trade]
+	await get_tree().process_frame
+	Dialogue.debug_choose(0)   # [Continue] -> open_shop
+	await get_tree().process_frame
+	hud.post("[smoke] shop open=%s paused=%s" % [shop_menu.visible, get_tree().paused])
+	var pot0 := GameState.count("healing_potion")
+	var r1 := shop_menu.buy("healing_potion")
+	var r2 := shop_menu.sell("boots_of_speed")
+	var r3 := shop_menu.buy("ember_amulet")   # 90g: may fail for gold
+	shop_menu.refresh()
+	hud.post("[smoke] buy='%s' sell='%s' buy2='%s' potions %d->%d gold=%d" % [r1, r2, r3, pot0, GameState.count("healing_potion"), GameState.gold])
+	shop_menu.close()
+	await get_tree().process_frame
+	party[0].take_damage(5)
+	drop_item("antidote")
+	hud.post("[smoke] dropped antidote; bags=%d" % GameState.room("room_a")["drops"].size())
+	start_camp()
+	await get_tree().process_frame
+	while mode == Mode.BUSY:
+		if Dialogue.active:
+			Dialogue.debug_choose(0)
+		await get_tree().process_frame
+	hud.post("[smoke] camp done: fighter hp %d/%d, camps=%s, flags=%s" % [party[0].hp, party[0].max_hp, GameState.get_flag("camps_made"), GameState.flags.keys()])
+	for u in party:
+		if not u.alive:
+			u.revive(5)
+	await load_room("room_b", "from_a")
+	hud.post("[smoke] room_b loaded; units=%d interactables=%d surfaces=%d" % [room.get_units().size(), room.get_interactables().size(), room.get_surfaces().size()])
+	# --- rules: conditions, levelling
+	GameState.set_flag("approval_wizard", 4)
+	hud.post("[smoke] eval: %s %s %s %s" % [Rules.eval("approval_wizard > 3 and not bandits_paid"), Rules.eval("!room_a_cleared"),
+		Rules.eval("gold >= 1 or nonexistent"), Rules.eval("(camps_made == 1) and party_level == 1")])
+	GameState.add_xp(2700)
+	for u in party:
+		while u.can_level_up():
+			var p: Dictionary = u.next_level_preview()
+			var choice: String = p["choose"][0]["id"] if not p["choose"].is_empty() else ""
+			u.level_up(choice, "con" if p["asi"] else "")
+		u.long_rest()
+	for u in party:
+		hud.post("[smoke] %s L%d HP %d AC %d prof +%d abil %s choices %s CON %d" % [u.display_name, u.level, u.max_hp, u.ac, u.proficiency(), u.abilities, u.choices, u.scores["con"]])
+	# walk the party under the chandelier, then talk: try the duel challenge (intimidation check)
+	var spots := [Vector3(1.5, 0, 0.6), Vector3(1.0, 0, -0.6), Vector3(2.2, 0, -0.4), Vector3(0.6, 0, 0.4)]
+	for i in party.size():
+		party[i].global_position = _snap_to_nav(spots[i])
+	var npc: Unit = room.get_units().filter(func(u): return u.dialogue_id != "")[0]
+	_talk(npc)
+	await get_tree().process_frame
+	Dialogue.debug_choose(2)   # [Intimidation DC 12] challenge to a duel
+	var guard := 0
+	while Dialogue.active and guard < 600:
+		await get_tree().create_timer(0.05).timeout
+		Dialogue.debug_choose(0)
+		guard += 1
+	hud.post("[smoke] check: %s  duel=%s mode=%s" % [Dialogue.last_check, GameState.get_flag("lt_duel_accepted"), Mode.keys()[mode]])
+	await get_tree().process_frame
+	if combat.active:
+		# --- shove (both modes) on an archer, then force the duel clash
+		var shove_m = Rules.modules.get("shove")
+		var archer: Unit = room.get_units().filter(func(u): return u.unit_id == "bandit_archer")[0]
+		var f: Unit = party[0]
+		for m in ["bg3", "5e"]:
+			shove_m.set_mode(m)
+			f.recalc_stats()
+			f.global_position = _snap_to_nav(archer.global_position + Vector3(-1.0, 0, 0))
+			var before := archer.global_position
+			f.has_action = true
+			f.has_bonus = true
+			await combat.perform_ability(f, "shove", archer)
+			hud.post("[smoke] shove %s: cost=%s moved %.2f m, action=%s bonus=%s" % [m, GameState.abilities_db["shove"]["cost"],
+				before.distance_to(archer.global_position), f.has_action, f.has_bonus])
+		shove_m.set_mode("bg3")
+		GameState.set_flag("lt_duel_accepted")
+		var lt_list: Array = room.get_units().filter(func(u): return u.unit_id == "bandit_lieutenant")
+		if not lt_list.is_empty() and combat.active:
+			f.global_position = _snap_to_nav(lt_list[0].global_position + Vector3(-1.2, 0, 0))
+			await Rules.emit("after_move", {"unit": f, "combat": combat})
+			hud.post("[smoke] clash done=%s beaten=%s won_by_lt=%s combat_active=%s" % [GameState.get_flag("lt_clash_done"),
+				GameState.get_flag("lt_beaten_in_duel"), GameState.get_flag("lt_won_duel"), combat.active])
+	while combat.active:
+		await get_tree().process_frame
+	hud.post("[smoke] room_b combat over. chandelier used=%s" % GameState.is_used("room_b", "room_b_Chandelier"))
+	if mode == Mode.EXPLORE:
+		GameState.save_game(party)
+		await load_saved_game()
+		hud.post("[smoke] save/load: flags=%s inventory=%s wizard eq=%s" % [GameState.flags, GameState.inventory, party[2].equipment])
+	await _smoke_phase1()
+	game_over.show_screen()
+	await get_tree().process_frame
+	hud.post("[smoke] game over shown=%s" % game_over.visible)
+	game_over.hide_screen()
+	hud.post("[smoke] DONE")
+	get_tree().quit()
+
+
+## Phase 1 gate: every system checked directly. Lines read "[P1] <system>: PASS/FAIL ...".
+func _smoke_phase1() -> void:
+	var ok := func(name: String, cond: bool, detail := "") -> void:
+		hud.post("[P1] %s: %s %s" % [name, "PASS" if cond else "FAIL", detail])
+	combat.abort()
+	for u in party:
+		u.long_rest()
+	# data validator (clean, then catches an injected error)
+	var probs := DataValidator.validate()
+	GameState.classes_db["fighter"]["levels"]["1"]["abilities"].append("no_such_ability")
+	var caught := DataValidator.validate().size()
+	GameState.classes_db["fighter"]["levels"]["1"]["abilities"].erase("no_such_ability")
+	ok.call("validator", probs.is_empty() and caught == 1, "clean=%d injected=%d" % [probs.size(), caught])
+	# audio
+	Audio.sfx("hit")
+	Audio.music("combat")
+	ok.call("audio", Audio._streams.size() >= 15, "%d synth sounds" % Audio._streams.size())
+	# controls
+	var ev := InputEventKey.new()
+	ev.physical_keycode = KEY_Q
+	var q_rot := ev.is_action("rotate_left")
+	Controls.rebind("rotate_left", KEY_R)
+	var r_rot := ev.is_action("rotate_left")
+	Controls.rebind("rotate_left", KEY_Q)
+	ok.call("controls", q_rot and not r_rot and InputMap.has_action("cursor_left"), "Q=%s after-rebind=%s" % [q_rot, r_rot])
+	# settings
+	Settings.set_value("text_speed", 0.0)
+	Settings.set_value("wobble", false)
+	var wob: float = Placeholder._material_cache.values()[0].get_shader_parameter("snap_resolution")
+	Settings.set_value("wobble", true)
+	ok.call("settings", FileAccess.file_exists(Settings.PATH) and wob > 1000.0, "wobble off -> snap %.0f" % wob)
+	# save slots
+	GameState.save_game(party, "1")
+	var listed := GameState.list_saves().any(func(x): return x["slot"] == "1")
+	var loaded := GameState.load_game("1")
+	ok.call("save slots", listed and loaded and GameState.has_save("1"), "latest=%s" % GameState.latest_slot())
+
+	# --- the Watchpost: cutscene, quest, door, key, trap, stealth, height, cover
+	await load_room("room_c", "from_b")
+	var guard := 0
+	while (not GameState.get_flag("seen_watchpost_intro") or busy or Dialogue.active) and guard < 400:
+		if Dialogue.active:
+			Dialogue.debug_choose(0)
+		await get_tree().create_timer(0.05).timeout
+		guard += 1
+	ok.call("cutscene", GameState.get_flag("seen_watchpost_intro") and mode == Mode.EXPLORE, "")
+	ok.call("quest start", GameState.quest_stage("watchpost") == 1, "stage %d" % GameState.quest_stage("watchpost"))
+	var door: Interactable = room.get_doors()[0]
+	var blocked := nav_path(Vector3(3, 0, -5), Vector3(3, 0, 2))
+	var stops_short: bool = blocked[blocked.size() - 1].z < -3.3
+	_door_interact(door)
+	var menu_up := Dialogue.active
+	if Dialogue.active:
+		Dialogue.debug_choose(2)   # leave it
+	await get_tree().process_frame
+	ok.call("locked door", stops_short and menu_up and not door.open, "path ends z=%.1f, lock menu=%s" % [blocked[blocked.size() - 1].z, menu_up])
+	GameState.add_item("watch_key")
+	_door_interact(door)
+	var opened := nav_path(Vector3(3, 0, -5), Vector3(3, 0, 2))
+	ok.call("key + door", door.open and GameState.get_flag("watch_door_open") and GameState.quest_stage("watchpost") == 2
+		and opened[opened.size() - 1].z > 1.0, "quest stage %d" % GameState.quest_stage("watchpost"))
+	var traps: Array = room.get_traps()
+	var spike: Interactable = traps.filter(func(t): return t.kind == "spike_trap")[0]
+	var rune: Interactable = traps.filter(func(t): return t.kind == "fire_rune")[0]
+	rune.detected = true
+	rune.disarm(self)
+	var hp0: int = party[3].hp
+	party[3].global_position = spike.global_position
+	room.check_traps(party[3], self)
+	ok.call("traps", spike.used and rune.used, "spike hit cleric %d -> %d; rune disarmed" % [hp0, party[3].hp])
+	# stealth: sentry2 looks at the entrance; someone in its cone vs. behind it
+	var st = Rules.modules["stealth"]
+	var sentry: Unit = room.get_units().filter(func(u): return u.unit_id == "bandit")[0]
+	var probe: Unit = party[1]
+	probe.global_position = sentry.global_position + sentry.facing * 3.0
+	var seen_front: bool = st.in_view(sentry, probe)
+	probe.global_position = sentry.global_position - sentry.facing * 3.0
+	var seen_back: bool = st.in_view(sentry, probe)
+	set_sneaking(true)
+	Rules.emit_sync("explore_tick", {"main": self})
+	ok.call("stealth", seen_front and not seen_back and st._cones.size() >= 2, "front=%s back=%s cones=%d" % [seen_front, seen_back, st._cones.size()])
+	set_sneaking(false)
+	for i in party.size():
+		party[i].global_position = _snap_to_nav(Vector3(1 + i * 0.6, 0, -1.5))
+		party[i].snap_to_ground()
+	# height + cover + reactions + spell slots, in a real fight
+	start_combat()
+	await get_tree().process_frame
+	combat.abort()   # take manual control for the checks
+	var archer: Unit = room.get_units().filter(func(u): return u.unit_id == "bandit_archer")[0]
+	var bow: Dictionary = GameState.abilities_db["bow"]
+	var hg: Dictionary = combat.attack_mods(archer, bow, party[0])
+	ok.call("high ground", archer.global_position.y > 1.0 and "high ground +2" in hg["notes"], "archer y=%.2f notes=%s" % [archer.global_position.y, hg["notes"]])
+	party[1].global_position = Vector3(1, 0, -2.2)
+	party[0].global_position = Vector3(1, 0, 1.1)
+	var cov: Dictionary = combat.attack_mods(party[1], bow, party[0])
+	ok.call("cover", cov["ac"] >= 2, "notes=%s" % [cov["notes"]])
+	combat.active = true
+	combat.order = party.duplicate() + room.get_units().filter(func(u): return u.faction == "enemy")
+	sentry.global_position = party[0].global_position + Vector3(1.0, 0, 0)
+	sentry.has_reaction = true
+	party[0].movement_left = 9.0
+	var plan: Dictionary = combat.plan_move(party[0], party[0].global_position + Vector3(-4, 0, 0))
+	var warns: Array = combat.plan_info(party[0], plan)["warnings"]
+	await combat.execute_move(party[0], plan)
+	ok.call("reactions", not sentry.has_reaction and not warns.is_empty(), "warning=%s" % [warns])
+	var wiz: Unit = party[2]
+	var used0: int = wiz.slots_used[0]
+	wiz.has_action = true
+	await combat.perform_ability(wiz, "magic_missile", sentry if sentry.alive else archer)
+	var used1: int = wiz.slots_used[0]
+	wiz.long_rest()
+	ok.call("spell slots", used1 == used0 + 1 and wiz.slots_used[0] == 0, "L1 used %d -> %d -> rest %d (%s)" % [used0, used1, wiz.slots_used[0], wiz.slots_text()])
+	combat.abort()
+	# finish the room with AI on both sides -> quest complete, approval line
+	GameState.add_flag("approval_cleric", 2)
+	for u in party:
+		u.long_rest()
+	mode = Mode.EXPLORE
+	start_combat()
+	guard = 0
+	while combat.active and guard < 4000:
+		await get_tree().process_frame
+		guard += 1
+	ok.call("quest complete", GameState.quest_stage("watchpost") == 99 or not party.any(func(u): return u.alive),
+		"stage %d (party %s)" % [GameState.quest_stage("watchpost"), "won" if GameState.get_flag("room_c_cleared") else "lost"])
+	pause_menu.open(PauseMenu.TAB_JOURNAL)
+	await get_tree().process_frame
+	ok.call("journal", "Watchpost" in pause_menu._journal.text and "Cleric" in pause_menu._journal.text, "")
+	pause_menu.close()
+

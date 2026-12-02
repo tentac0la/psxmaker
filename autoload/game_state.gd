@@ -1,0 +1,325 @@
+extends Node
+
+signal inventory_changed
+signal xp_changed
+signal approval_changed(who: String, delta: int)
+signal quest_changed(quest_id: String, stage: int)
+## Global game state: flags, data tables, per-room persistence, save/load.
+## Everything that must survive a room change or a save lives here.
+
+const SAVE_DIR := "user://saves/"
+const LEGACY_SAVE := "user://save.json"
+const SAVE_VERSION := 2
+const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
+
+var playtime := 0.0          # seconds, saved
+var pending_load := ""       # set by the title screen: main loads this slot on start
+
+var flags: Dictionary = {}
+var current_room: String = "room_a"
+var room_state: Dictionary = {}   # room_id -> {"dead": [uid...], "used": [uid...]}
+var party_saved: Array = []       # filled by load_game(): [{id, hp, pos:[x, z]}]
+
+var units_db: Dictionary = {}
+var abilities_db: Dictionary = {}
+var surfaces_db: Dictionary = {}
+var interactables_db: Dictionary = {}
+var items_db: Dictionary = {}
+var statuses_db: Dictionary = {}
+
+var inventory: Dictionary = {}    # item id -> quantity (shared by the party)
+var gold := 0                     # "gold" also works as an item id in loot/contents
+var shops_db: Dictionary = {}
+var sprites_db: Dictionary = {}
+var classes_db: Dictionary = {}
+var quests_db: Dictionary = {}
+var _quest_guard := false
+var party_xp := 0                 # shared by the whole party (BG3-style)
+var party_ref: Array = []         # live party units (set by main) for party_level()
+var shop_stock: Dictionary = {}   # shop id -> {item: qty}; created on first visit
+
+
+func _ready() -> void:
+	units_db = load_json("res://data/units.json")
+	abilities_db = load_json("res://data/abilities.json")
+	surfaces_db = load_json("res://data/surfaces.json")
+	interactables_db = load_json("res://data/interactables.json")
+	items_db = load_json("res://data/items.json")
+	statuses_db = load_json("res://data/statuses.json")
+	shops_db = load_json("res://data/shops.json")
+	sprites_db = load_json("res://data/sprites.json")
+	classes_db = load_json("res://data/classes.json")
+	quests_db = load_json("res://data/quests.json")
+	reset()
+
+
+## New game: clear flags/rooms and load the starting inventory.
+func reset() -> void:
+	flags = {}
+	current_room = "room_a"
+	room_state = {}
+	party_saved = []
+	var start := load_json("res://data/start.json")
+	inventory = start.get("inventory", {}).duplicate()
+	playtime = 0.0
+	for k in inventory:
+		inventory[k] = int(inventory[k])
+	gold = int(start.get("gold", 0))
+	shop_stock = {}
+	party_xp = 0
+
+
+# --- Inventory ---------------------------------------------------------------
+
+func item(id: String) -> Dictionary:
+	return items_db.get(id, {})
+
+
+func count(id: String) -> int:
+	if id == "gold":
+		return gold
+	return int(inventory.get(id, 0))
+
+
+func item_name(id: String) -> String:
+	return "Gold" if id == "gold" else str(item(id).get("name", id))
+
+
+func add_item(id: String, qty := 1) -> void:
+	if id == "gold":
+		gold += qty
+		inventory_changed.emit()
+		return
+	if not items_db.has(id):
+		push_warning("Unknown item: " + id)
+		return
+	inventory[id] = count(id) + qty
+	inventory_changed.emit()
+
+
+func remove_item(id: String, qty := 1) -> bool:
+	if count(id) < qty:
+		return false
+	if id == "gold":
+		gold -= qty
+		inventory_changed.emit()
+		return true
+	inventory[id] = count(id) - qty
+	if inventory[id] <= 0:
+		inventory.erase(id)
+	inventory_changed.emit()
+	return true
+
+
+func load_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		push_error("Missing data file: " + path)
+		return {}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary:
+		return parsed
+	push_error("Bad JSON in " + path)
+	return {}
+
+
+# --- Flags -------------------------------------------------------------------
+
+func get_flag(flag_name: String, default_value = false):
+	return flags.get(flag_name, default_value)
+
+
+func set_flag(flag_name: String, value = true) -> void:
+	var old = flags.get(flag_name, null)
+	flags[flag_name] = value
+	Rules.flag_changed.emit(flag_name, value)
+	for qid in quests_db:
+		if qid.begins_with("_"):
+			continue
+		if quests_db[qid].get("flag", "") == flag_name and old != value and typeof(value) in [TYPE_INT, TYPE_FLOAT]:
+			quest_changed.emit(qid, int(value))
+	_auto_quests()
+
+
+## Quest stage rules from quests.json ("auto"), re-checked after every flag change.
+func _auto_quests() -> void:
+	if _quest_guard:
+		return
+	_quest_guard = true
+	for qid in quests_db:
+		if qid.begins_with("_"):
+			continue
+		var q: Dictionary = quests_db[qid]
+		var f := str(q.get("flag", ""))
+		for rule in q.get("auto", []):
+			var cur := int(flags.get(f, 0))
+			var st := int(rule.get("stage", 0))
+			if cur == 99 or cur == -1:
+				break
+			if (st > cur or st == -1) and Rules.eval(str(rule.get("when", "false"))):
+				set_flag(f, st)
+	_quest_guard = false
+
+
+func quest_stage(qid: String) -> int:
+	return int(flags.get(str(quests_db.get(qid, {}).get("flag", "")), 0))
+
+
+## Adds to a numeric flag (approval, counters...).
+func add_flag(flag_name: String, amount := 1) -> void:
+	set_flag(flag_name, int(flags.get(flag_name, 0)) + amount)
+	if flag_name.begins_with("approval_"):
+		approval_changed.emit(flag_name.substr(9), amount)
+
+
+## Full condition language, see Rules.eval: "a and not b", "gold >= 50", "approval_wizard > 3".
+func check(condition: String) -> bool:
+	return Rules.eval(condition)
+
+
+func add_xp(amount: int) -> void:
+	if amount <= 0:
+		return
+	party_xp += amount
+	xp_changed.emit()
+
+
+func party_level() -> int:
+	var best := 1
+	for u in party_ref:
+		best = max(best, u.level)
+	return best
+
+
+# --- Room persistence ----------------------------------------------------------
+
+func room(id: String) -> Dictionary:
+	if not room_state.has(id):
+		room_state[id] = {"dead": [], "used": [], "drops": []}
+	if not room_state[id].has("drops"):
+		room_state[id]["drops"] = []   # [{uid, pos:[x,z], contents:{item: qty}}]
+	return room_state[id]
+
+
+# --- Shops ---------------------------------------------------------------------
+
+func shop_stock_for(shop_id: String) -> Dictionary:
+	if not shop_stock.has(shop_id):
+		var stock: Dictionary = shops_db.get(shop_id, {}).get("stock", {})
+		shop_stock[shop_id] = {}
+		for k in stock:
+			shop_stock[shop_id][k] = int(stock[k])
+	return shop_stock[shop_id]
+
+
+func mark_dead(room_id: String, uid: String) -> void:
+	var r := room(room_id)
+	if uid not in r["dead"]:
+		r["dead"].append(uid)
+
+
+func mark_used(room_id: String, uid: String) -> void:
+	var r := room(room_id)
+	if uid not in r["used"]:
+		r["used"].append(uid)
+
+
+func is_dead(room_id: String, uid: String) -> bool:
+	return uid in room(room_id)["dead"]
+
+
+func is_used(room_id: String, uid: String) -> bool:
+	return uid in room(room_id)["used"]
+
+
+# --- Save / load ---------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	playtime += delta
+
+
+func slot_path(slot: String) -> String:
+	return SAVE_DIR + slot + ".json"
+
+
+## Writes a save. slot: "1".."6", "auto", "quick". Keeps the previous file as .bak.
+func save_game(party: Array, slot := "quick") -> void:
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	var path := slot_path(slot)
+	if FileAccess.file_exists(path):
+		DirAccess.copy_absolute(path, path + ".bak")
+	var p: Array = []
+	for u in party:
+		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
+			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
+	var data := {"version": SAVE_VERSION, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
+		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
+			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+
+
+func load_game(slot := "quick") -> bool:
+	var path := slot_path(slot) if slot != "legacy" else LEGACY_SAVE
+	if not FileAccess.file_exists(path):
+		return false
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not d is Dictionary:
+		return false
+	d = migrate(d)
+	playtime = float(d.get("meta", {}).get("playtime", 0))
+	flags = d.get("flags", {})
+	current_room = d.get("room", "room_a")
+	room_state = d.get("room_state", {})
+	party_saved = d.get("party", [])
+	inventory = {}
+	for k in d.get("inventory", {}):
+		inventory[k] = int(d["inventory"][k])
+	gold = int(d.get("gold", 0))
+	party_xp = int(d.get("party_xp", 0))
+	shop_stock = {}
+	var ss: Dictionary = d.get("shop_stock", {})
+	for sid in ss:
+		shop_stock[sid] = {}
+		for k in ss[sid]:
+			shop_stock[sid][k] = int(ss[sid][k])
+	inventory_changed.emit()
+	return true
+
+
+## Upgrade older save formats. Add a step whenever you change what a save holds.
+func migrate(d: Dictionary) -> Dictionary:
+	var v := int(d.get("version", 1))
+	if v < 2:
+		# v1 (single save.json): no meta/version; party progress defaults are fine
+		d["meta"] = d.get("meta", {"time": "", "unix": 0, "room": d.get("room", ""), "level": 1, "playtime": 0})
+		v = 2
+	d["version"] = v
+	return d
+
+
+## [{slot, meta}] for every existing save, newest first.
+func list_saves() -> Array:
+	var out: Array = []
+	for slot in SLOTS + ["auto", "quick"]:
+		var path := slot_path(slot)
+		if FileAccess.file_exists(path):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if d is Dictionary:
+				out.append({"slot": slot, "meta": migrate(d).get("meta", {})})
+	if FileAccess.file_exists(LEGACY_SAVE):
+		out.append({"slot": "legacy", "meta": {"time": "(old save)", "unix": 0, "room": "", "level": 0, "playtime": 0}})
+	out.sort_custom(func(a, b): return float(a["meta"].get("unix", 0)) > float(b["meta"].get("unix", 0)))
+	return out
+
+
+func has_save(slot := "") -> bool:
+	if slot != "":
+		return FileAccess.file_exists(slot_path(slot))
+	return not list_saves().is_empty()
+
+
+func latest_slot() -> String:
+	var s := list_saves()
+	return "" if s.is_empty() else str(s[0]["slot"])

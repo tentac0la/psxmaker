@@ -1,0 +1,621 @@
+class_name Unit
+extends Node3D
+## A party member, enemy or NPC. Billboard sprite + stats + simple path following.
+## No physics body: picking is done in screen space, blocking via occupancy checks.
+
+signal died(unit: Unit)
+signal move_finished
+
+var unit_id := ""            # key in units.json
+var uid := ""                # unique per room, used for persistence
+var display_name := ""
+var faction := "party"       # party | enemy | neutral
+var group_tag := ""          # e.g. "bandits": dialogue can turn a whole group hostile
+var hostile_flag := ""       # flag set when this unit turns hostile (persists in saves)
+var ai_role := "aggressive"  # see ai_controller.gd
+var dialogue_id := ""
+var sight_radius := 6.0
+
+# Effective stats = base (units.json) + equipment + statuses. Never set these
+# directly; change base/equipment/statuses and call recalc_stats().
+var max_hp := 10
+var hp := 10
+var ac := 10
+var speed := 9.0             # meters per turn
+var str_mod := 0             # shortcuts for mod("str") / mod("dex")
+var dex_mod := 0
+var hit_bonus := 0           # added to attack rolls
+var dmg_bonus := 0           # added to weapon damage
+var spell_dmg_bonus := 0
+var heal_bonus := 0
+var attacks := 1             # weapon attacks per action (Extra Attack)
+var crit_min := 20           # natural roll needed to crit with weapons
+var scores: Dictionary = {}  # effective ability scores
+var proficient_skills: Array = []
+var proficient_saves: Array = []
+
+# progression (party)
+var cls := ""                # class id in classes.json ("" = monster/NPC)
+var level := 1
+var choices: Array = []      # chosen option ids from level-up choices
+var asi: Dictionary = {}     # stat -> bonus from ability score increases
+var uses: Dictionary = {}    # ability id -> uses left this long rest
+var slots_max: Array = []    # spell slots per spell level (index 0 = 1st)
+var slots_used: Array = []
+var abilities: Array = []
+var resists: Array = []      # elements that deal half damage
+var alive := true
+
+var base: Dictionary = {}
+var equipment: Dictionary = {"weapon": "", "armor": "", "accessory": ""}
+var statuses: Array = []     # timed statuses: [{"id": String, "rounds": int}]
+var loot: Dictionary = {}
+var bag: Dictionary = {}     # non-party units carry their own consumables (party uses GameState.inventory)
+
+# combat runtime
+var movement_left := 0.0
+var has_action := false
+var has_bonus := false
+var has_reaction := true
+var _step_t := 0.0
+
+# exploration runtime
+var facing := Vector3(0, 0, -1)
+var follow_target := Vector3.INF
+
+var move_speed := 4.0
+var _path := PackedVector3Array()
+var _path_i := 0
+
+var _sprite: Sprite3D
+var _anim: SpriteAnimator     # set when this unit has a sprite sheet (else placeholder art)
+var _ring: MeshInstance3D
+
+
+func setup(id: String, data: Dictionary) -> void:
+	unit_id = id
+	display_name = str(data.get("name", id))
+	base = data
+	cls = str(data.get("class", ""))
+	level = int(data.get("level", 1))
+	for slot in data.get("equipment", {}):
+		equipment[slot] = data["equipment"][slot]
+	loot = data.get("loot", {}).duplicate()
+	for k in data.get("items", {}):
+		bag[k] = int(data["items"][k])
+	sight_radius = float(data.get("sight", 6.0))
+	recalc_stats()
+	hp = max_hp
+	_build_visuals(Color(str(data.get("color", "#cccccc"))), str(data.get("sprite", id)))
+	update_label()
+
+
+# --- Stats, equipment, statuses -----------------------------------------------
+
+const STATS := ["str", "dex", "con", "int", "wis", "cha"]
+
+
+func class_def() -> Dictionary:
+	return GameState.classes_db.get(cls, {})
+
+
+## Features unlocked so far: [{abilities, passives}] from class levels + chosen options.
+func class_features() -> Array:
+	var out: Array = []
+	var levels: Dictionary = class_def().get("levels", {})
+	for l in range(1, level + 1):
+		var f: Dictionary = levels.get(str(l), {})
+		out.append(f)
+		for opt in f.get("choose", []):
+			if opt.get("id", "") in choices:
+				out.append(opt)
+	return out
+
+
+func recalc_stats() -> void:
+	var m := {"hp": 0, "ac": 0, "speed": 0.0, "hit": 0, "dmg": 0, "spell_dmg": 0, "heal_bonus": 0, "attacks": 0, "crit": 0}
+	for st in STATS:
+		m[st] = 0
+	var abil: Array = base.get("abilities", []).duplicate()
+	var res: Array = []
+	var passives: Array = []
+	for f in class_features():
+		for a in f.get("abilities", []):
+			if a not in abil:
+				abil.append(a)
+		passives.append_array(f.get("passives", []))
+	for item_id in equipment.values():
+		if item_id == "":
+			continue
+		var it := GameState.item(item_id)
+		_add_mods(m, it.get("mods", {}))
+		res.append_array(it.get("resist", []))
+		for a in it.get("grants", []):
+			if a not in abil:
+				abil.append(a)
+	_class_passives = passives
+	for st_id in all_status_ids():
+		var st: Dictionary = GameState.statuses_db.get(st_id, {})
+		_add_mods(m, st.get("mods", {}))
+		res.append_array(st.get("resist", []))
+	# "quick" consumables (firebombs) appear as abilities while any are carried
+	for item_id in carried():
+		var ab := str(GameState.item(item_id).get("ability", ""))
+		if ab != "" and ab not in abil and carried()[item_id] > 0:
+			abil.append(ab)
+	# rule modules can add abilities (e.g. Shove for everyone)
+	var ctx := {"unit": self, "abilities": abil}
+	Rules.emit_sync("unit_abilities", ctx)
+
+	var base_scores: Dictionary = base.get("stats", {})
+	for st in STATS:
+		scores[st] = int(base_scores.get(st, 10)) + int(asi.get(st, 0)) + int(m[st])
+	str_mod = mod("str")
+	dex_mod = mod("dex")
+	var cd := class_def()
+	proficient_skills = cd.get("skills", []).duplicate() + base.get("skills", [])
+	proficient_saves = cd.get("saves", []).duplicate()
+	if cd.is_empty():
+		max_hp = int(base.get("hp", 10)) + int(m["hp"])
+	else:
+		var die := int(cd.get("hit_die", 8))
+		var con := mod("con")
+		max_hp = die + con + (level - 1) * (die / 2 + 1 + con) + int(m["hp"])
+	ac = int(base.get("ac", 10)) + dex_mod + int(m["ac"])
+	speed = max(float(base.get("speed", 9.0)) + float(m["speed"]), 1.0)
+	hit_bonus = int(m["hit"])
+	dmg_bonus = int(m["dmg"])
+	spell_dmg_bonus = int(m["spell_dmg"])
+	heal_bonus = int(m["heal_bonus"])
+	attacks = 1 + int(m["attacks"])
+	crit_min = 20 - int(m["crit"])
+	abilities = abil
+	resists = res
+	hp = min(hp, max_hp)
+	slots_max = []
+	var table: Dictionary = cd.get("slots", {})
+	for l in range(level, 0, -1):
+		if table.has(str(l)):
+			slots_max = table[str(l)].map(func(n): return int(n))
+			break
+	while slots_used.size() < slots_max.size():
+		slots_used.append(0)
+	for a in abilities:   # start with full per-rest uses for newly gained abilities
+		var n := int(GameState.abilities_db.get(a, {}).get("uses", 0))
+		if n > 0 and not uses.has(a):
+			uses[a] = n
+
+
+var _class_passives: Array = []
+
+
+func mod(stat: String) -> int:
+	return Rules.mod(int(scores.get(stat, 10)))
+
+
+func proficiency() -> int:
+	return Rules.proficiency(level)
+
+
+func spell_stat() -> String:
+	var s := str(class_def().get("spell_stat", ""))
+	return s if s != "" else ("int" if mod("int") >= mod("wis") else "wis")
+
+
+func spell_dc() -> int:
+	return 8 + proficiency() + mod(spell_stat())
+
+
+## Bonus for a skill ("persuasion"), a save ("save_dex") or a raw stat ("str").
+func check_bonus(what: String) -> int:
+	if what.begins_with("save_"):
+		var st := what.substr(5)
+		return mod(st) + (proficiency() if st in proficient_saves else 0)
+	if what in STATS:
+		return mod(what)
+	var st := Rules.skill_stat(what)
+	return mod(st) + (proficiency() if what in proficient_skills else 0)
+
+
+func save_bonus(stat: String) -> int:
+	return check_bonus("save_" + stat)
+
+
+## Lowest free slot level (1-based) that can cast a spell of `spell_level`, or 0.
+func free_slot(spell_level: int) -> int:
+	for i in range(spell_level - 1, slots_max.size()):
+		if int(slots_used[i]) < int(slots_max[i]):
+			return i + 1
+	return 0
+
+
+func slots_text() -> String:
+	var parts: Array = []
+	for i in slots_max.size():
+		parts.append("L%d %d/%d" % [i + 1, int(slots_max[i]) - int(slots_used[i]), int(slots_max[i])])
+	return "  ".join(parts)
+
+
+func can_use(ability_id: String) -> bool:
+	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
+	if int(ab.get("uses", 0)) > 0 and int(uses.get(ability_id, 0)) <= 0:
+		return false
+	if int(ab.get("slot", 0)) > 0 and free_slot(int(ab["slot"])) == 0:
+		return false
+	match str(ab.get("cost", "action")):
+		"bonus": return has_bonus
+		"free": return true
+	return has_action
+
+
+func spend(ability_id: String) -> void:
+	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
+	match str(ab.get("cost", "action")):
+		"bonus": has_bonus = false
+		"free": pass
+		_: has_action = false
+	if int(ab.get("uses", 0)) > 0:
+		uses[ability_id] = max(int(uses.get(ability_id, 0)) - 1, 0)
+	if int(ab.get("slot", 0)) > 0:
+		var s := free_slot(int(ab["slot"]))
+		if s > 0:
+			slots_used[s - 1] = int(slots_used[s - 1]) + 1
+
+
+func long_rest() -> void:
+	uses = {}
+	slots_used = slots_used.map(func(_n): return 0)
+	statuses = []
+	recalc_stats()
+	if not alive:
+		revive(max_hp)
+	heal(max_hp)
+
+
+## Any active status with this key set (prone, asleep...).
+func status_value(key: String):
+	for st_id in all_status_ids():
+		var st: Dictionary = GameState.statuses_db.get(st_id, {})
+		if st.has(key):
+			return st[key]
+	return null
+
+
+# --- Progression -----------------------------------------------------------------------
+
+func can_level_up() -> bool:
+	return cls != "" and level < Rules.level_cap() and GameState.party_xp >= Rules.xp_for_level(level + 1)
+
+
+## What the next level gives: {"abilities", "passives", "choose", "asi", "hp_gain"}.
+func next_level_preview() -> Dictionary:
+	var f: Dictionary = class_def().get("levels", {}).get(str(level + 1), {})
+	var die := int(class_def().get("hit_die", 8))
+	return {"abilities": f.get("abilities", []), "passives": f.get("passives", []), "choose": f.get("choose", []),
+		"asi": f.get("asi", false), "hp_gain": die / 2 + 1 + mod("con")}
+
+
+## choice_id: option picked (if the level has a choice). asi_stat: stat to raise (if ASI).
+func level_up(choice_id := "", asi_stat := "") -> void:
+	var p := next_level_preview()
+	level += 1
+	if choice_id != "":
+		choices.append(choice_id)
+	if p["asi"] and asi_stat != "":
+		asi[asi_stat] = int(asi.get(asi_stat, 0)) + int(Rules.data.get("asi_amount", 2))
+	var old_max := max_hp
+	recalc_stats()
+	heal(max_hp - old_max)
+
+
+func to_save() -> Dictionary:
+	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used}
+
+
+func from_save(d: Dictionary) -> void:
+	level = int(d.get("level", level))
+	choices = d.get("choices", []).duplicate()
+	asi = {}
+	for k in d.get("asi", {}):
+		asi[k] = int(d["asi"][k])
+	uses = {}
+	for k in d.get("uses", {}):
+		uses[k] = int(d["uses"][k])
+	slots_used = d.get("slots_used", []).map(func(n): return int(n))
+
+
+func _add_mods(total: Dictionary, mods: Dictionary) -> void:
+	for k in mods:
+		total[k] = total.get(k, 0) + mods[k]
+
+
+## Items this unit can use: the shared inventory for the party, its own bag otherwise.
+func carried() -> Dictionary:
+	return GameState.inventory if faction == "party" else bag
+
+
+func consume(item_id: String) -> bool:
+	if faction == "party":
+		return GameState.remove_item(item_id)
+	if int(bag.get(item_id, 0)) <= 0:
+		return false
+	bag[item_id] = int(bag[item_id]) - 1
+	if bag[item_id] <= 0:
+		bag.erase(item_id)
+	recalc_stats()
+	return true
+
+
+## Passive statuses from equipment + timed ones.
+func all_status_ids() -> Array:
+	var ids: Array = []
+	for item_id in equipment.values():
+		if item_id != "":
+			for p in GameState.item(item_id).get("passives", []):
+				ids.append(p)
+	ids.append_array(_class_passives)
+	for s in statuses:
+		ids.append(s["id"])
+	return ids
+
+
+func add_status(id: String, rounds: int) -> void:
+	for s in statuses:
+		if s["id"] == id:
+			s["rounds"] = max(int(s["rounds"]), rounds)
+			recalc_stats()
+			return
+	statuses.append({"id": id, "rounds": rounds})
+	recalc_stats()
+
+
+func remove_status(id: String) -> void:
+	statuses = statuses.filter(func(s): return s["id"] != id)
+	recalc_stats()
+
+
+## Puts `item_id` (from the shared inventory) in its slot; the old item goes back to the bag.
+func equip(item_id: String) -> bool:
+	var slot := str(GameState.item(item_id).get("slot", ""))
+	if not equipment.has(slot) or not GameState.remove_item(item_id):
+		return false
+	unequip(slot)
+	equipment[slot] = item_id
+	recalc_stats()
+	return true
+
+
+func unequip(slot: String) -> void:
+	if equipment.get(slot, "") != "":
+		GameState.add_item(equipment[slot])
+		equipment[slot] = ""
+		recalc_stats()
+
+
+## Start-of-turn effects (regen, burning) and timed status countdown.
+## Returns log lines.
+func tick_statuses() -> Array:
+	var lines: Array = []
+	if not alive:
+		return lines
+	for st_id in all_status_ids():
+		var st: Dictionary = GameState.statuses_db.get(st_id, {})
+		var e: Dictionary = st.get("on_turn_start", {})
+		if e.has("heal") and hp < max_hp:
+			var n := Dice.roll(str(e["heal"]))
+			heal(n)
+			lines.append("  %s: %s heals %d" % [display_name, st.get("name", st_id), n])
+		if e.has("damage"):
+			var n := Dice.roll(str(e["damage"]))
+			lines.append("  %s: %s deals %d" % [display_name, st.get("name", st_id), n])
+			take_damage(n, str(e.get("element", "")))
+	var expired: Array = []
+	for s in statuses:
+		s["rounds"] = int(s["rounds"]) - 1
+		if s["rounds"] <= 0:
+			expired.append(s["id"])
+	for id in expired:
+		remove_status(id)
+		lines.append("  %s: %s wears off" % [display_name, GameState.statuses_db.get(id, {}).get("name", id)])
+	return lines
+
+
+func mod_for(stat: String) -> int:
+	if stat == "spell":
+		return mod(spell_stat())
+	return mod(stat)
+
+
+func initiative_mod() -> int:
+	return dex_mod
+
+
+# --- Movement ------------------------------------------------------------------
+
+func follow_path(path: PackedVector3Array) -> void:
+	_path = path
+	_path_i = 1 if path.size() > 1 else path.size()
+
+
+## Await this in combat: returns after the unit reaches the end of the path.
+func move_along(path: PackedVector3Array) -> void:
+	if path.size() < 2:
+		return
+	follow_path(path)
+	await move_finished
+
+
+## Stand on whatever floor is under the unit (platforms, ramps). Returns the drop in meters.
+func snap_to_ground(from_height := 1.0) -> float:
+	if not is_inside_tree():
+		return 0.0
+	var p := global_position
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, from_height, 0), p + Vector3(0, -6, 0))
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return 0.0
+	var y: float = hit["position"].y
+	var drop := p.y - y
+	global_position = Vector3(p.x, y, p.z)
+	return drop
+
+
+func is_moving() -> bool:
+	return _path_i < _path.size()
+
+
+func stop() -> void:
+	var was_moving := is_moving()
+	_path = PackedVector3Array()
+	_path_i = 0
+	if was_moving:
+		move_finished.emit()
+
+
+func _process(delta: float) -> void:
+	if _path_i >= _path.size():
+		return
+	var target := _path[_path_i]
+	var to := target - global_position
+	to.y = 0.0
+	var step := move_speed * delta
+	if to.length() <= step:
+		global_position = Vector3(target.x, global_position.y, target.z)
+		_path_i += 1
+		if _path_i >= _path.size():
+			move_finished.emit()
+	else:
+		facing = to.normalized()
+		global_position += facing * step
+	snap_to_ground()
+	_step_t -= delta
+	if _step_t <= 0.0 and faction == "party":
+		_step_t = 0.38 if move_speed > 3.0 else 0.6
+		Audio.sfx("step", -6.0 if move_speed > 3.0 else -14.0)
+	if _anim:
+		_anim.facing = facing
+		_anim.moving = _path_i < _path.size()
+
+
+# --- Health --------------------------------------------------------------------
+
+## Returns the damage actually taken (after resistances).
+func take_damage(amount: int, element := "") -> int:
+	if not alive:
+		return 0
+	if element != "" and element in resists:
+		amount = amount / 2
+	hp = max(hp - amount, 0)
+	if amount > 0:
+		hit_flash()
+		for st in statuses.duplicate():
+			if GameState.statuses_db.get(st["id"], {}).get("break_on_damage", false):
+				remove_status(st["id"])
+	update_label()
+	if hp <= 0:
+		alive = false
+		stop()
+		if faction == "party" and _anim:
+			_anim.downed = true
+		elif faction == "party":
+			_sprite.modulate = Color(0.4, 0.4, 0.4)
+			_sprite.rotation_degrees.z = 90.0   # "downed"
+		else:
+			visible = false
+		update_label()
+		died.emit(self)
+	return amount
+
+
+func heal(amount: int) -> void:
+	hp = min(hp + amount, max_hp)
+	update_label()
+
+
+func revive(new_hp: int) -> void:
+	alive = true
+	hp = clamp(new_hp, 1, max_hp)
+	visible = true
+	_sprite.modulate = Color.WHITE
+	_sprite.rotation_degrees.z = 0.0
+	if _anim:
+		_anim.downed = false
+	update_label()
+
+
+# --- Visuals -------------------------------------------------------------------
+
+## Text the HUD draws above this unit (at full resolution, not in the 320x240 view).
+func label_text() -> String:
+	return "%s %d/%d" % [display_name, hp, max_hp] if alive else "%s DOWN" % display_name
+
+
+func update_label() -> void:
+	pass   # hook for later (floating damage numbers etc.)
+
+
+## mode: "" (off) | "leader" | "turn" | "target"
+func set_highlight(mode: String) -> void:
+	_ring.visible = mode != ""
+	var col := Color.WHITE
+	match mode:
+		"turn": col = Color("#ffd23f")
+		"target": col = Color("#ff4f4f")
+	(_ring.material_override as StandardMaterial3D).albedo_color = col
+
+
+## Turn toward a point and play a one-shot animation (slash / spellcast / shoot).
+func act(anim: String, toward: Vector3) -> void:
+	var d := toward - global_position
+	d.y = 0
+	if d.length() > 0.01:
+		facing = d.normalized()
+	if _anim:
+		_anim.facing = facing
+		_anim.play_action(anim)
+	match anim:
+		"slash", "thrust": Audio.sfx("swing")
+		"spellcast": Audio.sfx("cast")
+		"shoot": Audio.sfx("shoot")
+
+
+func hit_flash() -> void:
+	if _anim:
+		_anim.flash()
+
+
+func _build_visuals(col: Color, sprite_id := "") -> void:
+	if SpriteAnimator.has_sheet(sprite_id):
+		_anim = SpriteAnimator.new()
+		_anim.setup(sprite_id)
+		_sprite = _anim
+		add_child(_anim)
+		add_child(Placeholder.blob_shadow(0.35))
+		_build_ring()
+		return
+	_sprite = Sprite3D.new()
+	_sprite.texture = Placeholder.character_texture(col)
+	_sprite.pixel_size = 0.05                         # 16x24 px -> 0.8 x 1.2 m
+	_sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_sprite.position.y = 0.6
+	add_child(_sprite)
+
+	add_child(Placeholder.blob_shadow(0.35))
+	_build_ring()
+
+
+func _build_ring() -> void:
+	_ring = MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.32
+	torus.outer_radius = 0.42
+	torus.rings = 16
+	torus.ring_segments = 4
+	_ring.mesh = torus
+	_ring.scale = Vector3(1, 0.15, 1)
+	_ring.position.y = 0.03
+	_ring.material_override = Placeholder.flat_material(Color.WHITE)
+	_ring.visible = false
+	add_child(_ring)

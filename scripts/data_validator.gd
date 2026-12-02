@@ -1,0 +1,157 @@
+class_name DataValidator
+## Cross-checks every data file. Returns a list of human-readable problems ([] = all good).
+## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
+## and in the smoke test. Add a check here whenever you add a new kind of reference.
+
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene"]
+const SLOTS := ["weapon", "armor", "accessory", "consumable", "key"]
+
+
+static func validate() -> Array:
+	var p: Array = []
+	var ab: Dictionary = GameState.abilities_db
+	var st: Dictionary = GameState.statuses_db
+	var it: Dictionary = GameState.items_db
+	var un: Dictionary = GameState.units_db
+	var sp: Dictionary = GameState.sprites_db
+	var surf: Dictionary = GameState.surfaces_db.get("types", {})
+	var inter: Dictionary = GameState.interactables_db
+
+	var need_ability := func(id, where):
+		if not ab.has(str(id)):
+			p.append("%s: unknown ability '%s'" % [where, id])
+	var need_status := func(id, where):
+		if not st.has(str(id)):
+			p.append("%s: unknown status '%s'" % [where, id])
+	var need_item := func(id, where):
+		if str(id) != "gold" and not it.has(str(id)):
+			p.append("%s: unknown item '%s'" % [where, id])
+
+	# abilities
+	for a in ab:
+		if a.begins_with("_"):
+			continue
+		var d: Dictionary = ab[a]
+		if d.has("apply_status"):
+			need_status.call(d["apply_status"], "ability " + a)
+		if d.get("effects", {}).has("status"):
+			need_status.call(d["effects"]["status"], "ability " + a)
+		if d.has("surface") and not surf.has(str(d["surface"])):
+			p.append("ability %s: unknown surface '%s'" % [a, d["surface"]])
+		if d.has("consumes"):
+			need_item.call(d["consumes"], "ability " + a)
+	# classes
+	for c in GameState.classes_db:
+		if c.begins_with("_"):
+			continue
+		for lvl in GameState.classes_db[c].get("levels", {}):
+			var f: Dictionary = GameState.classes_db[c]["levels"][lvl]
+			var feats: Array = [f] + f.get("choose", [])
+			for x in feats:
+				for a in x.get("abilities", []):
+					need_ability.call(a, "class %s level %s" % [c, lvl])
+				for s in x.get("passives", []):
+					need_status.call(s, "class %s level %s" % [c, lvl])
+	# items
+	for i in it:
+		if i.begins_with("_"):
+			continue
+		var d: Dictionary = it[i]
+		if str(d.get("slot", "")) not in SLOTS:
+			p.append("item %s: bad slot '%s'" % [i, d.get("slot", "")])
+		for a in d.get("grants", []):
+			need_ability.call(a, "item " + i)
+		if d.has("ability"):
+			need_ability.call(d["ability"], "item " + i)
+		for s in d.get("passives", []):
+			need_status.call(s, "item " + i)
+		if d.get("use", {}).has("status"):
+			need_status.call(d["use"]["status"], "item " + i)
+	# units
+	for u in un:
+		if u.begins_with("_"):
+			continue
+		var d: Dictionary = un[u]
+		for a in d.get("abilities", []):
+			need_ability.call(a, "unit " + u)
+		for k in d.get("loot", {}):
+			need_item.call(k, "unit %s loot" % u)
+		for k in d.get("items", {}):
+			need_item.call(k, "unit %s items" % u)
+		for slot in d.get("equipment", {}):
+			need_item.call(d["equipment"][slot], "unit %s equipment" % u)
+		if d.has("class") and not GameState.classes_db.has(str(d["class"])):
+			p.append("unit %s: unknown class '%s'" % [u, d["class"]])
+		var sprite := str(d.get("sprite", u))
+		if sp.has(sprite) and not ResourceLoader.exists(str(sp[sprite].get("texture", ""))):
+			p.append("sprite %s: texture missing (%s)" % [sprite, sp[sprite].get("texture", "")])
+	# shops / start / interactables
+	for s in GameState.shops_db:
+		if not s.begins_with("_"):
+			for k in GameState.shops_db[s].get("stock", {}):
+				need_item.call(k, "shop " + s)
+	for k in GameState.load_json("res://data/start.json").get("inventory", {}):
+		need_item.call(k, "start inventory")
+	for k in inter:
+		if k.begins_with("_"):
+			continue
+		var d: Dictionary = inter[k]
+		if d.has("key"):
+			need_item.call(d["key"], "interactable " + k)
+		if d.has("status"):
+			need_status.call(d["status"], "interactable " + k)
+		if d.has("surface") and not surf.has(str(d["surface"])):
+			p.append("interactable %s: unknown surface '%s'" % [k, d["surface"]])
+	# surface reactions
+	for a in GameState.surfaces_db.get("reactions", {}):
+		for b in GameState.surfaces_db["reactions"][a]:
+			for x in [a, b, GameState.surfaces_db["reactions"][a][b]]:
+				if not surf.has(str(x)):
+					p.append("surface reaction %s+%s: unknown surface '%s'" % [a, b, x])
+	# dialogue files
+	for f in GameData.file_ids("res://data/dialogue", "json"):
+		var dd := GameState.load_json("res://data/dialogue/%s.json" % f)
+		var nodes: Dictionary = dd.get("nodes", {})
+		if not nodes.has(str(dd.get("start", ""))):
+			p.append("dialogue %s: start node '%s' missing" % [f, dd.get("start", "")])
+		for n in nodes:
+			var node: Dictionary = nodes[n]
+			var targets: Array = [node.get("next", ""), node.get("else", "")]
+			for ch in node.get("choices", []):
+				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", "")])
+				if ch.has("check") and str(ch["check"].get("skill", "")) not in Rules.data.get("skills", {}) \
+						and str(ch["check"].get("skill", "")) not in Unit.STATS and not str(ch["check"].get("skill", "")).begins_with("save_"):
+					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])
+			for t in targets:
+				if str(t) != "" and not nodes.has(str(t)):
+					p.append("dialogue %s/%s: goes to missing node '%s'" % [f, n, t])
+			if node.has("event") and str(node["event"].get("type", "")) not in DIALOGUE_EVENTS:
+				p.append("dialogue %s/%s: unknown event type '%s'" % [f, n, node["event"].get("type", "")])
+			for k in node.get("give", {}):
+				need_item.call(k, "dialogue %s/%s give" % [f, n])
+	# clashes
+	var clashes := GameState.load_json("res://data/clashes.json")
+	for c in clashes:
+		if c.begins_with("_"):
+			continue
+		var d: Dictionary = clashes[c]
+		for side in ["a", "b"]:
+			var who := str(d.get(side, ""))
+			if who != "party" and not un.has(who) and not who.begins_with("room_"):
+				p.append("clash %s: side %s '%s' is not a unit id" % [c, side, who])
+		for o in ["win", "lose"]:
+			if d.get(o, {}).has("status"):
+				need_status.call(d[o]["status"], "clash %s %s" % [c, o])
+			if str(d.get(o, {}).get("end", "none")) not in ["none", "surrender", "defeat", "flee", "retreat"]:
+				p.append("clash %s %s: bad end '%s'" % [c, o, d[o].get("end", "")])
+	# quests
+	for q in GameState.quests_db:
+		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":
+			p.append("quest %s: no flag" % q)
+	# cutscenes
+	for f in GameData.file_ids("res://data/cutscenes", "json"):
+		var cs := GameState.load_json("res://data/cutscenes/%s.json" % f)
+		for step in cs.get("steps", []):
+			if step.has("say") and not FileAccess.file_exists("res://data/dialogue/%s.json" % step["say"]):
+				p.append("cutscene %s: dialogue '%s' missing" % [f, step["say"]])
+	return p

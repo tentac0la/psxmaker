@@ -1,0 +1,166 @@
+extends Node
+## Core rules: ability math, checks, advantage, the condition language, and the
+## module system. Everything here is shared by combat, dialogue and the UI.
+##
+## MODULES live in scripts/modules/<id>/module.gd (extends RuleModule) and are switched
+## on in data/rules.json -> "modules". They hook into named events:
+##   unit_abilities(ctx)   ctx.unit, ctx.abilities (Array to append to)
+##   perform_special(ctx)  ctx.user, ctx.ability_id, ctx.ability, ctx.target, ctx.handled  (async ok)
+##   after_move(ctx)       ctx.unit, ctx.combat                                            (async ok)
+##   round_start(ctx)      ctx.combat                                                       (async ok)
+##   ai_special(ctx)       ctx.unit, ctx.ability_id, ctx.ability, ctx.target, ctx.from, ctx.score (number to set)
+##   dialogue_event(ctx)   ctx.event, ctx.main                                              (async ok)
+## Handlers receive one Dictionary they may modify. Async handlers are awaited in order.
+
+signal flag_changed(flag_name: String, value)
+
+var data: Dictionary = {}
+var modules: Dictionary = {}     # id -> RuleModule
+var _hooks: Dictionary = {}      # event -> [Callable]
+
+
+func _ready() -> void:
+	data = GameState.load_json("res://data/rules.json")
+	for id in data.get("modules", {}):
+		if module_enabled(id):
+			_load_module(id)
+
+
+# --- Modules -----------------------------------------------------------------------
+
+func module_enabled(id: String) -> bool:
+	return bool(data.get("modules", {}).get(id, {}).get("enabled", false))
+
+
+func module_option(id: String, key: String, default_value = null):
+	return data.get("modules", {}).get(id, {}).get(key, default_value)
+
+
+func set_module_option(id: String, key: String, value) -> void:
+	data["modules"][id][key] = value
+
+
+func _load_module(id: String) -> void:
+	var path := "res://scripts/modules/%s/module.gd" % id
+	if not ResourceLoader.exists(path):
+		push_warning("Rule module '%s' enabled but %s is missing" % [id, path])
+		return
+	var m: RuleModule = load(path).new()
+	m.id = id
+	m.rules = self
+	modules[id] = m
+	add_child(m)
+	m.register()
+	print("[rules] module loaded: ", id)
+
+
+func hook(event: String, handler: Callable) -> void:
+	if not _hooks.has(event):
+		_hooks[event] = []
+	_hooks[event].append(handler)
+
+
+## Calls every handler for `event` in order, awaiting async ones. Returns ctx.
+func emit(event: String, ctx: Dictionary) -> Dictionary:
+	for h in _hooks.get(event, []):
+		await h.call(ctx)
+	return ctx
+
+
+## Synchronous variant for hot paths (AI scoring, ability lists). Handlers must not await.
+func emit_sync(event: String, ctx: Dictionary) -> Dictionary:
+	for h in _hooks.get(event, []):
+		h.call(ctx)
+	return ctx
+
+
+# --- Ability math --------------------------------------------------------------------
+
+static func mod(score: int) -> int:
+	return floori((score - 10) / 2.0)
+
+
+func proficiency(level: int) -> int:
+	var t: Array = data.get("proficiency_by_level", [2])
+	return int(t[clampi(level - 1, 0, t.size() - 1)])
+
+
+func skill_stat(skill: String) -> String:
+	return str(data.get("skills", {}).get(skill, "str"))
+
+
+func xp_for_level(level: int) -> int:
+	var t: Array = data.get("xp_thresholds", [0])
+	return int(t[clampi(level - 1, 0, t.size() - 1)])
+
+
+func level_cap() -> int:
+	return int(data.get("level_cap", 10))
+
+
+## d20 with advantage/disadvantage (they cancel). Returns {"roll", "rolls"}.
+func d20(advantage := false, disadvantage := false) -> Dictionary:
+	var a := Dice.d20()
+	if advantage == disadvantage:
+		return {"roll": a, "rolls": [a]}
+	var b := Dice.d20()
+	return {"roll": max(a, b) if advantage else min(a, b), "rolls": [a, b]}
+
+
+## Skill / ability check for a unit. Returns {"total", "roll", "rolls", "bonus", "success", "dc"}.
+func check(u: Unit, skill_or_stat: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
+	var r := d20(advantage, disadvantage)
+	var bonus := u.check_bonus(skill_or_stat)
+	var total: int = int(r["roll"]) + bonus
+	return {"total": total, "roll": r["roll"], "rolls": r["rolls"], "bonus": bonus, "dc": dc, "success": total >= dc}
+
+
+static func pretty(skill: String) -> String:
+	return skill.replace("_", " ").capitalize()
+
+
+# --- Condition language ----------------------------------------------------------------
+## Used by dialogue "if", clashes "when", and anywhere data needs a condition.
+## Examples:  bandits_paid      !bandits_paid      not bandits_paid and gold >= 50
+##            approval_wizard > 10 or (camps_made >= 2 and room_b_cleared)
+## Unknown flags are false/0. Built-in names: gold, party_level, party_xp.
+
+var _expr_cache: Dictionary = {}
+var _ident := RegEx.create_from_string("[A-Za-z_][A-Za-z0-9_]*")
+const _KEYWORDS := ["and", "or", "not", "true", "false"]
+
+
+func eval(condition: String) -> bool:
+	condition = condition.strip_edges()
+	if condition == "":
+		return true
+	var src := condition.replace("&&", " and ").replace("||", " or ")
+	src = RegEx.create_from_string("!(?!=)").sub(src, " not ", true)
+	var names: Array = []
+	for m in _ident.search_all(src):
+		var n := m.get_string()
+		if n not in _KEYWORDS and n not in names:
+			names.append(n)
+	var key := src + "|" + ",".join(names)
+	var e: Expression = _expr_cache.get(key)
+	if e == null:
+		e = Expression.new()
+		if e.parse(src, PackedStringArray(names)) != OK:
+			push_error("Bad condition '%s': %s" % [condition, e.get_error_text()])
+			return false
+		_expr_cache[key] = e
+	var values: Array = names.map(func(n): return _value(n))
+	var result = e.execute(values)
+	if e.has_execute_failed():
+		push_error("Condition failed '%s': %s" % [condition, e.get_error_text()])
+		return false
+	return bool(result)
+
+
+func _value(n: String):
+	match n:
+		"gold": return GameState.gold
+		"party_xp": return GameState.party_xp
+		"party_level": return GameState.party_level()
+	var v = GameState.flags.get(n, false)
+	return v
