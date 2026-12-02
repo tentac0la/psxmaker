@@ -38,7 +38,8 @@ jobs:
       - name: Data + title boot
         run: |
           timeout 120 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --quit-after 300 2>&1 | tee boot.log
-          if grep -E "SCRIPT ERROR|Parse Error|\[data\] [^0]" boot.log; then echo "::error::Boot or data validation failed"; exit 1; fi
+          if grep -E "SCRIPT ERROR|Parse Error" boot.log; then echo "::error::Script errors at boot"; exit 1; fi
+          grep -q "\[data\] 0 problem(s)" boot.log || { echo "::error::Data validation failed (see [data] lines)"; exit 1; }
 
       - name: Smoke test + Phase 1 gate
         run: |

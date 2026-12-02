@@ -24,6 +24,16 @@ func _ready() -> void:
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)
+	if OS.is_debug_build():
+		_validate_data.call_deferred()   # after every autoload is ready
+
+
+## Debug builds check every data file at boot (title screen included).
+func _validate_data() -> void:
+	var problems: Array = DataValidator.validate()
+	for prob in problems:
+		push_warning("[data] " + prob)
+	print("[data] %d problem(s)" % problems.size())
 
 
 # --- Modules -----------------------------------------------------------------------

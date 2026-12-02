@@ -46,11 +46,6 @@ var _explore_round_timer := 0.0
 
 func _ready() -> void:
 	smoke_test = "--smoke" in OS.get_cmdline_user_args()
-	if OS.is_debug_build():
-		var problems := DataValidator.validate()
-		for prob in problems:
-			push_warning("[data] " + prob)
-		print("[data] %d problem(s)" % problems.size())
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
