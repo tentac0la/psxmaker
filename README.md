@@ -4,6 +4,12 @@ A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movemen
 billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
 Everything is placeholder art generated in code, so there are no asset files yet.
 
+## Getting the code
+
+Art and audio are stored with **Git LFS**. Install it once (`git lfs install`), then clone as usual. If you cloned without it, run `git lfs pull`. Otherwise the images are tiny text pointers, and the data validator reports "texture missing or unreadable".
+
+CI (`.github/workflows/smoke.yml`) runs the headless smoke test and the Phase 1 gate on every push and pull request.
+
 Open the folder in Godot 4.6.x and press Play (F5): you start at the title screen. To play the room you're editing, press F6.
 
 ## Controls

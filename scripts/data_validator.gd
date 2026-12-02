@@ -83,8 +83,10 @@ static func validate() -> Array:
 		if d.has("class") and not GameState.classes_db.has(str(d["class"])):
 			p.append("unit %s: unknown class '%s'" % [u, d["class"]])
 		var sprite := str(d.get("sprite", u))
-		if sp.has(sprite) and not ResourceLoader.exists(str(sp[sprite].get("texture", ""))):
-			p.append("sprite %s: texture missing (%s)" % [sprite, sp[sprite].get("texture", "")])
+		if sp.has(sprite):
+			var tex_path := str(sp[sprite].get("texture", ""))
+			if not ResourceLoader.exists(tex_path) or load(tex_path) == null:
+				p.append("sprite %s: texture missing or unreadable (%s). If this is a fresh clone, install Git LFS and run 'git lfs pull'." % [sprite, tex_path])
 	# shops / start / interactables
 	for s in GameState.shops_db:
 		if not s.begins_with("_"):
