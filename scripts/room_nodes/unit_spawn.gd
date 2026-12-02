@@ -1,0 +1,62 @@
+@tool
+@icon("res://addons/psx_room_tools/icon_unit.svg")
+class_name UnitSpawn
+extends RoomMarker
+## A unit placed in a room. unit_id comes from data/units.json; dialogue from data/dialogue/.
+## The node name doubles as its save id, so rename before shipping, not after.
+
+@export var unit_id := "bandit":
+	set(v):
+		unit_id = v
+		refresh_preview()
+@export_enum("enemy", "neutral") var faction: String = "enemy":
+	set(v):
+		faction = v
+		refresh_preview()
+@export_enum("aggressive", "ranged", "trickster", "cautious", "hold") var role: String = "aggressive"
+## Units sharing a group turn hostile together (dialogue event or being attacked).
+@export var group := ""
+## Flag set when this unit turns hostile; if already set on load, it spawns hostile.
+@export var hostile_flag := ""
+@export var dialogue := ""
+
+
+func _validate_property(property: Dictionary) -> void:
+	match property["name"]:
+		"unit_id":
+			GameData.enum_hint(property, GameData.keys("units"))
+		"dialogue":
+			GameData.enum_hint(property, GameData.file_ids("res://data/dialogue", "json"), true)
+
+
+func to_def(room_id: String) -> Dictionary:
+	return {"uid": _uid(room_id), "id": unit_id, "pos": global_position, "faction": faction, "role": role,
+		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue}
+
+
+func _build_preview(root: Node3D) -> void:
+	var data: Dictionary = GameData.table("units").get(unit_id, {})
+	var s := Sprite3D.new()
+	var sheet: Dictionary = GameData.table("sprites").get(str(data.get("sprite", unit_id)), {})
+	if not sheet.is_empty() and ResourceLoader.exists(str(sheet["texture"])):
+		# first idle frame facing the camera ("down" row = +2)
+		var fs := Vector2(sheet["frame"][0], sheet["frame"][1])
+		s.texture = load(str(sheet["texture"]))
+		s.region_enabled = true
+		s.region_rect = Rect2(0, (int(sheet["anims"]["idle"]["row"]) + 2) * fs.y, fs.x, fs.y)
+		s.pixel_size = 1.6 / fs.y
+		s.position.y = 1.6 / 2.0
+	else:
+		s.texture = Placeholder.character_texture(Color(str(data.get("color", "#ff00ff"))))
+		s.pixel_size = 0.05
+		s.position.y = 0.6
+	s.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	root.add_child(s)
+	if faction == "enemy":
+		_disc(root, float(data.get("sight", 6.0)), Color("#ff4f4f"), 0.08)   # sight radius
+	var tag := "%s (%s)" % [data.get("name", unit_id), role]
+	if dialogue != "":
+		tag += " [talk]"
+	_text(root, tag, 1.8, Color("#ff9a9a") if faction == "enemy" else Color("#e8e0a0"))
