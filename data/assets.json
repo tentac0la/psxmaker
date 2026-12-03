@@ -1,5 +1,5 @@
 {
-	"_doc": "Imported asset packs (tools/import_assets.py): who made them and under what license. files maps each project file to its source file in the pack. Shown on the Credits screen; the data check fails on an imported file with no pack entry.",
+	"_doc": "Imported asset packs (tools/asset_importer.gd): who made them and under what license. files maps each project file to its source file in the pack. Shown on the Credits screen; the data check fails on an imported file with no pack entry.",
 	"packs": {
 		"cc0_combat_sfx": {
 			"source": "https://opengameart.org/content/150-combat-sound-effects",

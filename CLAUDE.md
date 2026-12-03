@@ -9,6 +9,9 @@ PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDSc
 - GDScript: write explicit types when a value comes from a Dictionary or untyped var (`var x: int = d["x"]`); `:=` on Variant is a parse error here.
 - New persistent state must be added to `GameState.save_game`/`load_game` (or `Unit.to_save`/`from_save`) with a default, and to `GameState.migrate` if the format changes (`SAVE_VERSION`).
 - New cross-file references need a check in `scripts/data_validator.gd`.
+- Editor tools (`addons/`, `tools/asset_importer.gd`) run without the game's autoloads: read data with `GameData.table("items")`, not `GameState`/`Rules`.
+- Asset import is GDScript (`tools/asset_importer.gd`, used by the PSX Room panel's Import tab). `tools/lpc_compose.py` and `tools/lpc_layers.py` are dev-only (they need the LPC generator repo).
+- Editor self-tests: `godot --headless --editor --path . -- --psx-plugin-selftest` (room panel, then delete rooms/selftest_room.tscn) and `-- --psx-dialogue-selftest`.
 
 ## Verify every change
 ```

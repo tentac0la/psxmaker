@@ -271,13 +271,13 @@ New game opens `scenes/character_creator.tscn`, where you set the name, body typ
 - Downed party members outside combat: control passes to the next standing member. Click the downed member to walk over and help them up at 1 HP.
 
 ## Importing assets (LPC / OpenGameArt packs)
-**In the editor (no terminal):** PSX Room panel → **Import** tab → *Choose downloaded folder…* → fill in who made it and the license → *Import*. New props show up in the **Props** tab (click to place), textures in the **Paint** tab (select blocks, click to paint). Needs Python 3 with Pillow installed (`pip install pillow`), and ffmpeg for audio.
+**In the editor (no terminal):** PSX Room panel → **Import** tab → *Choose downloaded folder…* → fill in who made it and the license → *Import*. New props show up in the **Props** tab (click to place), textures in the **Paint** tab (select blocks, click to paint). Nothing else to install. ffmpeg is optional (converts FLAC music, shrinks sound effects with `psx_audio`).
 
 Already imported: LPC castle floors/walls, dungeon/sewer/lava/grass/dirt/water textures (349), LPC furniture and objects as props (82: barrels, chests, beds, chairs, shelves, stoves, signs, torches), CC0 combat/UI sounds and music.
 
 **From the terminal:**
 1. Make `import/<pack name>/` and put the downloaded files in it (this folder is git-ignored).
-2. Run `python3 tools/import_assets.py`. The first time, it writes `import/<pack>/pack.json`, pre-filled from any credits file it finds. Fill in `authors` and `license`, then run it again.
+2. Run `godot --headless --path . --script res://tools/import_assets.gd` (add `-- --pack <name>` for one pack). The first time, it writes `import/<pack>/pack.json`, pre-filled from any credits file it finds. Fill in `authors` and `license`, then run it again.
 3. Run `godot --headless --import --path .`, or just switch to the editor.
 
 | You drop in | It becomes | Use it as |
@@ -294,3 +294,17 @@ Notes:
 - Other pack.json options: `"names"` for icon and tile names, `"tile_size"`, `"icon_size"`, `"prefix"` and `"psx_colors"`.
 - Credits are recorded in `data/assets.json` and shown on the Credits screen. The data check fails if a pack has no author or licence, or if a file sits in `art/icons`, `art/textures` or `audio/` without coming through the importer.
 - Equipment can change how the creator-made character looks: add `"visual": {"armor": "plate", "colors": {"armor": "#9aa0b0"}}` to an item in items.json.
+
+## Writing dialogue (Dialogue tab)
+Click **Dialogue** at the top of the Godot editor (next to 2D / 3D / Script).
+- **Left:** your conversations. Type a name and click **New** to start one.
+- **Middle:** the lines in the open conversation. ★ marks the first line. Lines with a problem show in red.
+- **Right:** the selected line. Who says it, what they say, and then either "Go to" another line or a list of choices. Each choice can roll a skill check with pass/fail lines.
+  - Every "go to" dropdown has **+ new line...**, which creates the next line and takes you to it, so you can write a conversation top to bottom.
+  - Effects: set flags, add to numbers (approval), give XP, give items or gold.
+  - When the conversation ends you can start a fight, open a shop, make camp, play a cutscene or start a clash.
+- It saves as you type. **Problems** lists broken links, empty choices, unknown skills and lines nothing leads to.
+- **Test in game** plays the game straight into this conversation.
+- To make a character use it, select their Unit in a room and type the conversation's name in `dialogue`.
+
+The files are ordinary `data/dialogue/*.json`, so hand-editing still works.

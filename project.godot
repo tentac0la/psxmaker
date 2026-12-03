@@ -33,7 +33,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/psx_room_tools/plugin.cfg")
+enabled=PackedStringArray("res://addons/psx_room_tools/plugin.cfg", "res://addons/psx_dialogue/plugin.cfg")
 
 [rendering]
 

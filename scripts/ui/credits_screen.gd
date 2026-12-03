@@ -27,7 +27,7 @@ func _ready() -> void:
 	UIKit.button(col, "Back", func(): visible = false; closed.emit())
 
 
-## One entry per imported pack (data/assets.json, written by tools/import_assets.py).
+## One entry per imported pack (data/assets.json, written by the importer (PSX Room panel → Import)).
 static func _packs() -> String:
 	var packs: Dictionary = GameState.assets_db.get("packs", {})
 	if packs.is_empty():

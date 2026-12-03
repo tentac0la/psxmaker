@@ -1,5 +1,32 @@
 {
-	"_doc": "Props (tools/import_assets.py): upright pixel objects you place in rooms from the PSX Room panel. solid: blocks movement and line of sight. Edit names/solid freely; re-import keeps your edits.",
+	"_doc": "Props (tools/asset_importer.gd): upright pixel objects you place in rooms from the PSX Room panel. solid: blocks movement and line of sight. Edit names/solid freely; re-import keeps your edits.",
+	"lpc_castle_props_castle_lightsources_00": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/00.png",
+		"size": [
+			6,
+			25
+		],
+		"name": "castle lightsources 1",
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_01": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/01.png",
+		"size": [
+			16,
+			56
+		],
+		"name": "castle lightsources 2",
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_02": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/02.png",
+		"size": [
+			8,
+			74
+		],
+		"name": "castle lightsources 3",
+		"solid": false
+	},
 	"lpc_objects_barrel_00": {
 		"texture": "res://art/props/lpc_objects_barrel/00.png",
 		"size": [
@@ -710,32 +737,5 @@
 		],
 		"name": "signs 6",
 		"solid": true
-	},
-	"lpc_castle_props_castle_lightsources_00": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/00.png",
-		"size": [
-			6,
-			25
-		],
-		"name": "castle lightsources 1",
-		"solid": false
-	},
-	"lpc_castle_props_castle_lightsources_01": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/01.png",
-		"size": [
-			16,
-			56
-		],
-		"name": "castle lightsources 2",
-		"solid": false
-	},
-	"lpc_castle_props_castle_lightsources_02": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/02.png",
-		"size": [
-			8,
-			74
-		],
-		"name": "castle lightsources 3",
-		"solid": false
 	}
 }

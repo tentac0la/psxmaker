@@ -4,7 +4,7 @@ class_name PSXProp
 extends Node3D
 ## Scenery: an imported pixel object (barrel, bed, bookshelf...) standing upright like the
 ## characters. Pick props from the PSX Room panel's prop palette. Catalogue: data/props.json
-## (written by tools/import_assets.py). Solid props block movement and line of sight and are
+## (written by the importer (PSX Room panel → Import)). Solid props block movement and line of sight and are
 ## carved out of the navmesh when it is baked (keep them under Geometry).
 
 const PX := 1.6 / 64.0   # same pixel size as characters, so LPC art lines up

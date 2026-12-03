@@ -174,11 +174,11 @@ static func validate() -> Array:
 		for f in pk.get("files", {}):
 			listed[f] = true
 			if not ResourceLoader.exists(f) and not FileAccess.file_exists(f):
-				p.append("assets pack '%s': missing file %s (re-run tools/import_assets.py)" % [pn, f])
+				p.append("assets pack '%s': missing file %s (re-run the importer (PSX Room panel → Import))" % [pn, f])
 	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://audio/sfx", "res://audio/music"]:
 		for f in _files_under(dir):
 			if not listed.has(f):
-				p.append("%s: not in data/assets.json (import it with tools/import_assets.py so it is credited)" % f)
+				p.append("%s: not in data/assets.json (import it with the importer (PSX Room panel → Import) so it is credited)" % f)
 	# props (scenery and object art)
 	var props := GameData.table("props")
 	for pid in props:

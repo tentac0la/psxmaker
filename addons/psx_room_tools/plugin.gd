@@ -359,7 +359,7 @@ func _selftest() -> void:
 		_set_import_dir(it)
 		_imp["authors"].text = "Test Artist"
 		_imp["kind"].select(2)   # props
-		_run_import()
+		await _run_import()
 		print("[selftest] import log: ", _imp["log"].text.replace("\n", " | "))
 	_validate()
 	EditorInterface.save_scene()
@@ -501,7 +501,7 @@ func _build_import_tab() -> void:
 	sc.add_child(v)
 	tabs.add_child(sc)
 	var intro := Label.new()
-	intro.text = "1. Download a pack (OpenGameArt, LPC, itch.io) and unzip it.\n2. Choose the folder.\n3. Say who made it and the license (check its page or readme).\n4. Import. New art shows up in the Props and Paint tabs."
+	intro.text = "Works with no other software. (Optional: ffmpeg converts FLAC music and shrinks sound effects.)\n1. Download a pack (OpenGameArt, LPC, itch.io) and unzip it.\n2. Choose the folder.\n3. Say who made it and the license (check its page or readme).\n4. Import. New art shows up in the Props and Paint tabs."
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro.add_theme_font_size_override("font_size", 11)
 	v.add_child(intro)
@@ -653,7 +653,7 @@ func _run_import() -> void:
 	var f := FileAccess.open(dest.path_join("pack.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(meta, "\t"))
 	f.close()
-	_run_importer(["--pack", nm])
+	await _run_importer(["--pack", nm])
 
 
 func _copy_dir(from: String, to: String) -> void:
@@ -667,19 +667,11 @@ func _copy_dir(from: String, to: String) -> void:
 		_copy_dir(from.path_join(sub), to.path_join(sub))
 
 
-## Runs tools/import_assets.py with whichever Python is installed, then rescans the project.
+## Runs the importer (tools/asset_importer.gd) right here in the editor, then rescans the project.
 func _run_importer(extra: Array) -> void:
 	var lg: TextEdit = _imp["log"]
-	var py := ""
-	for cand in ["python3", "python", "py"]:
-		if OS.execute(cand, ["-c", "import PIL"], [], true) == 0:
-			py = cand
-			break
-	if py == "":
-		lg.text = "Python 3 with Pillow wasn't found.\nInstall Python from python.org, then run:  pip install pillow\n(ffmpeg is also needed for music/sound conversion.)"
-		return
-	var out: Array = []
-	var proj := ProjectSettings.globalize_path("res://")
-	var code := OS.execute(py, [proj.path_join("tools/import_assets.py"), "--project", proj] + extra, out, true)
-	lg.text = "\n".join(out) + ("" if code == 0 else "\n(importer exited with code %d)" % code)
+	lg.text = "Importing..."
+	await get_tree().process_frame   # let the panel redraw before the work starts
+	var only := str(extra[1]) if extra.size() >= 2 and extra[0] == "--pack" else ""
+	lg.text = AssetImporter.new().run(only)
 	EditorInterface.get_resource_filesystem().scan()
