@@ -1,11 +1,193 @@
 {
 	"_doc": "Party units: class + level + stats (scores); HP, proficiencies and abilities come from data/classes.json; ac is the unarmored base (10) + DEX mod + gear. Other units: stats, level (sets proficiency), hp, ac (base, + DEX mod), abilities, xp (awarded on defeat). skills: extra proficiencies. equipment: starting gear. loot: dropped on death (\"gold\" = money). items: consumables it carries and can use.",
-	"fighter": {"name": "Fighter", "ac": 10, "equipment": {"weapon": "rusty_sword", "armor": "chain_shirt"}, "speed": 9, "color": "#4a7ac9", "stats": {"str": 16, "dex": 12, "con": 15, "int": 8, "wis": 10, "cha": 12}, "class": "fighter", "level": 1, "skills": ["persuasion"]},
-	"ranger": {"name": "Ranger", "ac": 10, "equipment": {"weapon": "longbow", "armor": "leather_armor"}, "speed": 10, "color": "#4fa05a", "stats": {"str": 10, "dex": 16, "con": 14, "int": 10, "wis": 14, "cha": 8}, "class": "ranger", "level": 1},
-	"wizard": {"name": "Wizard", "ac": 10, "speed": 9, "color": "#8a5ac9", "stats": {"str": 8, "dex": 14, "con": 14, "int": 16, "wis": 12, "cha": 10}, "class": "wizard", "level": 1},
-	"cleric": {"name": "Cleric", "ac": 10, "equipment": {"armor": "leather_armor"}, "speed": 9, "color": "#d9c25a", "stats": {"str": 14, "dex": 10, "con": 14, "int": 8, "wis": 16, "cha": 12}, "class": "cleric", "level": 1},
-	"bandit": {"name": "Bandit", "hp": 9, "ac": 11, "speed": 9, "abilities": ["melee"], "color": "#b33a3a", "sight": 5, "loot": {"healing_potion": 1, "gold": 8}, "stats": {"str": 12, "dex": 12, "con": 12, "int": 10, "wis": 10, "cha": 10}, "level": 1, "xp": 50},
-	"bandit_archer": {"name": "Archer", "hp": 8, "ac": 10, "speed": 9, "abilities": ["bow", "dagger"], "color": "#c96a3a", "sight": 7, "loot": {"gold": 6}, "items": {"firebomb": 1}, "stats": {"str": 10, "dex": 14, "con": 12, "int": 10, "wis": 12, "cha": 10}, "level": 1, "xp": 50},
-	"bandit_lieutenant": {"name": "Lieutenant", "hp": 28, "ac": 14, "speed": 9, "abilities": ["melee", "bow"], "color": "#7a2020", "sight": 6, "loot": {"fire_wand": 1, "gold": 40}, "items": {"healing_potion": 1}, "stats": {"str": 15, "dex": 14, "con": 14, "int": 10, "wis": 11, "cha": 13}, "level": 3, "xp": 200, "skills": ["athletics", "intimidation"]},
-	"merchant": {"name": "Merchant", "hp": 10, "ac": 10, "speed": 9, "abilities": ["dagger"], "color": "#3a9a8a", "stats": {"str": 10, "dex": 10, "con": 10, "int": 12, "wis": 12, "cha": 14}, "level": 1, "xp": 0}
+	"fighter": {
+		"name": "Fighter",
+		"ac": 10,
+		"equipment": {
+			"weapon": "rusty_sword",
+			"armor": "chain_shirt"
+		},
+		"speed": 9,
+		"color": "#4a7ac9",
+		"stats": {
+			"str": 16,
+			"dex": 12,
+			"con": 15,
+			"int": 8,
+			"wis": 10,
+			"cha": 12
+		},
+		"class": "fighter",
+		"level": 1,
+		"skills": [
+			"persuasion"
+		],
+		"choices": [
+			"style_dueling"
+		]
+	},
+	"ranger": {
+		"name": "Ranger",
+		"ac": 10,
+		"equipment": {
+			"weapon": "longbow",
+			"armor": "leather_armor"
+		},
+		"speed": 10,
+		"color": "#4fa05a",
+		"stats": {
+			"str": 10,
+			"dex": 16,
+			"con": 14,
+			"int": 10,
+			"wis": 14,
+			"cha": 8
+		},
+		"class": "ranger",
+		"level": 1
+	},
+	"wizard": {
+		"name": "Wizard",
+		"ac": 10,
+		"speed": 9,
+		"color": "#8a5ac9",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 14,
+			"int": 16,
+			"wis": 12,
+			"cha": 10
+		},
+		"class": "wizard",
+		"level": 1
+	},
+	"cleric": {
+		"name": "Cleric",
+		"ac": 10,
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"speed": 9,
+		"color": "#d9c25a",
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 14,
+			"int": 8,
+			"wis": 16,
+			"cha": 12
+		},
+		"class": "cleric",
+		"level": 1,
+		"choices": [
+			"order_thaumaturge"
+		]
+	},
+	"bandit": {
+		"name": "Bandit",
+		"hp": 9,
+		"ac": 11,
+		"speed": 9,
+		"abilities": [
+			"melee"
+		],
+		"color": "#b33a3a",
+		"sight": 5,
+		"loot": {
+			"healing_potion": 1,
+			"gold": 8
+		},
+		"stats": {
+			"str": 12,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 50
+	},
+	"bandit_archer": {
+		"name": "Archer",
+		"hp": 8,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"bow",
+			"dagger"
+		],
+		"color": "#c96a3a",
+		"sight": 7,
+		"loot": {
+			"gold": 6
+		},
+		"items": {
+			"firebomb": 1
+		},
+		"stats": {
+			"str": 10,
+			"dex": 14,
+			"con": 12,
+			"int": 10,
+			"wis": 12,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 50
+	},
+	"bandit_lieutenant": {
+		"name": "Lieutenant",
+		"hp": 28,
+		"ac": 14,
+		"speed": 9,
+		"abilities": [
+			"melee",
+			"bow"
+		],
+		"color": "#7a2020",
+		"sight": 6,
+		"loot": {
+			"fire_wand": 1,
+			"gold": 40
+		},
+		"items": {
+			"healing_potion": 1
+		},
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 14,
+			"int": 10,
+			"wis": 11,
+			"cha": 13
+		},
+		"level": 3,
+		"xp": 200,
+		"skills": [
+			"athletics",
+			"intimidation"
+		]
+	},
+	"merchant": {
+		"name": "Merchant",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0
+	}
 }

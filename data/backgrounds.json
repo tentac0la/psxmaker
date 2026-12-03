@@ -1,0 +1,59 @@
+{
+	"_doc": "Backgrounds (SRD 5.2.1, CC-BY-4.0). abilities: the three stats the background can raise (+2/+1, or +1 to all three; picked in the creator). skills: 2 proficiencies. feat: origin feat from feats.json. Add your own in the same shape; text is yours to write.",
+	"acolyte": {
+		"name": "Acolyte",
+		"abilities": [
+			"int",
+			"wis",
+			"cha"
+		],
+		"skills": [
+			"insight",
+			"religion"
+		],
+		"feat": "magic_initiate_cleric",
+		"desc": "[PLACEHOLDER]"
+	},
+	"criminal": {
+		"name": "Criminal",
+		"abilities": [
+			"dex",
+			"con",
+			"int"
+		],
+		"skills": [
+			"sleight_of_hand",
+			"stealth"
+		],
+		"feat": "alert",
+		"desc": "[PLACEHOLDER]"
+	},
+	"sage": {
+		"name": "Sage",
+		"abilities": [
+			"con",
+			"int",
+			"wis"
+		],
+		"skills": [
+			"arcana",
+			"history"
+		],
+		"feat": "magic_initiate_wizard",
+		"desc": "[PLACEHOLDER]"
+	},
+	"soldier": {
+		"name": "Soldier",
+		"abilities": [
+			"str",
+			"dex",
+			"con"
+		],
+		"skills": [
+			"athletics",
+			"intimidation"
+		],
+		"feat": "savage_attacker",
+		"desc": "[PLACEHOLDER]"
+	}
+}

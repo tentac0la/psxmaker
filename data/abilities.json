@@ -1,39 +1,1002 @@
 {
-	"_doc": "slot: spell level; costs one spell slot of that level or higher (class slots). type: attack | heal | self | buff | special (handled by a rule module). cost: action (default) | bonus. uses: per long rest. stat: str/dex/... or 'spell' (class spell_stat). weapon: true = extra attacks, weapon damage bonus and crit range apply. aoe_radius: hits every unit in radius around the target (aoe_center 'self' = around the user); friendly_fire defaults true. save: {stat, half} = targets roll vs the user's spell DC instead of an attack roll. scale: {level: dice} upgrades damage at that character level. effects (self/buff): heal (LEVEL = user level), restore_action, status + rounds. anim: sprite animation. Damage/heal dice: 'MOD' = user's stat modifier.",
-
-	"melee":          {"name": "Melee", "anim": "slash", "type": "attack", "stat": "str", "weapon": true, "range": 1.6, "damage": "1d8+MOD"},
-	"dagger":         {"name": "Dagger", "anim": "slash", "type": "attack", "stat": "dex", "weapon": true, "range": 1.6, "damage": "1d4+MOD"},
-	"bow":            {"name": "Shortbow", "anim": "shoot", "type": "attack", "stat": "dex", "weapon": true, "range": 14.0, "damage": "1d6+MOD"},
-
-	"second_wind":    {"name": "Second Wind", "anim": "spellcast", "type": "self", "cost": "bonus", "uses": 1, "range": 0, "effects": {"heal": "1d10+LEVEL"}},
-	"action_surge":   {"name": "Action Surge", "anim": "spellcast", "type": "self", "cost": "free", "uses": 1, "range": 0, "effects": {"restore_action": true}},
-
-	"hunters_mark":   {"name": "Hunter's Mark", "anim": "spellcast", "type": "attack", "cost": "bonus", "slot": 1, "auto_hit": true, "range": 18.0, "damage": "0", "apply_status": "marked", "status_rounds": 3},
-	"volley":         {"name": "Volley", "anim": "shoot", "type": "attack", "stat": "dex", "slot": 2, "range": 14.0, "damage": "1d8+MOD", "aoe_radius": 2.5, "friendly_fire": false, "save": {"stat": "dex", "half": true}},
-
-	"fire_bolt":      {"name": "Fire Bolt", "anim": "spellcast", "type": "attack", "stat": "spell", "range": 12.0, "damage": "1d10", "scale": {"5": "2d10", "11": "3d10"},
-	                   "element": "fire", "can_target_ground": true, "surface": "fire", "surface_radius": 1.0, "surface_rounds": 2},
-	"magic_missile":  {"name": "Magic Missile", "anim": "spellcast", "type": "attack", "auto_hit": true, "slot": 1, "range": 12.0, "damage": "3d4+3", "element": "force"},
-	"sleep":          {"name": "Sleep", "anim": "spellcast", "type": "attack", "stat": "spell", "slot": 1, "range": 9.0, "damage": "0", "aoe_radius": 2.0, "friendly_fire": false,
-	                   "save": {"stat": "wis", "half": false}, "apply_status": "asleep", "status_rounds": 2},
-	"burning_hands":  {"name": "Burning Hands", "anim": "spellcast", "type": "attack", "stat": "spell", "slot": 1, "range": 4.0, "damage": "3d6", "aoe_radius": 2.0,
-	                   "save": {"stat": "dex", "half": true}, "element": "fire", "surface": "fire", "surface_radius": 1.5, "surface_rounds": 2, "can_target_ground": true},
-	"ray_of_frost":   {"name": "Ray of Frost", "anim": "spellcast", "type": "attack", "stat": "spell", "range": 14.0, "damage": "1d8", "scale": {"5": "2d8"}, "element": "cold", "apply_status": "slowed", "status_rounds": 1},
-	"fireball":       {"name": "Fireball", "anim": "spellcast", "type": "attack", "stat": "spell", "slot": 3, "range": 18.0, "damage": "8d6", "aoe_radius": 3.5,
-	                   "save": {"stat": "dex", "half": true}, "element": "fire", "surface": "fire", "surface_radius": 3.0, "surface_rounds": 2, "can_target_ground": true},
-	"haste":          {"name": "Haste", "anim": "spellcast", "type": "buff", "slot": 3, "range": 9.0, "effects": {"status": "hasted", "rounds": 4}},
-
-	"sacred_flame":   {"name": "Sacred Flame", "anim": "spellcast", "type": "attack", "stat": "spell", "range": 12.0, "damage": "1d8", "scale": {"5": "2d8"}, "element": "radiant",
-	                   "save": {"stat": "dex", "half": false}},
-	"channel_divinity": {"name": "Channel Divinity", "anim": "spellcast", "type": "heal", "uses": 1, "range": 0, "amount": "2d8+MOD", "aoe_radius": 4.0, "aoe_center": "self"},
-	"bless":          {"name": "Bless", "anim": "spellcast", "type": "buff", "cost": "bonus", "slot": 1, "range": 9.0, "effects": {"status": "blessed", "rounds": 3}},
-	"shield_of_faith":{"name": "Shield of Faith", "anim": "spellcast", "type": "buff", "cost": "bonus", "slot": 1, "range": 9.0, "effects": {"status": "shielded", "rounds": 3}},
-	"radiant_burst":  {"name": "Radiant Burst", "anim": "spellcast", "type": "attack", "stat": "spell", "slot": 3, "range": 0, "damage": "4d8", "aoe_radius": 3.0, "aoe_center": "self",
-	                   "friendly_fire": false, "save": {"stat": "con", "half": true}, "element": "radiant"},
-	"mass_heal":      {"name": "Mass Heal", "anim": "spellcast", "type": "heal", "slot": 4, "range": 0, "amount": "3d8+MOD", "aoe_radius": 6.0, "aoe_center": "self"},
-	"heal":           {"name": "Heal", "anim": "spellcast", "type": "heal", "slot": 1, "range": 9.0, "amount": "1d8+MOD"},
-
-	"throw_firebomb": {"name": "Firebomb", "anim": "slash", "type": "attack", "auto_hit": true, "range": 8.0, "damage": "2d6", "aoe_radius": 1.5,
-	                   "element": "fire", "can_target_ground": true, "surface": "fire", "surface_radius": 1.5, "surface_rounds": 2,
-	                   "apply_status": "burning", "status_rounds": 2, "consumes": "firebomb"}
+	"_doc": "slot: spell level; costs one spell slot of that level or higher (class slots). type: attack | heal | self | buff | special (handled by a rule module). cost: action (default) | bonus. uses: per long rest. stat: str/dex/... or 'spell' (class spell_stat). weapon: true = extra attacks, weapon damage bonus and crit range apply. aoe_radius: hits every unit in radius around the target (aoe_center 'self' = around the user); friendly_fire defaults true. save: {stat, half} = targets roll vs the user's spell DC instead of an attack roll. scale: {level: dice} upgrades damage at that character level. effects (self/buff): heal (LEVEL = user level), restore_action, status + rounds. anim: sprite animation. Damage/heal dice: 'MOD' = user's stat modifier. ai: hint for the AI: 'opener' (self buff used at the start of a turn when foes are near, bonus/free cost), 'opener_melee' (only with a foe in reach), 'mark' (bonus-action debuff on an unmarked foe). extra_damage: dice added on a hit (smites). swings / swings_scale: hits per use (Flurry, Eldritch Blast beams). pool / pool_cost: spend a class resource. requires_status: usable only while that status is on.",
+	"melee": {
+		"name": "Melee",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "str",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "1d8+MOD"
+	},
+	"dagger": {
+		"name": "Dagger",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "1d4+MOD"
+	},
+	"bow": {
+		"name": "Shortbow",
+		"anim": "shoot",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 14.0,
+		"damage": "1d6+MOD"
+	},
+	"second_wind": {
+		"name": "Second Wind",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"uses": 1,
+		"range": 0,
+		"effects": {
+			"heal": "1d10+LEVEL"
+		}
+	},
+	"action_surge": {
+		"name": "Action Surge",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "free",
+		"uses": 1,
+		"range": 0,
+		"effects": {
+			"restore_action": true
+		}
+	},
+	"hunters_mark": {
+		"name": "Hunter's Mark",
+		"anim": "spellcast",
+		"type": "attack",
+		"cost": "bonus",
+		"slot": 1,
+		"auto_hit": true,
+		"range": 18.0,
+		"damage": "0",
+		"apply_status": "marked",
+		"status_rounds": 3,
+		"ai": "mark"
+	},
+	"volley": {
+		"name": "Volley",
+		"anim": "shoot",
+		"type": "attack",
+		"stat": "dex",
+		"slot": 2,
+		"range": 14.0,
+		"damage": "1d8+MOD",
+		"aoe_radius": 2.5,
+		"friendly_fire": false,
+		"save": {
+			"stat": "dex",
+			"half": true
+		}
+	},
+	"fire_bolt": {
+		"name": "Fire Bolt",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"range": 12.0,
+		"damage": "1d10",
+		"scale": {
+			"5": "2d10",
+			"11": "3d10"
+		},
+		"element": "fire",
+		"can_target_ground": true,
+		"surface": "fire",
+		"surface_radius": 1.0,
+		"surface_rounds": 2
+	},
+	"magic_missile": {
+		"name": "Magic Missile",
+		"anim": "spellcast",
+		"type": "attack",
+		"auto_hit": true,
+		"slot": 1,
+		"range": 12.0,
+		"damage": "3d4+3",
+		"element": "force"
+	},
+	"sleep": {
+		"name": "Sleep",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"slot": 1,
+		"range": 9.0,
+		"damage": "0",
+		"aoe_radius": 2.0,
+		"friendly_fire": false,
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"apply_status": "asleep",
+		"status_rounds": 2
+	},
+	"burning_hands": {
+		"name": "Burning Hands",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"slot": 1,
+		"range": 4.0,
+		"damage": "3d6",
+		"aoe_radius": 2.0,
+		"save": {
+			"stat": "dex",
+			"half": true
+		},
+		"element": "fire",
+		"surface": "fire",
+		"surface_radius": 1.5,
+		"surface_rounds": 2,
+		"can_target_ground": true
+	},
+	"ray_of_frost": {
+		"name": "Ray of Frost",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"range": 14.0,
+		"damage": "1d8",
+		"scale": {
+			"5": "2d8"
+		},
+		"element": "cold",
+		"apply_status": "slowed",
+		"status_rounds": 1
+	},
+	"fireball": {
+		"name": "Fireball",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"slot": 3,
+		"range": 18.0,
+		"damage": "8d6",
+		"aoe_radius": 3.5,
+		"save": {
+			"stat": "dex",
+			"half": true
+		},
+		"element": "fire",
+		"surface": "fire",
+		"surface_radius": 3.0,
+		"surface_rounds": 2,
+		"can_target_ground": true
+	},
+	"haste": {
+		"name": "Haste",
+		"anim": "spellcast",
+		"type": "buff",
+		"slot": 3,
+		"range": 9.0,
+		"effects": {
+			"status": "hasted",
+			"rounds": 4
+		}
+	},
+	"sacred_flame": {
+		"name": "Sacred Flame",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"range": 12.0,
+		"damage": "1d8",
+		"scale": {
+			"5": "2d8"
+		},
+		"element": "radiant",
+		"save": {
+			"stat": "dex",
+			"half": false
+		}
+	},
+	"channel_divinity": {
+		"name": "Channel Divinity",
+		"anim": "spellcast",
+		"type": "heal",
+		"uses": 1,
+		"range": 0,
+		"amount": "2d8+MOD",
+		"aoe_radius": 4.0,
+		"aoe_center": "self"
+	},
+	"bless": {
+		"name": "Bless",
+		"anim": "spellcast",
+		"type": "buff",
+		"cost": "bonus",
+		"slot": 1,
+		"range": 9.0,
+		"effects": {
+			"status": "blessed",
+			"rounds": 3
+		}
+	},
+	"shield_of_faith": {
+		"name": "Shield of Faith",
+		"anim": "spellcast",
+		"type": "buff",
+		"cost": "bonus",
+		"slot": 1,
+		"range": 9.0,
+		"effects": {
+			"status": "shielded",
+			"rounds": 3
+		}
+	},
+	"radiant_burst": {
+		"name": "Radiant Burst",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "spell",
+		"slot": 3,
+		"range": 0,
+		"damage": "4d8",
+		"aoe_radius": 3.0,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"save": {
+			"stat": "con",
+			"half": true
+		},
+		"element": "radiant"
+	},
+	"mass_heal": {
+		"name": "Mass Heal",
+		"anim": "spellcast",
+		"type": "heal",
+		"slot": 4,
+		"range": 0,
+		"amount": "3d8+MOD",
+		"aoe_radius": 6.0,
+		"aoe_center": "self"
+	},
+	"heal": {
+		"name": "Heal",
+		"anim": "spellcast",
+		"type": "heal",
+		"slot": 1,
+		"range": 9.0,
+		"amount": "1d8+MOD"
+	},
+	"throw_firebomb": {
+		"name": "Firebomb",
+		"anim": "slash",
+		"type": "attack",
+		"auto_hit": true,
+		"range": 8.0,
+		"damage": "2d6",
+		"aoe_radius": 1.5,
+		"element": "fire",
+		"can_target_ground": true,
+		"surface": "fire",
+		"surface_radius": 1.5,
+		"surface_rounds": 2,
+		"apply_status": "burning",
+		"status_rounds": 2,
+		"consumes": "firebomb"
+	},
+	"shortsword": {
+		"name": "Shortsword",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "1d6+MOD"
+	},
+	"unarmed_strike": {
+		"name": "Unarmed Strike",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "1d6+MOD",
+		"scale": {
+			"5": "1d8+MOD"
+		}
+	},
+	"martial_arts": {
+		"name": "Martial Arts (bonus strike)",
+		"anim": "slash",
+		"type": "attack",
+		"cost": "bonus",
+		"stat": "dex",
+		"weapon": true,
+		"swings": 1,
+		"range": 1.6,
+		"damage": "1d6+MOD",
+		"scale": {
+			"5": "1d8+MOD"
+		}
+	},
+	"flurry_of_blows": {
+		"name": "Flurry of Blows",
+		"anim": "slash",
+		"type": "attack",
+		"cost": "bonus",
+		"pool": "focus",
+		"stat": "dex",
+		"weapon": true,
+		"swings": 2,
+		"range": 1.6,
+		"damage": "1d6+MOD",
+		"scale": {
+			"5": "1d8+MOD"
+		}
+	},
+	"open_hand_flurry": {
+		"name": "Flurry of Blows (Open Hand)",
+		"anim": "slash",
+		"type": "attack",
+		"cost": "bonus",
+		"pool": "focus",
+		"stat": "dex",
+		"weapon": true,
+		"swings": 2,
+		"range": 1.6,
+		"damage": "1d6+MOD",
+		"scale": {
+			"5": "1d8+MOD"
+		},
+		"apply_status": "prone",
+		"status_rounds": 1,
+		"status_save": "dex"
+	},
+	"patient_defense": {
+		"name": "Patient Defense",
+		"anim": "idle",
+		"type": "self",
+		"cost": "bonus",
+		"pool": "focus",
+		"range": 0,
+		"effects": {
+			"status": "dodging",
+			"rounds": 1
+		}
+	},
+	"step_of_the_wind": {
+		"name": "Step of the Wind",
+		"anim": "idle",
+		"type": "self",
+		"cost": "bonus",
+		"pool": "focus",
+		"range": 0,
+		"effects": {
+			"status": "wind_step",
+			"rounds": 1
+		}
+	},
+	"stunning_strike": {
+		"name": "Stunning Strike",
+		"anim": "slash",
+		"type": "attack",
+		"pool": "focus",
+		"stat": "dex",
+		"weapon": true,
+		"swings": 1,
+		"range": 1.6,
+		"damage": "1d8+MOD",
+		"apply_status": "stunned",
+		"status_rounds": 1,
+		"status_save": "con"
+	},
+	"wholeness_of_body": {
+		"name": "Wholeness of Body",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"uses": 2,
+		"range": 0,
+		"stat": "wis",
+		"effects": {
+			"heal": "1d8+MOD"
+		}
+	},
+	"rage": {
+		"name": "Rage",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"pool": "rage",
+		"range": 0,
+		"effects": {
+			"status": "raging",
+			"rounds": 10
+		},
+		"ai": "opener"
+	},
+	"reckless_attack": {
+		"name": "Reckless Attack",
+		"anim": "idle",
+		"type": "self",
+		"cost": "free",
+		"range": 0,
+		"effects": {
+			"status": "reckless",
+			"rounds": 1
+		},
+		"ai": "opener_melee"
+	},
+	"cunning_dash": {
+		"name": "Cunning Action: Dash",
+		"anim": "idle",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"effects": {
+			"status": "dashing",
+			"rounds": 1
+		}
+	},
+	"cunning_disengage": {
+		"name": "Cunning Action: Disengage",
+		"anim": "idle",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"effects": {
+			"status": "disengaged",
+			"rounds": 1
+		}
+	},
+	"steady_aim": {
+		"name": "Steady Aim",
+		"anim": "idle",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"effects": {
+			"status": "steady_aim",
+			"rounds": 1
+		}
+	},
+	"lay_on_hands": {
+		"name": "Lay on Hands",
+		"anim": "spellcast",
+		"type": "heal",
+		"cost": "bonus",
+		"pool": "lay_on_hands",
+		"range": 1.6,
+		"amount": "2d6+LEVEL"
+	},
+	"divine_smite": {
+		"name": "Divine Smite",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "str",
+		"weapon": true,
+		"swings": 1,
+		"slot": 1,
+		"range": 1.6,
+		"damage": "1d8+MOD",
+		"extra_damage": "2d8",
+		"element": "radiant"
+	},
+	"blinding_smite": {
+		"name": "Blinding Smite",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "str",
+		"weapon": true,
+		"swings": 1,
+		"slot": 3,
+		"range": 1.6,
+		"damage": "1d8+MOD",
+		"extra_damage": "3d8",
+		"element": "radiant",
+		"apply_status": "blinded",
+		"status_rounds": 2,
+		"status_save": "con"
+	},
+	"sacred_weapon": {
+		"name": "Sacred Weapon",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"pool": "channel",
+		"range": 0,
+		"effects": {
+			"status": "sacred_weapon",
+			"rounds": 10
+		},
+		"ai": "opener"
+	},
+	"bardic_inspiration": {
+		"name": "Bardic Inspiration",
+		"anim": "spellcast",
+		"type": "buff",
+		"cost": "bonus",
+		"pool": "inspiration",
+		"range": 18.0,
+		"effects": {
+			"status": "inspired",
+			"rounds": 3
+		}
+	},
+	"cutting_words": {
+		"name": "Cutting Words",
+		"anim": "spellcast",
+		"type": "attack",
+		"cost": "bonus",
+		"pool": "inspiration",
+		"auto_hit": true,
+		"range": 18.0,
+		"damage": "0",
+		"apply_status": "unnerved",
+		"status_rounds": 1
+	},
+	"wild_shape": {
+		"name": "Wild Shape",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"pool": "wild_shape",
+		"range": 0,
+		"effects": {
+			"status": "wild_shape",
+			"rounds": 10,
+			"temp_hp": "2d8+LEVEL"
+		},
+		"ai": "opener"
+	},
+	"beast_maul": {
+		"name": "Beast Maul",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "wis",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "2d6+MOD"
+	},
+	"lands_aid": {
+		"name": "Land's Aid",
+		"type": "attack",
+		"pool": "wild_shape",
+		"anim": "spellcast",
+		"stat": "spell",
+		"range": 18.0,
+		"damage": "2d6",
+		"scale": {
+			"10": "3d6"
+		},
+		"aoe_radius": 3.0,
+		"friendly_fire": false,
+		"save": {
+			"stat": "con",
+			"half": true
+		},
+		"element": "necrotic"
+	},
+	"innate_sorcery": {
+		"name": "Innate Sorcery",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"uses": 2,
+		"range": 0,
+		"effects": {
+			"status": "innate_sorcery",
+			"rounds": 10
+		},
+		"ai": "opener"
+	},
+	"quickened_spell": {
+		"name": "Quickened Spell",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "free",
+		"pool": "sorcery",
+		"pool_cost": 2,
+		"range": 0,
+		"effects": {
+			"restore_action": true
+		}
+	},
+	"pact_blade": {
+		"name": "Pact Blade",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "cha",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "1d8+MOD"
+	},
+	"fiendish_vigor": {
+		"name": "Fiendish Vigor",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "action",
+		"range": 0,
+		"effects": {
+			"temp_hp": "1d4+4"
+		}
+	},
+	"preserve_life": {
+		"name": "Preserve Life",
+		"anim": "spellcast",
+		"type": "heal",
+		"pool": "channel",
+		"range": 0,
+		"amount": "LEVELd2+LEVEL",
+		"aoe_radius": 9.0,
+		"aoe_center": "self"
+	},
+	"tireless": {
+		"name": "Tireless",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "action",
+		"uses": 2,
+		"stat": "wis",
+		"range": 0,
+		"effects": {
+			"temp_hp": "1d8+MOD"
+		}
+	},
+	"feral_charge": {
+		"name": "Feral Strike",
+		"anim": "slash",
+		"type": "attack",
+		"cost": "bonus",
+		"requires_status": "raging",
+		"stat": "str",
+		"weapon": true,
+		"swings": 1,
+		"range": 1.6,
+		"damage": "1d8+MOD"
+	},
+	"vicious_mockery": {
+		"name": "Vicious Mockery",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "1d6",
+		"scale": {
+			"5": "2d6"
+		},
+		"element": "psychic",
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"apply_status": "unnerved",
+		"status_rounds": 1
+	},
+	"healing_word": {
+		"name": "Healing Word",
+		"anim": "spellcast",
+		"type": "heal",
+		"cost": "bonus",
+		"slot": 1,
+		"range": 18.0,
+		"amount": "2d4+MOD"
+	},
+	"dissonant_whispers": {
+		"name": "Dissonant Whispers",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 1,
+		"range": 18.0,
+		"damage": "3d6",
+		"element": "psychic",
+		"save": {
+			"stat": "wis",
+			"half": true
+		},
+		"apply_status": "frightened",
+		"status_rounds": 1
+	},
+	"thunderwave": {
+		"name": "Thunderwave",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 1,
+		"range": 0,
+		"damage": "2d8",
+		"aoe_radius": 3.0,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"element": "thunder",
+		"save": {
+			"stat": "con",
+			"half": true
+		}
+	},
+	"shatter": {
+		"name": "Shatter",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 2,
+		"range": 18.0,
+		"damage": "3d8",
+		"aoe_radius": 3.0,
+		"element": "thunder",
+		"save": {
+			"stat": "con",
+			"half": true
+		},
+		"can_target_ground": true
+	},
+	"hold_person": {
+		"name": "Hold Person",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 2,
+		"range": 18.0,
+		"damage": "0",
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"apply_status": "paralyzed",
+		"status_rounds": 2
+	},
+	"hypnotic_pattern": {
+		"name": "Hypnotic Pattern",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 3,
+		"range": 18.0,
+		"damage": "0",
+		"aoe_radius": 3.0,
+		"friendly_fire": false,
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"apply_status": "asleep",
+		"status_rounds": 2,
+		"can_target_ground": true
+	},
+	"mass_cure_wounds": {
+		"name": "Mass Cure Wounds",
+		"anim": "spellcast",
+		"type": "heal",
+		"slot": 5,
+		"range": 18.0,
+		"amount": "5d8+MOD",
+		"aoe_radius": 4.0
+	},
+	"guiding_bolt": {
+		"name": "Guiding Bolt",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 1,
+		"range": 36.0,
+		"damage": "4d6",
+		"element": "radiant",
+		"apply_status": "outlined",
+		"status_rounds": 1
+	},
+	"spiritual_weapon": {
+		"name": "Spiritual Weapon",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"cost": "bonus",
+		"slot": 2,
+		"range": 18.0,
+		"damage": "1d8+MOD",
+		"element": "force"
+	},
+	"produce_flame": {
+		"name": "Produce Flame",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "1d8",
+		"scale": {
+			"5": "2d8"
+		},
+		"element": "fire",
+		"can_target_ground": true
+	},
+	"entangle": {
+		"name": "Entangle",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 1,
+		"range": 18.0,
+		"damage": "0",
+		"aoe_radius": 3.0,
+		"friendly_fire": false,
+		"save": {
+			"stat": "str",
+			"half": false
+		},
+		"apply_status": "restrained",
+		"status_rounds": 2,
+		"can_target_ground": true
+	},
+	"moonbeam": {
+		"name": "Moonbeam",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 2,
+		"range": 18.0,
+		"damage": "2d10",
+		"aoe_radius": 1.5,
+		"element": "radiant",
+		"save": {
+			"stat": "con",
+			"half": true
+		},
+		"can_target_ground": true
+	},
+	"call_lightning": {
+		"name": "Call Lightning",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 3,
+		"range": 18.0,
+		"damage": "3d10",
+		"aoe_radius": 1.5,
+		"element": "lightning",
+		"save": {
+			"stat": "dex",
+			"half": true
+		},
+		"can_target_ground": true
+	},
+	"chromatic_orb": {
+		"name": "Chromatic Orb",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 1,
+		"range": 27.0,
+		"damage": "3d8",
+		"element": "fire"
+	},
+	"shocking_grasp": {
+		"name": "Shocking Grasp",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d8",
+		"scale": {
+			"5": "2d8"
+		},
+		"element": "lightning"
+	},
+	"scorching_ray": {
+		"name": "Scorching Ray",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 2,
+		"swings": 3,
+		"range": 36.0,
+		"damage": "2d6",
+		"element": "fire"
+	},
+	"cone_of_cold": {
+		"name": "Cone of Cold",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 5,
+		"range": 0,
+		"damage": "8d8",
+		"aoe_radius": 5.0,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"element": "cold",
+		"save": {
+			"stat": "con",
+			"half": true
+		}
+	},
+	"eldritch_blast": {
+		"name": "Eldritch Blast",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"range": 36.0,
+		"damage": "1d10",
+		"swings": 1,
+		"swings_scale": {
+			"5": 2
+		},
+		"element": "force"
+	},
+	"hex": {
+		"name": "Hex",
+		"anim": "spellcast",
+		"type": "attack",
+		"cost": "bonus",
+		"slot": 1,
+		"auto_hit": true,
+		"range": 27.0,
+		"damage": "0",
+		"apply_status": "hexed",
+		"status_rounds": 10,
+		"ai": "mark"
+	},
+	"flame_strike": {
+		"name": "Flame Strike",
+		"anim": "spellcast",
+		"stat": "spell",
+		"type": "attack",
+		"slot": 5,
+		"range": 18.0,
+		"damage": "10d6",
+		"aoe_radius": 2.0,
+		"element": "fire",
+		"save": {
+			"stat": "dex",
+			"half": true
+		},
+		"can_target_ground": true,
+		"surface": "fire",
+		"surface_radius": 2.0,
+		"surface_rounds": 2
+	},
+	"ensnaring_strike": {
+		"name": "Ensnaring Strike",
+		"anim": "shoot",
+		"type": "attack",
+		"cost": "bonus",
+		"slot": 1,
+		"stat": "dex",
+		"weapon": true,
+		"swings": 1,
+		"range": 14.0,
+		"damage": "1d6+MOD",
+		"extra_damage": "1d6",
+		"apply_status": "restrained",
+		"status_rounds": 2,
+		"status_save": "str"
+	},
+	"conjure_barrage": {
+		"name": "Conjure Barrage",
+		"anim": "shoot",
+		"type": "attack",
+		"stat": "spell",
+		"slot": 3,
+		"range": 0,
+		"damage": "5d8",
+		"aoe_radius": 4.0,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"save": {
+			"stat": "dex",
+			"half": true
+		}
+	},
+	"aid": {
+		"name": "Aid",
+		"anim": "spellcast",
+		"type": "buff",
+		"slot": 2,
+		"range": 9.0,
+		"effects": {
+			"status": "aided",
+			"rounds": 99
+		}
+	}
 }

@@ -73,6 +73,7 @@ func _next_turn() -> void:
 	current.has_action = true
 	current.has_bonus = true
 	current.has_reaction = true
+	current.turn_flags = {}
 	var skip = current.status_value("skip_turn")
 	var stand = current.status_value("stand_cost")
 	for line in current.tick_statuses():
@@ -224,6 +225,11 @@ func attack_advantage(user: Unit, ability: Dictionary, target: Unit) -> Dictiona
 	var aa = target.status_value("attackers_advantage")
 	if aa == "all" or (aa == "melee" and melee):
 		adv = true
+	var sa = user.status_value("self_advantage")   # Reckless Attack (melee), Innate Sorcery (spell)
+	if sa == "all" or (sa == "melee" and melee and ability.get("weapon", false)) or (sa == "spell" and str(ability.get("stat", "")) == "spell"):
+		adv = true
+	if target.status_value("attackers_disadvantage") == "all":   # Dodge, Patient Defense
+		dis = true
 	if not melee and target.status_value("ranged_attackers_disadvantage"):
 		dis = true
 	if user.status_value("attack_disadvantage"):
@@ -265,6 +271,8 @@ func damage_expr(user: Unit, ability: Dictionary, key := "damage") -> String:
 
 func avg_damage(user: Unit, ability: Dictionary) -> float:
 	var d := Dice.average(damage_expr(user, ability))
+	if ability.has("extra_damage"):
+		d += Dice.average(str(ability["extra_damage"]))
 	if ability.get("weapon", false):
 		d += user.dmg_bonus
 	elif ability.has("stat") and str(ability["stat"]) == "spell":
@@ -282,6 +290,9 @@ func aoe_targets(user: Unit, ability: Dictionary, center: Vector3) -> Array:
 			continue
 		if not ff and (u == user or (u.faction == "party") == (user.faction == "party")) and ability.get("type") != "heal":
 			continue
+		if user.status_value("sculpt_spells") and u != user and (u.faction == "party") == (user.faction == "party") \
+				and ability.get("type") != "heal" and str(ability.get("stat", "")) == "spell":
+			continue   # Evoker: spells spare allies
 		if ability.get("type") == "heal" and (u.faction == "party") != (user.faction == "party"):
 			continue
 		out.append(u)
@@ -343,6 +354,11 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 					_resolve_hit(user, ab, ab_name, t)
 			elif target is Unit:
 				var swings: int = user.attacks if ab.get("weapon", false) else 1
+				if ab.has("swings"):   # Flurry of Blows (2), Eldritch Blast beams (swings_scale)
+					swings = int(ab["swings"])
+				for lv in ab.get("swings_scale", {}):
+					if user.level >= int(lv):
+						swings = max(swings, int(ab["swings_scale"][lv]))
 				for i in swings:
 					if not target.alive:
 						break
@@ -368,9 +384,12 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
 		var dc := user.spell_dc()
-		var r := Rules.check(target, "save_" + st, dc)
+		var r := Rules.check(target, "save_" + st, dc, st in str(target.status_value("save_advantage")))
 		hit = not r["success"]
 		half = r["success"] and ab["save"].get("half", true)
+		if st == "dex" and target.status_value("evasion") and ab["save"].get("half", true):
+			hit = false
+			half = not r["success"]   # Evasion: success = nothing, failure = half
 		text = "%s save %d vs DC %d: %s" % [st.to_upper(), r["total"], dc, "saved" if r["success"] else "failed"]
 	elif ab.get("auto_hit", false):
 		hit = true
@@ -394,8 +413,34 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		return
 	Audio.sfx("crit" if crit else "hit")
 	var dmg := Dice.roll(dmg_expr)
+	if ab.get("weapon", false) and user.status_value("savage_attacker") and not user.turn_flags.has("savage"):
+		user.turn_flags["savage"] = true
+		dmg = max(dmg, Dice.roll(dmg_expr))   # Savage Attacker: roll twice, keep the better
 	if crit:
 		dmg += Dice.roll(dmg_expr.split("+")[0])   # crits double the dice, not the modifier
+	var riders: Array = []
+	if ab.has("extra_damage"):   # Divine Smite and friends
+		riders.append(str(ab["extra_damage"]))
+	if ab.get("weapon", false) and not ab.has("save"):
+		var sneak = user.status_value("sneak_attack")
+		if sneak != null and not user.turn_flags.has("sneak"):
+			var a2 := attack_advantage(user, ab, target)
+			var flanked: bool = main.all_units().any(func(o): return o != user and o.alive and o.faction == user.faction \
+				and MoveRules.flat_dist(o.global_position, target.global_position) <= 1.6)
+			if (a2["adv"] and not a2["dis"]) or flanked:
+				user.turn_flags["sneak"] = true
+				riders.append(_scaled(user, sneak))
+				text += " +sneak"
+		var fz = user.status_value("conditional_rider")   # Berserker Frenzy: {"needs": ["raging", "reckless"], "dice": "2d6"}
+		if fz is Dictionary and not user.turn_flags.has("frenzy") and fz.get("needs", []).all(func(s): return user.all_status_ids().has(s)):
+			user.turn_flags["frenzy"] = true
+			riders.append(str(fz.get("dice", "1d6")))
+		var cs = user.status_value("bonus_vs_wounded")   # Hunter: Colossus Slayer
+		if cs != null and target.hp < target.max_hp and not user.turn_flags.has("colossus"):
+			user.turn_flags["colossus"] = true
+			riders.append(str(cs))
+	for r_expr in riders:
+		dmg += Dice.roll(r_expr) + (Dice.roll(r_expr) if crit else 0)
 	if ab.get("weapon", false):
 		dmg += user.dmg_bonus
 	elif str(ab.get("stat", "")) == "spell":
@@ -410,9 +455,33 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		taken = target.take_damage(max(dmg, 1), element)
 	main.hud.post("%s %s -> %s: %s %s %d%s%s" % [user.display_name, ab_name, target.display_name, text,
 		"HALF" if half else "HIT", taken, " CRIT" if crit else "", " (resisted)" if taken < dmg else ""])
+	if not target.alive and taken > 0:
+		var dob = user.status_value("on_kill_temp_hp")   # Fiend: Dark One's Blessing
+		if dob != null:
+			user.temp_hp = max(user.temp_hp, user.mod(str(dob)) + user.level)
+			main.hud.post("  %s gains %d temporary HP" % [user.display_name, user.temp_hp])
 	if ab.has("apply_status") and target.alive and not half:
-		target.add_status(str(ab["apply_status"]), int(ab.get("status_rounds", 2)))
-		main.hud.post("  %s is %s" % [target.display_name, GameState.statuses_db.get(ab["apply_status"], {}).get("name", "")])
+		var resisted := false
+		if ab.has("status_save"):   # Stunning Strike, Open Hand: the target gets a save
+			resisted = Rules.check(target, "save_" + str(ab["status_save"]), user.spell_dc())["success"]
+		if resisted:
+			main.hud.post("  %s resists" % target.display_name)
+		else:
+			target.add_status(str(ab["apply_status"]), int(ab.get("status_rounds", 2)))
+			main.hud.post("  %s is %s" % [target.display_name, GameState.statuses_db.get(ab["apply_status"], {}).get("name", "")])
+
+
+## "3d6" or a level table {"1": "1d6", "3": "2d6"} (Sneak Attack).
+func _scaled(user: Unit, spec) -> String:
+	if spec is Dictionary:
+		var best := 0
+		var out := ""
+		for k in spec:
+			if user.level >= int(k) and int(k) >= best:
+				best = int(k)
+				out = str(spec[k])
+		return out
+	return str(spec)
 
 
 func _apply_effects(user: Unit, who: Unit, ab: Dictionary) -> void:
@@ -422,6 +491,10 @@ func _apply_effects(user: Unit, who: Unit, ab: Dictionary) -> void:
 		var amt := Dice.roll(damage_expr(user, {"damage": e["heal"], "stat": ab.get("stat", "con")}))
 		who.heal(amt)
 		main.hud.post("%s: %s heals %d" % [user.display_name, ab_name, amt])
+	if e.has("temp_hp"):
+		var t := Dice.roll(damage_expr(user, {"damage": e["temp_hp"], "stat": ab.get("stat", "con")}))
+		who.temp_hp = max(who.temp_hp, t)
+		main.hud.post("%s: %s, %d temporary HP" % [user.display_name, ab_name, t])
 	if e.get("restore_action", false):
 		who.has_action = true
 		main.hud.post("%s: %s! Another action." % [user.display_name, ab_name])

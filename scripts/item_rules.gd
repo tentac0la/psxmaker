@@ -83,6 +83,29 @@ static func describe_unit(u: Unit) -> String:
 	]
 	if not u.slots_max.is_empty():
 		lines.append("Spell slots: " + u.slots_text())
+	if not u.pools_max.is_empty():
+		var pools: Array = []
+		for p in u.pools_max:
+			pools.append("%s %d/%d" % [str(p).replace("_", " ").capitalize(), int(u.uses.get(p, 0)), int(u.pools_max[p])])
+		lines.append("Resources: " + "  ".join(pools))
+	var origin: Array = []
+	if u.base.has("background"):
+		origin.append("Background: " + str(GameState.backgrounds_db.get(u.base["background"], {}).get("name", u.base["background"])))
+	if str(u.base.get("deity", "none")) != "none":
+		origin.append("Deity: " + str(GameState.deities_db.get(u.base["deity"], {}).get("name", u.base["deity"])))
+	var feats: Array = u.base.get("feats", []) + u.choices.filter(func(c): return str(c).begins_with("feat:")).map(func(c): return str(c).substr(5))
+	if not feats.is_empty():
+		origin.append("Feats: " + ", ".join(feats.map(func(f): return str(GameState.feats_db.get(f, {}).get("name", f)))))
+	if u.cls != "" and u.level >= 3 and u.class_def().has("subclass"):
+		origin.append("Subclass: " + str(u.class_def()["subclass"]))
+	if not origin.is_empty():
+		lines.append("   ".join(origin))
+	var feats_text: Array = []   # every class feature so far (incl. sheet-only ones)
+	for l in range(1, u.level + 1):
+		for f in u.class_def().get("levels", {}).get(str(l), {}).get("features", []):
+			feats_text.append("%d %s" % [l, f.get("name", "")])
+	if not feats_text.is_empty():
+		lines.append("[color=#aaaaaa]Features: " + ", ".join(feats_text) + "[/color]")
 	if not u.resists.is_empty():
 		lines.append("Resists: " + ", ".join(u.resists))
 	var st: Array = []

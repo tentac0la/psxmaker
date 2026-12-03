@@ -1,5 +1,787 @@
 {
-	"_doc": "hit_die: HP per level (level 1 = max + CON, later levels = die/2+1 + CON). saves/skills: proficiencies. spell_stat: stat for 'spell' abilities. levels: per level -> abilities (granted), passives (status ids, always on), choose (pick one option; each option has name/desc/abilities/passives), asi (true = +2 to a stat of the player's choice). Every class gains its proficiency bonus from rules.json. slots: spell slots per class level, as counts per spell level (index 0 = 1st level). Spells name their level with 'slot' in abilities.json.",
+	"_doc": "hit_die: HP per level (level 1 = max + CON, later levels = die/2+1 + CON). saves/skills: proficiencies. spell_stat: stat for 'spell' abilities. levels: per level -> abilities (granted), passives (status ids, always on), choose (pick one option; each option has name/desc/abilities/passives), asi (true = +2 to a stat of the player's choice). Every class gains its proficiency bonus from rules.json. slots: spell slots per class level, as counts per spell level (index 0 = 1st level). Spells name their level with 'slot' in abilities.json. pools: shared resources (rage, focus, inspiration, sorcery, channel, wild_shape, lay_on_hands): size by level {\"1\": 2, \"3\": 3} or 'LEVEL' / 'PROF' / a stat ('CHA', min 1); abilities spend them with \"pool\" (and \"pool_cost\"). features: what each level adds, for the character sheet (some are rules text only; see 'sheet_only'). subclass: the SRD subclass, from level 3. Based on the System Reference Document 5.2.1 (CC-BY-4.0); short descriptions are our own summaries. equipment: starting gear for a creator-made character of this class. preset: recommended 27-point-buy scores (creator's Recommended button, test characters).",
+	"barbarian": {
+		"name": "Barbarian",
+		"hit_die": 12,
+		"saves": [
+			"str",
+			"con"
+		],
+		"skills": [
+			"athletics",
+			"intimidation"
+		],
+		"spell_stat": "",
+		"subclass": "Path of the Berserker",
+		"pools": {
+			"rage": {
+				"1": 2,
+				"3": 3,
+				"6": 4
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"rage"
+				],
+				"passives": [
+					"unarmored_con"
+				],
+				"features": [
+					{
+						"name": "Rage",
+						"desc": "Bonus action: +2 weapon damage and half weapon damage taken for 10 rounds. 2 uses (3 at level 3, 4 at 6)."
+					},
+					{
+						"name": "Unarmored Defense",
+						"desc": "No armor: AC = 10 + DEX + CON."
+					},
+					{
+						"name": "Weapon Mastery",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"reckless_attack"
+				],
+				"passives": [
+					"danger_sense"
+				],
+				"features": [
+					{
+						"name": "Reckless Attack",
+						"desc": "Free: advantage on melee attacks this turn, but enemies get advantage on you."
+					},
+					{
+						"name": "Danger Sense",
+						"desc": "Advantage on Dexterity saves."
+					}
+				]
+			},
+			"3": {
+				"passives": [
+					"frenzy"
+				],
+				"features": [
+					{
+						"name": "Berserker: Frenzy",
+						"desc": "Raging + reckless: first hit each turn deals +2d6."
+					},
+					{
+						"name": "Primal Knowledge",
+						"desc": "An extra skill. Sheet only for now."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"passives": [
+					"extra_attack",
+					"fleet"
+				],
+				"features": [
+					{
+						"name": "Extra Attack",
+						"desc": "Weapon attacks strike twice."
+					},
+					{
+						"name": "Fast Movement",
+						"desc": "+3 m movement."
+					}
+				]
+			},
+			"6": {
+				"abilities": [
+					"feral_charge"
+				],
+				"features": [
+					{
+						"name": "Berserker: Mindless Rage",
+						"desc": "Can't be charmed or frightened while raging (sheet only). Feral Strike: a bonus-action attack while raging."
+					}
+				]
+			},
+			"7": {
+				"passives": [
+					"feral_instinct"
+				],
+				"features": [
+					{
+						"name": "Feral Instinct",
+						"desc": "+3 initiative."
+					},
+					{
+						"name": "Instinctive Pounce",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"features": [
+					{
+						"name": "Brutal Strike",
+						"desc": "Trade advantage for extra damage and an effect. Sheet only for now."
+					}
+				]
+			},
+			"10": {
+				"features": [
+					{
+						"name": "Berserker: Retaliation",
+						"desc": "Strike back when hit (reaction). Sheet only for now."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"weapon": "rusty_sword"
+		},
+		"preset": {
+			"str": 15,
+			"dex": 13,
+			"con": 14,
+			"int": 8,
+			"wis": 12,
+			"cha": 10
+		}
+	},
+	"bard": {
+		"name": "Bard",
+		"hit_die": 8,
+		"saves": [
+			"dex",
+			"cha"
+		],
+		"skills": [
+			"performance",
+			"persuasion",
+			"deception"
+		],
+		"spell_stat": "cha",
+		"subclass": "College of Lore",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		},
+		"pools": {
+			"inspiration": "CHA"
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"dagger",
+					"vicious_mockery",
+					"bardic_inspiration",
+					"healing_word",
+					"dissonant_whispers"
+				],
+				"features": [
+					{
+						"name": "Bardic Inspiration",
+						"desc": "Bonus action: an ally gets +2 to hit for 3 rounds. Uses = CHA modifier."
+					},
+					{
+						"name": "Spellcasting",
+						"desc": "CHA spells."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"thunderwave"
+				],
+				"features": [
+					{
+						"name": "Expertise",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Jack of All Trades",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"cutting_words",
+					"shatter"
+				],
+				"features": [
+					{
+						"name": "Lore: Cutting Words",
+						"desc": "Spend Inspiration to put an enemy at disadvantage."
+					},
+					{
+						"name": "Lore: Bonus Proficiencies",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"4": {
+				"asi": true,
+				"abilities": [
+					"hold_person"
+				]
+			},
+			"5": {
+				"abilities": [
+					"hypnotic_pattern"
+				],
+				"features": [
+					{
+						"name": "Font of Inspiration",
+						"desc": "Sheet only (no short rests here)."
+					}
+				]
+			},
+			"6": {
+				"features": [
+					{
+						"name": "Lore: Magical Discoveries",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"7": {
+				"features": [
+					{
+						"name": "Countercharm",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"mass_cure_wounds"
+				],
+				"features": [
+					{
+						"name": "Expertise",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"10": {
+				"features": [
+					{
+						"name": "Magical Secrets",
+						"desc": "Sheet only for now."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		}
+	},
+	"cleric": {
+		"name": "Cleric",
+		"hit_die": 8,
+		"saves": [
+			"wis",
+			"cha"
+		],
+		"skills": [
+			"insight",
+			"medicine",
+			"religion",
+			"persuasion"
+		],
+		"spell_stat": "wis",
+		"subclass": "Life Domain",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		},
+		"pools": {
+			"channel": {
+				"2": 2,
+				"6": 3
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"heal",
+					"sacred_flame",
+					"guiding_bolt"
+				],
+				"choose": [
+					{
+						"id": "order_protector",
+						"name": "Protector",
+						"desc": "+1 AC (heavy armor training).",
+						"passives": [
+							"protector_order"
+						]
+					},
+					{
+						"id": "order_thaumaturge",
+						"name": "Thaumaturge",
+						"desc": "An extra cantrip: Produce Flame.",
+						"abilities": [
+							"produce_flame"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Divine Order",
+						"desc": "Protector or Thaumaturge."
+					},
+					{
+						"name": "Spellcasting",
+						"desc": "WIS spells."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"channel_divinity"
+				],
+				"features": [
+					{
+						"name": "Channel Divinity",
+						"desc": "Divine Spark: heal nearby allies. 2 uses (3 at level 6)."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"preserve_life",
+					"spiritual_weapon"
+				],
+				"choose": [
+					{
+						"id": "learn_bless",
+						"name": "Bless",
+						"desc": "Ally gains +2 to hit for 3 rounds.",
+						"abilities": [
+							"bless"
+						]
+					},
+					{
+						"id": "learn_shield_of_faith",
+						"name": "Shield of Faith",
+						"desc": "Ally gains +2 AC for 3 rounds.",
+						"abilities": [
+							"shield_of_faith"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Life: Disciple of Life",
+						"desc": "Your healing is stronger (see Blessed Healer at 6)."
+					},
+					{
+						"name": "Life: Preserve Life",
+						"desc": "Channel Divinity: heal allies around you."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"radiant_burst"
+				],
+				"features": [
+					{
+						"name": "Sear Undead",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"6": {
+				"passives": [
+					"blessed_healer"
+				],
+				"features": [
+					{
+						"name": "Life: Blessed Healer",
+						"desc": "+3 to your healing."
+					}
+				]
+			},
+			"7": {
+				"abilities": [
+					"mass_heal"
+				],
+				"passives": [
+					"divine_strike"
+				],
+				"features": [
+					{
+						"name": "Blessed Strikes",
+						"desc": "+3 weapon damage."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"mass_cure_wounds"
+				]
+			},
+			"10": {
+				"features": [
+					{
+						"name": "Divine Intervention",
+						"desc": "Sheet only for now."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 13,
+			"dex": 10,
+			"con": 14,
+			"int": 8,
+			"wis": 15,
+			"cha": 12
+		}
+	},
+	"druid": {
+		"name": "Druid",
+		"hit_die": 8,
+		"saves": [
+			"int",
+			"wis"
+		],
+		"skills": [
+			"nature",
+			"medicine",
+			"animal_handling"
+		],
+		"spell_stat": "wis",
+		"subclass": "Circle of the Land",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		},
+		"pools": {
+			"wild_shape": {
+				"2": 2,
+				"6": 3
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"produce_flame",
+					"heal",
+					"entangle"
+				],
+				"choose": [
+					{
+						"id": "order_magician",
+						"name": "Magician",
+						"desc": "An extra cantrip: Shocking Grasp.",
+						"abilities": [
+							"shocking_grasp"
+						]
+					},
+					{
+						"id": "order_warden",
+						"name": "Warden",
+						"desc": "+1 AC (armor training).",
+						"passives": [
+							"protector_order"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Primal Order",
+						"desc": "Magician or Warden."
+					},
+					{
+						"name": "Druidic",
+						"desc": "Sheet only."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"wild_shape",
+					"thunderwave"
+				],
+				"features": [
+					{
+						"name": "Wild Shape",
+						"desc": "Bonus action: beast form with temporary HP, +1 AC, faster, and a Beast Maul attack. 2 uses (3 at level 6)."
+					},
+					{
+						"name": "Wild Companion",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"lands_aid",
+					"moonbeam"
+				],
+				"features": [
+					{
+						"name": "Land: Land's Aid",
+						"desc": "Spend a Wild Shape: necrotic burst that spares allies."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"call_lightning"
+				],
+				"features": [
+					{
+						"name": "Wild Resurgence",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"6": {
+				"features": [
+					{
+						"name": "Land: Natural Recovery",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"7": {
+				"choose": [
+					{
+						"id": "fury_potent",
+						"name": "Potent Spellcasting",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"potent_spellcasting"
+						]
+					},
+					{
+						"id": "fury_primal",
+						"name": "Primal Strike",
+						"desc": "+4 weapon damage.",
+						"passives": [
+							"primal_strike"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Elemental Fury",
+						"desc": "Potent Spellcasting or Primal Strike."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"mass_cure_wounds"
+				]
+			},
+			"10": {
+				"passives": [
+					"natures_ward"
+				],
+				"features": [
+					{
+						"name": "Land: Nature's Ward",
+						"desc": "Half poison damage."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 12,
+			"wis": 15,
+			"cha": 10
+		}
+	},
 	"fighter": {
 		"name": "Fighter",
 		"hit_die": 10,
@@ -13,23 +795,17 @@
 			"perception"
 		],
 		"spell_stat": "",
+		"subclass": "Champion",
 		"levels": {
 			"1": {
 				"abilities": [
 					"melee",
 					"second_wind"
-				]
-			},
-			"2": {
-				"abilities": [
-					"action_surge"
-				]
-			},
-			"3": {
+				],
 				"choose": [
 					{
 						"id": "style_defense",
-						"name": "Defense Style",
+						"name": "Defense",
 						"desc": "+1 AC.",
 						"passives": [
 							"style_defense"
@@ -37,11 +813,79 @@
 					},
 					{
 						"id": "style_dueling",
-						"name": "Dueling Style",
+						"name": "Dueling",
 						"desc": "+2 weapon damage.",
 						"passives": [
 							"style_dueling"
 						]
+					},
+					{
+						"id": "style_archery",
+						"name": "Archery",
+						"desc": "+2 to hit.",
+						"passives": [
+							"style_archery"
+						]
+					},
+					{
+						"id": "style_gwf",
+						"name": "Great Weapon Fighting",
+						"desc": "+1 weapon damage.",
+						"passives": [
+							"style_gwf"
+						]
+					},
+					{
+						"id": "style_protection",
+						"name": "Protection",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_protection"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Fighting Style",
+						"desc": "Pick one."
+					},
+					{
+						"name": "Second Wind",
+						"desc": "Bonus action: heal 1d10 + level."
+					},
+					{
+						"name": "Weapon Mastery",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"action_surge"
+				],
+				"features": [
+					{
+						"name": "Action Surge",
+						"desc": "Take another action, once per rest."
+					},
+					{
+						"name": "Tactical Mind",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"3": {
+				"passives": [
+					"improved_critical"
+				],
+				"features": [
+					{
+						"name": "Champion: Improved Critical",
+						"desc": "Weapon crits on 19-20."
+					},
+					{
+						"name": "Champion: Remarkable Athlete",
+						"desc": "Sheet only for now."
 					}
 				]
 			},
@@ -51,29 +895,26 @@
 			"5": {
 				"passives": [
 					"extra_attack"
+				],
+				"features": [
+					{
+						"name": "Extra Attack",
+						"desc": "Weapon attacks strike twice."
+					},
+					{
+						"name": "Tactical Shift",
+						"desc": "Sheet only for now."
+					}
 				]
 			},
 			"6": {
 				"asi": true
 			},
 			"7": {
-				"passives": [
-					"hardened"
-				]
-			},
-			"8": {
-				"asi": true
-			},
-			"9": {
-				"passives": [
-					"improved_critical"
-				]
-			},
-			"10": {
 				"choose": [
 					{
 						"id": "style_defense_2",
-						"name": "Second Style: Defense",
+						"name": "Defense",
 						"desc": "+1 AC.",
 						"passives": [
 							"style_defense"
@@ -81,78 +922,42 @@
 					},
 					{
 						"id": "style_dueling_2",
-						"name": "Second Style: Dueling",
+						"name": "Dueling",
 						"desc": "+2 weapon damage.",
 						"passives": [
 							"style_dueling"
 						]
-					}
-				]
-			}
-		}
-	},
-	"ranger": {
-		"name": "Ranger",
-		"hit_die": 10,
-		"saves": [
-			"str",
-			"dex"
-		],
-		"skills": [
-			"perception",
-			"stealth",
-			"survival",
-			"nature"
-		],
-		"spell_stat": "wis",
-		"levels": {
-			"1": {
-				"abilities": [
-					"bow",
-					"dagger"
-				]
-			},
-			"2": {
-				"abilities": [
-					"hunters_mark"
-				]
-			},
-			"3": {
-				"choose": [
+					},
 					{
-						"id": "style_archery",
-						"name": "Archery Style",
+						"id": "style_archery_2",
+						"name": "Archery",
 						"desc": "+2 to hit.",
 						"passives": [
 							"style_archery"
 						]
 					},
 					{
-						"id": "fleet_foot",
-						"name": "Fleet Foot",
-						"desc": "+3 m movement.",
+						"id": "style_gwf_2",
+						"name": "Great Weapon Fighting",
+						"desc": "+1 weapon damage.",
 						"passives": [
-							"fleet"
+							"style_gwf"
+						]
+					},
+					{
+						"id": "style_protection_2",
+						"name": "Protection",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_protection"
 						]
 					}
-				]
-			},
-			"4": {
-				"asi": true
-			},
-			"5": {
-				"passives": [
-					"extra_attack"
-				]
-			},
-			"6": {
-				"passives": [
-					"fleet"
-				]
-			},
-			"7": {
-				"abilities": [
-					"volley"
+				],
+				"features": [
+					{
+						"name": "Champion: Additional Fighting Style",
+						"desc": "Pick a second style."
+					}
 				]
 			},
 			"8": {
@@ -160,14 +965,235 @@
 			},
 			"9": {
 				"passives": [
-					"improved_critical"
+					"hardened"
+				],
+				"features": [
+					{
+						"name": "Indomitable",
+						"desc": "Sheet only for now (here: +8 max HP)."
+					},
+					{
+						"name": "Tactical Master",
+						"desc": "Sheet only for now."
+					}
 				]
 			},
 			"10": {
-				"asi": true
+				"features": [
+					{
+						"name": "Champion: Heroic Warrior",
+						"desc": "Sheet only for now."
+					}
+				]
 			}
 		},
+		"equipment": {
+			"weapon": "rusty_sword",
+			"armor": "chain_shirt"
+		},
+		"preset": {
+			"str": 15,
+			"dex": 13,
+			"con": 14,
+			"int": 8,
+			"wis": 12,
+			"cha": 10
+		}
+	},
+	"monk": {
+		"name": "Monk",
+		"hit_die": 8,
+		"saves": [
+			"str",
+			"dex"
+		],
+		"skills": [
+			"acrobatics",
+			"stealth",
+			"insight"
+		],
+		"spell_stat": "wis",
+		"subclass": "Warrior of the Open Hand",
+		"pools": {
+			"focus": {
+				"2": 2,
+				"3": 3,
+				"4": 4,
+				"5": 5,
+				"6": 6,
+				"7": 7,
+				"8": 8,
+				"9": 9,
+				"10": 10
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"unarmed_strike",
+					"martial_arts"
+				],
+				"passives": [
+					"unarmored_wis"
+				],
+				"features": [
+					{
+						"name": "Martial Arts",
+						"desc": "Unarmed strikes use DEX (1d6, 1d8 at 5) and a bonus-action strike."
+					},
+					{
+						"name": "Unarmored Defense",
+						"desc": "No armor: AC = 10 + DEX + WIS."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"flurry_of_blows",
+					"patient_defense",
+					"step_of_the_wind"
+				],
+				"passives": [
+					"fleet"
+				],
+				"features": [
+					{
+						"name": "Monk's Focus",
+						"desc": "Focus points = level: Flurry of Blows, Patient Defense, Step of the Wind."
+					},
+					{
+						"name": "Unarmored Movement",
+						"desc": "+3 m movement."
+					},
+					{
+						"name": "Uncanny Metabolism",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"open_hand_flurry"
+				],
+				"features": [
+					{
+						"name": "Open Hand: Technique",
+						"desc": "Flurry of Blows (Open Hand) can knock targets prone (DEX save)."
+					},
+					{
+						"name": "Deflect Attacks",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"4": {
+				"asi": true,
+				"features": [
+					{
+						"name": "Slow Fall",
+						"desc": "Sheet only."
+					}
+				]
+			},
+			"5": {
+				"abilities": [
+					"stunning_strike"
+				],
+				"passives": [
+					"extra_attack"
+				],
+				"features": [
+					{
+						"name": "Extra Attack",
+						"desc": "Weapon attacks strike twice."
+					},
+					{
+						"name": "Stunning Strike",
+						"desc": "Spend Focus: a hit can stun (CON save)."
+					}
+				]
+			},
+			"6": {
+				"abilities": [
+					"wholeness_of_body"
+				],
+				"features": [
+					{
+						"name": "Open Hand: Wholeness of Body",
+						"desc": "Bonus action heal, twice per rest."
+					},
+					{
+						"name": "Empowered Strikes",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"7": {
+				"passives": [
+					"evasion"
+				],
+				"features": [
+					{
+						"name": "Evasion",
+						"desc": "Dexterity saves: success takes none, failure half."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"passives": [
+					"fleet"
+				],
+				"features": [
+					{
+						"name": "Acrobatic Movement",
+						"desc": "+3 m movement."
+					}
+				]
+			},
+			"10": {
+				"features": [
+					{
+						"name": "Heightened Focus",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Self-Restoration",
+						"desc": "Sheet only for now."
+					}
+				]
+			}
+		},
+		"equipment": {},
+		"preset": {
+			"str": 10,
+			"dex": 15,
+			"con": 13,
+			"int": 8,
+			"wis": 14,
+			"cha": 12
+		}
+	},
+	"paladin": {
+		"name": "Paladin",
+		"hit_die": 10,
+		"saves": [
+			"wis",
+			"cha"
+		],
+		"skills": [
+			"athletics",
+			"persuasion",
+			"religion"
+		],
+		"spell_stat": "cha",
+		"subclass": "Oath of Devotion",
 		"slots": {
+			"1": [
+				2
+			],
 			"2": [
 				2
 			],
@@ -203,6 +1229,1090 @@
 				3,
 				2
 			]
+		},
+		"pools": {
+			"lay_on_hands": {
+				"1": 1,
+				"3": 2,
+				"5": 3,
+				"7": 4,
+				"9": 5
+			},
+			"channel": {
+				"3": 2
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"melee",
+					"lay_on_hands",
+					"divine_smite",
+					"heal"
+				],
+				"features": [
+					{
+						"name": "Lay on Hands",
+						"desc": "Bonus action heal (2d6 + level); more uses as you level."
+					},
+					{
+						"name": "Spellcasting",
+						"desc": "CHA spells; Divine Smite adds 2d8 radiant to a hit."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"bless"
+				],
+				"choose": [
+					{
+						"id": "style_defense",
+						"name": "Defense",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_defense"
+						]
+					},
+					{
+						"id": "style_dueling",
+						"name": "Dueling",
+						"desc": "+2 weapon damage.",
+						"passives": [
+							"style_dueling"
+						]
+					},
+					{
+						"id": "style_archery",
+						"name": "Archery",
+						"desc": "+2 to hit.",
+						"passives": [
+							"style_archery"
+						]
+					},
+					{
+						"id": "style_gwf",
+						"name": "Great Weapon Fighting",
+						"desc": "+1 weapon damage.",
+						"passives": [
+							"style_gwf"
+						]
+					},
+					{
+						"id": "style_protection",
+						"name": "Protection",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_protection"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Fighting Style",
+						"desc": "Pick one."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"sacred_weapon",
+					"shield_of_faith"
+				],
+				"features": [
+					{
+						"name": "Channel Divinity",
+						"desc": "2 uses."
+					},
+					{
+						"name": "Devotion: Sacred Weapon",
+						"desc": "Channel Divinity: +3 to hit for 10 rounds."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"aid"
+				],
+				"passives": [
+					"extra_attack"
+				],
+				"features": [
+					{
+						"name": "Extra Attack",
+						"desc": "Weapon attacks strike twice."
+					},
+					{
+						"name": "Faithful Steed",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"6": {
+				"passives": [
+					"aura_protection"
+				],
+				"features": [
+					{
+						"name": "Aura of Protection",
+						"desc": "+3 to your saving throws."
+					}
+				]
+			},
+			"7": {
+				"features": [
+					{
+						"name": "Devotion: Aura of Devotion",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"blinding_smite"
+				],
+				"features": [
+					{
+						"name": "Abjure Foes",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"10": {
+				"features": [
+					{
+						"name": "Aura of Courage",
+						"desc": "Sheet only for now."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"weapon": "rusty_sword",
+			"armor": "chain_shirt"
+		},
+		"preset": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 8,
+			"wis": 12,
+			"cha": 14
+		}
+	},
+	"ranger": {
+		"name": "Ranger",
+		"hit_die": 10,
+		"saves": [
+			"str",
+			"dex"
+		],
+		"skills": [
+			"perception",
+			"stealth",
+			"survival",
+			"nature"
+		],
+		"spell_stat": "wis",
+		"subclass": "Hunter",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				2
+			],
+			"3": [
+				3
+			],
+			"4": [
+				3
+			],
+			"5": [
+				4,
+				2
+			],
+			"6": [
+				4,
+				2
+			],
+			"7": [
+				4,
+				3
+			],
+			"8": [
+				4,
+				3
+			],
+			"9": [
+				4,
+				3,
+				2
+			],
+			"10": [
+				4,
+				3,
+				2
+			]
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"bow",
+					"dagger",
+					"hunters_mark",
+					"heal"
+				],
+				"features": [
+					{
+						"name": "Favored Enemy",
+						"desc": "Hunter's Mark: marked targets take +1d6 from every hit."
+					},
+					{
+						"name": "Spellcasting",
+						"desc": "WIS spells."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"ensnaring_strike"
+				],
+				"choose": [
+					{
+						"id": "style_defense",
+						"name": "Defense",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_defense"
+						]
+					},
+					{
+						"id": "style_dueling",
+						"name": "Dueling",
+						"desc": "+2 weapon damage.",
+						"passives": [
+							"style_dueling"
+						]
+					},
+					{
+						"id": "style_archery",
+						"name": "Archery",
+						"desc": "+2 to hit.",
+						"passives": [
+							"style_archery"
+						]
+					},
+					{
+						"id": "style_gwf",
+						"name": "Great Weapon Fighting",
+						"desc": "+1 weapon damage.",
+						"passives": [
+							"style_gwf"
+						]
+					},
+					{
+						"id": "style_protection",
+						"name": "Protection",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_protection"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Fighting Style",
+						"desc": "Pick one."
+					},
+					{
+						"name": "Deft Explorer",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"3": {
+				"choose": [
+					{
+						"id": "prey_colossus",
+						"name": "Colossus Slayer",
+						"desc": "Once per turn, +1d8 vs hurt targets.",
+						"passives": [
+							"colossus_slayer"
+						]
+					},
+					{
+						"id": "prey_horde",
+						"name": "Horde Breaker",
+						"desc": "Volley: shoot everything in an area.",
+						"abilities": [
+							"volley"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Hunter: Hunter's Prey",
+						"desc": "Colossus Slayer or Horde Breaker."
+					},
+					{
+						"name": "Hunter: Hunter's Lore",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"passives": [
+					"extra_attack"
+				],
+				"features": [
+					{
+						"name": "Extra Attack",
+						"desc": "Weapon attacks strike twice."
+					}
+				]
+			},
+			"6": {
+				"passives": [
+					"fleet"
+				],
+				"features": [
+					{
+						"name": "Roving",
+						"desc": "+3 m movement."
+					}
+				]
+			},
+			"7": {
+				"choose": [
+					{
+						"id": "tactics_multiattack",
+						"name": "Multiattack Defense",
+						"desc": "+1 AC.",
+						"passives": [
+							"style_defense"
+						]
+					},
+					{
+						"id": "tactics_escape",
+						"name": "Escape the Horde",
+						"desc": "+3 m movement.",
+						"passives": [
+							"fleet"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Hunter: Defensive Tactics",
+						"desc": "Pick one."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"conjure_barrage"
+				],
+				"features": [
+					{
+						"name": "Expertise",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"10": {
+				"abilities": [
+					"tireless"
+				],
+				"features": [
+					{
+						"name": "Tireless",
+						"desc": "Gain temporary HP, twice per rest."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"weapon": "longbow",
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 10,
+			"dex": 15,
+			"con": 14,
+			"int": 8,
+			"wis": 13,
+			"cha": 12
+		}
+	},
+	"rogue": {
+		"name": "Rogue",
+		"hit_die": 8,
+		"saves": [
+			"dex",
+			"int"
+		],
+		"skills": [
+			"stealth",
+			"sleight_of_hand",
+			"acrobatics",
+			"deception"
+		],
+		"spell_stat": "",
+		"subclass": "Thief",
+		"levels": {
+			"1": {
+				"abilities": [
+					"shortsword",
+					"bow"
+				],
+				"passives": [
+					"sneak_attack"
+				],
+				"features": [
+					{
+						"name": "Sneak Attack",
+						"desc": "Once per turn, +1d6 on a weapon hit with advantage or an ally next to the target (+1d6 every odd level)."
+					},
+					{
+						"name": "Expertise",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Thieves' Cant",
+						"desc": "Sheet only."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"cunning_dash",
+					"cunning_disengage"
+				],
+				"features": [
+					{
+						"name": "Cunning Action",
+						"desc": "Dash or Disengage as a bonus action."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"steady_aim"
+				],
+				"features": [
+					{
+						"name": "Steady Aim",
+						"desc": "Bonus action: advantage this turn, but you can't move."
+					},
+					{
+						"name": "Thief: Fast Hands",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Thief: Second-Story Work",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"features": [
+					{
+						"name": "Cunning Strike",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Uncanny Dodge",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"6": {
+				"features": [
+					{
+						"name": "Expertise",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"7": {
+				"passives": [
+					"evasion"
+				],
+				"features": [
+					{
+						"name": "Evasion",
+						"desc": "Dexterity saves: success takes none, failure half."
+					},
+					{
+						"name": "Reliable Talent",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"features": [
+					{
+						"name": "Thief: Supreme Sneak",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"10": {
+				"asi": true
+			}
+		},
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 15,
+			"con": 14,
+			"int": 13,
+			"wis": 12,
+			"cha": 10
+		}
+	},
+	"sorcerer": {
+		"name": "Sorcerer",
+		"hit_die": 6,
+		"saves": [
+			"con",
+			"cha"
+		],
+		"skills": [
+			"arcana",
+			"persuasion",
+			"intimidation"
+		],
+		"spell_stat": "cha",
+		"subclass": "Draconic Sorcery",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		},
+		"pools": {
+			"sorcery": {
+				"2": 2,
+				"3": 3,
+				"4": 4,
+				"5": 5,
+				"6": 6,
+				"7": 7,
+				"8": 8,
+				"9": 9,
+				"10": 10
+			}
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"dagger",
+					"fire_bolt",
+					"shocking_grasp",
+					"chromatic_orb",
+					"innate_sorcery"
+				],
+				"features": [
+					{
+						"name": "Innate Sorcery",
+						"desc": "Bonus action: advantage on spell attacks for 10 rounds, twice per rest."
+					},
+					{
+						"name": "Spellcasting",
+						"desc": "CHA spells."
+					}
+				]
+			},
+			"2": {
+				"choose": [
+					{
+						"id": "meta_quickened",
+						"name": "Quickened Spell",
+						"desc": "Spend 2 Sorcery Points for another action.",
+						"abilities": [
+							"quickened_spell"
+						]
+					},
+					{
+						"id": "meta_careful",
+						"name": "Careful Spell",
+						"desc": "Your area spells spare allies.",
+						"passives": [
+							"sculpt_spells"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Font of Magic",
+						"desc": "Sorcery Points = level."
+					},
+					{
+						"name": "Metamagic",
+						"desc": "Pick one."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"scorching_ray"
+				],
+				"passives": [
+					"draconic_resilience"
+				],
+				"features": [
+					{
+						"name": "Draconic: Draconic Resilience",
+						"desc": "+1 HP per level; no armor: AC = 10 + DEX + CHA."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"fireball"
+				],
+				"features": [
+					{
+						"name": "Sorcerous Restoration",
+						"desc": "Sheet only (no short rests here)."
+					}
+				]
+			},
+			"6": {
+				"passives": [
+					"elemental_affinity"
+				],
+				"features": [
+					{
+						"name": "Draconic: Elemental Affinity",
+						"desc": "+3 spell damage, half fire damage."
+					}
+				]
+			},
+			"7": {
+				"features": [
+					{
+						"name": "Sorcery Incarnate",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"cone_of_cold"
+				]
+			},
+			"10": {
+				"choose": [
+					{
+						"id": "meta_quickened_2",
+						"name": "Quickened Spell",
+						"desc": "Spend 2 Sorcery Points for another action.",
+						"abilities": [
+							"quickened_spell"
+						]
+					},
+					{
+						"id": "meta_careful_2",
+						"name": "Careful Spell",
+						"desc": "Your area spells spare allies.",
+						"passives": [
+							"sculpt_spells"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Metamagic",
+						"desc": "Pick another."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"weapon": "fire_wand"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		}
+	},
+	"warlock": {
+		"name": "Warlock",
+		"hit_die": 8,
+		"saves": [
+			"wis",
+			"cha"
+		],
+		"skills": [
+			"arcana",
+			"deception",
+			"intimidation"
+		],
+		"spell_stat": "cha",
+		"subclass": "Fiend Patron",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				0,
+				3
+			],
+			"4": [
+				0,
+				3
+			],
+			"5": [
+				0,
+				0,
+				3
+			],
+			"6": [
+				0,
+				0,
+				3
+			],
+			"7": [
+				0,
+				0,
+				0,
+				3
+			],
+			"8": [
+				0,
+				0,
+				0,
+				3
+			],
+			"9": [
+				0,
+				0,
+				0,
+				0,
+				3
+			],
+			"10": [
+				0,
+				0,
+				0,
+				0,
+				3
+			]
+		},
+		"levels": {
+			"1": {
+				"abilities": [
+					"dagger",
+					"eldritch_blast",
+					"hex"
+				],
+				"choose": [
+					{
+						"id": "inv_agonizing",
+						"name": "Agonizing Blast",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"agonizing_blast"
+						]
+					},
+					{
+						"id": "inv_armor",
+						"name": "Armor of Shadows",
+						"desc": "No armor: AC = 13 + DEX.",
+						"passives": [
+							"armor_of_shadows"
+						]
+					},
+					{
+						"id": "inv_vigor",
+						"name": "Fiendish Vigor",
+						"desc": "Give yourself temporary HP at will.",
+						"abilities": [
+							"fiendish_vigor"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Eldritch Invocations",
+						"desc": "Pick one."
+					},
+					{
+						"name": "Pact Magic",
+						"desc": "Few slots, always at your highest level (3 per long rest here, since there are no short rests)."
+					}
+				]
+			},
+			"2": {
+				"abilities": [
+					"burning_hands"
+				],
+				"choose": [
+					{
+						"id": "inv_agonizing_2",
+						"name": "Agonizing Blast",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"agonizing_blast"
+						]
+					},
+					{
+						"id": "inv_armor_2",
+						"name": "Armor of Shadows",
+						"desc": "No armor: AC = 13 + DEX.",
+						"passives": [
+							"armor_of_shadows"
+						]
+					},
+					{
+						"id": "inv_vigor_2",
+						"name": "Fiendish Vigor",
+						"desc": "Give yourself temporary HP at will.",
+						"abilities": [
+							"fiendish_vigor"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Magical Cunning",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Eldritch Invocations",
+						"desc": "Pick another."
+					}
+				]
+			},
+			"3": {
+				"abilities": [
+					"scorching_ray"
+				],
+				"passives": [
+					"dark_ones_blessing"
+				],
+				"choose": [
+					{
+						"id": "pact_blade",
+						"name": "Pact of the Blade",
+						"desc": "A CHA weapon attack.",
+						"abilities": [
+							"pact_blade"
+						]
+					},
+					{
+						"id": "pact_tome",
+						"name": "Pact of the Tome",
+						"desc": "Extra cantrips: Fire Bolt, Vicious Mockery.",
+						"abilities": [
+							"fire_bolt",
+							"vicious_mockery"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Fiend: Dark One's Blessing",
+						"desc": "Drop a foe: gain CHA + level temporary HP."
+					},
+					{
+						"name": "Pact Boon",
+						"desc": "Blade or Tome."
+					}
+				]
+			},
+			"4": {
+				"asi": true
+			},
+			"5": {
+				"abilities": [
+					"fireball"
+				],
+				"choose": [
+					{
+						"id": "inv_thirsting",
+						"name": "Thirsting Blade",
+						"desc": "Weapon attacks strike twice.",
+						"passives": [
+							"thirsting_blade"
+						]
+					},
+					{
+						"id": "inv_agonizing_5",
+						"name": "Agonizing Blast",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"agonizing_blast"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Eldritch Invocations",
+						"desc": "Pick another."
+					}
+				]
+			},
+			"6": {
+				"features": [
+					{
+						"name": "Fiend: Dark One's Own Luck",
+						"desc": "Sheet only for now."
+					}
+				]
+			},
+			"7": {
+				"choose": [
+					{
+						"id": "inv_agonizing_7",
+						"name": "Agonizing Blast",
+						"desc": "+3 spell damage.",
+						"passives": [
+							"agonizing_blast"
+						]
+					},
+					{
+						"id": "inv_armor_7",
+						"name": "Armor of Shadows",
+						"desc": "No armor: AC = 13 + DEX.",
+						"passives": [
+							"armor_of_shadows"
+						]
+					},
+					{
+						"id": "inv_vigor_7",
+						"name": "Fiendish Vigor",
+						"desc": "Give yourself temporary HP at will.",
+						"abilities": [
+							"fiendish_vigor"
+						]
+					}
+				],
+				"features": [
+					{
+						"name": "Eldritch Invocations",
+						"desc": "Pick another."
+					}
+				]
+			},
+			"8": {
+				"asi": true
+			},
+			"9": {
+				"abilities": [
+					"flame_strike"
+				],
+				"features": [
+					{
+						"name": "Contact Patron",
+						"desc": "Sheet only."
+					}
+				]
+			},
+			"10": {
+				"passives": [
+					"fiendish_resilience"
+				],
+				"features": [
+					{
+						"name": "Fiend: Fiendish Resilience",
+						"desc": "Half fire damage."
+					}
+				]
+			}
+		},
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 12,
+			"wis": 10,
+			"cha": 15
 		}
 	},
 	"wizard": {
@@ -218,17 +2328,90 @@
 			"investigation"
 		],
 		"spell_stat": "int",
+		"subclass": "Evoker",
+		"slots": {
+			"1": [
+				2
+			],
+			"2": [
+				3
+			],
+			"3": [
+				4,
+				2
+			],
+			"4": [
+				4,
+				3
+			],
+			"5": [
+				4,
+				3,
+				2
+			],
+			"6": [
+				4,
+				3,
+				3
+			],
+			"7": [
+				4,
+				3,
+				3,
+				1
+			],
+			"8": [
+				4,
+				3,
+				3,
+				2
+			],
+			"9": [
+				4,
+				3,
+				3,
+				3,
+				1
+			],
+			"10": [
+				4,
+				3,
+				3,
+				3,
+				2
+			]
+		},
 		"levels": {
 			"1": {
 				"abilities": [
 					"fire_bolt",
 					"magic_missile",
 					"dagger"
+				],
+				"features": [
+					{
+						"name": "Spellcasting",
+						"desc": "INT spells."
+					},
+					{
+						"name": "Arcane Recovery",
+						"desc": "Sheet only for now."
+					},
+					{
+						"name": "Ritual Adept",
+						"desc": "Sheet only."
+					}
 				]
 			},
 			"2": {
 				"abilities": [
 					"sleep"
+				],
+				"features": [
+					{
+						"name": "Scholar",
+						"desc": "Sheet only for now."
+					}
 				]
 			},
 			"3": {
@@ -249,6 +2432,16 @@
 							"ray_of_frost"
 						]
 					}
+				],
+				"features": [
+					{
+						"name": "Evoker: Evocation Savant",
+						"desc": "Pick a new evocation spell."
+					},
+					{
+						"name": "Evoker: Potent Cantrip",
+						"desc": "Sheet only for now."
+					}
 				]
 			},
 			"4": {
@@ -257,11 +2450,26 @@
 			"5": {
 				"abilities": [
 					"fireball"
+				],
+				"features": [
+					{
+						"name": "Memorize Spell",
+						"desc": "Sheet only for now."
+					}
 				]
 			},
 			"6": {
 				"abilities": [
 					"haste"
+				],
+				"passives": [
+					"sculpt_spells"
+				],
+				"features": [
+					{
+						"name": "Evoker: Sculpt Spells",
+						"desc": "Your area spells spare your allies."
+					}
 				]
 			},
 			"7": {
@@ -273,211 +2481,32 @@
 				"asi": true
 			},
 			"9": {
-				"choose": [
-					{
-						"id": "learn_fireball_plus",
-						"name": "Empowered Evocation",
-						"desc": "+3 spell damage.",
-						"passives": [
-							"empowered"
-						]
-					},
-					{
-						"id": "learn_ward_plus",
-						"name": "Abjurer's Ward",
-						"desc": "+2 AC.",
-						"passives": [
-							"style_defense",
-							"style_defense"
-						]
-					}
+				"abilities": [
+					"cone_of_cold"
 				]
 			},
 			"10": {
-				"asi": true
-			}
-		},
-		"slots": {
-			"1": [
-				2
-			],
-			"2": [
-				3
-			],
-			"3": [
-				4,
-				2
-			],
-			"4": [
-				4,
-				3
-			],
-			"5": [
-				4,
-				3,
-				2
-			],
-			"6": [
-				4,
-				3,
-				3
-			],
-			"7": [
-				4,
-				3,
-				3,
-				1
-			],
-			"8": [
-				4,
-				3,
-				3,
-				2
-			],
-			"9": [
-				4,
-				3,
-				3,
-				3,
-				1
-			],
-			"10": [
-				4,
-				3,
-				3,
-				3,
-				2
-			]
-		}
-	},
-	"cleric": {
-		"name": "Cleric",
-		"hit_die": 8,
-		"saves": [
-			"wis",
-			"cha"
-		],
-		"skills": [
-			"insight",
-			"medicine",
-			"religion",
-			"persuasion"
-		],
-		"spell_stat": "wis",
-		"levels": {
-			"1": {
-				"abilities": [
-					"melee",
-					"heal",
-					"sacred_flame"
-				]
-			},
-			"2": {
-				"abilities": [
-					"channel_divinity"
-				]
-			},
-			"3": {
-				"choose": [
+				"passives": [
+					"empowered"
+				],
+				"features": [
 					{
-						"id": "learn_bless",
-						"name": "Bless",
-						"desc": "Ally gains +2 to hit for 3 rounds.",
-						"abilities": [
-							"bless"
-						]
-					},
-					{
-						"id": "learn_shield_of_faith",
-						"name": "Shield of Faith",
-						"desc": "Ally gains +2 AC for 3 rounds.",
-						"abilities": [
-							"shield_of_faith"
-						]
+						"name": "Evoker: Empowered Evocation",
+						"desc": "+3 spell damage."
 					}
 				]
-			},
-			"4": {
-				"asi": true
-			},
-			"5": {
-				"abilities": [
-					"radiant_burst"
-				]
-			},
-			"6": {
-				"passives": [
-					"blessed_healer"
-				]
-			},
-			"7": {
-				"abilities": [
-					"mass_heal"
-				]
-			},
-			"8": {
-				"asi": true
-			},
-			"9": {
-				"passives": [
-					"divine_strike"
-				]
-			},
-			"10": {
-				"asi": true
 			}
 		},
-		"slots": {
-			"1": [
-				2
-			],
-			"2": [
-				3
-			],
-			"3": [
-				4,
-				2
-			],
-			"4": [
-				4,
-				3
-			],
-			"5": [
-				4,
-				3,
-				2
-			],
-			"6": [
-				4,
-				3,
-				3
-			],
-			"7": [
-				4,
-				3,
-				3,
-				1
-			],
-			"8": [
-				4,
-				3,
-				3,
-				2
-			],
-			"9": [
-				4,
-				3,
-				3,
-				3,
-				1
-			],
-			"10": [
-				4,
-				3,
-				3,
-				3,
-				2
-			]
+		"equipment": {
+			"weapon": "fire_wand"
+		},
+		"preset": {
+			"str": 8,
+			"dex": 14,
+			"con": 14,
+			"int": 15,
+			"wis": 12,
+			"cha": 10
 		}
 	}
 }

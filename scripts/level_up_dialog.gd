@@ -14,6 +14,7 @@ var _choice_label: Label
 var _asi: OptionButton
 var _asi_label: Label
 var _choice_ids: Array = []
+var _asi_ids: Array = []   # stat ids, then "feat:<id>" entries
 
 
 func _ready() -> void:
@@ -53,8 +54,14 @@ func open(u: Unit) -> void:
 	_choice_label.visible = _choice.visible
 
 	_asi.clear()
+	_asi_ids = []
 	for st in Unit.STATS:
 		_asi.add_item("%s  %d -> %d" % [st.to_upper(), u.scores[st], u.scores[st] + int(Rules.data.get("asi_amount", 2))])
+		_asi_ids.append(st)
+	for fid in u.available_feats():   # or a feat instead
+		var f: Dictionary = GameState.feats_db[fid]
+		_asi.add_item("Feat: %s - %s" % [f.get("name", fid), f.get("desc", "")])
+		_asi_ids.append("feat:" + fid)
 	_asi.visible = p["asi"]
 	_asi_label.visible = p["asi"]
 	visible = true
@@ -62,7 +69,7 @@ func open(u: Unit) -> void:
 
 func confirm() -> void:
 	var choice_id: String = _choice_ids[_choice.selected] if not _choice_ids.is_empty() else ""
-	var stat: String = Unit.STATS[_asi.selected] if _asi.visible else ""
+	var stat: String = _asi_ids[_asi.selected] if _asi.visible else ""
 	unit.level_up(choice_id, stat)
 	Audio.sfx("level_up")
 	visible = false
@@ -108,7 +115,7 @@ func _build() -> void:
 	_choice = OptionButton.new()
 	col.add_child(_choice)
 	_asi_label = Label.new()
-	_asi_label.text = "Ability score increase:"
+	_asi_label.text = "Ability score increase (or a feat):"
 	col.add_child(_asi_label)
 	_asi = OptionButton.new()
 	col.add_child(_asi)

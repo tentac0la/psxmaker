@@ -39,7 +39,10 @@ var cls := ""                # class id in classes.json ("" = monster/NPC)
 var level := 1
 var choices: Array = []      # chosen option ids from level-up choices
 var asi: Dictionary = {}     # stat -> bonus from ability score increases
-var uses: Dictionary = {}    # ability id -> uses left this long rest
+var uses: Dictionary = {}    # ability id (or pool id) -> uses left this long rest
+var pools_max: Dictionary = {} # class resource pools (rage, focus, sorcery...) -> size at this level
+var temp_hp := 0             # absorbs damage first (Wild Shape, Dark One's Blessing); not saved
+var turn_flags: Dictionary = {}  # once-per-turn riders already used (sneak attack...), cleared each turn
 var slots_max: Array = []    # spell slots per spell level (index 0 = 1st)
 var slots_used: Array = []
 var abilities: Array = []
@@ -80,6 +83,11 @@ func setup(id: String, data: Dictionary) -> void:
 	base = data
 	cls = str(data.get("class", ""))
 	level = int(data.get("level", 1))
+	choices = data.get("choices", []).duplicate()   # level-1 picks (fighting style...) from units.json / the creator
+	for l in range(1, level + 1):   # any choice still open up to this level: take the first option
+		var opts: Array = class_def().get("levels", {}).get(str(l), {}).get("choose", [])
+		if not opts.is_empty() and not opts.any(func(o): return o.get("id", "") in choices):
+			choices.append(opts[0]["id"])
 	for slot in data.get("equipment", {}):
 		equipment[slot] = data["equipment"][slot]
 	loot = data.get("loot", {}).duplicate()
@@ -101,9 +109,14 @@ func class_def() -> Dictionary:
 	return GameState.classes_db.get(cls, {})
 
 
-## Features unlocked so far: [{abilities, passives}] from class levels + chosen options.
+## Features unlocked so far: [{abilities, passives}] from class levels + chosen options,
+## plus feats (origin feat from the background, feats taken at ASI levels: choices "feat:<id>").
 func class_features() -> Array:
 	var out: Array = []
+	for fid in base.get("feats", []) + choices.filter(func(c): return str(c).begins_with("feat:")).map(func(c): return str(c).substr(5)):
+		var ft = GameState.feats_db.get(fid, {})
+		if ft is Dictionary:
+			out.append(ft)
 	var levels: Dictionary = class_def().get("levels", {})
 	for l in range(1, level + 1):
 		var f: Dictionary = levels.get(str(l), {})
@@ -140,7 +153,8 @@ func _refresh_look() -> void:
 
 
 func recalc_stats() -> void:
-	var m := {"hp": 0, "ac": 0, "speed": 0.0, "hit": 0, "dmg": 0, "spell_dmg": 0, "heal_bonus": 0, "attacks": 0, "crit": 0}
+	var m := {"hp": 0, "ac": 0, "speed": 0.0, "hit": 0, "dmg": 0, "spell_dmg": 0, "heal_bonus": 0, "attacks": 0, "crit": 0,
+		"hp_per_level": 0, "initiative": 0, "save": 0}
 	for st in STATS:
 		m[st] = 0
 	var abil: Array = base.get("abilities", []).duplicate()
@@ -165,6 +179,9 @@ func recalc_stats() -> void:
 		var st: Dictionary = GameState.statuses_db.get(st_id, {})
 		_add_mods(m, st.get("mods", {}))
 		res.append_array(st.get("resist", []))
+		for a in st.get("grants", []):   # e.g. Wild Shape's beast attacks
+			if a not in abil:
+				abil.append(a)
 	# "quick" consumables (firebombs) appear as abilities while any are carried
 	for item_id in carried():
 		var ab := str(GameState.item(item_id).get("ability", ""))
@@ -187,8 +204,13 @@ func recalc_stats() -> void:
 	else:
 		var die := int(cd.get("hit_die", 8))
 		var con := mod("con")
-		max_hp = die + con + (level - 1) * (die / 2 + 1 + con) + int(m["hp"])
+		max_hp = die + con + (level - 1) * (die / 2 + 1 + con) + int(m["hp"]) + int(m["hp_per_level"]) * level
 	ac = int(base.get("ac", 10)) + dex_mod + int(m["ac"])
+	var ud = status_value("unarmored_defense")   # Barbarian (con), Monk (wis), Draconic Sorcerer (cha)
+	if ud != null and str(equipment.get("armor", "")) == "":
+		ac = max(ac, 10 + dex_mod + mod(str(ud)) + int(m["ac"]))
+	initiative_bonus = int(m["initiative"])
+	save_bonus_all = int(m["save"])
 	speed = max(float(base.get("speed", 9.0)) + float(m["speed"]), 1.0)
 	hit_bonus = int(m["hit"])
 	dmg_bonus = int(m["dmg"])
@@ -207,6 +229,11 @@ func recalc_stats() -> void:
 			break
 	while slots_used.size() < slots_max.size():
 		slots_used.append(0)
+	pools_max = {}
+	for pool in class_def().get("pools", {}):
+		pools_max[pool] = pool_size(class_def()["pools"][pool])
+		if not uses.has(pool):
+			uses[pool] = pools_max[pool]
 	for a in abilities:   # start with full per-rest uses for newly gained abilities
 		var n := int(GameState.abilities_db.get(a, {}).get("uses", 0))
 		if n > 0 and not uses.has(a):
@@ -215,6 +242,38 @@ func recalc_stats() -> void:
 
 
 var _class_passives: Array = []
+
+var initiative_bonus := 0
+var save_bonus_all := 0   # Aura of Protection and similar: added to every saving throw
+
+
+## A pool's size at this level: {"1": 2, "3": 3} (by level), or "LEVEL", "PROF", "CHA"/"WIS"... (min 1), or "LEVELx5".
+func pool_size(spec) -> int:
+	if spec is Dictionary:
+		var best := 0
+		var n := 0
+		for k in spec:
+			if level >= int(k) and int(k) >= best:
+				best = int(k)
+				n = int(spec[k])
+		return n
+	var s := str(spec)
+	var mult := 1
+	if "x" in s:
+		mult = int(s.split("x")[1])
+		s = s.split("x")[0]
+	match s:
+		"LEVEL": return level * mult
+		"PROF": return proficiency() * mult
+	if s.to_lower() in STATS:
+		return max(mod(s.to_lower()), 1) * mult
+	return int(s) * mult
+
+
+## Uses left of an ability: its pool (rage, focus...) if it has one, else its own per-rest count.
+func uses_key(ability_id: String) -> String:
+	return str(GameState.abilities_db.get(ability_id, {}).get("pool", ability_id))
+
 
 func mod(stat: String) -> int:
 	return Rules.mod(int(scores.get(stat, 10)))
@@ -237,7 +296,7 @@ func spell_dc() -> int:
 func check_bonus(what: String) -> int:
 	if what.begins_with("save_"):
 		var st := what.substr(5)
-		return mod(st) + (proficiency() if st in proficient_saves else 0)
+		return mod(st) + (proficiency() if st in proficient_saves else 0) + save_bonus_all
 	if what in STATS:
 		return mod(what)
 	var st := Rules.skill_stat(what)
@@ -267,6 +326,10 @@ func can_use(ability_id: String) -> bool:
 	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
 	if int(ab.get("uses", 0)) > 0 and int(uses.get(ability_id, 0)) <= 0:
 		return false
+	if ab.has("pool") and int(uses.get(str(ab["pool"]), 0)) < int(ab.get("pool_cost", 1)):
+		return false
+	if ab.has("requires_status") and not all_status_ids().has(str(ab["requires_status"])):
+		return false
 	if int(ab.get("slot", 0)) > 0 and free_slot(int(ab["slot"])) == 0:
 		return false
 	match str(ab.get("cost", "action")):
@@ -283,6 +346,8 @@ func spend(ability_id: String) -> void:
 		_: has_action = false
 	if int(ab.get("uses", 0)) > 0:
 		uses[ability_id] = max(int(uses.get(ability_id, 0)) - 1, 0)
+	if ab.has("pool"):
+		uses[str(ab["pool"])] = max(int(uses.get(str(ab["pool"]), 0)) - int(ab.get("pool_cost", 1)), 0)
 	if int(ab.get("slot", 0)) > 0:
 		var s := free_slot(int(ab["slot"]))
 		if s > 0:
@@ -328,11 +393,30 @@ func level_up(choice_id := "", asi_stat := "") -> void:
 	level += 1
 	if choice_id != "":
 		choices.append(choice_id)
-	if p["asi"] and asi_stat != "":
+	if p["asi"] and asi_stat.begins_with("feat:"):
+		choices.append(asi_stat)   # a feat instead of the ability score increase
+	elif p["asi"] and asi_stat != "":
 		asi[asi_stat] = int(asi.get(asi_stat, 0)) + int(Rules.data.get("asi_amount", 2))
 	var old_max := max_hp
 	recalc_stats()
 	heal(max_hp - old_max)
+
+
+## Feats this unit can take at an ASI level: not already taken, requirements met.
+func available_feats() -> Array:
+	var taken: Array = base.get("feats", []) + choices.filter(func(c): return str(c).begins_with("feat:")).map(func(c): return str(c).substr(5))
+	var has_style := choices.any(func(c): return str(c).begins_with("style_"))
+	var out: Array = []
+	for fid in GameState.feats_db:
+		if fid.begins_with("_") or fid in taken:
+			continue
+		var f: Dictionary = GameState.feats_db[fid]
+		if f.get("requires", "") == "fighting_style" and not has_style:
+			continue
+		if int(f.get("skills", 0)) > 0:
+			continue   # Skilled needs a skill picker: creator only for now
+		out.append(fid)
+	return out
 
 
 func to_save() -> Dictionary:
@@ -454,7 +538,7 @@ func mod_for(stat: String) -> int:
 
 
 func initiative_mod() -> int:
-	return dex_mod
+	return dex_mod + initiative_bonus
 
 
 # --- Movement ------------------------------------------------------------------
@@ -532,8 +616,12 @@ func _process(delta: float) -> void:
 func take_damage(amount: int, element := "") -> int:
 	if not alive:
 		return 0
-	if element != "" and element in resists:
-		amount = amount / 2
+	if (element != "" and element in resists) or ((element == "" or element in ["slashing", "piercing", "bludgeoning"]) and "physical" in resists):
+		amount = amount / 2   # "physical" = weapon damage (Rage)
+	if temp_hp > 0 and amount > 0:
+		var soak: int = min(temp_hp, amount)
+		temp_hp -= soak
+		amount -= soak
 	hp = max(hp - amount, 0)
 	if amount > 0:
 		hit_flash()

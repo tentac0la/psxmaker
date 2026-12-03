@@ -234,7 +234,9 @@ func _build_viewport() -> void:
 
 func _create_party() -> void:
 	if GameState.player_def.is_empty() and GameState.pending_load == "":
-		GameState.set_player(GameState.default_player())   # test runs / F6 on a room skip the creator
+		var pc_at := OS.get_cmdline_user_args().find("--player-class")   # test any class: -- --smoke --player-class monk
+		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else "fighter"
+		GameState.set_player(GameState.default_player(pc))   # test runs / F6 on a room skip the creator
 	for u in party:
 		u.queue_free()
 	party = []
@@ -1325,7 +1327,7 @@ func _smoke_phase1() -> void:
 	cc.stats["str"] = 15
 	cc.stats["cha"] = 15   # over budget: must be refused by the UI rule
 	var over: bool = cc.points_left() < 0
-	cc.stats = cc.PRESETS["wizard"].duplicate()
+	cc.stats = cc.preset("wizard")
 	cc.cls = "wizard"
 	Appearance.apply_species(cc.look, "tiefling")
 	var def: Dictionary = cc.build_def()
@@ -1338,6 +1340,33 @@ func _smoke_phase1() -> void:
 	GameState.set_player(saved_player)
 	ok.call("creator", over and species_ok and ids.size() == 4 and ids[0] == "player" and "wizard" not in ids and party[0].unit_id == "player"
 		and party[0]._anim != null and party[0]._anim.material_override is ShaderMaterial, "party %s" % [ids])
+	# all 12 classes at level 10: every granted ability exists, pools sized, key mechanics work
+	var cls_bad: Array = []
+	for cid in GameState.classes_db:
+		if cid.begins_with("_"):
+			continue
+		var tu := Unit.new()
+		tu.setup("class_test", {"class": cid, "level": 10, "stats": GameState.classes_db[cid].get("preset", {})})
+		add_child(tu)
+		for a2 in tu.abilities:
+			if not GameState.abilities_db.has(a2):
+				cls_bad.append("%s:%s" % [cid, a2])
+		for pl in GameState.classes_db[cid].get("pools", {}):
+			if int(tu.pools_max.get(pl, 0)) <= 0:
+				cls_bad.append("%s pool %s" % [cid, pl])
+		if cid == "barbarian":
+			tu.add_status("raging", 3)
+			tu.temp_hp = 5
+			var hp0 := tu.hp
+			tu.take_damage(20, "")   # rage halves to 10, temp HP soaks 5
+			if hp0 - tu.hp != 5:
+				cls_bad.append("rage/temp hp: lost %d" % (hp0 - tu.hp))
+		if cid == "rogue" and combat._scaled(tu, tu.status_value("sneak_attack")) != "5d6":
+			cls_bad.append("sneak attack at 10: " + str(combat._scaled(tu, tu.status_value("sneak_attack"))))
+		if cid == "monk" and tu.ac != 10 + tu.mod("dex") + tu.mod("wis"):
+			cls_bad.append("monk unarmored AC %d" % tu.ac)
+		tu.queue_free()
+	ok.call("classes", cls_bad.is_empty(), "12 classes at L10 %s" % [cls_bad])
 	# downed outside combat: control passes on, a click helps them up
 	var down: Unit = party[1]
 	down.take_damage(999, "force")
@@ -1460,6 +1489,7 @@ func _smoke_phase1() -> void:
 		"stage %d (party %s)" % [GameState.quest_stage("watchpost"), "won" if GameState.get_flag("room_c_cleared") else "lost"])
 	pause_menu.open(PauseMenu.TAB_JOURNAL)
 	await get_tree().process_frame
-	ok.call("journal", "Watchpost" in pause_menu._journal.text and "Cleric" in pause_menu._journal.text, "")
+	var jt: String = pause_menu._journal.text
+	ok.call("journal", "Watchpost" in jt and party.filter(func(u): return u.unit_id != "player").all(func(u): return u.display_name in jt), "")
 	pause_menu.close()
 

@@ -1,0 +1,93 @@
+{
+	"_doc": "Feats (SRD 5.2.1, CC-BY-4.0; short descriptions are our own). origin: can be a background's feat. Taken at ASI levels instead of +2 to a stat (level-up screen). abilities/passives work like class features. requires: a class feature id the character must have (fighting style feats). Sheet-only parts say so in desc.",
+	"alert": {
+		"name": "Alert",
+		"origin": true,
+		"passives": [
+			"alert"
+		],
+		"desc": "+2 initiative."
+	},
+	"magic_initiate_cleric": {
+		"name": "Magic Initiate (Cleric)",
+		"origin": true,
+		"abilities": [
+			"sacred_flame",
+			"heal"
+		],
+		"desc": "Learn Sacred Flame and a healing spell (uses your spell slots, or none if you have none: once per rest via the spell's slot)."
+	},
+	"magic_initiate_druid": {
+		"name": "Magic Initiate (Druid)",
+		"origin": true,
+		"abilities": [
+			"produce_flame",
+			"entangle"
+		],
+		"desc": "Learn Produce Flame and Entangle."
+	},
+	"magic_initiate_wizard": {
+		"name": "Magic Initiate (Wizard)",
+		"origin": true,
+		"abilities": [
+			"fire_bolt",
+			"magic_missile"
+		],
+		"desc": "Learn Fire Bolt and Magic Missile."
+	},
+	"savage_attacker": {
+		"name": "Savage Attacker",
+		"origin": true,
+		"passives": [
+			"savage_attacker"
+		],
+		"desc": "Once per turn, roll weapon damage twice and keep the better."
+	},
+	"skilled": {
+		"name": "Skilled",
+		"origin": true,
+		"skills": 3,
+		"desc": "Proficiency in 3 more skills (picked in the creator)."
+	},
+	"grappler": {
+		"name": "Grappler",
+		"origin": false,
+		"desc": "Sheet only for now (no grappling in this game yet)."
+	},
+	"archery": {
+		"name": "Archery",
+		"origin": false,
+		"passives": [
+			"style_archery"
+		],
+		"requires": "fighting_style",
+		"desc": "+2 to hit with ranged weapons."
+	},
+	"defense": {
+		"name": "Defense",
+		"origin": false,
+		"passives": [
+			"style_defense"
+		],
+		"requires": "fighting_style",
+		"desc": "+1 AC."
+	},
+	"great_weapon_fighting": {
+		"name": "Great Weapon Fighting",
+		"origin": false,
+		"passives": [
+			"style_gwf"
+		],
+		"requires": "fighting_style",
+		"desc": "+1 weapon damage."
+	},
+	"dueling": {
+		"name": "Dueling",
+		"origin": false,
+		"passives": [
+			"style_dueling"
+		],
+		"requires": "fighting_style",
+		"desc": "+2 weapon damage."
+	}
+}

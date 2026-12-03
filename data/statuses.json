@@ -1,5 +1,5 @@
 {
-	"_doc": "mods: stat deltas while active (hp ac speed str dex con int wis cha = score bonus; hit dmg spell_dmg attacks crit). on_turn_start: {heal|damage: dice, element}. resist: elements halved. skip_turn: loses turns. break_on_damage: removed when hurt. attackers_advantage: 'melee' (prone) / 'all' (asleep, stunned). ranged_attackers_disadvantage: true (prone). attack_disadvantage: own attacks at disadvantage. extra_damage_taken: dice added to hits against the bearer. stand_cost: movement spent at turn start to get up (prone).",
+	"_doc": "mods: stat deltas while active (hp ac speed str dex con int wis cha = score bonus; hit dmg spell_dmg attacks crit). on_turn_start: {heal|damage: dice, element}. resist: elements halved. skip_turn: loses turns. break_on_damage: removed when hurt. attackers_advantage: 'melee' (prone) / 'all' (asleep, stunned). ranged_attackers_disadvantage: true (prone). attack_disadvantage: own attacks at disadvantage. extra_damage_taken: dice added to hits against the bearer. stand_cost: movement spent at turn start to get up (prone). self_advantage: 'melee'|'spell'|'all' (own attacks). attackers_disadvantage: 'all' (Dodge). unarmored_defense: stat added to 10+DEX AC with no armor. save_advantage: stat. save mod: + to all saves. sneak_attack: dice or {level: dice}, once per turn with advantage or an ally next to the target. bonus_vs_wounded: dice once per turn vs hurt targets. conditional_rider: {needs: [status ids], dice}. evasion, sculpt_spells, savage_attacker: true. on_kill_temp_hp: stat. grants: abilities while active. resist 'physical' = weapon damage. hp_per_level, initiative mods.",
 	"regen": {
 		"name": "Regeneration",
 		"on_turn_start": {
@@ -163,5 +163,300 @@
 	"disengaged": {
 		"name": "Disengaged",
 		"desc": "Moving away doesn't provoke opportunity attacks this turn."
+	},
+	"raging": {
+		"name": "Raging",
+		"mods": {
+			"dmg": 2
+		},
+		"resist": [
+			"physical"
+		],
+		"save_advantage": "str",
+		"desc": "+2 weapon damage, half damage from weapons, advantage on Strength saves."
+	},
+	"reckless": {
+		"name": "Reckless",
+		"self_advantage": "melee",
+		"attackers_advantage": "all",
+		"desc": "Advantage on melee weapon attacks; attacks against you also have advantage."
+	},
+	"unarmored_con": {
+		"name": "Unarmored Defense",
+		"unarmored_defense": "con",
+		"desc": "Without armor, AC = 10 + DEX + CON."
+	},
+	"unarmored_wis": {
+		"name": "Unarmored Defense",
+		"unarmored_defense": "wis",
+		"desc": "Without armor, AC = 10 + DEX + WIS."
+	},
+	"draconic_resilience": {
+		"name": "Draconic Resilience",
+		"unarmored_defense": "cha",
+		"mods": {
+			"hp_per_level": 1
+		},
+		"desc": "+1 HP per level; without armor, AC = 10 + DEX + CHA."
+	},
+	"danger_sense": {
+		"name": "Danger Sense",
+		"save_advantage": "dex",
+		"desc": "Advantage on Dexterity saves."
+	},
+	"feral_instinct": {
+		"name": "Feral Instinct",
+		"mods": {
+			"initiative": 3
+		},
+		"desc": "+3 initiative."
+	},
+	"frenzy": {
+		"name": "Frenzy",
+		"conditional_rider": {
+			"needs": [
+				"raging",
+				"reckless"
+			],
+			"dice": "2d6"
+		},
+		"desc": "While raging and attacking recklessly, the first hit each turn deals +2d6."
+	},
+	"dodging": {
+		"name": "Dodging",
+		"attackers_disadvantage": "all",
+		"desc": "Attacks against you have disadvantage."
+	},
+	"wind_step": {
+		"name": "Step of the Wind",
+		"mods": {
+			"speed": 6
+		},
+		"desc": "+6 m movement; moving away doesn't provoke."
+	},
+	"dashing": {
+		"name": "Dashing",
+		"mods": {
+			"speed": 9
+		},
+		"desc": "+9 m movement this turn."
+	},
+	"steady_aim": {
+		"name": "Steady Aim",
+		"self_advantage": "all",
+		"mods": {
+			"speed": -9
+		},
+		"desc": "Advantage on your next attacks this turn; you can't move."
+	},
+	"sneak_attack": {
+		"name": "Sneak Attack",
+		"sneak_attack": {
+			"1": "1d6",
+			"3": "2d6",
+			"5": "3d6",
+			"7": "4d6",
+			"9": "5d6"
+		},
+		"desc": "Once per turn, a weapon hit deals extra damage if you have advantage or an ally is next to the target (1d6, +1d6 every odd level)."
+	},
+	"evasion": {
+		"name": "Evasion",
+		"evasion": true,
+		"desc": "Dexterity saves for half damage: success takes none, failure takes half."
+	},
+	"sacred_weapon": {
+		"name": "Sacred Weapon",
+		"mods": {
+			"hit": 3
+		},
+		"desc": "+3 to hit with weapons."
+	},
+	"aura_protection": {
+		"name": "Aura of Protection",
+		"mods": {
+			"save": 3
+		},
+		"desc": "+3 to saving throws. (The tabletop version also covers nearby allies.)"
+	},
+	"inspired": {
+		"name": "Inspired",
+		"mods": {
+			"hit": 2
+		},
+		"desc": "+2 to hit (stands in for a Bardic Inspiration die)."
+	},
+	"unnerved": {
+		"name": "Unnerved",
+		"attack_disadvantage": true,
+		"desc": "Own attacks at disadvantage."
+	},
+	"frightened": {
+		"name": "Frightened",
+		"attack_disadvantage": true,
+		"desc": "Own attacks at disadvantage."
+	},
+	"paralyzed": {
+		"name": "Paralyzed",
+		"skip_turn": true,
+		"attackers_advantage": "all",
+		"desc": "Loses turns. Attacks against it have advantage."
+	},
+	"restrained": {
+		"name": "Restrained",
+		"mods": {
+			"speed": -30
+		},
+		"attack_disadvantage": true,
+		"attackers_advantage": "all",
+		"desc": "Can't move; own attacks at disadvantage; attacks against it have advantage."
+	},
+	"blinded": {
+		"name": "Blinded",
+		"attack_disadvantage": true,
+		"attackers_advantage": "all",
+		"desc": "Own attacks at disadvantage; attacks against it have advantage."
+	},
+	"outlined": {
+		"name": "Outlined",
+		"attackers_advantage": "all",
+		"break_on_damage": true,
+		"desc": "The next attack against it has advantage."
+	},
+	"hexed": {
+		"name": "Hexed",
+		"extra_damage_taken": "1d6",
+		"desc": "Takes +1d6 from every hit."
+	},
+	"wild_shape": {
+		"name": "Wild Shape",
+		"mods": {
+			"speed": 3,
+			"ac": 1
+		},
+		"grants": [
+			"beast_maul"
+		],
+		"desc": "Beast form: temporary HP, +3 m movement, +1 AC, a Beast Maul attack."
+	},
+	"innate_sorcery": {
+		"name": "Innate Sorcery",
+		"self_advantage": "spell",
+		"desc": "Advantage on spell attacks."
+	},
+	"sculpt_spells": {
+		"name": "Sculpt Spells",
+		"sculpt_spells": true,
+		"desc": "Your damaging area spells spare your allies."
+	},
+	"dark_ones_blessing": {
+		"name": "Dark One's Blessing",
+		"on_kill_temp_hp": "cha",
+		"desc": "Dropping a foe gives CHA + level temporary HP."
+	},
+	"agonizing_blast": {
+		"name": "Agonizing Blast",
+		"mods": {
+			"spell_dmg": 3
+		},
+		"desc": "+3 spell damage (stands in for adding CHA to Eldritch Blast)."
+	},
+	"armor_of_shadows": {
+		"name": "Armor of Shadows",
+		"unarmored_defense": "dex",
+		"mods": {
+			"ac": 3
+		},
+		"desc": "Without armor, AC = 13 + DEX."
+	},
+	"thirsting_blade": {
+		"name": "Thirsting Blade",
+		"mods": {
+			"attacks": 1
+		},
+		"desc": "Your weapon attacks strike twice."
+	},
+	"colossus_slayer": {
+		"name": "Colossus Slayer",
+		"bonus_vs_wounded": "1d8",
+		"desc": "Once per turn, +1d8 against a target that's already hurt."
+	},
+	"elemental_affinity": {
+		"name": "Elemental Affinity",
+		"mods": {
+			"spell_dmg": 3
+		},
+		"resist": [
+			"fire"
+		],
+		"desc": "+3 spell damage, half fire damage."
+	},
+	"natures_ward": {
+		"name": "Nature's Ward",
+		"resist": [
+			"poison"
+		],
+		"desc": "Half poison damage."
+	},
+	"fiendish_resilience": {
+		"name": "Fiendish Resilience",
+		"resist": [
+			"fire"
+		],
+		"desc": "Half fire damage."
+	},
+	"potent_spellcasting": {
+		"name": "Potent Spellcasting",
+		"mods": {
+			"spell_dmg": 3
+		},
+		"desc": "+3 to cantrip and spell damage."
+	},
+	"primal_strike": {
+		"name": "Primal Strike",
+		"mods": {
+			"dmg": 4
+		},
+		"desc": "+4 weapon damage (stands in for +1d8)."
+	},
+	"style_gwf": {
+		"name": "Great Weapon Fighting",
+		"mods": {
+			"dmg": 1
+		},
+		"desc": "+1 weapon damage (stands in for rerolling 1s and 2s)."
+	},
+	"style_protection": {
+		"name": "Protection Style",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 AC (the tabletop version guards a neighbour)."
+	},
+	"protector_order": {
+		"name": "Protector",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 AC (heavy armor training)."
+	},
+	"aided": {
+		"name": "Aided",
+		"mods": {
+			"hp": 5
+		},
+		"desc": "+5 max HP."
+	},
+	"savage_attacker": {
+		"name": "Savage Attacker",
+		"savage_attacker": true,
+		"desc": "Once per turn, roll weapon damage twice and keep the better."
+	},
+	"alert": {
+		"name": "Alert",
+		"mods": {
+			"initiative": 2
+		},
+		"desc": "+proficiency to initiative (+2)."
 	}
 }

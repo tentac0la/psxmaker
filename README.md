@@ -318,3 +318,13 @@ Every prop has a **style** (`data/props.json`, or per placed copy in the Inspect
 - **model**: an imported 3D model, drawn with the PS1 shader (`shaders/psx_prop.gdshader`).
 
 The importer guesses the style (by name, then shape) and the lid line (the biggest brightness step near the top). Your edits in props.json survive re-imports.
+
+## Classes, backgrounds, feats, deities (SRD 5.2.1)
+All 12 SRD classes, levels 1-10, each with its SRD subclass from level 3: Barbarian (Berserker), Bard (Lore), Cleric (Life), Druid (Land), Fighter (Champion), Monk (Open Hand), Paladin (Devotion), Ranger (Hunter), Rogue (Thief), Sorcerer (Draconic), Warlock (Fiend), Wizard (Evoker). Content from the System Reference Document 5.2.1 by Wizards of the Coast, CC-BY-4.0; descriptions are our own short summaries.
+- `data/classes.json`: per level `abilities`, `passives`, `choose`, `asi`, and `features` (what the character sheet lists; some say "Sheet only for now", meaning not simulated yet). `pools` are shared resources (rage, focus, inspiration, sorcery, channel, wild_shape, lay_on_hands). `equipment` and `preset` are starting gear and recommended scores.
+- Signature mechanics that work in combat: Rage, Reckless Attack, Frenzy, Unarmored Defense, Bardic Inspiration, Cutting Words, Channel Divinity, Wild Shape (temporary HP, beast attack), Martial Arts, Flurry of Blows, Stunning Strike, Lay on Hands, Divine Smite, Sacred Weapon, Hunter's Mark, Colossus Slayer, Sneak Attack, Cunning Action, Steady Aim, Evasion, Innate Sorcery, Quickened Spell, Eldritch Blast beams, Hex, Dark One's Blessing, Sculpt Spells, Extra Attack, and about 30 spells.
+- Simplified to fit this game: Bardic Inspiration and Sacred Weapon are flat to-hit bonuses; Aura of Protection covers only the paladin; Warlock pact slots are 3 per long rest (no short rests here); short-rest features recharge on a long rest.
+- `data/backgrounds.json`: Acolyte, Criminal, Sage, Soldier: +2/+1 (or +1/+1/+1) to their three stats, 2 skills, an origin feat. Add your own in the same shape.
+- `data/feats.json`: the SRD feats that fit (Alert, Magic Initiate, Savage Attacker, Skilled, Grappler, fighting style feats). At levels 4 and 8 the level-up screen offers a feat instead of +2 to a stat.
+- `data/deities.json`: your gods (the SRD names none). Clerics and paladins must pick one; the pick becomes the flag `deity_<id>` for dialogue.
+- Test any class through the whole demo: `godot --headless --path . --quit-after 90000 -- --smoke --player-class monk`.

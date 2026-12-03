@@ -34,6 +34,9 @@ var sprites_db: Dictionary = {}
 var classes_db: Dictionary = {}
 var appearance_db: Dictionary = {}
 var icons_db: Dictionary = {}
+var feats_db: Dictionary = {}
+var backgrounds_db: Dictionary = {}
+var deities_db: Dictionary = {}
 var assets_db: Dictionary = {}
 var player_def: Dictionary = {}   # the creator-made protagonist (units_db["player"] while set)
 var quests_db: Dictionary = {}
@@ -55,6 +58,9 @@ func _ready() -> void:
 	classes_db = load_json("res://data/classes.json")
 	appearance_db = load_json("res://data/appearance.json")
 	icons_db = load_json("res://data/icons.json")
+	feats_db = load_json("res://data/feats.json")
+	backgrounds_db = load_json("res://data/backgrounds.json")
+	deities_db = load_json("res://data/deities.json")
 	assets_db = load_json("res://data/assets.json")
 	quests_db = load_json("res://data/quests.json")
 	reset()
@@ -202,6 +208,10 @@ func set_player(def: Dictionary) -> void:
 ## A protagonist for test runs and old saves: the companion of that class, made into "player".
 func default_player(cls := "fighter") -> Dictionary:
 	var c: Dictionary = units_db.get(cls, {}).duplicate(true)
+	if c.is_empty():   # a class with no companion: build one from the class data
+		var cd: Dictionary = classes_db.get(cls, {})
+		c = {"class": cls, "level": 1, "ac": 10, "speed": 9, "color": "#e8d27a", "stats": cd.get("preset", {}).duplicate(),
+			"equipment": cd.get("equipment", {}).duplicate(), "background": "soldier", "feats": ["savage_attacker"]}
 	c.erase("sprite")
 	c["name"] = "Hero"
 	c["appearance"] = Appearance.default_look()
@@ -214,7 +224,8 @@ func party_ids() -> Array:
 	if player_def.is_empty():
 		return companions
 	var cls := str(player_def.get("class", ""))
-	return ["player"] + companions.filter(func(c): return str(units_db.get(c, {}).get("class", c)) != cls)
+	var rest: Array = companions.filter(func(c): return str(units_db.get(c, {}).get("class", c)) != cls)
+	return ["player"] + rest.slice(0, 3)   # a party of four: a class no companion has drops the last companion
 
 
 func quest_stage(qid: String) -> int:

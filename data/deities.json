@@ -1,0 +1,50 @@
+{
+	"_doc": "Your setting's gods (the SRD names none). domains: cleric domains they suit (life, light, war...), shown as a hint in the creator. Clerics and paladins pick one; anyone else may. The pick is saved as the story flag deity_<id> (use it in dialogue conditions, e.g. \"deity_dawn\"). Replace every [PLACEHOLDER].",
+	"none": {
+		"name": "None",
+		"domains": [],
+		"desc": "No patron god."
+	},
+	"deity_1": {
+		"name": "[PLACEHOLDER] God 1",
+		"domains": [
+			"life"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"deity_2": {
+		"name": "[PLACEHOLDER] God 2",
+		"domains": [
+			"light"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"deity_3": {
+		"name": "[PLACEHOLDER] God 3",
+		"domains": [
+			"war"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"deity_4": {
+		"name": "[PLACEHOLDER] God 4",
+		"domains": [
+			"nature"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"deity_5": {
+		"name": "[PLACEHOLDER] God 5",
+		"domains": [
+			"trickery"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"deity_6": {
+		"name": "[PLACEHOLDER] God 6",
+		"domains": [
+			"knowledge"
+		],
+		"desc": "[PLACEHOLDER]"
+	}
+}

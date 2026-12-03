@@ -52,6 +52,56 @@ static func validate() -> Array:
 					need_ability.call(a, "class %s level %s" % [c, lvl])
 				for s in x.get("passives", []):
 					need_status.call(s, "class %s level %s" % [c, lvl])
+		for slot in GameState.classes_db[c].get("equipment", {}):
+			var iid := str(GameState.classes_db[c]["equipment"][slot])
+			if not GameState.items_db.has(iid):
+				p.append("class %s: starting %s '%s' is not an item" % [c, slot, iid])
+	# pools: every ability's pool must be granted by some class
+	var pools := {}
+	for c in GameState.classes_db:
+		if not c.begins_with("_"):
+			for pl in GameState.classes_db[c].get("pools", {}):
+				pools[pl] = true
+	for aid in GameState.abilities_db:
+		var abd = GameState.abilities_db[aid]
+		if abd is Dictionary:
+			if abd.has("pool") and not pools.has(str(abd["pool"])):
+				p.append("ability %s: pool '%s' isn't given by any class (classes.json pools)" % [aid, abd["pool"]])
+			if abd.has("requires_status"):
+				need_status.call(str(abd["requires_status"]), "ability %s requires_status" % aid)
+	for sid in GameState.statuses_db:
+		var sd = GameState.statuses_db[sid]
+		if sd is Dictionary:
+			for g in sd.get("grants", []):
+				need_ability.call(g, "status %s grants" % sid)
+	# feats, backgrounds, deities
+	for fid in GameState.feats_db:
+		if fid.begins_with("_"):
+			continue
+		for a in GameState.feats_db[fid].get("abilities", []):
+			need_ability.call(a, "feat " + fid)
+		for s in GameState.feats_db[fid].get("passives", []):
+			need_status.call(s, "feat " + fid)
+	for bid in GameState.backgrounds_db:
+		if bid.begins_with("_"):
+			continue
+		var b: Dictionary = GameState.backgrounds_db[bid]
+		if not GameState.feats_db.has(str(b.get("feat", ""))):
+			p.append("background %s: feat '%s' not in feats.json" % [bid, b.get("feat", "")])
+		for bst in b.get("abilities", []):
+			if not bst in Unit.STATS:
+				p.append("background %s: '%s' is not a stat" % [bid, bst])
+		for sk in b.get("skills", []):
+			if not Rules.data.get("skills", {}).has(sk):
+				p.append("background %s: unknown skill '%s'" % [bid, sk])
+	for uid in GameState.units_db:
+		var ud = GameState.units_db[uid]
+		if ud is Dictionary:
+			for f in ud.get("feats", []):
+				if not GameState.feats_db.has(str(f)):
+					p.append("unit %s: feat '%s' not in feats.json" % [uid, f])
+			if ud.has("deity") and not GameState.deities_db.has(str(ud["deity"])):
+				p.append("unit %s: deity '%s' not in deities.json" % [uid, ud["deity"]])
 	# items
 	for i in it:
 		if i.begins_with("_"):

@@ -30,7 +30,12 @@ func take_turn(unit: Unit, combat: Combat) -> void:
 		await _flee(unit, combat)
 		return
 
-	# 2. Utility scoring
+	# 2. Opening moves the data marks with "ai": "opener" (Rage, Wild Shape, Innate Sorcery...)
+	await _openers(unit, combat)
+	if not combat.active or not unit.alive:
+		return
+
+	# 3. Utility scoring
 	var best := _best_plan(unit, combat, role)
 
 	# Items: drink a healing consumable when badly hurt and it beats attacking.
@@ -185,7 +190,12 @@ func _attack_score(unit: Unit, combat: Combat, ab: Dictionary, t: Unit, role: St
 
 func _single_score(unit: Unit, combat: Combat, ab: Dictionary, t: Unit, from := Vector3.INF) -> float:
 	var avg := combat.avg_damage(unit, ab)
-	if ab.get("weapon", false):
+	if ab.has("swings"):
+		avg *= int(ab["swings"])
+		for lv in ab.get("swings_scale", {}):
+			if unit.level >= int(lv):
+				avg = combat.avg_damage(unit, ab) * max(int(ab["swings"]), int(ab["swings_scale"][lv]))
+	elif ab.get("weapon", false):
 		avg *= unit.attacks
 	if str(ab.get("element", "")) in t.resists:
 		avg /= 2.0
@@ -201,6 +211,34 @@ func _single_score(unit: Unit, combat: Combat, ab: Dictionary, t: Unit, from := 
 		s += 2.0 * p
 	s += 1.0 - float(t.hp) / t.max_hp   # focus wounded targets
 	return s
+
+
+## Self buffs worth using before acting, when a foe is within reach soon (ability "ai": "opener").
+## "opener_melee": only when a foe is already in melee reach (Reckless Attack).
+func _openers(unit: Unit, combat: Combat) -> void:
+	var foes := combat.opponents_of(unit)
+	if foes.is_empty():
+		return
+	var nearest := INF
+	for f in foes:
+		nearest = min(nearest, MoveRules.flat_dist(unit.global_position, f.global_position))
+	for ab_id in unit.abilities:
+		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		var hint := str(ab.get("ai", ""))
+		if not hint.begins_with("opener") or not unit.can_use(ab_id):
+			continue
+		var st := str(ab.get("effects", {}).get("status", ""))
+		if st != "" and unit.all_status_ids().has(st):
+			continue   # already up
+		if hint == "opener_melee" and nearest > 1.8:
+			continue
+		if hint == "opener" and nearest > unit.speed + 12.0:
+			continue
+		if str(ab.get("cost", "action")) == "action":
+			continue   # openers spend bonus or free actions, never the turn's action
+		await combat.perform_ability(unit, ab_id, unit)
+		if not combat.active or not unit.alive:
+			return
 
 
 ## After the main action: use a bonus action if something worthwhile is available.
@@ -221,8 +259,28 @@ func bonus_action(unit: Unit, combat: Combat) -> void:
 					best_s = sc
 					best = {"ability": ab_id, "target": unit}
 			continue
+		if ab.get("type") in ["heal", "buff"]:   # Healing Word, Lay on Hands, Bardic Inspiration on allies
+			for a in combat.allies_of(unit):
+				if not a.alive or not combat.in_range_and_los(unit.global_position, ab, combat.aim(a)):
+					continue
+				var sc2 := -INF
+				if ab.get("type") == "heal" and a.hp <= a.max_hp * 0.5:
+					sc2 = 3.0 + (1.0 - float(a.hp) / a.max_hp) * 4.0
+				elif ab.get("type") == "buff" and a != unit and not a.all_status_ids().has(str(ab.get("effects", {}).get("status", ""))):
+					sc2 = 1.5
+				if sc2 > best_s:
+					best_s = sc2
+					best = {"ability": ab_id, "target": a}
+			continue
 		for t in combat.opponents_of(unit):
 			var sc := -INF
+			if str(ab.get("ai", "")) == "mark":   # Hex, Hunter's Mark: worth it on an unmarked foe in range
+				if combat.in_range_and_los(unit.global_position, ab, combat.aim(t)) and not t.all_status_ids().has(str(ab.get("apply_status", ""))):
+					sc = 2.0 + (1.0 - float(t.hp) / t.max_hp)
+				if sc > best_s:
+					best_s = sc
+					best = {"ability": ab_id, "target": t}
+				continue
 			if ab.get("type") == "special":
 				var ctx := {"unit": unit, "ability_id": ab_id, "ability": ab, "target": t, "from": unit.global_position, "score": -INF, "combat": combat}
 				Rules.emit_sync("ai_special", ctx)
