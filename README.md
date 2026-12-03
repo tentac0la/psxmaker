@@ -205,6 +205,8 @@ scripts/unit.gd              stats, equipment, statuses, path following
 scripts/sprite_animator.gd   directional sprite-sheet animation on a billboard
 art/sprites/                 composed LPC character sheets + CREDITS.md
 tools/lpc_compose.py         builds art/sprites from LPC layers + data/lpc_characters.json
+tools/lpc_creatures.py       repacks LPC creature sheets (wolf, spider, bat, ghost) into the sprite layout
+tools/srd_monsters.py        dev-only: SRD 5.2.1/5.1 stat blocks (5e-database) -> units/abilities/statuses.json
 scripts/camera_rig.gd        orthographic iso camera, 90° rotation
 scripts/hud.gd               status, initiative, log, action bar, unit name tags
 scripts/pause_menu.gd        Party (sheet + equipment) / Inventory / System tabs
@@ -345,3 +347,12 @@ Props: only plainly boxy furniture (cabinets, shelves, chests, tables, beds) fol
 - **VN stage:** `"stage": {"left": "player", "right": "guard:angry"}` stands figures above the box (drawn art as-is; sprites give the full body). The speaker is lit, the other is dimmed; a later line can change one side or `"stage": "clear"`. The stage clears when the conversation ends. All of this is in the Dialogue tab (portrait picker with thumbnail, stage fields).
 - **Start:** `data/start.json` sets the first `room`, `spawn` and starting `flags` (`"chapter": 1`).
 - **Travel / chapters (dialogue events):** `{"type": "travel", "room": "room_b", "spawn": "from_a", "text": "Next morning..."}` fades to a card and moves the party; `{"type": "chapter", "title": "Chapter 2", "text": "...", "set": {"chapter": 2}}` shows a title card and sets flags. Both are in the Dialogue tab's "When the conversation ends" list.
+
+## Monsters
+`data/units.json` has 38 SRD monsters (goblin, orc, skeleton, zombie, ghoul, wight, troll, ogre, wolf,
+giant spider, cultist, guard, knight, priest...). Place one in a room like any unit (`id` = the units.json
+key). Fields: `passives` (always-on statuses such as pack_tactics, regen_10, multiattack_N),
+`immune` / `vulnerable` / `resists` (damage types; "physical" = weapon damage), `spell_uses`
+(spell -> uses per day, 0 = at will), `scale` (sprite height), `role` (default AI role), `srd`
+(source, CR, and any traits not simulated). Their attacks are `<monster>_<attack>` abilities with
+the stat block's `attack_bonus` or save `dc`.

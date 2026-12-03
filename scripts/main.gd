@@ -1552,5 +1552,38 @@ func _smoke_phase1() -> void:
 	await get_tree().process_frame
 	var jt: String = pause_menu._journal.text
 	ok.call("journal", "Watchpost" in jt and party.filter(func(u): return u.unit_id != "player").all(func(u): return u.display_name in jt), "")
+	# SRD monsters: every one spawns with its abilities; immunity, Pack Tactics and innate spells work
+	var mon_bad: Array = []
+	var mons := {}
+	for mid in GameState.units_db:
+		var md = GameState.units_db[mid]
+		if not (md is Dictionary and md.has("srd")):
+			continue
+		var mu := Unit.new()
+		mu.setup(mid, md)
+		mu.faction = "enemy"
+		room._units.add_child(mu)
+		mons[mid] = mu
+		if mu.abilities.is_empty() or mu.hp <= 0:
+			mon_bad.append(mid)
+	var zhp: int = mons["zombie"].hp
+	mons["zombie"].take_damage(5, "poison")
+	var w1: Unit = mons["wolf"]
+	var w2: Unit = mons["dire_wolf"]
+	w1.global_position = party[0].global_position + Vector3(1, 0, 0)
+	w2.global_position = party[0].global_position + Vector3(-1, 0, 0)
+	var pack: Dictionary = combat.attack_advantage(w1, GameState.abilities_db["wolf_bite"], party[0])
+	var fan: Unit = mons["cult_fanatic"]
+	fan.has_action = true
+	var hold_ok: bool = fan.can_use("hold_person")
+	fan.has_action = true
+	fan.spend("hold_person")
+	fan.has_action = true
+	var hold_after: bool = fan.can_use("hold_person")
+	ok.call("monsters", mon_bad.is_empty() and mons.size() >= 30 and mons["zombie"].hp == zhp and pack.get("adv", false) and hold_ok and not hold_after,
+		"%d spawned bad=%s zombie %d->%d pack=%s hold %s->%s" % [mons.size(), mon_bad, zhp, mons["zombie"].hp, pack.get("adv", false), hold_ok, hold_after])
+	for mu in mons.values():
+		room._units.remove_child(mu)
+		mu.free()
 	pause_menu.close()
 

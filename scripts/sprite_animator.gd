@@ -41,6 +41,12 @@ func setup_layered(look: Dictionary) -> void:
 	set_look(look)
 
 
+## Bigger or smaller than 1.6 m (ogres, kobolds): units.json "scale".
+func set_height_scale(s: float) -> void:
+	pixel_size = HEIGHT_METERS * s / _frame_size.y
+	position.y = HEIGHT_METERS * s / 2.0 - FOOT_PADDING_PX * pixel_size
+
+
 func set_look(look: Dictionary) -> void:
 	material_override = Appearance.spatial_material(look)
 	var s := float(look.get("scale", 1.0))   # species height (halfling 0.72, goliath 1.15)

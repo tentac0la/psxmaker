@@ -102,6 +102,11 @@ static func validate() -> Array:
 					p.append("unit %s: feat '%s' not in feats.json" % [uid, f])
 			if ud.has("deity") and not GameState.deities_db.has(str(ud["deity"])):
 				p.append("unit %s: deity '%s' not in deities.json" % [uid, ud["deity"]])
+			for ps in ud.get("passives", []):
+				if not GameState.statuses_db.has(str(ps)):
+					p.append("unit %s: passive '%s' not in statuses.json" % [uid, ps])
+			for spu in ud.get("spell_uses", {}):
+				need_ability.call(spu, "unit %s spell_uses" % uid)
 	# items
 	for i in it:
 		if i.begins_with("_"):

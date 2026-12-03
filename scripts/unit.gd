@@ -161,7 +161,7 @@ func recalc_stats() -> void:
 		m[st] = 0
 	var abil: Array = base.get("abilities", []).duplicate()
 	var res: Array = base.get("resists", []).duplicate()   # species (creator) or monster resistances
-	var passives: Array = []
+	var passives: Array = base.get("passives", []).duplicate()   # monster traits (Pack Tactics, Regeneration...)
 	for f in class_features():
 		for a in f.get("abilities", []):
 			if a not in abil:
@@ -332,7 +332,9 @@ func can_use(ability_id: String) -> bool:
 		return false
 	if ab.has("requires_status") and not all_status_ids().has(str(ab["requires_status"])):
 		return false
-	if int(ab.get("slot", 0)) > 0 and free_slot(int(ab["slot"])) == 0:
+	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) == 0:
+		return false   # a monster's per-day spell, used up
+	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0 and free_slot(int(ab["slot"])) == 0:
 		return false
 	match str(ab.get("cost", "action")):
 		"bonus": return has_bonus
@@ -350,10 +352,23 @@ func spend(ability_id: String) -> void:
 		uses[ability_id] = max(int(uses.get(ability_id, 0)) - 1, 0)
 	if ab.has("pool"):
 		uses[str(ab["pool"])] = max(int(uses.get(str(ab["pool"]), 0)) - int(ab.get("pool_cost", 1)), 0)
-	if int(ab.get("slot", 0)) > 0:
+	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) > 0:
+		uses["innate:" + ability_id] = _innate(ability_id) - 1
+	elif int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0:
 		var s := free_slot(int(ab["slot"]))
 		if s > 0:
 			slots_used[s - 1] = int(slots_used[s - 1]) + 1
+
+
+## Monsters cast from "spell_uses": {"hold_person": 1, "sacred_flame": 0 (= at will)} instead of slots.
+## Returns uses left (999 at will), or -1 when the spell isn't innate (use slots).
+func _innate(ability_id: String) -> int:
+	var su: Dictionary = base.get("spell_uses", {})
+	if not su.has(ability_id):
+		return -1
+	if int(su[ability_id]) <= 0:
+		return 999
+	return int(uses.get("innate:" + ability_id, int(su[ability_id])))
 
 
 func long_rest() -> void:
@@ -631,8 +646,14 @@ func _process(delta: float) -> void:
 func take_damage(amount: int, element := "") -> int:
 	if not alive:
 		return 0
-	if (element != "" and element in resists) or ((element == "" or element in ["slashing", "piercing", "bludgeoning"]) and "physical" in resists):
+	var phys: bool = element == "" or element in ["slashing", "piercing", "bludgeoning"]
+	var immune: Array = base.get("immune", [])
+	if (element != "" and element in immune) or (phys and "physical" in immune):
+		amount = 0   # monsters: "immune": ["poison", "physical"]
+	elif (element != "" and element in resists) or (phys and "physical" in resists):
 		amount = amount / 2   # "physical" = weapon damage (Rage)
+	elif (element != "" and element in base.get("vulnerable", [])) or (phys and "physical" in base.get("vulnerable", [])):
+		amount = amount * 2
 	if temp_hp > 0 and amount > 0:
 		var soak: int = min(temp_hp, amount)
 		temp_hp -= soak
@@ -722,6 +743,8 @@ func _build_visuals(col: Color, sprite_id := "") -> void:
 		_anim = SpriteAnimator.new()
 		if look.is_empty():
 			_anim.setup(sprite_id)
+			if base.has("scale"):
+				_anim.set_height_scale(float(base["scale"]))
 		else:
 			_shown_look = current_look()
 			_anim.setup_layered(_shown_look)

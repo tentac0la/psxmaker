@@ -21,6 +21,8 @@ func _ready() -> void:
 	r.add_theme_font_size_override("normal_font_size", 11)
 	r.add_theme_font_size_override("bold_font_size", 12)
 	var sprites := FileAccess.get_file_as_string("res://art/sprites/CREDITS.md") if FileAccess.file_exists("res://art/sprites/CREDITS.md") else ""
+	if FileAccess.file_exists("res://art/sprites/CREDITS_creatures.md"):
+		sprites += "\n" + FileAccess.get_file_as_string("res://art/sprites/CREDITS_creatures.md")
 	r.text = CREDITS_HEAD + SRD_NOTE + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)

@@ -998,5 +998,738 @@
 			"status": "aided",
 			"rounds": 99
 		}
+	},
+	"goblin_scimitar": {
+		"name": "Scimitar",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2+1d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"goblin_shortbow": {
+		"name": "Shortbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d6+2+1d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"goblin_boss_scimitar": {
+		"name": "Scimitar",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2+1d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"goblin_boss_shortbow": {
+		"name": "Shortbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d6+2+1d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"hobgoblin_longsword": {
+		"name": "Longsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d10+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"hobgoblin_longbow": {
+		"name": "Longbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d8+1+3d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"orc_greataxe": {
+		"name": "Greataxe",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d12+3",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"orc_javelin": {
+		"name": "Javelin",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+3",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"bugbear_grab": {
+		"name": "Grab",
+		"anim": "slash",
+		"type": "attack",
+		"range": 3.1,
+		"damage": "2d6+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"bugbear_light_hammer": {
+		"name": "Light Hammer",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 3.1,
+		"damage": "3d4+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"gnoll_rend": {
+		"name": "Rend",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"gnoll_bone_bow": {
+		"name": "Bone Bow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d10+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"kobold_dagger": {
+		"name": "Dagger",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d4+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"kobold_sling": {
+		"name": "Sling",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 9.0,
+		"damage": "1d4+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"lizardfolk_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"lizardfolk_heavy_club": {
+		"name": "Heavy Club",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"lizardfolk_javelin": {
+		"name": "Javelin",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"lizardfolk_spiked_shield": {
+		"name": "Spiked Shield",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"skeleton_shortsword": {
+		"name": "Shortsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"skeleton_shortbow": {
+		"name": "Shortbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"zombie_slam": {
+		"name": "Slam",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"ghoul_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2+1d6",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"ghoul_claw": {
+		"name": "Claw",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d4+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true,
+		"apply_status": "paralyzed",
+		"status_rounds": 2,
+		"status_save": "con",
+		"dc": 10
+	},
+	"ghast_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+3+2d8",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"ghast_claw": {
+		"name": "Claw",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true,
+		"apply_status": "paralyzed",
+		"status_rounds": 2,
+		"status_save": "con",
+		"dc": 10
+	},
+	"wight_necrotic_sword": {
+		"name": "Necrotic Sword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+2+1d8",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"wight_necrotic_bow": {
+		"name": "Necrotic Bow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d8+2+1d8",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"wight_life_drain": {
+		"name": "Life Drain",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.5,
+		"damage": "1d8+2",
+		"_srd": "SRD 5.2.1",
+		"element": "necrotic",
+		"save": {
+			"stat": "con",
+			"half": false
+		},
+		"dc": 13,
+		"stat": "spell"
+	},
+	"vampire_spawn_claw": {
+		"name": "Claw",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d4+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"vampire_spawn_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.5,
+		"damage": "1d4+3+3d6",
+		"_srd": "SRD 5.2.1",
+		"save": {
+			"stat": "con",
+			"half": false
+		},
+		"dc": 14,
+		"stat": "spell",
+		"apply_status": "restrained",
+		"status_rounds": 2
+	},
+	"specter_life_drain": {
+		"name": "Life Drain",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6",
+		"_srd": "SRD 5.2.1",
+		"element": "necrotic",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"ghost_withering_touch": {
+		"name": "Withering Touch",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "3d10+3",
+		"_srd": "SRD 5.2.1",
+		"element": "necrotic",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"ghost_horrific_visage": {
+		"name": "Horrific Visage",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "2d6+3",
+		"_srd": "SRD 5.2.1",
+		"element": "psychic",
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"dc": 13,
+		"stat": "spell",
+		"aoe_radius": 9.5,
+		"can_target_ground": true,
+		"apply_status": "frightened",
+		"status_rounds": 2
+	},
+	"minotaur_greataxe": {
+		"name": "Greataxe",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d12+4",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"minotaur_gore": {
+		"name": "Gore",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d8+4",
+		"_srd": "SRD 5.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"troll_rend": {
+		"name": "Rend",
+		"anim": "slash",
+		"type": "attack",
+		"range": 3.1,
+		"damage": "2d6+4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 7,
+		"weapon": true
+	},
+	"ogre_greatclub": {
+		"name": "Greatclub",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d8+4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"ogre_javelin": {
+		"name": "Javelin",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6+4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"werewolf_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d8+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"werewolf_scratch": {
+		"name": "Scratch",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"werewolf_longbow": {
+		"name": "Longbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "2d8+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"cultist_ritual_sickle": {
+		"name": "Ritual Sickle",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d4+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"cult_fanatic_pact_blade": {
+		"name": "Pact Blade",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+2+2d6",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"guard_spear": {
+		"name": "Spear",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"guard_captain_javelin": {
+		"name": "Javelin",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "3d6+4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"guard_captain_longsword": {
+		"name": "Longsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d10+4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"knight_greatsword": {
+		"name": "Greatsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6+3+1d8",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"knight_heavy_crossbow": {
+		"name": "Heavy Crossbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "2d10+1d8",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 2,
+		"weapon": true
+	},
+	"thug_mace": {
+		"name": "Mace",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"thug_heavy_crossbow": {
+		"name": "Heavy Crossbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d10+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"thug_boss_warhammer": {
+		"name": "Warhammer",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d8+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"thug_boss_heavy_crossbow": {
+		"name": "Heavy Crossbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "2d10+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"scout_shortsword": {
+		"name": "Shortsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"scout_longbow": {
+		"name": "Longbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "1d8+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"spy_shortsword": {
+		"name": "Shortsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2+2d6",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"spy_hand_crossbow": {
+		"name": "Hand Crossbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 9.0,
+		"damage": "1d6+2+2d6",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"veteran_greatsword": {
+		"name": "Greatsword",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "2d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"veteran_heavy_crossbow": {
+		"name": "Heavy Crossbow",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 24.0,
+		"damage": "2d10+1",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 3,
+		"weapon": true
+	},
+	"berserker_greataxe": {
+		"name": "Greataxe",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d12+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"priest_mace": {
+		"name": "Mace",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+3+2d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"priest_radiant_flame": {
+		"name": "Radiant Flame",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "2d10",
+		"_srd": "SRD 5.2.1",
+		"element": "radiant",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"acolyte_mace": {
+		"name": "Mace",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2+1d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"acolyte_radiant_flame": {
+		"name": "Radiant Flame",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "2d6",
+		"_srd": "SRD 5.2.1",
+		"element": "radiant",
+		"attack_bonus": 4,
+		"weapon": true
+	},
+	"wolf_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+2",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 4,
+		"weapon": true,
+		"apply_status": "prone",
+		"status_rounds": 2
+	},
+	"dire_wolf_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d10+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true,
+		"apply_status": "prone",
+		"status_rounds": 2
+	},
+	"giant_spider_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+3+2d6",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"giant_spider_web": {
+		"name": "Web",
+		"anim": "slash",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "0",
+		"_srd": "SRD 5.2.1",
+		"save": {
+			"stat": "dex",
+			"half": false
+		},
+		"dc": 13,
+		"stat": "spell",
+		"uses": 1,
+		"apply_status": "restrained",
+		"status_rounds": 2
+	},
+	"giant_wolf_spider_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d4+3+2d4",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
+	},
+	"giant_bat_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d6+3",
+		"_srd": "SRD 5.2.1",
+		"attack_bonus": 5,
+		"weapon": true
 	}
 }

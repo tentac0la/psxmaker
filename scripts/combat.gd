@@ -230,6 +230,9 @@ func attack_advantage(user: Unit, ability: Dictionary, target: Unit) -> Dictiona
 		adv = true
 	if target.status_value("attackers_disadvantage") == "all":   # Dodge, Patient Defense
 		dis = true
+	if user.status_value("pack_tactics") and main.all_units().any(func(o): return o != user and o.alive \
+			and o.faction == user.faction and MoveRules.flat_dist(o.global_position, target.global_position) <= 1.6):
+		adv = true   # Pack Tactics: an ally next to the target
 	if not melee and target.status_value("ranged_attackers_disadvantage"):
 		dis = true
 	if user.status_value("attack_disadvantage"):
@@ -383,7 +386,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	var text := ""
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
-		var dc := user.spell_dc()
+		var dc := int(ab["dc"]) if ab.has("dc") else user.spell_dc()   # monsters: the stat block's DC
 		var r := Rules.check(target, "save_" + st, dc, st in str(target.status_value("save_advantage")))
 		hit = not r["success"]
 		half = r["success"] and ab["save"].get("half", true)
@@ -463,7 +466,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	if ab.has("apply_status") and target.alive and not half:
 		var resisted := false
 		if ab.has("status_save"):   # Stunning Strike, Open Hand: the target gets a save
-			resisted = Rules.check(target, "save_" + str(ab["status_save"]), user.spell_dc())["success"]
+			resisted = Rules.check(target, "save_" + str(ab["status_save"]), int(ab["dc"]) if ab.has("dc") else user.spell_dc())["success"]
 		if resisted:
 			main.hud.post("  %s resists" % target.display_name)
 		else:

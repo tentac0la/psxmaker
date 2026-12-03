@@ -28,6 +28,30 @@ The composed sheets in this folder are derivative works under the same licenses.
   - Authors: bluecarrot16,JaidynReiman,Benjamin K. Smith (BenCreating),Evert,Eliza Wyatt (ElizaWy),TheraHedwig,MuffinElZangano,Durrani,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-male-jumping-animation-by-durrani,https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle,https://opengameart.org/content/lpc-revised-character-basics,https://opengameart.org/content/lpc-be-seated,https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads,https://opengameart.org/content/lpc-jump-expanded,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/hurt.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/idle.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/shoot.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/slash.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/spellcast.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `body/bodies/skeleton/walk.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
 - `feet/shoes/basic/male/hurt.png`
   - Authors: JaidynReiman,bluecarrot16,Johannes Sjölund (wulax)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
@@ -76,6 +100,102 @@ The composed sheets in this folder are derivative works under the same licenses.
   - Authors: JaidynReiman,Manuel Riecke (MrBeast),Joe White
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/ponytail-and-plain-hairstyles,https://opengameart.org/content/lpc-expanded-hair
+- `hat/cloth/hood/adult/hurt.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/cloth/hood/adult/idle.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/cloth/hood/adult/shoot.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/cloth/hood/adult/slash.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/cloth/hood/adult/spellcast.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/cloth/hood/adult/walk.png`
+  - Authors: Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/hurt.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/idle.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/shoot.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/slash.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/spellcast.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/armet/adult/walk.png`
+  - Authors: bluecarrot16,Johannes Sjölund (wulax),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/hurt.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/idle.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/shoot.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/slash.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/spellcast.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/morion/adult/walk.png`
+  - Authors: ElizaWy,Sander Frenken (castelonia)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 4.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-realistic-helmet-pack,https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `head/heads/goblin/adult/hurt.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/adult/idle.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/adult/shoot.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/adult/slash.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/adult/spellcast.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/adult/walk.png`
+  - Authors: bluecarrot16,Stephen Challener (Redshrike),William.Thomsponj
+  - Licenses: OGA-BY 3.0,CC-BY 4.0,GPL 2.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-goblin,https://opengameart.org/content/lpc-folk
 - `head/heads/human/male/hurt.png`
   - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
@@ -100,6 +220,198 @@ The composed sheets in this folder are derivative works under the same licenses.
   - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/hurt.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/idle.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/shoot.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/slash.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/spellcast.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/male/walk.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Nila122
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/drakes-and-lizardfolk,https://opengameart.org/content/lpc-character-bases
+- `head/heads/minotaur/male/hurt.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/minotaur/male/idle.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/minotaur/male/shoot.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/minotaur/male/slash.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/minotaur/male/spellcast.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/minotaur/male/walk.png`
+  - Authors: Evert,Nila122,Daniel Eddeland (daneeklu)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-style-farm-animals,https://opengameart.org/content/lpc-lizard-headgear,https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/orc/male/hurt.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/orc/male/idle.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/orc/male/shoot.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/orc/male/slash.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/orc/male/spellcast.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/orc/male/walk.png`
+  - Authors: bluecarrot16,Matthew Krohn (makrohn),Stephen Challener (Redshrike),Zi Ye
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/four-characters-my-lpc-entries,https://opengameart.org/content/sinbad-the-ogre,https://opengameart.org/content/lpc-male-sheets,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/hurt.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/idle.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/shoot.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/slash.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/spellcast.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/skeleton/adult/walk.png`
+  - Authors: bluecarrot16,Napsio,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-skeleton,https://opengameart.org/content/lpc-character-bases
+- `head/heads/troll/adult/hurt.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/troll/adult/idle.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/troll/adult/shoot.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/troll/adult/slash.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/troll/adult/spellcast.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/troll/adult/walk.png`
+  - Authors: bluecarrot16,AntumDeluge,Tuomo Untinen (reemax)
+  - Licenses: CC-BY 3.0
+  - Sources: https://opengameart.org/content/musclemanogreminotaur,https://opengameart.org/content/trolls-0,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/hurt.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/idle.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/shoot.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/slash.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/spellcast.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/vampire/adult/walk.png`
+  - Authors: Stephen Challener (Redshrike),bluecarrot16
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-folk
+- `head/heads/wolf/male/hurt.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/wolf/male/idle.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/wolf/male/shoot.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/wolf/male/slash.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/wolf/male/spellcast.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/wolf/male/walk.png`
+  - Authors: bluecarrot16,Sander Frenken (castelonia),Benjamin K. Smith (BenCreating),William.Thompsonj,Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-wolf-animation,https://opengameart.org/content/lpc-wolfman,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/hurt.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/idle.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/shoot.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/slash.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/spellcast.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
+- `head/heads/zombie/adult/walk.png`
+  - Authors: bluecarrot16,Benjamin K. Smith (BenCreating),Sander Frenken (castelonia),Stephen Challener (Redshrike)
+  - Licenses: CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles,https://opengameart.org/content/lpc-zombie,https://opengameart.org/content/lpc-character-bases
 - `legs/pants/male/hurt.png`
   - Authors: bluecarrot16,JaidynReiman,ElizaWy,Matthew Krohn (makrohn),Johannes Sjölund (wulax),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,GPL 3.0,CC-BY-SA 3.0
@@ -172,6 +484,30 @@ The composed sheets in this folder are derivative works under the same licenses.
   - Authors: Napsio (Vitruvian Studio),JaidynReiman,bluecarrot16,Michael Whitlock (bigbeargames),Johannes Sjölund (wulax)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites,https://opengameart.org/content/lpc-combat-armor-for-women
+- `torso/chainmail/male/hurt.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `torso/chainmail/male/idle.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `torso/chainmail/male/shoot.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `torso/chainmail/male/slash.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `torso/chainmail/male/spellcast.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `torso/chainmail/male/walk.png`
+  - Authors: Johannes Sjölund (wulax),Napsio (Vitruvian Studio),JaidynReiman
+  - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
+  - Sources: https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
 - `torso/clothes/longsleeve/longsleeve/male/hurt.png`
   - Authors: JaidynReiman,Johannes Sjölund (wulax)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0

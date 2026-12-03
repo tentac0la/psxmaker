@@ -1,70 +1,682 @@
 {
-	"_doc": "Recipes for tools/lpc_compose.py. Layers are drawn in order (first = bottom). path is relative to the LPC repo's spritesheets/ folder. tint: multiply by a color (best for light clothing). hue: degrees to rotate, sat/val: multipliers. Re-run the tool after editing; it rewrites art/sprites/ and data/sprites.json.",
-	"_animations": ["idle", "walk", "slash", "spellcast", "shoot", "hurt"],
+	"_doc": "Recipes for tools/lpc_compose.py. Layers are drawn in order (first = bottom). path is relative to the LPC repo's spritesheets/ folder. tint: multiply by a color (best for light clothing). hue: degrees to rotate, sat/val: multipliers. Re-run the tool after editing; it rewrites the recipes' sprites in art/sprites/ and data/sprites.json (other entries are kept). m_* recipes are SRD monsters (units.json). Optional per layer: \"color\" (a variant subfolder).",
+	"_animations": [
+		"idle",
+		"walk",
+		"slash",
+		"spellcast",
+		"shoot",
+		"hurt"
+	],
 	"fighter": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#4a5a7a"},
-		{"path": "torso/armour/plate/male"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#7a4a2a"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a5a7a"
+		},
+		{
+			"path": "torso/armour/plate/male"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#7a4a2a"
+		}
 	],
 	"ranger": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#5a4a32"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#3f7a3a"},
-		{"path": "torso/armour/leather/male"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#c9a040"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4a32"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#3f7a3a"
+		},
+		{
+			"path": "torso/armour/leather/male"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#c9a040"
+		}
 	],
 	"wizard": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#3a2a5a"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#6a3aa8"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "sat": 0.0, "val": 1.6}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a2a5a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#6a3aa8"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"sat": 0.0,
+			"val": 1.6
+		}
 	],
 	"cleric": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#e8e0c8"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#e8c040"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#e8c870"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#e8e0c8"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#e8c040"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#e8c870"
+		}
 	],
 	"bandit": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#3a3030"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#a02a2a"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#3a2a20"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3030"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#a02a2a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#3a2a20"
+		}
 	],
 	"bandit_archer": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#3a3030"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#c0602a"},
-		{"path": "torso/armour/leather/male", "val": 0.7},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#5a3a20"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3030"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#c0602a"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"val": 0.7
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#5a3a20"
+		}
 	],
 	"bandit_lieutenant": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#2a2020"},
-		{"path": "torso/armour/plate/male", "tint": "#b04040"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "tint": "#2a1a10"}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#2a2020"
+		},
+		{
+			"path": "torso/armour/plate/male",
+			"tint": "#b04040"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#2a1a10"
+		}
 	],
 	"merchant": [
-		{"path": "body/bodies/male"},
-		{"path": "feet/shoes/basic/male"},
-		{"path": "legs/pants/male", "tint": "#5a4a32"},
-		{"path": "torso/clothes/longsleeve/longsleeve/male", "tint": "#2a8a7a"},
-		{"path": "head/heads/human/male"},
-		{"path": "hair/plain/adult", "sat": 0.0, "val": 1.2}
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4a32"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#2a8a7a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"sat": 0.0,
+			"val": 1.2
+		}
+	],
+	"m_goblin": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#8aa860"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4a30"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#7a5a3a"
+		},
+		{
+			"path": "head/heads/goblin/adult"
+		}
+	],
+	"m_hobgoblin": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#d08060"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a2a2a"
+		},
+		{
+			"path": "torso/armour/plate/male",
+			"tint": "#8a3a2a"
+		},
+		{
+			"path": "head/heads/orc/male",
+			"tint": "#e0a080"
+		},
+		{
+			"path": "hat/helmet/morion/adult"
+		}
+	],
+	"m_orc": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#90a070"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a3a2a"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#5a4a3a"
+		},
+		{
+			"path": "head/heads/orc/male"
+		}
+	],
+	"m_bugbear": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#9a6a40"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a3020"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#6a4a2a"
+		},
+		{
+			"path": "head/heads/wolf/male",
+			"tint": "#c09060"
+		}
+	],
+	"m_gnoll": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#b09060"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4020"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#7a5a30"
+		},
+		{
+			"path": "head/heads/wolf/male",
+			"tint": "#e0c080"
+		}
+	],
+	"m_kobold": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#b06040"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a3a2a"
+		},
+		{
+			"path": "head/heads/lizard/male",
+			"tint": "#e08060"
+		}
+	],
+	"m_lizardfolk": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#6a9a5a"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a5a3a"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#6a5a3a"
+		},
+		{
+			"path": "head/heads/lizard/male"
+		}
+	],
+	"m_skeleton": [
+		{
+			"path": "body/bodies/skeleton"
+		},
+		{
+			"path": "head/heads/skeleton/adult"
+		}
+	],
+	"m_zombie": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#8a9a80"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a4a40"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#5a5a4a"
+		},
+		{
+			"path": "head/heads/zombie/adult"
+		}
+	],
+	"m_ghoul": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#a8a8b8"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3a40"
+		},
+		{
+			"path": "head/heads/zombie/adult",
+			"tint": "#c8c8d8"
+		}
+	],
+	"m_vampire": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#e8e0e0"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#1a1a1a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#3a1010"
+		},
+		{
+			"path": "head/heads/vampire/adult"
+		}
+	],
+	"m_minotaur": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#7a4a2e"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a2a1a"
+		},
+		{
+			"path": "head/heads/minotaur/male"
+		}
+	],
+	"m_troll": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#6a8a5a"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a4a2a"
+		},
+		{
+			"path": "head/heads/troll/adult"
+		}
+	],
+	"m_ogre": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#c0a070"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4020"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#6a5030"
+		},
+		{
+			"path": "head/heads/troll/adult",
+			"tint": "#e0c090"
+		}
+	],
+	"m_werewolf": [
+		{
+			"path": "body/bodies/male",
+			"tint": "#7a5a40"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a2a1a"
+		},
+		{
+			"path": "head/heads/wolf/male"
+		}
+	],
+	"m_cultist": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#2a1a1a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#5a1a1a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#4a1010"
+		}
+	],
+	"m_fanatic": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#1a1a1a"
+		},
+		{
+			"path": "torso/armour/plate/male",
+			"tint": "#3a1a2a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#1a1a1a"
+		}
+	],
+	"m_guard": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3a4a"
+		},
+		{
+			"path": "torso/chainmail/male"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/helmet/armet/adult"
+		}
+	],
+	"m_knight": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3a4a"
+		},
+		{
+			"path": "torso/armour/plate/male",
+			"tint": "#c0c0d0"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/helmet/armet/adult"
+		}
+	],
+	"m_thug": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3020"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#6a4a2a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#1a1a1a"
+		}
+	],
+	"m_scout": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a4a2a"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#4a6a3a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#3a5a2a"
+		}
+	],
+	"m_priest": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#c0c0b0"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#e8e0c8"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#c0c0c0"
+		}
+	],
+	"m_veteran": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a3a3a"
+		},
+		{
+			"path": "torso/chainmail/male"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#6a6a6a"
+		}
+	],
+	"m_berserker": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a3a2a"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#8a5a3a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#a04020"
+		}
+	],
+	"m_spy": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#1a1a2a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#2a2a3a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#1a1a2a"
+		}
 	]
 }

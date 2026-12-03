@@ -103,7 +103,7 @@ func spawn_contents(main) -> void:
 		u.setup(d["id"], GameState.units_db.get(d["id"], {}))
 		u.uid = d["uid"]
 		u.faction = d.get("faction", "enemy")
-		u.ai_role = d.get("role", "aggressive")
+		u.ai_role = str(d.get("role", GameState.units_db.get(d["id"], {}).get("role", "aggressive")))
 		u.group_tag = d.get("group", "")
 		u.dialogue_id = d.get("dialogue", "")
 		u.hostile_flag = d.get("hostile_flag", "")

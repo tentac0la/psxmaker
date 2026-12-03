@@ -1,5 +1,5 @@
 {
-	"_doc": "Party units: class + level + stats (scores); HP, proficiencies and abilities come from data/classes.json; ac is the unarmored base (10) + DEX mod + gear. Other units: stats, level (sets proficiency), hp, ac (base, + DEX mod), abilities, xp (awarded on defeat). skills: extra proficiencies. equipment: starting gear. loot: dropped on death (\"gold\" = money). items: consumables it carries and can use.",
+	"_doc": "Party units: class + level + stats (scores); HP, proficiencies and abilities come from data/classes.json; ac is the unarmored base (10) + DEX mod + gear. Other units: stats, level (sets proficiency), hp, ac (base, + DEX mod), abilities, xp (awarded on defeat). skills: extra proficiencies. equipment: starting gear. loot: dropped on death (\"gold\" = money). items: consumables it carries and can use. Monsters (from the SRD, CC-BY-4.0): passives (always-on statuses), immune / vulnerable (damage types; 'physical' = weapon damage), spell_uses (spell -> uses per day, 0 = at will), scale (sprite height x), role (suggested AI role), srd (source and stat-block notes).",
 	"fighter": {
 		"name": "Fighter",
 		"ac": 10,
@@ -189,5 +189,1068 @@
 		},
 		"level": 1,
 		"xp": 0
+	},
+	"goblin": {
+		"name": "Goblin Warrior",
+		"hp": 10,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 8,
+			"dex": 15,
+			"con": 10,
+			"int": 10,
+			"wis": 8,
+			"cha": 8
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"goblin_scimitar",
+			"goblin_shortbow"
+		],
+		"sprite": "m_goblin",
+		"scale": 0.75,
+		"role": "trickster",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Goblin Warrior), CR 0.25"
+	},
+	"goblin_boss": {
+		"name": "Goblin Boss",
+		"hp": 21,
+		"ac": 15,
+		"speed": 9.0,
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 10,
+			"int": 10,
+			"wis": 8,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"goblin_boss_scimitar",
+			"goblin_boss_shortbow"
+		],
+		"sprite": "m_goblin",
+		"scale": 0.85,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Goblin Boss), CR 1"
+	},
+	"hobgoblin": {
+		"name": "Hobgoblin Warrior",
+		"hp": 11,
+		"ac": 17,
+		"speed": 9.0,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 10,
+			"cha": 9
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"hobgoblin_longsword",
+			"hobgoblin_longbow"
+		],
+		"sprite": "m_hobgoblin",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.2.1 (Hobgoblin Warrior), CR 0.5"
+	},
+	"orc": {
+		"name": "Orc",
+		"hp": 15,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 12,
+			"con": 16,
+			"int": 7,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"orc_greataxe",
+			"orc_javelin",
+			"cunning_dash"
+		],
+		"sprite": "m_orc",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Orc), CR 0.5"
+	},
+	"bugbear": {
+		"name": "Bugbear Warrior",
+		"hp": 33,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 13,
+			"int": 8,
+			"wis": 11,
+			"cha": 9
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"bugbear_grab",
+			"bugbear_light_hammer"
+		],
+		"sprite": "m_bugbear",
+		"scale": 1.1,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Bugbear Warrior), CR 1; not simulated: Abduct"
+	},
+	"gnoll": {
+		"name": "Gnoll Warrior",
+		"hp": 27,
+		"ac": 14,
+		"speed": 9.0,
+		"stats": {
+			"str": 14,
+			"dex": 12,
+			"con": 11,
+			"int": 6,
+			"wis": 10,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"gnoll_rend",
+			"gnoll_bone_bow"
+		],
+		"sprite": "m_gnoll",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Gnoll Warrior), CR 0.5"
+	},
+	"kobold": {
+		"name": "Kobold",
+		"hp": 5,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 7,
+			"dex": 15,
+			"con": 9,
+			"int": 8,
+			"wis": 7,
+			"cha": 8
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"kobold_dagger",
+			"kobold_sling"
+		],
+		"sprite": "m_kobold",
+		"scale": 0.7,
+		"role": "trickster",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.1 (Kobold), CR 0.125; not simulated: Sunlight Sensitivity"
+	},
+	"lizardfolk": {
+		"name": "Lizardfolk",
+		"hp": 22,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 7,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"lizardfolk_bite",
+			"lizardfolk_heavy_club",
+			"lizardfolk_javelin",
+			"lizardfolk_spiked_shield"
+		],
+		"sprite": "m_lizardfolk",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Lizardfolk), CR 0.5; not simulated: Hold Breath"
+	},
+	"skeleton": {
+		"name": "Skeleton",
+		"hp": 13,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 10,
+			"dex": 16,
+			"con": 15,
+			"int": 6,
+			"wis": 8,
+			"cha": 5
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"skeleton_shortsword",
+			"skeleton_shortbow"
+		],
+		"sprite": "m_skeleton",
+		"scale": 1.0,
+		"role": "ranged",
+		"sight": 7,
+		"immune": [
+			"poison"
+		],
+		"vulnerable": [
+			"physical"
+		],
+		"srd": "SRD 5.2.1 (Skeleton), CR 0.25"
+	},
+	"zombie": {
+		"name": "Zombie",
+		"hp": 15,
+		"ac": 10,
+		"speed": 6.0,
+		"stats": {
+			"str": 13,
+			"dex": 6,
+			"con": 16,
+			"int": 3,
+			"wis": 6,
+			"cha": 5
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"zombie_slam"
+		],
+		"sprite": "m_zombie",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"poison"
+		],
+		"srd": "SRD 5.2.1 (Zombie), CR 0.25; not simulated: Undead Fortitude"
+	},
+	"ghoul": {
+		"name": "Ghoul",
+		"hp": 22,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 13,
+			"dex": 15,
+			"con": 10,
+			"int": 7,
+			"wis": 10,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"ghoul_bite",
+			"ghoul_claw"
+		],
+		"sprite": "m_ghoul",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Ghoul), CR 1"
+	},
+	"ghast": {
+		"name": "Ghast",
+		"hp": 36,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 17,
+			"con": 10,
+			"int": 11,
+			"wis": 10,
+			"cha": 8
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"ghast_bite",
+			"ghast_claw"
+		],
+		"sprite": "m_ghoul",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"necrotic"
+		],
+		"immune": [
+			"poison"
+		],
+		"srd": "SRD 5.2.1 (Ghast), CR 2; not simulated: Stench"
+	},
+	"wight": {
+		"name": "Wight",
+		"hp": 82,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 16,
+			"int": 10,
+			"wis": 13,
+			"cha": 15
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"wight_necrotic_sword",
+			"wight_necrotic_bow",
+			"wight_life_drain"
+		],
+		"sprite": "m_skeleton",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"necrotic"
+		],
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Wight), CR 3; not simulated: Sunlight Sensitivity"
+	},
+	"vampire_spawn": {
+		"name": "Vampire Spawn",
+		"hp": 90,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 16,
+			"con": 16,
+			"int": 11,
+			"wis": 10,
+			"cha": 12
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"vampire_spawn_claw",
+			"vampire_spawn_bite"
+		],
+		"sprite": "m_vampire",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"necrotic"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Vampire Spawn), CR 5; not simulated: Spider Climb, Vampire Weakness, Forbiddance, Running Water, Stake to the Heart, Sunlight"
+	},
+	"specter": {
+		"name": "Specter",
+		"hp": 22,
+		"ac": 10,
+		"speed": 15.0,
+		"stats": {
+			"str": 1,
+			"dex": 14,
+			"con": 11,
+			"int": 10,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"specter_life_drain"
+		],
+		"sprite": "lpc_ghost",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"srd": "SRD 5.2.1 (Specter), CR 1; not simulated: Incorporeal Movement, Sunlight Sensitivity"
+	},
+	"ghost": {
+		"name": "Ghost",
+		"hp": 45,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 7,
+			"dex": 13,
+			"con": 10,
+			"int": 10,
+			"wis": 12,
+			"cha": 17
+		},
+		"level": 4,
+		"xp": 1100,
+		"abilities": [
+			"ghost_withering_touch",
+			"ghost_horrific_visage"
+		],
+		"sprite": "lpc_ghost",
+		"scale": 1.1,
+		"role": "cautious",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Ghost), CR 4; not simulated: Ethereal Sight, Incorporeal Movement, Possession"
+	},
+	"minotaur": {
+		"name": "Minotaur",
+		"hp": 76,
+		"ac": 14,
+		"speed": 12.0,
+		"stats": {
+			"str": 18,
+			"dex": 11,
+			"con": 16,
+			"int": 6,
+			"wis": 16,
+			"cha": 9
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"minotaur_greataxe",
+			"minotaur_gore"
+		],
+		"sprite": "m_minotaur",
+		"scale": 1.25,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Minotaur), CR 3; not simulated: Charge, Labyrinthine Recall, Reckless"
+	},
+	"troll": {
+		"name": "Troll",
+		"hp": 94,
+		"ac": 14,
+		"speed": 9.0,
+		"stats": {
+			"str": 18,
+			"dex": 13,
+			"con": 20,
+			"int": 7,
+			"wis": 9,
+			"cha": 7
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"troll_rend"
+		],
+		"sprite": "m_troll",
+		"scale": 1.35,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"regen_10",
+			"multiattack_3"
+		],
+		"srd": "SRD 5.2.1 (Troll), CR 5; not simulated: Loathsome Limbs"
+	},
+	"ogre": {
+		"name": "Ogre",
+		"hp": 68,
+		"ac": 12,
+		"speed": 12.0,
+		"stats": {
+			"str": 19,
+			"dex": 8,
+			"con": 16,
+			"int": 5,
+			"wis": 7,
+			"cha": 7
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"ogre_greatclub",
+			"ogre_javelin"
+		],
+		"sprite": "m_ogre",
+		"scale": 1.45,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Ogre), CR 2"
+	},
+	"werewolf": {
+		"name": "Werewolf, Hybrid Form",
+		"hp": 71,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 14,
+			"con": 14,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"werewolf_bite",
+			"werewolf_scratch",
+			"werewolf_longbow"
+		],
+		"sprite": "m_werewolf",
+		"scale": 1.1,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Werewolf, Hybrid Form), CR 3"
+	},
+	"cultist": {
+		"name": "Cultist",
+		"hp": 9,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 11,
+			"dex": 12,
+			"con": 10,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"cultist_ritual_sickle"
+		],
+		"sprite": "m_cultist",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Cultist), CR 0.125"
+	},
+	"cult_fanatic": {
+		"name": "Cultist Fanatic",
+		"hp": 44,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 11,
+			"dex": 14,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 13
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"cult_fanatic_pact_blade",
+			"hold_person"
+		],
+		"sprite": "m_fanatic",
+		"scale": 1.0,
+		"role": "ranged",
+		"sight": 7,
+		"spell_uses": {
+			"hold_person": 1
+		},
+		"srd": "SRD 5.2.1 (Cultist Fanatic), CR 2"
+	},
+	"guard": {
+		"name": "Guard",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9.0,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"sprite": "m_guard",
+		"scale": 1.0,
+		"role": "hold",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Guard), CR 0.125"
+	},
+	"guard_captain": {
+		"name": "Guard Captain",
+		"hp": 75,
+		"ac": 16,
+		"speed": 9.0,
+		"stats": {
+			"str": 18,
+			"dex": 14,
+			"con": 16,
+			"int": 12,
+			"wis": 14,
+			"cha": 13
+		},
+		"level": 4,
+		"xp": 1100,
+		"abilities": [
+			"guard_captain_javelin",
+			"guard_captain_longsword"
+		],
+		"sprite": "m_knight",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Guard Captain), CR 4"
+	},
+	"knight": {
+		"name": "Knight",
+		"hp": 52,
+		"ac": 18,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 11,
+			"con": 14,
+			"int": 11,
+			"wis": 11,
+			"cha": 15
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"knight_greatsword",
+			"knight_heavy_crossbow"
+		],
+		"sprite": "m_knight",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Knight), CR 3"
+	},
+	"thug": {
+		"name": "Tough",
+		"hp": 32,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 12,
+			"con": 14,
+			"int": 10,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"thug_mace",
+			"thug_heavy_crossbow"
+		],
+		"sprite": "m_thug",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.2.1 (Tough), CR 0.5"
+	},
+	"thug_boss": {
+		"name": "Tough Boss",
+		"hp": 82,
+		"ac": 14,
+		"speed": 9.0,
+		"stats": {
+			"str": 17,
+			"dex": 14,
+			"con": 16,
+			"int": 11,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 4,
+		"xp": 1100,
+		"abilities": [
+			"thug_boss_warhammer",
+			"thug_boss_heavy_crossbow"
+		],
+		"sprite": "m_thug",
+		"scale": 1.1,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Tough Boss), CR 4"
+	},
+	"scout": {
+		"name": "Scout",
+		"hp": 16,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 11,
+			"dex": 14,
+			"con": 12,
+			"int": 11,
+			"wis": 13,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"scout_shortsword",
+			"scout_longbow"
+		],
+		"sprite": "m_scout",
+		"scale": 1.0,
+		"role": "ranged",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Scout), CR 0.5"
+	},
+	"spy": {
+		"name": "Spy",
+		"hp": 27,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 10,
+			"int": 12,
+			"wis": 14,
+			"cha": 16
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"spy_shortsword",
+			"spy_hand_crossbow"
+		],
+		"sprite": "m_spy",
+		"scale": 1.0,
+		"role": "trickster",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Spy), CR 1"
+	},
+	"veteran": {
+		"name": "Warrior Veteran",
+		"hp": 65,
+		"ac": 16,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"veteran_greatsword",
+			"veteran_heavy_crossbow"
+		],
+		"sprite": "m_veteran",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Warrior Veteran), CR 3"
+	},
+	"berserker": {
+		"name": "Berserker",
+		"hp": 67,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 12,
+			"con": 17,
+			"int": 9,
+			"wis": 11,
+			"cha": 9
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"berserker_greataxe"
+		],
+		"sprite": "m_berserker",
+		"scale": 1.05,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Berserker), CR 2; not simulated: Bloodied Frenzy"
+	},
+	"priest": {
+		"name": "Priest",
+		"hp": 38,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 10,
+			"con": 12,
+			"int": 13,
+			"wis": 16,
+			"cha": 13
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"priest_mace",
+			"priest_radiant_flame",
+			"radiant_burst"
+		],
+		"sprite": "m_priest",
+		"scale": 1.0,
+		"role": "cautious",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"spell_uses": {
+			"radiant_burst": 1
+		},
+		"srd": "SRD 5.2.1 (Priest), CR 2"
+	},
+	"acolyte": {
+		"name": "Priest Acolyte",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"sprite": "m_priest",
+		"scale": 1.0,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25"
+	},
+	"wolf": {
+		"name": "Wolf",
+		"hp": 11,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 14,
+			"dex": 15,
+			"con": 12,
+			"int": 3,
+			"wis": 12,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"wolf_bite"
+		],
+		"sprite": "lpc_wolf",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.2.1 (Wolf), CR 0.25"
+	},
+	"dire_wolf": {
+		"name": "Dire Wolf",
+		"hp": 22,
+		"ac": 12,
+		"speed": 15.0,
+		"stats": {
+			"str": 17,
+			"dex": 15,
+			"con": 15,
+			"int": 3,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"dire_wolf_bite"
+		],
+		"sprite": "lpc_wolf_dark",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.2.1 (Dire Wolf), CR 1"
+	},
+	"giant_spider": {
+		"name": "Giant Spider",
+		"hp": 26,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 14,
+			"dex": 16,
+			"con": 12,
+			"int": 2,
+			"wis": 11,
+			"cha": 4
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"giant_spider_bite",
+			"giant_spider_web"
+		],
+		"sprite": "lpc_spider",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Giant Spider), CR 1; not simulated: Spider Climb, Web Walker"
+	},
+	"giant_wolf_spider": {
+		"name": "Giant Wolf Spider",
+		"hp": 11,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 12,
+			"dex": 16,
+			"con": 13,
+			"int": 3,
+			"wis": 12,
+			"cha": 4
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"giant_wolf_spider_bite"
+		],
+		"sprite": "lpc_spider_red",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Giant Wolf Spider), CR 0.25; not simulated: Spider Climb"
+	},
+	"giant_bat": {
+		"name": "Giant Bat",
+		"hp": 22,
+		"ac": 10,
+		"speed": 18.0,
+		"stats": {
+			"str": 15,
+			"dex": 16,
+			"con": 11,
+			"int": 2,
+			"wis": 12,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"giant_bat_bite"
+		],
+		"sprite": "lpc_bat",
+		"scale": 1.2,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Giant Bat), CR 0.25"
 	}
 }

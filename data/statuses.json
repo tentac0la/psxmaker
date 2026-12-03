@@ -458,5 +458,53 @@
 			"initiative": 2
 		},
 		"desc": "+proficiency to initiative (+2)."
+	},
+	"pack_tactics": {
+		"name": "Pack Tactics",
+		"pack_tactics": true,
+		"desc": "Advantage when an ally is next to the target."
+	},
+	"regen_10": {
+		"name": "Regeneration",
+		"on_turn_start": {
+			"heal": "10"
+		},
+		"desc": "Heals 10 HP at the start of each turn."
+	},
+	"martial_advantage": {
+		"name": "Martial Advantage",
+		"sneak_attack": "2d6",
+		"desc": "Once per turn, +2d6 when an ally is next to the target."
+	},
+	"magic_resistance": {
+		"name": "Magic Resistance",
+		"save_advantage": "str,dex,con,int,wis,cha",
+		"desc": "Advantage on saving throws."
+	},
+	"poisoned": {
+		"name": "Poisoned",
+		"attack_disadvantage": true,
+		"desc": "Own attacks at disadvantage."
+	},
+	"multiattack_2": {
+		"name": "Multiattack (2)",
+		"mods": {
+			"attacks": 1
+		},
+		"desc": "Makes 2 weapon attacks per action."
+	},
+	"multiattack_3": {
+		"name": "Multiattack (3)",
+		"mods": {
+			"attacks": 2
+		},
+		"desc": "Makes 3 weapon attacks per action."
+	},
+	"multiattack_4": {
+		"name": "Multiattack (4)",
+		"mods": {
+			"attacks": 3
+		},
+		"desc": "Makes 4 weapon attacks per action."
 	}
 }
