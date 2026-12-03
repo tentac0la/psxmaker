@@ -328,3 +328,8 @@ All 12 SRD classes, levels 1-10, each with its SRD subclass from level 3: Barbar
 - `data/feats.json`: the SRD feats that fit (Alert, Magic Initiate, Savage Attacker, Skilled, Grappler, fighting style feats). At levels 4 and 8 the level-up screen offers a feat instead of +2 to a stat.
 - `data/deities.json`: your gods (the SRD names none). Clerics and paladins must pick one; the pick becomes the flag `deity_<id>` for dialogue.
 - Test any class through the whole demo: `godot --headless --path . --quit-after 90000 -- --smoke --player-class monk`.
+
+## Ability wheel and hotbars
+Each character has a 6-slot hotbar, shown in combat and exploration as the wheel in the bottom-left. Keys 1-6 go clockwise from the top; click a slot to select it. Blue rim = bonus action; the number at the rim = slot level, uses or pool left; dim = can't use now. Pick which 6 abilities go on it in the Party tab ("Hotbar"); it's locked during combat, so the choice is made before the fight. The AI is not limited to the hotbar. The log sits top center, newest line brightest.
+
+Props: only plainly boxy furniture (cabinets, shelves, chests, tables, beds) folds into boxes by default; everything else from LPC is a billboard. For real 3D props, Kenney's CC0 mini-dungeon (×1.9) and survival (×2.8) kits are imported: tables, chairs, barrels, chests, pots, banners, columns, tents, campfires, bedrolls, workbenches, crates, signposts, rocks, trees.

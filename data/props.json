@@ -491,7 +491,7 @@
 			32
 		],
 		"name": "country 2",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 7,
 		"solid": true
 	},
@@ -502,7 +502,7 @@
 			32
 		],
 		"name": "country 3",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 7,
 		"solid": true
 	},
@@ -513,7 +513,7 @@
 			24
 		],
 		"name": "country 4",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 7,
 		"solid": true
 	},
@@ -535,7 +535,7 @@
 			32
 		],
 		"name": "country 6",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 12,
 		"solid": true
 	},
@@ -546,7 +546,7 @@
 			32
 		],
 		"name": "country 7",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 12,
 		"solid": true
 	},
@@ -579,7 +579,7 @@
 			105
 		],
 		"name": "inside 1",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 8,
 		"solid": true
 	},
@@ -612,7 +612,7 @@
 			105
 		],
 		"name": "inside 4",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 16,
 		"solid": true
 	},
@@ -623,7 +623,7 @@
 			32
 		],
 		"name": "inside 5",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 8,
 		"solid": true
 	},
@@ -667,7 +667,7 @@
 			128
 		],
 		"name": "inside 9",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 33,
 		"solid": true
 	},
@@ -678,7 +678,7 @@
 			62
 		],
 		"name": "inside 10",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -700,7 +700,7 @@
 			58
 		],
 		"name": "inside 12",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -711,7 +711,7 @@
 			22
 		],
 		"name": "inside 13",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -722,7 +722,7 @@
 			22
 		],
 		"name": "inside 14",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -733,7 +733,7 @@
 			22
 		],
 		"name": "inside 15",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -744,7 +744,7 @@
 			22
 		],
 		"name": "inside 16",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 11,
 		"solid": true
 	},
@@ -755,7 +755,7 @@
 			8
 		],
 		"name": "inside 17",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 4,
 		"solid": false
 	},
@@ -766,7 +766,7 @@
 			8
 		],
 		"name": "inside 18",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 4,
 		"solid": false
 	},
@@ -777,7 +777,7 @@
 			123
 		],
 		"name": "kitchen 1",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 70,
 		"solid": true
 	},
@@ -788,7 +788,7 @@
 			20
 		],
 		"name": "kitchen 2",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 7,
 		"solid": true
 	},
@@ -799,7 +799,7 @@
 			28
 		],
 		"name": "kitchen 3",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 16,
 		"solid": true
 	},
@@ -810,7 +810,7 @@
 			24
 		],
 		"name": "signs 1",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -821,7 +821,7 @@
 			24
 		],
 		"name": "signs 2",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -832,7 +832,7 @@
 			24
 		],
 		"name": "signs 3",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -843,7 +843,7 @@
 			24
 		],
 		"name": "signs 4",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -854,7 +854,7 @@
 			24
 		],
 		"name": "signs 5",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -865,7 +865,7 @@
 			24
 		],
 		"name": "signs 6",
-		"style": "box",
+		"style": "billboard",
 		"top_px": 3,
 		"solid": true
 	},
@@ -935,6 +935,258 @@
 		"style": "model",
 		"name": "fence",
 		"scale": 1,
+		"solid": true
+	},
+	"dungeon_banner": {
+		"model": "res://art/models/kenney_mini_dungeon/banner.glb",
+		"style": "model",
+		"name": "banner",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_barrel": {
+		"model": "res://art/models/kenney_mini_dungeon/barrel.glb",
+		"style": "model",
+		"name": "barrel",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_chair": {
+		"model": "res://art/models/kenney_mini_dungeon/chair.glb",
+		"style": "model",
+		"name": "chair",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_chest": {
+		"model": "res://art/models/kenney_mini_dungeon/chest.glb",
+		"style": "model",
+		"name": "chest",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_column": {
+		"model": "res://art/models/kenney_mini_dungeon/column.glb",
+		"style": "model",
+		"name": "column",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_pot": {
+		"model": "res://art/models/kenney_mini_dungeon/pot.glb",
+		"style": "model",
+		"name": "pot",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_rocks": {
+		"model": "res://art/models/kenney_mini_dungeon/rocks.glb",
+		"style": "model",
+		"name": "rocks",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_shield_round": {
+		"model": "res://art/models/kenney_mini_dungeon/shield-round.glb",
+		"style": "model",
+		"name": "shield round",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_stones": {
+		"model": "res://art/models/kenney_mini_dungeon/stones.glb",
+		"style": "model",
+		"name": "stones",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_table": {
+		"model": "res://art/models/kenney_mini_dungeon/table.glb",
+		"style": "model",
+		"name": "table",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_trap": {
+		"model": "res://art/models/kenney_mini_dungeon/trap.glb",
+		"style": "model",
+		"name": "trap",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_weapon_sword": {
+		"model": "res://art/models/kenney_mini_dungeon/weapon-sword.glb",
+		"style": "model",
+		"name": "weapon sword",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_wood_structure": {
+		"model": "res://art/models/kenney_mini_dungeon/wood-structure.glb",
+		"style": "model",
+		"name": "wood structure",
+		"scale": 1.9,
+		"solid": true
+	},
+	"dungeon_wood_support": {
+		"model": "res://art/models/kenney_mini_dungeon/wood-support.glb",
+		"style": "model",
+		"name": "wood support",
+		"scale": 1.9,
+		"solid": true
+	},
+	"survival_barrel_open": {
+		"model": "res://art/models/kenney_survival/barrel-open.glb",
+		"style": "model",
+		"name": "barrel open",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_barrel": {
+		"model": "res://art/models/kenney_survival/barrel.glb",
+		"style": "model",
+		"name": "barrel",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_bedroll_frame": {
+		"model": "res://art/models/kenney_survival/bedroll-frame.glb",
+		"style": "model",
+		"name": "bedroll frame",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_bedroll": {
+		"model": "res://art/models/kenney_survival/bedroll.glb",
+		"style": "model",
+		"name": "bedroll",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_box_large": {
+		"model": "res://art/models/kenney_survival/box-large.glb",
+		"style": "model",
+		"name": "box large",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_box_open": {
+		"model": "res://art/models/kenney_survival/box-open.glb",
+		"style": "model",
+		"name": "box open",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_box": {
+		"model": "res://art/models/kenney_survival/box.glb",
+		"style": "model",
+		"name": "box",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_bucket": {
+		"model": "res://art/models/kenney_survival/bucket.glb",
+		"style": "model",
+		"name": "bucket",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_campfire_pit": {
+		"model": "res://art/models/kenney_survival/campfire-pit.glb",
+		"style": "model",
+		"name": "campfire pit",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_campfire_stand": {
+		"model": "res://art/models/kenney_survival/campfire-stand.glb",
+		"style": "model",
+		"name": "campfire stand",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_chest": {
+		"model": "res://art/models/kenney_survival/chest.glb",
+		"style": "model",
+		"name": "chest",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_resource_wood": {
+		"model": "res://art/models/kenney_survival/resource-wood.glb",
+		"style": "model",
+		"name": "resource wood",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_rock_a": {
+		"model": "res://art/models/kenney_survival/rock-a.glb",
+		"style": "model",
+		"name": "rock a",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_rock_flat": {
+		"model": "res://art/models/kenney_survival/rock-flat.glb",
+		"style": "model",
+		"name": "rock flat",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_signpost_single": {
+		"model": "res://art/models/kenney_survival/signpost-single.glb",
+		"style": "model",
+		"name": "signpost single",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_signpost": {
+		"model": "res://art/models/kenney_survival/signpost.glb",
+		"style": "model",
+		"name": "signpost",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_tent_canvas": {
+		"model": "res://art/models/kenney_survival/tent-canvas.glb",
+		"style": "model",
+		"name": "tent canvas",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_tent": {
+		"model": "res://art/models/kenney_survival/tent.glb",
+		"style": "model",
+		"name": "tent",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_tree_log": {
+		"model": "res://art/models/kenney_survival/tree-log.glb",
+		"style": "model",
+		"name": "tree log",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_tree": {
+		"model": "res://art/models/kenney_survival/tree.glb",
+		"style": "model",
+		"name": "tree",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_workbench_anvil": {
+		"model": "res://art/models/kenney_survival/workbench-anvil.glb",
+		"style": "model",
+		"name": "workbench anvil",
+		"scale": 2.8,
+		"solid": true
+	},
+	"survival_workbench": {
+		"model": "res://art/models/kenney_survival/workbench.glb",
+		"style": "model",
+		"name": "workbench",
+		"scale": 2.8,
 		"solid": true
 	}
 }

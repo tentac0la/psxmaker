@@ -2,14 +2,14 @@ class_name Hud
 extends CanvasLayer
 ## Status line, initiative order, combat log, action bar, fade overlay. Built in code.
 
-const LOG_LINES := 7
+const LOG_LINES := 5
 
 var _status: Label
 var _order: Label
-var _log: Label
+var _log: RichTextLabel
 var _help: Label
 var _hover: Label
-var _bar: HBoxContainer
+var _wheel: AbilityWheel
 var _fade: ColorRect
 var _lines: Array = []
 var _bar_key := ""   # unit + abilities; rebuild the bar when either changes
@@ -28,18 +28,27 @@ func _ready() -> void:
 	_order = _label(root, Vector2(470, 4), 11)
 	_hover = _label(root, Vector2(6, 22), 11)
 	_hover.add_theme_color_override("font_color", Color("#9fe8ff"))
-	_log = _label(root, Vector2(6, 330), 10)
-	_help = _label(root, Vector2(6, 462), 10)
+	_log = RichTextLabel.new()   # top center: newest line brightest
+	_log.bbcode_enabled = true
+	_log.fit_content = true
+	_log.scroll_active = false
+	_log.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_log.position = Vector2(150, 46)   # under the status lines, between them and the turn order
+	_log.size = Vector2(320, 80)
+	_log.add_theme_font_size_override("normal_font_size", 10)
+	_log.add_theme_constant_override("outline_size", 3)
+	_log.add_theme_color_override("font_outline_color", Color.BLACK)
+	root.add_child(_log)
+	_help = _label(root, Vector2(128, 462), 10)
 	_help.add_theme_color_override("font_color", Color("#aaaaaa"))
 
 	_name_root = Control.new()
 	_name_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_name_root)
 
-	_bar = HBoxContainer.new()
-	_bar.position = Vector2(6, 430)
-	_bar.add_theme_constant_override("separation", 4)
-	root.add_child(_bar)
+	_wheel = AbilityWheel.new()
+	_wheel.position = Vector2(6, 480 - _wheel.size.y - 4)
+	root.add_child(_wheel)
 
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
@@ -54,7 +63,11 @@ func post(text: String) -> void:
 	while _lines.size() > LOG_LINES:
 		_lines.pop_front()
 	if _log:
-		_log.text = "\n".join(_lines)
+		var out: Array = []
+		for i in _lines.size():
+			var a := 0.45 + 0.55 * float(i + 1) / _lines.size()
+			out.append("[center][color=#%s]%s[/color][/center]" % [Color(1, 1, 1, a).to_html(true), str(_lines[i]).replace("[", "[lb]")])
+		_log.text = "".join(out)
 
 
 ## Cutscenes: hide everything except the fade overlay.
@@ -96,7 +109,7 @@ func refresh(main) -> void:
 		if main.party.any(func(u): return u.can_level_up()):
 			_status.text += "   [Level up available - press C]"
 		_order.text = ""
-		_help.text = "Click: move/talk/attack | 1-4: ability | Tab: leader | Esc menu · C party · I items | F5/F9"
+		_help.text = "Click: move/talk/attack | 1-6: ability | Tab: leader | Esc menu · C party · I items | F5/F9"
 		_set_bar(main.acting_unit(), main)
 
 
@@ -128,45 +141,31 @@ func _draw_unit_labels(main) -> void:
 
 
 func _set_bar(u: Unit, main) -> void:
-	var key := "" if u == null else "%s:%s:%s" % [u.get_instance_id(), ",".join(u.abilities), u.slots_used]
-	if key == _bar_key:
-		for b in _bar.get_children():
-			var ab_id: String = b.get_meta("ability")
-			b.disabled = u == null or (main.in_combat() and not u.can_use(ab_id)) \
-				or (not main.in_combat() and int(GameState.abilities_db.get(ab_id, {}).get("uses", 0)) > 0 and int(u.uses.get(ab_id, 0)) <= 0)
-			_label_button(b, u, ab_id)
-			b.modulate = Color("#ffe27a") if u and b.get_meta("ability") == main.selected_ability else Color.WHITE
-		return
-	_bar_key = key
-	for b in _bar.get_children():
-		b.queue_free()
+	if _wheel.picked.get_connections().is_empty():
+		_wheel.picked.connect(main.select_ability)
 	if u == null:
+		_wheel.set_slots([], [], [], [], "")
 		return
-	var i := 1
-	for ab_id in u.abilities:
-		var b := Button.new()
-		b.set_meta("index", i)
-		_label_button(b, u, ab_id)
-		b.add_theme_font_size_override("font_size", 11)
-		b.set_meta("ability", ab_id)
-		b.pressed.connect(main.select_ability.bind(ab_id))
-		b.focus_mode = Control.FOCUS_NONE
-		_bar.add_child(b)
-		i += 1
-
-
-func _label_button(b: Button, u: Unit, ab_id: String) -> void:
-	var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
-	var t := "%d %s" % [int(b.get_meta("index", 0)), ab.get("name", ab_id)]
-	if str(ab.get("cost", "action")) == "bonus":
-		t += " (B)"
-	if ab.has("consumes"):
-		t += " x%d" % GameState.count(str(ab["consumes"]))
-	elif int(ab.get("slot", 0)) > 0:
-		t += " (L%d)" % int(ab["slot"])
-	elif int(ab.get("uses", 0)) > 0:
-		t += " [%d]" % int(u.uses.get(ab_id, 0))
-	b.text = t
+	var ids := u.hotbar()
+	var usable: Array = []
+	var tags: Array = []
+	var bonus: Array = []
+	for ab_id in ids:
+		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		usable.append(u.can_use(ab_id) if main.in_combat() else \
+			not (int(ab.get("uses", 0)) > 0 and int(u.uses.get(ab_id, 0)) <= 0))
+		bonus.append(str(ab.get("cost", "action")) == "bonus")
+		var t := ""
+		if ab.has("consumes"):
+			t = "x%d" % GameState.count(str(ab["consumes"]))
+		elif int(ab.get("slot", 0)) > 0:
+			t = "L%d" % int(ab["slot"])
+		elif ab.has("pool"):
+			t = "%d" % int(u.uses.get(str(ab["pool"]), 0))
+		elif int(ab.get("uses", 0)) > 0:
+			t = "%d" % int(u.uses.get(ab_id, 0))
+		tags.append(t)
+	_wheel.set_slots(ids, usable, tags, bonus, main.selected_ability)
 
 
 func _label(parent: Control, pos: Vector2, size: int) -> Label:

@@ -46,6 +46,8 @@ var turn_flags: Dictionary = {}  # once-per-turn riders already used (sneak atta
 var slots_max: Array = []    # spell slots per spell level (index 0 = 1st)
 var slots_used: Array = []
 var abilities: Array = []
+var loadout: Array = []      # the player's pick of up to HOTBAR abilities for the wheel ([] = first ones)
+const HOTBAR := 6
 var resists: Array = []      # elements that deal half damage
 var alive := true
 
@@ -419,8 +421,20 @@ func available_feats() -> Array:
 	return out
 
 
+## What's on the ability wheel: the loadout (still-known abilities only), topped up in order to 6.
+func hotbar() -> Array:
+	var out: Array = loadout.filter(func(a): return a in abilities)
+	if loadout.is_empty():
+		for a in abilities:
+			if out.size() >= HOTBAR:
+				break
+			if a not in out:
+				out.append(a)
+	return out.slice(0, HOTBAR)
+
+
 func to_save() -> Dictionary:
-	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used}
+	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout}
 
 
 func from_save(d: Dictionary) -> void:
@@ -433,6 +447,7 @@ func from_save(d: Dictionary) -> void:
 	for k in d.get("uses", {}):
 		uses[k] = int(d["uses"][k])
 	slots_used = d.get("slots_used", []).map(func(n): return int(n))
+	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:

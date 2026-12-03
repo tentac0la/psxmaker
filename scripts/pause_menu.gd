@@ -17,6 +17,8 @@ var _sel_item := ""
 # party tab
 var _party_list: VBoxContainer
 var _sheet: RichTextLabel
+var _hotbar_box: HFlowContainer
+var _hotbar_note: Label
 var _equip_grid: GridContainer
 var _equip_note: Label
 var _level_btn: Button
@@ -96,6 +98,28 @@ func refresh() -> void:
 
 # --- Party tab -----------------------------------------------------------------------
 
+## Pick which 6 abilities go on the wheel. Locked in combat, so it's a choice made before the fight.
+func _refresh_hotbar(u: Unit, locked: bool) -> void:
+	for c in _hotbar_box.get_children():
+		c.queue_free()
+	var bar := u.hotbar()
+	for ab_id in u.abilities:
+		var cb := CheckBox.new()
+		cb.text = ItemRules.ability_name(ab_id)
+		cb.add_theme_font_size_override("font_size", 11)
+		cb.button_pressed = ab_id in bar
+		cb.disabled = locked or (ab_id not in bar and bar.size() >= Unit.HOTBAR)
+		cb.toggled.connect(func(on):
+			var lo: Array = u.hotbar()
+			if on and ab_id not in lo:
+				lo.append(ab_id)
+			elif not on:
+				lo.erase(ab_id)
+			u.loadout = lo
+			refresh())
+		_hotbar_box.add_child(cb)
+	_hotbar_note.text = "Hotbar %d/%d%s" % [bar.size(), Unit.HOTBAR, " (locked during combat)" if locked else " (keys 1-6, clockwise from the top)"]
+
 func _refresh_party() -> void:
 	for c in _party_list.get_children():
 		c.queue_free()
@@ -137,6 +161,7 @@ func _refresh_party() -> void:
 		ob.tooltip_text = ItemRules.describe_item(current).replace("[b]", "").replace("[/b]", "")
 		_equip_grid.add_child(ob)
 	_equip_note.text = "Equipment is locked during combat." if locked else "Swapping returns the old item to the bag."
+	_refresh_hotbar(u, locked)
 
 
 func _on_equip_selected(index: int, u: Unit, slot: String, ob: OptionButton) -> void:
@@ -302,6 +327,11 @@ func _build() -> void:
 	_level_dialog = LevelUpDialog.new()
 	_level_dialog.done.connect(refresh)
 	add_child(_level_dialog)
+	_hotbar_note = Label.new()
+	_hotbar_note.add_theme_color_override("font_color", Color("#e8d27a"))
+	right.add_child(_hotbar_note)
+	_hotbar_box = HFlowContainer.new()
+	right.add_child(_hotbar_box)
 	var eq_title := Label.new()
 	eq_title.text = "Equipment"
 	eq_title.add_theme_color_override("font_color", Color("#e8d27a"))

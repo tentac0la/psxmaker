@@ -145,8 +145,8 @@ func _ready() -> void:
 				t.snap_to_ground()
 			camera_rig.camera.size = 7.0
 			# imported LPC props and a textured floor patch
-			var pids := ["graveyard_coffin", "graveyard_bench", "graveyard_altar_stone", "lpc_objects_barrel_00", "lpc_objects_country_00",
-				"lpc_objects_cabinets_19", "lpc_objects_chests_00", "lpc_objects_cabinets_06", "lpc_castle_props_castle_lightsources_01"]
+			var pids := ["dungeon_table", "dungeon_chair", "dungeon_barrel", "dungeon_chest", "survival_workbench", "survival_campfire_pit",
+				"survival_tent", "lpc_objects_country_00", "lpc_objects_cabinets_06", "lpc_castle_props_castle_lightsources_01"]
 			var x := -4.5
 			for i in pids.size():
 				var pr := PSXProp.new()
@@ -783,15 +783,16 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Gamepad: step through the acting unit's abilities (D-pad), then press A on a target.
 func _cycle_ability(dir: int) -> void:
 	var u := acting_unit()
-	if u == null or u.abilities.is_empty():
+	if u == null or u.hotbar().is_empty():
 		return
-	var i := u.abilities.find(selected_ability)
-	i = wrapi(i + dir, -1, u.abilities.size())
+	var bar := u.hotbar()
+	var i := bar.find(selected_ability)
+	i = wrapi(i + dir, -1, bar.size())
 	if i == -1:
 		selected_ability = ""
 		hud.post("No ability selected.")
 	else:
-		selected_ability = u.abilities[i]
+		selected_ability = bar[i]
 		hud.post("Selected: %s" % ItemRules.ability_name(selected_ability))
 
 
@@ -1001,8 +1002,8 @@ func select_ability(ab_id: String) -> void:
 
 func _select_ability_index(i: int) -> void:
 	var u := acting_unit()
-	if u and i < u.abilities.size():
-		select_ability(u.abilities[i])
+	if u and i < u.hotbar().size():
+		select_ability(u.hotbar()[i])
 
 
 func _cancel_ability() -> void:

@@ -469,9 +469,9 @@ static func guess_style(words: String, img: Image) -> String:
 		return "floor"
 	if RegEx.create_from_string("barrel|bucket|cup|light|torch|candle|lamp|plant|pot\\b|bottle|tree|bush|flower|crystal|statue").search(low):
 		return "billboard"
-	if img.get_width() < 20 or img.get_width() < img.get_height() * 0.35:
-		return "billboard"
-	return "box"
+	if RegEx.create_from_string("table|chest|crate|shelf|shelves|cabinet|bed\\b|counter|desk|drawer|dresser|wardrobe|bookcase|box").search(low):
+		return "box"   # only plainly boxy furniture folds well; chairs, signs etc. stay flat
+	return "billboard"
 
 
 ## LPC 3/4 view: find the row where the lid ends and the front begins (the biggest brightness

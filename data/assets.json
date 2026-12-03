@@ -545,6 +545,64 @@
 				"res://art/models/kenney_graveyard/crypt-small.glb": "crypt-small.glb",
 				"res://art/models/kenney_graveyard/fence.glb": "fence.glb"
 			}
+		},
+		"kenney_mini_dungeon": {
+			"source": "https://kenney.nl/assets/mini-dungeon",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://art/models/kenney_mini_dungeon/banner.glb": "banner.glb",
+				"res://art/models/kenney_mini_dungeon/Textures/colormap.png": "wood-support.glb",
+				"res://art/models/kenney_mini_dungeon/barrel.glb": "barrel.glb",
+				"res://art/models/kenney_mini_dungeon/chair.glb": "chair.glb",
+				"res://art/models/kenney_mini_dungeon/chest.glb": "chest.glb",
+				"res://art/models/kenney_mini_dungeon/column.glb": "column.glb",
+				"res://art/models/kenney_mini_dungeon/pot.glb": "pot.glb",
+				"res://art/models/kenney_mini_dungeon/rocks.glb": "rocks.glb",
+				"res://art/models/kenney_mini_dungeon/shield-round.glb": "shield-round.glb",
+				"res://art/models/kenney_mini_dungeon/stones.glb": "stones.glb",
+				"res://art/models/kenney_mini_dungeon/table.glb": "table.glb",
+				"res://art/models/kenney_mini_dungeon/trap.glb": "trap.glb",
+				"res://art/models/kenney_mini_dungeon/weapon-sword.glb": "weapon-sword.glb",
+				"res://art/models/kenney_mini_dungeon/wood-structure.glb": "wood-structure.glb",
+				"res://art/models/kenney_mini_dungeon/wood-support.glb": "wood-support.glb"
+			}
+		},
+		"kenney_survival": {
+			"source": "https://kenney.nl/assets/survival-kit",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://art/models/kenney_survival/barrel-open.glb": "barrel-open.glb",
+				"res://art/models/kenney_survival/Textures/colormap.png": "workbench.glb",
+				"res://art/models/kenney_survival/barrel.glb": "barrel.glb",
+				"res://art/models/kenney_survival/bedroll-frame.glb": "bedroll-frame.glb",
+				"res://art/models/kenney_survival/bedroll.glb": "bedroll.glb",
+				"res://art/models/kenney_survival/box-large.glb": "box-large.glb",
+				"res://art/models/kenney_survival/box-open.glb": "box-open.glb",
+				"res://art/models/kenney_survival/box.glb": "box.glb",
+				"res://art/models/kenney_survival/bucket.glb": "bucket.glb",
+				"res://art/models/kenney_survival/campfire-pit.glb": "campfire-pit.glb",
+				"res://art/models/kenney_survival/campfire-stand.glb": "campfire-stand.glb",
+				"res://art/models/kenney_survival/chest.glb": "chest.glb",
+				"res://art/models/kenney_survival/resource-wood.glb": "resource-wood.glb",
+				"res://art/models/kenney_survival/rock-a.glb": "rock-a.glb",
+				"res://art/models/kenney_survival/rock-flat.glb": "rock-flat.glb",
+				"res://art/models/kenney_survival/signpost-single.glb": "signpost-single.glb",
+				"res://art/models/kenney_survival/signpost.glb": "signpost.glb",
+				"res://art/models/kenney_survival/tent-canvas.glb": "tent-canvas.glb",
+				"res://art/models/kenney_survival/tent.glb": "tent.glb",
+				"res://art/models/kenney_survival/tree-log.glb": "tree-log.glb",
+				"res://art/models/kenney_survival/tree.glb": "tree.glb",
+				"res://art/models/kenney_survival/workbench-anvil.glb": "workbench-anvil.glb",
+				"res://art/models/kenney_survival/workbench.glb": "workbench.glb"
+			}
 		}
 	}
 }
