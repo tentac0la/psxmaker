@@ -867,7 +867,7 @@ func _btn(parent: Control, text: String, cb: Callable) -> Button:
 
 # --- Self-test: godot --headless --editor --path . -- --psx-dialogue-selftest ---------------------
 
-func selftest() -> void:
+func selftest_steps() -> void:
 	await get_tree().create_timer(2.0).timeout
 	refresh_files()
 	print("[dlg-selftest] files: ", _files.item_count)
@@ -896,4 +896,3 @@ func selftest() -> void:
 	print("[dlg-selftest] saved: success=%s, problems=%s" % [back["nodes"]["start"]["choices"][0]["success"], probs.replace("\n", " | ")])
 	print("[dlg-selftest] form children: ", _form.get_child_count())
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(DIR + "selftest_talk.json"))
-	get_tree().quit()

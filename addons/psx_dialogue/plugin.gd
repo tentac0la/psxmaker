@@ -1,22 +1,35 @@
 @tool
 extends EditorPlugin
-## Adds a "Dialogue" tab next to 2D / 3D / Script at the top of the editor.
+## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes and Quests editors.
 
-const Editor := preload("res://addons/psx_dialogue/dialogue_editor.gd")
+const Dialogue := preload("res://addons/psx_dialogue/dialogue_editor.gd")
+const Cutscenes := preload("res://addons/psx_dialogue/cutscene_editor.gd")
+const Quests := preload("res://addons/psx_dialogue/quest_editor.gd")
 
-var panel: Control
+var panel: TabContainer
+var dialogue: Control
+var cutscenes: Control
+var quests: Control
 
 
 func _enter_tree() -> void:
-	panel = Editor.new()
-	panel.plugin = self
+	panel = TabContainer.new()
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dialogue = Dialogue.new()
+	dialogue.name = "Dialogue"
+	cutscenes = Cutscenes.new()
+	cutscenes.name = "Cutscenes"
+	quests = Quests.new()
+	quests.name = "Quests"
+	for ed in [dialogue, cutscenes, quests]:
+		ed.plugin = self
+		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
 	_make_visible(false)
 	if OS.get_environment("PSX_OPEN_DIALOGUE") != "":   # screenshots/docs
 		_open_for_shot.call_deferred(OS.get_environment("PSX_OPEN_DIALOGUE"))
 	if "--psx-dialogue-selftest" in OS.get_cmdline_user_args():
-		panel.selftest.call_deferred()
+		_selftest.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -32,21 +45,63 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			panel.refresh_files()
+			for ed in [dialogue, cutscenes, quests]:
+				ed.refresh_files()
 
 
 func _get_plugin_name() -> String:
-	return "Dialogue"
+	return "Story"
 
 
 func _get_plugin_icon() -> Texture2D:
 	return EditorInterface.get_editor_theme().get_icon("RichTextLabel", "EditorIcons")
 
 
+## PSX_OPEN_DIALOGUE="lieutenant:first" (dialogue), "cutscene:watchpost_intro", "quest:toll_road"
 func _open_for_shot(spec: String) -> void:
 	await get_tree().create_timer(6.0).timeout
-	EditorInterface.set_main_screen_editor("Dialogue")
+	EditorInterface.set_main_screen_editor("Story")
 	var bits := spec.split(":")
-	panel.open_file(bits[0])
-	if bits.size() > 1:
-		panel.select_line(bits[1])
+	match bits[0]:
+		"cutscene":
+			panel.current_tab = 1
+			cutscenes.open_file(bits[1])
+		"quest":
+			panel.current_tab = 2
+			quests.sel = bits[1]
+			quests.refresh_files()
+		_:
+			dialogue.open_file(bits[0])
+			if bits.size() > 1:
+				dialogue.select_line(bits[1])
+
+
+func _selftest() -> void:
+	await dialogue.selftest_steps()
+	# cutscenes: make one, add steps, reorder, save, read back
+	await get_tree().create_timer(0.5).timeout
+	cutscenes.refresh_files()
+	cutscenes._new_name.text = "selftest_scene"
+	cutscenes._new_file()
+	cutscenes._add_step("camera")
+	cutscenes._add_step("move")
+	cutscenes._move(-1)
+	cutscenes._show_step()
+	cutscenes.save()
+	var cs := StoryBase.read_json("res://data/cutscenes/selftest_scene.json")
+	print("[dlg-selftest] cutscene steps: ", cs.get("steps", []).map(func(s): return CutsceneEditorStatic.type_of(s)))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("res://data/cutscenes/selftest_scene.json"))
+	# quests: make one, add a stage and a rule, save, read back, then remove it again
+	var before := FileAccess.get_file_as_string("res://data/quests.json")
+	quests.refresh_files()
+	quests._new_name.text = "selftest_quest"
+	quests._new_quest()
+	quests.data["selftest_quest"]["auto"].append({"when": "room_c_cleared", "stage": 99})
+	quests._show()
+	quests.save()
+	var q := StoryBase.read_json("res://data/quests.json")
+	print("[dlg-selftest] quest saved: ", q.has("selftest_quest"), " stages ", q.get("selftest_quest", {}).get("stages", {}).keys(), " problems ", quests._problems.get_parsed_text().strip_edges())
+	var f := FileAccess.open("res://data/quests.json", FileAccess.WRITE)
+	f.store_string(before)
+	f.close()
+	get_tree().quit()

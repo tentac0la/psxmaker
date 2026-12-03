@@ -296,8 +296,14 @@ Notes:
 - Credits are recorded in `data/assets.json` and shown on the Credits screen. The data check fails if a pack has no author or licence, or if a file sits in `art/icons`, `art/textures` or `audio/` without coming through the importer.
 - Equipment can change how the creator-made character looks: add `"visual": {"armor": "plate", "colors": {"armor": "#9aa0b0"}}` to an item in items.json.
 
-## Writing dialogue (Dialogue tab)
-Click **Dialogue** at the top of the Godot editor (next to 2D / 3D / Script).
+## Writing dialogue, cutscenes and quests (Story screen)
+Click **Story** at the top of the Godot editor (next to 2D / 3D / Script). It has three tabs: Dialogue, Cutscenes, Quests.
+
+**Cutscenes:** a list of steps played top to bottom: lines of dialogue, a whole conversation, camera moves (look at a character, zoom, turn), walks, turns, animations, pauses, fades, cinematic mode, flags, sounds, music. Add steps from the dropdown, reorder with the arrows, and click Test in game. Plays-once flag and an optional condition at the top. Characters are picked from the units placed in your rooms.
+
+**Quests:** name, stage flag, journal text per stage (1, 2, 3..., done, failed), and optional automatic moves ("when room_c_cleared, go to done"). A quest moves when its flag is set from anywhere.
+
+**Dialogue:**
 - **Left:** your conversations. Type a name and click **New** to start one.
 - **Middle:** the lines in the open conversation. ★ marks the first line. Lines with a problem show in red.
 - **Right:** the selected line. Who says it, what they say, and then either "Go to" another line or a list of choices. Each choice can roll a skill check with pass/fail lines.

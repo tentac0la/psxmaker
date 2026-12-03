@@ -86,6 +86,9 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
+	var cut_at := OS.get_cmdline_user_args().find("--cutscene")   # Cutscene editor's Test button
+	if cut_at >= 0 and cut_at + 1 < OS.get_cmdline_user_args().size():
+		await cutscenes.play(OS.get_cmdline_user_args()[cut_at + 1])
 	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button
 	if talk_at >= 0 and talk_at + 1 < OS.get_cmdline_user_args().size():
 		_queued_dialogue = OS.get_cmdline_user_args()[talk_at + 1]
