@@ -1,0 +1,1 @@
+{"_doc": "Optional portrait settings (see scripts/portraits.gd). Pictures go in art/portraits/<id>/<expression>.png; without one, characters with a sprite get a face close-up automatically. name: display name; color: fallback block colour; sprite: which sprite to crop the face from."}

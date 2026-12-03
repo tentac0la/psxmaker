@@ -1,5 +1,10 @@
 {
-	"_doc": "New-game state: shared party inventory (item id -> quantity), gold, and the companions. The creator's character replaces the companion of the same class.",
+	"_doc": "New-game state: shared party inventory (item id -> quantity), gold, and the companions. The creator's character replaces the companion of the same class. room/spawn: where a new game begins (a room id from rooms/ and a SpawnPoint name). flags: story flags set at the start (chapter state, \"chapter\": 1).",
+	"room": "room_a",
+	"spawn": "start",
+	"flags": {
+		"chapter": 1
+	},
 	"gold": 50,
 	"inventory": {
 		"healing_potion": 3,

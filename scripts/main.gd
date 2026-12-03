@@ -85,7 +85,7 @@ func _ready() -> void:
 		GameState.pending_load = ""
 		await load_saved_game(slot)
 	else:
-		await load_room(GameState.current_room, "start")
+		await load_room(GameState.current_room, GameState.start_spawn)
 	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button
 	if talk_at >= 0 and talk_at + 1 < OS.get_cmdline_user_args().size():
 		_queued_dialogue = OS.get_cmdline_user_args()[talk_at + 1]
@@ -673,6 +673,14 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			var t := _find_interactable(str(ev.get("uid", "")))
 			if t:
 				t.spring(leader(), self)
+		"travel":   # {"type": "travel", "room": "room_b", "spawn": "from_a", "text": "Next morning..."}
+			if ev.has("text"):
+				await chapter_card(str(ev.get("title", "")), str(ev["text"]))
+			await load_room(str(ev.get("room", GameState.current_room)), str(ev.get("spawn", "start")))
+		"chapter":   # {"type": "chapter", "title": "Chapter 2", "text": "[PLACEHOLDER]", "set": {"chapter": 2}}
+			for k in ev.get("set", {}):
+				GameState.set_flag(k, ev["set"][k])
+			await chapter_card(str(ev.get("title", "")), str(ev.get("text", "")))
 		"start_combat":
 			if ev.has("flag"):
 				GameState.set_flag(ev["flag"])
@@ -683,6 +691,41 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			var ctx: Dictionary = await Rules.emit("dialogue_event", {"event": ev, "main": self, "handled": false})
 			if not ctx["handled"]:
 				push_warning("Unhandled dialogue event: %s" % ev)
+
+
+## Full-screen title card over black: a chapter heading and/or a line ("Three days later...").
+func chapter_card(title: String, text: String, seconds := 2.5) -> void:
+	mode = Mode.BUSY
+	var layer := CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.modulate.a = 0.0
+	layer.add_child(bg)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	box.grow_vertical = Control.GROW_DIRECTION_BOTH
+	bg.add_child(box)
+	for pair in [[title, 22, Color("#e8d27a")], [text, 13, Color.WHITE]]:
+		if str(pair[0]) == "":
+			continue
+		var l := Label.new()
+		l.text = pair[0]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", pair[1])
+		l.add_theme_color_override("font_color", pair[2])
+		box.add_child(l)
+	var tw := create_tween()
+	tw.tween_property(bg, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(seconds if not smoke_test else 0.1)
+	tw.tween_property(bg, "modulate:a", 0.0, 0.4)
+	await tw.finished
+	layer.queue_free()
+	mode = Mode.EXPLORE
 
 
 func _on_unit_died(u: Unit) -> void:
@@ -1374,6 +1417,12 @@ func _smoke_phase1() -> void:
 	await explore_ability_on(leader(), "throw_firebomb", leader().global_position + Vector3(0, 0, 6))
 	var cond_ok := Rules.eval("never_set_quest == 0") and not Rules.eval("never_set_quest > 0") and Rules.eval("not never_set_flag")
 	ok.call("conditions", cond_ok, "unset flags compare as 0")
+	Portraits.clear_cache()
+	var pr_ok: bool = Portraits.resolve("player")["texture"] != null and Portraits.resolve("bandit_lieutenant:angry")["texture"] != null \
+		and Portraits.resolve("", "Bandit Lieutenant")["id"] == "bandit_lieutenant" and Portraits.resolve("player", "", true)["texture"] != null
+	ok.call("portraits", pr_ok and Rules.eval("chapter >= 1"), "sprite faces, full figures, speaker-name lookup, start flags")
+	await _on_dialogue_event({"type": "chapter", "title": "Chapter 2", "text": "[PLACEHOLDER]", "set": {"chapter": 2}})
+	ok.call("chapter card", GameState.get_flag("chapter") == 2 and mode == Mode.EXPLORE, "")
 	ok.call("ground target", GameState.count("firebomb") == bombs0, "firebomb on the floor outside combat")
 	combat.abort()
 	# downed outside combat: control passes on, a click helps them up

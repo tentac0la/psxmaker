@@ -3,13 +3,17 @@
 	"nodes": {
 		"a": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Yields after the duel.",
-			"next": "b"
+			"next": "b",
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		},
 		"b": {
 			"speaker": "Fighter",
-			"portrait": "#4a7ac9",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Fighter responds.",
 			"choices": [
 				{
@@ -29,11 +33,15 @@
 					},
 					"next": "gold"
 				}
-			]
+			],
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		},
 		"gold": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Hands over gold.",
 			"set": {
 				"lt_robbed": true
@@ -41,6 +49,10 @@
 			"xp": 25,
 			"give": {
 				"gold": 40
+			},
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
 			}
 		}
 	}

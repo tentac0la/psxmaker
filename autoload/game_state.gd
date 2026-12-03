@@ -17,6 +17,7 @@ var pending_load := ""       # set by the title screen: main loads this slot on 
 
 var flags: Dictionary = {}
 var current_room: String = "room_a"
+var start_spawn := "start"   # new game: SpawnPoint name in the start room (start.json)
 var room_state: Dictionary = {}   # room_id -> {"dead": [uid...], "used": [uid...]}
 var party_saved: Array = []       # filled by load_game(): [{id, hp, pos:[x, z]}]
 
@@ -68,11 +69,12 @@ func _ready() -> void:
 
 ## New game: clear flags/rooms and load the starting inventory.
 func reset() -> void:
-	flags = {}
-	current_room = "room_a"
+	var start := load_json("res://data/start.json")
+	flags = start.get("flags", {}).duplicate()
+	current_room = str(start.get("room", "room_a"))
+	start_spawn = str(start.get("spawn", "start"))
 	room_state = {}
 	party_saved = []
-	var start := load_json("res://data/start.json")
 	inventory = start.get("inventory", {}).duplicate()
 	playtime = 0.0
 	set_player({})

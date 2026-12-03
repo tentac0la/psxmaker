@@ -1,12 +1,37 @@
 {
 	"start": "hello",
 	"nodes": {
-		"hello": {"speaker": "Merchant", "portrait": "#3a9a8a", "text": "[PLACEHOLDER] Merchant greeting.",
-		          "choices": [
-		              {"text": "[Trade]", "next": "trade"},
-		              {"text": "[Leave]", "next": ""}
-		          ]},
-		"trade": {"speaker": "Merchant", "portrait": "#3a9a8a", "text": "[PLACEHOLDER] Opens the shop.",
-		          "event": {"type": "open_shop", "shop": "traveling_merchant"}}
+		"hello": {
+			"speaker": "Merchant",
+			"portrait": "merchant",
+			"text": "[PLACEHOLDER] Merchant greeting.",
+			"choices": [
+				{
+					"text": "[Trade]",
+					"next": "trade"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			],
+			"stage": {
+				"left": "player",
+				"right": "merchant"
+			}
+		},
+		"trade": {
+			"speaker": "Merchant",
+			"portrait": "merchant",
+			"text": "[PLACEHOLDER] Opens the shop.",
+			"event": {
+				"type": "open_shop",
+				"shop": "traveling_merchant"
+			},
+			"stage": {
+				"left": "player",
+				"right": "merchant"
+			}
+		}
 	}
 }

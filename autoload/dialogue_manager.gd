@@ -10,7 +10,8 @@ extends CanvasLayer
 ## Node format (data/dialogue/<id>.json):
 ##   "start": "node_id",
 ##   "nodes": { "node_id": {
-##       "speaker": "...", "text": "...", "portrait": "#hex",
+##       "speaker": "...", "text": "...", "portrait": "guard:angry" (or "#hex"; see scripts/portraits.gd),
+##       "stage": {"left": "player", "right": "guard:angry"} or "clear"   # VN figures above the box
 ##       "if": "flag" | "!flag", "else": "other_node",    # node-level condition
 ##       "set": {"flag": value},                           # applied when shown
 ##       "next": "node_id",                                # if no choices
@@ -37,6 +38,9 @@ var _pending_events: Array = []
 
 var _panel: PanelContainer
 var _portrait: ColorRect
+var _portrait_img: TextureRect
+var _stage: Dictionary = {}   # "left"/"right" -> portrait spec
+var _stage_rects: Dictionary = {}
 var _speaker: Label
 var _text: Label
 var _choices: VBoxContainer
@@ -93,7 +97,11 @@ func _show(node_id: String) -> void:
 		tw.tween_property(_text, "visible_ratio", 1.0, _text.text.length() / cps)
 	else:
 		_text.visible_ratio = 1.0
-	_portrait.color = Color(str(n.get("portrait", "#444444")))
+	_set_stage(n)
+	var pr := Portraits.resolve(str(n.get("portrait", "")), str(n.get("speaker", "")))
+	_portrait.color = pr["color"]
+	_portrait_img.texture = pr["texture"]
+	_light_stage(str(pr["id"]))
 
 	for c in _choices.get_children():
 		c.queue_free()
@@ -181,9 +189,42 @@ func _apply_set(values: Dictionary) -> void:
 		GameState.set_flag(k, values[k])
 
 
+## "stage": {"left": spec, "right": spec} puts figures up ("" takes one down); "clear" empties it.
+func _set_stage(n: Dictionary) -> void:
+	if not n.has("stage"):
+		return
+	var st = n["stage"]
+	if str(st) == "clear":
+		_stage.clear()
+	elif st is Dictionary:
+		for side in ["left", "right"]:
+			if st.has(side):
+				if str(st[side]) == "":
+					_stage.erase(side)
+				else:
+					_stage[side] = str(st[side])
+	for side in ["left", "right"]:
+		var r: TextureRect = _stage_rects[side]
+		r.visible = _stage.has(side)
+		if r.visible:
+			r.texture = Portraits.resolve(_stage[side], "", true)["texture"]
+
+
+## The figure who is speaking is lit; the other is dimmed. A staged figure follows expression changes.
+func _light_stage(speaker_id: String) -> void:
+	for side in _stage:
+		var r: TextureRect = _stage_rects[side]
+		var sid := str(_stage[side]).split(":")[0]
+		var talking := sid == speaker_id
+		r.modulate = Color.WHITE if talking or speaker_id == "" else Color(0.45, 0.45, 0.5)
+
+
 func _end() -> void:
 	active = false
 	_panel.visible = false
+	_stage.clear()
+	for side in _stage_rects:
+		_stage_rects[side].visible = false
 	finished.emit()
 	for ev in _pending_events:
 		event_triggered.emit(ev)
@@ -228,6 +269,36 @@ func _build_ui() -> void:
 	_portrait = ColorRect.new()
 	_portrait.custom_minimum_size = Vector2(96, 128)
 	row.add_child(_portrait)
+	_portrait_img = TextureRect.new()
+	_portrait_img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_portrait_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait_img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_portrait.add_child(_portrait_img)
+	# VN stage: two big figures standing on the dialogue box, left and right
+	for side in ["left", "right"]:
+		var r := TextureRect.new()
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		r.anchor_top = 1.0
+		r.anchor_bottom = 1.0
+		r.offset_top = -150 - 230
+		r.offset_bottom = -150
+		if side == "left":
+			r.offset_left = 24
+			r.offset_right = 24 + 200
+		else:
+			r.anchor_left = 1.0
+			r.anchor_right = 1.0
+			r.offset_left = -24 - 200
+			r.offset_right = -24
+			r.flip_h = true   # face the other side
+		r.visible = false
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(r)
+		move_child(r, 0)   # behind the box
+		_stage_rects[side] = r
 
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -256,6 +256,26 @@ static func validate() -> Array:
 				continue
 			if Appearance.option(str(k), str(itm["visual"][k])).is_empty():
 				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
+	# start room + travel events + portraits
+	var start: Dictionary = GameState.load_json("res://data/start.json")
+	if not FileAccess.file_exists("res://rooms/%s.tscn" % start.get("room", "room_a")):
+		p.append("start.json: room '%s' has no rooms/%s.tscn" % [start.get("room", ""), start.get("room", "")])
+	var pids := Portraits.known_ids()
+	for f in GameData.file_ids("res://data/dialogue/", "json"):
+		var dd: Dictionary = GameState.load_json("res://data/dialogue/%s.json" % f)
+		for nid in dd.get("nodes", {}):
+			var nd: Dictionary = dd["nodes"][nid]
+			var ev: Dictionary = nd.get("event", {})
+			if ev.get("type", "") == "travel" and not FileAccess.file_exists("res://rooms/%s.tscn" % ev.get("room", "")):
+				p.append("dialogue %s/%s: travel to unknown room '%s'" % [f, nid, ev.get("room", "")])
+			var specs: Array = [str(nd.get("portrait", ""))]
+			if nd.get("stage", {}) is Dictionary:
+				specs += nd.get("stage", {}).values().map(func(v): return str(v))
+			for psp in specs:
+				if psp != "" and not psp.begins_with("#") and not psp.split(":")[0] in pids:
+					p.append("dialogue %s/%s: portrait '%s' unknown (add art/portraits/%s/ or an entry in data/portraits.json)" % [f, nid, psp, psp.split(":")[0]])
+				elif ":" in psp and not Portraits.expressions(psp.split(":")[0]).has(psp.split(":")[1]) and DirAccess.dir_exists_absolute(Portraits.DIR + psp.split(":")[0]):
+					p.append("dialogue %s/%s: no %s.png in art/portraits/%s/" % [f, nid, psp.split(":")[1], psp.split(":")[0]])
 	# quests
 	for q in GameState.quests_db:
 		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":

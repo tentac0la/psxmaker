@@ -5,12 +5,16 @@
 			"if": "bandits_paid",
 			"else": "first",
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
-			"text": "[PLACEHOLDER] Already paid. Move along."
+			"portrait": "bandit_lieutenant",
+			"text": "[PLACEHOLDER] Already paid. Move along.",
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		},
 		"first": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Toll. Pay or fight.",
 			"choices": [
 				{
@@ -47,45 +51,65 @@
 					"text": "[Refuse]",
 					"next": "fight"
 				}
-			]
+			],
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		},
 		"paid": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
-			"text": "[PLACEHOLDER] Paid."
+			"portrait": "bandit_lieutenant",
+			"text": "[PLACEHOLDER] Paid.",
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		},
 		"fight": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Fight starts.",
 			"event": {
 				"type": "start_combat",
 				"group": "bandits",
 				"flag": "bandits_hostile"
+			},
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
 			}
 		},
 		"talked": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Persuaded; lets you pass.",
 			"set": {
 				"bandits_paid": true,
 				"bandits_talked_down": true
+			},
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
 			}
 		},
 		"talk_failed": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Not convinced. Fight starts.",
 			"event": {
 				"type": "start_combat",
 				"group": "bandits",
 				"flag": "bandits_hostile"
+			},
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
 			}
 		},
 		"duel_on": {
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
+			"portrait": "bandit_lieutenant",
 			"text": "[PLACEHOLDER] Accepts the challenge. (Clash armed: get the Fighter next to him.)",
 			"set": {
 				"lt_duel_accepted": true
@@ -94,14 +118,22 @@
 				"type": "start_combat",
 				"group": "bandits",
 				"flag": "bandits_hostile"
+			},
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
 			}
 		},
 		"router": {
 			"if": "lt_beaten_in_duel",
 			"else": "intro",
 			"speaker": "Bandit Lieutenant",
-			"portrait": "#7a2020",
-			"text": "[PLACEHOLDER] Beaten in the duel; road is open."
+			"portrait": "bandit_lieutenant",
+			"text": "[PLACEHOLDER] Beaten in the duel; road is open.",
+			"stage": {
+				"left": "player",
+				"right": "bandit_lieutenant"
+			}
 		}
 	},
 	"_doc": "Placeholder dialogue. Shows: flag-gated intro, a paid option, a persuasion check, a fighter intimidation check that arms a clash (see data/clashes.json), and a refusal."

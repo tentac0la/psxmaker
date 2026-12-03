@@ -9,7 +9,8 @@ const DIR := "res://data/dialogue/"
 const END := "(end conversation)"
 const NEW_LINE := "+ new line..."
 const EVENTS := [["Nothing", ""], ["Start a fight", "start_combat"], ["Open a shop", "open_shop"],
-	["Make camp", "camp"], ["Play a cutscene", "cutscene"], ["Start a clash", "clash"]]
+	["Make camp", "camp"], ["Play a cutscene", "cutscene"], ["Start a clash", "clash"],
+	["Go to another room", "travel"], ["Chapter title card", "chapter"]]
 
 var plugin: EditorPlugin
 var file_id := ""
@@ -199,7 +200,7 @@ func _add_line(base := "line") -> String:
 		n += 1
 	var id := "%s_%d" % [base, n]
 	var prev: Dictionary = nodes().get(sel, {})
-	nodes()[id] = {"speaker": prev.get("speaker", ""), "portrait": prev.get("portrait", "#406080"), "text": ""}
+	nodes()[id] = {"speaker": prev.get("speaker", ""), "portrait": prev.get("portrait", ""), "text": ""}
 	_changed(true)
 	return id
 
@@ -279,12 +280,34 @@ func _show_line() -> void:
 	var sp := _suggest_field(who, str(n.get("speaker", "")), _known("speaker"), "Name shown in the box (blank = narration)",
 		func(t): _put(n, "speaker", t))
 	sp.custom_minimum_size.x = 220
-	var pc := ColorPickerButton.new()
-	pc.color = Color(str(n.get("portrait", "#406080")))
-	pc.custom_minimum_size = Vector2(48, 28)
-	pc.tooltip_text = "Portrait colour (placeholder until portraits are added)"
-	pc.color_changed.connect(func(c): n["portrait"] = "#" + c.to_html(false); _changed())
-	who.add_child(pc)
+	# portrait: id or id:expression, with a live thumbnail
+	var face := TextureRect.new()
+	face.custom_minimum_size = Vector2(48, 48)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var show_face := func():
+		Portraits.clear_cache()
+		face.texture = Portraits.resolve(str(n.get("portrait", "")), str(n.get("speaker", "")))["texture"]
+	var pf := _suggest_field(who, str(n.get("portrait", "")), _portrait_specs(), "portrait (blank = by speaker name)",
+		func(t): _put(n, "portrait", t); show_face.call())
+	pf.custom_minimum_size.x = 170
+	pf.tooltip_text = "guard, guard:angry, player... Pictures: art/portraits/<id>/<expression>.png. No picture: a close-up of the character's sprite."
+	who.add_child(face)
+	show_face.call()
+	# VN stage (optional): figures left/right above the box
+	var stg := HBoxContainer.new()
+	_form.add_child(stg)
+	var stage: Dictionary = n.get("stage", {}) if n.get("stage", {}) is Dictionary else {}
+	_label(stg, "Stage: left")
+	_suggest_field(stg, str(stage.get("left", "")), _portrait_specs(), "(unchanged)", func(t): _stage_put(n, "left", t))
+	_label(stg, "right")
+	_suggest_field(stg, str(stage.get("right", "")), _portrait_specs(), "(unchanged)", func(t): _stage_put(n, "right", t))
+	var clr := CheckBox.new()
+	clr.text = "Clear stage"
+	clr.button_pressed = str(n.get("stage", "")) == "clear"
+	clr.toggled.connect(func(on): (_put(n, "stage", "clear") if on else _put(n, "stage", "")))
+	stg.add_child(clr)
 	_heading(_form, "What they say")
 	var tx := TextEdit.new()
 	tx.text = str(n.get("text", ""))
@@ -485,6 +508,29 @@ func _target(parent: Control, current: String, on_pick: Callable) -> void:
 	parent.add_child(ob)
 
 
+func _portrait_specs() -> Array:
+	var out: Array = []
+	for id in Portraits.known_ids():
+		out.append(id)
+		for e in Portraits.expressions(id):
+			if e != "neutral":
+				out.append("%s:%s" % [id, e])
+	return out
+
+
+func _stage_put(n: Dictionary, side: String, spec: String) -> void:
+	var st: Dictionary = n.get("stage", {}) if n.get("stage", {}) is Dictionary else {}
+	if spec == "":
+		st.erase(side)
+	else:
+		st[side] = spec
+	if st.is_empty():
+		n.erase("stage")
+	else:
+		n["stage"] = st
+	_changed()
+
+
 func _cond_field(parent: Control, d: Dictionary, key: String) -> void:
 	var e := _suggest_field(parent, str(d.get(key, "")), _known_flags(), "e.g.  met_guard   or   !bandits_paid   or   gold >= 20",
 		func(t): _put(d, key, t), true)
@@ -630,6 +676,23 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 			_pick_row(parent, "Cutscene", ev, "id", Array(GameData.file_ids("res://data/cutscenes/", "json")))
 		"clash":
 			_pick_row(parent, "Clash", ev, "id", GameData.table("clashes").keys().filter(func(k): return not str(k).begins_with("_")))
+		"travel":
+			_pick_row(parent, "Room", ev, "room", Array(GameData.file_ids("res://rooms/", "tscn")))
+			var r := HBoxContainer.new()
+			parent.add_child(r)
+			_label(r, "Arrive at spawn")
+			_suggest_field(r, str(ev.get("spawn", "")), [], "start", func(t): _put(ev, "spawn", t))
+			var r2 := HBoxContainer.new()
+			parent.add_child(r2)
+			_label(r2, "Card text")
+			_suggest_field(r2, str(ev.get("text", "")), [], "optional, e.g. Next morning...", func(t): _put(ev, "text", t)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		"chapter":
+			var r := HBoxContainer.new()
+			parent.add_child(r)
+			_label(r, "Title")
+			_suggest_field(r, str(ev.get("title", "")), [], "Chapter 2", func(t): _put(ev, "title", t))
+			_label(r, "Line")
+			_suggest_field(r, str(ev.get("text", "")), [], "[PLACEHOLDER]", func(t): _put(ev, "text", t)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 func _pick_row(parent: Control, label: String, d: Dictionary, key: String, options: Array) -> void:
