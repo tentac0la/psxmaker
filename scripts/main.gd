@@ -1067,6 +1067,15 @@ func _cycle_leader() -> void:
 	_update_highlights()
 
 
+## Party portrait clicked: lead with that member (exploring only).
+func set_leader(u: Unit) -> void:
+	if mode != Mode.EXPLORE or not u.alive or not u in party:
+		return
+	leader_index = party.find(u)
+	camera_rig.target = u
+	_update_highlights()
+
+
 func _ensure_leader_alive() -> void:
 	if leader() and leader().alive:
 		return
@@ -1422,7 +1431,8 @@ func _smoke_phase1() -> void:
 	ok.call("conditions", cond_ok, "unset flags compare as 0")
 	Portraits.clear_cache()
 	var pr_ok: bool = Portraits.resolve("player")["texture"] != null and Portraits.resolve("bandit_lieutenant:angry")["texture"] != null \
-		and Portraits.resolve("", "Bandit Lieutenant")["id"] == "bandit_lieutenant" and Portraits.resolve("player", "", true)["texture"] != null
+		and Portraits.resolve("", "Bandit Lieutenant")["id"] == "bandit_lieutenant" and Portraits.resolve("player", "", true)["texture"] != null \
+		and hud._party_slots.size() == party.size() and hud._party_slots.all(func(s): return s["tex"].texture != null)
 	ok.call("portraits", pr_ok and Rules.eval("chapter >= 1"), "sprite faces, full figures, speaker-name lookup, start flags")
 	await _on_dialogue_event({"type": "chapter", "title": "Chapter 2", "text": "[PLACEHOLDER]", "set": {"chapter": 2}})
 	ok.call("chapter card", GameState.get_flag("chapter") == 2 and mode == Mode.EXPLORE, "")

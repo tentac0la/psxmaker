@@ -28,7 +28,7 @@ static func resolve(spec: String, speaker := "", full := false) -> Dictionary:
 	if spec.begins_with("#"):
 		return {"texture": null, "color": Color(spec), "id": "", "expression": ""}
 	if spec == "" and speaker != "":
-		spec = AssetImporter.slug(speaker)
+		spec = "player" if speaker == _player_name() else AssetImporter.slug(speaker)
 	var id := spec.split(":")[0]
 	var expr: String = spec.split(":")[1] if ":" in spec else "neutral"
 	var key := id + ":" + expr + (":full" if full else "")
@@ -80,6 +80,13 @@ static func known_ids() -> Array:
 	var out := seen.keys()
 	out.sort()
 	return out
+
+
+static func _player_name() -> String:
+	var ml := Engine.get_main_loop()
+	if ml and ml.root.has_node("GameState"):
+		return str(ml.root.get_node("GameState").player_def.get("name", "\u0000"))
+	return "\u0000"
 
 
 static func _table() -> Dictionary:

@@ -363,3 +363,11 @@ panel (Props, Paint) like any other. The camera circles the scene's origin, so k
 Spawn points named `seat_1`, `seat_2`... are where the party sits (in that order); omni lights whose
 name starts with `Fire` flicker; the room's music, ambient, sun and background settings set the mood.
 The talk is `data/dialogue/camp.json`. Delete the file to fall back to the plain built-in set.
+
+## Party portraits
+The HUD shows a portrait per party member down the left edge, with an HP bar; the gold frame is the
+leader (or whose turn it is in combat), grey means downed, and clicking one makes them leader.
+Faces come from the same place as dialogue portraits: `art/portraits/<unit id>/neutral.png` if you've
+drawn one (the creator character's id is `player`), otherwise a close-up of the character's sprite.
+In dialogue, leave a line's portrait blank and the speaker's name finds it (the player's chosen name
+finds `player`).

@@ -15,6 +15,9 @@ var _lines: Array = []
 var _bar_key := ""   # unit + abilities; rebuild the bar when either changes
 var _name_root: Control
 var _name_labels: Array = []
+var _party_box: VBoxContainer
+var _party_key := ""
+var _party_slots: Array = []   # [{unit, frame, tex, hp}]
 
 
 func _ready() -> void:
@@ -45,6 +48,11 @@ func _ready() -> void:
 	_name_root = Control.new()
 	_name_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_name_root)
+
+	_party_box = VBoxContainer.new()   # portraits down the left edge
+	_party_box.position = Vector2(6, 64)
+	_party_box.add_theme_constant_override("separation", 3)
+	root.add_child(_party_box)
 
 	_wheel = AbilityWheel.new()
 	_wheel.position = Vector2(6, 480 - _wheel.size.y - 4)
@@ -89,6 +97,7 @@ func fade(to_black: bool, time := 0.25) -> void:
 
 func refresh(main) -> void:
 	_draw_unit_labels(main)
+	_refresh_party(main)
 	var c: Combat = main.combat
 	if main.in_combat() and c.active and c.current:
 		var u := c.current
@@ -166,6 +175,61 @@ func _set_bar(u: Unit, main) -> void:
 			t = "%d" % int(u.uses.get(ab_id, 0))
 		tags.append(t)
 	_wheel.set_slots(ids, usable, tags, bonus, main.selected_ability)
+
+
+## Party portraits: face, HP bar; gold frame = leader (or whose turn it is), grey = downed.
+## Click one to lead with them. Faces come from Portraits (drawn art or the sprite's face).
+func _refresh_party(main) -> void:
+	var key := ",".join(main.party.map(func(u): return str(u.get_instance_id())))
+	if key != _party_key:
+		_party_key = key
+		for c in _party_box.get_children():
+			c.queue_free()
+		_party_slots.clear()
+		for u in main.party:
+			var frame := Panel.new()
+			frame.custom_minimum_size = Vector2(40, 46)
+			frame.mouse_filter = Control.MOUSE_FILTER_STOP
+			frame.tooltip_text = u.display_name
+			frame.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: main.set_leader(u))
+			var tex := TextureRect.new()
+			tex.position = Vector2(2, 2)
+			tex.size = Vector2(36, 36)
+			tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var pr: Dictionary = Portraits.resolve(portrait_id(u))
+			tex.texture = pr["texture"]
+			if tex.texture == null:
+				tex.modulate = pr["color"]
+			frame.add_child(tex)
+			var hp := ProgressBar.new()
+			hp.show_percentage = false
+			hp.position = Vector2(2, 40)
+			hp.size = Vector2(36, 4)
+			hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			frame.add_child(hp)
+			_party_box.add_child(frame)
+			_party_slots.append({"unit": u, "frame": frame, "tex": tex, "hp": hp})
+	var current: Unit = main.combat.current if main.in_combat() and main.combat.active else main.leader()
+	for s in _party_slots:
+		var u: Unit = s["unit"]
+		var hp: ProgressBar = s["hp"]
+		hp.max_value = max(1, u.max_hp)
+		hp.value = u.hp
+		hp.modulate = Color("#e04040") if u.hp * 3 <= u.max_hp else Color("#50d060")
+		(s["tex"] as TextureRect).self_modulate = Color(1, 1, 1) if u.alive else Color(0.35, 0.35, 0.35)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0, 0, 0, 0.6)
+		sb.set_border_width_all(2)
+		sb.border_color = Color("#ffd24a") if u == current else Color("#30303a")
+		(s["frame"] as Panel).add_theme_stylebox_override("panel", sb)
+
+
+## Which portrait a unit uses: the creator character is "player", others their units.json id.
+static func portrait_id(u: Unit) -> String:
+	return "player" if u.unit_id == "player" else u.unit_id
 
 
 func _label(parent: Control, pos: Vector2, size: int) -> Label:
