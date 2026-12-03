@@ -1,7 +1,7 @@
 {
 	"start": "open",
 	"nodes": {
-		"open":   {"speaker": "Fighter", "text": "[PLACEHOLDER] Camp opening line.", "next": "check"},
+		"open":   {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] Camp opening line.", "next": "check"},
 		"check":  {"if": "bandits_paid", "else": "check2", "speaker": "Ranger", "portrait": "#4fa05a",
 		           "text": "[PLACEHOLDER] Reaction: the party paid the bandits.", "next": "choose"},
 		"check2": {"if": "room_b_cleared", "else": "choose", "speaker": "Ranger", "portrait": "#4fa05a",
