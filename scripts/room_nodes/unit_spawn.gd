@@ -19,6 +19,8 @@ extends RoomMarker
 ## Flag set when this unit turns hostile; if already set on load, it spawns hostile.
 @export var hostile_flag := ""
 @export var dialogue := ""
+## Only appears while this condition is true, e.g. "quest_watch == 99 and not warlock_met". Empty = always.
+@export var when := ""
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -31,7 +33,7 @@ func _validate_property(property: Dictionary) -> void:
 
 func to_def(room_id: String) -> Dictionary:
 	return {"uid": _uid(room_id), "id": unit_id, "pos": global_position, "faction": faction, "role": role,
-		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue}
+		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue, "when": when}
 
 
 func _build_preview(root: Node3D) -> void:

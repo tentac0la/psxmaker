@@ -1,0 +1,78 @@
+{
+	"start": "meet",
+	"nodes": {
+		"meet": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] A stranger waits by the road after the watchpost falls.",
+			"stage": {
+				"left": "player",
+				"right": "warlock"
+			},
+			"set": {
+				"warlock_met": true
+			},
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] Ask them to join you.",
+					"check": {
+						"skill": "persuasion",
+						"dc": 13
+					},
+					"success": "join",
+					"failure": "fight",
+					"xp": 50
+				},
+				{
+					"text": "[PLACEHOLDER] Order them to join you.",
+					"check": {
+						"skill": "intimidation",
+						"dc": 15
+					},
+					"success": "join",
+					"failure": "fight",
+					"xp": 50
+				},
+				{
+					"text": "[Leave]",
+					"next": "leave"
+				}
+			]
+		},
+		"join": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] Agrees to join.",
+			"stage": {
+				"left": "player",
+				"right": "warlock"
+			},
+			"set": {
+				"warlock_recruited": true
+			},
+			"event": {
+				"type": "recruit",
+				"unit": "warlock"
+			}
+		},
+		"fight": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] Takes offence and attacks.",
+			"stage": {
+				"left": "player",
+				"right": "warlock"
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "warlock",
+				"flag": "warlock_hostile"
+			}
+		},
+		"leave": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] Still here if you change your mind.",
+			"stage": {
+				"left": "player",
+				"right": "warlock"
+			}
+		}
+	}
+}

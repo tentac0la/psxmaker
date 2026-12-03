@@ -9,7 +9,7 @@ signal quest_changed(quest_id: String, stage: int)
 
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
 var playtime := 0.0          # seconds, saved
@@ -17,7 +17,11 @@ var pending_load := ""       # set by the title screen: main loads this slot on 
 
 var flags: Dictionary = {}
 var current_room: String = "room_a"
-var start_spawn := "start"   # new game: SpawnPoint name in the start room (start.json)
+var start_spawn := "start"
+const MAX_COMPANIONS := 3
+var roster: Array = []          # recruited companion ids (start.json "roster" + recruits)
+var active: Array = []          # companions travelling with the player, in order
+var bench: Dictionary = {}      # companion id -> its saved state while it waits at camp   # new game: SpawnPoint name in the start room (start.json)
 var room_state: Dictionary = {}   # room_id -> {"dead": [uid...], "used": [uid...]}
 var party_saved: Array = []       # filled by load_game(): [{id, hp, pos:[x, z]}]
 
@@ -83,6 +87,12 @@ func reset() -> void:
 	gold = int(start.get("gold", 0))
 	shop_stock = {}
 	party_xp = 0
+	active = start.get("companions", []).duplicate()
+	roster = start.get("roster", []).duplicate()
+	for c in active:
+		if c not in roster:
+			roster.append(c)
+	bench = {}
 
 
 # --- Inventory ---------------------------------------------------------------
@@ -222,12 +232,26 @@ func default_player(cls := "fighter") -> Dictionary:
 
 ## Party unit ids: the player first, then the companions from start.json minus the player's class.
 func party_ids() -> Array:
-	var companions: Array = load_json("res://data/start.json").get("companions", ["fighter", "ranger", "wizard", "cleric"])
 	if player_def.is_empty():
-		return companions
-	var cls := str(player_def.get("class", ""))
-	var rest: Array = companions.filter(func(c): return str(units_db.get(c, {}).get("class", c)) != cls)
-	return ["player"] + rest.slice(0, 3)   # a party of four: a class no companion has drops the last companion
+		return active.slice(0, MAX_COMPANIONS + 1)
+	return ["player"] + active.filter(func(c): return available(c)).slice(0, MAX_COMPANIONS)
+
+
+## A recruited companion the player can take along: not the player's own class (they'd be twins).
+func available(id: String) -> bool:
+	return id in roster and (player_def.is_empty() or str(units_db.get(id, {}).get("class", id)) != str(player_def.get("class", "")))
+
+
+## Adds a companion to the roster (dialogue event "recruit"). Joins the party if there's room.
+## Returns "joined", "camp" (waits at camp) or "" (already recruited / unknown).
+func recruit(id: String) -> String:
+	if id in roster or not units_db.has(id):
+		return ""
+	roster.append(id)
+	if party_ids().size() - (0 if player_def.is_empty() else 1) < MAX_COMPANIONS:
+		active.append(id)
+		return "joined"
+	return "camp"
 
 
 func quest_stage(qid: String) -> int:
@@ -321,7 +345,7 @@ func save_game(party: Array, slot := "quick") -> void:
 	for u in party:
 		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
-	var data := {"version": SAVE_VERSION, "player": player_def, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+	var data := {"version": SAVE_VERSION, "player": player_def, "roster": roster, "active": active, "bench": bench, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
 		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
 			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
@@ -344,6 +368,9 @@ func load_game(slot := "quick") -> bool:
 	current_room = d.get("room", "room_a")
 	room_state = d.get("room_state", {})
 	party_saved = d.get("party", [])
+	roster = d.get("roster", [])
+	active = d.get("active", [])
+	bench = d.get("bench", {})
 	inventory = {}
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])
@@ -369,6 +396,15 @@ func migrate(d: Dictionary) -> Dictionary:
 		v = 2
 	if v < 3:
 		v = 3
+	if v < 4:   # v4: recruitable roster; older saves had the fixed start.json companions
+		var start := load_json("res://data/start.json")
+		d["active"] = start.get("companions", []).duplicate()
+		d["roster"] = start.get("roster", []).duplicate()
+		for c in d["active"]:
+			if c not in d["roster"]:
+				d["roster"].append(c)
+		d["bench"] = {}
+		v = 4
 	d["version"] = v
 	return d
 

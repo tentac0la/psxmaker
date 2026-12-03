@@ -10,12 +10,15 @@
 		           "choices": [
 		               {"text": "Wizard", "next": "wizard"},
 		               {"text": "Cleric", "next": "cleric"},
+		               {"text": "[Change the party]", "next": "party"},
 		               {"text": "[Sleep]", "next": "sleep"}
 		           ]},
 		"wizard": {"speaker": "Wizard", "text": "[PLACEHOLDER] Wizard camp talk.",
 		           "set": {"talked_wizard_at_camp": true}, "next": "sleep"},
 		"cleric": {"speaker": "Cleric", "text": "[PLACEHOLDER] Cleric camp talk.",
 		           "set": {"talked_cleric_at_camp": true}, "next": "sleep"},
+		"party":  {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] You look over who's at the fire.",
+		           "event": {"type": "party_select"}},
 		"sleep":  {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] The party sleeps. (Long rest: full HP, timed statuses cleared.)"}
 	}
 }

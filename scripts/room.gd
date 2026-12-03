@@ -99,6 +99,8 @@ func spawn_contents(main) -> void:
 	for d in unit_defs:
 		if GameState.is_dead(room_id, d["uid"]):
 			continue
+		if str(d.get("when", "")) != "" and not Rules.eval(str(d["when"])):
+			continue
 		var u := Unit.new()
 		u.setup(d["id"], GameState.units_db.get(d["id"], {}))
 		u.uid = d["uid"]

@@ -21,6 +21,8 @@ const SIT_RADIUS := 1.7
 var _fire_lights: Array = []
 var _seats: Array = []   # local positions
 var _mood: Dictionary = {}
+var want_party := false   # the camp talk asked for the party screen (event "party_select")
+var _benched: Array = []   # companions waiting at camp, shown sitting around the fire
 var _flames: Array = []
 var _t := 0.0
 var _orbiting := false
@@ -50,14 +52,7 @@ func play(main) -> void:
 	var saved_sun_col: Color = main.sun.light_color
 	if not _load_set():
 		_build_set()
-	var alive_party: Array = main.party
-	for i in alive_party.size():
-		var u: Unit = alive_party[i]
-		var a := TAU * i / alive_party.size() + 0.4
-		var seat: Vector3 = _seats[i] if i < _seats.size() else Vector3(cos(a), 0, sin(a)) * SIT_RADIUS
-		u.global_position = ORIGIN + seat
-		u.act("", ORIGIN)   # face the fire
-		u.set_highlight("")
+	reseat(main)
 	env.ambient_light_energy = float(_mood.get("ambient_energy", 0.15))
 	env.ambient_light_color = _mood.get("ambient_color", saved_ambient_col)
 	env.background_color = _mood.get("background", Color("#05050a"))
@@ -74,6 +69,12 @@ func play(main) -> void:
 	Dialogue.start(DIALOGUE)
 	if Dialogue.active:
 		await Dialogue.finished
+	await get_tree().process_frame   # let the talk's end events arrive
+	if want_party:
+		main.hud.set_cinematic(false)
+		await main.party_menu.open_menu(main)
+		reseat(main)
+		main.hud.set_cinematic(true)
 
 	# long rest
 	for u in main.party:
@@ -83,8 +84,11 @@ func play(main) -> void:
 
 	await main.hud.fade(true, 0.8)
 	_orbiting = false
+	for b in _benched:
+		b.queue_free()
+	_benched.clear()
 	for i in main.party.size():
-		main.party[i].global_position = saved_pos[i]
+		main.party[i].global_position = saved_pos[min(i, saved_pos.size() - 1)] + (Vector3(0.6 * (i - saved_pos.size() + 1), 0, 0) if i >= saved_pos.size() else Vector3.ZERO)
 	env.ambient_light_energy = saved_ambient
 	env.ambient_light_color = saved_ambient_col
 	env.background_color = saved_bg
@@ -101,6 +105,39 @@ func play(main) -> void:
 	main.mode = main.Mode.EXPLORE
 	main._update_highlights()
 	queue_free()
+
+
+## Party on the seats (seat_1, seat_2...), then everyone else on the roster in an outer ring.
+## Called again after the party screen changes who travels.
+func reseat(main) -> void:
+	for b in _benched:
+		b.queue_free()
+	_benched.clear()
+	var people: Array = main.party.duplicate()
+	for id in GameState.roster:
+		if GameState.available(id) and not main.party.any(func(u): return u.unit_id == id):
+			var b := Unit.new()
+			b.setup(id, GameState.units_db.get(id, {}))
+			b.faction = "neutral"
+			add_child(b)
+			_benched.append(b)
+			people.append(b)
+	var outer: int = people.size() - maxi(_seats.size(), main.party.size())
+	for i in people.size():
+		var u: Unit = people[i]
+		var seat: Vector3
+		if i < _seats.size():
+			seat = _seats[i]
+		elif i < main.party.size():
+			var a: float = TAU * i / main.party.size() + 0.4
+			seat = Vector3(cos(a), 0, sin(a)) * SIT_RADIUS
+		else:
+			var k: int = i - maxi(_seats.size(), main.party.size())
+			var a: float = TAU * k / maxi(1, outer) + 0.15
+			seat = Vector3(cos(a), 0, sin(a)) * (SIT_RADIUS + 1.1)
+		u.global_position = ORIGIN + seat
+		u.act("", ORIGIN)   # face the fire
+		u.set_highlight("")
 
 
 func _process(delta: float) -> void:

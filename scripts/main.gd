@@ -24,6 +24,8 @@ var path_preview: PathPreview
 var hud: Hud
 var pause_menu: PauseMenu
 var shop_menu: ShopMenu
+var party_menu: PartyMenu
+var active_camp: CampScene   # set while the long-rest scene runs
 var dev: DevOverlay
 var cutscenes: CutscenePlayer
 var environment: Environment
@@ -66,6 +68,8 @@ func _ready() -> void:
 	shop_menu = ShopMenu.new()
 	shop_menu.main = self
 	add_child(shop_menu)
+	party_menu = PartyMenu.new()
+	add_child(party_menu)
 	game_over = GameOverScreen.new()
 	game_over.main = self
 	add_child(game_over)
@@ -105,6 +109,8 @@ func _ready() -> void:
 			game_over.show_screen()
 		elif "shop" in args:
 			shop_menu.open("traveling_merchant")
+		elif "partymenu" in args:
+			party_menu.open_menu(self)
 		elif "rotate" in args:
 			camera_rig.rotate_step(1)
 			leader().follow_path(nav_path(leader().global_position, Vector3(2, 0, 2)))
@@ -561,7 +567,9 @@ func start_camp() -> bool:
 		return false
 	var camp := CampScene.new()
 	world.add_child(camp)
+	active_camp = camp
 	await camp.play(self)
+	active_camp = null
 	return true
 
 
@@ -684,6 +692,25 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			for k in ev.get("set", {}):
 				GameState.set_flag(k, ev["set"][k])
 			await chapter_card(str(ev.get("title", "")), str(ev.get("text", "")))
+		"recruit":   # {"type": "recruit", "unit": "warlock"}: joins the party, or waits at camp if it's full
+			var rid := str(ev.get("unit", ""))
+			var res := GameState.recruit(rid)
+			var rname := str(GameState.units_db.get(rid, {}).get("name", rid))
+			if res == "joined":
+				set_companions(GameState.active)
+				hud.post("%s joins the party." % rname)
+			elif res == "camp":
+				hud.post("%s will wait at camp. Change the party when you make camp." % rname)
+			if ev.get("remove", true):   # the room's copy of them leaves with you ("remove": false keeps it)
+				for u in room.get_units():
+					if u.unit_id == rid:
+						GameState.mark_dead(room.room_id, u.uid)
+						u.queue_free()
+		"party_select":   # choose who travels; at camp, the camp opens it before the rest
+			if active_camp:
+				active_camp.want_party = true
+			else:
+				await party_menu.open_menu(self)
 		"start_combat":
 			if ev.has("flag"):
 				GameState.set_flag(ev["flag"])
@@ -1205,21 +1232,68 @@ func load_saved_game(slot := "quick") -> void:
 	busy = false
 	for u in party:
 		for saved in GameState.party_saved:
-			if saved["id"] != u.unit_id:
-				continue
-			for eq_slot in saved.get("equipment", {}):
-				u.equipment[eq_slot] = str(saved["equipment"][eq_slot])
-			u.from_save(saved.get("progress", {}))
-			u.statuses = []
-			for st in saved.get("statuses", []):
-				u.statuses.append({"id": str(st["id"]), "rounds": int(st["rounds"])})
-			u.recalc_stats()
-			if int(saved["hp"]) > 0:
-				u.revive(int(saved["hp"]))
-			else:
-				u.take_damage(u.hp)
+			if saved["id"] == u.unit_id:
+				_apply_saved(u, saved)
 	hud.post("Loaded.")
 	await load_room(GameState.current_room, "start", GameState.party_saved)
+
+
+## Restore a party member from a save entry (or from the camp bench).
+func _apply_saved(u: Unit, saved: Dictionary) -> void:
+	for eq_slot in saved.get("equipment", {}):
+		u.equipment[eq_slot] = str(saved["equipment"][eq_slot])
+	u.from_save(saved.get("progress", {}))
+	u.statuses = []
+	for st in saved.get("statuses", []):
+		u.statuses.append({"id": str(st["id"]), "rounds": int(st["rounds"])})
+	u.recalc_stats()
+	if int(saved["hp"]) > 0:
+		u.revive(int(saved["hp"]))
+	else:
+		u.take_damage(u.hp)
+
+
+static func _save_entry(u: Unit) -> Dictionary:
+	return {"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
+		"equipment": u.equipment.duplicate(), "statuses": u.statuses.duplicate(true), "progress": u.to_save()}
+
+
+## Swap the travelling companions (camp party screen, recruits). Members who stay keep their
+## node; those who leave wait on GameState.bench with their HP, gear and progress.
+func set_companions(ids: Array) -> void:
+	var keep := {}
+	for u in party:
+		if u.unit_id == "player" or u.unit_id in ids:
+			keep[u.unit_id] = u
+		else:
+			GameState.bench[u.unit_id] = _save_entry(u)
+			u.queue_free()
+	GameState.active = ids.filter(func(c): return GameState.available(c)).slice(0, GameState.MAX_COMPANIONS) \
+		+ GameState.active.filter(func(c): return c not in ids and not GameState.available(c))
+	var anchor: Vector3 = leader().global_position if leader() and keep.has(leader().unit_id) else \
+		(party[0].global_position if not party.is_empty() else Vector3.ZERO)
+	var new_party: Array = []
+	for id in GameState.party_ids():
+		if keep.has(id):
+			new_party.append(keep[id])
+			continue
+		var u := Unit.new()
+		u.setup(id, GameState.units_db.get(id, {}))
+		u.uid = id
+		u.faction = "party"
+		u.died.connect(_on_unit_died)
+		world.add_child(u)
+		u.global_position = anchor + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1))
+		if GameState.bench.has(id):
+			_apply_saved(u, GameState.bench[id])
+			GameState.bench.erase(id)
+		new_party.append(u)
+	party = new_party
+	GameState.party_ref = party
+	leader_index = 0
+	_ensure_leader_alive()
+	camera_rig.target = leader()
+	_update_highlights()
 
 
 # --- Smoke test (headless: godot --headless -- --smoke) --------------------------------------
@@ -1595,5 +1669,25 @@ func _smoke_phase1() -> void:
 	for mu in mons.values():
 		room._units.remove_child(mu)
 		mu.free()
+	# recruitment and party choice: swap companions (benched state kept), recruit into a full party,
+	# conditional spawn of the room_b warlock
+	var before: Array = GameState.party_ids()
+	var swap_out: Unit = party[1]
+	var out_id: String = swap_out.unit_id
+	swap_out.take_damage(3)
+	var out_hp: int = swap_out.hp
+	var pick: Array = GameState.roster.filter(func(c): return GameState.available(c) and c not in before).slice(0, 3)
+	set_companions(pick)
+	await get_tree().process_frame
+	var swapped_ok: bool = party.size() == 4 and party.slice(1).map(func(u): return u.unit_id) == pick \
+		and GameState.bench.has(out_id) and int(GameState.bench[out_id]["hp"]) == out_hp
+	set_companions(before.filter(func(c): return c != "player"))
+	await get_tree().process_frame
+	var back: Unit = party.filter(func(u): return u.unit_id == out_id)[0] if party.any(func(u): return u.unit_id == out_id) else null
+	var hidden_before: bool = not Rules.eval("quest_watch == 99") or GameState.get_flag("quest_watch") == 99
+	var rec: String = GameState.recruit("warlock") if not "warlock" in GameState.roster else "camp"
+	ok.call("recruitment", swapped_ok and back != null and back.hp == out_hp and GameState.party_ids() == before and rec == "camp" \
+		and "warlock" in GameState.roster and hidden_before,
+		"swap %s -> %s, %s hp %d, recruit=%s" % [before, pick, out_id, out_hp, rec])
 	pause_menu.close()
 

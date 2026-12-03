@@ -1252,5 +1252,194 @@
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Giant Bat), CR 0.25"
+	},
+	"barbarian": {
+		"name": "Barbarian",
+		"ac": 10,
+		"speed": 9,
+		"color": "#b04a2a",
+		"stats": {
+			"str": 15,
+			"dex": 13,
+			"con": 14,
+			"int": 8,
+			"wis": 12,
+			"cha": 10
+		},
+		"class": "barbarian",
+		"level": 1,
+		"equipment": {
+			"weapon": "rusty_sword"
+		},
+		"skills": [
+			"athletics",
+			"intimidation"
+		]
+	},
+	"bard": {
+		"name": "Bard",
+		"ac": 10,
+		"speed": 9,
+		"color": "#c95ab0",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		},
+		"class": "bard",
+		"level": 1,
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"performance",
+			"persuasion"
+		]
+	},
+	"druid": {
+		"name": "Druid",
+		"ac": 10,
+		"speed": 9,
+		"color": "#5a8a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 12,
+			"wis": 15,
+			"cha": 10
+		},
+		"class": "druid",
+		"level": 1,
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"nature",
+			"medicine"
+		],
+		"choices": [
+			"order_magician"
+		]
+	},
+	"monk": {
+		"name": "Monk",
+		"ac": 10,
+		"speed": 9,
+		"color": "#d0a040",
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 13,
+			"int": 8,
+			"wis": 14,
+			"cha": 12
+		},
+		"class": "monk",
+		"level": 1,
+		"equipment": {},
+		"skills": [
+			"acrobatics",
+			"stealth"
+		]
+	},
+	"paladin": {
+		"name": "Paladin",
+		"ac": 10,
+		"speed": 9,
+		"color": "#d0d0e0",
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 8,
+			"wis": 12,
+			"cha": 14
+		},
+		"class": "paladin",
+		"level": 1,
+		"equipment": {
+			"weapon": "rusty_sword",
+			"armor": "chain_shirt"
+		},
+		"skills": [
+			"athletics",
+			"persuasion"
+		]
+	},
+	"rogue": {
+		"name": "Rogue",
+		"ac": 10,
+		"speed": 9,
+		"color": "#4a4a5a",
+		"stats": {
+			"str": 8,
+			"dex": 15,
+			"con": 14,
+			"int": 13,
+			"wis": 12,
+			"cha": 10
+		},
+		"class": "rogue",
+		"level": 1,
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"stealth",
+			"sleight_of_hand"
+		]
+	},
+	"sorcerer": {
+		"name": "Sorcerer",
+		"ac": 10,
+		"speed": 9,
+		"color": "#c93a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		},
+		"class": "sorcerer",
+		"level": 1,
+		"equipment": {
+			"weapon": "fire_wand"
+		},
+		"skills": [
+			"arcana",
+			"persuasion"
+		]
+	},
+	"warlock": {
+		"name": "Warlock",
+		"ac": 10,
+		"speed": 9,
+		"color": "#6a2a8a",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 12,
+			"wis": 10,
+			"cha": 15
+		},
+		"class": "warlock",
+		"level": 1,
+		"equipment": {
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"arcana",
+			"deception"
+		],
+		"choices": [
+			"inv_agonizing"
+		]
 	}
 }

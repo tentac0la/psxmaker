@@ -2126,5 +2126,461 @@
 				"first": 0
 			}
 		}
+	},
+	"barbarian": {
+		"texture": "res://art/sprites/barbarian.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"bard": {
+		"texture": "res://art/sprites/bard.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"druid": {
+		"texture": "res://art/sprites/druid.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"monk": {
+		"texture": "res://art/sprites/monk.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"paladin": {
+		"texture": "res://art/sprites/paladin.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"rogue": {
+		"texture": "res://art/sprites/rogue.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"sorcerer": {
+		"texture": "res://art/sprites/sorcerer.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"warlock": {
+		"texture": "res://art/sprites/warlock.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
 	}
 }

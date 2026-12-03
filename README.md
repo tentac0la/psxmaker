@@ -371,3 +371,14 @@ Faces come from the same place as dialogue portraits: `art/portraits/<unit id>/n
 drawn one (the creator character's id is `player`), otherwise a close-up of the character's sprite.
 In dialogue, leave a line's portrait blank and the speaker's name finds it (the player's chosen name
 finds `player`).
+
+## Companions and recruitment
+`data/start.json`: `companions` travel with the player at the start (up to 3); `roster` are already
+recruited and wait at camp. Every class has a companion in `units.json` (sprite = its id). At camp,
+"[Change the party]" opens the party screen; whoever stays behind keeps their HP, gear and progress
+(saved as `bench`). The player's own class is never offered (no twins).
+Recruit in dialogue with `"event": {"type": "recruit", "unit": "warlock"}`: they join if there's room,
+otherwise they wait at camp; the room's copy of them leaves (add `"remove": false` to keep it).
+Any placed unit can have a `when` condition (Inspector) so it only appears once the story allows:
+the warlock in room_b has `when = quest_watch == 99` and talks via `data/dialogue/warlock.json`
+(Persuasion DC 13 or Intimidation DC 15: success recruits, failure starts a fight).

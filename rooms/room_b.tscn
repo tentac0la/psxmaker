@@ -307,3 +307,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -5.2)
 script = ExtResource("8_1m01h")
 kind = "chest"
 contents = "elixir_of_haste:1, gold:60, watch_key:1"
+
+[node name="Warlock" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 4.2)
+script = ExtResource("6_kh8tj")
+unit_id = "warlock"
+faction = "neutral"
+role = "ranged"
+group = "warlock"
+hostile_flag = "warlock_hostile"
+dialogue = "warlock"
+when = "quest_watch == 99"

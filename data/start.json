@@ -1,5 +1,5 @@
 {
-	"_doc": "New-game state: shared party inventory (item id -> quantity), gold, and the companions. The creator's character replaces the companion of the same class. room/spawn: where a new game begins (a room id from rooms/ and a SpawnPoint name). flags: story flags set at the start (chapter state, \"chapter\": 1).",
+	"_doc": "New-game state: shared party inventory (item id -> quantity), gold, and the companions. The creator's character replaces the companion of the same class. room/spawn: where a new game begins (a room id from rooms/ and a SpawnPoint name). flags: story flags set at the start (chapter state, \"chapter\": 1). companions: who travels at the start (up to 3 besides the player). roster: who else is already recruited and waiting at camp (choose the party there). Recruit more in dialogue with {\"type\": \"recruit\", \"unit\": \"warlock\"}.",
 	"room": "room_a",
 	"spawn": "start",
 	"flags": {
@@ -19,5 +19,18 @@
 		"ranger",
 		"wizard",
 		"cleric"
+	],
+	"roster": [
+		"fighter",
+		"ranger",
+		"wizard",
+		"cleric",
+		"barbarian",
+		"bard",
+		"druid",
+		"monk",
+		"paladin",
+		"rogue",
+		"sorcerer"
 	]
 }

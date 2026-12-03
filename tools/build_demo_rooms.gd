@@ -152,6 +152,11 @@ func _room_b() -> void:
 	exc.to_spawn = "from_b"
 	_marker("ExitToC", exc, Vector3(3, 0, 8.0))
 
+	var wl := _unit("Warlock", "warlock", Vector3(0.5, 0, 4.2), "neutral", "ranged")   # recruitable after the watchpost
+	wl.dialogue = "warlock"
+	wl.group = "warlock"
+	wl.hostile_flag = "warlock_hostile"
+	wl.when = "quest_watch == 99"
 	var lt := _unit("Lieutenant", "bandit_lieutenant", Vector3(4.5, 0, 0), "neutral", "trickster")
 	lt.dialogue = "lieutenant"
 	var a1 := _unit("Archer1", "bandit_archer", Vector3(6.8, 0, -3), "neutral", "ranged")

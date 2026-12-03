@@ -678,5 +678,182 @@
 			"path": "hat/cloth/hood/adult",
 			"tint": "#1a1a2a"
 		}
+	],
+	"barbarian": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a3a20"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#7a4a2a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#c04020"
+		}
+	],
+	"bard": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a2a4a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#c95ab0"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#e0c060"
+		}
+	],
+	"druid": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a3a20"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#5a8a3a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#3a5a2a"
+		}
+	],
+	"monk": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#d0a040"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#e0b850"
+		},
+		{
+			"path": "head/heads/human/male"
+		}
+	],
+	"paladin": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#4a4a6a"
+		},
+		{
+			"path": "torso/armour/plate/male",
+			"tint": "#e8e8f0"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#e0d0a0"
+		}
+	],
+	"rogue": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#2a2a30"
+		},
+		{
+			"path": "torso/armour/leather/male",
+			"tint": "#3a3a44"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#2a2a34"
+		}
+	],
+	"sorcerer": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#3a1a1a"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#c93a3a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hair/plain/adult",
+			"tint": "#f0f0f0"
+		}
+	],
+	"warlock": [
+		{
+			"path": "body/bodies/male"
+		},
+		{
+			"path": "feet/shoes/basic/male"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#1a1020"
+		},
+		{
+			"path": "torso/clothes/longsleeve/longsleeve/male",
+			"tint": "#5a1a7a"
+		},
+		{
+			"path": "head/heads/human/male"
+		},
+		{
+			"path": "hat/cloth/hood/adult",
+			"tint": "#2a0a3a"
+		}
 	]
 }

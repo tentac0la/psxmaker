@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select"]
 const SLOTS := ["weapon", "armor", "accessory", "consumable", "key"]
 
 
@@ -184,6 +184,8 @@ static func validate() -> Array:
 					p.append("dialogue %s/%s: goes to missing node '%s'" % [f, n, t])
 			if node.has("event") and str(node["event"].get("type", "")) not in DIALOGUE_EVENTS:
 				p.append("dialogue %s/%s: unknown event type '%s'" % [f, n, node["event"].get("type", "")])
+			if node.has("event") and str(node["event"].get("type", "")) == "recruit" and not GameState.units_db.has(str(node["event"].get("unit", ""))):
+				p.append("dialogue %s/%s: recruit unit '%s' not in units.json" % [f, n, node["event"].get("unit", "")])
 			for k in node.get("give", {}):
 				need_item.call(k, "dialogue %s/%s give" % [f, n])
 	# clashes
@@ -263,6 +265,9 @@ static func validate() -> Array:
 				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
 	# start room + travel events + portraits
 	var start: Dictionary = GameState.load_json("res://data/start.json")
+	for cid in start.get("companions", []) + start.get("roster", []):
+		if not GameState.units_db.has(str(cid)):
+			p.append("start.json: companion '%s' not in units.json" % cid)
 	if not FileAccess.file_exists("res://rooms/%s.tscn" % start.get("room", "room_a")):
 		p.append("start.json: room '%s' has no rooms/%s.tscn" % [start.get("room", ""), start.get("room", "")])
 	var pids := Portraits.known_ids()
