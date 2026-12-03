@@ -6,7 +6,6 @@
 *.wav binary
 *.ogg binary
 *.glb binary
-*.png !text !filter !merge !diff
 
 # Git LFS is not used yet (all art is small). When large audio or models arrive,
 # add LFS rules here, e.g.:  *.ogg filter=lfs diff=lfs merge=lfs -text
