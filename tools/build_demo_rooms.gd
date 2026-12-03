@@ -1,6 +1,6 @@
 extends Node
-## One-off: generates rooms/room_a.tscn and rooms/room_b.tscn (the demo rooms) as
-## editable scenes. Run: godot --headless --path . res://tools/build_demo_rooms.tscn
+## One-off: generates rooms/room_a/b/c.tscn (the demo rooms), and rooms/camp.tscn if it doesn't exist yet, as
+## editable scenes. Add "-- camp" to rebuild only the camp (overwriting it). Run: godot --headless --path . res://tools/build_demo_rooms.tscn
 ## You don't need this for new rooms; use the PSX Room dock in the editor.
 
 var room_root: Room
@@ -8,12 +8,20 @@ var geo: NavigationRegion3D
 
 
 func _ready() -> void:
+	if "camp" in OS.get_cmdline_user_args():   # -- camp: only (re)build rooms/camp.tscn
+		_camp()
+		await _save("camp")
+		get_tree().quit()
+		return
 	_room_a()
 	await _save("room_a")
 	_room_b()
 	await _save("room_b")
 	_room_c()
 	await _save("room_c")
+	if not FileAccess.file_exists("res://rooms/camp.tscn"):   # never overwrites your edited camp
+		_camp()
+		await _save("camp")
 	get_tree().quit()
 
 
@@ -234,3 +242,56 @@ func _room_c() -> void:
 	for u in [s1, s2]:
 		u.group = "watch"
 
+
+
+## The long-rest set (scripts/camp_scene.gd). The fire sits at the origin; seat_1..seat_6
+## spawn points are where the party sits; lights named Fire* flicker.
+func _camp() -> void:
+	_begin("camp")
+	room_root.music = "camp"
+	room_root.ambient_color = Color("#404a70")
+	room_root.ambient_energy = 0.15
+	room_root.sun_energy = 0.05
+	room_root.background = Color("#05050a")
+	_block("Ground", Vector3(0, -0.25, 0), Vector3(14, 0.5, 14), "floor")
+	var grass: Texture2D = load("res://art/textures/lpc_terrain_grass/010.png")
+	if grass:
+		(geo.get_node("Ground") as PSXBlock).texture = grass
+	_prop("Campfire", "survival_campfire_pit", Vector3.ZERO)
+	_prop("Tent", "survival_tent_canvas", Vector3(-3.8, 0, -2.6), 30)
+	_prop("Tent2", "survival_tent", Vector3(3.6, 0, -3.2), -25)
+	for i in 4:
+		var a := TAU * i / 4.0 + 0.4 + PI / 4.0
+		_prop("Bedroll%d" % (i + 1), "survival_bedroll", Vector3(cos(a), 0, sin(a)) * 3.2, rad_to_deg(-a) + 90)
+	_prop("Log", "survival_tree_log", Vector3(cos(2.0), 0, sin(2.0)) * 3.8, 25)
+	_prop("Wood", "survival_resource_wood", Vector3(cos(0.4), 0, sin(0.4)) * 3.6)
+	_prop("Barrel", "survival_barrel", Vector3(-2.2, 0, 2.6))
+	_prop("Box", "survival_box", Vector3(-1.7, 0, -1.9), 20)
+	for i in 7:
+		var a := TAU * i / 7.0 + 0.2
+		_prop("Tree%d" % (i + 1), "survival_tree", Vector3(cos(a), 0, sin(a)) * 6.0, i * 47)
+	_prop("Rock", "survival_rock_a", Vector3(4.5, 0, 2.5))
+	var light := OmniLight3D.new()
+	light.name = "FireLight"
+	light.light_color = Color("#ff9a4a")
+	light.omni_range = 7.0
+	light.light_energy = 2.2
+	light.position = Vector3(0, 0.8, 0)
+	_add(room_root, light)
+	for i in 6:
+		var a := TAU * i / 6.0 + 0.4
+		var sp := SpawnPoint.new()
+		sp.spawn_name = "seat_%d" % (i + 1)
+		_marker("Seat%d" % (i + 1), sp, Vector3(cos(a), 0, sin(a)) * 1.7)
+	var st := SpawnPoint.new()
+	st.spawn_name = "start"
+	_marker("Start", st, Vector3(0, 0, 4))
+
+
+func _prop(n: String, id: String, pos: Vector3, yaw := 0.0) -> void:
+	var p := PSXProp.new()
+	p.name = n
+	p.prop = id
+	p.position = pos
+	p.rotation_degrees.y = yaw
+	_add(geo, p)

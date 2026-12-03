@@ -4,17 +4,23 @@ extends Node3D
 ## close camera with a slow orbit, plays data/dialogue/camp.json, then rests
 ## (full HP, downed members revived, timed statuses cleared) and returns.
 ##
-## The set is built far from the current room so nothing has to be unloaded.
-## To customize: edit _build_set(), the CAMERA_* constants, or point DIALOGUE at
-## another file. A flag-conditional dialogue can vary camp talk by story progress.
+## The set is rooms/camp.tscn: an ordinary room, edited in the editor like any other
+## (PSX Room panel: props, paint). The camera circles the scene's origin (put the fire there);
+## spawn points named seat_1, seat_2... are where the party sits; OmniLights whose name
+## starts with "Fire" flicker; the room's music/ambient/sun/background set the mood.
+## It's placed far from the current room, so nothing has to be unloaded.
+## Without rooms/camp.tscn a plain built-in set is used.
 
 const ORIGIN := Vector3(500, 0, 500)
+const SET_SCENE := "res://rooms/camp.tscn"
 const DIALOGUE := "camp"
 const CAMERA_ZOOM := 6.5
 const ORBIT_DEG_PER_SEC := 6.0
 const SIT_RADIUS := 1.7
 
-var _fire_light: OmniLight3D
+var _fire_lights: Array = []
+var _seats: Array = []   # local positions
+var _mood: Dictionary = {}
 var _flames: Array = []
 var _t := 0.0
 var _orbiting := false
@@ -40,17 +46,23 @@ func play(main) -> void:
 	var saved_bg := env.background_color
 	var saved_sun: float = main.sun.light_energy
 
-	_build_set()
+	var saved_ambient_col := env.ambient_light_color
+	var saved_sun_col: Color = main.sun.light_color
+	if not _load_set():
+		_build_set()
 	var alive_party: Array = main.party
 	for i in alive_party.size():
 		var u: Unit = alive_party[i]
 		var a := TAU * i / alive_party.size() + 0.4
-		u.global_position = ORIGIN + Vector3(cos(a), 0, sin(a)) * SIT_RADIUS
+		var seat: Vector3 = _seats[i] if i < _seats.size() else Vector3(cos(a), 0, sin(a)) * SIT_RADIUS
+		u.global_position = ORIGIN + seat
 		u.act("", ORIGIN)   # face the fire
 		u.set_highlight("")
-	env.ambient_light_energy = 0.15
-	env.background_color = Color("#05050a")
-	main.sun.light_energy = 0.05
+	env.ambient_light_energy = float(_mood.get("ambient_energy", 0.15))
+	env.ambient_light_color = _mood.get("ambient_color", saved_ambient_col)
+	env.background_color = _mood.get("background", Color("#05050a"))
+	main.sun.light_energy = float(_mood.get("sun_energy", 0.05))
+	main.sun.light_color = _mood.get("sun_color", saved_sun_col)
 	_rig.target = self
 	_rig.global_position = ORIGIN
 	_rig.camera.size = CAMERA_ZOOM
@@ -58,7 +70,7 @@ func play(main) -> void:
 	_orbiting = true
 	await main.hud.fade(false, 0.8)
 
-	Audio.music("camp")
+	Audio.music(str(_mood.get("music", "camp")) if str(_mood.get("music", "")) != "" else "camp")
 	Dialogue.start(DIALOGUE)
 	if Dialogue.active:
 		await Dialogue.finished
@@ -74,8 +86,10 @@ func play(main) -> void:
 	for i in main.party.size():
 		main.party[i].global_position = saved_pos[i]
 	env.ambient_light_energy = saved_ambient
+	env.ambient_light_color = saved_ambient_col
 	env.background_color = saved_bg
 	main.sun.light_energy = saved_sun
+	main.sun.light_color = saved_sun_col
 	Audio.music(main.room.music if main.room.music != "" else "explore")
 	_rig.target = saved_target
 	_rig.snap_to_target()
@@ -91,13 +105,38 @@ func play(main) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _fire_light:
-		_fire_light.light_energy = 2.2 + 0.5 * sin(_t * 11.0) + 0.3 * sin(_t * 23.0)
+	for i in _fire_lights.size():
+		var fl: OmniLight3D = _fire_lights[i]
+		fl.light_energy = float(fl.get_meta("base", 2.2)) * (1.0 + 0.23 * sin(_t * 11.0 + i) + 0.14 * sin(_t * 23.0 + i))
 	for i in _flames.size():
 		var f: Node3D = _flames[i]
 		f.scale.y = 1.0 + 0.25 * sin(_t * (9.0 + i * 3.0))
 	if _orbiting and _rig:
 		_rig.orbit(ORBIT_DEG_PER_SEC * delta)
+
+
+## rooms/camp.tscn as scenery only (no units, exits or navmesh needed). False if missing.
+func _load_set() -> bool:
+	if not ResourceLoader.exists(SET_SCENE):
+		return false
+	var set_room: Node3D = (load(SET_SCENE) as PackedScene).instantiate()
+	global_position = ORIGIN
+	add_child(set_room)
+	var seats := {}
+	for n in set_room.find_children("*", "", true, false):
+		if n is SpawnPoint and str(n.spawn_name).begins_with("seat"):
+			seats[str(n.spawn_name)] = n.position
+		elif n is OmniLight3D and n.name.begins_with("Fire"):
+			n.set_meta("base", n.light_energy)
+			_fire_lights.append(n)
+		if n is RoomMarker:
+			n.visible = false
+	var names: Array = seats.keys()
+	names.sort_custom(func(a, b): return a.naturalnocasecmp_to(b) < 0)
+	_seats = names.map(func(k): return seats[k])
+	for k in ["music", "ambient_color", "ambient_energy", "sun_energy", "sun_color", "background"]:
+		_mood[k] = set_room.get(k)
+	return true
 
 
 func _build_set() -> void:
@@ -132,11 +171,12 @@ func _build_set() -> void:
 		q.position.y = 0.35 - i * 0.03
 		add_child(q)
 		_flames.append(q)
-	_fire_light = OmniLight3D.new()
-	_fire_light.light_color = Color("#ff9a4a")
-	_fire_light.omni_range = 7.0
-	_fire_light.position.y = 0.8
-	add_child(_fire_light)
+	var fire_light := OmniLight3D.new()
+	fire_light.light_color = Color("#ff9a4a")
+	fire_light.omni_range = 7.0
+	fire_light.position.y = 0.8
+	add_child(fire_light)
+	_fire_lights.append(fire_light)
 	# bedrolls + a tent for silhouette
 	for i in 4:
 		var a := TAU * i / 4.0 + 0.4 + PI / 4.0

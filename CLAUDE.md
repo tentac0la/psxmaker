@@ -5,7 +5,7 @@ PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDSc
 ## Ground rules
 - **Data first.** Content lives in `data/*.json` and `rooms/*.tscn`. Prefer a JSON field over new code.
 - **Optional rules are modules** in `scripts/modules/<id>/module.gd` (extend `RuleModule`), switched on in `data/rules.json`. Hook events are documented at the top of `autoload/rules.gd`.
-- **Never hand-edit `rooms/*.tscn` for layout**; rooms are built in the editor (PSX Room dock). `tools/build_demo_rooms.tscn` regenerates the three demo rooms and overwrites them.
+- **Never hand-edit `rooms/*.tscn` for layout**; rooms are built in the editor (PSX Room dock). `tools/build_demo_rooms.tscn` regenerates the three demo rooms and overwrites them (rooms/camp.tscn only if missing; `-- camp` rebuilds just the camp). The long-rest set is rooms/camp.tscn (scripts/camp_scene.gd: seat_N spawns, Fire* lights).
 - GDScript: write explicit types when a value comes from a Dictionary or untyped var (`var x: int = d["x"]`); `:=` on Variant is a parse error here.
 - New persistent state must be added to `GameState.save_game`/`load_game` (or `Unit.to_save`/`from_save`) with a default, and to `GameState.migrate` if the format changes (`SAVE_VERSION`).
 - New cross-file references need a check in `scripts/data_validator.gd`.

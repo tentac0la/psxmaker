@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_y52po"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_whqn4"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_grass/010.png" id="3_f5625"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_fuifd"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="5_41g0b"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="6_cvdgs"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_lmxmg"]
+vertices = PackedVector3Array(-6.5, 0.5, -3.5, -5.75, 0.5, -3.5, -5.5, 0.5, -4.5, -6.5, 0.5, -6.5, -4.5, 0.5, -4.5, -4.5, 0.5, -6.5, -5.5, 0.5, -2.75, -6.5, 0.5, 0.75, -5.25, 0.5, 0.5, -3.75, 0.5, -4, -1.25, 0.5, -5.5, -1, 0.5, -6.5, -6.5, 0.5, 6.5, -3, 0.5, 6.5, -3.5, 0.5, 5.5, 5, 0.5, 0.5, 4, 0.75, -3, 0.5, 0.5, -5, -1.5, 0.5, 4.75, 3.25, 0.5, 4.25, -4, 0.75, -2.75, -4.75, 0.5, 1, -0.75, 0.5, -5, 1.75, 0.5, 4.75, -1.5, 0.5, 6, 2, 0.5, 6.25, -2.25, 0.5, 6.5, 6.5, 0.5, -6.5, 0.75, 0.5, -6.5, 3.75, 0.5, -4.5, 5.25, 0.5, -4.75, 3.75, 0.5, 5.75, 3.25, 0.5, 6.25, 6.5, 0.5, 6.5, 5.5, 0.5, -3.25, 6.5, 0.5, 0.25, 5, 0.5, 1.75, 6.5, 0.5, 2, -5.25, 0.5, 2.5, -3.25, 0.5, 4.5, -6.5, 0.5, 2.25)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 3), PackedInt32Array(1, 6, 0), PackedInt32Array(0, 6, 8), PackedInt32Array(0, 8, 7), PackedInt32Array(4, 5, 9), PackedInt32Array(9, 5, 10), PackedInt32Array(10, 5, 11), PackedInt32Array(14, 13, 12), PackedInt32Array(17, 16, 15), PackedInt32Array(19, 18, 15), PackedInt32Array(15, 18, 21), PackedInt32Array(15, 21, 20), PackedInt32Array(15, 20, 17), PackedInt32Array(9, 10, 22), PackedInt32Array(24, 18, 23), PackedInt32Array(23, 25, 24), PackedInt32Array(24, 25, 26), PackedInt32Array(30, 29, 27), PackedInt32Array(27, 29, 28), PackedInt32Array(28, 29, 17), PackedInt32Array(33, 32, 31), PackedInt32Array(17, 29, 16), PackedInt32Array(30, 27, 34), PackedInt32Array(34, 27, 35), PackedInt32Array(36, 19, 15), PackedInt32Array(31, 19, 33), PackedInt32Array(33, 19, 36), PackedInt32Array(33, 36, 37), PackedInt32Array(8, 6, 21), PackedInt32Array(21, 6, 20), PackedInt32Array(38, 21, 39), PackedInt32Array(39, 21, 18), PackedInt32Array(16, 34, 15), PackedInt32Array(15, 34, 35), PackedInt32Array(19, 23, 18), PackedInt32Array(39, 14, 38), PackedInt32Array(38, 14, 40), PackedInt32Array(40, 14, 12), PackedInt32Array(32, 33, 25), PackedInt32Array(25, 33, 26), PackedInt32Array(9, 22, 20), PackedInt32Array(20, 22, 17)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v2pg"]
+render_priority = 0
+shader = ExtResource("2_whqn4")
+shader_parameter/albedo_tex = ExtResource("3_f5625")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[node name="camp" type="Node3D" unique_id=1907043652]
+script = ExtResource("1_y52po")
+music = "camp"
+ambient_color = Color(0.2509804, 0.2901961, 0.4392157, 1)
+ambient_energy = 0.15
+sun_energy = 0.05
+background = Color(0.019607844, 0.019607844, 0.039215688, 1)
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=710131357]
+navigation_mesh = SubResource("NavigationMesh_lmxmg")
+
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=225314767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(14, 0.5, 14)
+material = SubResource("ShaderMaterial_7v2pg")
+script = ExtResource("4_fuifd")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_f5625")
+
+[node name="Campfire" type="Node3D" parent="Geometry" unique_id=29835468]
+script = ExtResource("5_41g0b")
+prop = "survival_campfire_pit"
+
+[node name="Tent" type="Node3D" parent="Geometry" unique_id=1829655455]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -3.8, 0, -2.6)
+script = ExtResource("5_41g0b")
+prop = "survival_tent_canvas"
+
+[node name="Tent2" type="Node3D" parent="Geometry" unique_id=1694116970]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 3.6, 0, -3.2)
+script = ExtResource("5_41g0b")
+prop = "survival_tent"
+
+[node name="Bedroll1" type="Node3D" parent="Geometry" unique_id=1821716564]
+transform = Transform3D(0.92664886, 0, 0.3759281, 0, 1, 0, -0.3759281, 0, 0.92664886, 1.20297, 0, 2.9652762)
+script = ExtResource("5_41g0b")
+prop = "survival_bedroll"
+
+[node name="Bedroll2" type="Node3D" parent="Geometry" unique_id=1273162048]
+transform = Transform3D(0.3759282, 0, -0.9266488, 0, 1, 0, 0.9266488, 0, 0.3759282, -2.9652762, 0, 1.20297)
+script = ExtResource("5_41g0b")
+prop = "survival_bedroll"
+
+[node name="Bedroll3" type="Node3D" parent="Geometry" unique_id=243328229]
+transform = Transform3D(-0.9266488, 0, -0.37592825, 0, 1, 0, 0.37592825, 0, -0.9266488, -1.20297, 0, -2.9652762)
+script = ExtResource("5_41g0b")
+prop = "survival_bedroll"
+
+[node name="Bedroll4" type="Node3D" parent="Geometry" unique_id=1492045418]
+transform = Transform3D(-0.3759283, 0, 0.92664874, 0, 1, 0, -0.92664874, 0, -0.3759283, 2.9652762, 0, -1.20297)
+script = ExtResource("5_41g0b")
+prop = "survival_bedroll"
+
+[node name="Log" type="Node3D" parent="Geometry" unique_id=257813620]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -1.581358, 0, 3.4553301)
+script = ExtResource("5_41g0b")
+prop = "survival_tree_log"
+
+[node name="Wood" type="Node3D" parent="Geometry" unique_id=2042316626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3158195, 0, 1.401906)
+script = ExtResource("5_41g0b")
+prop = "survival_resource_wood"
+
+[node name="Barrel" type="Node3D" parent="Geometry" unique_id=149361481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 2.6)
+script = ExtResource("5_41g0b")
+prop = "survival_barrel"
+
+[node name="Box" type="Node3D" parent="Geometry" unique_id=906877164]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -1.7, 0, -1.9)
+script = ExtResource("5_41g0b")
+prop = "survival_box"
+
+[node name="Tree1" type="Node3D" parent="Geometry" unique_id=1104445618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8803997, 0, 1.192016)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree2" type="Node3D" parent="Geometry" unique_id=1810277393]
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, 2.7344134, 0, 5.340691)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree3" type="Node3D" parent="Geometry" unique_id=548681301]
+transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, -2.4706416, 0, 5.467717)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree4" type="Node3D" parent="Geometry" unique_id=426516826]
+transform = Transform3D(-0.77714586, 0, 0.6293205, 0, 1, 0, -0.6293205, 0, -0.77714586, -5.8152533, 0, 1.4774404)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree5" type="Node3D" parent="Geometry" unique_id=1968591041]
+transform = Transform3D(-0.99026805, 0, -0.13917312, 0, 1, 0, 0.13917312, 0, -0.99026805, -4.7808604, 0, -3.6253788)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree6" type="Node3D" parent="Geometry" unique_id=747643583]
+transform = Transform3D(-0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.57357633, -0.14638233, 0, -5.998214)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Tree7" type="Node3D" parent="Geometry" unique_id=2091611670]
+transform = Transform3D(0.20791148, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791148, 4.598325, 0, -3.854272)
+script = ExtResource("5_41g0b")
+prop = "survival_tree"
+
+[node name="Rock" type="Node3D" parent="Geometry" unique_id=1112775593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 2.5)
+script = ExtResource("5_41g0b")
+prop = "survival_rock_a"
+
+[node name="FireLight" type="OmniLight3D" parent="." unique_id=1367553907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(1, 0.6039216, 0.2901961, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="Seat1" type="Marker3D" parent="." unique_id=89435766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5658038, 0, 0.6620112)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_1"
+
+[node name="Seat2" type="Marker3D" parent="." unique_id=867137790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20958334, 0, 1.6870314)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_2"
+
+[node name="Seat3" type="Marker3D" parent="." unique_id=1292848715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3562205, 0, 1.0250202)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_3"
+
+[node name="Seat4" type="Marker3D" parent="." unique_id=1530893141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5658038, 0, -0.6620112)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_4"
+
+[node name="Seat5" type="Marker3D" parent="." unique_id=2126508481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20958334, 0, -1.6870314)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_5"
+
+[node name="Seat6" type="Marker3D" parent="." unique_id=1368668604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3562205, 0, -1.0250202)
+script = ExtResource("6_cvdgs")
+spawn_name = "seat_6"
+
+[node name="Start" type="Marker3D" parent="." unique_id=1365167307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+script = ExtResource("6_cvdgs")

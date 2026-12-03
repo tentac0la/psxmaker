@@ -356,3 +356,10 @@ key). Fields: `passives` (always-on statuses such as pack_tactics, regen_10, mul
 (spell -> uses per day, 0 = at will), `scale` (sprite height), `role` (default AI role), `srd`
 (source, CR, and any traits not simulated). Their attacks are `<monster>_<attack>` abilities with
 the stat block's `attack_bonus` or save `dc`.
+
+## Camp
+The long-rest scene uses `rooms/camp.tscn`, a normal room: open it and decorate it with the PSX Room
+panel (Props, Paint) like any other. The camera circles the scene's origin, so keep the fire there.
+Spawn points named `seat_1`, `seat_2`... are where the party sits (in that order); omni lights whose
+name starts with `Fire` flicker; the room's music, ambient, sun and background settings set the mood.
+The talk is `data/dialogue/camp.json`. Delete the file to fall back to the plain built-in set.
