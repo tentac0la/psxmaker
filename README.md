@@ -266,6 +266,7 @@ and forward `Dialogic.signal_event` to `event_triggered`. Point Dialogic's varia
 ## Character creator
 New game opens `scenes/character_creator.tscn`, where you set the name, body type, class, 27-point buy, 2 extra skills and look. The look is built from stacked LPC layers tinted on the GPU (`shaders/layered_sprite*.gdshader`). The player is unit id `"player"` and takes the place of the companion who shares their class. The player is saved in the save file (save v3).
 - Add looks in `data/appearance.json`, then run `python3 tools/lpc_layers.py --lpc <lpc checkout>` to export `art/layers/`. The validator flags any missing sheet.
+- Species (15, in `data/appearance.json` under `species`) set the head, ears, horns, tail, skin swatches, sprite height, speed and resistances. Trait text is `[PLACEHOLDER]` for you to write.
 - To refer to the protagonist in data, use `"player"`, e.g. a clash `"a"` or a dialogue check `"who"`.
 - Downed party members outside combat: control passes to the next standing member. Click the downed member to walk over and help them up at 1 HP.
 

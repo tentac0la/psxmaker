@@ -18,6 +18,8 @@ Every pack needs import/<pack>/pack.json with who made it and under what license
       "tile_size": 32, "icon_size": 32,        // grid sizes (default 32)
       "names": {"weapons.png": ["sword", "axe", "bow"]},   // icon / tile names in grid order
       "sfx": {"impact_03.ogg": "hit"},         // register a sound under an existing id (replaces the synth)
+      "music": {"battle_loop.ogg": "combat"},  // same for music ids (explore, combat, camp, victory)
+      "psx_audio": true,                       // sfx -> 22 kHz mono (smaller, crunchier)
       "psx_colors": true                       // reduce tile textures to 15-bit colour
     }
 If pack.json is missing, a template is written (pre-filled from any CREDITS/LICENSE file found)
@@ -40,7 +42,7 @@ except ImportError:
     sys.exit("needs Pillow: pip install pillow")
 
 FRAME = 64
-AUDIO = (".ogg", ".wav", ".mp3")
+AUDIO = (".ogg", ".wav", ".mp3", ".flac")
 CREDIT_FILES = ("credits", "license", "licence", "readme", "attribution", "copying")
 MUSIC_SECONDS = 15.0
 # Universal LPC sheet rows (13 x 64 px wide): name -> (first row, rows, frames)
@@ -266,8 +268,20 @@ class Importer:
 
     def _audio(self, path, rel, fid, meta, kind):
         ext = os.path.splitext(path)[1].lower()
-        target = meta.get("sfx", {}).get(os.path.basename(rel), fid) if kind == "sfx" else fid
-        res = self.out(f"audio/{kind}/{fid}{ext}", lambda p: shutil.copyfile(path, p))
+        target = meta.get(kind, {}).get(os.path.basename(rel), fid)
+        # Godot can't import FLAC, and long WAV music is huge: convert those to OGG.
+        # psx_audio: sound effects become 22 kHz mono WAV.
+        args = None
+        if ext == ".flac" or (kind == "music" and ext == ".wav"):
+            ext, args = ".ogg", ["-c:a", "libvorbis", "-q:a", "4"]
+        elif kind == "sfx" and meta.get("psx_audio"):
+            ext, args = ".wav", ["-ac", "1", "-ar", "22050", "-c:a", "pcm_s16le"]
+        def write(p):
+            if args is None:
+                shutil.copyfile(path, p)
+            else:
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path] + args + [p], check=True)
+        res = self.out(f"audio/{kind}/{fid}{ext}", write)
         table = self.audio.setdefault(kind, {})
         entry = {k: v for k, v in table.get(target, {}).items() if k not in ("synth", "file")}
         entry["file"] = res

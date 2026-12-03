@@ -155,6 +155,12 @@ static func validate() -> Array:
 				var path := Appearance.layer_path(slot, look)
 				if path != "" and not ResourceLoader.exists(path):
 					p.append("appearance %s/%s (body %s): missing layer %s (run tools/lpc_layers.py)" % [slot, o["id"], bt, path])
+	for sid in cat.get("species", {}):
+		if sid.begins_with("_"):
+			continue
+		for k in cat["species"][sid].get("set", {}):
+			if Appearance.option(str(k), str(cat["species"][sid]["set"][k])).is_empty():
+				p.append("species %s: %s '%s' is not an option in appearance.json" % [sid, k, cat["species"][sid]["set"][k]])
 	for bt in cat.get("body_types", {}):
 		for slot in ["body", "head"]:
 			if not ResourceLoader.exists(Appearance.layer_path(slot, {"body_type": bt})):

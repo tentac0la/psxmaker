@@ -144,7 +144,7 @@ func recalc_stats() -> void:
 	for st in STATS:
 		m[st] = 0
 	var abil: Array = base.get("abilities", []).duplicate()
-	var res: Array = []
+	var res: Array = base.get("resists", []).duplicate()   # species (creator) or monster resistances
 	var passives: Array = []
 	for f in class_features():
 		for a in f.get("abilities", []):

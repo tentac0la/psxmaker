@@ -1,13 +1,18 @@
 {
-	"_doc": "Character creator catalogue. Layers are LPC sheets exported by tools/lpc_layers.py into art/layers/<slot>/<file>.png (same frame layout as data/sprites.json atlases). In paths, {v} = the body type's torso variant, {l} = its legs/feet variant. Drawn bottom to top in 'order'. Each layer is tinted (multiplied) by the color chosen for its tint group: skin, hair, cloth1, cloth2, armor. Light base art means any color works. layout: the frame map shared by every layer sheet (written to match tools/lpc_compose.py).",
+	"_doc": "Character creator catalogue. Layers are LPC sheets exported by tools/lpc_layers.py into art/layers/<slot>/<file>.png (same frame layout as data/sprites.json atlases). In paths, {v} = the body type's torso variant, {l} = its legs/feet variant. Drawn bottom to top in 'order'. Each layer is tinted (multiplied) by the color chosen for its tint group: skin, hair, cloth1, cloth2, armor. Light base art means any color works. layout: the frame map shared by every layer sheet (written to match tools/lpc_compose.py). {s} = the body type's head variant (male/female). {side} = fg/bg halves of tails and horns; 'split' draws the bg half (tail_bg) behind the body. species: presets (see its _doc).",
 	"order": [
+		"tail_bg",
+		"horns_bg",
 		"body",
 		"feet",
 		"legs",
 		"shirt",
 		"armor",
+		"tail",
 		"head",
-		"hair"
+		"ears",
+		"hair",
+		"horns"
 	],
 	"tint_of": {
 		"body": "skin",
@@ -16,7 +21,12 @@
 		"shirt": "cloth1",
 		"legs": "cloth2",
 		"feet": "cloth2",
-		"armor": "armor"
+		"armor": "armor",
+		"ears": "skin",
+		"tail": "skin",
+		"tail_bg": "skin",
+		"horns": "horns",
+		"horns_bg": "horns"
 	},
 	"body_types": {
 		"a": {
@@ -24,14 +34,16 @@
 			"body": "body/bodies/male",
 			"head": "head/heads/human/male",
 			"v": "male",
-			"l": "male"
+			"l": "male",
+			"s": "male"
 		},
 		"b": {
 			"name": "Body B",
 			"body": "body/bodies/female",
 			"head": "head/heads/human/female",
 			"v": "female",
-			"l": "thin"
+			"l": "thin",
+			"s": "female"
 		}
 	},
 	"options": {
@@ -172,6 +184,184 @@
 				"name": "Sandals",
 				"path": "feet/sandals/{l}"
 			}
+		],
+		"head": [
+			{
+				"id": "human",
+				"name": "Human",
+				"path": "head/heads/human/{s}"
+			},
+			{
+				"id": "human_small",
+				"name": "Human (small)",
+				"path": "head/heads/human/{s}_small"
+			},
+			{
+				"id": "human_plump",
+				"name": "Human (broad)",
+				"path": "head/heads/human/male_plump"
+			},
+			{
+				"id": "human_gaunt",
+				"name": "Human (gaunt)",
+				"path": "head/heads/human/male_gaunt"
+			},
+			{
+				"id": "human_elderly",
+				"name": "Human (elderly)",
+				"path": "head/heads/human/{s}_elderly"
+			},
+			{
+				"id": "orc",
+				"name": "Orc",
+				"path": "head/heads/orc/{s}"
+			},
+			{
+				"id": "goblin",
+				"name": "Goblin",
+				"path": "head/heads/goblin/adult"
+			},
+			{
+				"id": "troll",
+				"name": "Troll",
+				"path": "head/heads/troll/adult"
+			},
+			{
+				"id": "lizard",
+				"name": "Reptile",
+				"path": "head/heads/lizard/{s}"
+			},
+			{
+				"id": "minotaur",
+				"name": "Minotaur",
+				"path": "head/heads/minotaur/{s}"
+			},
+			{
+				"id": "wolf",
+				"name": "Wolf",
+				"path": "head/heads/wolf/{s}"
+			},
+			{
+				"id": "boar",
+				"name": "Boar",
+				"path": "head/heads/boarman/adult"
+			},
+			{
+				"id": "rabbit",
+				"name": "Rabbit",
+				"path": "head/heads/rabbit/adult"
+			},
+			{
+				"id": "mouse",
+				"name": "Mouse",
+				"path": "head/heads/mouse/adult"
+			},
+			{
+				"id": "vampire",
+				"name": "Pale",
+				"path": "head/heads/vampire/adult"
+			},
+			{
+				"id": "skeleton",
+				"name": "Skull",
+				"path": "head/heads/skeleton/adult"
+			},
+			{
+				"id": "zombie",
+				"name": "Rotting",
+				"path": "head/heads/zombie/adult"
+			}
+		],
+		"ears": [
+			{
+				"id": "none",
+				"name": "None"
+			},
+			{
+				"id": "elven",
+				"name": "Pointed",
+				"path": "head/ears/elven/adult"
+			},
+			{
+				"id": "medium",
+				"name": "Half-pointed",
+				"path": "head/ears/medium/adult"
+			},
+			{
+				"id": "long",
+				"name": "Long",
+				"path": "head/ears/long/adult"
+			},
+			{
+				"id": "big",
+				"name": "Big",
+				"path": "head/ears/big/adult"
+			},
+			{
+				"id": "hang",
+				"name": "Drooping",
+				"path": "head/ears/hang/adult"
+			},
+			{
+				"id": "down",
+				"name": "Swept down",
+				"path": "head/ears/down/adult"
+			},
+			{
+				"id": "dragon",
+				"name": "Finned",
+				"path": "head/ears/dragon/adult"
+			}
+		],
+		"horns": [
+			{
+				"id": "none",
+				"name": "None"
+			},
+			{
+				"id": "upward",
+				"name": "Upward",
+				"path": "hat/accessory/horns_upward/{side}/adult"
+			},
+			{
+				"id": "short",
+				"name": "Short",
+				"path": "hat/accessory/horns_short/{side}/adult"
+			},
+			{
+				"id": "downward",
+				"name": "Curled down",
+				"path": "hat/accessory/horns_downward/{side}/adult"
+			}
+		],
+		"tail": [
+			{
+				"id": "none",
+				"name": "None"
+			},
+			{
+				"id": "lizard",
+				"name": "Reptile",
+				"path": "body/tail/lizard/adult/{side}"
+			},
+			{
+				"id": "wolf",
+				"name": "Wolf",
+				"path": "body/tail/wolf/adult/{side}",
+				"color": "white"
+			},
+			{
+				"id": "fluffy",
+				"name": "Fluffy",
+				"path": "body/tail/fluffy/adult/{side}",
+				"color": "white"
+			},
+			{
+				"id": "cat",
+				"name": "Thin",
+				"path": "body/tail/cat/adult/{side}",
+				"color": "white"
+			}
 		]
 	},
 	"palettes": {
@@ -218,6 +408,13 @@
 			"#5a5a66",
 			"#b04040",
 			"#4a6ab0"
+		],
+		"horns": [
+			"#ffffff",
+			"#e8dcc0",
+			"#8a7a6a",
+			"#3a3030",
+			"#a02a2a"
 		]
 	},
 	"default": {
@@ -232,8 +429,15 @@
 			"hair": "#5a3420",
 			"cloth1": "#3a5ab0",
 			"cloth2": "#4a4a55",
-			"armor": "#c0c0c8"
-		}
+			"armor": "#c0c0c8",
+			"horns": "#e8dcc0"
+		},
+		"species": "human",
+		"head": "human",
+		"ears": "none",
+		"horns": "none",
+		"tail": "none",
+		"scale": 1.0
 	},
 	"layout": {
 		"frame": [
@@ -289,6 +493,328 @@
 				"loop": false,
 				"first": 0
 			}
+		}
+	},
+	"split": {
+		"tail_bg": "tail",
+		"horns_bg": "horns"
+	},
+	"species": {
+		"_doc": "Species presets for the creator. set: appearance options applied when picked (the player can still change them). skin: swatches offered (first = default). scale: sprite height x. speed: meters per turn (9 = 30 ft). resists: damage elements halved. traits: shown in the creator; [PLACEHOLDER] text is yours to write.",
+		"human": {
+			"name": "Human",
+			"set": {
+				"head": "human",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#f6d6bd",
+				"#e8b48c",
+				"#c98e62",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420"
+			],
+			"scale": 1.0,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"elf": {
+			"name": "Elf",
+			"set": {
+				"head": "human",
+				"ears": "elven",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#f6d6bd",
+				"#e8b48c",
+				"#c98e62",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420"
+			],
+			"scale": 1.0,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"dwarf": {
+			"name": "Dwarf",
+			"set": {
+				"head": "human_plump",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#f6d6bd",
+				"#e8b48c",
+				"#c98e62",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420"
+			],
+			"scale": 0.85,
+			"speed": 9,
+			"resists": [
+				"poison"
+			],
+			"traits": "[PLACEHOLDER]"
+		},
+		"halfling": {
+			"name": "Halfling",
+			"set": {
+				"head": "human_small",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#f6d6bd",
+				"#e8b48c",
+				"#c98e62",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420"
+			],
+			"scale": 0.72,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"gnome": {
+			"name": "Gnome",
+			"set": {
+				"head": "human_small",
+				"ears": "big",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#f6d6bd",
+				"#e8b48c",
+				"#c98e62",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420"
+			],
+			"scale": 0.68,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"goliath": {
+			"name": "Goliath",
+			"set": {
+				"head": "human_gaunt",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#c8c8c8",
+				"#a8a8b0",
+				"#8a8a96",
+				"#b0a898",
+				"#7a7a86"
+			],
+			"scale": 1.15,
+			"speed": 10.5,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"orc": {
+			"name": "Orc",
+			"set": {
+				"head": "orc",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#c8d8a8",
+				"#a0b880",
+				"#c0a890",
+				"#9aa0a8"
+			],
+			"scale": 1.05,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"dragonborn": {
+			"name": "Dragonborn",
+			"set": {
+				"head": "lizard",
+				"ears": "none",
+				"horns": "short",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#e05a4a",
+				"#4a8ae0",
+				"#58c070",
+				"#e8c040",
+				"#c0c0c8",
+				"#c08a50"
+			],
+			"scale": 1.05,
+			"speed": 9,
+			"resists": [
+				"fire"
+			],
+			"traits": "[PLACEHOLDER]"
+		},
+		"tiefling": {
+			"name": "Tiefling",
+			"set": {
+				"head": "human",
+				"ears": "elven",
+				"horns": "upward",
+				"tail": "cat"
+			},
+			"skin": [
+				"#e05a5a",
+				"#b04a70",
+				"#8a5ab0",
+				"#f6d6bd",
+				"#a26a44",
+				"#6a4a8a"
+			],
+			"scale": 1.0,
+			"speed": 9,
+			"resists": [
+				"fire"
+			],
+			"traits": "[PLACEHOLDER]"
+		},
+		"goblin": {
+			"name": "Goblin",
+			"set": {
+				"head": "goblin",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#b0c890",
+				"#c8b070",
+				"#90a0b0"
+			],
+			"scale": 0.72,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"lizardfolk": {
+			"name": "Lizardfolk",
+			"set": {
+				"head": "lizard",
+				"ears": "none",
+				"horns": "none",
+				"tail": "lizard"
+			},
+			"skin": [
+				"#ffffff",
+				"#58a060",
+				"#6a8a40",
+				"#4a7a8a",
+				"#a08a50"
+			],
+			"scale": 1.0,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"minotaur": {
+			"name": "Minotaur",
+			"set": {
+				"head": "minotaur",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#a26a44",
+				"#7a4a2e",
+				"#5a3420",
+				"#e8dcc0"
+			],
+			"scale": 1.12,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"wolfkin": {
+			"name": "Wolfkin",
+			"set": {
+				"head": "wolf",
+				"ears": "none",
+				"horns": "none",
+				"tail": "wolf"
+			},
+			"skin": [
+				"#ffffff",
+				"#a8a8b0",
+				"#8a6a4a",
+				"#5a4a40",
+				"#e8dcc0"
+			],
+			"scale": 1.0,
+			"speed": 10.5,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"harengon": {
+			"name": "Harengon",
+			"set": {
+				"head": "rabbit",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#e8dcc0",
+				"#a08060",
+				"#8a8a8a"
+			],
+			"scale": 0.9,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
+		},
+		"boarfolk": {
+			"name": "Boarfolk",
+			"set": {
+				"head": "boar",
+				"ears": "none",
+				"horns": "none",
+				"tail": "none"
+			},
+			"skin": [
+				"#ffffff",
+				"#a08070",
+				"#7a5a4a"
+			],
+			"scale": 1.05,
+			"speed": 9,
+			"resists": [],
+			"traits": "[PLACEHOLDER]"
 		}
 	}
 }

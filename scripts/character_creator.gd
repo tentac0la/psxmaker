@@ -39,6 +39,8 @@ var _anim_i := 0
 var _t := 0.0
 var _begin: Button
 var _summary: Label
+var _species_info: Label
+var _skin_row: HBoxContainer
 
 
 func _ready() -> void:
@@ -68,8 +70,11 @@ func build_def() -> Dictionary:
 	var nm := _name.text.strip_edges()
 	return {
 		"name": nm if nm != "" else "Hero", "class": cls, "level": 1, "stats": stats.duplicate(),
-		"skills": extra_skills.duplicate(), "ac": 10, "speed": 9, "color": "#e8d27a",
+		"skills": extra_skills.duplicate(), "ac": 10, "color": "#e8d27a",
 		"equipment": companion.get("equipment", {}).duplicate(), "appearance": look.duplicate(true),
+		"species": str(look.get("species", "human")),
+		"speed": float(Appearance.species(str(look.get("species", ""))).get("speed", 9.0)),
+		"resists": Appearance.species(str(look.get("species", ""))).get("resists", []).duplicate(),
 	}
 
 
@@ -102,12 +107,22 @@ func _refresh_look() -> void:
 		var o := Appearance.option(slot, str(look.get(slot, "")))
 		_option_labels[slot].text = str(o.get("name", look.get(slot, "")))
 	_option_labels["body_type"].text = str(Appearance.catalogue()["body_types"][look["body_type"]]["name"])
+	var sp := Appearance.species(str(look.get("species", "")))
+	_option_labels["species"].text = str(sp.get("name", "?"))
+	_species_info.text = "Height x%.2f   Speed %.1f m%s\n%s" % [float(sp.get("scale", 1.0)), float(sp.get("speed", 9)),
+		("   Resists " + ", ".join(sp.get("resists", []))) if not sp.get("resists", []).is_empty() else "", str(sp.get("traits", ""))]
+	if _skin_row and _skin_row.get_meta("species", "") != str(look.get("species", "")):
+		_fill_swatches(_skin_row, "skin", sp.get("skin", Appearance.catalogue()["palettes"]["skin"]))
+		_skin_row.set_meta("species", str(look.get("species", "")))
 
 
 func _cycle_option(slot: String, dir: int) -> void:
 	if slot == "body_type":
 		var ids: Array = Appearance.catalogue()["body_types"].keys()
 		look["body_type"] = ids[wrapi(ids.find(look["body_type"]) + dir, 0, ids.size())]
+	elif slot == "species":
+		var ids: Array = Appearance.catalogue().get("species", {}).keys().filter(func(k): return not k.begins_with("_"))
+		Appearance.apply_species(look, ids[wrapi(ids.find(look.get("species", "")) + dir, 0, ids.size())])
 	else:
 		var opts: Array = Appearance.catalogue()["options"][slot]
 		var i := opts.map(func(o): return o["id"]).find(look.get(slot, ""))
@@ -246,6 +261,8 @@ func _build() -> void:
 	_name.text_changed.connect(func(_t2): _refresh_summary())
 	idt.add_child(_name)
 	_option_row(idt, "Body", "body_type")
+	_option_row(idt, "Species", "species")
+	_species_info = UIKit.label(idt, "", 11)
 	UIKit.label(idt, "Class")
 	_class_pick = OptionButton.new()
 	for c in GameState.classes_db:
@@ -306,11 +323,13 @@ func _build() -> void:
 	tabs.add_child(lk)
 	var lkc := VBoxContainer.new()
 	lk.add_child(lkc)
-	for slot in ["hair", "shirt", "armor", "legs", "feet"]:
+	for slot in ["head", "ears", "horns", "tail", "hair", "shirt", "armor", "legs", "feet"]:
 		_option_row(lkc, slot.capitalize(), slot)
 	var pal: Dictionary = Appearance.catalogue().get("palettes", {})
-	for pair in [["skin", "skin", "Skin"], ["hair", "hair", "Hair color"], ["cloth1", "cloth", "Shirt color"], ["cloth2", "cloth", "Legs and feet"], ["armor", "armor", "Armor tint"]]:
-		_swatches(lkc, pair[2], pair[0], pal.get(pair[1], []))
+	for pair in [["skin", "skin", "Skin"], ["hair", "hair", "Hair color"], ["horns", "horns", "Horn color"], ["cloth1", "cloth", "Shirt color"], ["cloth2", "cloth", "Legs and feet"], ["armor", "armor", "Armor tint"]]:
+		var r := _swatches(lkc, pair[2], pair[0], pal.get(pair[1], []))
+		if pair[0] == "skin":
+			_skin_row = r
 
 
 func _option_row(parent: Control, label: String, slot: String) -> void:
@@ -328,12 +347,19 @@ func _option_row(parent: Control, label: String, slot: String) -> void:
 	UIKit.button(row, ">", _cycle_option.bind(slot, 1), 28)
 
 
-func _swatches(parent: Control, label: String, group: String, colors: Array) -> void:
+func _swatches(parent: Control, label: String, group: String, colors: Array) -> HBoxContainer:
 	var l := UIKit.label(parent, label, 11)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	parent.add_child(row)
+	_fill_swatches(row, group, colors)
+	return row
+
+
+func _fill_swatches(row: HBoxContainer, group: String, colors: Array) -> void:
+	for c in row.get_children():
+		c.queue_free()
 	for hex in colors:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(22, 18)

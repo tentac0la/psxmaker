@@ -38,11 +38,14 @@ func setup_layered(look: Dictionary) -> void:
 	def = Appearance.frame_def()
 	var ls := Appearance.layers(look)
 	_setup_common(ls[0][0] if not ls.is_empty() else null)
-	material_override = Appearance.spatial_material(look)
+	set_look(look)
 
 
 func set_look(look: Dictionary) -> void:
 	material_override = Appearance.spatial_material(look)
+	var s := float(look.get("scale", 1.0))   # species height (halfling 0.72, goliath 1.15)
+	pixel_size = HEIGHT_METERS * s / _frame_size.y
+	position.y = HEIGHT_METERS * s / 2.0 - FOOT_PADDING_PX * pixel_size
 
 
 func _setup_common(tex: Texture2D) -> void:

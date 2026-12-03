@@ -4,7 +4,7 @@ class_name Appearance
 ##    "colors": {"skin": "#...", "hair": "#...", "cloth1": "#...", "cloth2": "#...", "armor": "#..."}}
 ## Rendered by shaders/layered_sprite*.gdshader. Catalogue: data/appearance.json.
 
-const MAX_LAYERS := 7
+const MAX_LAYERS := 12
 static var _shader: Shader
 static var _canvas_shader: Shader
 
@@ -25,16 +25,48 @@ static func option(slot: String, id: String) -> Dictionary:
 
 
 ## res:// path of one layer sheet, or "" when the slot is empty ("none").
+## Slots in "split" (tail_bg) draw the back half of another slot's option (tail).
 static func layer_path(slot: String, look: Dictionary) -> String:
 	var bt := str(look.get("body_type", "a"))
-	if slot == "body" or slot == "head":
+	var src := slot
+	var side := ""
+	var split: Dictionary = catalogue().get("split", {})
+	if split.has(slot):
+		src = str(split[slot])
+		side = "bg"
+	if slot == "body" or (slot == "head" and option("head", str(look.get("head", ""))).is_empty()):
 		return "res://art/layers/%s/%s.png" % [slot, bt]
-	var id := str(look.get(slot, ""))
-	var o := option(slot, id)
+	var id := str(look.get(src, ""))
+	var o := option(src, id)
 	if o.is_empty() or not o.has("path"):
 		return ""
-	var per_body: bool = "{v}" in str(o["path"]) or "{l}" in str(o["path"])
-	return "res://art/layers/%s/%s.png" % [slot, (id + "_" + bt) if per_body else id]
+	var path := str(o["path"])
+	if "{side}" in path:
+		side = "bg" if side == "bg" else "fg"
+	elif side == "bg":
+		return ""
+	var per_body: bool = "{v}" in path or "{l}" in path or "{s}" in path
+	var file := id + ("_" + bt if per_body else "") + ("_" + side if side != "" else "")
+	return "res://art/layers/%s/%s.png" % [src, file]
+
+
+static func species(id: String) -> Dictionary:
+	var s = catalogue().get("species", {}).get(id, {})
+	return s if s is Dictionary else {}
+
+
+## Pick a species: its options and first skin swatch go into the look.
+static func apply_species(look: Dictionary, id: String) -> void:
+	var sp := species(id)
+	if sp.is_empty():
+		return
+	look["species"] = id
+	for k in sp.get("set", {}):
+		look[k] = sp["set"][k]
+	look["scale"] = float(sp.get("scale", 1.0))
+	var skins: Array = sp.get("skin", [])
+	if not skins.is_empty():
+		look["colors"]["skin"] = str(skins[0])
 
 
 ## [[Texture2D, Color], ...] bottom to top.

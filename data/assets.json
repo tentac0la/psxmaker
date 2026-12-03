@@ -1,1 +1,63 @@
-{"_doc": "Imported asset packs (tools/import_assets.py): who made them and under what license. files maps each project file to its source file in the pack. Shown on the Credits screen; the data check fails on an imported file with no pack entry.", "packs": {}}
+{
+	"_doc": "Imported asset packs (tools/import_assets.py): who made them and under what license. files maps each project file to its source file in the pack. Shown on the Credits screen; the data check fails on an imported file with no pack entry.",
+	"packs": {
+		"cc0_combat_sfx": {
+			"source": "https://opengameart.org/content/150-combat-sound-effects",
+			"authors": [
+				"untamedpixels (compilation)",
+				"Cosmo Myzrail Gorynych (CoMiGo)",
+				"Kenney",
+				"Kronbits",
+				"lentikula"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://audio/sfx/combat_cast.wav": "cast.wav",
+				"res://audio/sfx/combat_clash.wav": "clash.wav",
+				"res://audio/sfx/combat_crash.wav": "crash.wav",
+				"res://audio/sfx/combat_crit.wav": "crit.wav",
+				"res://audio/sfx/combat_fire.wav": "fire.wav",
+				"res://audio/sfx/combat_hit.wav": "hit.wav",
+				"res://audio/sfx/combat_level_up.wav": "level_up.wav",
+				"res://audio/sfx/combat_miss.wav": "miss.wav",
+				"res://audio/sfx/combat_shoot.wav": "shoot.wav",
+				"res://audio/sfx/combat_swing.wav": "swing.wav",
+				"res://audio/sfx/combat_trap.wav": "trap.wav",
+				"res://audio/sfx/combat_ult.wav": "ult.wav"
+			}
+		},
+		"cc0_music": {
+			"source": "https://opengameart.org/content/16-bit-battle-theme-i ; https://opengameart.org/content/a-dreamy-forest ; https://opengameart.org/content/a-slow-day ; https://opengameart.org/content/8bit-action-ending (sting = first 7 s, faded)",
+			"authors": [
+				"HydroGene (Battle Theme I)",
+				"Sen (A Dreamy Forest)",
+				"haruta (a slow day)",
+				"MintoDog (8bit Action Ending)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://audio/music/music_a_slow_day.mp3": "music/a_slow_day.mp3",
+				"res://audio/music/music_action_ending_sting.ogg": "music/action_ending_sting.ogg",
+				"res://audio/music/music_battle_theme_loop.ogg": "music/battle_theme_loop.ogg",
+				"res://audio/music/music_dreamy_forest.ogg": "music/dreamy_forest.wav"
+			}
+		},
+		"cc0_ui_sfx": {
+			"source": "https://opengameart.org/content/5-blip-ui-sound-effects (FunnyDude); https://opengameart.org/content/gem-collect-sfx (Bobjt)",
+			"authors": [
+				"FunnyDude",
+				"Bobjt"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://audio/sfx/ui_blipui1.wav": "blip/blipUI1.wav",
+				"res://audio/sfx/ui_blipui3.wav": "blip/blipUI3.wav",
+				"res://audio/sfx/ui_blipui4.wav": "blip/blipUI4.wav",
+				"res://audio/sfx/ui_gem_gather_orig.wav": "gem/gem-gather-orig.wav"
+			}
+		}
+	}
+}

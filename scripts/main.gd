@@ -124,16 +124,21 @@ func _ready() -> void:
 			get_tree().quit()
 			return
 		if "look" in args:   # test: two creator-made characters beside the party
-			for i in 2:
+			var kinds := ["elf", "dwarf", "tiefling", "dragonborn", "lizardfolk", "minotaur", "wolfkin", "halfling", "orc", "goblin"]
+			for i in kinds.size():
 				var look := Appearance.default_look()
-				look["body_type"] = ["a", "b"][i]
-				look["hair"] = ["afro", "curtains_long"][i]
-				look["armor"] = ["leather", "none"][i]
-				look["colors"]["cloth1"] = ["#a02a2a", "#2a8a7a"][i]
+				look["body_type"] = ["a", "b"][i % 2]
+				Appearance.apply_species(look, kinds[i])
+				var skins: Array = Appearance.species(kinds[i]).get("skin", [])
+				if skins.size() > 1:
+					look["colors"]["skin"] = skins[1]
+				look["hair"] = ["afro", "curtains_long", "plain", "none"][i % 4]
+				look["armor"] = ["leather", "none", "plate"][i % 3]
+				look["colors"]["cloth1"] = ["#a02a2a", "#2a8a7a", "#6a3aa8"][i % 3]
 				var t := Unit.new()
-				t.setup("look_test", {"name": "Look %d" % i, "hp": 10, "appearance": look})
+				t.setup("look_test", {"name": kinds[i], "hp": 10, "appearance": look})
 				world.add_child(t)
-				t.global_position = _snap_to_nav(leader().global_position + Vector3(1.2 + i * 1.0, 0, -0.6))
+				t.global_position = _snap_to_nav(leader().global_position + Vector3(1.0 + (i % 5) * 1.0, 0, -0.6 + (i / 5) * 1.3))
 				t.snap_to_ground()
 			camera_rig.camera.size = 7.0
 		if "journal" in args:
@@ -1303,13 +1308,16 @@ func _smoke_phase1() -> void:
 	var over: bool = cc.points_left() < 0
 	cc.stats = cc.PRESETS["wizard"].duplicate()
 	cc.cls = "wizard"
+	Appearance.apply_species(cc.look, "tiefling")
 	var def: Dictionary = cc.build_def()
+	var species_ok: bool = "fire" in def["resists"] and ResourceLoader.exists(Appearance.layer_path("tail_bg", cc.look)) \
+		and ResourceLoader.exists(Appearance.layer_path("horns", cc.look))
 	cc.queue_free()
 	var saved_player := GameState.player_def.duplicate(true)
 	GameState.set_player(def)
 	var ids := GameState.party_ids()
 	GameState.set_player(saved_player)
-	ok.call("creator", over and ids.size() == 4 and ids[0] == "player" and "wizard" not in ids and party[0].unit_id == "player"
+	ok.call("creator", over and species_ok and ids.size() == 4 and ids[0] == "player" and "wizard" not in ids and party[0].unit_id == "player"
 		and party[0]._anim != null and party[0]._anim.material_override is ShaderMaterial, "party %s" % [ids])
 	# downed outside combat: control passes on, a click helps them up
 	var down: Unit = party[1]

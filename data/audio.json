@@ -1,34 +1,128 @@
 {
 	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory).",
-
 	"sfx": {
-		"step":      {"synth": {"wave": "noise", "dur": 0.05, "decay": 30, "vol": 0.15}, "pitch_var": 0.2},
-		"swing":     {"synth": {"wave": "noise", "f0": 900, "f1": 300, "dur": 0.12, "decay": 12, "vol": 0.35}, "pitch_var": 0.15},
-		"cast":      {"synth": {"wave": "sine", "f0": 300, "f1": 1200, "dur": 0.35, "decay": 4, "vol": 0.35}},
-		"shoot":     {"synth": {"wave": "saw", "f0": 700, "f1": 200, "dur": 0.12, "decay": 15, "vol": 0.3}},
-		"hit":       {"synth": {"wave": "noise", "dur": 0.12, "decay": 18, "vol": 0.5}, "pitch_var": 0.2},
-		"crit":      {"synth": {"wave": "square", "f0": 180, "f1": 60, "dur": 0.3, "decay": 6, "vol": 0.5}},
-		"miss":      {"synth": {"wave": "sine", "f0": 500, "f1": 350, "dur": 0.12, "decay": 10, "vol": 0.2}},
-		"fire":      {"synth": {"wave": "noise", "dur": 0.6, "decay": 3, "vol": 0.35}},
-		"crash":     {"synth": {"wave": "noise", "dur": 0.7, "decay": 4, "vol": 0.6}},
-		"door":      {"synth": {"wave": "saw", "f0": 120, "f1": 90, "dur": 0.5, "decay": 3, "vol": 0.25}},
-		"chest":     {"synth": {"wave": "square", "f0": 660, "f1": 990, "dur": 0.15, "decay": 8, "vol": 0.25}},
-		"coin":      {"synth": {"wave": "square", "f0": 1320, "f1": 1760, "dur": 0.12, "decay": 10, "vol": 0.2}},
-		"trap":      {"synth": {"wave": "square", "f0": 220, "f1": 110, "dur": 0.25, "decay": 8, "vol": 0.45}},
-		"level_up":  {"synth": {"wave": "square", "f0": 440, "f1": 1760, "dur": 0.6, "decay": 2, "vol": 0.3}},
-		"clash":     {"synth": {"wave": "noise", "dur": 0.4, "decay": 6, "vol": 0.7}},
-		"ult":       {"synth": {"wave": "saw", "f0": 80, "f1": 1600, "dur": 0.9, "decay": 2, "vol": 0.45}},
-		"dice":      {"synth": {"wave": "square", "f0": 1200, "f1": 1200, "dur": 0.03, "decay": 30, "vol": 0.12}, "bus": "UI", "pitch_var": 0.3},
-		"blip":      {"synth": {"wave": "square", "f0": 880, "f1": 880, "dur": 0.03, "decay": 25, "vol": 0.1}, "bus": "UI"},
-		"ui_open":   {"synth": {"wave": "sine", "f0": 600, "f1": 900, "dur": 0.08, "decay": 10, "vol": 0.2}, "bus": "UI"},
-		"ui_close":  {"synth": {"wave": "sine", "f0": 900, "f1": 600, "dur": 0.08, "decay": 10, "vol": 0.2}, "bus": "UI"},
-		"spotted":   {"synth": {"wave": "square", "f0": 880, "f1": 1320, "dur": 0.2, "decay": 6, "vol": 0.3}, "bus": "UI"}
+		"step": {
+			"synth": {
+				"wave": "noise",
+				"dur": 0.05,
+				"decay": 30,
+				"vol": 0.15
+			},
+			"pitch_var": 0.2
+		},
+		"swing": {
+			"pitch_var": 0.15,
+			"file": "res://audio/sfx/combat_swing.wav"
+		},
+		"cast": {
+			"file": "res://audio/sfx/combat_cast.wav"
+		},
+		"shoot": {
+			"file": "res://audio/sfx/combat_shoot.wav"
+		},
+		"hit": {
+			"pitch_var": 0.2,
+			"file": "res://audio/sfx/combat_hit.wav"
+		},
+		"crit": {
+			"file": "res://audio/sfx/combat_crit.wav"
+		},
+		"miss": {
+			"file": "res://audio/sfx/combat_miss.wav"
+		},
+		"fire": {
+			"file": "res://audio/sfx/combat_fire.wav"
+		},
+		"crash": {
+			"file": "res://audio/sfx/combat_crash.wav"
+		},
+		"door": {
+			"synth": {
+				"wave": "saw",
+				"f0": 120,
+				"f1": 90,
+				"dur": 0.5,
+				"decay": 3,
+				"vol": 0.25
+			}
+		},
+		"chest": {
+			"synth": {
+				"wave": "square",
+				"f0": 660,
+				"f1": 990,
+				"dur": 0.15,
+				"decay": 8,
+				"vol": 0.25
+			}
+		},
+		"coin": {
+			"file": "res://audio/sfx/ui_gem_gather_orig.wav"
+		},
+		"trap": {
+			"file": "res://audio/sfx/combat_trap.wav"
+		},
+		"level_up": {
+			"file": "res://audio/sfx/combat_level_up.wav"
+		},
+		"clash": {
+			"file": "res://audio/sfx/combat_clash.wav"
+		},
+		"ult": {
+			"file": "res://audio/sfx/combat_ult.wav"
+		},
+		"dice": {
+			"synth": {
+				"wave": "square",
+				"f0": 1200,
+				"f1": 1200,
+				"dur": 0.03,
+				"decay": 30,
+				"vol": 0.12
+			},
+			"bus": "UI",
+			"pitch_var": 0.3
+		},
+		"blip": {
+			"bus": "UI",
+			"file": "res://audio/sfx/ui_blipui1.wav"
+		},
+		"ui_open": {
+			"bus": "UI",
+			"file": "res://audio/sfx/ui_blipui3.wav"
+		},
+		"ui_close": {
+			"bus": "UI",
+			"file": "res://audio/sfx/ui_blipui4.wav"
+		},
+		"spotted": {
+			"synth": {
+				"wave": "square",
+				"f0": 880,
+				"f1": 1320,
+				"dur": 0.2,
+				"decay": 6,
+				"vol": 0.3
+			},
+			"bus": "UI"
+		}
 	},
-
 	"music": {
-		"explore": {"file": "res://audio/music_explore.ogg"},
-		"combat":  {"file": "res://audio/music_combat.ogg"},
-		"camp":    {"file": "res://audio/music_camp.ogg"},
-		"victory": {"file": "res://audio/sting_victory.ogg"}
+		"explore": {
+			"file": "res://audio/music/music_dreamy_forest.ogg",
+			"loop": true
+		},
+		"combat": {
+			"file": "res://audio/music/music_battle_theme_loop.ogg",
+			"loop": true
+		},
+		"camp": {
+			"file": "res://audio/music/music_a_slow_day.mp3",
+			"loop": true
+		},
+		"victory": {
+			"file": "res://audio/music/music_action_ending_sting.ogg",
+			"loop": false
+		}
 	}
 }
