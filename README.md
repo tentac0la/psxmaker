@@ -262,3 +262,9 @@ and forward `Dialogic.signal_event` to `event_triggered`. Point Dialogic's varia
 - Units don't block each other's paths. You just can't end a move on top of another unit.
 - Party splitting is "option 1" (always together), but positions are stored per unit so splitting can be added later.
 - Geometry is CSG blockout. For final art, model rooms in Blender and import them, keeping them under `Geometry` with collision so they still bake into the navmesh.
+
+## Character creator
+New game opens `scenes/character_creator.tscn`, where you set the name, body type, class, 27-point buy, 2 extra skills and look. The look is built from stacked LPC layers tinted on the GPU (`shaders/layered_sprite*.gdshader`). The player is unit id `"player"` and takes the place of the companion who shares their class. The player is saved in the save file (save v3).
+- Add looks in `data/appearance.json`, then run `python3 tools/lpc_layers.py --lpc <lpc checkout>` to export `art/layers/`. The validator flags any missing sheet.
+- To refer to the protagonist in data, use `"player"`, e.g. a clash `"a"` or a dialogue check `"who"`.
+- Downed party members outside combat: control passes to the next standing member. Click the downed member to walk over and help them up at 1 HP.

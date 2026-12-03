@@ -139,13 +139,26 @@ static func validate() -> Array:
 		var d: Dictionary = clashes[c]
 		for side in ["a", "b"]:
 			var who := str(d.get(side, ""))
-			if who != "party" and not un.has(who) and not who.begins_with("room_"):
+			if who not in ["party", "player"] and not un.has(who) and not who.begins_with("room_"):
 				p.append("clash %s: side %s '%s' is not a unit id" % [c, side, who])
 		for o in ["win", "lose"]:
 			if d.get(o, {}).has("status"):
 				need_status.call(d[o]["status"], "clash %s %s" % [c, o])
 			if str(d.get(o, {}).get("end", "none")) not in ["none", "surrender", "defeat", "flee", "retreat"]:
 				p.append("clash %s %s: bad end '%s'" % [c, o, d[o].get("end", "")])
+	# character creator layers: every option must have its sheet for every body type
+	var cat: Dictionary = GameState.appearance_db
+	for slot in cat.get("options", {}):
+		for o in cat["options"][slot]:
+			for bt in cat.get("body_types", {}):
+				var look := {"body_type": bt, slot: o["id"]}
+				var path := Appearance.layer_path(slot, look)
+				if path != "" and not ResourceLoader.exists(path):
+					p.append("appearance %s/%s (body %s): missing layer %s (run tools/lpc_layers.py)" % [slot, o["id"], bt, path])
+	for bt in cat.get("body_types", {}):
+		for slot in ["body", "head"]:
+			if not ResourceLoader.exists(Appearance.layer_path(slot, {"body_type": bt})):
+				p.append("appearance: missing %s layer for body type %s" % [slot, bt])
 	# quests
 	for q in GameState.quests_db:
 		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":

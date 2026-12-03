@@ -33,7 +33,7 @@ func _ready() -> void:
 	var latest := GameState.latest_slot()
 	var cont := UIKit.button(col, "Continue", func(): _start(latest), 220)
 	cont.disabled = latest == ""
-	UIKit.button(col, "New game", func(): _start(""), 220)
+	UIKit.button(col, "New game", func(): get_tree().change_scene_to_file("res://scenes/character_creator.tscn"), 220)
 	UIKit.button(col, "Load", func(): _load.open("load"), 220).disabled = latest == ""
 	UIKit.button(col, "Settings", func(): _settings.open(), 220)
 	UIKit.button(col, "Credits", func(): _credits.open(), 220)

@@ -30,7 +30,23 @@ static func has_sheet(sprite_id: String) -> bool:
 
 func setup(sprite_id: String) -> void:
 	def = GameState.sprites_db.get(sprite_id, {})
-	texture = load(str(def["texture"]))
+	_setup_common(load(str(def["texture"])))
+
+
+## Creator-made characters: layers stacked and tinted by shaders/layered_sprite.gdshader.
+func setup_layered(look: Dictionary) -> void:
+	def = Appearance.frame_def()
+	var ls := Appearance.layers(look)
+	_setup_common(ls[0][0] if not ls.is_empty() else null)
+	material_override = Appearance.spatial_material(look)
+
+
+func set_look(look: Dictionary) -> void:
+	material_override = Appearance.spatial_material(look)
+
+
+func _setup_common(tex: Texture2D) -> void:
+	texture = tex
 	_frame_size = Vector2i(int(def["frame"][0]), int(def["frame"][1]))
 	region_enabled = true
 	pixel_size = HEIGHT_METERS / _frame_size.y

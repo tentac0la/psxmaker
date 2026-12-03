@@ -9,7 +9,7 @@ signal quest_changed(quest_id: String, stage: int)
 
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
 var playtime := 0.0          # seconds, saved
@@ -32,6 +32,8 @@ var gold := 0                     # "gold" also works as an item id in loot/cont
 var shops_db: Dictionary = {}
 var sprites_db: Dictionary = {}
 var classes_db: Dictionary = {}
+var appearance_db: Dictionary = {}
+var player_def: Dictionary = {}   # the creator-made protagonist (units_db["player"] while set)
 var quests_db: Dictionary = {}
 var _quest_guard := false
 var party_xp := 0                 # shared by the whole party (BG3-style)
@@ -49,6 +51,7 @@ func _ready() -> void:
 	shops_db = load_json("res://data/shops.json")
 	sprites_db = load_json("res://data/sprites.json")
 	classes_db = load_json("res://data/classes.json")
+	appearance_db = load_json("res://data/appearance.json")
 	quests_db = load_json("res://data/quests.json")
 	reset()
 
@@ -62,6 +65,7 @@ func reset() -> void:
 	var start := load_json("res://data/start.json")
 	inventory = start.get("inventory", {}).duplicate()
 	playtime = 0.0
+	set_player({})
 	for k in inventory:
 		inventory[k] = int(inventory[k])
 	gold = int(start.get("gold", 0))
@@ -160,6 +164,33 @@ func _auto_quests() -> void:
 	_quest_guard = false
 
 
+## Install the protagonist (from the creator or a save). {} = none.
+func set_player(def: Dictionary) -> void:
+	player_def = def.duplicate(true)
+	if player_def.is_empty():
+		units_db.erase("player")
+	else:
+		units_db["player"] = player_def
+
+
+## A protagonist for test runs and old saves: the companion of that class, made into "player".
+func default_player(cls := "fighter") -> Dictionary:
+	var c: Dictionary = units_db.get(cls, {}).duplicate(true)
+	c.erase("sprite")
+	c["name"] = "Hero"
+	c["appearance"] = Appearance.default_look()
+	return c
+
+
+## Party unit ids: the player first, then the companions from start.json minus the player's class.
+func party_ids() -> Array:
+	var companions: Array = load_json("res://data/start.json").get("companions", ["fighter", "ranger", "wizard", "cleric"])
+	if player_def.is_empty():
+		return companions
+	var cls := str(player_def.get("class", ""))
+	return ["player"] + companions.filter(func(c): return str(units_db.get(c, {}).get("class", c)) != cls)
+
+
 func quest_stage(qid: String) -> int:
 	return int(flags.get(str(quests_db.get(qid, {}).get("flag", "")), 0))
 
@@ -251,7 +282,7 @@ func save_game(party: Array, slot := "quick") -> void:
 	for u in party:
 		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
-	var data := {"version": SAVE_VERSION, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+	var data := {"version": SAVE_VERSION, "player": player_def, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
 		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
 			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
@@ -269,6 +300,7 @@ func load_game(slot := "quick") -> bool:
 		return false
 	d = migrate(d)
 	playtime = float(d.get("meta", {}).get("playtime", 0))
+	set_player(d.get("player", {}))
 	flags = d.get("flags", {})
 	current_room = d.get("room", "room_a")
 	room_state = d.get("room_state", {})
@@ -291,10 +323,13 @@ func load_game(slot := "quick") -> bool:
 ## Upgrade older save formats. Add a step whenever you change what a save holds.
 func migrate(d: Dictionary) -> Dictionary:
 	var v := int(d.get("version", 1))
+	# v3 adds "player" (creator character); older saves have none -> companions only
 	if v < 2:
 		# v1 (single save.json): no meta/version; party progress defaults are fine
 		d["meta"] = d.get("meta", {"time": "", "unix": 0, "room": d.get("room", ""), "level": 1, "playtime": 0})
 		v = 2
+	if v < 3:
+		v = 3
 	d["version"] = v
 	return d
 

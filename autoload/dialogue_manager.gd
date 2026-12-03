@@ -24,7 +24,7 @@ extends CanvasLayer
 ## Skill checks on a choice:
 ##   {"text": "Talk them down.", "check": {"skill": "persuasion", "dc": 14, "who": "best"},
 ##    "success": "node_a", "failure": "node_b", "xp": 25}
-##   who: "best" (highest bonus in the party, default), "leader", or a unit id ("wizard").
+##   who: "best" (highest bonus in the party, default), "leader", "player", or a unit id ("wizard").
 ##   skill can also be a stat ("str") or a save ("save_wis").
 
 signal finished

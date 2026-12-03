@@ -14,6 +14,6 @@ PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDSc
 ```
 godot --headless --import --path .
 godot --headless --path . --quit-after 300                 # title boot + data validator: expect "[data] 0 problem(s)"
-godot --headless --path . --quit-after 90000 -- --smoke    # full playthrough; all 17 "[P1] ... PASS", then "[smoke] DONE"
+godot --headless --path . --quit-after 90000 -- --smoke    # full playthrough; all 19 "[P1] ... PASS", then "[smoke] DONE"
 ```
 Run the smoke test 3+ times after AI or balance changes (dice). Screenshots: `godot --path . -- --shot <mode>` (needs a display; see README).

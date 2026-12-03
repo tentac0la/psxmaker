@@ -35,7 +35,7 @@
 					"check": {
 						"skill": "intimidation",
 						"dc": 12,
-						"who": "fighter"
+						"who": "player"
 					},
 					"success": "duel_on",
 					"failure": "fight",

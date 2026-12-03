@@ -1,0 +1,294 @@
+{
+	"_doc": "Character creator catalogue. Layers are LPC sheets exported by tools/lpc_layers.py into art/layers/<slot>/<file>.png (same frame layout as data/sprites.json atlases). In paths, {v} = the body type's torso variant, {l} = its legs/feet variant. Drawn bottom to top in 'order'. Each layer is tinted (multiplied) by the color chosen for its tint group: skin, hair, cloth1, cloth2, armor. Light base art means any color works. layout: the frame map shared by every layer sheet (written to match tools/lpc_compose.py).",
+	"order": [
+		"body",
+		"feet",
+		"legs",
+		"shirt",
+		"armor",
+		"head",
+		"hair"
+	],
+	"tint_of": {
+		"body": "skin",
+		"head": "skin",
+		"hair": "hair",
+		"shirt": "cloth1",
+		"legs": "cloth2",
+		"feet": "cloth2",
+		"armor": "armor"
+	},
+	"body_types": {
+		"a": {
+			"name": "Body A",
+			"body": "body/bodies/male",
+			"head": "head/heads/human/male",
+			"v": "male",
+			"l": "male"
+		},
+		"b": {
+			"name": "Body B",
+			"body": "body/bodies/female",
+			"head": "head/heads/human/female",
+			"v": "female",
+			"l": "thin"
+		}
+	},
+	"options": {
+		"hair": [
+			{
+				"id": "none",
+				"name": "None"
+			},
+			{
+				"id": "plain",
+				"name": "Short",
+				"path": "hair/plain/adult"
+			},
+			{
+				"id": "buzzcut",
+				"name": "Buzzcut",
+				"path": "hair/buzzcut/adult"
+			},
+			{
+				"id": "bob",
+				"name": "Bob",
+				"path": "hair/bob/adult"
+			},
+			{
+				"id": "bangs",
+				"name": "Bangs",
+				"path": "hair/bangs/adult"
+			},
+			{
+				"id": "bedhead",
+				"name": "Bedhead",
+				"path": "hair/bedhead/adult"
+			},
+			{
+				"id": "curly_short",
+				"name": "Curly",
+				"path": "hair/curly_short/adult"
+			},
+			{
+				"id": "afro",
+				"name": "Afro",
+				"path": "hair/afro/adult"
+			},
+			{
+				"id": "dreadlocks_short",
+				"name": "Locs",
+				"path": "hair/dreadlocks_short/adult"
+			},
+			{
+				"id": "cornrows",
+				"name": "Cornrows",
+				"path": "hair/cornrows/adult"
+			},
+			{
+				"id": "curtains_long",
+				"name": "Long",
+				"path": "hair/curtains_long/adult"
+			},
+			{
+				"id": "flat_top_fade",
+				"name": "Flat top",
+				"path": "hair/flat_top_fade/adult"
+			}
+		],
+		"shirt": [
+			{
+				"id": "longsleeve",
+				"name": "Long sleeve",
+				"path": "torso/clothes/longsleeve/longsleeve/{v}"
+			},
+			{
+				"id": "shortsleeve",
+				"name": "Short sleeve",
+				"path": "torso/clothes/shortsleeve/shortsleeve/{v}"
+			},
+			{
+				"id": "vneck",
+				"name": "V-neck",
+				"path": "torso/clothes/longsleeve/longsleeve2_vneck/{v}"
+			}
+		],
+		"armor": [
+			{
+				"id": "none",
+				"name": "None"
+			},
+			{
+				"id": "leather",
+				"name": "Leather",
+				"path": "torso/armour/leather/{v}"
+			},
+			{
+				"id": "plate",
+				"name": "Plate",
+				"path": "torso/armour/plate/{v}"
+			},
+			{
+				"id": "legion",
+				"name": "Legion",
+				"path": "torso/armour/legion/{v}"
+			}
+		],
+		"legs": [
+			{
+				"id": "pants",
+				"name": "Pants",
+				"path": "legs/pants/{l}"
+			},
+			{
+				"id": "leggings",
+				"name": "Leggings",
+				"path": "legs/leggings/{l}"
+			},
+			{
+				"id": "shorts",
+				"name": "Shorts",
+				"path": "legs/shorts/shorts/{l}"
+			},
+			{
+				"id": "skirt",
+				"name": "Skirt",
+				"path": "legs/skirts/legion/{l}"
+			}
+		],
+		"feet": [
+			{
+				"id": "shoes",
+				"name": "Shoes",
+				"path": "feet/shoes/basic/{l}"
+			},
+			{
+				"id": "boots",
+				"name": "Boots",
+				"path": "feet/boots/basic/{l}"
+			},
+			{
+				"id": "sandals",
+				"name": "Sandals",
+				"path": "feet/sandals/{l}"
+			}
+		]
+	},
+	"palettes": {
+		"skin": [
+			"#ffffff",
+			"#f6d6bd",
+			"#e8b48c",
+			"#c98e62",
+			"#a26a44",
+			"#7a4a2e",
+			"#5a3420",
+			"#b8d0a0",
+			"#a0b8e0"
+		],
+		"hair": [
+			"#2a1a10",
+			"#5a3420",
+			"#8a5a30",
+			"#c08a40",
+			"#e8d070",
+			"#f0f0f0",
+			"#a02a2a",
+			"#3a5ab0",
+			"#6a3aa8",
+			"#2a7a5a"
+		],
+		"cloth": [
+			"#e8e0d0",
+			"#a02a2a",
+			"#c0602a",
+			"#e8c040",
+			"#3f7a3a",
+			"#2a8a7a",
+			"#3a5ab0",
+			"#6a3aa8",
+			"#4a4a55",
+			"#2a2420"
+		],
+		"armor": [
+			"#ffffff",
+			"#c0c0c8",
+			"#c8a060",
+			"#a05a3a",
+			"#5a5a66",
+			"#b04040",
+			"#4a6ab0"
+		]
+	},
+	"default": {
+		"body_type": "a",
+		"hair": "plain",
+		"shirt": "longsleeve",
+		"armor": "none",
+		"legs": "pants",
+		"feet": "boots",
+		"colors": {
+			"skin": "#f6d6bd",
+			"hair": "#5a3420",
+			"cloth1": "#3a5ab0",
+			"cloth2": "#4a4a55",
+			"armor": "#c0c0c8"
+		}
+	},
+	"layout": {
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	}
+}

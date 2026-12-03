@@ -433,6 +433,8 @@ func initiative_mod() -> int:
 # --- Movement ------------------------------------------------------------------
 
 func follow_path(path: PackedVector3Array) -> void:
+	if not alive:   # downed units don't take move orders
+		return
 	_path = path
 	_path_i = 1 if path.size() > 1 else path.size()
 
@@ -585,9 +587,13 @@ func hit_flash() -> void:
 
 
 func _build_visuals(col: Color, sprite_id := "") -> void:
-	if SpriteAnimator.has_sheet(sprite_id):
+	var look: Dictionary = base.get("appearance", {})
+	if not look.is_empty() or SpriteAnimator.has_sheet(sprite_id):
 		_anim = SpriteAnimator.new()
-		_anim.setup(sprite_id)
+		if look.is_empty():
+			_anim.setup(sprite_id)
+		else:
+			_anim.setup_layered(look)
 		_sprite = _anim
 		add_child(_anim)
 		add_child(Placeholder.blob_shadow(0.35))

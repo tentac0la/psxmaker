@@ -1,21 +1,43 @@
 {
 	"_doc": "CLASHES: big forced roll-offs between two champions, with an ult finisher. A clash is ARMED while 'when' is true (condition language) and it hasn't happened yet (once_flag unset). It FIRES on its trigger: adjacent (a and b end a move within 1.8 m), round_start, hp_below (b's HP fraction under hp_below, checked each round and after moves), or dialogue (event {\"type\": \"clash\", \"id\": ...}). a / b: a unit id (\"fighter\") or room uid (\"room_b_Lieutenant\"); a may be \"party\" (whichever party member qualifies first). roll: skill/stat/save each side adds to a d20 (or a_roll / b_roll separately). exchanges: best of N (ties re-roll). a_ult / b_ult: name, color, anim (sprite animation for the finisher). win / lose (from side a's point of view): damage (to the loser), status + rounds (on the loser), end: surrender (all enemies in the fight give up) | defeat (loser is taken out, enemies surrender) | flee (enemies leave) | retreat (party withdraws to the room's start) | none. set: flags. xp. dialogue: played after.",
-
 	"lieutenant_duel": {
 		"name": "Duel at the Toll",
 		"when": "lt_duel_accepted",
 		"trigger": "adjacent",
-		"a": "fighter",
+		"a": "player",
 		"b": "bandit_lieutenant",
 		"roll": "athletics",
 		"exchanges": 3,
 		"once_flag": "lt_clash_done",
-		"a_ult": {"name": "IRON TEMPEST", "color": "#4a8ae9", "anim": "slash"},
-		"b_ult": {"name": "BLOOD TOLL", "color": "#c02a2a", "anim": "slash"},
-		"win":  {"damage": "6d10", "end": "surrender", "xp": 300, "set": {"lt_beaten_in_duel": true}, "dialogue": "clash_lt_win"},
-		"lose": {"damage": "3d10", "status": "stunned", "rounds": 1, "end": "none", "set": {"lt_won_duel": true}}
+		"a_ult": {
+			"name": "IRON TEMPEST",
+			"color": "#4a8ae9",
+			"anim": "slash"
+		},
+		"b_ult": {
+			"name": "BLOOD TOLL",
+			"color": "#c02a2a",
+			"anim": "slash"
+		},
+		"win": {
+			"damage": "6d10",
+			"end": "surrender",
+			"xp": 300,
+			"set": {
+				"lt_beaten_in_duel": true
+			},
+			"dialogue": "clash_lt_win"
+		},
+		"lose": {
+			"damage": "3d10",
+			"status": "stunned",
+			"rounds": 1,
+			"end": "none",
+			"set": {
+				"lt_won_duel": true
+			}
+		}
 	},
-
 	"lieutenant_last_stand": {
 		"name": "Last Stand",
 		"when": "bandits_hostile and not lt_duel_accepted",
@@ -26,9 +48,29 @@
 		"roll": "str",
 		"exchanges": 1,
 		"once_flag": "lt_last_stand_done",
-		"a_ult": {"name": "FINISHING BLOW", "color": "#e8d27a", "anim": "slash"},
-		"b_ult": {"name": "DESPERATE FURY", "color": "#c02a2a", "anim": "slash"},
-		"win":  {"damage": "4d10", "end": "defeat", "xp": 150},
-		"lose": {"damage": "2d10", "status": "prone", "rounds": 1, "end": "flee", "set": {"lt_escaped": true}}
+		"a_ult": {
+			"name": "FINISHING BLOW",
+			"color": "#e8d27a",
+			"anim": "slash"
+		},
+		"b_ult": {
+			"name": "DESPERATE FURY",
+			"color": "#c02a2a",
+			"anim": "slash"
+		},
+		"win": {
+			"damage": "4d10",
+			"end": "defeat",
+			"xp": 150
+		},
+		"lose": {
+			"damage": "2d10",
+			"status": "prone",
+			"rounds": 1,
+			"end": "flee",
+			"set": {
+				"lt_escaped": true
+			}
+		}
 	}
 }

@@ -235,6 +235,8 @@ func _refresh_journal() -> void:
 	t += "\n\n[color=#e8d27a]Completed[/color]\n" + ("\n".join(done) if done else "  none")
 	t += "\n\n[color=#e8d27a]Approval[/color]\n"
 	for u in main.party:
+		if u.unit_id == "player":
+			continue
 		var a := int(GameState.flags.get("approval_" + u.unit_id, 0))
 		var mood := "devoted" if a >= 10 else ("friendly" if a >= 4 else ("neutral" if a > -4 else ("wary" if a > -10 else "hostile")))
 		t += "  %s: %+d (%s)\n" % [u.display_name, a, mood]

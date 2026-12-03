@@ -5,7 +5,6 @@ extends Node
 enum Mode { EXPLORE, DIALOGUE, COMBAT, BUSY }
 
 const ROOM_DIR := "res://rooms/%s.tscn"   # room id = scene file name
-const PARTY_IDS := ["fighter", "ranger", "wizard", "cleric"]
 const LOW_RES := Vector2i(320, 240)
 const TALK_RANGE := 2.5
 const GATHER_RANGE := 6.0
@@ -38,6 +37,7 @@ var leader_index := 0
 var _pending_talk: Unit
 var _queued_dialogue := ""
 var _pending_open: Interactable
+var _pending_help: Unit
 const LOOT_RANGE := 1.6
 var _gather_msg_cooldown := 0.0
 var _follow_timer := 0.0
@@ -123,6 +123,19 @@ func _ready() -> void:
 			_screenshot("res://screenshot.png")
 			get_tree().quit()
 			return
+		if "look" in args:   # test: two creator-made characters beside the party
+			for i in 2:
+				var look := Appearance.default_look()
+				look["body_type"] = ["a", "b"][i]
+				look["hair"] = ["afro", "curtains_long"][i]
+				look["armor"] = ["leather", "none"][i]
+				look["colors"]["cloth1"] = ["#a02a2a", "#2a8a7a"][i]
+				var t := Unit.new()
+				t.setup("look_test", {"name": "Look %d" % i, "hp": 10, "appearance": look})
+				world.add_child(t)
+				t.global_position = _snap_to_nav(leader().global_position + Vector3(1.2 + i * 1.0, 0, -0.6))
+				t.snap_to_ground()
+			camera_rig.camera.size = 7.0
 		if "journal" in args:
 			GameState.set_flag("quest_toll", 1)
 			GameState.set_flag("quest_watch", 2)
@@ -196,7 +209,13 @@ func _build_viewport() -> void:
 
 
 func _create_party() -> void:
-	for id in PARTY_IDS:
+	if GameState.player_def.is_empty() and GameState.pending_load == "":
+		GameState.set_player(GameState.default_player())   # test runs / F6 on a room skip the creator
+	for u in party:
+		u.queue_free()
+	party = []
+	leader_index = 0
+	for id in GameState.party_ids():
 		var u := Unit.new()
 		u.setup(id, GameState.units_db.get(id, {}))
 		u.uid = id
@@ -323,6 +342,16 @@ func queue_dialogue(id: String) -> void:
 
 
 func _explore_process(delta: float) -> void:
+	if not leader() or not leader().alive:
+		if not party.any(func(u): return u.alive):
+			_party_wiped()
+			return
+		var old := leader()
+		_ensure_leader_alive()
+		camera_rig.target = leader()
+		_update_highlights()
+		if old:
+			hud.post("%s is down. Now controlling %s." % [old.display_name, leader().display_name])
 	var lead := leader()
 	if _queued_dialogue != "" and not Dialogue.active:
 		var id := _queued_dialogue
@@ -351,6 +380,13 @@ func _explore_process(delta: float) -> void:
 		if MoveRules.flat_dist(lead.global_position, trig["pos"]) <= float(trig["radius"]) and cutscenes.can_play(str(trig["cutscene"])):
 			cutscenes.play(str(trig["cutscene"]))
 			return
+	if _pending_help and is_instance_valid(_pending_help):
+		if _pending_help.alive:
+			_pending_help = null
+		elif MoveRules.flat_dist(lead.global_position, _pending_help.global_position) <= TALK_RANGE:
+			lead.stop()
+			help_up(lead, _pending_help)
+			_pending_help = null
 	if _pending_open and is_instance_valid(_pending_open):
 		if MoveRules.flat_dist(lead.global_position, _pending_open.global_position) <= LOOT_RANGE:
 			lead.stop()
@@ -508,6 +544,22 @@ func drop_item(id: String) -> void:
 	hud.post("Dropped %s." % GameState.item_name(id))
 
 
+## BG3's Help: get a downed ally back up at 1 HP.
+func help_up(helper: Unit, downed: Unit) -> void:
+	downed.revive(1)
+	helper.act("", downed.global_position)
+	hud.post("%s helps %s up." % [helper.display_name, downed.display_name])
+	Audio.sfx("ui_open")
+
+
+## Everyone is down outside combat (traps, fire): same as losing a fight.
+func _party_wiped() -> void:
+	mode = Mode.BUSY
+	hud.post("-- The party has fallen.")
+	if not smoke_test:
+		game_over.show_screen()
+
+
 ## Using an object while exploring (the leader is next to it).
 func interact(it: Interactable) -> void:
 	if it.is_container():
@@ -609,6 +661,9 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 
 func _on_unit_died(u: Unit) -> void:
 	hud.post("%s falls." % u.display_name)
+	if u.faction == "party" and mode != Mode.COMBAT:
+		u.stop()
+		hud.post("  Click %s to help them up." % u.display_name)
 	if u.faction != "party" and room:
 		GameState.mark_dead(room.room_id, u.uid)
 		var xp := int(u.base.get("xp", 0))
@@ -727,6 +782,12 @@ func _explore_click() -> void:
 		if MoveRules.flat_dist(lead.global_position, picked.global_position) > TALK_RANGE:
 			lead.follow_path(nav_path(lead.global_position, picked.global_position))
 		return
+	if picked is Unit and picked.faction == "party" and not picked.alive:
+		_pending_help = picked
+		_pending_open = null
+		if MoveRules.flat_dist(lead.global_position, picked.global_position) > TALK_RANGE:
+			lead.follow_path(nav_path(lead.global_position, picked.global_position))
+		return
 	if picked is Unit and picked.faction == "enemy":
 		hud.post("%s attacks!" % lead.display_name)
 		start_combat()
@@ -749,6 +810,17 @@ func _combat_click() -> void:
 	if busy or u == null or combat.is_ai_controlled(u):
 		return
 	var obj = _pick_object()
+	if selected_ability == "" and obj is Unit and obj.faction == "party" and not obj.alive:
+		if MoveRules.flat_dist(u.global_position, obj.global_position) > TALK_RANGE:
+			hud.post("Get next to %s to help them up." % obj.display_name)
+		elif not u.has_action:
+			hud.post("Helping takes an action.")
+		else:
+			u.has_action = false
+			help_up(u, obj)
+			if not obj in combat.order:
+				combat.order.append(obj)
+		return
 	if selected_ability == "" and obj is Interactable and obj.is_door() and not obj.open \
 			and MoveRules.flat_dist(u.global_position, obj.global_position) <= LOOT_RANGE:
 		if obj.is_locked():
@@ -1007,9 +1079,9 @@ func _pick_object():
 	var best = null
 	var best_d := 10.0   # pixels in the 320x240 view
 	for u in all_units():
-		if not u.alive:
+		if not u.alive and u.faction != "party":   # downed allies stay clickable (Help)
 			continue
-		var d := cam.unproject_position(u.global_position + Vector3(0, 0.75, 0)).distance_to(mp)
+		var d := cam.unproject_position(u.global_position + Vector3(0, 0.75 if u.alive else 0.3, 0)).distance_to(mp)
 		if d < best_d:
 			best_d = d
 			best = u
@@ -1044,6 +1116,8 @@ func load_saved_game(slot := "quick") -> void:
 	if not GameState.load_game(slot):
 		hud.post("No save found.")
 		return
+	if party.map(func(u): return u.unit_id) != GameState.party_ids():
+		_create_party()   # a save made with a different protagonist
 	combat.abort()
 	selected_ability = ""
 	busy = false
@@ -1221,6 +1295,29 @@ func _smoke_phase1() -> void:
 	var caught := DataValidator.validate().size()
 	GameState.classes_db["fighter"]["levels"]["1"]["abilities"].erase("no_such_ability")
 	ok.call("validator", probs.is_empty() and caught == 1, "clean=%d injected=%d" % [probs.size(), caught])
+	# character creator: build a character, install it, party = player + 3 companions, layered sprite
+	var cc: Control = load("res://scenes/character_creator.tscn").instantiate()
+	add_child(cc)
+	cc.stats["str"] = 15
+	cc.stats["cha"] = 15   # over budget: must be refused by the UI rule
+	var over: bool = cc.points_left() < 0
+	cc.stats = cc.PRESETS["wizard"].duplicate()
+	cc.cls = "wizard"
+	var def: Dictionary = cc.build_def()
+	cc.queue_free()
+	var saved_player := GameState.player_def.duplicate(true)
+	GameState.set_player(def)
+	var ids := GameState.party_ids()
+	GameState.set_player(saved_player)
+	ok.call("creator", over and ids.size() == 4 and ids[0] == "player" and "wizard" not in ids and party[0].unit_id == "player"
+		and party[0]._anim != null and party[0]._anim.material_override is ShaderMaterial, "party %s" % [ids])
+	# downed outside combat: control passes on, a click helps them up
+	var down: Unit = party[1]
+	down.take_damage(999, "force")
+	_explore_process(0.0)
+	var moved_on := leader() != down
+	help_up(leader(), down)
+	ok.call("downed explore", moved_on and down.alive and down.hp == 1, "leader %s" % leader().display_name)
 	# audio
 	Audio.sfx("hit")
 	Audio.music("combat")
