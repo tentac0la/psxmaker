@@ -271,6 +271,11 @@ New game opens `scenes/character_creator.tscn`, where you set the name, body typ
 - Downed party members outside combat: control passes to the next standing member. Click the downed member to walk over and help them up at 1 HP.
 
 ## Importing assets (LPC / OpenGameArt packs)
+**In the editor (no terminal):** PSX Room panel → **Import** tab → *Choose downloaded folder…* → fill in who made it and the license → *Import*. New props show up in the **Props** tab (click to place), textures in the **Paint** tab (select blocks, click to paint). Needs Python 3 with Pillow installed (`pip install pillow`), and ffmpeg for audio.
+
+Already imported: LPC castle floors/walls, dungeon/sewer/lava/grass/dirt/water textures (349), LPC furniture and objects as props (82: barrels, chests, beds, chairs, shelves, stoves, signs, torches), CC0 combat/UI sounds and music.
+
+**From the terminal:**
 1. Make `import/<pack name>/` and put the downloaded files in it (this folder is git-ignored).
 2. Run `python3 tools/import_assets.py`. The first time, it writes `import/<pack>/pack.json`, pre-filled from any credits file it finds. Fill in `authors` and `license`, then run it again.
 3. Run `godot --headless --import --path .`, or just switch to the editor.
@@ -279,7 +284,8 @@ New game opens `scenes/character_creator.tscn`, where you set the name, body typ
 |---|---|---|
 | LPC character sheet (832 px wide) | `art/sprites/<id>.png` + `data/sprites.json` | `"sprite": "<id>"` in units.json |
 | Icon grid (path mentions icon/item) | `art/icons/<id>.png` + `data/icons.json` | `"icon": "<id>:<name>"` in items.json |
-| Tileset (path mentions tile/terrain/wall/floor) | one texture per solid tile in `art/textures/<id>/` | PSX Room dock → Texture → Pick texture |
+| Tileset (path mentions tile/terrain/wall/floor) | one texture per solid tile in `art/textures/<id>/` | PSX Room panel → Paint tab |
+| Object sheet (path mentions object/prop/furniture/interior) | one prop per object in `art/props/<id>/` + `data/props.json` | PSX Room panel → Props tab; or an Object marker's `prop` field for chest/barrel art |
 | Music (music/bgm folder, or 15 s or longer) | `audio/music/` + `data/audio.json` (loops) | `"music": "<id>"` |
 | Sound effect | `audio/sfx/` + `data/audio.json` | `Audio.sfx("<id>")`. Map a file to an existing id in pack.json `"sfx"` to replace that placeholder sound |
 

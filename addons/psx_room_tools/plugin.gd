@@ -7,13 +7,22 @@ extends EditorPlugin
 const ROOM_DIR := "res://rooms/"
 const SNAP := 0.5
 
-var dock: VBoxContainer
+var dock: VBoxContainer   # the Build tab
+var tabs: TabContainer    # the whole panel: Build / Props / Textures / Import
 var _room_name: LineEdit
+var _props_list: ItemList
+var _props_filter: LineEdit
+var _tex_list: ItemList
+var _tex_filter: LineEdit
+var _imp: Dictionary = {}   # Import tab controls
 
 
 func _enter_tree() -> void:
+	tabs = TabContainer.new()
+	tabs.name = "PSX Room"
 	dock = VBoxContainer.new()
-	dock.name = "PSX Room"
+	dock.name = "Build"
+	tabs.add_child(dock)
 
 	_header("Room")
 	var row := HBoxContainer.new()
@@ -36,11 +45,6 @@ func _enter_tree() -> void:
 		["Platform", func(): _add_block("platform")],
 		["Ramp", func(): _add_block("ramp")],
 	])
-	_header("Texture (selected blocks)")
-	_grid([
-		["Pick texture...", _pick_texture],
-		["Clear texture", func(): _set_texture(null)],
-	])
 	_header("Contents")
 	_grid([
 		["Unit", func(): _add_marker(UnitSpawn.new(), "Unit")],
@@ -62,15 +66,25 @@ func _enter_tree() -> void:
 	help.modulate = Color(1, 1, 1, 0.7)
 	dock.add_child(help)
 
-	add_control_to_dock(DOCK_SLOT_RIGHT_BL, dock)   # own panel under the Inspector
+	_build_props_tab()
+	_build_textures_tab()
+	_build_import_tab()
+	EditorInterface.get_resource_filesystem().filesystem_changed.connect(_refresh_palettes)
+	add_control_to_dock(DOCK_SLOT_RIGHT_BL, tabs)   # own panel under the Inspector
+	if OS.get_environment("PSX_PANEL_TAB") != "":   # screenshots/docs: open on a given tab
+		tabs.current_tab = int(OS.get_environment("PSX_PANEL_TAB"))
+		_refresh_palettes.call_deferred()
 	if "--psx-plugin-selftest" in OS.get_cmdline_user_args():
 		_selftest.call_deferred()
 
 
 func _exit_tree() -> void:
-	if dock:
-		remove_control_from_docks(dock)
-		dock.queue_free()
+	if tabs:
+		var fs := EditorInterface.get_resource_filesystem()
+		if fs.filesystem_changed.is_connected(_refresh_palettes):
+			fs.filesystem_changed.disconnect(_refresh_palettes)
+		remove_control_from_docks(tabs)
+		tabs.queue_free()
 
 
 ## Called by the editor right before saving: keep the room's navmesh in sync with its blocks.
@@ -150,19 +164,6 @@ func _add_marker(m: RoomMarker, base: String) -> void:
 		return
 	m.position = _drop_point()
 	_commit(root, m, base, root)
-
-
-## Imported textures live in art/textures/<pack>/ (tools/import_assets.py).
-func _pick_texture() -> void:
-	var fd := EditorFileDialog.new()
-	fd.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
-	fd.access = EditorFileDialog.ACCESS_RESOURCES
-	fd.current_dir = "res://art/textures" if DirAccess.dir_exists_absolute("res://art/textures") else "res://art"
-	fd.add_filter("*.png", "Textures")
-	fd.file_selected.connect(func(path): _set_texture(load(path)); fd.queue_free())
-	fd.canceled.connect(fd.queue_free)
-	EditorInterface.get_base_control().add_child(fd)
-	fd.popup_file_dialog()
 
 
 func _set_texture(tex: Texture2D) -> void:
@@ -337,8 +338,348 @@ func _selftest() -> void:
 	ex2.to_room = "room_a"
 	ex2.to_spawn = "from_b"
 	_add_marker(ex2, "Exit")
+	# palettes: place the first prop, paint a block with the first texture
+	_refresh_palettes()
+	print("[selftest] palettes: props=%d textures=%d" % [_props_list.item_count, _tex_list.item_count])
+	if _props_list.item_count > 0:
+		EditorInterface.get_selection().clear()
+		_place_prop(_props_list.get_item_metadata(0))
+	var blocks := EditorInterface.get_edited_scene_root().find_children("*", "PSXBlock", true, false)
+	if _tex_list.item_count > 1 and not blocks.is_empty():
+		EditorInterface.get_selection().clear()
+		EditorInterface.get_selection().add_node(blocks[0])
+		_paint(_tex_list.get_item_metadata(1))
+	var props := EditorInterface.get_edited_scene_root().find_children("*", "PSXProp", true, false)
+	print("[selftest] placed props=%d, block textured=%s, prop solid body=%s" % [props.size(),
+		blocks[0].texture != null if not blocks.is_empty() else false,
+		props[0].get_node_or_null("_prop_body") != null if not props.is_empty() else false])
+	# Import tab, end to end: env PSX_IMPORT_TEST = a folder of PNGs outside the project
+	var it := OS.get_environment("PSX_IMPORT_TEST")
+	if it != "":
+		_set_import_dir(it)
+		_imp["authors"].text = "Test Artist"
+		_imp["kind"].select(2)   # props
+		_run_import()
+		print("[selftest] import log: ", _imp["log"].text.replace("\n", " | "))
 	_validate()
 	EditorInterface.save_scene()
 	await get_tree().create_timer(1.0).timeout
 	print("[selftest] saved")
 	get_tree().quit()
+
+
+# --- Props and Textures palettes ---------------------------------------------------------
+
+func _palette(tab_name: String, hint: String, on_pick: Callable) -> Array:
+	var v := VBoxContainer.new()
+	v.name = tab_name
+	tabs.add_child(v)
+	var l := Label.new()
+	l.text = hint
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 11)
+	l.modulate = Color(1, 1, 1, 0.75)
+	v.add_child(l)
+	var f := LineEdit.new()
+	f.placeholder_text = "Search"
+	f.clear_button_enabled = true
+	v.add_child(f)
+	var list := ItemList.new()
+	list.icon_mode = ItemList.ICON_MODE_TOP
+	list.max_columns = 0
+	list.same_column_width = true
+	list.fixed_column_width = 76
+	list.fixed_icon_size = Vector2i(56, 56)
+	list.max_text_lines = 2
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list.custom_minimum_size.y = 260
+	list.item_selected.connect(func(i):
+		on_pick.call(list.get_item_metadata(i))
+		list.deselect_all())
+	v.add_child(list)
+	f.text_changed.connect(func(_t): _refresh_palettes())
+	return [list, f]
+
+
+func _build_props_tab() -> void:
+	var r := _palette("Props", "Click a prop to place it where the 3D view is looking (then drag it with W). "
+		+ "With an Object (chest, barrel...) selected, clicking gives it that art instead. Get more props from the Import tab.", _place_prop)
+	_props_list = r[0]
+	_props_filter = r[1]
+
+
+func _build_textures_tab() -> void:
+	var r := _palette("Paint", "Select floors or walls in the room, then click a texture to paint them. "
+		+ "Click \"(none)\" to go back to plain colours. Get more from the Import tab (tilesets).", _paint)
+	_tex_list = r[0]
+	_tex_filter = r[1]
+
+
+func _refresh_palettes() -> void:
+	if _props_list == null:
+		return
+	_props_list.clear()
+	var props: Dictionary = GameData.table("props")
+	var ids: Array = props.keys().filter(func(k): return not str(k).begins_with("_"))
+	ids.sort()
+	var q := _props_filter.text.to_lower()
+	for id in ids:
+		var d: Dictionary = props[id]
+		var nm := str(d.get("name", id))
+		if q != "" and not (q in nm.to_lower() or q in str(id)):
+			continue
+		var path := str(d.get("texture", ""))
+		var i := _props_list.add_item(nm, load(path) if ResourceLoader.exists(path) else null)
+		_props_list.set_item_metadata(i, id)
+		_props_list.set_item_tooltip(i, "%s\n%s" % [id, "solid" if d.get("solid", true) else "walk-through"])
+	_tex_list.clear()
+	var none := _tex_list.add_item("(none)")
+	_tex_list.set_item_metadata(none, "")
+	q = _tex_filter.text.to_lower()
+	for path in _files("res://art/textures", ".png"):
+		if q != "" and not q in path.to_lower():
+			continue
+		var i := _tex_list.add_item(path.get_base_dir().get_file() + "\n" + path.get_file().get_basename(), load(path) if ResourceLoader.exists(path) else null)
+		_tex_list.set_item_metadata(i, path)
+		_tex_list.set_item_tooltip(i, path)
+
+
+func _files(dir: String, ext: String) -> Array:
+	var out: Array = []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if f.ends_with(ext):
+			out.append(dir + "/" + f)
+	for sub in d.get_directories():
+		out.append_array(_files(dir + "/" + sub, ext))
+	return out
+
+
+func _place_prop(id: String) -> void:
+	var sel := EditorInterface.get_selection().get_selected_nodes()
+	if sel.size() == 1 and (sel[0] is InteractableSpawn or sel[0] is PSXProp):
+		var ur := get_undo_redo()
+		ur.create_action("Set prop art")
+		ur.add_do_property(sel[0], "prop", id)
+		ur.add_undo_property(sel[0], "prop", sel[0].prop)
+		ur.commit_action()
+		return
+	var root := _room_root()
+	if root == null:
+		return
+	var geo := root.get_node_or_null(Room.GEOMETRY)
+	if geo == null:
+		_popup("This room has no 'Geometry' NavigationRegion3D.")
+		return
+	var p := PSXProp.new()
+	p.prop = id
+	p.position = _drop_point()
+	_commit(geo, p, str(PSXProp.info(id).get("name", "Prop")).to_pascal_case().left(24), root)
+
+
+func _paint(path: String) -> void:
+	_set_texture(load(path) if path != "" else null)
+
+
+# --- Import tab: a downloaded folder -> credited, converted, ready to place ----------------
+
+const LICENSES := ["CC-BY-SA 3.0 / GPL 3.0 (LPC)", "CC0", "CC-BY 3.0", "CC-BY 4.0", "CC-BY-SA 3.0", "CC-BY-SA 4.0",
+	"OGA-BY 3.0", "GPL 3.0", "Other (type it below)"]
+const KINDS := [["Let it guess", ""], ["Floor and wall textures (tileset)", "tiles"], ["Props (objects, furniture)", "props"],
+	["Characters (LPC sheets)", "character"], ["Item icons", "icons"], ["Music", "music"], ["Sound effects", "sfx"]]
+
+
+func _build_import_tab() -> void:
+	var v := VBoxContainer.new()
+	v.name = "Import"
+	var sc := ScrollContainer.new()
+	sc.name = "Import"
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(v)
+	tabs.add_child(sc)
+	var intro := Label.new()
+	intro.text = "1. Download a pack (OpenGameArt, LPC, itch.io) and unzip it.\n2. Choose the folder.\n3. Say who made it and the license (check its page or readme).\n4. Import. New art shows up in the Props and Paint tabs."
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_font_size_override("font_size", 11)
+	v.add_child(intro)
+	var pick := Button.new()
+	pick.text = "Choose downloaded folder..."
+	pick.pressed.connect(_choose_import_dir)
+	v.add_child(pick)
+	_imp["folder"] = _field_label(v, "(no folder yet)")
+	_imp["name"] = _field(v, "Pack name", "e.g. lpc_castle")
+	_imp["authors"] = _field(v, "Made by (comma-separated)", "e.g. Lanea Zimmerman (Sharm)")
+	var lic := OptionButton.new()
+	for t in LICENSES:
+		lic.add_item(t)
+	_label(v, "License")
+	v.add_child(lic)
+	_imp["license"] = lic
+	_imp["license_other"] = _field(v, "", "only for Other")
+	_imp["source"] = _field(v, "Where you got it (web address)", "https://opengameart.org/content/...")
+	var kind := OptionButton.new()
+	for k in KINDS:
+		kind.add_item(k[0])
+	_label(v, "What's in it")
+	v.add_child(kind)
+	_imp["kind"] = kind
+	var go := Button.new()
+	go.text = "Import"
+	go.pressed.connect(_run_import)
+	v.add_child(go)
+	var again := Button.new()
+	again.text = "Re-run every pack in import/"
+	again.pressed.connect(func(): _run_importer([]))
+	v.add_child(again)
+	_label(v, "Credits and readme found in the folder:")
+	var notes := TextEdit.new()
+	notes.editable = false
+	notes.custom_minimum_size.y = 110
+	notes.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	v.add_child(notes)
+	_imp["notes"] = notes
+	_label(v, "Result:")
+	var lg := TextEdit.new()
+	lg.editable = false
+	lg.custom_minimum_size.y = 140
+	v.add_child(lg)
+	_imp["log"] = lg
+
+
+func _label(parent: Control, text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 11)
+	parent.add_child(l)
+	return l
+
+
+func _field_label(parent: Control, text: String) -> Label:
+	var l := _label(parent, text)
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.modulate = Color(1, 1, 1, 0.7)
+	return l
+
+
+func _field(parent: Control, label: String, hint: String) -> LineEdit:
+	if label != "":
+		_label(parent, label)
+	var e := LineEdit.new()
+	e.placeholder_text = hint
+	parent.add_child(e)
+	return e
+
+
+func _choose_import_dir() -> void:
+	var fd := EditorFileDialog.new()
+	fd.file_mode = EditorFileDialog.FILE_MODE_OPEN_DIR
+	fd.access = EditorFileDialog.ACCESS_FILESYSTEM
+	fd.title = "Choose the unzipped pack folder"
+	fd.dir_selected.connect(func(path): _set_import_dir(path); fd.queue_free())
+	fd.canceled.connect(fd.queue_free)
+	EditorInterface.get_base_control().add_child(fd)
+	fd.popup_file_dialog()
+
+
+func _set_import_dir(path: String) -> void:
+	_imp["dir"] = path
+	_imp["folder"].text = path
+	_imp["name"].text = path.get_file().to_snake_case().replace("-", "_").replace(" ", "_")
+	# show any credits/readme text, and pre-fill what we can
+	var text := ""
+	for f in _files_any(path, 2):
+		var low: String = str(f).get_file().to_lower()
+		if low.begins_with("credit") or low.begins_with("licen") or low.begins_with("readme") or low.begins_with("attribution") or low.begins_with("authors"):
+			text += "== " + f.get_file() + " ==\n" + FileAccess.get_file_as_string(f).left(1500) + "\n\n"
+	_imp["notes"].text = text if text != "" else "(none found: check the download page for the author and license)"
+	var flat := text.to_lower().replace("-", "").replace(" ", "")
+	for i in LICENSES.size():
+		var key := str(LICENSES[i]).split(" (")[0].split(" / ")[0].to_lower().replace("-", "").replace(" ", "")
+		if key != "other" and key in flat and (not "(LPC)" in str(LICENSES[i]) or "gpl" in flat):
+			_imp["license"].select(i)
+			break
+	var old := path.path_join("pack.json")
+	if FileAccess.file_exists(old):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(old))
+		if d is Dictionary:
+			_imp["authors"].text = ", ".join(d.get("authors", []))
+			_imp["source"].text = str(d.get("source", ""))
+
+
+func _files_any(dir: String, depth: int) -> Array:
+	var out: Array = []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for f in d.get_files():
+		out.append(dir.path_join(f))
+	if depth > 0:
+		for sub in d.get_directories():
+			out.append_array(_files_any(dir.path_join(sub), depth - 1))
+	return out
+
+
+func _run_import() -> void:
+	var src := str(_imp.get("dir", ""))
+	var nm: String = _imp["name"].text.strip_edges().to_snake_case()
+	var authors: Array = Array(_imp["authors"].text.split(",", false)).map(func(a): return a.strip_edges())
+	var lic_i: int = _imp["license"].selected
+	var lic: String = _imp["license_other"].text.strip_edges() if lic_i == LICENSES.size() - 1 else str(LICENSES[lic_i]).replace(" (LPC)", "")
+	if src == "" or nm == "":
+		_popup("Choose the pack folder first.")
+		return
+	if authors.is_empty() or lic == "":
+		_popup("Fill in who made it and the license. It goes on the Credits screen, and the game's data check won't pass without it.")
+		return
+	var dest := ProjectSettings.globalize_path("res://import").path_join(nm)
+	if src.simplify_path() != dest.simplify_path():
+		_copy_dir(src, dest)
+	var meta := {}
+	if FileAccess.file_exists(dest.path_join("pack.json")):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(dest.path_join("pack.json")))
+		if d is Dictionary:
+			meta = d
+	meta["authors"] = authors
+	meta["license"] = lic
+	meta["source"] = _imp["source"].text.strip_edges()
+	var kind: String = KINDS[_imp["kind"].selected][1]
+	if kind != "":
+		meta["kinds"] = {"*": kind}
+	elif meta.has("kinds") and meta["kinds"].get("*", "") != "":
+		meta["kinds"].erase("*")
+	var f := FileAccess.open(dest.path_join("pack.json"), FileAccess.WRITE)
+	f.store_string(JSON.stringify(meta, "\t"))
+	f.close()
+	_run_importer(["--pack", nm])
+
+
+func _copy_dir(from: String, to: String) -> void:
+	DirAccess.make_dir_recursive_absolute(to)
+	var d := DirAccess.open(from)
+	if d == null:
+		return
+	for f in d.get_files():
+		d.copy(from.path_join(f), to.path_join(f))
+	for sub in d.get_directories():
+		_copy_dir(from.path_join(sub), to.path_join(sub))
+
+
+## Runs tools/import_assets.py with whichever Python is installed, then rescans the project.
+func _run_importer(extra: Array) -> void:
+	var lg: TextEdit = _imp["log"]
+	var py := ""
+	for cand in ["python3", "python", "py"]:
+		if OS.execute(cand, ["-c", "import PIL"], [], true) == 0:
+			py = cand
+			break
+	if py == "":
+		lg.text = "Python 3 with Pillow wasn't found.\nInstall Python from python.org, then run:  pip install pillow\n(ffmpeg is also needed for music/sound conversion.)"
+		return
+	var out: Array = []
+	var proj := ProjectSettings.globalize_path("res://")
+	var code := OS.execute(py, [proj.path_join("tools/import_assets.py"), "--project", proj] + extra, out, true)
+	lg.text = "\n".join(out) + ("" if code == 0 else "\n(importer exited with code %d)" % code)
+	EditorInterface.get_resource_filesystem().scan()

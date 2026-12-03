@@ -141,6 +141,17 @@ func _ready() -> void:
 				t.global_position = _snap_to_nav(leader().global_position + Vector3(1.0 + (i % 5) * 1.0, 0, -0.6 + (i / 5) * 1.3))
 				t.snap_to_ground()
 			camera_rig.camera.size = 7.0
+			# imported LPC props and a textured floor patch
+			var pids := ["lpc_objects_barrel_00", "lpc_objects_chests_00", "lpc_objects_country_00", "lpc_objects_country_01",
+				"lpc_objects_kitchen_00", "lpc_objects_cabinets_06", "lpc_castle_props_castle_lightsources_00", "lpc_objects_signs_00"]
+			for i in pids.size():
+				var pr := PSXProp.new()
+				pr.prop = pids[i]
+				world.add_child(pr)
+				pr.global_position = _snap_to_nav(leader().global_position + Vector3(-2.5 + i * 0.9, 0, 2.2))
+			for b in world.find_children("*", "PSXBlock", true, false):
+				if b.size.y < 1.0 and b.size.x >= 6.0:
+					b.texture = load("res://art/textures/lpc_castle_castlefloors/012.png")
 		if "journal" in args:
 			GameState.set_flag("quest_toll", 1)
 			GameState.set_flag("quest_watch", 2)

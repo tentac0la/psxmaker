@@ -123,7 +123,7 @@ func spawn_contents(main) -> void:
 		add_surface(d["type"], d["pos"], d["radius"], d.get("rounds", -1))
 	for d in interactable_defs:
 		var it := Interactable.new()
-		it.setup(d["uid"], d["kind"])
+		it.setup(d["uid"], d["kind"], str(d.get("prop", "")))
 		_interactables.add_child(it)
 		it.global_position = d["pos"]
 		it.rotation.y = float(d.get("yaw", 0.0))

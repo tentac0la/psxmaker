@@ -1,4 +1,5 @@
-# Drop downloaded asset packs here, one folder per pack, then run tools/import_assets.py.
-# Packs stay out of git; only the converted files and data/assets.json are committed.
+# Drop downloaded asset packs here, one folder per pack, then use the PSX Room panel Import tab
+# (or run tools/import_assets.py). Packs stay out of git; only converted files and data/assets.json are committed.
 *
 !.gitignore
+!.gdignore

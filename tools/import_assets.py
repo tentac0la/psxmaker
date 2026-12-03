@@ -20,7 +20,8 @@ Every pack needs import/<pack>/pack.json with who made it and under what license
       "sfx": {"impact_03.ogg": "hit"},         // register a sound under an existing id (replaces the synth)
       "music": {"battle_loop.ogg": "combat"},  // same for music ids (explore, combat, camp, victory)
       "psx_audio": true,                       // sfx -> 22 kHz mono (smaller, crunchier)
-      "psx_colors": true                       // reduce tile textures to 15-bit colour
+      "psx_colors": true,                      // reduce tile textures to 15-bit colour
+      "prop_grid": {"chests.png": 32}          // props packed edge to edge: cut on a grid instead
     }
 If pack.json is missing, a template is written (pre-filled from any CREDITS/LICENSE file found)
 and the pack is skipped until you fill it in. The game's data check fails on any imported file
@@ -30,6 +31,8 @@ What each file becomes (auto-sorted by folder name, then by size/length):
     LPC character sheet (832 px wide, 64 px frames) -> art/sprites/<id>.png + data/sprites.json   (use as "sprite": "<id>")
     icon grid  (path mentions icon/item)            -> art/icons/<id>.png    + data/icons.json     (use as "icon": "<id>:<name>")
     tileset    (path mentions tile/terrain/texture) -> art/textures/<id>/<n>.png  (PSXBlock "texture" in the room editor)
+    props      (path mentions object/prop/furniture/interior) -> art/props/<id>/<n>.png + data/props.json
+               (each separate object on the sheet becomes one prop; place them from the PSX Room panel)
     music      (folder music/bgm/song, or >= 15 s)  -> audio/music/<id>.<ext> + data/audio.json "music"
     sfx        (anything shorter)                   -> audio/sfx/<id>.<ext>   + data/audio.json "sfx"
 Credits: data/assets.json (shown on the Credits screen). Run `godot --headless --import --path .` after.
@@ -98,11 +101,12 @@ def guess_credits(pack_dir):
 
 
 def classify(rel, path, rules):
-    for pattern, kind in rules.get("kinds", {}).items():
-        if fnmatch.fnmatch(rel, pattern) or fnmatch.fnmatch(os.path.basename(rel), pattern):
-            return kind
     low = rel.lower()
     ext = os.path.splitext(low)[1]
+    for pattern, kind in rules.get("kinds", {}).items():
+        if fnmatch.fnmatch(rel, pattern) or fnmatch.fnmatch(os.path.basename(rel), pattern):
+            if kind == "skip" or (kind in ("music", "sfx")) == (ext in AUDIO) and (ext in AUDIO or ext == ".png"):
+                return kind   # a forced kind only applies to files it can use (not readmes)
     if ext in AUDIO:
         if re.search(r"(^|/)(music|bgm|songs?|tracks?|loops?)(/|$)", low):
             return "music"
@@ -114,6 +118,8 @@ def classify(rel, path, rules):
     w, h = Image.open(path).size
     if w == 13 * FRAME and h % FRAME == 0 and h >= 21 * FRAME:
         return "character"
+    if re.search(r"object|prop|furniture|interior|decor|clutter", low):
+        return "props"
     if re.search(r"icon|item", low):
         return "icons"
     if re.search(r"tile|terrain|texture|ground|wall|floor", low):
@@ -143,6 +149,8 @@ class Importer:
         self.manifest.setdefault("packs", {})
         self.sprites = load_json(f"{project}/data/sprites.json", {})
         self.audio = load_json(f"{project}/data/audio.json", {"sfx": {}, "music": {}})
+        self.props = load_json(f"{project}/data/props.json", {"_doc": "Props (tools/import_assets.py): upright pixel objects you place in rooms "
+                                "from the PSX Room panel. solid: blocks movement and line of sight. Edit names/solid freely; re-import keeps your edits."})
         self.icons = load_json(f"{project}/data/icons.json", {"_doc": "Icon sheets (tools/import_assets.py). Items use \"icon\": \"<sheet>:<name or index>\"."})
 
     def out(self, rel_res, write):
@@ -172,7 +180,7 @@ class Importer:
         files = {}
         counts = {}
         for path in sorted(glob.glob(os.path.join(pack_dir, "**", "*"), recursive=True)):
-            if not os.path.isfile(path) or os.path.basename(path) == "pack.json":
+            if not os.path.isfile(path) or os.path.basename(path) in ("pack.json", ".gdignore") or path.endswith((".import", ".uid")):
                 continue
             rel = os.path.relpath(path, pack_dir).replace(os.sep, "/")
             kind = classify(rel, path, meta)
@@ -184,6 +192,9 @@ class Importer:
                 if kind == "unknown":
                     print(f"[{name}] ? {rel}: can't tell what this is; add it to \"kinds\" in pack.json")
                 continue
+            if kind == "props":
+                self._prev_props = {k: self.props.pop(k) for k in [k for k, v in self.props.items()
+                                    if isinstance(v, dict) and k.startswith(fid + "_")]}   # re-slice; edits kept by id
             for res in fn(path, rel, fid, meta):
                 files[res] = rel
         old = self.manifest["packs"].get(name, {}).get("files", {})
@@ -266,6 +277,60 @@ class Importer:
         print(f"  tiles   {fid}  ({len(out)} textures, {partial} see-through skipped)")
         return out
 
+    def do_props(self, path, rel, fid, meta):
+        """Split a sheet into objects: groups of touching opaque pixels (gaps up to 'prop_gap' px are bridged)."""
+        img = Image.open(path).convert("RGBA")
+        w, h = img.size
+        alpha = img.getchannel("A").load()
+        gap = int(meta.get("prop_gap", 1))
+        solid_pix = [[alpha[x, y] > 16 for x in range(w)] for y in range(h)]
+        seen = [[False] * w for _ in range(h)]
+        boxes = []
+        for y0 in range(h):
+            for x0 in range(w):
+                if not solid_pix[y0][x0] or seen[y0][x0]:
+                    continue
+                stack, x1, y1, x2, y2, n = [(x0, y0)], x0, y0, x0, y0, 0
+                seen[y0][x0] = True
+                while stack:
+                    x, y = stack.pop()
+                    n += 1
+                    x1, y1, x2, y2 = min(x1, x), min(y1, y), max(x2, x), max(y2, y)
+                    for dy in range(-gap, gap + 1):
+                        for dx in range(-gap, gap + 1):
+                            nx, ny = x + dx, y + dy
+                            if 0 <= nx < w and 0 <= ny < h and solid_pix[ny][nx] and not seen[ny][nx]:
+                                seen[ny][nx] = True
+                                stack.append((nx, ny))
+                if n >= int(meta.get("prop_min_pixels", 40)):
+                    boxes.append((x1, y1, x2 + 1, y2 + 1))
+        grid = int(meta.get("prop_grid", {}).get(os.path.basename(rel), 0))
+        if grid:   # objects packed edge to edge: one per grid cell, trimmed
+            boxes = []
+            cols = w // grid
+            for i, cell in grid_cells(img, grid):
+                bb = cell.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+                if bb:
+                    cx, cy = (i % cols) * grid, (i // cols) * grid
+                    boxes.append((cx + bb[0], cy + bb[1], cx + bb[2], cy + bb[3]))
+        boxes.sort(key=lambda b: (b[1] // 16, b[0]))   # reading order
+        names = meta.get("names", {}).get(os.path.basename(rel), [])
+        out = []
+        for i, b in enumerate(boxes):
+            nm = slug(names[i]) if i < len(names) and names[i] else f"{i:02d}"
+            pid = f"{fid}_{nm}"
+            crop = img.crop(b)
+            res = self.out(f"art/props/{fid}/{nm}.png", lambda p, c=crop: c.save(p))
+            old = getattr(self, "_prev_props", {}).get(pid, {})
+            pw, ph = crop.size
+            self.props[pid] = {"texture": res, "size": [pw, ph],
+                               "name": old.get("name", (slug(names[i]) if i < len(names) and names[i] else
+                                                        f"{slug(os.path.splitext(os.path.basename(rel))[0])} {i + 1}").replace("_", " ")),
+                               "solid": old.get("solid", pw >= 20 and ph >= 20)}
+            out.append(res)
+        print(f"  props   {fid}  ({len(out)} objects)")
+        return out
+
     def _audio(self, path, rel, fid, meta, kind):
         ext = os.path.splitext(path)[1].lower()
         target = meta.get(kind, {}).get(os.path.basename(rel), fid)
@@ -277,6 +342,8 @@ class Importer:
         elif kind == "sfx" and meta.get("psx_audio"):
             ext, args = ".wav", ["-ac", "1", "-ar", "22050", "-c:a", "pcm_s16le"]
         def write(p):
+            if args is not None and os.path.exists(p) and os.path.getmtime(p) >= os.path.getmtime(path):
+                return   # already converted; re-encoding would only churn the file in git
             if args is None:
                 shutil.copyfile(path, p)
             else:
@@ -305,6 +372,7 @@ class Importer:
         save_json(f"{self.p}/data/sprites.json", self.sprites)
         save_json(f"{self.p}/data/audio.json", self.audio)
         save_json(f"{self.p}/data/icons.json", self.icons)
+        save_json(f"{self.p}/data/props.json", self.props)
 
 
 def main():

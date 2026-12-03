@@ -175,10 +175,19 @@ static func validate() -> Array:
 			listed[f] = true
 			if not ResourceLoader.exists(f) and not FileAccess.file_exists(f):
 				p.append("assets pack '%s': missing file %s (re-run tools/import_assets.py)" % [pn, f])
-	for dir in ["res://art/icons", "res://art/textures", "res://audio/sfx", "res://audio/music"]:
+	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://audio/sfx", "res://audio/music"]:
 		for f in _files_under(dir):
 			if not listed.has(f):
 				p.append("%s: not in data/assets.json (import it with tools/import_assets.py so it is credited)" % f)
+	# props (scenery and object art)
+	var props := GameData.table("props")
+	for pid in props:
+		if not pid.begins_with("_") and not ResourceLoader.exists(str(props[pid].get("texture", ""))):
+			p.append("props '%s': missing texture %s" % [pid, props[pid].get("texture", "")])
+	for kid in GameState.interactables_db:
+		var ik = GameState.interactables_db[kid]
+		if ik is Dictionary and ik.has("prop") and not props.has(str(ik["prop"])):
+			p.append("interactable %s: prop '%s' not in data/props.json" % [kid, ik["prop"]])
 	# icons
 	for sh in GameState.icons_db:
 		if not sh.begins_with("_") and not ResourceLoader.exists(str(GameState.icons_db[sh].get("texture", ""))):

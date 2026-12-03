@@ -19,11 +19,25 @@ var _shadow: MeshInstance3D   # blob shadow on the floor (under hanging objects)
 var _area: MeshInstance3D     # faint ring showing what it would hit
 
 
-func setup(id: String, interactable_kind: String) -> void:
+func setup(id: String, interactable_kind: String, prop := "") -> void:
 	uid = id
 	kind = interactable_kind
 	data = GameState.interactables_db.get(kind, {})
 	_build_visual()
+	_use_prop_art(prop if prop != "" else str(data.get("prop", "")))
+
+
+## Imported art (data/props.json) replaces the placeholder shape; rings and shadows stay.
+func _use_prop_art(prop_id: String) -> void:
+	if prop_id == "" or is_door():
+		return
+	var s := PSXProp.make_sprite(prop_id)
+	if s == null:
+		return
+	for c in _visual.get_children():
+		if c is MeshInstance3D:
+			c.visible = false
+	_visual.add_child(s)
 
 
 func display_name() -> String:

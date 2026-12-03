@@ -11,6 +11,11 @@ extends RoomMarker
 		refresh_preview()
 ## Containers only: "healing_potion:2, gold:30".
 @export var contents := ""
+## Optional art from data/props.json (an imported chest, barrel...) instead of the placeholder shape.
+@export var prop := "":
+	set(v):
+		prop = v
+		refresh_preview()
 
 
 static func parse_contents(text: String) -> Dictionary:
@@ -25,22 +30,28 @@ static func parse_contents(text: String) -> Dictionary:
 func _validate_property(property: Dictionary) -> void:
 	if property["name"] == "kind":
 		GameData.enum_hint(property, GameData.keys("interactables"))
+	elif property["name"] == "prop":
+		GameData.enum_hint(property, GameData.keys("props"), true)
 
 
 func to_def(room_id: String) -> Dictionary:
-	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents)}
+	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents), "prop": prop}
 
 
 func _build_preview(root: Node3D) -> void:
 	var data: Dictionary = GameData.table("interactables").get(kind, {})
 	var h := float(data.get("height", 0.5))
+	var spr := PSXProp.make_sprite(prop if prop != "" else str(data.get("prop", "")))
+	if spr:
+		root.add_child(spr)
 	var mi := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = Vector3(0.8, 0.3, 0.8)
 	mi.mesh = box
 	mi.position.y = h
 	mi.material_override = Placeholder.flat_material(Color("#d8b44a"))
-	root.add_child(mi)
+	if spr == null:
+		root.add_child(mi)
 	if data.get("type", "trap") == "container":
 		_text(root, "%s: %s" % [data.get("name", kind), contents if contents != "" else "(empty)"], h + 0.5, Color("#ffd27a"))
 	else:

@@ -1,0 +1,741 @@
+{
+	"_doc": "Props (tools/import_assets.py): upright pixel objects you place in rooms from the PSX Room panel. solid: blocks movement and line of sight. Edit names/solid freely; re-import keeps your edits.",
+	"lpc_objects_barrel_00": {
+		"texture": "res://art/props/lpc_objects_barrel/00.png",
+		"size": [
+			28,
+			22
+		],
+		"name": "barrel 1",
+		"solid": true
+	},
+	"lpc_objects_barrel_01": {
+		"texture": "res://art/props/lpc_objects_barrel/01.png",
+		"size": [
+			32,
+			30
+		],
+		"name": "barrel 2",
+		"solid": true
+	},
+	"lpc_objects_barrel_02": {
+		"texture": "res://art/props/lpc_objects_barrel/02.png",
+		"size": [
+			16,
+			30
+		],
+		"name": "barrel 3",
+		"solid": false
+	},
+	"lpc_objects_barrel_03": {
+		"texture": "res://art/props/lpc_objects_barrel/03.png",
+		"size": [
+			22,
+			6
+		],
+		"name": "barrel 4",
+		"solid": false
+	},
+	"lpc_objects_barrel_04": {
+		"texture": "res://art/props/lpc_objects_barrel/04.png",
+		"size": [
+			28,
+			16
+		],
+		"name": "barrel 5",
+		"solid": false
+	},
+	"lpc_objects_barrel_05": {
+		"texture": "res://art/props/lpc_objects_barrel/05.png",
+		"size": [
+			28,
+			32
+		],
+		"name": "barrel 6",
+		"solid": true
+	},
+	"lpc_objects_barrel_06": {
+		"texture": "res://art/props/lpc_objects_barrel/06.png",
+		"size": [
+			32,
+			31
+		],
+		"name": "barrel 7",
+		"solid": true
+	},
+	"lpc_objects_barrel_07": {
+		"texture": "res://art/props/lpc_objects_barrel/07.png",
+		"size": [
+			16,
+			31
+		],
+		"name": "barrel 8",
+		"solid": false
+	},
+	"lpc_objects_buckets_00": {
+		"texture": "res://art/props/lpc_objects_buckets/00.png",
+		"size": [
+			21,
+			24
+		],
+		"name": "buckets 1",
+		"solid": true
+	},
+	"lpc_objects_buckets_01": {
+		"texture": "res://art/props/lpc_objects_buckets/01.png",
+		"size": [
+			20,
+			11
+		],
+		"name": "buckets 2",
+		"solid": false
+	},
+	"lpc_objects_buckets_02": {
+		"texture": "res://art/props/lpc_objects_buckets/02.png",
+		"size": [
+			20,
+			11
+		],
+		"name": "buckets 3",
+		"solid": false
+	},
+	"lpc_objects_buckets_03": {
+		"texture": "res://art/props/lpc_objects_buckets/03.png",
+		"size": [
+			21,
+			24
+		],
+		"name": "buckets 4",
+		"solid": true
+	},
+	"lpc_objects_buckets_04": {
+		"texture": "res://art/props/lpc_objects_buckets/04.png",
+		"size": [
+			21,
+			13
+		],
+		"name": "buckets 5",
+		"solid": false
+	},
+	"lpc_objects_buckets_05": {
+		"texture": "res://art/props/lpc_objects_buckets/05.png",
+		"size": [
+			21,
+			13
+		],
+		"name": "buckets 6",
+		"solid": false
+	},
+	"lpc_objects_cabinets_00": {
+		"texture": "res://art/props/lpc_objects_cabinets/00.png",
+		"size": [
+			128,
+			69
+		],
+		"name": "cabinets 1",
+		"solid": true
+	},
+	"lpc_objects_cabinets_01": {
+		"texture": "res://art/props/lpc_objects_cabinets/01.png",
+		"size": [
+			28,
+			18
+		],
+		"name": "cabinets 2",
+		"solid": false
+	},
+	"lpc_objects_cabinets_02": {
+		"texture": "res://art/props/lpc_objects_cabinets/02.png",
+		"size": [
+			28,
+			9
+		],
+		"name": "cabinets 3",
+		"solid": false
+	},
+	"lpc_objects_cabinets_03": {
+		"texture": "res://art/props/lpc_objects_cabinets/03.png",
+		"size": [
+			22,
+			13
+		],
+		"name": "cabinets 4",
+		"solid": false
+	},
+	"lpc_objects_cabinets_04": {
+		"texture": "res://art/props/lpc_objects_cabinets/04.png",
+		"size": [
+			18,
+			9
+		],
+		"name": "cabinets 5",
+		"solid": false
+	},
+	"lpc_objects_cabinets_05": {
+		"texture": "res://art/props/lpc_objects_cabinets/05.png",
+		"size": [
+			12,
+			9
+		],
+		"name": "cabinets 6",
+		"solid": false
+	},
+	"lpc_objects_cabinets_06": {
+		"texture": "res://art/props/lpc_objects_cabinets/06.png",
+		"size": [
+			160,
+			69
+		],
+		"name": "cabinets 7",
+		"solid": true
+	},
+	"lpc_objects_cabinets_07": {
+		"texture": "res://art/props/lpc_objects_cabinets/07.png",
+		"size": [
+			28,
+			15
+		],
+		"name": "cabinets 8",
+		"solid": false
+	},
+	"lpc_objects_cabinets_08": {
+		"texture": "res://art/props/lpc_objects_cabinets/08.png",
+		"size": [
+			28,
+			8
+		],
+		"name": "cabinets 9",
+		"solid": false
+	},
+	"lpc_objects_cabinets_09": {
+		"texture": "res://art/props/lpc_objects_cabinets/09.png",
+		"size": [
+			28,
+			31
+		],
+		"name": "cabinets 10",
+		"solid": true
+	},
+	"lpc_objects_cabinets_10": {
+		"texture": "res://art/props/lpc_objects_cabinets/10.png",
+		"size": [
+			28,
+			8
+		],
+		"name": "cabinets 11",
+		"solid": false
+	},
+	"lpc_objects_cabinets_11": {
+		"texture": "res://art/props/lpc_objects_cabinets/11.png",
+		"size": [
+			28,
+			15
+		],
+		"name": "cabinets 12",
+		"solid": false
+	},
+	"lpc_objects_cabinets_12": {
+		"texture": "res://art/props/lpc_objects_cabinets/12.png",
+		"size": [
+			28,
+			56
+		],
+		"name": "cabinets 13",
+		"solid": true
+	},
+	"lpc_objects_cabinets_13": {
+		"texture": "res://art/props/lpc_objects_cabinets/13.png",
+		"size": [
+			28,
+			31
+		],
+		"name": "cabinets 14",
+		"solid": true
+	},
+	"lpc_objects_cabinets_14": {
+		"texture": "res://art/props/lpc_objects_cabinets/14.png",
+		"size": [
+			28,
+			31
+		],
+		"name": "cabinets 15",
+		"solid": true
+	},
+	"lpc_objects_cabinets_15": {
+		"texture": "res://art/props/lpc_objects_cabinets/15.png",
+		"size": [
+			32,
+			64
+		],
+		"name": "cabinets 16",
+		"solid": true
+	},
+	"lpc_objects_cabinets_16": {
+		"texture": "res://art/props/lpc_objects_cabinets/16.png",
+		"size": [
+			28,
+			15
+		],
+		"name": "cabinets 17",
+		"solid": false
+	},
+	"lpc_objects_cabinets_17": {
+		"texture": "res://art/props/lpc_objects_cabinets/17.png",
+		"size": [
+			96,
+			148
+		],
+		"name": "cabinets 18",
+		"solid": true
+	},
+	"lpc_objects_cabinets_18": {
+		"texture": "res://art/props/lpc_objects_cabinets/18.png",
+		"size": [
+			28,
+			8
+		],
+		"name": "cabinets 19",
+		"solid": false
+	},
+	"lpc_objects_cabinets_19": {
+		"texture": "res://art/props/lpc_objects_cabinets/19.png",
+		"size": [
+			64,
+			46
+		],
+		"name": "cabinets 20",
+		"solid": true
+	},
+	"lpc_objects_cabinets_20": {
+		"texture": "res://art/props/lpc_objects_cabinets/20.png",
+		"size": [
+			32,
+			46
+		],
+		"name": "cabinets 21",
+		"solid": true
+	},
+	"lpc_objects_cabinets_21": {
+		"texture": "res://art/props/lpc_objects_cabinets/21.png",
+		"size": [
+			52,
+			90
+		],
+		"name": "cabinets 22",
+		"solid": true
+	},
+	"lpc_objects_cabinets_22": {
+		"texture": "res://art/props/lpc_objects_cabinets/22.png",
+		"size": [
+			32,
+			46
+		],
+		"name": "cabinets 23",
+		"solid": true
+	},
+	"lpc_objects_chests_00": {
+		"texture": "res://art/props/lpc_objects_chests/00.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "chests 1",
+		"solid": true
+	},
+	"lpc_objects_chests_01": {
+		"texture": "res://art/props/lpc_objects_chests/01.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "chests 2",
+		"solid": true
+	},
+	"lpc_objects_chests_02": {
+		"texture": "res://art/props/lpc_objects_chests/02.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "chests 3",
+		"solid": true
+	},
+	"lpc_objects_chests_03": {
+		"texture": "res://art/props/lpc_objects_chests/03.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "chests 4",
+		"solid": true
+	},
+	"lpc_objects_chests_04": {
+		"texture": "res://art/props/lpc_objects_chests/04.png",
+		"size": [
+			32,
+			24
+		],
+		"name": "chests 5",
+		"solid": true
+	},
+	"lpc_objects_chests_05": {
+		"texture": "res://art/props/lpc_objects_chests/05.png",
+		"size": [
+			32,
+			24
+		],
+		"name": "chests 6",
+		"solid": true
+	},
+	"lpc_objects_country_00": {
+		"texture": "res://art/props/lpc_objects_country/00.png",
+		"size": [
+			48,
+			81
+		],
+		"name": "country 1",
+		"solid": true
+	},
+	"lpc_objects_country_01": {
+		"texture": "res://art/props/lpc_objects_country/01.png",
+		"size": [
+			26,
+			32
+		],
+		"name": "country 2",
+		"solid": true
+	},
+	"lpc_objects_country_02": {
+		"texture": "res://art/props/lpc_objects_country/02.png",
+		"size": [
+			26,
+			32
+		],
+		"name": "country 3",
+		"solid": true
+	},
+	"lpc_objects_country_03": {
+		"texture": "res://art/props/lpc_objects_country/03.png",
+		"size": [
+			26,
+			24
+		],
+		"name": "country 4",
+		"solid": true
+	},
+	"lpc_objects_country_04": {
+		"texture": "res://art/props/lpc_objects_country/04.png",
+		"size": [
+			26,
+			88
+		],
+		"name": "country 5",
+		"solid": true
+	},
+	"lpc_objects_country_05": {
+		"texture": "res://art/props/lpc_objects_country/05.png",
+		"size": [
+			22,
+			32
+		],
+		"name": "country 6",
+		"solid": true
+	},
+	"lpc_objects_country_06": {
+		"texture": "res://art/props/lpc_objects_country/06.png",
+		"size": [
+			22,
+			32
+		],
+		"name": "country 7",
+		"solid": true
+	},
+	"lpc_objects_cup_00": {
+		"texture": "res://art/props/lpc_objects_cup/00.png",
+		"size": [
+			32,
+			22
+		],
+		"name": "cup 1",
+		"solid": true
+	},
+	"lpc_objects_cup_01": {
+		"texture": "res://art/props/lpc_objects_cup/01.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "cup 2",
+		"solid": true
+	},
+	"lpc_objects_inside_00": {
+		"texture": "res://art/props/lpc_objects_inside/00.png",
+		"size": [
+			96,
+			105
+		],
+		"name": "inside 1",
+		"solid": true
+	},
+	"lpc_objects_inside_01": {
+		"texture": "res://art/props/lpc_objects_inside/01.png",
+		"size": [
+			16,
+			128
+		],
+		"name": "inside 2",
+		"solid": false
+	},
+	"lpc_objects_inside_02": {
+		"texture": "res://art/props/lpc_objects_inside/02.png",
+		"size": [
+			16,
+			128
+		],
+		"name": "inside 3",
+		"solid": false
+	},
+	"lpc_objects_inside_03": {
+		"texture": "res://art/props/lpc_objects_inside/03.png",
+		"size": [
+			96,
+			105
+		],
+		"name": "inside 4",
+		"solid": true
+	},
+	"lpc_objects_inside_04": {
+		"texture": "res://art/props/lpc_objects_inside/04.png",
+		"size": [
+			32,
+			32
+		],
+		"name": "inside 5",
+		"solid": true
+	},
+	"lpc_objects_inside_05": {
+		"texture": "res://art/props/lpc_objects_inside/05.png",
+		"size": [
+			16,
+			41
+		],
+		"name": "inside 6",
+		"solid": false
+	},
+	"lpc_objects_inside_06": {
+		"texture": "res://art/props/lpc_objects_inside/06.png",
+		"size": [
+			8,
+			128
+		],
+		"name": "inside 7",
+		"solid": false
+	},
+	"lpc_objects_inside_07": {
+		"texture": "res://art/props/lpc_objects_inside/07.png",
+		"size": [
+			16,
+			128
+		],
+		"name": "inside 8",
+		"solid": false
+	},
+	"lpc_objects_inside_08": {
+		"texture": "res://art/props/lpc_objects_inside/08.png",
+		"size": [
+			72,
+			128
+		],
+		"name": "inside 9",
+		"solid": true
+	},
+	"lpc_objects_inside_09": {
+		"texture": "res://art/props/lpc_objects_inside/09.png",
+		"size": [
+			32,
+			62
+		],
+		"name": "inside 10",
+		"solid": true
+	},
+	"lpc_objects_inside_10": {
+		"texture": "res://art/props/lpc_objects_inside/10.png",
+		"size": [
+			16,
+			9
+		],
+		"name": "inside 11",
+		"solid": false
+	},
+	"lpc_objects_inside_11": {
+		"texture": "res://art/props/lpc_objects_inside/11.png",
+		"size": [
+			32,
+			58
+		],
+		"name": "inside 12",
+		"solid": true
+	},
+	"lpc_objects_inside_12": {
+		"texture": "res://art/props/lpc_objects_inside/12.png",
+		"size": [
+			32,
+			22
+		],
+		"name": "inside 13",
+		"solid": true
+	},
+	"lpc_objects_inside_13": {
+		"texture": "res://art/props/lpc_objects_inside/13.png",
+		"size": [
+			32,
+			22
+		],
+		"name": "inside 14",
+		"solid": true
+	},
+	"lpc_objects_inside_14": {
+		"texture": "res://art/props/lpc_objects_inside/14.png",
+		"size": [
+			32,
+			22
+		],
+		"name": "inside 15",
+		"solid": true
+	},
+	"lpc_objects_inside_15": {
+		"texture": "res://art/props/lpc_objects_inside/15.png",
+		"size": [
+			32,
+			22
+		],
+		"name": "inside 16",
+		"solid": true
+	},
+	"lpc_objects_inside_16": {
+		"texture": "res://art/props/lpc_objects_inside/16.png",
+		"size": [
+			32,
+			8
+		],
+		"name": "inside 17",
+		"solid": false
+	},
+	"lpc_objects_inside_17": {
+		"texture": "res://art/props/lpc_objects_inside/17.png",
+		"size": [
+			32,
+			8
+		],
+		"name": "inside 18",
+		"solid": false
+	},
+	"lpc_objects_kitchen_00": {
+		"texture": "res://art/props/lpc_objects_kitchen/00.png",
+		"size": [
+			64,
+			123
+		],
+		"name": "kitchen 1",
+		"solid": true
+	},
+	"lpc_objects_kitchen_01": {
+		"texture": "res://art/props/lpc_objects_kitchen/01.png",
+		"size": [
+			29,
+			20
+		],
+		"name": "kitchen 2",
+		"solid": true
+	},
+	"lpc_objects_kitchen_02": {
+		"texture": "res://art/props/lpc_objects_kitchen/02.png",
+		"size": [
+			32,
+			28
+		],
+		"name": "kitchen 3",
+		"solid": true
+	},
+	"lpc_objects_signs_00": {
+		"texture": "res://art/props/lpc_objects_signs/00.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 1",
+		"solid": true
+	},
+	"lpc_objects_signs_01": {
+		"texture": "res://art/props/lpc_objects_signs/01.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 2",
+		"solid": true
+	},
+	"lpc_objects_signs_02": {
+		"texture": "res://art/props/lpc_objects_signs/02.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 3",
+		"solid": true
+	},
+	"lpc_objects_signs_03": {
+		"texture": "res://art/props/lpc_objects_signs/03.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 4",
+		"solid": true
+	},
+	"lpc_objects_signs_04": {
+		"texture": "res://art/props/lpc_objects_signs/04.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 5",
+		"solid": true
+	},
+	"lpc_objects_signs_05": {
+		"texture": "res://art/props/lpc_objects_signs/05.png",
+		"size": [
+			24,
+			24
+		],
+		"name": "signs 6",
+		"solid": true
+	},
+	"lpc_castle_props_castle_lightsources_00": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/00.png",
+		"size": [
+			6,
+			25
+		],
+		"name": "castle lightsources 1",
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_01": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/01.png",
+		"size": [
+			16,
+			56
+		],
+		"name": "castle lightsources 2",
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_02": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/02.png",
+		"size": [
+			8,
+			74
+		],
+		"name": "castle lightsources 3",
+		"solid": false
+	}
+}

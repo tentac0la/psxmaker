@@ -109,20 +109,20 @@
 	},
 	"music": {
 		"explore": {
-			"file": "res://audio/music/music_dreamy_forest.ogg",
-			"loop": true
+			"loop": true,
+			"file": "res://audio/music/music_dreamy_forest.ogg"
 		},
 		"combat": {
-			"file": "res://audio/music/music_battle_theme_loop.ogg",
-			"loop": true
+			"loop": true,
+			"file": "res://audio/music/music_battle_theme_loop.ogg"
 		},
 		"camp": {
-			"file": "res://audio/music/music_a_slow_day.mp3",
-			"loop": true
+			"loop": true,
+			"file": "res://audio/music/music_a_slow_day.mp3"
 		},
 		"victory": {
-			"file": "res://audio/music/music_action_ending_sting.ogg",
-			"loop": false
+			"loop": false,
+			"file": "res://audio/music/music_action_ending_sting.ogg"
 		}
 	}
 }
