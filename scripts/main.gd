@@ -944,7 +944,7 @@ func explore_ability_on(u: Unit, ab_id: String, target) -> void:
 	var provoked: Array = []
 	var ambush := sneaking   # attacking from hiding: everyone is caught off guard
 	for e in hp_before:
-		if is_instance_valid(e) and (e == target or e.hp < hp_before[e]):
+		if is_instance_valid(e) and ((target is Unit and e == target) or e.hp < hp_before[e]):   # target may be a floor point
 			provoked.append(e)
 	if provoked.is_empty():
 		return
@@ -1368,6 +1368,14 @@ func _smoke_phase1() -> void:
 			cls_bad.append("monk unarmored AC %d" % tu.ac)
 		tu.queue_free()
 	ok.call("classes", cls_bad.is_empty(), "12 classes at L10 %s" % [cls_bad])
+	# an area ability thrown at empty floor outside combat (target is a Vector3, not a unit)
+	var bombs0 := GameState.count("firebomb")
+	GameState.add_item("firebomb")
+	await explore_ability_on(leader(), "throw_firebomb", leader().global_position + Vector3(0, 0, 6))
+	var cond_ok := Rules.eval("never_set_quest == 0") and not Rules.eval("never_set_quest > 0") and Rules.eval("not never_set_flag")
+	ok.call("conditions", cond_ok, "unset flags compare as 0")
+	ok.call("ground target", GameState.count("firebomb") == bombs0, "firebomb on the floor outside combat")
+	combat.abort()
 	# downed outside combat: control passes on, a click helps them up
 	var down: Unit = party[1]
 	down.take_damage(999, "force")

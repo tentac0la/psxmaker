@@ -159,7 +159,15 @@ func eval(condition: String) -> bool:
 			push_error("Bad condition '%s': %s" % [condition, e.get_error_text()])
 			return false
 		_expr_cache[key] = e
-	var values: Array = names.map(func(n): return _value(n))
+	# A flag compared with a number ("quest_toll == 0", "approval_wizard > 3") is a number:
+	# unset counts as 0, true/false as 1/0. Bare flags ("room_a_cleared") stay true/false.
+	var numeric := {}
+	for n in names:
+		if RegEx.create_from_string("\\b%s\\s*(==|!=|<=|>=|<|>)\\s*-?\\d|-?\\d\\s*(==|!=|<=|>=|<|>)\\s*%s\\b" % [n, n]).search(src):
+			numeric[n] = true
+	var values: Array = names.map(func(n):
+		var v = _value(n)
+		return int(v) if numeric.has(n) and (v is bool) else v)
 	var result = e.execute(values)
 	if e.has_execute_failed():
 		push_error("Condition failed '%s': %s" % [condition, e.get_error_text()])
