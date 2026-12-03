@@ -68,7 +68,9 @@ var _path := PackedVector3Array()
 var _path_i := 0
 
 var _sprite: Sprite3D
-var _anim: SpriteAnimator     # set when this unit has a sprite sheet (else placeholder art)
+var _anim: SpriteAnimator
+var _shown_look: Dictionary = {}
+# _anim: set when this unit has a sprite sheet (else placeholder art)
 var _ring: MeshInstance3D
 
 
@@ -110,6 +112,31 @@ func class_features() -> Array:
 			if opt.get("id", "") in choices:
 				out.append(opt)
 	return out
+
+
+## Creator characters: the base look with equipped items' "visual" layered on top.
+## items.json: "visual": {"armor": "plate", "colors": {"armor": "#8a8a99"}}
+func current_look() -> Dictionary:
+	var look: Dictionary = base.get("appearance", {}).duplicate(true)
+	if look.is_empty():
+		return look
+	for slot in equipment:
+		var v: Dictionary = GameState.item(str(equipment[slot])).get("visual", {})
+		for k in v:
+			if k == "colors":
+				look["colors"].merge(v[k], true)
+			else:
+				look[k] = v[k]
+	return look
+
+
+func _refresh_look() -> void:
+	if _anim == null or base.get("appearance", {}).is_empty():
+		return
+	var look := current_look()
+	if look != _shown_look:
+		_shown_look = look
+		_anim.set_look(look)
 
 
 func recalc_stats() -> void:
@@ -184,10 +211,10 @@ func recalc_stats() -> void:
 		var n := int(GameState.abilities_db.get(a, {}).get("uses", 0))
 		if n > 0 and not uses.has(a):
 			uses[a] = n
+	_refresh_look()
 
 
 var _class_passives: Array = []
-
 
 func mod(stat: String) -> int:
 	return Rules.mod(int(scores.get(stat, 10)))
@@ -593,7 +620,8 @@ func _build_visuals(col: Color, sprite_id := "") -> void:
 		if look.is_empty():
 			_anim.setup(sprite_id)
 		else:
-			_anim.setup_layered(look)
+			_shown_look = current_look()
+			_anim.setup_layered(_shown_look)
 		_sprite = _anim
 		add_child(_anim)
 		add_child(Placeholder.blob_shadow(0.35))

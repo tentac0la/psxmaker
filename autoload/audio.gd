@@ -68,6 +68,13 @@ func music(id: String, fade := 1.0) -> void:
 		tw.tween_property(out, "volume_db", -40.0, fade)
 		tw.tween_callback(out.stop)
 	if stream:
+		var loop: bool = bool(table["music"][id].get("loop", true))
+		if stream is AudioStreamWAV:
+			(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
+			if loop and (stream as AudioStreamWAV).loop_end <= 0:
+				(stream as AudioStreamWAV).loop_end = int((stream as AudioStreamWAV).get_length() * (stream as AudioStreamWAV).mix_rate)
+		elif "loop" in stream:
+			stream.set("loop", loop)
 		into.stream = stream
 		into.volume_db = -40.0
 		into.play()

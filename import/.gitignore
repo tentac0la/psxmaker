@@ -1,0 +1,4 @@
+# Drop downloaded asset packs here, one folder per pack, then run tools/import_assets.py.
+# Packs stay out of git; only the converted files and data/assets.json are committed.
+*
+!.gitignore

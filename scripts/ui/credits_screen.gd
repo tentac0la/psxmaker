@@ -21,10 +21,24 @@ func _ready() -> void:
 	r.add_theme_font_size_override("normal_font_size", 11)
 	r.add_theme_font_size_override("bold_font_size", 12)
 	var sprites := FileAccess.get_file_as_string("res://art/sprites/CREDITS.md") if FileAccess.file_exists("res://art/sprites/CREDITS.md") else ""
-	r.text = CREDITS_HEAD + SRD_NOTE + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") \
+	r.text = CREDITS_HEAD + SRD_NOTE + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)
 	UIKit.button(col, "Back", func(): visible = false; closed.emit())
+
+
+## One entry per imported pack (data/assets.json, written by tools/import_assets.py).
+static func _packs() -> String:
+	var packs: Dictionary = GameState.assets_db.get("packs", {})
+	if packs.is_empty():
+		return ""
+	var t := "\n\n[b]Imported assets[/b]\n"
+	var names: Array = packs.keys()
+	names.sort()
+	for n in names:
+		var p: Dictionary = packs[n]
+		t += "%s: by %s. License: %s. %s\n" % [n, ", ".join(p.get("authors", [])), p.get("license", ""), p.get("source", "")]
+	return t
 
 
 func open() -> void:

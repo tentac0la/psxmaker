@@ -95,12 +95,12 @@ func refresh() -> void:
 		var q := int(stock[id])
 		if q == 0:
 			continue
-		_stock_list.add_item("%s  %dg  %s" % [GameState.item_name(id), buy_price(id), "" if q < 0 else "(x%d)" % q])
+		_stock_list.add_item("%s  %dg  %s" % [GameState.item_name(id), buy_price(id), "" if q < 0 else "(x%d)" % q], GameState.item_icon(id))
 		_stock_list.set_item_metadata(_stock_list.item_count - 1, id)
 	_bag_list.clear()
 	for id in GameState.inventory:
 		var sellable := GameState.item(id).has("price")
-		_bag_list.add_item("%s x%d  %s" % [GameState.item_name(id), GameState.count(id), "%dg" % sell_price(id) if sellable else "-"])
+		_bag_list.add_item("%s x%d  %s" % [GameState.item_name(id), GameState.count(id), "%dg" % sell_price(id) if sellable else "-"], GameState.item_icon(id))
 		_bag_list.set_item_metadata(_bag_list.item_count - 1, id)
 	_buy_btn.disabled = _stock_list.get_selected_items().is_empty()
 	_sell_btn.disabled = _bag_list.get_selected_items().is_empty()

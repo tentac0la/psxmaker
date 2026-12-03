@@ -170,6 +170,20 @@ static func psx_material(a: Color, b: Color) -> ShaderMaterial:
 	return m
 
 
+static func psx_textured(tex: Texture2D, tiles: float) -> ShaderMaterial:
+	var key := "%s@%s" % [tex.resource_path if tex.resource_path != "" else str(tex.get_instance_id()), tiles]
+	if _material_cache.has(key):
+		return _material_cache[key]
+	if _psx_shader == null:
+		_psx_shader = load("res://shaders/psx.gdshader")
+	var m := ShaderMaterial.new()
+	m.shader = _psx_shader
+	m.set_shader_parameter("albedo_tex", tex)
+	m.set_shader_parameter("tiles_per_meter", tiles)
+	_material_cache[key] = m
+	return m
+
+
 static func flat_material(col: Color, alpha := 1.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

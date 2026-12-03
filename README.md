@@ -268,3 +268,22 @@ New game opens `scenes/character_creator.tscn`, where you set the name, body typ
 - Add looks in `data/appearance.json`, then run `python3 tools/lpc_layers.py --lpc <lpc checkout>` to export `art/layers/`. The validator flags any missing sheet.
 - To refer to the protagonist in data, use `"player"`, e.g. a clash `"a"` or a dialogue check `"who"`.
 - Downed party members outside combat: control passes to the next standing member. Click the downed member to walk over and help them up at 1 HP.
+
+## Importing assets (LPC / OpenGameArt packs)
+1. Make `import/<pack name>/` and put the downloaded files in it (this folder is git-ignored).
+2. Run `python3 tools/import_assets.py`. The first time, it writes `import/<pack>/pack.json`, pre-filled from any credits file it finds. Fill in `authors` and `license`, then run it again.
+3. Run `godot --headless --import --path .`, or just switch to the editor.
+
+| You drop in | It becomes | Use it as |
+|---|---|---|
+| LPC character sheet (832 px wide) | `art/sprites/<id>.png` + `data/sprites.json` | `"sprite": "<id>"` in units.json |
+| Icon grid (path mentions icon/item) | `art/icons/<id>.png` + `data/icons.json` | `"icon": "<id>:<name>"` in items.json |
+| Tileset (path mentions tile/terrain/wall/floor) | one texture per solid tile in `art/textures/<id>/` | PSX Room dock → Texture → Pick texture |
+| Music (music/bgm folder, or 15 s or longer) | `audio/music/` + `data/audio.json` (loops) | `"music": "<id>"` |
+| Sound effect | `audio/sfx/` + `data/audio.json` | `Audio.sfx("<id>")`. Map a file to an existing id in pack.json `"sfx"` to replace that placeholder sound |
+
+Notes:
+- If auto-sorting guesses wrong, set `"kinds"` in pack.json, e.g. `{"ui/*.png": "icons", "junk/*": "skip"}`.
+- Other pack.json options: `"names"` for icon and tile names, `"tile_size"`, `"icon_size"`, `"prefix"` and `"psx_colors"`.
+- Credits are recorded in `data/assets.json` and shown on the Credits screen. The data check fails if a pack has no author or licence, or if a file sits in `art/icons`, `art/textures` or `audio/` without coming through the importer.
+- Equipment can change how the creator-made character looks: add `"visual": {"armor": "plate", "colors": {"armor": "#9aa0b0"}}` to an item in items.json.

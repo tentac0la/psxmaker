@@ -36,6 +36,11 @@ func _enter_tree() -> void:
 		["Platform", func(): _add_block("platform")],
 		["Ramp", func(): _add_block("ramp")],
 	])
+	_header("Texture (selected blocks)")
+	_grid([
+		["Pick texture...", _pick_texture],
+		["Clear texture", func(): _set_texture(null)],
+	])
 	_header("Contents")
 	_grid([
 		["Unit", func(): _add_marker(UnitSpawn.new(), "Unit")],
@@ -145,6 +150,32 @@ func _add_marker(m: RoomMarker, base: String) -> void:
 		return
 	m.position = _drop_point()
 	_commit(root, m, base, root)
+
+
+## Imported textures live in art/textures/<pack>/ (tools/import_assets.py).
+func _pick_texture() -> void:
+	var fd := EditorFileDialog.new()
+	fd.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
+	fd.access = EditorFileDialog.ACCESS_RESOURCES
+	fd.current_dir = "res://art/textures" if DirAccess.dir_exists_absolute("res://art/textures") else "res://art"
+	fd.add_filter("*.png", "Textures")
+	fd.file_selected.connect(func(path): _set_texture(load(path)); fd.queue_free())
+	fd.canceled.connect(fd.queue_free)
+	EditorInterface.get_base_control().add_child(fd)
+	fd.popup_file_dialog()
+
+
+func _set_texture(tex: Texture2D) -> void:
+	var blocks := EditorInterface.get_selection().get_selected_nodes().filter(func(n): return n is PSXBlock)
+	if blocks.is_empty():
+		_popup("Select one or more blocks (floors, walls...) first.")
+		return
+	var ur := get_undo_redo()
+	ur.create_action("Set block texture")
+	for b in blocks:
+		ur.add_do_property(b, "texture", tex)
+		ur.add_undo_property(b, "texture", b.texture)
+	ur.commit_action()
 
 
 func _commit(parent: Node, n: Node, base: String, root: Node) -> void:

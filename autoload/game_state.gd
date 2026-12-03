@@ -33,6 +33,8 @@ var shops_db: Dictionary = {}
 var sprites_db: Dictionary = {}
 var classes_db: Dictionary = {}
 var appearance_db: Dictionary = {}
+var icons_db: Dictionary = {}
+var assets_db: Dictionary = {}
 var player_def: Dictionary = {}   # the creator-made protagonist (units_db["player"] while set)
 var quests_db: Dictionary = {}
 var _quest_guard := false
@@ -52,6 +54,8 @@ func _ready() -> void:
 	sprites_db = load_json("res://data/sprites.json")
 	classes_db = load_json("res://data/classes.json")
 	appearance_db = load_json("res://data/appearance.json")
+	icons_db = load_json("res://data/icons.json")
+	assets_db = load_json("res://data/assets.json")
 	quests_db = load_json("res://data/quests.json")
 	reset()
 
@@ -162,6 +166,28 @@ func _auto_quests() -> void:
 			if (st > cur or st == -1) and Rules.eval(str(rule.get("when", "false"))):
 				set_flag(f, st)
 	_quest_guard = false
+
+
+## "sheet:name" or "sheet:index" (data/icons.json) -> AtlasTexture, or null.
+func icon(ref: String) -> Texture2D:
+	var parts := ref.split(":")
+	if parts.size() != 2 or not icons_db.has(parts[0]):
+		return null
+	var sh: Dictionary = icons_db[parts[0]]
+	var idx: int = int(sh.get("names", {}).get(parts[1], int(parts[1]) if parts[1].is_valid_int() else -1))
+	var path := str(sh.get("texture", ""))
+	if idx < 0 or not ResourceLoader.exists(path):
+		return null
+	var sz: int = int(sh["size"][0])
+	var cols: int = int(sh.get("columns", 1))
+	var at := AtlasTexture.new()
+	at.atlas = load(path)
+	at.region = Rect2((idx % cols) * sz, (idx / cols) * sz, sz, sz)
+	return at
+
+
+func item_icon(item_id: String) -> Texture2D:
+	return icon(str(item(item_id).get("icon", "")))
 
 
 ## Install the protagonist (from the creator or a save). {} = none.

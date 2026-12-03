@@ -159,6 +159,33 @@ static func validate() -> Array:
 		for slot in ["body", "head"]:
 			if not ResourceLoader.exists(Appearance.layer_path(slot, {"body_type": bt})):
 				p.append("appearance: missing %s layer for body type %s" % [slot, bt])
+	# imported assets: every pack credited, every listed file present, nothing unlisted in the import folders
+	var listed := {}
+	for pn in GameState.assets_db.get("packs", {}):
+		var pk: Dictionary = GameState.assets_db["packs"][pn]
+		if pk.get("authors", []).is_empty() or str(pk.get("license", "")) == "":
+			p.append("assets pack '%s': needs authors and license" % pn)
+		for f in pk.get("files", {}):
+			listed[f] = true
+			if not ResourceLoader.exists(f) and not FileAccess.file_exists(f):
+				p.append("assets pack '%s': missing file %s (re-run tools/import_assets.py)" % [pn, f])
+	for dir in ["res://art/icons", "res://art/textures", "res://audio/sfx", "res://audio/music"]:
+		for f in _files_under(dir):
+			if not listed.has(f):
+				p.append("%s: not in data/assets.json (import it with tools/import_assets.py so it is credited)" % f)
+	# icons
+	for sh in GameState.icons_db:
+		if not sh.begins_with("_") and not ResourceLoader.exists(str(GameState.icons_db[sh].get("texture", ""))):
+			p.append("icons '%s': missing texture" % sh)
+	for iid in GameState.items_db:
+		var itm: Dictionary = GameState.items_db[iid] if GameState.items_db[iid] is Dictionary else {}
+		if itm.has("icon") and GameState.icon(str(itm["icon"])) == null:
+			p.append("item %s: icon '%s' not found in data/icons.json" % [iid, itm["icon"]])
+		for k in itm.get("visual", {}):
+			if k == "colors":
+				continue
+			if Appearance.option(str(k), str(itm["visual"][k])).is_empty():
+				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
 	# quests
 	for q in GameState.quests_db:
 		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":
@@ -170,3 +197,16 @@ static func validate() -> Array:
 			if step.has("say") and not FileAccess.file_exists("res://data/dialogue/%s.json" % step["say"]):
 				p.append("cutscene %s: dialogue '%s' missing" % [f, step["say"]])
 	return p
+
+
+static func _files_under(dir: String) -> Array:
+	var out: Array = []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if not f.ends_with(".import") and not f.ends_with(".uid") and not f.begins_with("."):
+			out.append(dir + "/" + f)
+	for sub in d.get_directories():
+		out.append_array(_files_under(dir + "/" + sub))
+	return out

@@ -156,7 +156,7 @@ func _refresh_inventory() -> void:
 	ids.sort_custom(func(a, b): return str(GameState.item(a).get("slot", "")) + a < str(GameState.item(b).get("slot", "")) + b)
 	for id in ids:
 		var it := GameState.item(id)
-		_items.add_item("%s x%d  ·  %s" % [it.get("name", id), GameState.count(id), it.get("slot", "")])
+		_items.add_item("%s x%d  ·  %s" % [it.get("name", id), GameState.count(id), it.get("slot", "")], GameState.item_icon(id))
 		_items.set_item_metadata(_items.item_count - 1, id)
 		if id == _sel_item:
 			_items.select(_items.item_count - 1)

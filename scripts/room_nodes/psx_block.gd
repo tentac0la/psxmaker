@@ -16,6 +16,17 @@ extends CSGBox3D
 		_apply()
 
 
+## An imported texture (art/textures/...) instead of the checker colours. Tiles in world space.
+@export var texture: Texture2D:
+	set(v):
+		texture = v
+		_apply()
+@export_range(0.1, 4.0, 0.05) var tiles_per_meter := 1.0:
+	set(v):
+		tiles_per_meter = v
+		_apply()
+
+
 func _init() -> void:
 	use_collision = true
 
@@ -26,7 +37,10 @@ func _ready() -> void:
 
 
 func _apply() -> void:
-	material = Placeholder.psx_material(color_a, color_b)
+	if texture:
+		material = Placeholder.psx_textured(texture, tiles_per_meter)
+	else:
+		material = Placeholder.psx_material(color_a, color_b)
 
 
 ## Presets used by the PSX Room dock.
