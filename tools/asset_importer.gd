@@ -20,6 +20,7 @@ extends RefCounted
 ##   tiles     (tile/terrain/wall/floor) -> art/textures/<id>/<n>.png (Paint tab)
 ##   props     (object/prop/furniture)   -> art/props/<id>/<n>.png + data/props.json (Props tab)
 ##   music / sfx                         -> audio/music|sfx/ + data/audio.json
+##   models    (.glb / .gltf / .obj)     -> art/models/<id>/ + data/props.json (style "model")
 ## ffmpeg (optional) converts FLAC, long WAV music, and psx_audio sound effects.
 
 const FRAME := 64
@@ -42,6 +43,7 @@ var audio: Dictionary
 var props: Dictionary
 var icons: Dictionary
 var _prev_props: Dictionary = {}
+var _pack := ""   # folder name of the pack being imported
 var _ffmpeg := -1   # -1 unknown, 0 no, 1 yes
 
 
@@ -102,11 +104,17 @@ func run_pack(pack_dir: String) -> bool:
 	var prefix := slug(str(meta.get("prefix", name)))
 	var files := {}
 	var counts := {}
+	_pack = AssetImporter.slug(name)
 	var rels := _walk(pack_dir, "")
 	rels.sort()
+	var model_files := {}   # textures/buffers that models load: copied with the model, not imported on their own
+	for rel in rels:
+		if rel.get_extension().to_lower() in ["glb", "gltf", "obj"]:
+			for dep in model_dependencies(pack_dir.path_join(rel)):
+				model_files[(rel.get_base_dir().path_join(dep) if rel.get_base_dir() != "" else dep).simplify_path()] = true
 	for rel in rels:
 		var base: String = rel.get_file()
-		if base in ["pack.json", ".gdignore"] or base.ends_with(".import") or base.ends_with(".uid"):
+		if base in ["pack.json", ".gdignore"] or base.ends_with(".import") or base.ends_with(".uid") or model_files.has(rel.simplify_path()):
 			continue
 		var path := pack_dir.path_join(rel)
 		var kind := classify(rel, path, meta)
@@ -126,6 +134,7 @@ func run_pack(pack_dir: String) -> bool:
 						props.erase(k)
 				made = do_props(path, rel, fid, meta)
 			"music", "sfx": made = do_audio(path, rel, fid, meta, kind)
+			"models": made = do_model(path, rel, fid, meta)
 			"unknown": _say("[%s] ? %s: can't tell what this is; set what's in it, or add it to \"kinds\" in pack.json" % [name, rel])
 		for res in made:
 			files[res] = rel
@@ -166,7 +175,8 @@ func classify(rel: String, path: String, meta: Dictionary) -> String:
 	for pattern in kinds:
 		var kind := str(kinds[pattern])
 		if rel.match(pattern) or rel.get_file().match(pattern):
-			if kind == "skip" or ((kind in ["music", "sfx"]) == (ext in AUDIO) and (ext in AUDIO or ext == "png")):
+			if kind == "skip" or (kind == "models" and ext in ["glb", "gltf", "obj"]) \
+					or ((kind in ["music", "sfx"]) == (ext in AUDIO) and (ext in AUDIO or ext == "png")):
 				return kind   # a forced kind only applies to files it can use (not readmes)
 	if ext in AUDIO:
 		var rx := RegEx.create_from_string("(^|/)(music|bgm|songs?|tracks?|loops?)(/|$)")
@@ -176,6 +186,8 @@ func classify(rel: String, path: String, meta: Dictionary) -> String:
 		if rx.search(low):
 			return "sfx"
 		return "music" if audio_seconds(path) >= MUSIC_SECONDS else "sfx"
+	if ext in ["glb", "gltf", "obj"]:
+		return "models"
 	if ext != "png":
 		return "skip"
 	var img := Image.load_from_file(path)
@@ -385,11 +397,110 @@ func do_props(path: String, rel: String, fid: String, meta: Dictionary) -> Array
 		var crop := img.get_region(boxes[i])
 		out.append(_save_png(crop, "art/props/%s/%s.png" % [fid, nm]))
 		var old: Dictionary = _prev_props.get(pid, {})
+		var guessed := guess_style(sheet + " " + nm, crop)
 		props[pid] = {"texture": "res://art/props/%s/%s.png" % [fid, nm], "size": [crop.get_width(), crop.get_height()],
 			"name": old.get("name", (nm if named else "%s %d" % [sheet, i + 1]).replace("_", " ")),
-			"solid": old.get("solid", crop.get_width() >= 20 and crop.get_height() >= 20)}
+			"style": old.get("style", guessed),
+			"top_px": old.get("top_px", (crop.get_height() - 12 if RegEx.create_from_string("bed|rug|table").search(sheet + nm) and false
+				else guess_top(crop)) if guessed == "box" else 0),
+			"solid": old.get("solid", crop.get_width() >= 20 and crop.get_height() >= 20 and guessed != "floor")}
 	_say("  props   %s  (%d objects)" % [fid, out.size()])
 	return out
+
+
+## A 3D model becomes a prop with style "model". .gltf/.obj bring their neighbours (.bin, textures,
+## .mtl) along. "model_scale" in pack.json resizes them (1 unit = 1 m; characters are 1.6 m).
+func do_model(path: String, rel: String, fid: String, meta: Dictionary) -> Array:
+	var out: Array = []
+	var dir := path.get_base_dir()
+	var files: Array = [path.get_file()] + model_dependencies(path)
+	for f in files:   # one folder per pack, relative paths kept (Textures/colormap.png is shared)
+		var rel_out := "art/models/%s/%s" % [_pack, f]
+		if not dry:
+			DirAccess.make_dir_recursive_absolute(project.path_join(rel_out).get_base_dir())
+			DirAccess.copy_absolute(dir.path_join(f), project.path_join(rel_out))
+		out.append("res://" + rel_out)
+	var old: Dictionary = props.get(fid, {})
+	props[fid] = {"model": "res://art/models/%s/%s" % [_pack, path.get_file()], "style": "model",
+		"name": old.get("name", rel.get_file().get_basename().replace("_", " ").replace("-", " ")),
+		"scale": old.get("scale", float(meta.get("model_scale", 1.0))), "solid": old.get("solid", true)}
+	_say("  model   %s" % fid)
+	return out
+
+
+## Files a model loads from beside it (relative paths): .gltf/.glb buffers and textures, .obj's .mtl
+## and the textures the .mtl names. Without these the model imports white.
+static func model_dependencies(path: String) -> Array:
+	var out: Array = []
+	var ext := path.get_extension().to_lower()
+	var j = null
+	if ext == "gltf":
+		j = JSON.parse_string(FileAccess.get_file_as_string(path))
+	elif ext == "glb":
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f and f.get_length() > 20:
+			f.seek(12)
+			var n := f.get_32()
+			f.get_32()   # chunk type "JSON"
+			j = JSON.parse_string(f.get_buffer(n).get_string_from_utf8())
+	elif ext == "obj":
+		for line in FileAccess.get_file_as_string(path).split("\n"):
+			if line.begins_with("mtllib "):
+				var mtl := line.substr(7).strip_edges()
+				out.append(mtl)
+				for ml in FileAccess.get_file_as_string(path.get_base_dir().path_join(mtl)).split("\n"):
+					var t := ml.strip_edges()
+					if t.begins_with("map_"):
+						out.append(t.split(" ")[-1])
+	if j is Dictionary:
+		for key in ["images", "buffers"]:
+			for item in j.get(key, []):
+				var uri := str(item.get("uri", ""))
+				if uri != "" and not uri.begins_with("data:"):
+					out.append(uri.uri_decode())
+	return out.filter(func(r): return FileAccess.file_exists(path.get_base_dir().path_join(r)))
+
+
+## How a prop should turn with the camera (PSXProp): round/thin things face the camera,
+## flat things lie down, everything else becomes a box.
+static func guess_style(words: String, img: Image) -> String:
+	var low := words.to_lower()
+	if RegEx.create_from_string("rug|carpet|mat\\b|puddle|shadow|stain|blood").search(low):
+		return "floor"
+	if RegEx.create_from_string("barrel|bucket|cup|light|torch|candle|lamp|plant|pot\\b|bottle|tree|bush|flower|crystal|statue").search(low):
+		return "billboard"
+	if img.get_width() < 20 or img.get_width() < img.get_height() * 0.35:
+		return "billboard"
+	return "box"
+
+
+## LPC 3/4 view: find the row where the lid ends and the front begins (the biggest brightness
+## step between two mostly-filled rows in the top 70%). Adjust per prop with top_px.
+static func guess_top(img: Image) -> int:
+	var w := img.get_width()
+	var h := img.get_height()
+	var lum: Array = []
+	var cover: Array = []
+	for y in h:
+		var sum := 0.0
+		var n := 0
+		for x in w:
+			var c := img.get_pixel(x, y)
+			if c.a > 0.06:
+				sum += c.r * 0.3 + c.g * 0.59 + c.b * 0.11
+				n += 1
+		lum.append(sum / n if n > 0 else -1.0)
+		cover.append(float(n) / w)
+	var best := 0.0
+	var at := 0
+	for y in range(2, int(h * 0.7)):
+		if lum[y - 1] < 0.0 or lum[y] < 0.0 or cover[y] < 0.6:
+			continue
+		var d: float = absf(lum[y] - lum[y - 1])
+		if d > best:
+			best = d
+			at = y
+	return at
 
 
 func do_audio(path: String, rel: String, fid: String, meta: Dictionary, kind: String) -> Array:

@@ -31,7 +31,7 @@ func setup(id: String, interactable_kind: String, prop := "") -> void:
 func _use_prop_art(prop_id: String) -> void:
 	if prop_id == "" or is_door():
 		return
-	var s := PSXProp.make_sprite(prop_id)
+	var s := PSXProp.make_visual(prop_id)
 	if s == null:
 		return
 	for c in _visual.get_children():

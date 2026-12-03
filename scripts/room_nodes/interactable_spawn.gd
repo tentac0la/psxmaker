@@ -41,7 +41,7 @@ func to_def(room_id: String) -> Dictionary:
 func _build_preview(root: Node3D) -> void:
 	var data: Dictionary = GameData.table("interactables").get(kind, {})
 	var h := float(data.get("height", 0.5))
-	var spr := PSXProp.make_sprite(prop if prop != "" else str(data.get("prop", "")))
+	var spr := PSXProp.make_visual(prop if prop != "" else str(data.get("prop", "")))
 	if spr:
 		root.add_child(spr)
 	var mi := MeshInstance3D.new()

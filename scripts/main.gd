@@ -145,13 +145,18 @@ func _ready() -> void:
 				t.snap_to_ground()
 			camera_rig.camera.size = 7.0
 			# imported LPC props and a textured floor patch
-			var pids := ["lpc_objects_barrel_00", "lpc_objects_chests_00", "lpc_objects_country_00", "lpc_objects_country_01",
-				"lpc_objects_kitchen_00", "lpc_objects_cabinets_06", "lpc_castle_props_castle_lightsources_00", "lpc_objects_signs_00"]
+			var pids := ["graveyard_coffin", "graveyard_bench", "graveyard_altar_stone", "lpc_objects_barrel_00", "lpc_objects_country_00",
+				"lpc_objects_cabinets_19", "lpc_objects_chests_00", "lpc_objects_cabinets_06", "lpc_castle_props_castle_lightsources_01"]
+			var x := -4.5
 			for i in pids.size():
 				var pr := PSXProp.new()
 				pr.prop = pids[i]
 				world.add_child(pr)
-				pr.global_position = _snap_to_nav(leader().global_position + Vector3(-2.5 + i * 0.9, 0, 2.2))
+				var fw := PSXProp.footprint(pids[i]).x if PSXProp.style_of(pids[i]) != "model" else 1.2
+				pr.global_position = _snap_to_nav(leader().global_position + Vector3(x + fw / 2.0, 0, 2.2))
+				x += fw + 0.3
+			if "turn" in args:
+				camera_rig.rotate_step(1)
 			for b in world.find_children("*", "PSXBlock", true, false):
 				if b.size.y < 1.0 and b.size.x >= 6.0:
 					b.texture = load("res://art/textures/lpc_castle_castlefloors/012.png")

@@ -1,32 +1,5 @@
 {
 	"_doc": "Props (tools/asset_importer.gd): upright pixel objects you place in rooms from the PSX Room panel. solid: blocks movement and line of sight. Edit names/solid freely; re-import keeps your edits.",
-	"lpc_castle_props_castle_lightsources_00": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/00.png",
-		"size": [
-			6,
-			25
-		],
-		"name": "castle lightsources 1",
-		"solid": false
-	},
-	"lpc_castle_props_castle_lightsources_01": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/01.png",
-		"size": [
-			16,
-			56
-		],
-		"name": "castle lightsources 2",
-		"solid": false
-	},
-	"lpc_castle_props_castle_lightsources_02": {
-		"texture": "res://art/props/lpc_castle_props_castle_lightsources/02.png",
-		"size": [
-			8,
-			74
-		],
-		"name": "castle lightsources 3",
-		"solid": false
-	},
 	"lpc_objects_barrel_00": {
 		"texture": "res://art/props/lpc_objects_barrel/00.png",
 		"size": [
@@ -34,6 +7,8 @@
 			22
 		],
 		"name": "barrel 1",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_barrel_01": {
@@ -43,6 +18,8 @@
 			30
 		],
 		"name": "barrel 2",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_barrel_02": {
@@ -52,6 +29,8 @@
 			30
 		],
 		"name": "barrel 3",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_barrel_03": {
@@ -61,6 +40,8 @@
 			6
 		],
 		"name": "barrel 4",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_barrel_04": {
@@ -70,6 +51,8 @@
 			16
 		],
 		"name": "barrel 5",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_barrel_05": {
@@ -79,6 +62,8 @@
 			32
 		],
 		"name": "barrel 6",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_barrel_06": {
@@ -88,6 +73,8 @@
 			31
 		],
 		"name": "barrel 7",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_barrel_07": {
@@ -97,6 +84,8 @@
 			31
 		],
 		"name": "barrel 8",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_buckets_00": {
@@ -106,6 +95,8 @@
 			24
 		],
 		"name": "buckets 1",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_buckets_01": {
@@ -115,6 +106,8 @@
 			11
 		],
 		"name": "buckets 2",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_buckets_02": {
@@ -124,6 +117,8 @@
 			11
 		],
 		"name": "buckets 3",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_buckets_03": {
@@ -133,6 +128,8 @@
 			24
 		],
 		"name": "buckets 4",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_buckets_04": {
@@ -142,6 +139,8 @@
 			13
 		],
 		"name": "buckets 5",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_buckets_05": {
@@ -151,6 +150,8 @@
 			13
 		],
 		"name": "buckets 6",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_cabinets_00": {
@@ -160,6 +161,8 @@
 			69
 		],
 		"name": "cabinets 1",
+		"style": "box",
+		"top_px": 9,
 		"solid": true
 	},
 	"lpc_objects_cabinets_01": {
@@ -169,6 +172,8 @@
 			18
 		],
 		"name": "cabinets 2",
+		"style": "box",
+		"top_px": 2,
 		"solid": false
 	},
 	"lpc_objects_cabinets_02": {
@@ -178,6 +183,8 @@
 			9
 		],
 		"name": "cabinets 3",
+		"style": "box",
+		"top_px": 2,
 		"solid": false
 	},
 	"lpc_objects_cabinets_03": {
@@ -187,6 +194,8 @@
 			13
 		],
 		"name": "cabinets 4",
+		"style": "box",
+		"top_px": 2,
 		"solid": false
 	},
 	"lpc_objects_cabinets_04": {
@@ -196,6 +205,8 @@
 			9
 		],
 		"name": "cabinets 5",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_cabinets_05": {
@@ -205,6 +216,8 @@
 			9
 		],
 		"name": "cabinets 6",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_cabinets_06": {
@@ -214,6 +227,8 @@
 			69
 		],
 		"name": "cabinets 7",
+		"style": "box",
+		"top_px": 9,
 		"solid": true
 	},
 	"lpc_objects_cabinets_07": {
@@ -223,6 +238,8 @@
 			15
 		],
 		"name": "cabinets 8",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_08": {
@@ -232,6 +249,8 @@
 			8
 		],
 		"name": "cabinets 9",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_09": {
@@ -241,6 +260,8 @@
 			31
 		],
 		"name": "cabinets 10",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_cabinets_10": {
@@ -250,6 +271,8 @@
 			8
 		],
 		"name": "cabinets 11",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_11": {
@@ -259,6 +282,8 @@
 			15
 		],
 		"name": "cabinets 12",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_12": {
@@ -268,6 +293,8 @@
 			56
 		],
 		"name": "cabinets 13",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_cabinets_13": {
@@ -277,6 +304,8 @@
 			31
 		],
 		"name": "cabinets 14",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_cabinets_14": {
@@ -286,6 +315,8 @@
 			31
 		],
 		"name": "cabinets 15",
+		"style": "box",
+		"top_px": 7,
 		"solid": true
 	},
 	"lpc_objects_cabinets_15": {
@@ -295,6 +326,8 @@
 			64
 		],
 		"name": "cabinets 16",
+		"style": "box",
+		"top_px": 31,
 		"solid": true
 	},
 	"lpc_objects_cabinets_16": {
@@ -304,6 +337,8 @@
 			15
 		],
 		"name": "cabinets 17",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_17": {
@@ -313,6 +348,8 @@
 			148
 		],
 		"name": "cabinets 18",
+		"style": "box",
+		"top_px": 18,
 		"solid": true
 	},
 	"lpc_objects_cabinets_18": {
@@ -322,6 +359,8 @@
 			8
 		],
 		"name": "cabinets 19",
+		"style": "box",
+		"top_px": 3,
 		"solid": false
 	},
 	"lpc_objects_cabinets_19": {
@@ -331,6 +370,8 @@
 			46
 		],
 		"name": "cabinets 20",
+		"style": "box",
+		"top_px": 18,
 		"solid": true
 	},
 	"lpc_objects_cabinets_20": {
@@ -340,6 +381,8 @@
 			46
 		],
 		"name": "cabinets 21",
+		"style": "box",
+		"top_px": 18,
 		"solid": true
 	},
 	"lpc_objects_cabinets_21": {
@@ -349,6 +392,8 @@
 			90
 		],
 		"name": "cabinets 22",
+		"style": "box",
+		"top_px": 2,
 		"solid": true
 	},
 	"lpc_objects_cabinets_22": {
@@ -358,6 +403,8 @@
 			46
 		],
 		"name": "cabinets 23",
+		"style": "box",
+		"top_px": 18,
 		"solid": true
 	},
 	"lpc_objects_chests_00": {
@@ -367,6 +414,8 @@
 			32
 		],
 		"name": "chests 1",
+		"style": "box",
+		"top_px": 16,
 		"solid": true
 	},
 	"lpc_objects_chests_01": {
@@ -376,6 +425,8 @@
 			32
 		],
 		"name": "chests 2",
+		"style": "box",
+		"top_px": 2,
 		"solid": true
 	},
 	"lpc_objects_chests_02": {
@@ -385,6 +436,8 @@
 			32
 		],
 		"name": "chests 3",
+		"style": "box",
+		"top_px": 8,
 		"solid": true
 	},
 	"lpc_objects_chests_03": {
@@ -394,6 +447,8 @@
 			32
 		],
 		"name": "chests 4",
+		"style": "box",
+		"top_px": 15,
 		"solid": true
 	},
 	"lpc_objects_chests_04": {
@@ -403,6 +458,8 @@
 			24
 		],
 		"name": "chests 5",
+		"style": "box",
+		"top_px": 15,
 		"solid": true
 	},
 	"lpc_objects_chests_05": {
@@ -412,6 +469,8 @@
 			24
 		],
 		"name": "chests 6",
+		"style": "box",
+		"top_px": 15,
 		"solid": true
 	},
 	"lpc_objects_country_00": {
@@ -420,7 +479,9 @@
 			48,
 			81
 		],
-		"name": "country 1",
+		"name": "bed",
+		"style": "box",
+		"top_px": 69,
 		"solid": true
 	},
 	"lpc_objects_country_01": {
@@ -430,6 +491,8 @@
 			32
 		],
 		"name": "country 2",
+		"style": "box",
+		"top_px": 7,
 		"solid": true
 	},
 	"lpc_objects_country_02": {
@@ -439,6 +502,8 @@
 			32
 		],
 		"name": "country 3",
+		"style": "box",
+		"top_px": 7,
 		"solid": true
 	},
 	"lpc_objects_country_03": {
@@ -448,6 +513,8 @@
 			24
 		],
 		"name": "country 4",
+		"style": "box",
+		"top_px": 7,
 		"solid": true
 	},
 	"lpc_objects_country_04": {
@@ -457,6 +524,8 @@
 			88
 		],
 		"name": "country 5",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_country_05": {
@@ -466,6 +535,8 @@
 			32
 		],
 		"name": "country 6",
+		"style": "box",
+		"top_px": 12,
 		"solid": true
 	},
 	"lpc_objects_country_06": {
@@ -475,6 +546,8 @@
 			32
 		],
 		"name": "country 7",
+		"style": "box",
+		"top_px": 12,
 		"solid": true
 	},
 	"lpc_objects_cup_00": {
@@ -484,6 +557,8 @@
 			22
 		],
 		"name": "cup 1",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_cup_01": {
@@ -493,6 +568,8 @@
 			32
 		],
 		"name": "cup 2",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": true
 	},
 	"lpc_objects_inside_00": {
@@ -502,6 +579,8 @@
 			105
 		],
 		"name": "inside 1",
+		"style": "box",
+		"top_px": 8,
 		"solid": true
 	},
 	"lpc_objects_inside_01": {
@@ -511,6 +590,8 @@
 			128
 		],
 		"name": "inside 2",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_02": {
@@ -520,6 +601,8 @@
 			128
 		],
 		"name": "inside 3",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_03": {
@@ -529,6 +612,8 @@
 			105
 		],
 		"name": "inside 4",
+		"style": "box",
+		"top_px": 16,
 		"solid": true
 	},
 	"lpc_objects_inside_04": {
@@ -538,6 +623,8 @@
 			32
 		],
 		"name": "inside 5",
+		"style": "box",
+		"top_px": 8,
 		"solid": true
 	},
 	"lpc_objects_inside_05": {
@@ -547,6 +634,8 @@
 			41
 		],
 		"name": "inside 6",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_06": {
@@ -556,6 +645,8 @@
 			128
 		],
 		"name": "inside 7",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_07": {
@@ -565,6 +656,8 @@
 			128
 		],
 		"name": "inside 8",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_08": {
@@ -574,6 +667,8 @@
 			128
 		],
 		"name": "inside 9",
+		"style": "box",
+		"top_px": 33,
 		"solid": true
 	},
 	"lpc_objects_inside_09": {
@@ -583,6 +678,8 @@
 			62
 		],
 		"name": "inside 10",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_10": {
@@ -592,6 +689,8 @@
 			9
 		],
 		"name": "inside 11",
+		"style": "billboard",
+		"top_px": 0,
 		"solid": false
 	},
 	"lpc_objects_inside_11": {
@@ -601,6 +700,8 @@
 			58
 		],
 		"name": "inside 12",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_12": {
@@ -610,6 +711,8 @@
 			22
 		],
 		"name": "inside 13",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_13": {
@@ -619,6 +722,8 @@
 			22
 		],
 		"name": "inside 14",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_14": {
@@ -628,6 +733,8 @@
 			22
 		],
 		"name": "inside 15",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_15": {
@@ -637,6 +744,8 @@
 			22
 		],
 		"name": "inside 16",
+		"style": "box",
+		"top_px": 11,
 		"solid": true
 	},
 	"lpc_objects_inside_16": {
@@ -646,6 +755,8 @@
 			8
 		],
 		"name": "inside 17",
+		"style": "box",
+		"top_px": 4,
 		"solid": false
 	},
 	"lpc_objects_inside_17": {
@@ -655,6 +766,8 @@
 			8
 		],
 		"name": "inside 18",
+		"style": "box",
+		"top_px": 4,
 		"solid": false
 	},
 	"lpc_objects_kitchen_00": {
@@ -664,6 +777,8 @@
 			123
 		],
 		"name": "kitchen 1",
+		"style": "box",
+		"top_px": 70,
 		"solid": true
 	},
 	"lpc_objects_kitchen_01": {
@@ -673,6 +788,8 @@
 			20
 		],
 		"name": "kitchen 2",
+		"style": "box",
+		"top_px": 7,
 		"solid": true
 	},
 	"lpc_objects_kitchen_02": {
@@ -682,6 +799,8 @@
 			28
 		],
 		"name": "kitchen 3",
+		"style": "box",
+		"top_px": 16,
 		"solid": true
 	},
 	"lpc_objects_signs_00": {
@@ -691,6 +810,8 @@
 			24
 		],
 		"name": "signs 1",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_signs_01": {
@@ -700,6 +821,8 @@
 			24
 		],
 		"name": "signs 2",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_signs_02": {
@@ -709,6 +832,8 @@
 			24
 		],
 		"name": "signs 3",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_signs_03": {
@@ -718,6 +843,8 @@
 			24
 		],
 		"name": "signs 4",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_signs_04": {
@@ -727,6 +854,8 @@
 			24
 		],
 		"name": "signs 5",
+		"style": "box",
+		"top_px": 3,
 		"solid": true
 	},
 	"lpc_objects_signs_05": {
@@ -736,6 +865,76 @@
 			24
 		],
 		"name": "signs 6",
+		"style": "box",
+		"top_px": 3,
+		"solid": true
+	},
+	"lpc_castle_props_castle_lightsources_00": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/00.png",
+		"size": [
+			6,
+			25
+		],
+		"name": "castle lightsources 1",
+		"style": "billboard",
+		"top_px": 0,
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_01": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/01.png",
+		"size": [
+			16,
+			56
+		],
+		"name": "castle lightsources 2",
+		"style": "billboard",
+		"top_px": 0,
+		"solid": false
+	},
+	"lpc_castle_props_castle_lightsources_02": {
+		"texture": "res://art/props/lpc_castle_props_castle_lightsources/02.png",
+		"size": [
+			8,
+			74
+		],
+		"name": "castle lightsources 3",
+		"style": "billboard",
+		"top_px": 0,
+		"solid": false
+	},
+	"graveyard_altar_stone": {
+		"model": "res://art/models/kenney_graveyard/altar-stone.glb",
+		"style": "model",
+		"name": "altar stone",
+		"scale": 1,
+		"solid": true
+	},
+	"graveyard_bench": {
+		"model": "res://art/models/kenney_graveyard/bench.glb",
+		"style": "model",
+		"name": "bench",
+		"scale": 1,
+		"solid": true
+	},
+	"graveyard_coffin": {
+		"model": "res://art/models/kenney_graveyard/coffin.glb",
+		"style": "model",
+		"name": "coffin",
+		"scale": 1,
+		"solid": true
+	},
+	"graveyard_crypt_small": {
+		"model": "res://art/models/kenney_graveyard/crypt-small.glb",
+		"style": "model",
+		"name": "crypt small",
+		"scale": 1,
+		"solid": true
+	},
+	"graveyard_fence": {
+		"model": "res://art/models/kenney_graveyard/fence.glb",
+		"style": "model",
+		"name": "fence",
+		"scale": 1,
 		"solid": true
 	}
 }

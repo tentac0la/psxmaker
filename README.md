@@ -286,6 +286,7 @@ Already imported: LPC castle floors/walls, dungeon/sewer/lava/grass/dirt/water t
 | Icon grid (path mentions icon/item) | `art/icons/<id>.png` + `data/icons.json` | `"icon": "<id>:<name>"` in items.json |
 | Tileset (path mentions tile/terrain/wall/floor) | one texture per solid tile in `art/textures/<id>/` | PSX Room panel → Paint tab |
 | Object sheet (path mentions object/prop/furniture/interior) | one prop per object in `art/props/<id>/` + `data/props.json` | PSX Room panel → Props tab; or an Object marker's `prop` field for chest/barrel art |
+| 3D model (`.glb`, `.gltf`, `.obj`) | `art/models/<pack>/` (textures come along) + `data/props.json` | Props tab, style `model`; `model_scale` in pack.json resizes |
 | Music (music/bgm folder, or 15 s or longer) | `audio/music/` + `data/audio.json` (loops) | `"music": "<id>"` |
 | Sound effect | `audio/sfx/` + `data/audio.json` | `Audio.sfx("<id>")`. Map a file to an existing id in pack.json `"sfx"` to replace that placeholder sound |
 
@@ -308,3 +309,12 @@ Click **Dialogue** at the top of the Godot editor (next to 2D / 3D / Script).
 - To make a character use it, select their Unit in a room and type the conversation's name in `dialogue`.
 
 The files are ordinary `data/dialogue/*.json`, so hand-editing still works.
+
+## Props and the rotating camera
+Every prop has a **style** (`data/props.json`, or per placed copy in the Inspector):
+- **box**: furniture. The LPC sprite is folded into a low-poly box: the top `top_px` rows become the lid, the rest the front/back, the edge columns the sides. Turns correctly with the camera. If a box looks too tall or too flat, drag **Top Px** in the Inspector.
+- **billboard**: round or thin things (barrels, buckets, torches, plants) that look the same from every side; always face the camera.
+- **floor**: rugs, puddles, flat clutter; lies on the ground.
+- **model**: an imported 3D model, drawn with the PS1 shader (`shaders/psx_prop.gdshader`).
+
+The importer guesses the style (by name, then shape) and the lid line (the biggest brightness step near the top). Your edits in props.json survive re-imports.

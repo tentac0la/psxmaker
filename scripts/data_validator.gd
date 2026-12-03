@@ -175,15 +175,20 @@ static func validate() -> Array:
 			listed[f] = true
 			if not ResourceLoader.exists(f) and not FileAccess.file_exists(f):
 				p.append("assets pack '%s': missing file %s (re-run the importer (PSX Room panel → Import))" % [pn, f])
-	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://audio/sfx", "res://audio/music"]:
+	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://art/models", "res://audio/sfx", "res://audio/music"]:
 		for f in _files_under(dir):
 			if not listed.has(f):
 				p.append("%s: not in data/assets.json (import it with the importer (PSX Room panel → Import) so it is credited)" % f)
 	# props (scenery and object art)
 	var props := GameData.table("props")
 	for pid in props:
-		if not pid.begins_with("_") and not ResourceLoader.exists(str(props[pid].get("texture", ""))):
-			p.append("props '%s': missing texture %s" % [pid, props[pid].get("texture", "")])
+		if pid.begins_with("_"):
+			continue
+		var art := str(props[pid].get("model", props[pid].get("texture", "")))
+		if not ResourceLoader.exists(art):
+			p.append("props '%s': missing art %s" % [pid, art])
+		if not str(props[pid].get("style", "billboard")) in ["box", "billboard", "floor", "model"]:
+			p.append("props '%s': style must be box, billboard, floor or model" % pid)
 	for kid in GameState.interactables_db:
 		var ik = GameState.interactables_db[kid]
 		if ik is Dictionary and ik.has("prop") and not props.has(str(ik["prop"])):

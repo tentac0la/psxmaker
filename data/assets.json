@@ -529,6 +529,22 @@
 				"res://art/textures/lpc_terrain_water/016.png": "water.png",
 				"res://art/textures/lpc_terrain_water/017.png": "water.png"
 			}
+		},
+		"kenney_graveyard": {
+			"source": "https://kenney.nl/assets/graveyard-kit",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-02",
+			"files": {
+				"res://art/models/kenney_graveyard/altar-stone.glb": "altar-stone.glb",
+				"res://art/models/kenney_graveyard/Textures/colormap.png": "fence.glb",
+				"res://art/models/kenney_graveyard/bench.glb": "bench.glb",
+				"res://art/models/kenney_graveyard/coffin.glb": "coffin.glb",
+				"res://art/models/kenney_graveyard/crypt-small.glb": "crypt-small.glb",
+				"res://art/models/kenney_graveyard/fence.glb": "fence.glb"
+			}
 		}
 	}
 }

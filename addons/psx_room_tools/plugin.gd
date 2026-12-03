@@ -402,8 +402,9 @@ func _palette(tab_name: String, hint: String, on_pick: Callable) -> Array:
 
 
 func _build_props_tab() -> void:
-	var r := _palette("Props", "Click a prop to place it where the 3D view is looking (then drag it with W). "
-		+ "With an Object (chest, barrel...) selected, clicking gives it that art instead. Get more props from the Import tab.", _place_prop)
+	var r := _palette("Props", "Click a prop to place it where the 3D view is looking (drag with W, turn with E). "
+		+ "(box) = 3D furniture, (billboard) = always faces the camera, (floor) = lies flat, (model) = 3D model. "
+		+ "With an Object (chest, barrel...) selected, clicking gives it that art instead.", _place_prop)
 	_props_list = r[0]
 	_props_filter = r[1]
 
@@ -429,9 +430,13 @@ func _refresh_palettes() -> void:
 		if q != "" and not (q in nm.to_lower() or q in str(id)):
 			continue
 		var path := str(d.get("texture", ""))
-		var i := _props_list.add_item(nm, load(path) if ResourceLoader.exists(path) else null)
+		var st := PSXProp.style_of(id)
+		var i := _props_list.add_item("%s\n(%s)" % [nm, st], load(path) if ResourceLoader.exists(path) else null)
 		_props_list.set_item_metadata(i, id)
-		_props_list.set_item_tooltip(i, "%s\n%s" % [id, "solid" if d.get("solid", true) else "walk-through"])
+		_props_list.set_item_tooltip(i, "%s\n%s, %s\nChange how it turns with the camera in the Inspector: Style, Top Px." % [id, st,
+			"solid" if d.get("solid", true) else "walk-through"])
+		if st == "model" and ResourceLoader.exists(str(d.get("model", ""))):
+			EditorInterface.get_resource_previewer().queue_resource_preview(str(d["model"]), self, "_model_thumb", i)
 	_tex_list.clear()
 	var none := _tex_list.add_item("(none)")
 	_tex_list.set_item_metadata(none, "")
@@ -477,6 +482,11 @@ func _place_prop(id: String) -> void:
 	p.prop = id
 	p.position = _drop_point()
 	_commit(geo, p, str(PSXProp.info(id).get("name", "Prop")).to_pascal_case().left(24), root)
+
+
+func _model_thumb(_path: String, preview: Texture2D, _thumb: Texture2D, index: int) -> void:
+	if preview and _props_list and index < _props_list.item_count:
+		_props_list.set_item_icon(index, preview)
 
 
 func _paint(path: String) -> void:
