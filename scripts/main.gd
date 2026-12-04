@@ -1690,4 +1690,3 @@ func _smoke_phase1() -> void:
 		and "warlock" in GameState.roster and hidden_before,
 		"swap %s -> %s, %s hp %d, recruit=%s" % [before, pick, out_id, out_hp, rec])
 	pause_menu.close()
-

@@ -31,6 +31,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=960
 window/stretch/mode="viewport"
 
+[dotnet]
+
+project/assembly_name="PSX Tactics Skeleton"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/psx_room_tools/plugin.cfg", "res://addons/psx_dialogue/plugin.cfg")
