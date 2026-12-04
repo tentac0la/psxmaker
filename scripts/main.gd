@@ -76,7 +76,9 @@ func _ready() -> void:
 	GameState.inventory_changed.connect(_on_inventory_changed)
 	GameState.approval_changed.connect(func(who, delta):
 		var nm := str(GameState.units_db.get(who, {}).get("name", who.capitalize()))
-		hud.post("%s %s (%+d)" % [nm, "approves" if delta > 0 else "disapproves", delta]))
+		hud.post("%s %s (%+d)" % [nm, "approves" if delta > 0 else "disapproves", delta])
+		if GameState.should_leave(who):
+			_companion_leaves.call_deferred(who))
 	GameState.quest_changed.connect(func(qid, stage):
 		var q: Dictionary = GameState.quests_db.get(qid, {})
 		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
@@ -1238,6 +1240,24 @@ func load_saved_game(slot := "quick") -> void:
 	await load_room(GameState.current_room, "start", GameState.party_saved)
 
 
+## Approval hit rules.json leave_at: play data/dialogue/leave_<id>.json if there is one, then
+## they're gone for good (off the roster, flag left_<id>).
+func _companion_leaves(who: String) -> void:
+	if who not in GameState.roster:
+		return
+	while Dialogue.active:
+		await Dialogue.finished
+	if ResourceLoader.exists("res://data/dialogue/leave_%s.json" % who) or FileAccess.file_exists("res://data/dialogue/leave_%s.json" % who):
+		Dialogue.start("leave_" + who)
+		if Dialogue.active:
+			await Dialogue.finished
+	GameState.roster.erase(who)
+	GameState.bench.erase(who)
+	GameState.set_flag("left_" + who, true)
+	set_companions(GameState.active.filter(func(c): return c != who))
+	hud.post("%s has left the party." % str(GameState.units_db.get(who, {}).get("name", who)))
+
+
 ## Restore a party member from a save entry (or from the camp bench).
 func _apply_saved(u: Unit, saved: Dictionary) -> void:
 	for eq_slot in saved.get("equipment", {}):
@@ -1669,6 +1689,23 @@ func _smoke_phase1() -> void:
 	for mu in mons.values():
 		room._units.remove_child(mu)
 		mu.free()
+	# approval: only companions in the party react; tiers; leaving at the threshold
+	var here_c: String = party[1].unit_id
+	var away_c: String = GameState.roster.filter(func(c): return GameState.available(c) and c not in GameState.party_ids())[0]
+	var a0: int = int(GameState.flags.get("approval_" + here_c, 0))
+	GameState.approve({here_c: 5, away_c: 5})
+	var appr_ok: bool = int(GameState.flags.get("approval_" + here_c, 0)) == a0 + 5 and int(GameState.flags.get("approval_" + away_c, 0)) == 0 \
+		and GameState.approval_mood(here_c) == "friendly"
+	GameState.approve({here_c: -50})
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var left_ok: bool = here_c not in GameState.roster and here_c not in GameState.party_ids() and GameState.get_flag("left_" + here_c) \
+		and party.size() == 3 and int(GameState.flags.get("approval_" + here_c, 0)) == -20
+	ok.call("approval", appr_ok and left_ok, "%s %+d -> %s, then left=%s, party %d" % [here_c, a0 + 5, GameState.approval_mood(here_c), left_ok, party.size()])
+	GameState.roster.append(here_c)   # undo for the checks below
+	GameState.flags["approval_" + here_c] = 0
+	GameState.flags.erase("left_" + here_c)
+	set_companions(GameState.active + [here_c])
 	# weapons and armor: the equipped weapon sets the Attack's dice; SRD armor + shield set AC
 	var ftr := Unit.new()
 	ftr.setup("fighter", GameState.units_db["fighter"])

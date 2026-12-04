@@ -70,5 +70,18 @@
 			"close_radius": 1.5,
 			"reroll_seconds": 2.0
 		}
+	},
+	"approval": {
+		"_doc": "Companion approval (flags approval_<id>). Dialogue \"approve\": {\"wizard\": 2} only moves companions in the party. At leave_at or below they leave for good (playing data/dialogue/leave_<id>.json if it exists). tiers: lowest value for each mood.",
+		"min": -20,
+		"max": 20,
+		"leave_at": -10,
+		"tiers": {
+			"hostile": -10,
+			"wary": -9,
+			"neutral": -3,
+			"friendly": 4,
+			"devoted": 10
+		}
 	}
 }

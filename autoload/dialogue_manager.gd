@@ -20,6 +20,7 @@ extends CanvasLayer
 ##       "choices": [{"text": "...", "next": "...", "if": "flag", "set": {...}}],
 ##       "event": {"type": "...", ...}                     # fired when conversation ends
 ##       "xp": 50, "add": {"approval_wizard": 1}           # XP for the party / add to numeric flags
+##       "approve": {"wizard": 2, "paladin": -1}           # companion approval (only those in the party react)
 ##       "give": {"gold": 30, "healing_potion": 1}         # items into the party's bag
 ##   }}
 ##
@@ -87,6 +88,7 @@ func _show(node_id: String) -> void:
 		n["portrait"] = who
 	_apply_set(n.get("set", {}))
 	_apply_add(n.get("add", {}))
+	GameState.approve(n.get("approve", {}))
 	if n.has("xp"):
 		GameState.add_xp(int(n["xp"]))
 	for k in n.get("give", {}):   # {"gold": 30, "healing_potion": 1}
@@ -133,6 +135,7 @@ func _show(node_id: String) -> void:
 func _on_choice(choice: Dictionary) -> void:
 	_apply_set(choice.get("set", {}))
 	_apply_add(choice.get("add", {}))
+	GameState.approve(choice.get("approve", {}))
 	if choice.has("check"):
 		await _roll_check(choice)
 		return

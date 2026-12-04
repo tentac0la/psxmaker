@@ -95,6 +95,7 @@ func _card(id: String) -> Control:
 	var hp := ""
 	if GameState.bench.has(id):
 		hp = "\nHP %d (resting)" % int(GameState.bench[id]["hp"])
+	hp += "\n%s" % GameState.approval_mood(id).capitalize()
 	var nm := str(d.get("name", id))
 	l.text = (nm if nm == cls else "%s\n%s" % [nm, cls]) + hp
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

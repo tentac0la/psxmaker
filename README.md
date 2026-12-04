@@ -399,3 +399,11 @@ versatile weapon uses its bigger die with no shield; two-handed weapons and shie
 Armor sets AC (base + DEX up to its cap); no armor = 10 + DEX (or Unarmored Defense). Magic items: `<item>_plus1`
 (and +2 longsword/longbow), cloak and ring of protection, greater/superior healing potions. Weapon mastery
 and armor strength/stealth penalties are recorded but not simulated yet.
+
+## Companion approval
+Dialogue nodes and choices take `"approve": {"wizard": 2, "paladin": -1}` (Story editor: "Companion
+approval" rows). Only companions in the party react, with an "X approves (+2)" note. Values live in flags
+`approval_<id>` and are clamped by `rules.json` "approval" (min/max, mood tiers, leave_at). Moods show in
+the journal and on the party screen. At `leave_at` (default -10) the companion leaves for good: plays
+`data/dialogue/leave_<id>.json` if it exists, sets `left_<id>`. Camp has a second "private word" talk per
+companion once they're friendly (approval 4+) and you've had their first talk.

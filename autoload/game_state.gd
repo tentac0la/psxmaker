@@ -258,6 +258,43 @@ func quest_stage(qid: String) -> int:
 	return int(flags.get(str(quests_db.get(qid, {}).get("flag", "")), 0))
 
 
+## Approval reactions from dialogue: {"wizard": 2, "paladin": -1}. Only companions travelling
+## with the player see it happen, so only they react. Clamped to rules.json approval min/max.
+func approve(changes: Dictionary) -> void:
+	var cfg: Dictionary = load_json("res://data/rules.json").get("approval", {})
+	var here: Array = party_ids()
+	for who in changes:
+		if str(who) not in here or str(who) == "player":
+			continue
+		var cur := int(flags.get("approval_" + str(who), 0))
+		var nv := clampi(cur + int(changes[who]), int(cfg.get("min", -20)), int(cfg.get("max", 20)))
+		if nv != cur:
+			add_flag("approval_" + str(who), nv - cur)
+
+
+## "devoted" / "friendly" / "neutral" / "wary" / "hostile" (rules.json approval tiers).
+func approval_mood(who: String) -> String:
+	var v := int(flags.get("approval_" + who, 0))
+	var tiers: Dictionary = load_json("res://data/rules.json").get("approval", {}).get("tiers", {"neutral": -999})
+	var best := ""
+	var best_min := -99999
+	var lowest := 99999
+	for t in tiers:   # below every tier = the lowest one
+		if int(tiers[t]) < lowest:
+			lowest = int(tiers[t])
+			best = str(t)
+	for t in tiers:
+		if v >= int(tiers[t]) and int(tiers[t]) >= best_min:
+			best = str(t)
+			best_min = int(tiers[t])
+	return best
+
+
+## A companion at or below leave_at walks out: off the roster for good (flag left_<id>).
+func should_leave(who: String) -> bool:
+	return who in roster and int(flags.get("approval_" + who, 0)) <= int(load_json("res://data/rules.json").get("approval", {}).get("leave_at", -10))
+
+
 ## Adds to a numeric flag (approval, counters...).
 func add_flag(flag_name: String, amount := 1) -> void:
 	set_flag(flag_name, int(flags.get(flag_name, 0)) + amount)

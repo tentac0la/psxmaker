@@ -1,6 +1,6 @@
 {
 	"start": "open",
-	"_doc": "One talk per companion; a choice only shows while they're in the party (with_<id>) and until you've had that talk (talked_<id>_at_camp). Reactions use \"from\": the first listed companion who's along says it.",
+	"_doc": "One talk per companion; a choice only shows while they're in the party (with_<id>) and until you've had that talk (talked_<id>_at_camp). Reactions use \"from\": the first listed companion who's along says it. A second talk (X_trust) unlocks at approval 4+ (friendly) after the first.",
 	"nodes": {
 		"open": {
 			"speaker": "",
@@ -112,6 +112,66 @@
 					"text": "Warlock",
 					"next": "warlock",
 					"if": "with_warlock and not talked_warlock_at_camp"
+				},
+				{
+					"text": "Fighter (a private word)",
+					"next": "fighter_trust",
+					"if": "with_fighter and talked_fighter_at_camp and approval_fighter >= 4 and not trusted_fighter"
+				},
+				{
+					"text": "Ranger (a private word)",
+					"next": "ranger_trust",
+					"if": "with_ranger and talked_ranger_at_camp and approval_ranger >= 4 and not trusted_ranger"
+				},
+				{
+					"text": "Wizard (a private word)",
+					"next": "wizard_trust",
+					"if": "with_wizard and talked_wizard_at_camp and approval_wizard >= 4 and not trusted_wizard"
+				},
+				{
+					"text": "Cleric (a private word)",
+					"next": "cleric_trust",
+					"if": "with_cleric and talked_cleric_at_camp and approval_cleric >= 4 and not trusted_cleric"
+				},
+				{
+					"text": "Barbarian (a private word)",
+					"next": "barbarian_trust",
+					"if": "with_barbarian and talked_barbarian_at_camp and approval_barbarian >= 4 and not trusted_barbarian"
+				},
+				{
+					"text": "Bard (a private word)",
+					"next": "bard_trust",
+					"if": "with_bard and talked_bard_at_camp and approval_bard >= 4 and not trusted_bard"
+				},
+				{
+					"text": "Druid (a private word)",
+					"next": "druid_trust",
+					"if": "with_druid and talked_druid_at_camp and approval_druid >= 4 and not trusted_druid"
+				},
+				{
+					"text": "Monk (a private word)",
+					"next": "monk_trust",
+					"if": "with_monk and talked_monk_at_camp and approval_monk >= 4 and not trusted_monk"
+				},
+				{
+					"text": "Paladin (a private word)",
+					"next": "paladin_trust",
+					"if": "with_paladin and talked_paladin_at_camp and approval_paladin >= 4 and not trusted_paladin"
+				},
+				{
+					"text": "Rogue (a private word)",
+					"next": "rogue_trust",
+					"if": "with_rogue and talked_rogue_at_camp and approval_rogue >= 4 and not trusted_rogue"
+				},
+				{
+					"text": "Sorcerer (a private word)",
+					"next": "sorcerer_trust",
+					"if": "with_sorcerer and talked_sorcerer_at_camp and approval_sorcerer >= 4 and not trusted_sorcerer"
+				},
+				{
+					"text": "Warlock (a private word)",
+					"next": "warlock_trust",
+					"if": "with_warlock and talked_warlock_at_camp and approval_warlock >= 4 and not trusted_warlock"
 				},
 				{
 					"text": "[Change the party]",
@@ -231,6 +291,138 @@
 			"speaker": "",
 			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The party sleeps. (Long rest: full HP, timed statuses cleared.)"
+		},
+		"fighter_trust": {
+			"speaker": "Fighter",
+			"text": "[PLACEHOLDER] Fighter opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_fighter": true
+			},
+			"approve": {
+				"fighter": 1
+			},
+			"next": "sleep"
+		},
+		"ranger_trust": {
+			"speaker": "Ranger",
+			"text": "[PLACEHOLDER] Ranger opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_ranger": true
+			},
+			"approve": {
+				"ranger": 1
+			},
+			"next": "sleep"
+		},
+		"wizard_trust": {
+			"speaker": "Wizard",
+			"text": "[PLACEHOLDER] Wizard opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_wizard": true
+			},
+			"approve": {
+				"wizard": 1
+			},
+			"next": "sleep"
+		},
+		"cleric_trust": {
+			"speaker": "Cleric",
+			"text": "[PLACEHOLDER] Cleric opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_cleric": true
+			},
+			"approve": {
+				"cleric": 1
+			},
+			"next": "sleep"
+		},
+		"barbarian_trust": {
+			"speaker": "Barbarian",
+			"text": "[PLACEHOLDER] Barbarian opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_barbarian": true
+			},
+			"approve": {
+				"barbarian": 1
+			},
+			"next": "sleep"
+		},
+		"bard_trust": {
+			"speaker": "Bard",
+			"text": "[PLACEHOLDER] Bard opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_bard": true
+			},
+			"approve": {
+				"bard": 1
+			},
+			"next": "sleep"
+		},
+		"druid_trust": {
+			"speaker": "Druid",
+			"text": "[PLACEHOLDER] Druid opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_druid": true
+			},
+			"approve": {
+				"druid": 1
+			},
+			"next": "sleep"
+		},
+		"monk_trust": {
+			"speaker": "Monk",
+			"text": "[PLACEHOLDER] Monk opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_monk": true
+			},
+			"approve": {
+				"monk": 1
+			},
+			"next": "sleep"
+		},
+		"paladin_trust": {
+			"speaker": "Paladin",
+			"text": "[PLACEHOLDER] Paladin opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_paladin": true
+			},
+			"approve": {
+				"paladin": 1
+			},
+			"next": "sleep"
+		},
+		"rogue_trust": {
+			"speaker": "Rogue",
+			"text": "[PLACEHOLDER] Rogue opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_rogue": true
+			},
+			"approve": {
+				"rogue": 1
+			},
+			"next": "sleep"
+		},
+		"sorcerer_trust": {
+			"speaker": "Sorcerer",
+			"text": "[PLACEHOLDER] Sorcerer opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_sorcerer": true
+			},
+			"approve": {
+				"sorcerer": 1
+			},
+			"next": "sleep"
+		},
+		"warlock_trust": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] Warlock opens up (needs approval 4+, after their first talk).",
+			"set": {
+				"trusted_warlock": true
+			},
+			"approve": {
+				"warlock": 1
+			},
+			"next": "sleep"
 		}
 	}
 }

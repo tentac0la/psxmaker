@@ -263,7 +263,7 @@ func _refresh_journal() -> void:
 		if u.unit_id == "player":
 			continue
 		var a := int(GameState.flags.get("approval_" + u.unit_id, 0))
-		var mood := "devoted" if a >= 10 else ("friendly" if a >= 4 else ("neutral" if a > -4 else ("wary" if a > -10 else "hostile")))
+		var mood := GameState.approval_mood(u.unit_id)
 		t += "  %s: %+d (%s)\n" % [u.display_name, a, mood]
 	_journal.text = t
 

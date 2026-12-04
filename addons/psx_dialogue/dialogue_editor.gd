@@ -348,7 +348,8 @@ func _show_line() -> void:
 	# Effects
 	_heading(_form, "When this line shows")
 	_flag_rows(_form, n, "set", "Set a story flag", "true")
-	_flag_rows(_form, n, "add", "Add to a number (approval, counters)", "1")
+	_flag_rows(_form, n, "add", "Add to a number (counters)", "1")
+	_flag_rows(_form, n, "approve", "Companion approval (only those in the party react): companion id, +/- amount", "1")
 	_reward_row(_form, n)
 	_give_rows(_form, n)
 
@@ -461,6 +462,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		_label(r, "Go to")
 		_target(r, str(c.get("next", "")), func(x): _put(c, "next", x))
 	_flag_rows(v, c, "set", "Picking it sets a flag", "true")
+	_flag_rows(v, c, "approve", "Companions who approve (+) or disapprove (-) of this choice", "1")
 	_reward_row(v, c)
 
 
