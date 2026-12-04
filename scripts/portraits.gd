@@ -96,8 +96,11 @@ static func _table() -> Dictionary:
 ## A close-up of the character's face from its sprite sheet, scaled up pixel-sharp. null if none.
 static func _sprite_face(id: String, info: Dictionary, full := false) -> Texture2D:
 	var img: Image = null
+	var unit_look: Dictionary = GameData.table("units").get(id, {}).get("appearance", {}) if GameData.table("units").get(id, {}) is Dictionary else {}
 	if id == "player":
 		img = _player_face(full)
+	elif not unit_look.is_empty():   # layered companions (units.json "appearance")
+		img = _look_face(unit_look, full)
 	else:
 		var units := GameData.table("units")
 		var sprite_id := str(info.get("sprite", units.get(id, {}).get("sprite", id) if units.get(id, {}) is Dictionary else id))
@@ -132,7 +135,11 @@ static func _player_face(full := false) -> Image:
 	if not Engine.get_main_loop() or not Engine.get_main_loop().root.has_node("GameState"):
 		return null
 	var gs = Engine.get_main_loop().root.get_node("GameState")
-	var look: Dictionary = gs.player_def.get("appearance", {})
+	return _look_face(gs.player_def.get("appearance", {}), full)
+
+
+## Any layered look (creator character or a companion with "appearance"), stacked on the CPU.
+static func _look_face(look: Dictionary, full := false) -> Image:
 	if look.is_empty():
 		return null
 	var def := Appearance.frame_def()

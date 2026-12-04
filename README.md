@@ -415,3 +415,9 @@ class lists limited to spells implemented in `abilities.json`. Counts follow the
 A class's old fixed spell grants are now its suggested picks: companions and older saves auto-fill with them,
 and new room after a level up is filled the same way. Class-feature spells (Hunter's Mark, smites, Volley,
 Divine Smite...) stay always prepared. To add a spell: define it in abilities.json, add its id to the lists.
+
+## Companion looks
+Companions can use the creator's layered look instead of a fixed sprite: give their units.json entry an
+`"appearance"` (same format as the creator's; copy one from a save's player_def) plus `species`, `speed`,
+`resists`. Their portrait is built from it automatically. All twelve class companions use this now, across
+dwarf, elf, gnome, human, goliath, tiefling, harengon, dragonborn, halfling, orc and wolfkin, both body types.

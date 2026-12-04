@@ -9,7 +9,7 @@
 			"shield": "shield",
 			"ranged": "light_crossbow"
 		},
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#4a7ac9",
 		"stats": {
 			"str": 16,
@@ -26,6 +26,32 @@
 		],
 		"choices": [
 			"style_dueling"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"species": "dwarf",
+		"resists": [
+			"poison"
 		]
 	},
 	"ranger": {
@@ -36,7 +62,7 @@
 			"armor": "studded_leather_armor",
 			"ranged": "longbow"
 		},
-		"speed": 10,
+		"speed": 9.0,
 		"color": "#4fa05a",
 		"stats": {
 			"str": 10,
@@ -47,12 +73,35 @@
 			"cha": 8
 		},
 		"class": "ranger",
-		"level": 1
+		"level": 1,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		},
+		"species": "elf"
 	},
 	"wizard": {
 		"name": "Wizard",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#8a5ac9",
 		"stats": {
 			"str": 8,
@@ -67,7 +116,30 @@
 		"equipment": {
 			"weapon": "quarterstaff",
 			"accessory": "fire_wand"
-		}
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"species": "gnome"
 	},
 	"cleric": {
 		"name": "Cleric",
@@ -77,7 +149,7 @@
 			"armor": "chain_shirt",
 			"shield": "shield"
 		},
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#d9c25a",
 		"stats": {
 			"str": 14,
@@ -91,7 +163,30 @@
 		"level": 1,
 		"choices": [
 			"order_thaumaturge"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#c8a060",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		},
+		"species": "human"
 	},
 	"bandit": {
 		"name": "Bandit",
@@ -1265,7 +1360,7 @@
 	"barbarian": {
 		"name": "Barbarian",
 		"ac": 10,
-		"speed": 9,
+		"speed": 10.5,
 		"color": "#b04a2a",
 		"stats": {
 			"str": 15,
@@ -1283,12 +1378,35 @@
 		"skills": [
 			"athletics",
 			"intimidation"
-		]
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "shorts",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a8a8b0",
+				"hair": "#2a1a10",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "goliath",
+			"head": "human_gaunt",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.15
+		},
+		"species": "goliath"
 	},
 	"bard": {
 		"name": "Bard",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#c95ab0",
 		"stats": {
 			"str": 8,
@@ -1308,12 +1426,38 @@
 		"skills": [
 			"performance",
 			"persuasion"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#b04a70",
+				"hair": "#6a3aa8",
+				"cloth1": "#c95ab0",
+				"cloth2": "#e8c040",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "tiefling",
+			"head": "human",
+			"ears": "elven",
+			"horns": "upward",
+			"tail": "cat",
+			"scale": 1.0
+		},
+		"species": "tiefling",
+		"resists": [
+			"fire"
 		]
 	},
 	"druid": {
 		"name": "Druid",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#5a8a3a",
 		"stats": {
 			"str": 8,
@@ -1336,12 +1480,35 @@
 		],
 		"choices": [
 			"order_magician"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		},
+		"species": "harengon"
 	},
 	"monk": {
 		"name": "Monk",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#d0a040",
 		"stats": {
 			"str": 10,
@@ -1359,12 +1526,35 @@
 		"skills": [
 			"acrobatics",
 			"stealth"
-		]
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#f0f0f0",
+				"cloth1": "#e8c040",
+				"cloth2": "#c0602a",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_elderly",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		},
+		"species": "human"
 	},
 	"paladin": {
 		"name": "Paladin",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#d0d0e0",
 		"stats": {
 			"str": 15,
@@ -1384,12 +1574,38 @@
 		"skills": [
 			"athletics",
 			"persuasion"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e05a4a",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#4a6ab0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dragonborn",
+			"head": "lizard",
+			"ears": "none",
+			"horns": "short",
+			"tail": "none",
+			"scale": 1.05
+		},
+		"species": "dragonborn",
+		"resists": [
+			"fire"
 		]
 	},
 	"rogue": {
 		"name": "Rogue",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#4a4a5a",
 		"stats": {
 			"str": 8,
@@ -1409,12 +1625,35 @@
 		"skills": [
 			"stealth",
 			"sleight_of_hand"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a1a10",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "halfling",
+			"head": "human_small",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.72
+		},
+		"species": "halfling"
 	},
 	"sorcerer": {
 		"name": "Sorcerer",
 		"ac": 10,
-		"speed": 9,
+		"speed": 9.0,
 		"color": "#c93a3a",
 		"stats": {
 			"str": 8,
@@ -1433,12 +1672,35 @@
 		"skills": [
 			"arcana",
 			"persuasion"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "dreadlocks_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c8d8a8",
+				"hair": "#a02a2a",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "orc",
+			"head": "orc",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.05
+		},
+		"species": "orc"
 	},
 	"warlock": {
 		"name": "Warlock",
 		"ac": 10,
-		"speed": 9,
+		"speed": 10.5,
 		"color": "#6a2a8a",
 		"stats": {
 			"str": 8,
@@ -1460,6 +1722,29 @@
 		],
 		"choices": [
 			"inv_agonizing"
-		]
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a8a8b0",
+				"hair": "#2a1a10",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "wolfkin",
+			"head": "wolf",
+			"ears": "none",
+			"horns": "none",
+			"tail": "wolf",
+			"scale": 1.0
+		},
+		"species": "wolfkin"
 	}
 }
