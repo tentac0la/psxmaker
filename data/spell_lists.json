@@ -1,0 +1,95 @@
+{
+	"_doc": "Spells each class can learn (cantrips: slot 0) or prepare, from the SRD 5.2.1 class spell lists, limited to spells this game implements (abilities.json). Class-feature spells (Hunter's Mark, Divine Smite, smites, Volley...) stay granted by the class, always prepared. Regenerate: add the spell to abilities.json, then add its id here.",
+	"bard": [
+		"vicious_mockery",
+		"dissonant_whispers",
+		"heal",
+		"healing_word",
+		"sleep",
+		"thunderwave",
+		"aid",
+		"hold_person",
+		"shatter",
+		"hypnotic_pattern",
+		"mass_cure_wounds"
+	],
+	"cleric": [
+		"sacred_flame",
+		"bless",
+		"guiding_bolt",
+		"heal",
+		"healing_word",
+		"shield_of_faith",
+		"aid",
+		"hold_person",
+		"spiritual_weapon",
+		"radiant_burst",
+		"mass_heal",
+		"flame_strike",
+		"mass_cure_wounds"
+	],
+	"druid": [
+		"produce_flame",
+		"entangle",
+		"heal",
+		"healing_word",
+		"thunderwave",
+		"aid",
+		"hold_person",
+		"moonbeam",
+		"call_lightning",
+		"cone_of_cold",
+		"mass_cure_wounds"
+	],
+	"paladin": [
+		"bless",
+		"heal",
+		"shield_of_faith",
+		"aid"
+	],
+	"ranger": [
+		"entangle",
+		"heal",
+		"aid"
+	],
+	"sorcerer": [
+		"fire_bolt",
+		"ray_of_frost",
+		"shocking_grasp",
+		"burning_hands",
+		"chromatic_orb",
+		"magic_missile",
+		"sleep",
+		"thunderwave",
+		"hold_person",
+		"scorching_ray",
+		"shatter",
+		"fireball",
+		"haste",
+		"hypnotic_pattern",
+		"cone_of_cold"
+	],
+	"warlock": [
+		"eldritch_blast",
+		"hex",
+		"hold_person",
+		"hypnotic_pattern"
+	],
+	"wizard": [
+		"fire_bolt",
+		"ray_of_frost",
+		"shocking_grasp",
+		"burning_hands",
+		"chromatic_orb",
+		"magic_missile",
+		"sleep",
+		"thunderwave",
+		"hold_person",
+		"scorching_ray",
+		"shatter",
+		"fireball",
+		"haste",
+		"hypnotic_pattern",
+		"cone_of_cold"
+	]
+}

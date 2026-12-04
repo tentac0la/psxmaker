@@ -407,3 +407,11 @@ approval" rows). Only companions in the party react, with an "X approves (+2)" n
 the journal and on the party screen. At `leave_at` (default -10) the companion leaves for good: plays
 `data/dialogue/leave_<id>.json` if it exists, sets `left_<id>`. Camp has a second "private word" talk per
 companion once they're friendly (approval 4+) and you've had their first talk.
+
+## Prepared spells
+Casters pick their spells (Party tab -> "Spells...", outside combat) from `data/spell_lists.json`, the SRD
+class lists limited to spells implemented in `abilities.json`. Counts follow the SRD tables in classes.json
+`"spellcasting"` (`cantrips`, `prepared` by level); the highest preparable level comes from the class's slots.
+A class's old fixed spell grants are now its suggested picks: companions and older saves auto-fill with them,
+and new room after a level up is filled the same way. Class-feature spells (Hunter's Mark, smites, Volley,
+Divine Smite...) stay always prepared. To add a spell: define it in abilities.json, add its id to the lists.

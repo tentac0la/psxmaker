@@ -111,6 +111,10 @@ func _ready() -> void:
 			game_over.show_screen()
 		elif "shop" in args:
 			shop_menu.open("traveling_merchant")
+		elif "spells" in args:
+			var sbd := SpellbookDialog.new()
+			add_child(sbd)
+			sbd.open(party.filter(func(pu): return pu.unit_id == "wizard")[0])
 		elif "partymenu" in args:
 			party_menu.open_menu(self)
 		elif "rotate" in args:
@@ -1693,19 +1697,44 @@ func _smoke_phase1() -> void:
 	var here_c: String = party[1].unit_id
 	var away_c: String = GameState.roster.filter(func(c): return GameState.available(c) and c not in GameState.party_ids())[0]
 	var a0: int = int(GameState.flags.get("approval_" + here_c, 0))
+	var b0: int = int(GameState.flags.get("approval_" + away_c, 0))
+	GameState.flags["approval_" + here_c] = 0
+	a0 = 0
 	GameState.approve({here_c: 5, away_c: 5})
-	var appr_ok: bool = int(GameState.flags.get("approval_" + here_c, 0)) == a0 + 5 and int(GameState.flags.get("approval_" + away_c, 0)) == 0 \
+	var appr_ok: bool = int(GameState.flags.get("approval_" + here_c, 0)) == a0 + 5 and int(GameState.flags.get("approval_" + away_c, 0)) == b0 \
 		and GameState.approval_mood(here_c) == "friendly"
 	GameState.approve({here_c: -50})
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var left_ok: bool = here_c not in GameState.roster and here_c not in GameState.party_ids() and GameState.get_flag("left_" + here_c) \
-		and party.size() == 3 and int(GameState.flags.get("approval_" + here_c, 0)) == -20
+		and not party.any(func(pu): return pu.unit_id == here_c) and int(GameState.flags.get("approval_" + here_c, 0)) == -20
 	ok.call("approval", appr_ok and left_ok, "%s %+d -> %s, then left=%s, party %d" % [here_c, a0 + 5, GameState.approval_mood(here_c), left_ok, party.size()])
 	GameState.roster.append(here_c)   # undo for the checks below
 	GameState.flags["approval_" + here_c] = 0
 	GameState.flags.erase("left_" + here_c)
 	set_companions(GameState.active + [here_c])
+	# prepared spells: SRD counts, list-only picks, swaps change the abilities, saved with the unit
+	var wz := Unit.new()
+	wz.setup("wizard", GameState.units_db["wizard"])
+	add_child(wz)
+	var lim: Dictionary = wz.spell_limits()
+	var auto_ok: bool = int(lim["cantrips"]) == 3 and wz.cantrips.size() == 3 and wz.prepared.size() == int(lim["prepared"]) \
+		and "magic_missile" in wz.prepared and "fire_bolt" in wz.abilities and "fireball" not in wz.learnable(false)
+	var swap_ok: bool = wz.set_spells(wz.cantrips, ["sleep"]) and "sleep" in wz.abilities and not "magic_missile" in wz.abilities \
+		and not wz.set_spells(wz.cantrips, ["fireball"]) and not wz.set_spells(["fire_bolt", "ray_of_frost", "shocking_grasp", "sleep"], [])
+	var saved_sp: Dictionary = wz.to_save()
+	var wz2 := Unit.new()
+	wz2.setup("wizard", GameState.units_db["wizard"])
+	add_child(wz2)
+	wz2.from_save(saved_sp)
+	wz2.recalc_stats()
+	for i in 4:
+		wz2.level_up()
+	var spell_ok: bool = auto_ok and swap_ok and wz2.prepared.has("sleep") and "fireball" in wz2.learnable(false) \
+		and wz2.prepared.size() == int(wz2.spell_limits()["prepared"])
+	ok.call("spells", spell_ok, "L1 %s cantrips %s prepared %s; L5 prepared %s" % [lim, wz.cantrips, ["sleep"], wz2.prepared])
+	wz.free()
+	wz2.free()
 	# weapons and armor: the equipped weapon sets the Attack's dice; SRD armor + shield set AC
 	var ftr := Unit.new()
 	ftr.setup("fighter", GameState.units_db["fighter"])

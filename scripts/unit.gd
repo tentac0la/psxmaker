@@ -54,6 +54,8 @@ var alive := true
 var base: Dictionary = {}
 const EQUIP_SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 var equipment: Dictionary = {"weapon": "", "ranged": "", "shield": "", "armor": "", "accessory": ""}
+var cantrips: Array = []     # chosen from data/spell_lists.json (classes with "spellcasting")
+var prepared: Array = []     # leveled spells ready to cast; [] = never chosen -> auto_prepare()
 var statuses: Array = []     # timed statuses: [{"id": String, "rounds": int}]
 var loot: Dictionary = {}
 var bag: Dictionary = {}     # non-party units carry their own consumables (party uses GameState.inventory)
@@ -114,6 +116,86 @@ func class_def() -> Dictionary:
 
 ## Features unlocked so far: [{abilities, passives}] from class levels + chosen options,
 ## plus feats (origin feat from the background, feats taken at ASI levels: choices "feat:<id>").
+# --- Spellcasting: known cantrips and prepared spells ----------------------------
+
+## Spells this class can learn (spell_lists.json); [] for non-casters and monsters.
+func spell_list() -> Array:
+	if class_def().get("spellcasting", {}).is_empty():
+		return []
+	return GameState.spell_lists_db.get(cls, [])
+
+
+## Highest spell level this unit has slots for (warlock: its pact slot level).
+func max_spell_level() -> int:
+	var table: Dictionary = class_def().get("slots", {})
+	var row: Array = []
+	for l in range(level, 0, -1):
+		if table.has(str(l)):
+			row = table[str(l)]
+			break
+	for i in range(row.size() - 1, -1, -1):
+		if int(row[i]) > 0:
+			return i + 1
+	return 0
+
+
+## How many cantrips / prepared spells (SRD tables in classes.json "spellcasting"), capped at what's learnable.
+func spell_limits() -> Dictionary:
+	var sc: Dictionary = class_def().get("spellcasting", {})
+	var lv := {}
+	for k in ["cantrips", "prepared"]:
+		var n := 0
+		for l in range(level, 0, -1):
+			if sc.get(k, {}).has(str(l)):
+				n = int(sc[k][str(l)])
+				break
+		lv[k] = mini(n, learnable(k == "cantrips").size())
+	return lv
+
+
+## The spells that could go in each list right now (cantrips, or leveled spells up to max_spell_level()).
+func learnable(cantrip: bool) -> Array:
+	var top := max_spell_level()
+	return spell_list().filter(func(a):
+		var sl := int(GameState.abilities_db.get(a, {}).get("slot", 0))
+		return (sl == 0) if cantrip else (sl > 0 and sl <= top))
+
+
+## Fill cantrips/prepared: the class's level grants first (the old fixed picks), then the list in order.
+## Used for companions nobody has set up, older saves, and after a level up adds room.
+func auto_prepare() -> void:
+	var lim := spell_limits()
+	var grants: Array = []
+	var levels: Dictionary = class_def().get("levels", {})
+	for l in range(1, level + 1):
+		grants.append_array(levels.get(str(l), {}).get("abilities", []))
+	for want_cantrip in [true, false]:
+		var pool: Array = learnable(want_cantrip)
+		var into: Array = cantrips if want_cantrip else prepared
+		var cap: int = int(lim["cantrips" if want_cantrip else "prepared"])
+		into.assign(into.filter(func(a): return a in pool))
+		for a in grants.filter(func(g): return g in pool) + pool:
+			if into.size() >= cap:
+				break
+			if a not in into:
+				into.append(a)
+
+
+## Set the spellbook (spell screen). Rejects over-limit or off-list picks.
+func set_spells(new_cantrips: Array, new_prepared: Array) -> bool:
+	var lim := spell_limits()
+	var lc := learnable(true)
+	var lp := learnable(false)
+	if new_cantrips.size() > int(lim["cantrips"]) or new_prepared.size() > int(lim["prepared"]):
+		return false
+	if not new_cantrips.all(func(a): return a in lc) or not new_prepared.all(func(a): return a in lp):
+		return false
+	cantrips = new_cantrips.duplicate()
+	prepared = new_prepared.duplicate()
+	recalc_stats()
+	return true
+
+
 func class_features() -> Array:
 	var out: Array = []
 	for fid in base.get("feats", []) + choices.filter(func(c): return str(c).begins_with("feat:")).map(func(c): return str(c).substr(5)):
@@ -163,11 +245,17 @@ func recalc_stats() -> void:
 	var abil: Array = base.get("abilities", []).duplicate()
 	var res: Array = base.get("resists", []).duplicate()   # species (creator) or monster resistances
 	var passives: Array = base.get("passives", []).duplicate()   # monster traits (Pack Tactics, Regeneration...)
+	var book: Array = spell_list()
+	if not book.is_empty() and cantrips.is_empty() and prepared.is_empty():
+		auto_prepare()
 	for f in class_features():
 		for a in f.get("abilities", []):
-			if a not in abil:
+			if a not in abil and a not in book:   # list spells come from cantrips/prepared instead
 				abil.append(a)
 		passives.append_array(f.get("passives", []))
+	for a in cantrips + prepared:
+		if a not in abil and a in book:
+			abil.append(a)
 	for item_id in equipment.values():
 		if item_id == "":
 			continue
@@ -420,6 +508,8 @@ func level_up(choice_id := "", asi_stat := "") -> void:
 		choices.append(asi_stat)   # a feat instead of the ability score increase
 	elif p["asi"] and asi_stat != "":
 		asi[asi_stat] = int(asi.get(asi_stat, 0)) + int(Rules.data.get("asi_amount", 2))
+	if not spell_list().is_empty():
+		auto_prepare()   # new room in the spellbook gets filled (change it on the Spells screen)
 	var old_max := max_hp
 	recalc_stats()
 	heal(max_hp - old_max)
@@ -455,7 +545,8 @@ func hotbar() -> Array:
 
 
 func to_save() -> Dictionary:
-	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout}
+	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout,
+		"cantrips": cantrips, "prepared": prepared}
 
 
 func from_save(d: Dictionary) -> void:
@@ -469,6 +560,8 @@ func from_save(d: Dictionary) -> void:
 		uses[k] = int(d["uses"][k])
 	slots_used = d.get("slots_used", []).map(func(n): return int(n))
 	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
+	cantrips = d.get("cantrips", []).duplicate()   # older saves: [] = auto_prepare() picks
+	prepared = d.get("prepared", []).duplicate()
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:

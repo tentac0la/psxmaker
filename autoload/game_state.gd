@@ -37,6 +37,7 @@ var gold := 0                     # "gold" also works as an item id in loot/cont
 var shops_db: Dictionary = {}
 var sprites_db: Dictionary = {}
 var classes_db: Dictionary = {}
+var spell_lists_db: Dictionary = {}   # class -> spells it can learn/prepare
 var appearance_db: Dictionary = {}
 var icons_db: Dictionary = {}
 var feats_db: Dictionary = {}
@@ -61,6 +62,7 @@ func _ready() -> void:
 	shops_db = load_json("res://data/shops.json")
 	sprites_db = load_json("res://data/sprites.json")
 	classes_db = load_json("res://data/classes.json")
+	spell_lists_db = load_json("res://data/spell_lists.json")
 	appearance_db = load_json("res://data/appearance.json")
 	icons_db = load_json("res://data/icons.json")
 	feats_db = load_json("res://data/feats.json")

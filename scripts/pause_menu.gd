@@ -23,6 +23,8 @@ var _equip_grid: GridContainer
 var _equip_note: Label
 var _level_btn: Button
 var _level_dialog: LevelUpDialog
+var _spells_btn: Button
+var _spell_dialog: SpellbookDialog
 # inventory tab
 var _items: ItemList
 var _item_info: RichTextLabel
@@ -135,6 +137,9 @@ func _refresh_party() -> void:
 	var u: Unit = main.party[_sel_unit]
 	_sheet.text = ItemRules.describe_unit(u)
 	_level_btn.visible = u.can_level_up() and not main.in_combat()
+	_spells_btn.visible = not u.spell_list().is_empty()
+	_spells_btn.disabled = main.in_combat()
+	_spells_btn.tooltip_text = "Can't change spells in combat." if main.in_combat() else "Choose cantrips and prepared spells."
 
 	for c in _equip_grid.get_children():
 		c.queue_free()
@@ -324,6 +329,13 @@ func _build() -> void:
 	_level_btn.add_theme_color_override("font_color", Color("#ffd23f"))
 	_level_btn.pressed.connect(func(): _level_dialog.open(main.party[_sel_unit]))
 	right.add_child(_level_btn)
+	_spells_btn = Button.new()
+	_spells_btn.text = "Spells..."
+	_spells_btn.pressed.connect(func(): _spell_dialog.open(main.party[_sel_unit]))
+	right.add_child(_spells_btn)
+	_spell_dialog = SpellbookDialog.new()
+	_spell_dialog.done.connect(refresh)
+	add_child(_spell_dialog)
 	_level_dialog = LevelUpDialog.new()
 	_level_dialog.done.connect(refresh)
 	add_child(_level_dialog)

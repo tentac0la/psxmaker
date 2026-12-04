@@ -58,6 +58,13 @@ static func validate() -> Array:
 				p.append("class %s: starting %s '%s' is not an item" % [c, slot, iid])
 			elif str(GameState.items_db[iid].get("slot", "")) != str(slot):
 				p.append("class %s: '%s' goes in the %s slot, not %s" % [c, iid, GameState.items_db[iid].get("slot", ""), slot])
+	for c in GameState.spell_lists_db:
+		if str(c).begins_with("_"):
+			continue
+		if not GameState.classes_db.has(c):
+			p.append("spell_lists.json: '%s' is not a class" % c)
+		for spl in GameState.spell_lists_db[c]:
+			need_ability.call(spl, "spell_lists %s" % c)
 	# pools: every ability's pool must be granted by some class
 	var pools := {}
 	for c in GameState.classes_db:
