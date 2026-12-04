@@ -52,7 +52,8 @@ var resists: Array = []      # elements that deal half damage
 var alive := true
 
 var base: Dictionary = {}
-var equipment: Dictionary = {"weapon": "", "armor": "", "accessory": ""}
+const EQUIP_SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
+var equipment: Dictionary = {"weapon": "", "ranged": "", "shield": "", "armor": "", "accessory": ""}
 var statuses: Array = []     # timed statuses: [{"id": String, "rounds": int}]
 var loot: Dictionary = {}
 var bag: Dictionary = {}     # non-party units carry their own consumables (party uses GameState.inventory)
@@ -207,9 +208,14 @@ func recalc_stats() -> void:
 		var die := int(cd.get("hit_die", 8))
 		var con := mod("con")
 		max_hp = die + con + (level - 1) * (die / 2 + 1 + con) + int(m["hp"]) + int(m["hp_per_level"]) * level
-	ac = int(base.get("ac", 10)) + dex_mod + int(m["ac"])
+	var armor: Dictionary = GameState.item(str(equipment.get("armor", ""))).get("armor", {})
+	if armor.is_empty():
+		ac = int(base.get("ac", 10)) + dex_mod + int(m["ac"])
+	else:   # SRD armor: base + DEX (capped for medium, none for heavy)
+		var cap := int(armor.get("dex_cap", 99))
+		ac = int(armor["base"]) + mini(dex_mod, cap) + int(m["ac"])
 	var ud = status_value("unarmored_defense")   # Barbarian (con), Monk (wis), Draconic Sorcerer (cha)
-	if ud != null and str(equipment.get("armor", "")) == "":
+	if ud != null and armor.is_empty() and (str(ud) != "wis" or str(equipment.get("shield", "")) == ""):
 		ac = max(ac, 10 + dex_mod + mod(str(ud)) + int(m["ac"]))
 	initiative_bonus = int(m["initiative"])
 	save_bonus_all = int(m["save"])
@@ -515,12 +521,48 @@ func remove_status(id: String) -> void:
 	recalc_stats()
 
 
+## An ability as this unit uses it. Abilities with "uses": "melee" / "ranged" take their dice,
+## stat, range and magic bonus from the weapon in that slot (items.json "weapon").
+## Without one they keep their own numbers (unarmed / innate attacks).
+func ability(id: String) -> Dictionary:
+	var ab: Dictionary = GameState.abilities_db.get(id, {})
+	var slot := str(ab.get("uses", ""))
+	if slot == "":
+		return ab
+	var item_id := str(equipment.get("weapon" if slot == "melee" else slot, ""))
+	var w: Dictionary = GameState.item(item_id).get("weapon", {})
+	if w.is_empty() or (slot == "melee" and w.get("ranged", false)):
+		return ab
+	ab = ab.duplicate()
+	var props: Array = w.get("props", [])
+	var dice := str(w.get("damage", "1d4"))
+	if "versatile" in props and str(equipment.get("shield", "")) == "" and w.has("versatile"):
+		dice = str(w["versatile"])   # two hands on a versatile weapon
+	var magic := int(w.get("magic", 0))
+	ab["damage"] = dice + "+MOD" + ("+%d" % magic if magic > 0 else "")
+	ab["magic"] = magic
+	ab["stat"] = "dex" if w.get("ranged", false) else ("finesse" if "finesse" in props else "str")
+	ab["name"] = str(GameState.item(item_id).get("name", ab.get("name", id)))
+	if w.get("ranged", false) or "thrown" in props:
+		ab["range"] = float(w.get("range", ab.get("range", 1.6))) if w.get("ranged", false) else float(ab.get("range", 1.6))
+	elif "reach" in props:
+		ab["range"] = 3.0
+	if w.has("element"):
+		ab["element"] = w["element"]
+	return ab
+
+
 ## Puts `item_id` (from the shared inventory) in its slot; the old item goes back to the bag.
 func equip(item_id: String) -> bool:
-	var slot := str(GameState.item(item_id).get("slot", ""))
+	var it := GameState.item(item_id)
+	var slot := str(it.get("slot", ""))
 	if not equipment.has(slot) or not GameState.remove_item(item_id):
 		return false
 	unequip(slot)
+	if slot == "shield" and "two_handed" in GameState.item(str(equipment["weapon"])).get("weapon", {}).get("props", []):
+		unequip("weapon")   # a shield needs a free hand
+	if slot == "weapon" and "two_handed" in it.get("weapon", {}).get("props", []):
+		unequip("shield")
 	equipment[slot] = item_id
 	recalc_stats()
 	return true
@@ -564,6 +606,8 @@ func tick_statuses() -> Array:
 func mod_for(stat: String) -> int:
 	if stat == "spell":
 		return mod(spell_stat())
+	if stat == "finesse":   # finesse weapons: the better of STR and DEX
+		return maxi(mod("str"), mod("dex"))
 	return mod(stat)
 
 

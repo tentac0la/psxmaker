@@ -66,7 +66,7 @@ func _best_plan(unit: Unit, combat: Combat, role: String) -> Dictionary:
 		var pos: Vector3 = c["pos"]
 		var pos_score := _position_score(unit, combat, c, role, foes)
 		for ab_id in unit.abilities:
-			var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+			var ab: Dictionary = unit.ability(ab_id)
 			if str(ab.get("cost", "action")) != "action" or not unit.can_use(ab_id):
 				continue
 			if ab.get("type") == "special":
@@ -223,7 +223,7 @@ func _openers(unit: Unit, combat: Combat) -> void:
 	for f in foes:
 		nearest = min(nearest, MoveRules.flat_dist(unit.global_position, f.global_position))
 	for ab_id in unit.abilities:
-		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		var ab: Dictionary = unit.ability(ab_id)
 		var hint := str(ab.get("ai", ""))
 		if not hint.begins_with("opener") or not unit.can_use(ab_id):
 			continue
@@ -248,7 +248,7 @@ func bonus_action(unit: Unit, combat: Combat) -> void:
 	var best_s := 1.0
 	var best := {}
 	for ab_id in unit.abilities:
-		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		var ab: Dictionary = unit.ability(ab_id)
 		if str(ab.get("cost", "action")) != "bonus" or not unit.can_use(ab_id):
 			continue
 		if ab.get("type") == "self":
@@ -321,7 +321,7 @@ func _execute(unit: Unit, combat: Combat, best: Dictionary) -> void:
 	if not combat.active or not unit.alive:
 		return
 	var target = best["target"]
-	var ab: Dictionary = GameState.abilities_db.get(best["ability"], {})
+	var ab: Dictionary = unit.ability(best["ability"])
 	if target is Unit and not target.alive:
 		return
 	if target is Interactable and target.used:
@@ -343,7 +343,7 @@ func _fallback(unit: Unit, combat: Combat) -> void:
 	if not combat.active or not unit.alive:
 		return
 	for ab_id in unit.abilities:
-		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		var ab: Dictionary = unit.ability(ab_id)
 		if ab.get("type") != "attack" or not unit.can_use(ab_id) or str(ab.get("cost", "action")) != "action":
 			continue
 		for f in foes:

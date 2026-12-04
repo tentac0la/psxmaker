@@ -4,7 +4,7 @@ class_name DataValidator
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
 const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select"]
-const SLOTS := ["weapon", "armor", "accessory", "consumable", "key"]
+const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 
 static func validate() -> Array:
@@ -56,6 +56,8 @@ static func validate() -> Array:
 			var iid := str(GameState.classes_db[c]["equipment"][slot])
 			if not GameState.items_db.has(iid):
 				p.append("class %s: starting %s '%s' is not an item" % [c, slot, iid])
+			elif str(GameState.items_db[iid].get("slot", "")) != str(slot):
+				p.append("class %s: '%s' goes in the %s slot, not %s" % [c, iid, GameState.items_db[iid].get("slot", ""), slot])
 	# pools: every ability's pool must be granted by some class
 	var pools := {}
 	for c in GameState.classes_db:
@@ -135,6 +137,8 @@ static func validate() -> Array:
 			need_item.call(k, "unit %s items" % u)
 		for slot in d.get("equipment", {}):
 			need_item.call(d["equipment"][slot], "unit %s equipment" % u)
+			if GameState.items_db.has(str(d["equipment"][slot])) and str(GameState.items_db[str(d["equipment"][slot])].get("slot", "")) != str(slot):
+				p.append("unit %s: '%s' isn't a %s item" % [u, d["equipment"][slot], slot])
 		if d.has("class") and not GameState.classes_db.has(str(d["class"])):
 			p.append("unit %s: unknown class '%s'" % [u, d["class"]])
 		var sprite := str(d.get("sprite", u))

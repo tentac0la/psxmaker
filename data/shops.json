@@ -3,6 +3,27 @@
 	"traveling_merchant": {
 		"name": "Traveling Merchant",
 		"sell_ratio": 0.5,
-		"stock": {"healing_potion": -1, "firebomb": 4, "antidote": 3, "elixir_of_haste": 2, "leather_armor": 1, "longbow": 1, "ember_amulet": 1}
+		"stock": {
+			"healing_potion": -1,
+			"firebomb": 4,
+			"antidote": 3,
+			"elixir_of_haste": 2,
+			"leather_armor": 1,
+			"longbow": 1,
+			"ember_amulet": 1,
+			"longsword": 1,
+			"rapier": 1,
+			"greataxe": 1,
+			"shortbow": 1,
+			"light_crossbow": 1,
+			"shield": 2,
+			"studded_leather_armor": 1,
+			"scale_mail": 1,
+			"breastplate": 1,
+			"longsword_plus1": 1,
+			"shortbow_plus1": 1,
+			"cloak_of_protection": 1,
+			"potion_of_greater_healing": 2
+		}
 	}
 }

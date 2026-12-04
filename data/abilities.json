@@ -1,13 +1,14 @@
 {
 	"_doc": "slot: spell level; costs one spell slot of that level or higher (class slots). type: attack | heal | self | buff | special (handled by a rule module). cost: action (default) | bonus. uses: per long rest. stat: str/dex/... or 'spell' (class spell_stat). weapon: true = extra attacks, weapon damage bonus and crit range apply. aoe_radius: hits every unit in radius around the target (aoe_center 'self' = around the user); friendly_fire defaults true. save: {stat, half} = targets roll vs the user's spell DC instead of an attack roll. scale: {level: dice} upgrades damage at that character level. effects (self/buff): heal (LEVEL = user level), restore_action, status + rounds. anim: sprite animation. Damage/heal dice: 'MOD' = user's stat modifier. ai: hint for the AI: 'opener' (self buff used at the start of a turn when foes are near, bonus/free cost), 'opener_melee' (only with a foe in reach), 'mark' (bonus-action debuff on an unmarked foe). extra_damage: dice added on a hit (smites). swings / swings_scale: hits per use (Flurry, Eldritch Blast beams). pool / pool_cost: spend a class resource. requires_status: usable only while that status is on.",
 	"melee": {
-		"name": "Melee",
+		"name": "Attack",
 		"anim": "slash",
 		"type": "attack",
 		"stat": "str",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "1d8+MOD"
+		"damage": "1+MOD",
+		"uses": "melee"
 	},
 	"dagger": {
 		"name": "Dagger",
@@ -25,7 +26,8 @@
 		"stat": "dex",
 		"weapon": true,
 		"range": 14.0,
-		"damage": "1d6+MOD"
+		"damage": "1d6+MOD",
+		"uses": "ranged"
 	},
 	"second_wind": {
 		"name": "Second Wind",

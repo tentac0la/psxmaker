@@ -4,8 +4,10 @@
 		"name": "Fighter",
 		"ac": 10,
 		"equipment": {
-			"weapon": "rusty_sword",
-			"armor": "chain_shirt"
+			"weapon": "longsword",
+			"armor": "chain_mail",
+			"shield": "shield",
+			"ranged": "light_crossbow"
 		},
 		"speed": 9,
 		"color": "#4a7ac9",
@@ -30,8 +32,9 @@
 		"name": "Ranger",
 		"ac": 10,
 		"equipment": {
-			"weapon": "longbow",
-			"armor": "leather_armor"
+			"weapon": "shortsword",
+			"armor": "studded_leather_armor",
+			"ranged": "longbow"
 		},
 		"speed": 10,
 		"color": "#4fa05a",
@@ -60,13 +63,19 @@
 			"cha": 10
 		},
 		"class": "wizard",
-		"level": 1
+		"level": 1,
+		"equipment": {
+			"weapon": "quarterstaff",
+			"accessory": "fire_wand"
+		}
 	},
 	"cleric": {
 		"name": "Cleric",
 		"ac": 10,
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "mace",
+			"armor": "chain_shirt",
+			"shield": "shield"
 		},
 		"speed": 9,
 		"color": "#d9c25a",
@@ -1269,7 +1278,7 @@
 		"class": "barbarian",
 		"level": 1,
 		"equipment": {
-			"weapon": "rusty_sword"
+			"weapon": "greataxe"
 		},
 		"skills": [
 			"athletics",
@@ -1292,7 +1301,9 @@
 		"class": "bard",
 		"level": 1,
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "rapier",
+			"armor": "leather_armor",
+			"ranged": "shortbow"
 		},
 		"skills": [
 			"performance",
@@ -1315,7 +1326,9 @@
 		"class": "druid",
 		"level": 1,
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "quarterstaff",
+			"armor": "leather_armor",
+			"shield": "shield"
 		},
 		"skills": [
 			"nature",
@@ -1340,7 +1353,9 @@
 		},
 		"class": "monk",
 		"level": 1,
-		"equipment": {},
+		"equipment": {
+			"weapon": "spear"
+		},
 		"skills": [
 			"acrobatics",
 			"stealth"
@@ -1362,8 +1377,9 @@
 		"class": "paladin",
 		"level": 1,
 		"equipment": {
-			"weapon": "rusty_sword",
-			"armor": "chain_shirt"
+			"weapon": "longsword",
+			"armor": "chain_mail",
+			"shield": "shield"
 		},
 		"skills": [
 			"athletics",
@@ -1386,7 +1402,9 @@
 		"class": "rogue",
 		"level": 1,
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "shortsword",
+			"armor": "leather_armor",
+			"ranged": "shortbow"
 		},
 		"skills": [
 			"stealth",
@@ -1409,7 +1427,8 @@
 		"class": "sorcerer",
 		"level": 1,
 		"equipment": {
-			"weapon": "fire_wand"
+			"weapon": "dagger",
+			"accessory": "fire_wand"
 		},
 		"skills": [
 			"arcana",
@@ -1432,6 +1451,7 @@
 		"class": "warlock",
 		"level": 1,
 		"equipment": {
+			"weapon": "sickle",
 			"armor": "leather_armor"
 		},
 		"skills": [

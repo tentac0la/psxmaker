@@ -256,7 +256,7 @@ func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.I
 func attack_bonus(user: Unit, ability: Dictionary) -> int:
 	if ability.has("attack_bonus"):
 		return int(ability["attack_bonus"])
-	return user.mod_for(str(ability.get("stat", "str"))) + user.proficiency() + user.hit_bonus
+	return user.mod_for(str(ability.get("stat", "str"))) + user.proficiency() + user.hit_bonus + int(ability.get("magic", 0))
 
 
 ## Damage expression for this user: level scaling + MOD substitution.
@@ -304,7 +304,7 @@ func aoe_targets(user: Unit, ability: Dictionary, center: Vector3) -> Array:
 
 ## target: Unit, Interactable, or Vector3 (ground). Caller validates range first.
 func perform_ability(user: Unit, ability_id: String, target) -> void:
-	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
+	var ab: Dictionary = user.ability(ability_id)   # weapon attacks use the equipped weapon
 	var ab_name := str(ab.get("name", ability_id))
 	if active and not user.can_use(ability_id):
 		main.hud.post("%s can't use %s now." % [user.display_name, ab_name])

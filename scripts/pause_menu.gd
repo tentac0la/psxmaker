@@ -139,7 +139,7 @@ func _refresh_party() -> void:
 	for c in _equip_grid.get_children():
 		c.queue_free()
 	var locked: bool = main.in_combat()
-	for slot in ["weapon", "armor", "accessory"]:
+	for slot in Unit.EQUIP_SLOTS:
 		var l := Label.new()
 		l.text = slot.capitalize()
 		_equip_grid.add_child(l)

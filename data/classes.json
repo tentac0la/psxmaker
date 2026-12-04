@@ -143,7 +143,7 @@
 			}
 		},
 		"equipment": {
-			"weapon": "rusty_sword"
+			"weapon": "greataxe"
 		},
 		"preset": {
 			"str": 15,
@@ -226,11 +226,12 @@
 		"levels": {
 			"1": {
 				"abilities": [
-					"dagger",
+					"melee",
 					"vicious_mockery",
 					"bardic_inspiration",
 					"healing_word",
-					"dissonant_whispers"
+					"dissonant_whispers",
+					"bow"
 				],
 				"features": [
 					{
@@ -331,7 +332,9 @@
 			}
 		},
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "rapier",
+			"armor": "leather_armor",
+			"ranged": "shortbow"
 		},
 		"preset": {
 			"str": 8,
@@ -554,7 +557,9 @@
 			}
 		},
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "mace",
+			"armor": "chain_shirt",
+			"shield": "shield"
 		},
 		"preset": {
 			"str": 13,
@@ -771,7 +776,9 @@
 			}
 		},
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "quarterstaff",
+			"armor": "leather_armor",
+			"shield": "shield"
 		},
 		"preset": {
 			"str": 8,
@@ -800,7 +807,8 @@
 			"1": {
 				"abilities": [
 					"melee",
-					"second_wind"
+					"second_wind",
+					"bow"
 				],
 				"choose": [
 					{
@@ -988,8 +996,10 @@
 			}
 		},
 		"equipment": {
-			"weapon": "rusty_sword",
-			"armor": "chain_shirt"
+			"weapon": "longsword",
+			"armor": "chain_mail",
+			"shield": "shield",
+			"ranged": "light_crossbow"
 		},
 		"preset": {
 			"str": 15,
@@ -1166,7 +1176,9 @@
 				]
 			}
 		},
-		"equipment": {},
+		"equipment": {
+			"weapon": "spear"
+		},
 		"preset": {
 			"str": 10,
 			"dex": 15,
@@ -1394,8 +1406,9 @@
 			}
 		},
 		"equipment": {
-			"weapon": "rusty_sword",
-			"armor": "chain_shirt"
+			"weapon": "longsword",
+			"armor": "chain_mail",
+			"shield": "shield"
 		},
 		"preset": {
 			"str": 15,
@@ -1465,7 +1478,7 @@
 			"1": {
 				"abilities": [
 					"bow",
-					"dagger",
+					"melee",
 					"hunters_mark",
 					"heal"
 				],
@@ -1645,8 +1658,9 @@
 			}
 		},
 		"equipment": {
-			"weapon": "longbow",
-			"armor": "leather_armor"
+			"weapon": "shortsword",
+			"armor": "studded_leather_armor",
+			"ranged": "longbow"
 		},
 		"preset": {
 			"str": 10,
@@ -1675,7 +1689,7 @@
 		"levels": {
 			"1": {
 				"abilities": [
-					"shortsword",
+					"melee",
 					"bow"
 				],
 				"passives": [
@@ -1781,7 +1795,9 @@
 			}
 		},
 		"equipment": {
-			"armor": "leather_armor"
+			"weapon": "shortsword",
+			"armor": "leather_armor",
+			"ranged": "shortbow"
 		},
 		"preset": {
 			"str": 8,
@@ -1874,7 +1890,7 @@
 		"levels": {
 			"1": {
 				"abilities": [
-					"dagger",
+					"melee",
 					"fire_bolt",
 					"shocking_grasp",
 					"chromatic_orb",
@@ -2004,7 +2020,8 @@
 			}
 		},
 		"equipment": {
-			"weapon": "fire_wand"
+			"weapon": "dagger",
+			"accessory": "fire_wand"
 		},
 		"preset": {
 			"str": 8,
@@ -2084,7 +2101,7 @@
 		"levels": {
 			"1": {
 				"abilities": [
-					"dagger",
+					"melee",
 					"eldritch_blast",
 					"hex"
 				],
@@ -2304,6 +2321,7 @@
 			}
 		},
 		"equipment": {
+			"weapon": "sickle",
 			"armor": "leather_armor"
 		},
 		"preset": {
@@ -2386,7 +2404,7 @@
 				"abilities": [
 					"fire_bolt",
 					"magic_missile",
-					"dagger"
+					"melee"
 				],
 				"features": [
 					{
@@ -2494,7 +2512,8 @@
 			}
 		},
 		"equipment": {
-			"weapon": "fire_wand"
+			"weapon": "quarterstaff",
+			"accessory": "fire_wand"
 		},
 		"preset": {
 			"str": 8,

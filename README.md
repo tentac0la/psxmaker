@@ -390,3 +390,12 @@ the warlock in room_b has `when = quest_watch == 99` and talks via `data/dialogu
   and the camp reactions use this.
 - Camp talk (`data/dialogue/camp.json`) has one talk per companion, offered while they're in the party and
   until you've had it (`talked_<id>_at_camp`).
+
+## Weapons, armor and magic items
+`data/items.json` has the SRD 5.2.1 weapons and armor (regenerate with `tools/srd_equipment.py`, dev-only).
+Slots: weapon (melee), ranged, shield, armor, accessory. The Attack and Bow abilities ("uses": "melee" /
+"ranged") take their dice, stat (finesse = best of STR/DEX), range and name from the equipped weapon; a
+versatile weapon uses its bigger die with no shield; two-handed weapons and shields can't be held together.
+Armor sets AC (base + DEX up to its cap); no armor = 10 + DEX (or Unarmored Defense). Magic items: `<item>_plus1`
+(and +2 longsword/longbow), cloak and ring of protection, greater/superior healing potions. Weapon mastery
+and armor strength/stealth penalties are recorded but not simulated yet.

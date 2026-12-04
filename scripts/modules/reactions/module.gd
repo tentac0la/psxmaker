@@ -42,7 +42,7 @@ func provokers(combat: Combat, u: Unit, points: PackedVector3Array) -> Array:
 		var ab_id := melee_ability(e)
 		if ab_id == "":
 			continue
-		var reach := float(GameState.abilities_db[ab_id].get("range", 1.6)) + REACH_PAD
+		var reach := float(e.ability(ab_id).get("range", 1.6)) + REACH_PAD
 		if MoveRules.flat_dist(points[0], e.global_position) > reach:
 			continue
 		for p in points:
@@ -60,7 +60,7 @@ func _on_before_move(ctx: Dictionary) -> void:
 			break
 		e.has_reaction = false
 		var ab_id := melee_ability(e)
-		var ab: Dictionary = GameState.abilities_db[ab_id]
+		var ab: Dictionary = e.ability(ab_id)
 		combat.main.hud.post("%s makes an opportunity attack!" % e.display_name)
 		e.act(str(ab.get("anim", "slash")), u.global_position)
 		await combat.get_tree().create_timer(0.25, false).timeout
@@ -77,5 +77,5 @@ func _on_plan_info(ctx: Dictionary) -> void:
 		return
 	ctx["warnings"].append("provokes %d attack%s" % [ps.size(), "" if ps.size() == 1 else "s"])
 	for e in ps:
-		var ab: Dictionary = GameState.abilities_db[melee_ability(e)]
+		var ab: Dictionary = e.ability(melee_ability(e))
 		ctx["penalty"] += combat.hit_chance(e, ab, u) * combat.avg_damage(e, ab)

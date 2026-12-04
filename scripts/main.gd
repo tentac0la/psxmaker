@@ -975,7 +975,7 @@ func _use_selected_ability(u: Unit) -> void:
 	if not u.can_use(selected_ability):
 		hud.post("Can't use that now (no action / bonus action / uses left).")
 		return
-	var ab: Dictionary = GameState.abilities_db.get(selected_ability, {})
+	var ab: Dictionary = u.ability(selected_ability)
 	var target = _resolve_ability_target(u, ab)
 	if target == null:
 		return
@@ -993,7 +993,7 @@ func _use_selected_ability(u: Unit) -> void:
 ## group hostile and starts combat; anyone hit first is surprised and loses turn 1.
 func _explore_ability(u: Unit) -> void:
 	var ab_id := selected_ability
-	var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+	var ab: Dictionary = u.ability(ab_id)
 	var target = _resolve_ability_target(u, ab)
 	if target == null:
 		return
@@ -1149,7 +1149,7 @@ func _explore_hover() -> void:
 
 
 func _ability_hover(u: Unit) -> void:
-	var ab: Dictionary = GameState.abilities_db.get(selected_ability, {})
+	var ab: Dictionary = u.ability(selected_ability)
 	var rings := [[u.global_position, float(ab.get("range", 1.5)), Color("#ffd23f")]]
 	var t = _pick_object()
 	if t is Unit and ab.get("type") == "attack":
@@ -1669,6 +1669,26 @@ func _smoke_phase1() -> void:
 	for mu in mons.values():
 		room._units.remove_child(mu)
 		mu.free()
+	# weapons and armor: the equipped weapon sets the Attack's dice; SRD armor + shield set AC
+	var ftr := Unit.new()
+	ftr.setup("fighter", GameState.units_db["fighter"])
+	add_child(ftr)
+	var w1h: String = str(ftr.ability("melee")["damage"])
+	var ac_sh: int = ftr.ac
+	ftr.equipment["shield"] = ""
+	ftr.recalc_stats()
+	var w2h: String = str(ftr.ability("melee")["damage"])
+	ftr.equipment["weapon"] = "longsword_plus1"
+	var mag: Dictionary = ftr.ability("melee")
+	var rgr := Unit.new()
+	rgr.setup("ranger", GameState.units_db["ranger"])
+	add_child(rgr)
+	var bowr: float = float(rgr.ability("bow")["range"])
+	ok.call("weapons", w1h == "1d8+MOD" and w2h == "1d10+MOD" and ac_sh == 18 and ftr.ac == 16 and int(mag["magic"]) == 1 \
+		and str(mag["damage"]).ends_with("+1") and bowr == 24.0 and str(rgr.ability("bow")["stat"]) == "dex",
+		"longsword %s / two-handed %s, AC %d -> %d, +1 %s, longbow %.0f m" % [w1h, w2h, ac_sh, ftr.ac, mag["damage"], bowr])
+	ftr.free()
+	rgr.free()
 	# recruitment and party choice: swap companions (benched state kept), recruit into a full party,
 	# conditional spawn of the room_b warlock
 	var before: Array = GameState.party_ids()
