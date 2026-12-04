@@ -8,7 +8,7 @@
 		{"camera": "Sentry2", "time": 0.6},
 		{"line": {"speaker": "", "text": "[PLACEHOLDER] Another waits behind the locked door.", "portrait": "#222222"}},
 		{"camera": "leader", "zoom": 14, "time": 0.6},
-		{"line": {"speaker": "Ranger", "text": "[PLACEHOLDER] We could sneak in. (Z to sneak)", "portrait": "#4fa05a"}},
+		{"line": {"from": ["ranger", "rogue", "monk", "druid", "bard"], "text": "[PLACEHOLDER] We could sneak in. (Z to sneak)"}},
 		{"set": {"quest_watch": 1}},
 		{"cinematic": false}
 	]

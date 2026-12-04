@@ -180,5 +180,7 @@ func _value(n: String):
 		"gold": return GameState.gold
 		"party_xp": return GameState.party_xp
 		"party_level": return GameState.party_level()
+	if n.begins_with("with_"):   # with_ranger: that companion is travelling with the player
+		return n.substr(5) in GameState.party_ids()
 	var v = GameState.flags.get(n, false)
 	return v

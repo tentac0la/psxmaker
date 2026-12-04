@@ -382,3 +382,11 @@ otherwise they wait at camp; the room's copy of them leaves (add `"remove": fals
 Any placed unit can have a `when` condition (Inspector) so it only appears once the story allows:
 the warlock in room_b has `when = quest_watch == 99` and talks via `data/dialogue/warlock.json`
 (Persuasion DC 13 or Intimidation DC 15: success recruits, failure starts a fight).
+
+## Lines for whoever's in the party
+- Condition `with_<id>` is true while that companion travels with the player (`with_ranger`, `not with_wizard`).
+- A dialogue node or cutscene line with `"from": ["ranger", "rogue", "monk"]` is spoken by the first of them
+  in the party (the player if none), with their name and portrait. The watchpost's "we could sneak in" line
+  and the camp reactions use this.
+- Camp talk (`data/dialogue/camp.json`) has one talk per companion, offered while they're in the party and
+  until you've had it (`talked_<id>_at_camp`).

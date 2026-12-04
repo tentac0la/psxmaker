@@ -8,6 +8,7 @@ extends Node
 ##   {"face": "<who>", "to": [x, z] | "<who>"}
 ##   {"anim": "<who>", "name": "slash"}
 ##   {"line": {"speaker": "...", "text": "...", "portrait": "#hex"}}   one dialogue box
+##   {"line": {"from": ["ranger", "rogue"], "text": "..."}}   said by the first of them in the party
 ##   {"say": "<dialogue id>"}                plays a whole conversation (its events fire at the end)
 ##   {"wait": 0.5}   {"set": {"flag": value}}   {"sfx": "id"}   {"music": "id"}
 ## <who> = "leader", a party unit id ("fighter"), or a room unit's uid / unit id / node name.
@@ -94,7 +95,10 @@ func _step(s: Dictionary) -> void:
 			await main.get_tree().create_timer(0.6).timeout
 	if s.has("line"):
 		var l: Dictionary = s["line"]
-		Dialogue.start_data({"start": "l", "nodes": {"l": {"speaker": l.get("speaker", ""), "text": l.get("text", ""), "portrait": l.get("portrait", "#222222")}}})
+		var ln := {"speaker": l.get("speaker", ""), "text": l.get("text", ""), "portrait": l.get("portrait", "#222222")}
+		if l.has("from"):   # {"from": ["ranger", "rogue"]}: whoever of them is along says it
+			ln["from"] = l["from"]
+		Dialogue.start_data({"start": "l", "nodes": {"l": ln}})
 		await Dialogue.finished
 	if s.has("say"):
 		Dialogue.start(str(s["say"]))

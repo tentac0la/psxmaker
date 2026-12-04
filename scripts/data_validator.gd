@@ -184,6 +184,9 @@ static func validate() -> Array:
 					p.append("dialogue %s/%s: goes to missing node '%s'" % [f, n, t])
 			if node.has("event") and str(node["event"].get("type", "")) not in DIALOGUE_EVENTS:
 				p.append("dialogue %s/%s: unknown event type '%s'" % [f, n, node["event"].get("type", "")])
+			for fid in node.get("from", []):
+				if not GameState.units_db.has(str(fid)):
+					p.append("dialogue %s/%s: from '%s' not in units.json" % [f, n, fid])
 			if node.has("event") and str(node["event"].get("type", "")) == "recruit" and not GameState.units_db.has(str(node["event"].get("unit", ""))):
 				p.append("dialogue %s/%s: recruit unit '%s' not in units.json" % [f, n, node["event"].get("unit", "")])
 			for k in node.get("give", {}):

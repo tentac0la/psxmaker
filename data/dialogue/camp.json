@@ -1,24 +1,236 @@
 {
 	"start": "open",
+	"_doc": "One talk per companion; a choice only shows while they're in the party (with_<id>) and until you've had that talk (talked_<id>_at_camp). Reactions use \"from\": the first listed companion who's along says it.",
 	"nodes": {
-		"open":   {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] Camp opening line.", "next": "check"},
-		"check":  {"if": "bandits_paid", "else": "check2", "speaker": "Ranger", "portrait": "#4fa05a",
-		           "text": "[PLACEHOLDER] Reaction: the party paid the bandits.", "next": "choose"},
-		"check2": {"if": "room_b_cleared", "else": "choose", "speaker": "Ranger", "portrait": "#4fa05a",
-		           "text": "[PLACEHOLDER] Reaction: the party fought the bandits.", "next": "choose"},
-		"choose": {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] Who do you sit with?",
-		           "choices": [
-		               {"text": "Wizard", "next": "wizard"},
-		               {"text": "Cleric", "next": "cleric"},
-		               {"text": "[Change the party]", "next": "party"},
-		               {"text": "[Sleep]", "next": "sleep"}
-		           ]},
-		"wizard": {"speaker": "Wizard", "text": "[PLACEHOLDER] Wizard camp talk.",
-		           "set": {"talked_wizard_at_camp": true}, "next": "sleep"},
-		"cleric": {"speaker": "Cleric", "text": "[PLACEHOLDER] Cleric camp talk.",
-		           "set": {"talked_cleric_at_camp": true}, "next": "sleep"},
-		"party":  {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] You look over who's at the fire.",
-		           "event": {"type": "party_select"}},
-		"sleep":  {"speaker": "", "portrait": "#222222", "text": "[PLACEHOLDER] The party sleeps. (Long rest: full HP, timed statuses cleared.)"}
+		"open": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Camp opening line.",
+			"next": "check"
+		},
+		"check": {
+			"if": "bandits_paid",
+			"else": "check2",
+			"from": [
+				"fighter",
+				"ranger",
+				"wizard",
+				"cleric",
+				"barbarian",
+				"bard",
+				"druid",
+				"monk",
+				"paladin",
+				"rogue",
+				"sorcerer",
+				"warlock"
+			],
+			"text": "[PLACEHOLDER] Reaction: the party paid the bandits.",
+			"next": "choose"
+		},
+		"check2": {
+			"if": "room_b_cleared",
+			"else": "choose",
+			"from": [
+				"fighter",
+				"ranger",
+				"wizard",
+				"cleric",
+				"barbarian",
+				"bard",
+				"druid",
+				"monk",
+				"paladin",
+				"rogue",
+				"sorcerer",
+				"warlock"
+			],
+			"text": "[PLACEHOLDER] Reaction: the party fought the bandits.",
+			"next": "choose"
+		},
+		"choose": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Who do you sit with?",
+			"choices": [
+				{
+					"text": "Fighter",
+					"next": "fighter",
+					"if": "with_fighter and not talked_fighter_at_camp"
+				},
+				{
+					"text": "Ranger",
+					"next": "ranger",
+					"if": "with_ranger and not talked_ranger_at_camp"
+				},
+				{
+					"text": "Wizard",
+					"next": "wizard",
+					"if": "with_wizard and not talked_wizard_at_camp"
+				},
+				{
+					"text": "Cleric",
+					"next": "cleric",
+					"if": "with_cleric and not talked_cleric_at_camp"
+				},
+				{
+					"text": "Barbarian",
+					"next": "barbarian",
+					"if": "with_barbarian and not talked_barbarian_at_camp"
+				},
+				{
+					"text": "Bard",
+					"next": "bard",
+					"if": "with_bard and not talked_bard_at_camp"
+				},
+				{
+					"text": "Druid",
+					"next": "druid",
+					"if": "with_druid and not talked_druid_at_camp"
+				},
+				{
+					"text": "Monk",
+					"next": "monk",
+					"if": "with_monk and not talked_monk_at_camp"
+				},
+				{
+					"text": "Paladin",
+					"next": "paladin",
+					"if": "with_paladin and not talked_paladin_at_camp"
+				},
+				{
+					"text": "Rogue",
+					"next": "rogue",
+					"if": "with_rogue and not talked_rogue_at_camp"
+				},
+				{
+					"text": "Sorcerer",
+					"next": "sorcerer",
+					"if": "with_sorcerer and not talked_sorcerer_at_camp"
+				},
+				{
+					"text": "Warlock",
+					"next": "warlock",
+					"if": "with_warlock and not talked_warlock_at_camp"
+				},
+				{
+					"text": "[Change the party]",
+					"next": "party"
+				},
+				{
+					"text": "[Sleep]",
+					"next": "sleep"
+				}
+			]
+		},
+		"fighter": {
+			"speaker": "Fighter",
+			"text": "[PLACEHOLDER] Fighter camp talk.",
+			"set": {
+				"talked_fighter_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"ranger": {
+			"speaker": "Ranger",
+			"text": "[PLACEHOLDER] Ranger camp talk.",
+			"set": {
+				"talked_ranger_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"wizard": {
+			"speaker": "Wizard",
+			"text": "[PLACEHOLDER] Wizard camp talk.",
+			"set": {
+				"talked_wizard_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"cleric": {
+			"speaker": "Cleric",
+			"text": "[PLACEHOLDER] Cleric camp talk.",
+			"set": {
+				"talked_cleric_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"barbarian": {
+			"speaker": "Barbarian",
+			"text": "[PLACEHOLDER] Barbarian camp talk.",
+			"set": {
+				"talked_barbarian_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"bard": {
+			"speaker": "Bard",
+			"text": "[PLACEHOLDER] Bard camp talk.",
+			"set": {
+				"talked_bard_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"druid": {
+			"speaker": "Druid",
+			"text": "[PLACEHOLDER] Druid camp talk.",
+			"set": {
+				"talked_druid_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"monk": {
+			"speaker": "Monk",
+			"text": "[PLACEHOLDER] Monk camp talk.",
+			"set": {
+				"talked_monk_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"paladin": {
+			"speaker": "Paladin",
+			"text": "[PLACEHOLDER] Paladin camp talk.",
+			"set": {
+				"talked_paladin_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"rogue": {
+			"speaker": "Rogue",
+			"text": "[PLACEHOLDER] Rogue camp talk.",
+			"set": {
+				"talked_rogue_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"sorcerer": {
+			"speaker": "Sorcerer",
+			"text": "[PLACEHOLDER] Sorcerer camp talk.",
+			"set": {
+				"talked_sorcerer_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"warlock": {
+			"speaker": "Warlock",
+			"text": "[PLACEHOLDER] Warlock camp talk.",
+			"set": {
+				"talked_warlock_at_camp": true
+			},
+			"next": "sleep"
+		},
+		"party": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You look over who's at the fire.",
+			"event": {
+				"type": "party_select"
+			}
+		},
+		"sleep": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The party sleeps. (Long rest: full HP, timed statuses cleared.)"
+		}
 	}
 }

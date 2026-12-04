@@ -1681,6 +1681,8 @@ func _smoke_phase1() -> void:
 	await get_tree().process_frame
 	var swapped_ok: bool = party.size() == 4 and party.slice(1).map(func(u): return u.unit_id) == pick \
 		and GameState.bench.has(out_id) and int(GameState.bench[out_id]["hp"]) == out_hp
+	swapped_ok = swapped_ok and Rules.eval("with_%s and not with_%s" % [pick[0], out_id]) \
+		and Dialogue.pick_speaker([out_id, pick[1], pick[0]]) == pick[1]   # "from": whoever's along speaks
 	set_companions(before.filter(func(c): return c != "player"))
 	await get_tree().process_frame
 	var back: Unit = party.filter(func(u): return u.unit_id == out_id)[0] if party.any(func(u): return u.unit_id == out_id) else null

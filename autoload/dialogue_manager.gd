@@ -13,6 +13,8 @@ extends CanvasLayer
 ##       "speaker": "...", "text": "...", "portrait": "guard:angry" (or "#hex"; see scripts/portraits.gd),
 ##       "stage": {"left": "player", "right": "guard:angry"} or "clear"   # VN figures above the box
 ##       "if": "flag" | "!flag", "else": "other_node",    # node-level condition
+##       "from": ["ranger", "rogue"],   # spoken by the first of these in the party (else the player);
+##                                     # sets speaker + portrait, so one line works whoever's along
 ##       "set": {"flag": value},                           # applied when shown
 ##       "next": "node_id",                                # if no choices
 ##       "choices": [{"text": "...", "next": "...", "if": "flag", "set": {...}}],
@@ -78,6 +80,11 @@ func _show(node_id: String) -> void:
 	if n.has("if") and not GameState.check(str(n["if"])):
 		_show(str(n.get("else", "")))
 		return
+	if n.has("from"):
+		n = n.duplicate()
+		var who := pick_speaker(n["from"])
+		n["speaker"] = str(GameState.player_def.get("name", "")) if who == "player" else str(GameState.units_db.get(who, {}).get("name", who))
+		n["portrait"] = who
 	_apply_set(n.get("set", {}))
 	_apply_add(n.get("add", {}))
 	if n.has("xp"):
@@ -211,6 +218,15 @@ func _set_stage(n: Dictionary) -> void:
 
 
 ## The figure who is speaking is lit; the other is dimmed. A staged figure follows expression changes.
+## First of `ids` travelling with the player; "player" if none of them is.
+static func pick_speaker(ids) -> String:
+	var party: Array = GameState.party_ids()
+	for i in ids:
+		if str(i) in party:
+			return str(i)
+	return "player"
+
+
 func _light_stage(speaker_id: String) -> void:
 	for side in _stage:
 		var r: TextureRect = _stage_rects[side]
