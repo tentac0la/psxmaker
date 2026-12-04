@@ -19,7 +19,7 @@ func register() -> void:
 
 func _on_unit_abilities(ctx: Dictionary) -> void:
 	var u: Unit = ctx["unit"]
-	if u.faction in ["party", "enemy"] and "disengage" not in ctx["abilities"]:
+	if u.faction in ["party", "ally", "enemy"] and "disengage" not in ctx["abilities"]:
 		ctx["abilities"].append("disengage")
 
 
@@ -37,7 +37,7 @@ func provokers(combat: Combat, u: Unit, points: PackedVector3Array) -> Array:
 	if points.size() < 2 or u.status_value("disengaged"):
 		return out
 	for e in combat.opponents_of(u):
-		if not e.has_reaction or e.status_value("skip_turn") or e.faction not in ["party", "enemy"]:
+		if not e.has_reaction or e.status_value("skip_turn") or e.faction not in ["party", "ally", "enemy"]:
 			continue
 		var ab_id := melee_ability(e)
 		if ab_id == "":

@@ -1188,5 +1188,516 @@
 		"name": "workbench",
 		"scale": 2.8,
 		"solid": true
+	},
+	"nature_campfire_logs": {
+		"model": "res://art/models/kenney_nature/campfire_logs.glb",
+		"style": "model",
+		"name": "campfire logs",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_campfire_stones": {
+		"model": "res://art/models/kenney_nature/campfire_stones.glb",
+		"style": "model",
+		"name": "campfire stones",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_canoe": {
+		"model": "res://art/models/kenney_nature/canoe.glb",
+		"style": "model",
+		"name": "canoe",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_block_rock": {
+		"model": "res://art/models/kenney_nature/cliff_block_rock.glb",
+		"style": "model",
+		"name": "cliff block rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_corner_rock": {
+		"model": "res://art/models/kenney_nature/cliff_corner_rock.glb",
+		"style": "model",
+		"name": "cliff corner rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_half_rock": {
+		"model": "res://art/models/kenney_nature/cliff_half_rock.glb",
+		"style": "model",
+		"name": "cliff half rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_large_rock": {
+		"model": "res://art/models/kenney_nature/cliff_large_rock.glb",
+		"style": "model",
+		"name": "cliff large rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_rock": {
+		"model": "res://art/models/kenney_nature/cliff_rock.glb",
+		"style": "model",
+		"name": "cliff rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_steps_rock": {
+		"model": "res://art/models/kenney_nature/cliff_steps_rock.glb",
+		"style": "model",
+		"name": "cliff steps rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_top_rock": {
+		"model": "res://art/models/kenney_nature/cliff_top_rock.glb",
+		"style": "model",
+		"name": "cliff top rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_cliff_waterfall_rock": {
+		"model": "res://art/models/kenney_nature/cliff_waterfall_rock.glb",
+		"style": "model",
+		"name": "cliff waterfall rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_flower_purplea": {
+		"model": "res://art/models/kenney_nature/flower_purpleA.glb",
+		"style": "model",
+		"name": "flower purpleA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_flower_reda": {
+		"model": "res://art/models/kenney_nature/flower_redA.glb",
+		"style": "model",
+		"name": "flower redA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_flower_yellowa": {
+		"model": "res://art/models/kenney_nature/flower_yellowA.glb",
+		"style": "model",
+		"name": "flower yellowA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_grass": {
+		"model": "res://art/models/kenney_nature/grass.glb",
+		"style": "model",
+		"name": "grass",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_grass_large": {
+		"model": "res://art/models/kenney_nature/grass_large.glb",
+		"style": "model",
+		"name": "grass large",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_grass_leafs": {
+		"model": "res://art/models/kenney_nature/grass_leafs.glb",
+		"style": "model",
+		"name": "grass leafs",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_grass_leafslarge": {
+		"model": "res://art/models/kenney_nature/grass_leafsLarge.glb",
+		"style": "model",
+		"name": "grass leafsLarge",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_ground_riverstraight": {
+		"model": "res://art/models/kenney_nature/ground_riverStraight.glb",
+		"style": "model",
+		"name": "ground riverStraight",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_ground_rivertile": {
+		"model": "res://art/models/kenney_nature/ground_riverTile.glb",
+		"style": "model",
+		"name": "ground riverTile",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_hanging_moss": {
+		"model": "res://art/models/kenney_nature/hanging_moss.glb",
+		"style": "model",
+		"name": "hanging moss",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_lily_large": {
+		"model": "res://art/models/kenney_nature/lily_large.glb",
+		"style": "model",
+		"name": "lily large",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_log": {
+		"model": "res://art/models/kenney_nature/log.glb",
+		"style": "model",
+		"name": "log",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_log_large": {
+		"model": "res://art/models/kenney_nature/log_large.glb",
+		"style": "model",
+		"name": "log large",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_log_stack": {
+		"model": "res://art/models/kenney_nature/log_stack.glb",
+		"style": "model",
+		"name": "log stack",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_mushroom_red": {
+		"model": "res://art/models/kenney_nature/mushroom_red.glb",
+		"style": "model",
+		"name": "mushroom red",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_mushroom_tangroup": {
+		"model": "res://art/models/kenney_nature/mushroom_tanGroup.glb",
+		"style": "model",
+		"name": "mushroom tanGroup",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_bush": {
+		"model": "res://art/models/kenney_nature/plant_bush.glb",
+		"style": "model",
+		"name": "plant bush",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_bushdetailed": {
+		"model": "res://art/models/kenney_nature/plant_bushDetailed.glb",
+		"style": "model",
+		"name": "plant bushDetailed",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_bushlarge": {
+		"model": "res://art/models/kenney_nature/plant_bushLarge.glb",
+		"style": "model",
+		"name": "plant bushLarge",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_bushsmall": {
+		"model": "res://art/models/kenney_nature/plant_bushSmall.glb",
+		"style": "model",
+		"name": "plant bushSmall",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_flatshort": {
+		"model": "res://art/models/kenney_nature/plant_flatShort.glb",
+		"style": "model",
+		"name": "plant flatShort",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_plant_flattall": {
+		"model": "res://art/models/kenney_nature/plant_flatTall.glb",
+		"style": "model",
+		"name": "plant flatTall",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_platform_beach": {
+		"model": "res://art/models/kenney_nature/platform_beach.glb",
+		"style": "model",
+		"name": "platform beach",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_pot_large": {
+		"model": "res://art/models/kenney_nature/pot_large.glb",
+		"style": "model",
+		"name": "pot large",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_largea": {
+		"model": "res://art/models/kenney_nature/rock_largeA.glb",
+		"style": "model",
+		"name": "rock largeA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_largeb": {
+		"model": "res://art/models/kenney_nature/rock_largeB.glb",
+		"style": "model",
+		"name": "rock largeB",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_largec": {
+		"model": "res://art/models/kenney_nature/rock_largeC.glb",
+		"style": "model",
+		"name": "rock largeC",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_smalla": {
+		"model": "res://art/models/kenney_nature/rock_smallA.glb",
+		"style": "model",
+		"name": "rock smallA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_smallc": {
+		"model": "res://art/models/kenney_nature/rock_smallC.glb",
+		"style": "model",
+		"name": "rock smallC",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_talla": {
+		"model": "res://art/models/kenney_nature/rock_tallA.glb",
+		"style": "model",
+		"name": "rock tallA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_tallb": {
+		"model": "res://art/models/kenney_nature/rock_tallB.glb",
+		"style": "model",
+		"name": "rock tallB",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_rock_tallc": {
+		"model": "res://art/models/kenney_nature/rock_tallC.glb",
+		"style": "model",
+		"name": "rock tallC",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_sign": {
+		"model": "res://art/models/kenney_nature/sign.glb",
+		"style": "model",
+		"name": "sign",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_statue_block": {
+		"model": "res://art/models/kenney_nature/statue_block.glb",
+		"style": "model",
+		"name": "statue block",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_statue_column": {
+		"model": "res://art/models/kenney_nature/statue_column.glb",
+		"style": "model",
+		"name": "statue column",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_statue_columndamaged": {
+		"model": "res://art/models/kenney_nature/statue_columnDamaged.glb",
+		"style": "model",
+		"name": "statue columnDamaged",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_statue_obelisk": {
+		"model": "res://art/models/kenney_nature/statue_obelisk.glb",
+		"style": "model",
+		"name": "statue obelisk",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_statue_ring": {
+		"model": "res://art/models/kenney_nature/statue_ring.glb",
+		"style": "model",
+		"name": "statue ring",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_stone_largea": {
+		"model": "res://art/models/kenney_nature/stone_largeA.glb",
+		"style": "model",
+		"name": "stone largeA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_stone_talla": {
+		"model": "res://art/models/kenney_nature/stone_tallA.glb",
+		"style": "model",
+		"name": "stone tallA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_stone_tallb": {
+		"model": "res://art/models/kenney_nature/stone_tallB.glb",
+		"style": "model",
+		"name": "stone tallB",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_stump_old": {
+		"model": "res://art/models/kenney_nature/stump_old.glb",
+		"style": "model",
+		"name": "stump old",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_stump_round": {
+		"model": "res://art/models/kenney_nature/stump_round.glb",
+		"style": "model",
+		"name": "stump round",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tent_detailedclosed": {
+		"model": "res://art/models/kenney_nature/tent_detailedClosed.glb",
+		"style": "model",
+		"name": "tent detailedClosed",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tent_detailedopen": {
+		"model": "res://art/models/kenney_nature/tent_detailedOpen.glb",
+		"style": "model",
+		"name": "tent detailedOpen",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tent_smallopen": {
+		"model": "res://art/models/kenney_nature/tent_smallOpen.glb",
+		"style": "model",
+		"name": "tent smallOpen",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_blocks": {
+		"model": "res://art/models/kenney_nature/tree_blocks.glb",
+		"style": "model",
+		"name": "tree blocks",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_default": {
+		"model": "res://art/models/kenney_nature/tree_default.glb",
+		"style": "model",
+		"name": "tree default",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_default_dark": {
+		"model": "res://art/models/kenney_nature/tree_default_dark.glb",
+		"style": "model",
+		"name": "tree default dark",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_detailed": {
+		"model": "res://art/models/kenney_nature/tree_detailed.glb",
+		"style": "model",
+		"name": "tree detailed",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_fat": {
+		"model": "res://art/models/kenney_nature/tree_fat.glb",
+		"style": "model",
+		"name": "tree fat",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_oak": {
+		"model": "res://art/models/kenney_nature/tree_oak.glb",
+		"style": "model",
+		"name": "tree oak",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_oak_dark": {
+		"model": "res://art/models/kenney_nature/tree_oak_dark.glb",
+		"style": "model",
+		"name": "tree oak dark",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palm": {
+		"model": "res://art/models/kenney_nature/tree_palm.glb",
+		"style": "model",
+		"name": "tree palm",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palmbend": {
+		"model": "res://art/models/kenney_nature/tree_palmBend.glb",
+		"style": "model",
+		"name": "tree palmBend",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palmdetailedshort": {
+		"model": "res://art/models/kenney_nature/tree_palmDetailedShort.glb",
+		"style": "model",
+		"name": "tree palmDetailedShort",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palmdetailedtall": {
+		"model": "res://art/models/kenney_nature/tree_palmDetailedTall.glb",
+		"style": "model",
+		"name": "tree palmDetailedTall",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palmshort": {
+		"model": "res://art/models/kenney_nature/tree_palmShort.glb",
+		"style": "model",
+		"name": "tree palmShort",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_palmtall": {
+		"model": "res://art/models/kenney_nature/tree_palmTall.glb",
+		"style": "model",
+		"name": "tree palmTall",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_plateau": {
+		"model": "res://art/models/kenney_nature/tree_plateau.glb",
+		"style": "model",
+		"name": "tree plateau",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_tall": {
+		"model": "res://art/models/kenney_nature/tree_tall.glb",
+		"style": "model",
+		"name": "tree tall",
+		"scale": 2.5,
+		"solid": true
+	},
+	"nature_tree_thin": {
+		"model": "res://art/models/kenney_nature/tree_thin.glb",
+		"style": "model",
+		"name": "tree thin",
+		"scale": 2.5,
+		"solid": true
 	}
 }

@@ -1,0 +1,63 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Boon if you helped the dryad (or kept the peace) and didn't kill the treant; bane if you killed the dryad or the treant.",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"if": "treant_allows or killed_treant > 0",
+			"else": "blocked",
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The altar's inscription asks you to place your hands and read.",
+			"choices": [
+				{
+					"text": "Place your hands on the altar and read the inscription.",
+					"next": "verdict"
+				},
+				{
+					"text": "[Not yet]",
+					"next": ""
+				}
+			]
+		},
+		"blocked": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The treant stands between you and the altar."
+		},
+		"verdict": {
+			"if": "killed_dryad > 0 or killed_treant > 0",
+			"else": "boon",
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Light, and a voice: unworthy. (Bane)",
+			"set": {
+				"island_bane": true,
+				"quest_isle": 99
+			},
+			"next": "end"
+		},
+		"boon": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Light, and a voice: worthy. (Boon)",
+			"set": {
+				"island_boon": true,
+				"quest_isle": 99
+			},
+			"next": "end"
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You wake where you were before the storm.",
+			"event": {
+				"type": "chapter",
+				"title": "Island of Trials",
+				"text": "[PLACEHOLDER] The end. Boon or bane goes with you.",
+				"set": {
+					"island_done": true
+				}
+			}
+		}
+	}
+}

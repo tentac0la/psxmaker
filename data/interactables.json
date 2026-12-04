@@ -1,5 +1,5 @@
 {
-	"_doc": "type: trap-object (default; advertised to AI: chandeliers, barrels) | container (click to loot) | door (blocks movement and sight until opened; locked doors take a key item, or a lockpick / force check) | trap (hidden until spotted by passive Perception >= detect_dc; triggers on anyone within trigger_radius; spotted traps can be disarmed with Sleight of Hand). Rotate a door's node to orient it (it spans its local X axis). set_on_open: flag set when the door opens.",
+	"_doc": "type: trap-object (default; advertised to AI: chandeliers, barrels) | container (click to loot) | door (blocks movement and sight until opened; locked doors take a key item, or a lockpick / force check) | trap (hidden until spotted by passive Perception >= detect_dc; triggers on anyone within trigger_radius; spotted traps can be disarmed with Sleight of Hand). Rotate a door's node to orient it (it spans its local X axis). set_on_open: flag set when the door opens. | talk (click to open a conversation: the spawn's dialogue, else this entry's \"dialogue\"; signs, altars, pools).",
 	"chandelier": {
 		"name": "Chandelier",
 		"action": "Drop",
@@ -89,5 +89,20 @@
 		"surface_rounds": 3,
 		"height": 0.1,
 		"xp": 75
+	},
+	"sign": {
+		"name": "Sign",
+		"type": "talk",
+		"height": 1.2
+	},
+	"altar": {
+		"name": "Stone altar",
+		"type": "talk",
+		"height": 1.0
+	},
+	"pool": {
+		"name": "Glowing pool",
+		"type": "talk",
+		"height": 0.1
 	}
 }

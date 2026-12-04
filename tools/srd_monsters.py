@@ -48,6 +48,11 @@ PICK = {
     "giant_spider": ("giant-spider", 24, "lpc_spider", 1.0, "aggressive"),
     "giant_wolf_spider": ("giant-wolf-spider", 24, "lpc_spider_red", 0.8, "aggressive"),
     "giant_bat": ("giant-bat", 24, "lpc_bat", 1.2, "aggressive"),
+    # Island of Trials (SRD 5.1 stat blocks, as the module uses)
+    "awakened_tree": ("awakened-tree", 14, "", 1.0, "aggressive"),
+    "dryad": ("dryad", 14, "", 1.0, "cautious"),
+    "stone_giant": ("stone-giant", 14, "m_stone_giant", 1.9, "aggressive"),
+    "treant": ("treant", 14, "", 1.0, "aggressive"),
 }
 SPELLS = {"sacred-flame": "sacred_flame", "fire-bolt": "fire_bolt", "magic-missile": "magic_missile", "guiding-bolt": "guiding_bolt",
           "hold-person": "hold_person", "spiritual-weapon": "spiritual_weapon", "cure-wounds": "heal", "healing-word": "healing_word",
@@ -72,16 +77,19 @@ def ft(s, default):
 
 
 def dmg_types(lst):
-    out, phys = [], False
+    """'physical' when all three weapon types are listed (nonmagical B/P/S), else the specific ones."""
+    out, phys, kinds = [], False, set()
     for x in lst:
         t = x if isinstance(x, str) else str(x)
         low = t.lower()
-        if any(p in low for p in PHYS):
-            phys = True
+        for p in PHYS:
+            if p in low:
+                kinds.add(p)
+        phys = kinds == PHYS
         for e in ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder"]:
             if e in low:
                 out.append(e)
-    return (["physical"] if phys else []) + sorted(set(out))
+    return (["physical"] if phys else sorted(kinds)) + sorted(set(out))
 
 
 A = json.load(open("data/abilities.json"))
@@ -97,7 +105,10 @@ for n in (2, 3, 4):
     S["multiattack_%d" % n] = {"name": "Multiattack (%d)" % n, "mods": {"attacks": n - 1}, "desc": "Makes %d weapon attacks per action." % n}
 
 report = []
+ONLY = sys.argv[2:]   # optional: only (re)convert these ids, keeping hand edits to the others
 for uid, (idx, ver, sprite, scale, role) in PICK.items():
+    if ONLY and uid not in ONLY:
+        continue
     m = (M24 if ver == 24 else M14)[idx]
     ac_val = int(m["armor_class"][0]["value"])
     stats = {k[:3]: int(m[full]) for k, full in [("str", "strength"), ("dex", "dexterity"), ("con", "constitution"),
@@ -130,9 +141,9 @@ for uid, (idx, ver, sprite, scale, role) in PICK.items():
         aid = "%s_%s" % (uid, slug(name))
         dice = [d.get("damage_dice") for d in act.get("damage", []) if isinstance(d, dict) and d.get("damage_dice")]
         etypes = [d.get("damage_type", {}).get("index", "") for d in act.get("damage", []) if isinstance(d, dict)]
-        el = next((e for e in etypes if e and e not in PHYS), "") if etypes and etypes[0] not in PHYS else ""
+        el = etypes[0] if etypes and etypes[0] else ""   # physical types too: resist bludgeoning/piercing
         ab = {"name": name, "anim": "shoot" if "Ranged" in desc or "range " in desc and "reach" not in desc else "slash",
-              "type": "attack", "range": ft((re.search(r"(?:reach|range) (\d+(?:/\d+)? ft)", desc) or re.search(r"(\d+) ft", desc) or type("x",(),{"group":lambda *_: ""})()).group(1).split("/")[0] + " ft" if re.search(r"\d+ ft", desc) else "", 1.6),
+              "type": "attack", "range": ft(re.search(r"range (\d+)", desc).group(1) + " ft") if "or Ranged" in desc and re.search(r"range \d+", desc) else ft((re.search(r"(?:reach|range) (\d+(?:/\d+)? ft)", desc) or re.search(r"(\d+) ft", desc) or type("x",(),{"group":lambda *_: ""})()).group(1).split("/")[0] + " ft" if re.search(r"\d+ ft", desc) else "", 1.6),
               "damage": "+".join(dice) if dice else "0", "_srd": "SRD 5.2.1" if ver == 24 else "SRD 5.1"}
         if ab["range"] < 1.6:
             ab["range"] = 1.6
@@ -193,7 +204,8 @@ for uid, (idx, ver, sprite, scale, role) in PICK.items():
                                           ("; not simulated: " + ", ".join(notes)) if notes else "")
     report.append("%-18s CR %-5s HP %3d AC %2d  %s" % (uid, cr, m["hit_points"], ac_val, ", ".join(abil)))
 
-U["_doc"] = U["_doc"] + " Monsters (from the SRD, CC-BY-4.0): passives (always-on statuses), immune / vulnerable (damage types; 'physical' = weapon damage), spell_uses (spell -> uses per day, 0 = at will), scale (sprite height x), role (suggested AI role), srd (source and stat-block notes)."
+if "Monsters (from the SRD" not in U["_doc"]:
+    U["_doc"] = U["_doc"] + " Monsters (from the SRD, CC-BY-4.0): passives (always-on statuses), immune / vulnerable (damage types; 'physical' = weapon damage), spell_uses (spell -> uses per day, 0 = at will), scale (sprite height x), role (suggested AI role), srd (source and stat-block notes)."
 json.dump(A, open("data/abilities.json", "w"), indent="\t", ensure_ascii=False)
 json.dump(S, open("data/statuses.json", "w"), indent="\t", ensure_ascii=False)
 json.dump(U, open("data/units.json", "w"), indent="\t", ensure_ascii=False)

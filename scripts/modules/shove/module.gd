@@ -37,7 +37,7 @@ func set_mode(m: String) -> void:
 
 func _on_unit_abilities(ctx: Dictionary) -> void:
 	var u: Unit = ctx["unit"]
-	if u.faction in ["party", "enemy"] and ABILITY_ID not in ctx["abilities"]:
+	if u.faction in ["party", "ally", "enemy"] and ABILITY_ID not in ctx["abilities"]:
 		ctx["abilities"].append(ABILITY_ID)
 
 

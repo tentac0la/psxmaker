@@ -2582,5 +2582,62 @@
 				"first": 0
 			}
 		}
+	},
+	"m_stone_giant": {
+		"texture": "res://art/sprites/m_stone_giant.png",
+		"frame": [
+			64,
+			64
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 9,
+				"fps": 10,
+				"loop": true,
+				"first": 1
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 6,
+				"fps": 12,
+				"loop": false,
+				"first": 0
+			},
+			"spellcast": {
+				"row": 12,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			},
+			"shoot": {
+				"row": 16,
+				"dirs": 4,
+				"frames": 13,
+				"fps": 16,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 20,
+				"dirs": 1,
+				"frames": 6,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
 	}
 }

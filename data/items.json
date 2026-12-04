@@ -1247,5 +1247,10 @@
 		},
 		"rarity": "rare",
 		"desc": "Restores 8d4+8 HP."
+	},
+	"lizardfolk_tools": {
+		"name": "Lizardfolk tools",
+		"slot": "key",
+		"desc": "The clan's missing tools, found in the dryad's grove."
 	}
 }

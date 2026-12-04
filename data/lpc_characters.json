@@ -855,5 +855,19 @@
 			"path": "hat/cloth/hood/adult",
 			"tint": "#2a0a3a"
 		}
+	],
+	"m_stone_giant": [
+		{
+			"path": "body/bodies/muscular",
+			"tint": "#9a9a92"
+		},
+		{
+			"path": "legs/pants/male",
+			"tint": "#5a4a3a"
+		},
+		{
+			"path": "head/heads/troll/adult",
+			"tint": "#a8a8a0"
+		}
 	]
 }

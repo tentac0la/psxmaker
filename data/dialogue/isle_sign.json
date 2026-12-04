@@ -1,0 +1,14 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module.",
+	"start": "read",
+	"nodes": {
+		"read": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The sign's warning: reach the altar atop the mountain; mind your choices on the way.",
+			"set": {
+				"read_isle_sign": true
+			}
+		}
+	}
+}

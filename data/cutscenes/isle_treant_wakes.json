@@ -1,0 +1,25 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module.",
+	"once_flag": "seen_isle_treant",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"camera": "Treant",
+			"zoom": 9,
+			"time": 0.8
+		},
+		{
+			"say": "isle_treant"
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.5
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"_doc": "Island of Trials: entering the mountain path. Passive Perception 15 (best in the party) spots the giant first.",
+	"once_flag": "seen_isle_giant",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"camera": "StoneGiant",
+			"zoom": 10,
+			"time": 0.8
+		},
+		{
+			"say": "isle_giant"
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.5
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

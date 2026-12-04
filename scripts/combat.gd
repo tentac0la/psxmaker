@@ -61,7 +61,7 @@ func _next_turn() -> void:
 		if not active:
 			return
 	current = order[turn_index]
-	if not current.alive or current.faction not in ["party", "enemy"]:   # dead or surrendered
+	if not current.alive or current.faction not in ["party", "ally", "enemy"]:   # dead or surrendered
 		_next_turn()
 		return
 	if current in surprised:
@@ -104,11 +104,11 @@ func is_ai_controlled(u: Unit) -> bool:
 
 ## Only units still fighting (party / enemy) count: surrendered units turn neutral.
 func opponents_of(u: Unit) -> Array:
-	return order.filter(func(o): return o.alive and o.faction in ["party", "enemy"] and (o.faction == "party") != (u.faction == "party"))
+	return order.filter(func(o): return o.alive and o.faction in ["party", "ally", "enemy"] and o.party_side() != u.party_side())
 
 
 func allies_of(u: Unit) -> Array:
-	return order.filter(func(o): return o.alive and o.faction in ["party", "enemy"] and (o.faction == "party") == (u.faction == "party"))
+	return order.filter(func(o): return o.alive and o.faction in ["party", "ally", "enemy"] and o.party_side() == u.party_side())
 
 
 func _round_tick() -> void:
@@ -291,12 +291,12 @@ func aoe_targets(user: Unit, ability: Dictionary, center: Vector3) -> Array:
 	for u in main.all_units():
 		if not u.alive or MoveRules.flat_dist(u.global_position, center) > r:
 			continue
-		if not ff and (u == user or (u.faction == "party") == (user.faction == "party")) and ability.get("type") != "heal":
+		if not ff and (u == user or u.party_side() == user.party_side()) and ability.get("type") != "heal":
 			continue
-		if user.status_value("sculpt_spells") and u != user and (u.faction == "party") == (user.faction == "party") \
+		if user.status_value("sculpt_spells") and u != user and u.party_side() == user.party_side() \
 				and ability.get("type") != "heal" and str(ability.get("stat", "")) == "spell":
 			continue   # Evoker: spells spare allies
-		if ability.get("type") == "heal" and (u.faction == "party") != (user.faction == "party"):
+		if ability.get("type") == "heal" and u.party_side() != user.party_side():
 			continue
 		out.append(u)
 	return out

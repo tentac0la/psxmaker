@@ -11,6 +11,8 @@ extends RoomMarker
 		refresh_preview()
 ## Containers only: "healing_potion:2, gold:30".
 @export var contents := ""
+## "talk" kinds (sign, altar, pool): the conversation clicking it opens (data/dialogue/<id>.json).
+@export var dialogue := ""
 ## Optional art from data/props.json (an imported chest, barrel...) instead of the placeholder shape.
 @export var prop := "":
 	set(v):
@@ -35,7 +37,7 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func to_def(room_id: String) -> Dictionary:
-	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents), "prop": prop}
+	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents), "prop": prop, "dialogue": dialogue}
 
 
 func _build_preview(root: Node3D) -> void:

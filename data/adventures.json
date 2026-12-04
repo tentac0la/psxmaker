@@ -1,0 +1,26 @@
+{
+	"_doc": "Extra starting points (title screen: 'New: <name>'). Each entry's fields override start.json (room, spawn, flags, gold, inventory, companions, roster) and can add level (the party starts at that level). Run one directly: godot --path . -- --adventure <id>. credit: shown on the Credits screen.",
+	"island": {
+		"name": "Island of Trials",
+		"desc": "Adapted from 'Island of Trials' by Kreig Durham (one-shot, level 5).",
+		"room": "isle_beach",
+		"spawn": "start",
+		"level": 5,
+		"flags": {
+			"chapter": 1,
+			"adventure_island": true
+		},
+		"gold": 0,
+		"inventory": {
+			"healing_potion": 2
+		},
+		"companions": [
+			"fighter",
+			"ranger",
+			"wizard",
+			"cleric"
+		],
+		"roster": [],
+		"credit": "Adapted from \"Island of Trials\" by Kreig Durham (2022), listed under CC BY 4.0 (kreigd.itch.io/island-of-trials). Structure only; this adaptation's text is placeholder. Monster stat blocks from the SRD 5.1 (CC-BY-4.0). The module's art is not used."
+	}
+}

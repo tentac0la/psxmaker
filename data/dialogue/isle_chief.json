@@ -1,0 +1,151 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Contested checks vs the chief's Charisma. Tools come back from the grove; the dryad's death wins the clan's help.",
+	"start": "hub",
+	"nodes": {
+		"hub": {
+			"if": "not met_chief",
+			"else": "again",
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] The clan is mid-argument. The chief turns and speaks in Draconic.",
+			"set": {
+				"met_chief": true
+			},
+			"next": "choices"
+		},
+		"again": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] The chief waits.",
+			"next": "choices"
+		},
+		"choices": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] How do you deal with them?",
+			"choices": [
+				{
+					"text": "Win them over with gestures and drawings in the dirt.",
+					"if": "not clan_trusts",
+					"check": {
+						"skill": "persuasion",
+						"vs": {
+							"unit": "lizardfolk_chief",
+							"stat": "cha"
+						}
+					},
+					"success": "trust",
+					"failure": "wary"
+				},
+				{
+					"text": "Make it clear they'd better talk.",
+					"if": "not clan_trusts",
+					"check": {
+						"skill": "intimidation",
+						"vs": {
+							"unit": "lizardfolk_chief",
+							"stat": "cha"
+						}
+					},
+					"success": "trust",
+					"failure": "provoked"
+				},
+				{
+					"text": "Ask about the mountain.",
+					"next": "mountain"
+				},
+				{
+					"text": "Return the missing tools.",
+					"if": "clan_trusts and has_lizardfolk_tools",
+					"next": "tools"
+				},
+				{
+					"text": "Tell them the thief is dead.",
+					"if": "clan_trusts and killed_dryad > 0 and not clan_ally",
+					"next": "heroes"
+				},
+				{
+					"text": "Attack the clan.",
+					"next": "attack",
+					"approve": {
+						"paladin": -2,
+						"cleric": -1,
+						"barbarian": 1
+					}
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"trust": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] Things have gone missing; the clan blames each other. Someone was attacked in the jungle.",
+			"set": {
+				"clan_trusts": true,
+				"quest_isle": 2
+			},
+			"next": "choices"
+		},
+		"wary": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] Confusion. The chief hisses and turns away. Try another approach.",
+			"next": "choices"
+		},
+		"provoked": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] Your threat lands as a challenge. The clan takes up clubs.",
+			"event": {
+				"type": "start_combat",
+				"group": "clan",
+				"flag": "clan_hostile"
+			}
+		},
+		"mountain": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] A living tree attacks anyone at the top. A giant lives on the mountainside. The clan no longer climbs.",
+			"set": {
+				"heard_mountain": true
+			},
+			"next": "choices"
+		},
+		"tools": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] The tools are back. The arguing stops.",
+			"take": {
+				"lizardfolk_tools": 1
+			},
+			"xp": 100,
+			"set": {
+				"tools_returned": true
+			},
+			"next": "choices"
+		},
+		"heroes": {
+			"speaker": "Lizardfolk Chief",
+			"text": "[PLACEHOLDER] The clan will follow you up the mountain.",
+			"set": {
+				"clan_ally": true,
+				"quest_isle": 4
+			},
+			"approve": {
+				"barbarian": 1,
+				"druid": -2
+			},
+			"event": {
+				"type": "allies",
+				"unit": "lizardfolk",
+				"count": 3
+			}
+		},
+		"attack": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weapons out.",
+			"event": {
+				"type": "start_combat",
+				"group": "clan",
+				"flag": "clan_hostile"
+			}
+		}
+	}
+}

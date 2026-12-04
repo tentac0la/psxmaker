@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 
@@ -208,6 +208,10 @@ static func validate() -> Array:
 				p.append("dialogue %s/%s: recruit unit '%s' not in units.json" % [f, n, node["event"].get("unit", "")])
 			for k in node.get("give", {}):
 				need_item.call(k, "dialogue %s/%s give" % [f, n])
+			for k in node.get("take", {}):
+				need_item.call(k, "dialogue %s/%s take" % [f, n])
+			if node.has("event") and str(node["event"].get("type", "")) == "allies" and not GameState.units_db.has(str(node["event"].get("unit", ""))):
+				p.append("dialogue %s/%s: allies unit '%s' not in units.json" % [f, n, node["event"].get("unit", "")])
 	# clashes
 	var clashes := GameState.load_json("res://data/clashes.json")
 	for c in clashes:

@@ -1,0 +1,44 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module.",
+	"once_flag": "seen_isle_wake",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"wait": 0.3
+		},
+		{
+			"line": {
+				"speaker": "",
+				"text": "[PLACEHOLDER] A storm, a wreck, and then sand. The party wakes on a beach.",
+				"portrait": "#222222"
+			}
+		},
+		{
+			"camera": "Sign",
+			"zoom": 10,
+			"time": 0.8
+		},
+		{
+			"line": {
+				"speaker": "",
+				"text": "[PLACEHOLDER] A weathered sign stands above the tide line. A mountain looms over the jungle.",
+				"portrait": "#222222"
+			}
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.6
+		},
+		{
+			"set": {
+				"quest_isle": 1
+			}
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

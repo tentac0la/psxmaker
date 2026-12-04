@@ -167,7 +167,7 @@ func _attack_score(unit: Unit, combat: Combat, ab: Dictionary, t: Unit, role: St
 		var total := 0.0
 		for v in combat.aoe_targets(unit, ab, t.global_position):
 			var one := _single_score(unit, combat, ab, v, from)
-			total += one if (v.faction == "party") != (unit.faction == "party") else -1.5 * one
+			total += one if v.party_side() != unit.party_side() else -1.5 * one
 		total -= 1.0 if int(ab.get("uses", 0)) > 0 or int(ab.get("slot", 0)) > 0 else 0.0
 		return total
 	var s := _single_score(unit, combat, ab, t, from)

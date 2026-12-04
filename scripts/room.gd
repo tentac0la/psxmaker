@@ -126,6 +126,7 @@ func spawn_contents(main) -> void:
 	for d in interactable_defs:
 		var it := Interactable.new()
 		it.setup(d["uid"], d["kind"], str(d.get("prop", "")))
+		it.set_meta("dialogue", str(d.get("dialogue", "")))
 		_interactables.add_child(it)
 		it.global_position = d["pos"]
 		it.rotation.y = float(d.get("yaw", 0.0))

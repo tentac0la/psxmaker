@@ -14,6 +14,7 @@ var mode := Mode.BUSY
 var busy := false            # a player action is resolving
 var sneaking := false
 var _post: ShaderMaterial
+var _isle_test: RefCounted
 var smoke_test := false      # `-- --smoke`: AI plays the party, scripted run, then quits
 var selected_ability := ""
 
@@ -47,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -83,6 +84,9 @@ func _ready() -> void:
 		var q: Dictionary = GameState.quests_db.get(qid, {})
 		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
 		hud.post("%s: %s" % [tag, q.get("name", qid)]))
+	var adv_at := OS.get_cmdline_user_args().find("--adventure")   # test an adventure: -- --adventure island
+	if adv_at >= 0 and adv_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
+		GameState.reset(OS.get_cmdline_user_args()[adv_at + 1])
 	_create_party()
 	Settings.changed.connect(func(k): if k == "dither": _apply_dither())
 	_apply_dither()
@@ -98,7 +102,10 @@ func _ready() -> void:
 	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button
 	if talk_at >= 0 and talk_at + 1 < OS.get_cmdline_user_args().size():
 		_queued_dialogue = OS.get_cmdline_user_args()[talk_at + 1]
-	if smoke_test:
+	if "--isle-test" in OS.get_cmdline_user_args():
+		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
+		_isle_test.run(self)
+	elif smoke_test:
 		_run_smoke_test()
 	elif "--shot" in OS.get_cmdline_user_args():
 		var args := OS.get_cmdline_user_args()
@@ -264,6 +271,8 @@ func _create_party() -> void:
 		u.died.connect(_on_unit_died)
 		world.add_child(u)
 		party.append(u)
+		if GameState.pending_load == "" and not u.class_def().is_empty():
+			u.catch_up(GameState.start_level)   # adventures that start at a higher level
 	GameState.party_ref = party
 
 
@@ -277,6 +286,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	for u in party:
 		u.stop()
 	if room:
+		_store_allies()
 		await hud.fade(true)
 		room.queue_free()
 		room = null
@@ -309,6 +319,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 		u.global_position = _snap_to_nav(p)
 		u.snap_to_ground()
 	_ensure_leader_alive()
+	spawn_allies()
 	camera_rig.target = leader()
 	camera_rig.snap_to_target()
 	_update_highlights()
@@ -477,6 +488,15 @@ func _update_followers() -> void:
 			continue
 		u.follow_target = target
 		u.follow_path(nav_path(u.global_position, target, true))
+	for a in room.get_units():   # allies trail further back
+		if a.faction != "ally" or not a.alive:
+			continue
+		var target: Vector3 = lead.global_position + back * (3.0 + 0.8 * (i % 3)) + right * (float(i % 3) - 1.0) * 1.2
+		i += 1
+		if MoveRules.flat_dist(a.global_position, target) < 1.2 or (a.is_moving() and a.follow_target.distance_to(target) < 1.0):
+			continue
+		a.follow_target = target
+		a.follow_path(nav_path(a.global_position, target, true))
 
 
 func _check_sight() -> void:
@@ -495,7 +515,11 @@ func _check_sight() -> void:
 				hud.post("%s spotted %s!" % [e.display_name, p.display_name])
 				Audio.sfx("spotted")
 				set_sneaking(false)
-				start_combat()
+				var amb := int(e.base.get("ambush_dc", 0))   # hidden attackers (awakened trees): low passive Perception = Surprised
+				var caught: Array = party.filter(func(m): return m.alive and amb > 0 and 10 + m.check_bonus("perception") < amb)
+				if not caught.is_empty():
+					hud.post("Ambush! Surprised: " + ", ".join(caught.map(func(m): return m.display_name)))
+				start_combat(caught)
 				return
 
 
@@ -525,7 +549,7 @@ func start_combat(surprised: Array = []) -> void:
 		u.stop()
 	# Everyone in the room joins (room-based combat, see design notes).
 	var participants: Array = party.filter(func(u): return u.alive)
-	participants.append_array(room.get_units().filter(func(u): return u.faction == "enemy"))
+	participants.append_array(room.get_units().filter(func(u): return u.faction in ["enemy", "ally"] and u.alive))
 	combat.start(participants, surprised)
 
 
@@ -607,6 +631,10 @@ func _party_wiped() -> void:
 func interact(it: Interactable) -> void:
 	if it.is_container():
 		it.open_container(self)
+	elif it.is_talk():
+		var dlg := str(it.get_meta("dialogue", "")) if it.has_meta("dialogue") and str(it.get_meta("dialogue")) != "" else str(it.data.get("dialogue", ""))
+		if dlg != "":
+			Dialogue.start(dlg)
 	elif it.is_door():
 		_door_interact(it)
 	elif it.is_trap() and it.detected:
@@ -712,6 +740,32 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 					if u.unit_id == rid:
 						GameState.mark_dead(room.room_id, u.uid)
 						u.queue_free()
+		"allies":   # {"type": "allies", "unit": "lizardfolk", "count": 3}: AI-run helpers follow and fight with you
+			for i in int(ev.get("count", 1)):
+				GameState.allies.append({"id": str(ev.get("unit", "")), "hp": -1})
+			spawn_allies()
+			hud.post("%s join you." % str(GameState.units_db.get(str(ev.get("unit", "")), {}).get("name", "Allies")))
+			if ev.get("remove", true):   # the room's copies of them come along instead of staying
+				var n := int(ev.get("count", 1))
+				for u in room.get_units():
+					if n > 0 and u.unit_id == str(ev.get("unit", "")) and u.faction != "ally":
+						GameState.mark_dead(room.room_id, u.uid)
+						u.queue_free()
+						n -= 1
+		"dismiss_allies":
+			GameState.allies.clear()
+			spawn_allies()
+		"heal_party":   # {"type": "heal_party", "amount": "4d4+4", "once": "pool"}: each member at most once (flag once_<id>)
+			for u in party:
+				var once := str(ev.get("once", ""))
+				if once != "" and GameState.get_flag("%s_%s" % [once, u.unit_id]):
+					continue
+				if once != "":
+					GameState.set_flag("%s_%s" % [once, u.unit_id], true)
+				if not u.alive:
+					u.revive(1)
+				u.heal(Dice.roll(str(ev.get("amount", "4d4+4"))))
+			hud.refresh(self)
 		"party_select":   # choose who travels; at camp, the camp opens it before the rest
 			if active_camp:
 				active_camp.want_party = true
@@ -721,7 +775,10 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			if ev.has("flag"):
 				GameState.set_flag(ev["flag"])
 			room.make_group_hostile(str(ev.get("group", "")))
-			start_combat()
+			var caught_off: Array = []
+			if ev.get("surprise", false):   # "surprise": true - you struck first; that group loses its first turn
+				caught_off = room.get_units().filter(func(u): return u.alive and u.group_tag == str(ev.get("group", "")))
+			start_combat(caught_off)
 		_:
 			# rule modules (e.g. clash) can handle their own event types
 			var ctx: Dictionary = await Rules.emit("dialogue_event", {"event": ev, "main": self, "handled": false})
@@ -769,8 +826,11 @@ func _on_unit_died(u: Unit) -> void:
 	if u.faction == "party" and mode != Mode.COMBAT:
 		u.stop()
 		hud.post("  Click %s to help them up." % u.display_name)
+	if u.faction == "ally":
+		return
 	if u.faction != "party" and room:
 		GameState.mark_dead(room.room_id, u.uid)
+		GameState.add_flag("killed_" + u.unit_id)   # story checks: "killed_awakened_tree > 0", "killed_dryad"
 		var xp := int(u.base.get("xp", 0))
 		if xp > 0:
 			GameState.add_xp(xp)
@@ -898,7 +958,7 @@ func _explore_click() -> void:
 		hud.post("%s attacks!" % lead.display_name)
 		start_combat()
 		return
-	if picked is Interactable and (picked.is_container() or picked.is_door() or picked.is_trap()):
+	if picked is Interactable and (picked.is_container() or picked.is_door() or picked.is_trap() or picked.is_talk()):
 		_pending_talk = null
 		_pending_open = picked
 		if MoveRules.flat_dist(lead.global_position, picked.global_position) > LOOT_RANGE:
@@ -1262,6 +1322,44 @@ func _companion_leaves(who: String) -> void:
 	hud.post("%s has left the party." % str(GameState.units_db.get(who, {}).get("name", who)))
 
 
+## Remember allies' HP before the room goes away (they're re-made in the next room).
+func _store_allies() -> void:
+	if room == null:
+		return
+	var alive: Array = room.get_units().filter(func(u): return u.faction == "ally" and u.alive)
+	for i in GameState.allies.size():
+		var a: Dictionary = GameState.allies[i]
+		for u in alive:
+			if u.uid == "ally_%d" % i:
+				a["hp"] = u.hp
+
+
+## (Re)create the allies from GameState.allies next to the leader (after room loads, joins, dismissals).
+func spawn_allies() -> void:
+	if room == null:
+		return
+	_store_allies()
+	for u in room.get_units():
+		if u.faction == "ally":
+			room._units.remove_child(u)
+			u.queue_free()
+	var lead := leader()
+	for i in GameState.allies.size():
+		var a: Dictionary = GameState.allies[i]
+		var u := Unit.new()
+		u.setup(str(a["id"]), GameState.units_db.get(str(a["id"]), {}))
+		u.uid = "ally_%d" % i
+		u.faction = "ally"
+		u.ai_role = "aggressive"
+		room._units.add_child(u)
+		u.global_position = (lead.global_position if lead else Vector3.ZERO) + Vector3(randf_range(-1.5, 1.5), 0, randf_range(-1.5, 1.5))
+		u.snap_to_ground()
+		if int(a.get("hp", -1)) > 0:
+			u.hp = mini(int(a["hp"]), u.max_hp)
+		u.died.connect(func(_d): GameState.allies.erase(a))
+		u.update_label()
+
+
 ## Restore a party member from a save entry (or from the camp bench).
 func _apply_saved(u: Unit, saved: Dictionary) -> void:
 	for eq_slot in saved.get("equipment", {}):
@@ -1311,6 +1409,8 @@ func set_companions(ids: Array) -> void:
 		if GameState.bench.has(id):
 			_apply_saved(u, GameState.bench[id])
 			GameState.bench.erase(id)
+		elif not u.class_def().is_empty():
+			u.catch_up(maxi(GameState.start_level, party[0].level if not party.is_empty() else 1))   # recruits arrive at the party's level
 		new_party.append(u)
 	party = new_party
 	GameState.party_ref = party

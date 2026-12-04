@@ -57,6 +57,11 @@ func is_door() -> bool:
 	return data.get("type", "") == "door"
 
 
+## "talk" objects (signs, altars, pools): clicking opens their dialogue (data "dialogue", or the spawn's).
+func is_talk() -> bool:
+	return data.get("type", "") == "talk"
+
+
 func is_trap() -> bool:
 	return data.get("type", "") == "trap"
 
@@ -147,7 +152,7 @@ func is_container() -> bool:
 
 
 func accepts(trigger: String) -> bool:
-	if is_container() or is_door() or is_trap():
+	if is_container() or is_door() or is_trap() or is_talk():
 		return false
 	return trigger in data.get("triggers", ["attack"])
 

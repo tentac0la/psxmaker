@@ -39,5 +39,28 @@
 				"stage": 99
 			}
 		]
+	},
+	"island_trials": {
+		"name": "Island of Trials",
+		"flag": "quest_isle",
+		"stages": {
+			"1": "[PLACEHOLDER] Reach the altar atop the mountain.",
+			"2": "[PLACEHOLDER] The lizardfolk clan is losing things, and blaming each other.",
+			"3": "[PLACEHOLDER] A clan member was attacked in the jungle. Find whoever did it.",
+			"4": "[PLACEHOLDER] You've chosen a side. Climb the mountain.",
+			"5": "[PLACEHOLDER] The treant guards the altar.",
+			"99": "[PLACEHOLDER] The gods have judged you.",
+			"-1": "[PLACEHOLDER] Failed."
+		},
+		"auto": [
+			{
+				"when": "quest_isle >= 1 and quest_isle < 4 and (killed_dryad > 0 or clan_hostile)",
+				"stage": 4
+			},
+			{
+				"when": "quest_isle >= 1 and quest_isle < 5 and killed_treant > 0",
+				"stage": 5
+			}
+		]
 	}
 }

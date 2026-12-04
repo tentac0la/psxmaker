@@ -180,6 +180,14 @@ func _value(n: String):
 		"gold": return GameState.gold
 		"party_xp": return GameState.party_xp
 		"party_level": return GameState.party_level()
+		"party_passive_perception":   # the best 10 + Perception among living party members (spotting hidden things)
+			var best := 0
+			for u in GameState.party_ref:
+				if u.alive:
+					best = maxi(best, 10 + u.check_bonus("perception"))
+			return best
+	if n.begins_with("has_"):   # has_watch_key: the party carries at least one
+		return GameState.count(n.substr(4)) > 0
 	if n.begins_with("with_"):   # with_ranger: that companion is travelling with the player
 		return n.substr(5) in GameState.party_ids()
 	var v = GameState.flags.get(n, false)

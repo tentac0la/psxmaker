@@ -1,0 +1,54 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module.",
+	"start": "talk",
+	"nodes": {
+		"talk": {
+			"if": "clan_trusts",
+			"else": "shy",
+			"speaker": "Wounded Lizardfolk",
+			"text": "[PLACEHOLDER] He was struck from the trees east of the path, and blames a clanmate.",
+			"set": {
+				"know_thief": true,
+				"quest_isle": 3
+			},
+			"next": "insight"
+		},
+		"insight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Look closer at the wound?",
+			"choices": [
+				{
+					"text": "Study the wound.",
+					"check": {
+						"skill": "medicine",
+						"dc": 12
+					},
+					"success": "bark",
+					"failure": "nothing"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"bark": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Splinters, not claws: something of the forest did this.",
+			"set": {
+				"thief_is_fey": true
+			}
+		},
+		"nothing": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Just a wound."
+		},
+		"shy": {
+			"speaker": "Wounded Lizardfolk",
+			"text": "[PLACEHOLDER] He turns away. The chief speaks for the clan."
+		}
+	}
+}

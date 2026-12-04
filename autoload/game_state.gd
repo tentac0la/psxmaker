@@ -18,9 +18,13 @@ var pending_load := ""       # set by the title screen: main loads this slot on 
 var flags: Dictionary = {}
 var current_room: String = "room_a"
 var start_spawn := "start"
+var adventure := ""             # adventures.json id this game started from ("" = start.json alone)
+var next_adventure := ""        # picked on the title screen, used by the next reset()
+var start_level := 1            # new-game party level (adventures.json "level")
 const MAX_COMPANIONS := 3
 var roster: Array = []          # recruited companion ids (start.json "roster" + recruits)
 var active: Array = []          # companions travelling with the player, in order
+var allies: Array = []         # AI-run helpers travelling with the party: [{"id": unit id, "hp": int}]
 var bench: Dictionary = {}      # companion id -> its saved state while it waits at camp   # new game: SpawnPoint name in the start room (start.json)
 var room_state: Dictionary = {}   # room_id -> {"dead": [uid...], "used": [uid...]}
 var party_saved: Array = []       # filled by load_game(): [{id, hp, pos:[x, z]}]
@@ -74,8 +78,15 @@ func _ready() -> void:
 
 
 ## New game: clear flags/rooms and load the starting inventory.
-func reset() -> void:
+## New game from start.json, with an adventures.json entry's fields laid over it.
+func reset(adv := "") -> void:
 	var start := load_json("res://data/start.json")
+	if adv == "":
+		adv = next_adventure
+	adventure = adv
+	if adv != "":
+		start.merge(load_json("res://data/adventures.json").get(adv, {}), true)
+	start_level = int(start.get("level", 1))
 	flags = start.get("flags", {}).duplicate()
 	current_room = str(start.get("room", "room_a"))
 	start_spawn = str(start.get("spawn", "start"))
@@ -89,12 +100,16 @@ func reset() -> void:
 	gold = int(start.get("gold", 0))
 	shop_stock = {}
 	party_xp = 0
+	if start_level > 1:   # enough XP for that level
+		var th: Array = load_json("res://data/rules.json").get("xp_thresholds", [0])
+		party_xp = int(th[mini(start_level, th.size()) - 1])
 	active = start.get("companions", []).duplicate()
 	roster = start.get("roster", []).duplicate()
 	for c in active:
 		if c not in roster:
 			roster.append(c)
 	bench = {}
+	allies = []
 
 
 # --- Inventory ---------------------------------------------------------------
@@ -384,7 +399,7 @@ func save_game(party: Array, slot := "quick") -> void:
 	for u in party:
 		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
-	var data := {"version": SAVE_VERSION, "player": player_def, "roster": roster, "active": active, "bench": bench, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+	var data := {"version": SAVE_VERSION, "adventure": adventure, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
 		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
 			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
@@ -407,9 +422,11 @@ func load_game(slot := "quick") -> bool:
 	current_room = d.get("room", "room_a")
 	room_state = d.get("room_state", {})
 	party_saved = d.get("party", [])
+	adventure = str(d.get("adventure", ""))
 	roster = d.get("roster", [])
 	active = d.get("active", [])
 	bench = d.get("bench", {})
+	allies = d.get("allies", [])
 	inventory = {}
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])

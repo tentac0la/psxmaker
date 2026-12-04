@@ -1,0 +1,164 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Fey Charm on meeting (the leader's Wisdom save, DC 14). Killing awakened trees makes her harder to convince. Side with her, talk her down, or fight.",
+	"start": "charm",
+	"nodes": {
+		"charm": {
+			"if": "not dryad_met",
+			"else": "hub",
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She steps out of the oak and fixes her eyes on whoever leads.",
+			"set": {
+				"dryad_met": true
+			},
+			"choices": [
+				{
+					"text": "Resist her gaze.",
+					"check": {
+						"skill": "save_wis",
+						"dc": 14,
+						"who": "leader"
+					},
+					"success": "resisted",
+					"failure": "charmed"
+				}
+			]
+		},
+		"resisted": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] Her charm slides off. She is wary now.",
+			"next": "hub"
+		},
+		"charmed": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] Your leader sees her as a trusted friend.",
+			"set": {
+				"leader_charmed": true
+			},
+			"next": "hub"
+		},
+		"hub": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She asks whether you are a threat to the forest.",
+			"choices": [
+				{
+					"text": "Promise you mean the forest no harm.",
+					"if": "not killed_awakened_tree",
+					"check": {
+						"skill": "persuasion",
+						"dc": 11
+					},
+					"success": "believes",
+					"failure": "doubts"
+				},
+				{
+					"text": "Promise you mean the forest no harm. (The trees you felled count against you.)",
+					"if": "killed_awakened_tree > 0",
+					"check": {
+						"skill": "persuasion",
+						"dc": 16
+					},
+					"success": "believes",
+					"failure": "doubts"
+				},
+				{
+					"text": "Accuse her of the thefts and the attack.",
+					"if": "know_thief or thief_is_fey",
+					"next": "accused"
+				},
+				{
+					"text": "Attack her.",
+					"next": "attack",
+					"approve": {
+						"druid": -3,
+						"ranger": -1
+					}
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"believes": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] The clan is cutting her forest. She asks you to drive them off the island.",
+			"set": {
+				"dryad_trusts": true
+			},
+			"choices": [
+				{
+					"text": "Agree to help her against the clan.",
+					"next": "ally",
+					"approve": {
+						"druid": 2,
+						"paladin": -2,
+						"cleric": -1
+					}
+				},
+				{
+					"text": "Ask her to stop; you'll make the clan stop cutting.",
+					"check": {
+						"skill": "persuasion",
+						"dc": 14
+					},
+					"success": "truce",
+					"failure": "refuses",
+					"approve": {
+						"paladin": 1,
+						"bard": 1
+					}
+				},
+				{
+					"text": "[Not yet]",
+					"next": ""
+				}
+			]
+		},
+		"doubts": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She doesn't believe you.",
+			"next": "hub"
+		},
+		"accused": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She admits it: she lures them away to protect the trees.",
+			"set": {
+				"dryad_confessed": true
+			},
+			"next": "believes"
+		},
+		"ally": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She will speak for you at the summit.",
+			"set": {
+				"dryad_ally": true,
+				"quest_isle": 4,
+				"clan_hostile": true
+			}
+		},
+		"truce": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She agrees to leave the clan be.",
+			"set": {
+				"dryad_truce": true,
+				"quest_isle": 4
+			},
+			"xp": 200
+		},
+		"refuses": {
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] She won't stop while the axes swing.",
+			"next": "believes"
+		},
+		"attack": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weapons out.",
+			"event": {
+				"type": "start_combat",
+				"group": "dryad",
+				"flag": "dryad_hostile"
+			}
+		}
+	}
+}

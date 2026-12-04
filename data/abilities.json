@@ -1075,7 +1075,7 @@
 		"name": "Javelin",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 1.7000000000000002,
+		"range": 9.0,
 		"damage": "1d6+3",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 5,
@@ -1165,7 +1165,7 @@
 		"name": "Javelin",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 1.7000000000000002,
+		"range": 9.0,
 		"damage": "1d6+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
@@ -1219,7 +1219,8 @@
 		"damage": "1d6+2+1d6",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"swings": 2
 	},
 	"ghoul_claw": {
 		"name": "Claw",
@@ -1340,7 +1341,8 @@
 		"_srd": "SRD 5.2.1",
 		"element": "necrotic",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"swings": 2
 	},
 	"ghost_horrific_visage": {
 		"name": "Horrific Visage",
@@ -1389,7 +1391,8 @@
 		"damage": "2d6+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 7,
-		"weapon": true
+		"weapon": true,
+		"swings": 3
 	},
 	"ogre_greatclub": {
 		"name": "Greatclub",
@@ -1405,7 +1408,7 @@
 		"name": "Javelin",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 1.7000000000000002,
+		"range": 9.0,
 		"damage": "2d6+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
@@ -1465,7 +1468,7 @@
 		"name": "Spear",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 1.7000000000000002,
+		"range": 6.0,
 		"damage": "1d6+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
@@ -1475,7 +1478,7 @@
 		"name": "Javelin",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 1.7000000000000002,
+		"range": 9.0,
 		"damage": "3d6+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
@@ -1732,6 +1735,91 @@
 		"damage": "1d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
+		"weapon": true
+	},
+	"awakened_tree_slam": {
+		"name": "Slam",
+		"anim": "slash",
+		"type": "attack",
+		"range": 3.1,
+		"damage": "3d6+4",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"dryad_club": {
+		"name": "Club (Shillelagh)",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "1d8+4",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 6,
+		"weapon": true
+	},
+	"dryad_fey_charm": {
+		"name": "Fey Charm",
+		"anim": "spellcast",
+		"type": "attack",
+		"range": 9.0,
+		"damage": "0",
+		"_srd": "SRD 5.1",
+		"save": {
+			"stat": "wis",
+			"half": false
+		},
+		"dc": 14,
+		"stat": "spell",
+		"apply_status": "charmed",
+		"status_rounds": 10,
+		"status_save": "wis"
+	},
+	"stone_giant_greatclub": {
+		"name": "Greatclub",
+		"anim": "slash",
+		"type": "attack",
+		"range": 4.5,
+		"damage": "3d8+6",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 9,
+		"weapon": true,
+		"swings": 2
+	},
+	"stone_giant_rock": {
+		"name": "Rock",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "4d10+6",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 9,
+		"weapon": true
+	},
+	"treant_slam": {
+		"name": "Slam",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.7000000000000002,
+		"damage": "3d6+6",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 10,
+		"weapon": true,
+		"swings": 2
+	},
+	"treant_rock": {
+		"name": "Rock",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 18.0,
+		"damage": "4d10+6",
+		"_srd": "SRD 5.1",
+		"element": "bludgeoning",
+		"attack_bonus": 10,
 		"weapon": true
 	}
 }

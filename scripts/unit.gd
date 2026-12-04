@@ -77,6 +77,7 @@ var _path_i := 0
 
 var _sprite: Sprite3D
 var _anim: SpriteAnimator
+var _model: PSXProp   # units.json "model": a props.json id drawn instead of a sprite (awakened trees, statues)
 var _shown_look: Dictionary = {}
 # _anim: set when this unit has a sprite sheet (else placeholder art)
 var _ring: MeshInstance3D
@@ -515,6 +516,25 @@ func level_up(choice_id := "", asi_stat := "") -> void:
 	heal(max_hp - old_max)
 
 
+## Level up to `target` without asking: the first option of each choice, ASIs to the best stat
+## under 20 (the class's highest). New games at a higher level, companions joining a stronger party.
+## Party and its AI-run allies (faction "ally": lizardfolk who join you) fight on one side.
+func party_side() -> bool:
+	return faction == "party" or faction == "ally"
+
+
+func catch_up(target: int) -> void:
+	while level < target:
+		var p := next_level_preview()
+		var choice := str(p["choose"][0]["id"]) if not p["choose"].is_empty() else ""
+		var best := ""
+		for st in STATS:
+			if scores[st] < 20 and (best == "" or scores[st] > scores[best]):
+				best = st
+		level_up(choice, best if p["asi"] else "")
+	hp = max_hp
+
+
 ## Feats this unit can take at an ASI level: not already taken, requirements met.
 func available_feats() -> Array:
 	var taken: Array = base.get("feats", []) + choices.filter(func(c): return str(c).begins_with("feat:")).map(func(c): return str(c).substr(5))
@@ -640,8 +660,7 @@ func ability(id: String) -> Dictionary:
 		ab["range"] = float(w.get("range", ab.get("range", 1.6))) if w.get("ranged", false) else float(ab.get("range", 1.6))
 	elif "reach" in props:
 		ab["range"] = 3.0
-	if w.has("element"):
-		ab["element"] = w["element"]
+	ab["element"] = str(w.get("element", w.get("type", "")))   # slashing/piercing/bludgeoning, or a magic element
 	return ab
 
 
@@ -775,6 +794,10 @@ func _process(delta: float) -> void:
 	if _anim:
 		_anim.facing = facing
 		_anim.moving = _path_i < _path.size()
+	elif _model and facing.length() > 0.01:
+		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(facing.x, facing.z), minf(1.0, delta * 8.0))
+		if _path_i < _path.size():   # a lumbering sway while walking
+			_model.rotation.z = sin(Time.get_ticks_msec() / 160.0) * 0.06
 
 
 # --- Health --------------------------------------------------------------------
@@ -863,6 +886,10 @@ func act(anim: String, toward: Vector3) -> void:
 	if _anim:
 		_anim.facing = facing
 		_anim.play_action(anim)
+	elif _model and anim in ["slash", "thrust", "shoot", "spellcast"]:
+		var tw := create_tween()
+		tw.tween_property(_model, "position", facing * 0.5, 0.12)
+		tw.tween_property(_model, "position", Vector3.ZERO, 0.2)
 	match anim:
 		"slash", "thrust": Audio.sfx("swing")
 		"spellcast": Audio.sfx("cast")
@@ -872,10 +899,24 @@ func act(anim: String, toward: Vector3) -> void:
 func hit_flash() -> void:
 	if _anim:
 		_anim.flash()
+	elif _model:
+		var tw := create_tween()
+		tw.tween_property(_model, "rotation:x", 0.15, 0.06)
+		tw.tween_property(_model, "rotation:x", 0.0, 0.15)
 
 
 func _build_visuals(col: Color, sprite_id := "") -> void:
 	var look: Dictionary = base.get("appearance", {})
+	if base.has("model"):   # a 3D prop as the body: looks like scenery until it moves (False Appearance)
+		_model = PSXProp.new()
+		_model.collision = "walk_through"   # the unit itself is what gets clicked and pathed around
+		_model.prop = str(base["model"])
+		_model.scale = Vector3.ONE * float(base.get("scale", 1.0))
+		add_child(_model)
+		_sprite = Sprite3D.new()   # invisible stand-in; downed/modulate code still has a target
+		add_child(_sprite)
+		_build_ring()
+		return
 	if not look.is_empty() or SpriteAnimator.has_sheet(sprite_id):
 		_anim = SpriteAnimator.new()
 		if look.is_empty():

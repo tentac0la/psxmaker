@@ -23,7 +23,14 @@ func _ready() -> void:
 	var sprites := FileAccess.get_file_as_string("res://art/sprites/CREDITS.md") if FileAccess.file_exists("res://art/sprites/CREDITS.md") else ""
 	if FileAccess.file_exists("res://art/sprites/CREDITS_creatures.md"):
 		sprites += "\n" + FileAccess.get_file_as_string("res://art/sprites/CREDITS_creatures.md")
-	r.text = CREDITS_HEAD + SRD_NOTE + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
+	var advs := ""
+	var ad: Dictionary = GameState.load_json("res://data/adventures.json")
+	for k in ad:
+		if not str(k).begins_with("_") and ad[k] is Dictionary and ad[k].has("credit"):
+			advs += "%s: %s\n" % [ad[k].get("name", k), ad[k]["credit"]]
+	if advs != "":
+		advs = "[b]Adventures[/b]\n" + advs + "\n"
+	r.text = CREDITS_HEAD + SRD_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)
 	UIKit.button(col, "Back", func(): visible = false; closed.emit())

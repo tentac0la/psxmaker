@@ -1,0 +1,56 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Arcana DC 10 to know what it does; each character heals once (potion of greater healing).",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The pool under the waterfall glows blue.",
+			"choices": [
+				{
+					"text": "Study the glow.",
+					"if": "not pool_known",
+					"check": {
+						"skill": "arcana",
+						"dc": 10
+					},
+					"success": "known",
+					"failure": "unsure"
+				},
+				{
+					"text": "Bathe in it.",
+					"next": "bathe"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"known": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It heals wounds.",
+			"set": {
+				"pool_known": true
+			},
+			"next": "look"
+		},
+		"unsure": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You can't tell what it does.",
+			"next": "look"
+		},
+		"bathe": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Warmth closes your wounds. (Each character heals 4d4+4, once.)",
+			"event": {
+				"type": "heal_party",
+				"amount": "4d4+4",
+				"once": "isle_pool"
+			}
+		}
+	}
+}

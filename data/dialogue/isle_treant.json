@@ -1,0 +1,69 @@
+{
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Lets you pass if the dryad speaks for you, or if you've killed no trees and not the dryad; otherwise fights (with two animated trees).",
+	"start": "wake",
+	"nodes": {
+		"wake": {
+			"speaker": "Treant",
+			"portrait": "#3f5a2a",
+			"text": "[PLACEHOLDER] One of the trees stands up and bars the altar.",
+			"next": "judge"
+		},
+		"judge": {
+			"if": "dryad_ally",
+			"else": "judge2",
+			"speaker": "Dryad",
+			"text": "[PLACEHOLDER] The dryad appears and speaks for you.",
+			"next": "pass"
+		},
+		"judge2": {
+			"if": "not killed_awakened_tree and not killed_dryad",
+			"else": "unworthy",
+			"speaker": "Treant",
+			"portrait": "#3f5a2a",
+			"text": "[PLACEHOLDER] You have done the island no harm.",
+			"next": "pass"
+		},
+		"pass": {
+			"speaker": "Treant",
+			"portrait": "#3f5a2a",
+			"text": "[PLACEHOLDER] Go to the altar.",
+			"set": {
+				"treant_allows": true,
+				"quest_isle": 5
+			},
+			"choices": [
+				{
+					"text": "Go to the altar.",
+					"next": ""
+				},
+				{
+					"text": "Attack the treant anyway.",
+					"next": "fight",
+					"approve": {
+						"druid": -3,
+						"paladin": -1
+					}
+				}
+			]
+		},
+		"unworthy": {
+			"speaker": "Treant",
+			"portrait": "#3f5a2a",
+			"text": "[PLACEHOLDER] Unworthy. The trees around it wake.",
+			"next": "fight"
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weapons out.",
+			"set": {
+				"quest_isle": 5
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "treant",
+				"flag": "treant_hostile"
+			}
+		}
+	}
+}

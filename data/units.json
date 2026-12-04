@@ -1,5 +1,5 @@
 {
-	"_doc": "Party units: class + level + stats (scores); HP, proficiencies and abilities come from data/classes.json; ac is the unarmored base (10) + DEX mod + gear. Other units: stats, level (sets proficiency), hp, ac (base, + DEX mod), abilities, xp (awarded on defeat). skills: extra proficiencies. equipment: starting gear. loot: dropped on death (\"gold\" = money). items: consumables it carries and can use. Monsters (from the SRD, CC-BY-4.0): passives (always-on statuses), immune / vulnerable (damage types; 'physical' = weapon damage), spell_uses (spell -> uses per day, 0 = at will), scale (sprite height x), role (suggested AI role), srd (source and stat-block notes).",
+	"_doc": "Party units: class + level + stats (scores); HP, proficiencies and abilities come from data/classes.json; ac is the unarmored base (10) + DEX mod + gear. Other units: stats, level (sets proficiency), hp, ac (base, + DEX mod), abilities, xp (awarded on defeat). skills: extra proficiencies. equipment: starting gear. loot: dropped on death (\"gold\" = money). items: consumables it carries and can use. Monsters (from the SRD, CC-BY-4.0): passives (always-on statuses), immune / vulnerable (damage types; 'physical' = weapon damage), spell_uses (spell -> uses per day, 0 = at will), scale (sprite height x), role (suggested AI role), srd (source and stat-block notes). ambush_dc: when this unit spots the party, members whose passive Perception (10 + Perception) is below it start the fight Surprised (lose turn 1).",
 	"fighter": {
 		"name": "Fighter",
 		"ac": 10,
@@ -593,9 +593,6 @@
 		"immune": [
 			"poison"
 		],
-		"passives": [
-			"multiattack_2"
-		],
 		"srd": "SRD 5.2.1 (Ghoul), CR 1"
 	},
 	"ghast": {
@@ -766,9 +763,6 @@
 			"necrotic",
 			"poison"
 		],
-		"passives": [
-			"multiattack_2"
-		],
 		"srd": "SRD 5.2.1 (Ghost), CR 4; not simulated: Ethereal Sight, Incorporeal Movement, Possession"
 	},
 	"minotaur": {
@@ -819,8 +813,7 @@
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
-			"regen_10",
-			"multiattack_3"
+			"regen_10"
 		],
 		"srd": "SRD 5.2.1 (Troll), CR 5; not simulated: Loathsome Limbs"
 	},
@@ -1746,5 +1739,210 @@
 			"scale": 1.0
 		},
 		"species": "wolfkin"
+	},
+	"awakened_tree": {
+		"name": "Awakened Tree",
+		"hp": 59,
+		"ac": 15,
+		"speed": 6.0,
+		"stats": {
+			"str": 19,
+			"dex": 6,
+			"con": 15,
+			"int": 10,
+			"wis": 10,
+			"cha": 7
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"awakened_tree_slam"
+		],
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"bludgeoning",
+			"piercing"
+		],
+		"vulnerable": [
+			"fire"
+		],
+		"srd": "SRD 5.1 (Awakened Tree), CR 2; False Appearance = drawn as a tree (model)",
+		"model": "nature_tree_default",
+		"ambush_dc": 15
+	},
+	"dryad": {
+		"name": "Dryad",
+		"hp": 22,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 10,
+			"dex": 12,
+			"con": 11,
+			"int": 14,
+			"wis": 15,
+			"cha": 18
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"dryad_club",
+			"dryad_fey_charm",
+			"entangle"
+		],
+		"scale": 1.0,
+		"role": "cautious",
+		"sight": 7,
+		"passives": [
+			"magic_resistance",
+			"barkskin"
+		],
+		"srd": "SRD 5.1 (Dryad), CR 1; not simulated: Innate Spellcasting, Speak with Beasts and Plants, Tree Stride",
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#b8d0a0",
+				"hair": "#2a7a5a",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		},
+		"spell_uses": {
+			"entangle": 3
+		}
+	},
+	"stone_giant": {
+		"name": "Stone Giant",
+		"hp": 126,
+		"ac": 15,
+		"speed": 12.0,
+		"stats": {
+			"str": 23,
+			"dex": 15,
+			"con": 20,
+			"int": 10,
+			"wis": 12,
+			"cha": 9
+		},
+		"level": 7,
+		"xp": 2900,
+		"abilities": [
+			"stone_giant_greatclub",
+			"stone_giant_rock"
+		],
+		"sprite": "m_stone_giant",
+		"scale": 1.9,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Stone Giant), CR 7; not simulated: Stone Camouflage",
+		"ai": {},
+		"ambush_dc": 15
+	},
+	"treant": {
+		"name": "Treant",
+		"hp": 138,
+		"ac": 17,
+		"speed": 9.0,
+		"stats": {
+			"str": 23,
+			"dex": 8,
+			"con": 21,
+			"int": 12,
+			"wis": 16,
+			"cha": 12
+		},
+		"level": 9,
+		"xp": 5000,
+		"abilities": [
+			"treant_slam",
+			"treant_rock"
+		],
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"bludgeoning",
+			"piercing"
+		],
+		"vulnerable": [
+			"fire"
+		],
+		"srd": "SRD 5.1 (Treant), CR 9; not simulated: Siege Monster, Animate Trees (place extra awakened trees with a when-condition instead)",
+		"model": "nature_tree_oak"
+	},
+	"lizardfolk_chief": {
+		"name": "Lizardfolk Chief",
+		"hp": 30,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 7,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"lizardfolk_bite",
+			"lizardfolk_heavy_club",
+			"lizardfolk_javelin",
+			"lizardfolk_spiked_shield"
+		],
+		"sprite": "m_lizardfolk",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Lizardfolk), CR 0.5; not simulated: Hold Breath"
+	},
+	"lizardfolk_wounded": {
+		"name": "Wounded Lizardfolk",
+		"hp": 22,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 7,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"lizardfolk_bite",
+			"lizardfolk_heavy_club",
+			"lizardfolk_javelin",
+			"lizardfolk_spiked_shield"
+		],
+		"sprite": "m_lizardfolk",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Lizardfolk), CR 0.5; not simulated: Hold Breath"
 	}
 }
