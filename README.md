@@ -184,6 +184,30 @@ skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = m
 PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
 Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
 
+### Fate (`fate`, Fate Core System SRD, CC BY 3.0) with genre packs; first pack: Majestic (superheroes)
+A generic Fate engine (`scripts/rulesets/fate/ruleset.gd`, `RulesetFate`); genres are **packs** in
+`data/rulesets/fate/packs/<pack>/` (`pack.json`: approaches, approach array, stunts, archetypes, consequence sizes; plus the
+pack's units/abilities/items/statuses). An adventure names its pack: `"ruleset": "fate", "pack": "majestic"`.
+- **Rolls:** 4dF + approach rating (+ stunt) against a ladder difficulty (dialogue `"dc": 2` = Fair, 3 = Good...). Shifts >= 0
+  succeeds, 3+ is style, a tie is success at a cost (the choice's `"partial"` node). Dialogue checks open a roll screen:
+  invoke an aspect for +2 or a reroll (1 fate point each). Elsewhere fate points are spent automatically, only to turn a miss into a hit.
+- **Four actions:** Overcome (dialogue/interactable checks), Create an Advantage (a check's `advantage_if` = +2), Attack and Defend
+  (every attack is an opposed roll against the defender's better of the pack's `defend_with` approaches; harm = shifts + the
+  ability's `harm`, +1 on style).
+- **Aspects, compels, fate points:** heroes carry aspects (high concept, trouble, powers...); a dialogue event
+  `{"type": "ruleset", "do": "compel", "aspect": 1}` gives a fate point; a long rest refreshes them. **Stunts:** `+2` to an
+  ability naming `"stunt": id`, or (`"checks": true`) to checks of its approaches.
+- **Stress and consequences:** stress is the unit's hp; at zero a mild / moderate / severe consequence absorbs 2 / 4 / 6 first; with none
+  left the unit is taken out. Rest clears stress, steps consequences down, each one recovered is a growth point. **Milestones:**
+  the party menu's level-up button spends growth (growth = recovered consequences + one per the pack's `growth_xp` of party XP) to raise an
+  approach or learn a stunt. State is `Unit.rs` (`fp`, `cons`, `growth`, `spent`, `up`, `stunts`).
+- Units carry a `"fate"` block (hero: approaches, aspects, stunts; threat: `rating`). Creator: its own scene
+  (`ui_path("creator")`): archetype, approach array, three aspects. Pack format: `docs/ruleset_layer.md` ("Fate").
+- Majestic adventure `majestic` (street, warehouse, lab, rooftop; `tools/build_msr_rooms.tscn` writes only `rooms/msr_*.tscn`;
+  pack content ids start `msr_`). Test: `-- --adventure majestic --majestic-test` ("[majestic] RESULT").
+- **Attribution:** `data/rulesets/fate/LICENSE.md`. The Majestic Superheroic Roleplaying SRD itself was not available, so its
+  attribution is still pending and no text from it is used.
+
 **Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
 list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
 
