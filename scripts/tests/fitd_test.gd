@@ -87,7 +87,15 @@ func run(m) -> void:
 	say("haven: paid=%s briefed=%s position=%s dawn=%s coin=%s" % [GameState.get_flag("fitd_paid"), GameState.get_flag("fitd_briefed"),
 		GameState.flags.get("fitd_position", "-"), GameState.flags.get("clock_dawn", 0), GameState.flags.get("fitd_coin", 0)])
 	await go("fitd_streets", "from_haven")
-	await use_talk("Gate", ["Slip"])
+	await _wait(1.0)
+	if Dialogue.active:   # the watch confronted the crew on sight
+		await talk_through(["Slip"])
+	else:
+		await use_talk("Gate", ["Slip"])
+	await _wait(3.0)
+	if GameState.get_flag("fitd_gate_open"):   # through unseen: nobody left to engage
+		var watch: int = main.room.get_units().filter(func(u): return is_instance_valid(u) and not u.is_queued_for_deletion() and u.alive and u.group_tag == "checkpoint").size()
+		_check("unseen leaves nobody to fight", watch == 0 and main.mode != main.Mode.COMBAT)
 	say("streets: gate_open=%s alarm=%s" % [GameState.get_flag("fitd_gate_open"), GameState.flags.get("clock_alarm", 0)])
 	await fight("streets")
 	await go("fitd_chapel", "from_streets")

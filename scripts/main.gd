@@ -568,7 +568,10 @@ func _check_sight() -> void:
 		if e.faction == "neutral" and e.alive and e.dialogue_id != "" and e.base.has("confront"):
 			# a threat that talks first (units.json "confront": condition, e.g. "!drones_passed"): on sight it
 			# opens its dialogue (sneak past / fight) instead of standing around like an NPC
-			if Rules.eval(str(e.base["confront"])) and not Dialogue.active and _sees_party(e):
+			if not e.has_meta("confronted") and Rules.eval(str(e.base["confront"])) and not Dialogue.active and _sees_party(e):
+				for g in room.get_units():   # once per visit: backing off doesn't loop the same scene
+					if g == e or (e.group_tag != "" and g.group_tag == e.group_tag):
+						g.set_meta("confronted", true)
 				hud.post("%s spotted you!" % e.display_name)
 				Audio.sfx("spotted")
 				set_sneaking(false)

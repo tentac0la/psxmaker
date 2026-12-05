@@ -71,9 +71,12 @@ func _fitd_streets() -> void:
 	_fexit("ToHaven", "fitd_haven", "from_streets", Vector3(0, 0, 8.7))
 	_fexit("ToChapel", "fitd_chapel", "from_streets", Vector3(0, 0, -8.7))
 	_talk("Gate", "sign", "fitd_gate", "nature_sign", Vector3(-2.5, 0, 3.5))
-	_unit("Hunters1", "fitd_hunter", Vector3(2.5, 0, -1.5), "enemy", "aggressive")
-	_unit("Hunters2", "fitd_hunter", Vector3(-3, 0, -3.5), "enemy", "aggressive")
-	_unit("Hound", "fitd_hound", Vector3(0, 0, -5), "enemy", "aggressive")
+	# the checkpoint: they stop you on sight (units.json "confront") and you Prowl/Sway past (they're gone for good)
+	# or it comes to blows; slipping by unseen leaves nobody to fight
+	for w in [["Hunters1", "fitd_hunter", Vector3(2.5, 0, -1.5)], ["Hunters2", "fitd_hunter", Vector3(-3, 0, -3.5)], ["Hound", "fitd_hound", Vector3(0, 0, -5)]]:
+		var u := _unit(str(w[0]), str(w[1]), w[2], "neutral", "aggressive")
+		u.group = "checkpoint"
+		u.dialogue = "fitd_gate"
 
 
 ## Chapel: the sexton's notes (the vault key) and its guards.

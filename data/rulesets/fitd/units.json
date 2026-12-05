@@ -229,7 +229,8 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER]",
-		"stats": {}
+		"stats": {},
+		"confront": "!fitd_gate_open"
 	},
 	"fitd_hunter": {
 		"name": "Witch-hunter Gang",
@@ -250,7 +251,8 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER] A gang: their scale reduces your effect.",
-		"stats": {}
+		"stats": {},
+		"confront": "!fitd_gate_open"
 	},
 	"fitd_crossbow": {
 		"name": "Witch-hunter Marksman",
