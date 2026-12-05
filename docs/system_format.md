@@ -19,7 +19,10 @@ adventure's `"system"`, else the first system folder in alphabetical order.
 The format is meant to be filled in by a form: every field has one type, enums are closed lists of words,
 lists of records are arrays of flat objects, and the only expression language is dice notation
 (`NdX`, `NdX+M`, `NdF`). Unknown keys are ignored; keys starting with `_` are comments.
-`"format": 1` is required (the version of this document).
+`"format": 2` is required (the version of this document). Format 1 files (classes and backgrounds keyed by id)
+still load; format 2 makes them lists of records with an `"id"`, which suits forms. Edit a system in the editor:
+**Story > Systems** (meta, stats/skills/tags, resolution, bands with live odds, difficulty, resources, harm, combat,
+advancement, classes/backgrounds, trackers, a dice tester, and the validator's problems).
 
 Shipped examples: `data/systems/24xx_data/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
 `data/systems/fu_classic/` (FU Classic, dice and bands only).
@@ -148,8 +151,10 @@ How a dialogue's `"dc"` number enters the model.
 `xp` levels use the shared XP; what a level grants is recorded in `Unit.rs["unspent"]` (no level-up screen yet).
 
 ## classes, backgrounds
-`classes`: `{id: {"name", "desc", <hp_field>, "skills", "equipment", "levels": {"1": {"abilities"}}, "picks", "preset"}}`
-(the shape of classes.json / 24XX careers). `backgrounds`: `{id: {"name", "desc", "skill"}}`.
+`classes`: `[{"id", "name", "desc", <hp_field>, "skills", "equipment", "levels": {"1": {"abilities"}}, "picks", "preset"}]`
+(the shape of classes.json / 24XX careers, plus `id`). `backgrounds`: `[{"id", "name", "desc", "skill"}]`. Ids are unique.
+Format 1 wrote both as objects keyed by id (`{id: {...}}`); the ruleset turns either form into the keyed one on load.
+Custom stats live in `Unit.rs["stats"]`, not in the engine's six scores.
 Each class should have a sample unit with the same id (test runs and companions).
 
 ## creator (stub; step 3 designs it)

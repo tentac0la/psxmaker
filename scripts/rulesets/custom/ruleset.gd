@@ -47,9 +47,34 @@ static func system_ids() -> PackedStringArray:
 
 func load_system(sid: String) -> Dictionary:
 	if not _cache.has(sid):
-		_cache[sid] = GameData.table("systems/%s/system" % sid)
+		_cache[sid] = normalized(GameData.table("systems/%s/system" % sid))
 		_mc.clear()
 	return _cache[sid]
+
+
+## Format 2 lists classes and backgrounds as records with an "id"; format 1 keyed them by id. Everything
+## here reads the keyed form, so a loaded file is turned into it (a copy: the raw dict is left alone).
+const KEYED_LISTS := ["classes", "backgrounds"]
+
+static func normalized(raw: Dictionary) -> Dictionary:
+	var s := raw.duplicate(true)
+	for key in KEYED_LISTS:
+		var v = s.get(key, {})
+		if v is Array:
+			var d := {}
+			for rec in v:
+				if rec is Dictionary and str(rec.get("id", "")) != "":
+					var r: Dictionary = rec.duplicate(true)
+					r.erase("id")
+					d[str(rec["id"])] = r
+			s[key] = d
+	return s
+
+
+## Editor (Story > Systems): use an unsaved system dict (raw, format 1 or 2) as system `sid`.
+func set_system_data(sid: String, raw: Dictionary) -> void:
+	_cache[sid] = normalized(raw)
+	_mc.clear()
 
 
 ## Tests' system_override, --system <id>, the adventure's "system", else the first system.
@@ -958,13 +983,36 @@ func validate(p: Array) -> void:
 
 
 func validate_system(sid: String, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, un: Dictionary) -> void:
-	var s := load_system(sid)
+	validate_data(sid, GameData.table("systems/%s/system" % sid), p, ab, it, st, un)
+
+
+## Checks one system dict (as written in the file). The editor calls it on unsaved data; messages are
+## "data/systems/<sid>/system.json: <field path> ...".
+func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, un: Dictionary) -> void:
 	var w := "data/systems/%s/system.json" % sid
-	if s.is_empty():
+	if raw.is_empty():
 		p.append("%s: empty or not valid JSON" % w)
 		return
-	if int(s.get("format", 0)) != 1:
-		p.append("%s: format must be 1" % w)
+	var fmt := int(raw.get("format", 0))
+	if not fmt in [1, 2]:
+		p.append("%s: format must be 1 or 2" % w)
+	for key in KEYED_LISTS:
+		var v = raw.get(key, [] if fmt == 2 else {})
+		if fmt == 2 and not v is Array:
+			p.append("%s: %s must be a list of records with an id (format 2)" % [w, key])
+		elif fmt == 1 and not v is Dictionary:
+			p.append("%s: %s must be an object keyed by id (format 1)" % [w, key])
+		if v is Array:
+			var seen_ids := {}
+			for i in v.size():
+				var rid := str(v[i].get("id", "")) if v[i] is Dictionary else ""
+				if rid == "":
+					p.append("%s: %s[%d].id is required" % [w, key, i])
+				elif seen_ids.has(rid):
+					p.append("%s: %s[%d].id '%s' is used twice" % [w, key, i, rid])
+				seen_ids[rid] = true
+	set_system_data(sid, raw)
+	var s := load_system(sid)
 	var meta = s.get("meta", {})
 	for k in ["name", "version", "author", "licence", "credit", "source_url"]:
 		if not meta is Dictionary or str(meta.get(k, "")) == "":
