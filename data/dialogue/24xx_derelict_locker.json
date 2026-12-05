@@ -1,0 +1,69 @@
+{
+	"_doc": "Derelict: the armory locker (Fix, hard, risk 1). Full: a vest. Partial: a vest and the ship's alarm +1.",
+	"ruleset": "24xx",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A locker with a stubborn lock.",
+			"if": "!locker_open",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Jury-rig the lock.",
+					"check": {
+						"skill": "fix",
+						"dc": 14,
+						"who": "best",
+						"risk": 1
+					},
+					"success": "full",
+					"partial": "mixed",
+					"failure": "miss"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"full": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: click. A padded vest.",
+			"set": {
+				"locker_open": true
+			},
+			"give": {
+				"24xx_vest": 1
+			}
+		},
+		"mixed": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: it opens, loudly. A padded vest.",
+			"set": {
+				"locker_open": true
+			},
+			"give": {
+				"24xx_vest": 1
+			},
+			"event": {
+				"type": "ruleset",
+				"clock": "alarm",
+				"add": 1
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Failure: a spark bites. Still locked."
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Empty."
+		}
+	}
+}

@@ -1,0 +1,66 @@
+{
+	"_doc": "Derelict: crawlers in the engine room (Sneak, hard, or fight).",
+	"ruleset": "24xx",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Rust crawlers pick over the pipes.",
+			"if": "!crawlers_passed",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Slip past quietly.",
+					"check": {
+						"skill": "sneak",
+						"dc": 14,
+						"who": "best"
+					},
+					"success": "past",
+					"partial": "past_cost",
+					"failure": "fight",
+					"set": {
+						"crawlers_passed": true
+					}
+				},
+				{
+					"text": "Attack.",
+					"next": "fight"
+				}
+			]
+		},
+		"past": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: you pass unseen."
+		},
+		"past_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: you pass, but something rattles loose and the ship hears.",
+			"event": {
+				"type": "ruleset",
+				"clock": "alarm",
+				"add": 1
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] They notice you!",
+			"set": {
+				"crawlers_passed": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "crawlers"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Quiet now."
+		}
+	}
+}

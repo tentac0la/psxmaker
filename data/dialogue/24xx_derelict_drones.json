@@ -1,0 +1,66 @@
+{
+	"_doc": "Derelict: drones in the hold (Sneak or fight).",
+	"ruleset": "24xx",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Scrap drones drift between the crates.",
+			"if": "!drones_passed",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Slip past quietly.",
+					"check": {
+						"skill": "sneak",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "past",
+					"partial": "past_cost",
+					"failure": "fight",
+					"set": {
+						"drones_passed": true
+					}
+				},
+				{
+					"text": "Attack.",
+					"next": "fight"
+				}
+			]
+		},
+		"past": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: you pass unseen."
+		},
+		"past_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: you pass, but something rattles loose and the ship hears.",
+			"event": {
+				"type": "ruleset",
+				"clock": "alarm",
+				"add": 1
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] They notice you!",
+			"set": {
+				"drones_passed": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "drones"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Quiet now."
+		}
+	}
+}

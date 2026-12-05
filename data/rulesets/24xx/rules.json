@@ -1,0 +1,46 @@
+{
+	"_doc": "Core 24XX numbers shared by every pack. One d6 at steps 0; each step up rolls another d6 and keeps the highest, each step down keeps the lowest (capped at max_steps). Kept die: < band_partial fail, < band_full partial (dialogue 'partial'), else full success. Edge = rerolls (refilled by a long rest). skills: the generic skill list; a pack may rename or add skills.",
+	"band_partial": 3,
+	"band_full": 5,
+	"max_steps": 2,
+	"injury_steps": -1,
+	"edge_start": 1,
+	"edge_max": 3,
+	"level_cap": 1,
+	"_level_cap": "Advancement is stubbed: one tier, no level-up screen yet.",
+	"default_pack": "derelict",
+	"skills": {
+		"scrap": {
+			"name": "Scrap",
+			"text": "Fight up close."
+		},
+		"shoot": {
+			"name": "Shoot",
+			"text": "Fight at range."
+		},
+		"sneak": {
+			"name": "Sneak",
+			"text": "Move unseen, slip past, take what is not offered."
+		},
+		"talk": {
+			"name": "Talk",
+			"text": "Persuade, bluff, calm, bargain."
+		},
+		"know": {
+			"name": "Know",
+			"text": "Recall, study, work out how a thing fits together."
+		},
+		"fix": {
+			"name": "Fix",
+			"text": "Build, repair, jury-rig, pick a lock."
+		},
+		"endure": {
+			"name": "Endure",
+			"text": "Take a hit, a long night, a bad smell."
+		},
+		"notice": {
+			"name": "Notice",
+			"text": "Spot, search, sense that something is wrong."
+		}
+	}
+}
