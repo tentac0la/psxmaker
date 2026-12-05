@@ -102,6 +102,7 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
+		await _adventure_intro()
 	var cut_at := OS.get_cmdline_user_args().find("--cutscene")   # Cutscene editor's Test button
 	if cut_at >= 0 and cut_at + 1 < OS.get_cmdline_user_args().size():
 		await cutscenes.play(OS.get_cmdline_user_args()[cut_at + 1])
@@ -170,6 +171,9 @@ func _ready() -> void:
 			var sbd := SpellbookDialog.new()
 			add_child(sbd)
 			sbd.open(party.filter(func(pu): return pu.unit_id == "wizard")[0])
+		elif "intro" in args:   # -- --adventure <id> --shot intro: the adventure's opening card
+			var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+			chapter_card(str(ad.get("name", "")), str(ad.get("desc", "")), 30.0)
 		elif "partymenu" in args:
 			party_menu.open_menu(self)
 		elif "rotate" in args:
@@ -965,6 +969,15 @@ func _choose_chapter(options: Array) -> int:
 	return picked
 
 
+## A new adventure (not a campaign chapter, which has its own intro) opens on its name and set-up (adventures.json "desc").
+func _adventure_intro() -> void:
+	if GameState.adventure == "" or GameState.campaign != "" or smoke_test:
+		return
+	var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+	if str(ad.get("desc", "")) != "":
+		await chapter_card(str(ad.get("name", GameState.adventure)), str(ad["desc"]), 6.0)
+
+
 ## Full-screen title card over black: a chapter heading and/or a line ("Three days later...").
 func chapter_card(title: String, text: String, seconds := 2.5) -> void:
 	last_card = title
@@ -991,6 +1004,8 @@ func chapter_card(title: String, text: String, seconds := 2.5) -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_font_size_override("font_size", pair[1])
 		l.add_theme_color_override("font_color", pair[2])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long set-up text wraps instead of running off screen
+		l.custom_minimum_size.x = minf(560.0, get_viewport().get_visible_rect().size.x - 40.0)
 		box.add_child(l)
 	var tw := create_tween()
 	tw.tween_property(bg, "modulate:a", 1.0, 0.4)

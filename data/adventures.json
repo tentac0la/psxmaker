@@ -2,7 +2,7 @@
 	"_doc": "Extra starting points (title screen: 'New: <name>'), edited in Story > Adventures. Each entry's fields override start.json (room, spawn, flags, gold, inventory, companions, roster) and can add level (the party starts at that level). rooms: played with this adventure's party when you press F6 on them. credit: shown on the Credits screen. Run one directly: godot --path . -- --adventure <id>.",
 	"island": {
 		"name": "Island of Trials",
-		"desc": "Adapted from 'Island of Trials' by Kreig Durham (one-shot, level 5).",
+		"desc": "Level 5 one-shot, adapted from Kreig Durham's 'Island of Trials'. Stranded on a strange island, your party meets a lizardfolk clan and a jealous dryad who both want something from you; find out who is lying, deal with the thief, and climb to the summit to earn your way off.",
 		"room": "isle_beach",
 		"spawn": "start",
 		"level": 5,
@@ -34,7 +34,7 @@
 	},
 	"brp_horror": {
 		"name": "Hollow Chapel (BRP)",
-		"desc": "[PLACEHOLDER] A short horror one-shot under Basic Roleplaying: churchyard, crypt, altar.",
+		"desc": "Something has gone wrong at Hollow Chapel: the dead walk in the churchyard and the crypt below is open. Your small band of locals goes in to find the cause and cleanse the altar before the horror spreads, if your nerves hold.",
 		"ruleset": "brp",
 		"room": "brp_churchyard",
 		"spawn": "start",
@@ -68,7 +68,7 @@
 	},
 	"pbta_hunters": {
 		"name": "The Thing in the Crypt (PbtA hunters)",
-		"desc": "[PLACEHOLDER] Find clues, learn the weakness, end the monster.",
+		"desc": "A monster is killing people in a small town, and your crew of hunters has come to stop it. Dig up clues around town, the graveyard and the chapel to learn its weakness, then go down into the crypt and end it.",
 		"ruleset": "pbta",
 		"pack": "hunters",
 		"room": "pbta_hunt_town",
@@ -104,7 +104,7 @@
 	},
 	"pbta_capes": {
 		"name": "Teen capes demo (PbtA)",
-		"desc": "[PLACEHOLDER] One-room demo of the capes pack.",
+		"desc": "A short taste of teen superhero life: your team of young capes faces trouble on one street. Talk, fight and push your luck to see how the capes rules play.",
 		"ruleset": "pbta",
 		"pack": "capes",
 		"room": "pbta_capes_demo",
@@ -134,7 +134,7 @@
 	},
 	"pbta_neon": {
 		"name": "Neon jobs demo (PbtA)",
-		"desc": "[PLACEHOLDER] One-room demo of the neon pack.",
+		"desc": "A one-room job in a neon-lit city: your crew of runners has to get in, deal with the opposition and get paid. A quick demo of the neon jobs rules.",
 		"ruleset": "pbta",
 		"pack": "neon",
 		"room": "pbta_neon_demo",
@@ -164,7 +164,7 @@
 	},
 	"pbta_ashlands": {
 		"name": "Ashlands demo (PbtA)",
-		"desc": "[PLACEHOLDER] One-room demo of the ashlands pack.",
+		"desc": "Out in the burned wastes, your band of scavengers stumbles on raiders guarding something worth having. A quick demo of the ashlands rules: scrape by, patch up, keep moving.",
 		"ruleset": "pbta",
 		"pack": "ashlands",
 		"room": "pbta_ashlands_demo",
@@ -194,7 +194,7 @@
 	},
 	"pbta_hearth": {
 		"name": "Hearthside demo (PbtA)",
-		"desc": "[PLACEHOLDER] One-room demo of the hearth pack.",
+		"desc": "Trouble has come to a cosy village: a fox and a bad-tempered goose are causing chaos. Your neighbours band together to set things right in this one-room demo of the hearth rules.",
 		"ruleset": "pbta",
 		"pack": "hearth",
 		"room": "pbta_hearth_demo",
@@ -224,7 +224,7 @@
 	},
 	"shoes_demo": {
 		"name": "Do Anything demo",
-		"desc": "[PLACEHOLDER] One-room demo of the skills-from-play ruleset.",
+		"desc": "A tiny sandbox for the do-anything rules: try whatever you like, and every failure teaches you a new skill. Talk your way in, get the stuck door open and reach the end.",
 		"ruleset": "shoes",
 		"room": "shoes_demo",
 		"spawn": "start",
@@ -247,7 +247,7 @@
 	},
 	"mouse_heist": {
 		"name": "The Cheese Caper (mouse heist)",
-		"desc": "[PLACEHOLDER] A mouse crew plans to steal the prize cheese from the village spring festival. Failed tries teach new, silly skills.",
+		"desc": "A crew of mice plans to steal the prize cheese from the village spring festival. Make a plan in the burrow, slip through the pantry and the fair, and get away with it; every failed attempt teaches a new, silly skill.",
 		"ruleset": "shoes",
 		"room": "shoes_heist_burrow",
 		"spawn": "start",
@@ -275,7 +275,7 @@
 	},
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",
-		"desc": "[PLACEHOLDER] Swear a vow, cross the trail and the ford, win the relic.",
+		"desc": "Raiders have taken an old relic from your village and fled to a barrow in the hills. Swear an iron vow to the elder, cross the wild trail and the river ford, and win the relic back by word or by blade.",
 		"ruleset": "ironsworn",
 		"room": "ironsworn_hollow",
 		"spawn": "start",
@@ -306,7 +306,7 @@
 	},
 	"fitd_vampires": {
 		"name": "The Relic Under the Chapel (Forged in the Dark)",
-		"desc": "[PLACEHOLDER] A vampire crew has one night to steal a relic from a sun-chapel's vault: streets, chapel, vault.",
+		"desc": "Your vampire crew has one night to steal a holy relic from the vault under a sun-chapel. Plan in the haven, get through the watched streets and the chapel, and be gone with the relic before dawn.",
 		"ruleset": "fitd",
 		"room": "fitd_haven",
 		"spawn": "start",
@@ -340,7 +340,7 @@
 	},
 	"majestic": {
 		"name": "Majestic: Night Shift",
-		"desc": "[PLACEHOLDER] Superhero one-shot: the Majestic pack of the Fate ruleset.",
+		"desc": "Night shift for a team of new superheroes: a crime spree on the street leads to a warehouse, a rooftop and a secret lab. Find out who is behind it and stop them before the city wakes up.",
 		"ruleset": "fate",
 		"room": "msr_street",
 		"spawn": "start",
@@ -370,7 +370,7 @@
 	},
 	"lancer": {
 		"name": "Relay Station (Lancer)",
-		"desc": "[PLACEHOLDER] A short mech skirmish under the Lancer ruleset: dock, yard, relay, core.",
+		"desc": "Your mech lance is sent to retake a relay station overrun by hostile drones and war machines. Fight through the dock and the yard, secure the relay and shut down the core.",
 		"ruleset": "lancer",
 		"room": "ln_dock",
 		"spawn": "start",
@@ -403,7 +403,7 @@
 	},
 	"24xx_derelict": {
 		"name": "Dead Air (24XX derelict)",
-		"desc": "[PLACEHOLDER] A salvage crew boards a dead hauler: dock, hold, engine room, bridge.",
+		"desc": "Your salvage crew docks with a dead cargo hauler that went silent weeks ago. Search the hold and engine room, get the power back on and reach the bridge to send the beacon, while whatever is still aboard tries to stop you.",
 		"ruleset": "24xx",
 		"pack": "derelict",
 		"room": "24xx_derelict_dock",
@@ -437,7 +437,7 @@
 	},
 	"24xx_derelict_data": {
 		"name": "Dead Air (24XX as data)",
-		"desc": "[PLACEHOLDER] The 24XX derelict adventure, run by the data-driven custom ruleset (data/systems/24xx_data).",
+		"desc": "The same Dead Air salvage job, run by the data-driven custom ruleset: board the silent hauler, restore power and send the beacon from the bridge.",
 		"ruleset": "custom",
 		"room": "24xx_derelict_dock",
 		"spawn": "start",
