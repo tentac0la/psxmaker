@@ -26,6 +26,8 @@ func run(m) -> void:
 	say("creator: %s stats %s, points left %s, skills %s" % [def.get("profession"), def.get("stats"), left, def.get("skills")])
 	cr.queue_free()
 	GameState.set_player(def)
+	Portraits.clear_cache()
+	say("player portrait: %s" % ("PASS" if Portraits.resolve("player")["texture"] != null and Portraits.resolve("player", "", true)["texture"] != null else "FAIL"))
 	main._create_party()
 	await main.load_room(GameState.current_room, GameState.start_spawn)
 	await _wait(0.5)
