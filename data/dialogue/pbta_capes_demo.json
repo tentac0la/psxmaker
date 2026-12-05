@@ -1,0 +1,84 @@
+{
+	"_doc": "Demo for the capes pack: two checks (with a partial branch), then the ending.",
+	"ruleset": "pbta",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Someone needs help.",
+			"choices": [
+				{
+					"text": "First move.",
+					"check": {
+						"skill": "reach_out",
+						"dc": 7
+					},
+					"success": "a_ok",
+					"partial": "a_part",
+					"failure": "a_miss"
+				}
+			]
+		},
+		"a_ok": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It works.",
+			"add": {
+				"demo_score": 2
+			},
+			"next": "second",
+			"approve": {
+				"pbta_capes_blur": 2
+			}
+		},
+		"a_part": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partly.",
+			"add": {
+				"demo_score": 1
+			},
+			"next": "second",
+			"approve": {
+				"pbta_capes_blur": 1
+			}
+		},
+		"a_miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It doesn't.",
+			"next": "second"
+		},
+		"second": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] One more thing.",
+			"choices": [
+				{
+					"text": "Second move.",
+					"check": {
+						"skill": "call_out",
+						"dc": 7
+					},
+					"success": "end",
+					"partial": "end",
+					"failure": "end"
+				}
+			]
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The end.",
+			"set": {
+				"demo_capes_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER] The End",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}

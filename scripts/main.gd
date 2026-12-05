@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -105,6 +105,12 @@ func _ready() -> void:
 	if "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
+	elif "--hunt-test" in OS.get_cmdline_user_args():   # -- --adventure pbta_hunters --hunt-test
+		_pbta_test = PbtaHuntTest.new()
+		_pbta_test.run(self)
+	elif "--pbta-pack-smoke" in OS.get_cmdline_user_args():   # -- --adventure pbta_hearth --pbta-pack-smoke
+		_pbta_test = PbtaPackSmoke.new()
+		_pbta_test.run(self)
 	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
 		_brp_adv_test = BrpAdventureTest.new()
 		_brp_adv_test.run(self)
@@ -262,6 +268,7 @@ func _build_viewport() -> void:
 
 var _party_ruleset := ""
 var _brp_test: BrpTest
+var _pbta_test: RefCounted
 var _brp_adv_test: BrpAdventureTest   # the ruleset the party units were built under
 
 

@@ -53,7 +53,12 @@ func load_pack(pid: String) -> Dictionary:
 
 
 ## The pack in play: --pbta-pack <id>, else the adventure's "pack", else rules.json default_pack.
+var pack_override := ""   # tests: force a pack
+
+
 func pack_id() -> String:
+	if pack_override != "":
+		return pack_override
 	var args := OS.get_cmdline_user_args()
 	var at := args.find("--pbta-pack")
 	if at >= 0 and at + 1 < args.size():

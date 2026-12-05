@@ -1,0 +1,18 @@
+{
+	"_doc": "Any hunter companion: a line and a relationship move (approval).",
+	"ruleset": "pbta",
+	"start": "hi",
+	"nodes": {
+		"hi": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A hunter.",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		}
+	}
+}
