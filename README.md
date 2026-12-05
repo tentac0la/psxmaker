@@ -158,6 +158,17 @@ bridge; `tools/build_24xx_rooms.tscn` writes only `rooms/24xx_derelict_*.tscn`).
 ("[24xx] RESULT ... done=true"). Pack format: `docs/ruleset_layer.md`. 24XX rules are CC BY Jason Tocci
 (`data/rulesets/24xx/LICENSE.md`).
 
+### Custom systems (`custom`): bring your own rules as data
+`scripts/rulesets/custom/ruleset.gd` implements the whole interface from a **system file**,
+`data/systems/<system>/system.json` (format: `docs/system_format.md`), plus optional `units/abilities/items/statuses.json`
+in the same folder (merged like packs; ids start `<system>_`). An adventure picks one: `"ruleset": "custom", "system": "<id>"`
+(or `--system <id>`). The file covers meta/licence, stats, skills, descriptor tags, a dice model (`pool_keep`, `sum`, `count`,
+`fate`), ordered result bands (critical/success/partial/fail/fumble), a difficulty ladder or target, resources (hp + meters with
+automatic spends), harm, combat style, trackers, advancement and a stub creator. The validator checks every system file by
+field. Shipped: `24xx_data` (24XX re-expressed; adventure `24xx_derelict_data` reuses the 24XX rooms and dialogue) and
+`fu_classic` (FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0; dice only).
+Test: `-- --adventure 24xx_derelict_data --custom-test` ("[custom] RESULT ... done=true").
+
 ### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)
 Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's `"partial"`).
 Momentum is burned automatically when it improves the result. Moves, assets and oracles are Datasworn data

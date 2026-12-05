@@ -1,0 +1,20 @@
+{
+	"_doc": "FU Classic sample hero (the class's sample unit). tags: the descriptor slots of system.json.",
+	"fu_classic_hero": {
+		"name": "Wren",
+		"class": "fu_classic_hero",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#c9a64a",
+		"tags": {
+			"body": "Wiry",
+			"mind": "Book-smart",
+			"edge": "Lucky",
+			"flaw": "Reckless"
+		},
+		"equipment": {}
+	}
+}

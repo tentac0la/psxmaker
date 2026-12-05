@@ -12,7 +12,8 @@ static func table(file: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
-## Content-pack files for a table: data/rulesets/<id>/<file>.json and data/rulesets/<id>/packs/<pack>/<file>.json.
+## Content-pack files for a table: data/rulesets/<id>/<file>.json, data/rulesets/<id>/packs/<pack>/<file>.json
+## and data/systems/<system>/<file>.json (the custom ruleset).
 ## Ids inside must start with "<id>_" (the validator checks it).
 static func pack_files(file: String) -> PackedStringArray:
 	var out := PackedStringArray()
@@ -28,6 +29,11 @@ static func pack_files(file: String) -> PackedStringArray:
 			for pk in pd.get_directories():
 				if FileAccess.file_exists("%spacks/%s/%s.json" % [base, pk, file]):
 					out.append("%spacks/%s/%s.json" % [base, pk, file])
+	var sd := DirAccess.open("res://data/systems")   # custom-ruleset systems (docs/system_format.md): ids "<system>_"
+	if sd:
+		for sid in sd.get_directories():
+			if FileAccess.file_exists("res://data/systems/%s/%s.json" % [sid, file]):
+				out.append("res://data/systems/%s/%s.json" % [sid, file])
 	return out
 
 

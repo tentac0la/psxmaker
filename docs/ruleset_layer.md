@@ -272,3 +272,8 @@ detail was written without the source book (see docs/wip_lancer.md for the uncer
 - Content: `GameData.content` packs (`ln_*` ids; the validator checks the prefix). Creator: the shared one in array mode with picks (weapons,
   systems, triggers, talents) through `creator_*`. Dialogue files carry `"ruleset": "lancer"`; the `{"type": "ruleset", "do": "repair"}` event is a field repair.
 - Test: `-- --adventure lancer --lancer-test`.
+
+## Custom (data/systems)
+The data-driven ruleset: `scripts/rulesets/custom/ruleset.gd` reads `data/systems/<system>/system.json`; the format and what it
+can't express are in `docs/system_format.md`. Shared change: `GameData.pack_files` also returns `data/systems/<system>/<table>.json`.
+No new hooks. Test: `-- --adventure 24xx_derelict_data --custom-test`.

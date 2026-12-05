@@ -1,0 +1,1132 @@
+@tool
+class_name RulesetCustom
+extends Ruleset
+## The data-driven ruleset: every rule comes from a SYSTEM FILE, data/systems/<system>/system.json
+## (format: docs/system_format.md). An adventure picks it with "ruleset": "custom", "system": "<id>".
+## No genre and no system lives here; this file only interprets the format:
+##  - resolution families pool_keep (24XX/FU steps), sum (NdX + mod, over/under), count (successes), fate (4dF);
+##  - ordered result bands (critical/success/partial/fail/fumble) -> dialogue branches and combat hit/graze/miss;
+##  - difficulty ladder or target; resources (hp + meters with automatic spends); harm; combat styles; trackers.
+
+const SYS_DIR := "res://data/systems/"
+const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
+const RANK := {"fumble": 0, "fail": 1, "partial": 2, "success": 3, "critical": 4}
+const DEFEND_BASE := 2000   # defense_against encoding: the target rolls to defend with (value - 2000) modifier
+const STEPS_BASE := 500     # the attacker rolls with (value - 500) armor against it; below 400 = a target number
+
+var _cache: Dictionary = {}   # system id -> system.json
+var _mc: Dictionary = {}      # Monte Carlo odds cache
+var system_override := ""     # tests: force a system
+
+
+func display_name() -> String:
+	return "Custom: " + str(sys().get("meta", {}).get("name", system_id()))
+
+
+func _gs():
+	var ml = Engine.get_main_loop()
+	return ml.root.get_node_or_null("GameState") if ml is SceneTree else null
+
+
+func supports_module(_module_id: String) -> bool:
+	return false   # the 5e modules assume d20 math
+
+
+# --- Systems ----------------------------------------------------------------------------
+
+static func system_ids() -> PackedStringArray:
+	var out := PackedStringArray()
+	var da := DirAccess.open(SYS_DIR)
+	if da:
+		for d in da.get_directories():
+			if FileAccess.file_exists(SYS_DIR + d + "/system.json"):
+				out.append(d)
+	out.sort()
+	return out
+
+
+func load_system(sid: String) -> Dictionary:
+	if not _cache.has(sid):
+		_cache[sid] = GameData.table("systems/%s/system" % sid)
+		_mc.clear()
+	return _cache[sid]
+
+
+## Tests' system_override, --system <id>, the adventure's "system", else the first system.
+func system_id() -> String:
+	if system_override != "":
+		return system_override
+	var args := OS.get_cmdline_user_args()
+	var at := args.find("--system")
+	if at >= 0 and at + 1 < args.size():
+		return args[at + 1]
+	var gs = _gs()
+	if gs:
+		var adv := str(gs.adventure) if str(gs.adventure) != "" else str(gs.next_adventure)
+		if adv != "":
+			var a = GameData.table("adventures").get(adv, {})
+			if a is Dictionary and a.has("system"):
+				return str(a["system"])
+	var ids := system_ids()
+	return ids[0] if not ids.is_empty() else ""
+
+
+func sys() -> Dictionary:
+	return load_system(system_id())
+
+
+func use_system(sid: String) -> void:
+	system_override = sid
+	_mc.clear()
+
+
+func _sec(key: String) -> Dictionary:
+	var v = sys().get(key, {})
+	return v if v is Dictionary else {}
+
+
+func _res() -> Dictionary:
+	return _sec("resolution")
+
+
+func _mods_cfg() -> Dictionary:
+	var v = _res().get("modifiers", {})
+	return v if v is Dictionary else {}
+
+
+func family() -> String:
+	return str(_res().get("family", "pool_keep"))
+
+
+# --- Classes, backgrounds, checks ----------------------------------------------------------
+
+func class_table() -> Dictionary:
+	var out := {}
+	for sid in system_ids():
+		out.merge(load_system(sid).get("classes", {}))
+	return out
+
+
+func creator_classes() -> Dictionary:
+	return sys().get("classes", {})
+
+
+func default_class() -> String:
+	var ids: Array = creator_classes().keys()
+	return str(ids[0]) if not ids.is_empty() else ""
+
+
+func backgrounds() -> Dictionary:
+	return sys().get("backgrounds", {})
+
+
+func _list(key: String, sid := "") -> Array:
+	var s := load_system(sid) if sid != "" else sys()
+	var v = s.get(key, [])
+	return v if v is Array else []
+
+
+func _find(key: String, id: String, sid := "") -> Dictionary:
+	for e in _list(key, sid):
+		if e is Dictionary and str(e.get("id", "")) == id:
+			return e
+	return {}
+
+
+func stats() -> PackedStringArray:
+	var out := PackedStringArray()
+	for s in _list("stats"):
+		out.append(str(s.get("id", "")))
+	return out
+
+
+func skills() -> Dictionary:
+	var out := {}
+	for s in _list("skills"):
+		out[str(s.get("id", ""))] = str(s.get("stat", ""))
+	for t in _list("tags"):
+		out[str(t.get("id", ""))] = ""
+	return out
+
+
+func check_ids_for(sid: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for key in ["skills", "tags", "stats"]:
+		for e in _list(key, sid):
+			out.append(str(e.get("id", "")))
+	out.sort()
+	return out
+
+
+func check_ids() -> PackedStringArray:
+	return check_ids_for(system_id())
+
+
+## Any system's check id (dialogues are validated against every system).
+func is_check_id(what: String) -> bool:
+	for sid in system_ids():
+		if what in check_ids_for(sid):
+			return true
+	return false
+
+
+func check_label(what: String) -> String:
+	for key in ["skills", "tags", "stats"]:
+		var e := _find(key, what)
+		if not e.is_empty():
+			return str(e.get("name", what))
+	return what.replace("_", " ").capitalize()
+
+
+# --- Dice ---------------------------------------------------------------------------------------
+
+func max_steps() -> int:
+	return int(_res().get("max_steps", 2))
+
+
+func _cap(mod: int) -> int:
+	return clampi(mod, -max_steps(), max_steps()) if family() == "pool_keep" else mod
+
+
+func _faces() -> int:
+	return maxi(int(_res().get("die", 6)), 2)
+
+
+func _d(faces: int) -> int:
+	return randi_range(1, faces)
+
+
+## One roll of the model. mod = the summed modifier (steps / extra dice / flat add); keep_adv = +1/-1 for
+## "advantage": "keep" (sum); target = the number to beat (over) or the base to roll under (under).
+## Returns value (band value per band_on), rolls, total, margin, mod.
+func roll_model(mod: int, target := 0, keep_adv := 0) -> Dictionary:
+	var f := _faces()
+	var n := int(_res().get("dice", 1))
+	var rolls: Array = []
+	var total := 0
+	var raw := 0
+	match family():
+		"pool_keep":
+			mod = _cap(mod)
+			for i in maxi(n, 1) + absi(mod):
+				rolls.append(_d(f))
+			raw = int(rolls.max()) if mod >= 0 else int(rolls.min())
+			total = raw
+		"count":
+			var thr := int(_res().get("success_on", f))
+			for i in maxi(n + mod, int(_res().get("min_dice", 1))):
+				rolls.append(_d(f))
+			raw = rolls.filter(func(x): return int(x) >= thr).size()
+			total = raw
+		"fate":
+			for i in maxi(n, 1):
+				rolls.append(randi_range(-1, 1))
+			for x in rolls:
+				raw += int(x)
+			total = raw + mod
+		_:   # sum
+			for i in maxi(n, 1) + absi(keep_adv):
+				rolls.append(_d(f))
+			var kept: Array = rolls.duplicate()
+			kept.sort()
+			if keep_adv > 0:
+				kept = kept.slice(absi(keep_adv))
+			elif keep_adv < 0:
+				kept = kept.slice(0, kept.size() - absi(keep_adv))
+			for x in kept:
+				raw += int(x)
+			total = raw + mod
+	var under := str(_res().get("direction", "over")) == "under"
+	var margin := (target + mod - raw) if under else (total - target)
+	var value := margin if str(sys().get("band_on", "value")) == "margin" else (raw if under else total)
+	return {"value": value, "rolls": rolls, "total": total, "raw": raw, "margin": margin, "mod": mod, "target": target}
+
+
+func band_for(v: int) -> Dictionary:
+	for b in _list("bands"):
+		if not b is Dictionary:
+			continue
+		if b.has("values"):
+			if b["values"].any(func(x): return int(x) == v):
+				return b
+			continue
+		if b.has("min") and v < int(b["min"]):
+			continue
+		if b.has("max") and v > int(b["max"]):
+			continue
+		return b
+	return {"result": "fail", "label": "FAILURE"}
+
+
+func result_of(v: int) -> String:
+	return str(band_for(v).get("result", "fail"))
+
+
+## Odds (0..1) that a roll at `mod` lands in a band whose result is in `results`.
+func p_result(mod: int, results: Array, target := 0, keep_adv := 0) -> float:
+	if family() == "pool_keep" and str(sys().get("band_on", "value")) == "value":
+		var f := _faces()
+		var m := _cap(mod)
+		var k := maxi(int(_res().get("dice", 1)), 1) + absi(m)
+		var p := 0.0
+		for v in range(1, f + 1):
+			var pv: float
+			if m >= 0:
+				pv = pow(float(v) / f, k) - pow(float(v - 1) / f, k)
+			else:
+				pv = pow(float(f - v + 1) / f, k) - pow(float(f - v) / f, k)
+			if result_of(v) in results:
+				p += pv
+		return p
+	var key := "%s|%d|%d|%d|%s" % [system_id(), mod, target, keep_adv, ",".join(results)]
+	if not _mc.has(key):
+		var hits := 0
+		for i in 600:
+			if result_of(int(roll_model(mod, target, keep_adv)["value"])) in results:
+				hits += 1
+		_mc[key] = hits / 600.0
+	return float(_mc[key])
+
+
+func roll_die(advantage := false, disadvantage := false) -> Dictionary:
+	var a := (1 if advantage else 0) - (1 if disadvantage else 0)
+	var r := roll_model(a if _adv_mode() == "modifier" else 0, 0, a if _adv_mode() == "keep" else 0)
+	return {"roll": int(r["value"]), "rolls": r["rolls"]}
+
+
+func _adv_mode() -> String:
+	var m := str(_res().get("advantage", "modifier"))
+	return "keep" if m == "keep" and family() == "sum" else "modifier"
+
+
+# --- Difficulty -----------------------------------------------------------------------------------
+
+func _rung(dc: int) -> Dictionary:
+	var lad: Array = _sec("difficulty").get("ladder", [])
+	for r in lad:
+		if dc <= int(r.get("max_dc", 0)):
+			return r
+	return lad[lad.size() - 1] if not lad.is_empty() else {}
+
+
+func dc_mod(dc: int) -> int:
+	if str(_sec("difficulty").get("mode", "ladder")) != "ladder":
+		return 0
+	return int(_rung(dc).get("mod", 0))
+
+
+func dc_target(dc: int) -> int:
+	return dc if str(_sec("difficulty").get("mode", "ladder")) == "target" else 0
+
+
+# --- A unit's modifier -----------------------------------------------------------------------------
+
+func stat_value(u, sid: String) -> int:
+	var st := _find("stats", sid)
+	var dflt := int(st.get("default", 0))
+	if u == null:
+		return dflt
+	var own: Dictionary = u.rs.get("stats", {})
+	if own.has(sid):
+		return int(own[sid])
+	var bs = u.base.get("stats", {})
+	return int(bs.get(sid, dflt)) if bs is Dictionary else dflt
+
+
+func has_tag(u, tid: String) -> bool:
+	if u == null:
+		return false
+	var own: Dictionary = u.rs.get("tags", {})
+	if str(own.get(tid, "")) != "":
+		return true
+	var t = u.base.get("tags", {})
+	return t is Dictionary and str(t.get(tid, "")) != ""
+
+
+func wounded(u) -> bool:
+	var at := float(_sec("harm").get("wounded_at", 0.0))
+	return u != null and u.alive and int(u.max_hp) > 0 and at > 0.0 and float(u.hp) <= float(u.max_hp) * at
+
+
+func wound_mod(u) -> int:
+	return int(_sec("harm").get("wounded_mod", 0)) if wounded(u) else 0
+
+
+## The modifier a unit has on check `what` (capped at +-max_steps for pools): trained, ranks, keyed stat,
+## gear, statuses, tags, wounds. invoke = extra tag ids named by the check.
+func unit_mod(u, what: String, invoke: Array = []) -> int:
+	if u == null:
+		return 0
+	var mc := _mods_cfg()
+	var m := 0
+	if what != "" and what in u.proficient_skills:
+		m += int(mc.get("trained", 0))
+	if str(mc.get("rank", "none")) == "add":
+		var br = u.base.get("skill_ranks", {})
+		m += int(u.rs.get("skill_ranks", {}).get(what, br.get(what, 0) if br is Dictionary else 0))
+	var sk := _find("skills", what)
+	var stat_id := str(sk.get("stat", "")) if not sk.is_empty() else (what if not _find("stats", what).is_empty() else "")
+	if stat_id != "":
+		match str(mc.get("stat", "none")):
+			"value": m += stat_value(u, stat_id)
+			"mod": m += floori((stat_value(u, stat_id) - 10) / 2.0)
+	var gf := str(mc.get("gear_field", ""))
+	var gs = _gs()
+	if gf != "" and gs:
+		for slot in u.equipment:
+			var iid := str(u.equipment[slot])
+			if iid == "":
+				continue
+			var st = gs.item(iid).get(gf, {})
+			if st is Dictionary:
+				m += int(st.get(what, 0)) + int(st.get("*", 0))
+	if bool(mc.get("statuses", true)):
+		m += int(u.hit_bonus)
+	for t in _list("tags"):
+		var tid := str(t.get("id", ""))
+		if (tid == what or tid in invoke or bool(t.get("auto", false))) and has_tag(u, tid):
+			m += int(t.get("roll_mod", 0))
+	m += wound_mod(u)
+	return _cap(m)
+
+
+func check_bonus(u, what: String) -> int:
+	return unit_mod(u, what)
+
+
+func _base_target(u, what: String) -> int:
+	var bt := str(_res().get("base_target", "none"))
+	var sk := _find("skills", what)
+	var stat_id := str(sk.get("stat", "")) if not sk.is_empty() else what
+	var rank := 0
+	if u:
+		var br = u.base.get("skill_ranks", {})
+		rank = int(u.rs.get("skill_ranks", {}).get(what, br.get(what, 0) if br is Dictionary else 0))
+	match bt:
+		"stat": return stat_value(u, stat_id)
+		"skill": return rank
+		"stat_plus_skill": return stat_value(u, stat_id) + rank
+	return 0
+
+
+# --- Resources --------------------------------------------------------------------------------------
+
+func meters() -> Array:
+	return _list("resources").filter(func(r): return r is Dictionary and str(r.get("role", "meter")) == "meter")
+
+
+func _holds(u, r: Dictionary) -> bool:
+	return u != null and (str(r.get("who", "party")) == "all" or u.party_side())
+
+
+func meter(u, rid: String) -> int:
+	var r := _find("resources", rid)
+	if u == null or r.is_empty():
+		return 0
+	return int(u.rs.get(rid, int(r.get("start", 0))))
+
+
+func set_meter(u, rid: String, v: int) -> void:
+	var r := _find("resources", rid)
+	u.rs[rid] = clampi(v, int(r.get("min", 0)), int(r.get("max", 99)))
+
+
+func on_long_rest(u) -> void:
+	for r in meters():
+		if str(r.get("refresh", "never")) == "long_rest":
+			u.rs[str(r["id"])] = int(r.get("start", 0))
+
+
+func _better(a: Dictionary, b: Dictionary) -> Dictionary:
+	var ra: int = RANK.get(result_of(int(a["value"])), 1)
+	var rb: int = RANK.get(result_of(int(b["value"])), 1)
+	if rb > ra or (rb == ra and int(b["value"]) > int(a["value"])):
+		return b
+	return a
+
+
+## One roll for u; on a fail/fumble a holder of a meter with a "fail" spend pays it automatically.
+func roll_for(u, mod: int, target := 0, keep_adv := 0) -> Dictionary:
+	var r := roll_model(mod, target, keep_adv)
+	r["spent"] = ""
+	if RANK.get(result_of(int(r["value"])), 1) > 1:
+		return r
+	for res in meters():
+		if not _holds(u, res):
+			continue
+		for sp in res.get("spend", []):
+			var cost := int(sp.get("cost", 1))
+			if str(sp.get("on", "")) != "fail" or meter(u, str(res["id"])) < cost:
+				continue
+			set_meter(u, str(res["id"]), meter(u, str(res["id"])) - cost)
+			var all_rolls: Array = r["rolls"]
+			if str(sp.get("effect", "")) == "bump":
+				r["value"] = int(r["value"]) + int(sp.get("amount", 1))
+			else:
+				var r2 := roll_model(mod, target, keep_adv)
+				all_rolls = all_rolls + r2["rolls"]
+				r = _better(r, r2)
+			r["rolls"] = all_rolls
+			r["spent"] = str(res.get("name", res["id"]))
+			return r
+	return r
+
+
+# --- Checks ------------------------------------------------------------------------------------------
+
+func _result_dict(r: Dictionary, dc: int) -> Dictionary:
+	var b := band_for(int(r["value"]))
+	var res := str(b.get("result", "fail"))
+	var branch := ""
+	if res == "partial" or res == "critical":
+		branch = res
+	return {"total": int(r["value"]), "roll": int(r["value"]), "rolls": r["rolls"], "bonus": int(r["mod"]), "dc": dc,
+		"success": RANK.get(res, 1) >= 2, "tier": res, "result": res, "label": str(b.get("label", res.to_upper())),
+		"branch": branch, "edge": str(r.get("spent", "")) != "", "spent": str(r.get("spent", ""))}
+
+
+func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
+	return _check(u, what, dc, advantage, disadvantage, [])
+
+
+func _check(u, what: String, dc: int, advantage: bool, disadvantage: bool, invoke: Array) -> Dictionary:
+	var a := (1 if advantage else 0) - (1 if disadvantage else 0)
+	var mod := unit_mod(u, what, invoke) + dc_mod(dc) + (a if _adv_mode() == "modifier" else 0)
+	var target := dc_target(dc) + _base_target(u, what)
+	return _result_dict(roll_for(u, mod, target, a if _adv_mode() == "keep" else 0), dc)
+
+
+## Dialogue/interactable check: "invoke": [tag ids]; "risk": n harm on a fail (risk_partial of it on a partial).
+func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	var inv = c.get("invoke", [])
+	var r := _check(u, str(c.get("skill", "")), dc, advantage, false, inv if inv is Array else [])
+	var notes: Array = []
+	if r["edge"]:
+		notes.append("%s spent: rolled again." % r["spent"])
+	var risk := int(c.get("risk", 0))
+	if risk > 0 and u and RANK.get(str(r["result"]), 1) < 3:
+		var harm := risk if RANK.get(str(r["result"]), 1) < 2 else int(risk * float(_sec("harm").get("risk_partial", 0.5)))
+		if harm > 0:
+			notes.append("%s takes %d harm." % [u.display_name, u.take_damage(harm)])
+	if not notes.is_empty():
+		r["note"] = " ".join(notes)
+	return r
+
+
+func stat_save(u, stat: String, dc: int) -> bool:
+	return bool(check(u, stat, dc)["success"])
+
+
+func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
+	return check(u, stat, dc, advantage)
+
+
+func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
+	return int(_sec("difficulty").get("opposed", 10))
+
+
+func save_fail_chance(u, stat: String, dc: int) -> float:
+	return 1.0 - p_result(unit_mod(u, stat) + dc_mod(dc), ["partial", "success", "critical"], dc_target(dc) + _base_target(u, stat))
+
+
+func has_partial_results() -> bool:
+	return _list("bands").any(func(b): return b is Dictionary and str(b.get("result", "")) == "partial")
+
+
+# --- Presentation of checks ---------------------------------------------------------------------------
+
+func die_faces() -> int:
+	return 3 if family() == "fate" else _faces()
+
+
+func dc_text(dc: int) -> String:
+	if str(_sec("difficulty").get("mode", "ladder")) == "target":
+		return "Target %d" % dc
+	return str(_rung(dc).get("label", "DC %d" % dc))
+
+
+func dc_hint() -> String:
+	return str(_sec("difficulty").get("hint", "Difficulty number."))
+
+
+func bonus_text(bonus: int) -> String:
+	var w := str(_sec("text").get("bonus_word", ""))
+	if w == "":
+		return "%+d" % bonus
+	return "even" if bonus == 0 else "%+d %s" % [bonus, w]
+
+
+func roll_text(r: Dictionary) -> String:
+	var rolls: Array = r.get("rolls", [r["roll"]])
+	var s := "[ %s ]" % " ".join(rolls.map(func(x): return str(x)))
+	if family() == "pool_keep" and rolls.size() > 1 and bool(_sec("text").get("keep_text", true)):
+		s += " keep %s: %d" % ["best" if int(r.get("bonus", 0)) >= 0 else "worst", int(r["roll"])]
+	elif family() != "pool_keep":
+		s += " = %d" % int(r["roll"])
+	return s
+
+
+func roll_text_short(r: Dictionary) -> String:
+	return "[%d]" % int(r["roll"])
+
+
+func result_text(r: Dictionary) -> String:
+	return str(r.get("label", band_for(int(r.get("roll", 0))).get("label", "")))
+
+
+# --- Combat -------------------------------------------------------------------------------------------
+
+func _combat() -> Dictionary:
+	return _sec("combat")
+
+
+func initiative(u) -> int:
+	var sk := str(_combat().get("initiative_skill", ""))
+	if str(_combat().get("turn_order", "party_first")) == "party_first":
+		return (100 if u.party_side() else 0) + unit_mod(u, sk) * 2 + randi() % 2
+	return int(roll_model(unit_mod(u, sk))["value"]) * 10 + randi() % 10
+
+
+func attack_bonus(user, ability: Dictionary) -> int:
+	if user.party_side() or str(_combat().get("enemy_attack", "target_defends")) == "roll":
+		if not user.party_side():
+			return int(user.base.get("attack", 0)) + int(user.hit_bonus) + wound_mod(user)
+		return unit_mod(user, str(ability.get("skill", _combat().get("default_skill", ""))))
+	return 0
+
+
+func defense(u) -> int:
+	return int(u.ac)
+
+
+func armor_mode() -> String:
+	return str(_sec("harm").get("armor_mode", "steps"))
+
+
+func defend_mod(u) -> int:
+	return _cap(unit_mod(u, str(_combat().get("defend_skill", ""))) + (int(u.ac) if armor_mode() == "steps" else 0))
+
+
+## Encodes the situation for hit_chance/attack_roll (they get no units):
+## >= 1500: the target rolls to defend with (value - 2000); 400..1499: the attacker rolls with (value - 500)
+## armor against it; below 400: a target number to beat.
+func defense_against(attacker, target) -> int:
+	if attacker.party_side() or str(_combat().get("enemy_attack", "target_defends")) == "roll":
+		match armor_mode():
+			"steps": return STEPS_BASE + int(target.ac)
+			"target": return int(target.ac)
+		return STEPS_BASE
+	return DEFEND_BASE + defend_mod(target)
+
+
+func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
+	var a := (1 if adv else 0) - (1 if dis else 0)
+	var km := _adv_mode() == "keep"
+	if target_defense >= 1500:   # the target defends
+		var dm := target_defense - DEFEND_BASE - (0 if km else a)
+		var d := roll_for(target, dm, 0, -a if km else 0)
+		var t := result_of(int(d["value"]))
+		var avoided: bool = RANK.get(t, 1) >= 3
+		return {"roll": int(d["value"]), "total": int(d["value"]), "hit": not avoided, "crit": false, "tier": t, "rolls": d["rolls"],
+			"damage_scale": float(_combat().get("defend_partial_damage", 0.5)) if t == "partial" else 1.0,
+			"note": "%s defends: %s%s" % [target.display_name, band_for(int(d["value"])).get("label", t), " (%s)" % d["spent"] if d["spent"] != "" else ""]}
+	var mod := bonus + (0 if km else a)
+	var tgt := 0
+	if target_defense >= 400:
+		mod -= target_defense - STEPS_BASE
+	else:
+		tgt = target_defense
+	var r := roll_for(user, mod, tgt, a if km else 0)
+	var t2 := result_of(int(r["value"]))
+	var sk := str(ability.get("skill", _combat().get("default_skill", "")))
+	return {"roll": int(r["value"]), "total": int(r["value"]), "hit": RANK.get(t2, 1) >= 2, "crit": t2 == "critical", "tier": t2, "rolls": r["rolls"],
+		"note": "%s %s%s" % [check_label(sk), band_for(int(r["value"])).get("label", t2), " (%s)" % r["spent"] if r["spent"] != "" else ""]}
+
+
+func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
+	var a := (1 if adv else 0) - (1 if dis else 0)
+	var km := _adv_mode() == "keep"
+	if target_defense >= 1500:
+		return 1.0 - p_result(target_defense - DEFEND_BASE - (0 if km else a), ["success", "critical"], 0, -a if km else 0)
+	var mod := bonus + (0 if km else a)
+	var tgt := 0
+	if target_defense >= 400:
+		mod -= target_defense - STEPS_BASE
+	else:
+		tgt = target_defense
+	return p_result(mod, ["partial", "success", "critical"], tgt, a if km else 0)
+
+
+func crit_extra(_dmg_expr: String) -> int:
+	return 0   # final_damage applies combat.critical_damage
+
+
+func damage_mod(_u, _stat: String) -> int:
+	return 0
+
+
+static func dice_max(expr: String) -> int:
+	var rx := RegEx.create_from_string("^(\\d*)d(\\d+)([+-]\\d+)?$")
+	var m := rx.search(expr.replace(" ", ""))
+	if m == null:
+		return int(expr) if expr.is_valid_int() else 0
+	var n := int(m.get_string(1)) if m.get_string(1) != "" else 1
+	return n * int(m.get_string(2)) + (int(m.get_string(3)) if m.get_string(3) != "" else 0)
+
+
+func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: String, roll: Dictionary) -> int:
+	var c := _combat()
+	var t := str(roll.get("tier", ""))
+	if str(c.get("damage", "weapon")) == "by_band" and t != "":
+		dmg = int(c.get("damage_by_band", {}).get(t, dmg))
+	elif t == "critical":
+		match str(c.get("critical_damage", "none")):
+			"double": dmg *= 2
+			"max": dmg = maxi(dmg, dice_max(dmg_expr))
+	var scale := float(roll.get("damage_scale", 1.0))
+	if dmg > 0 and scale < 1.0:
+		dmg = maxi(ceili(dmg * scale), 1)
+	if armor_mode() == "reduce" and target:
+		dmg -= int(target.ac)
+	dmg = maxi(dmg, 0)
+	var ab := str(_sec("harm").get("absorb", ""))
+	if ab != "" and target and _holds(target, _find("resources", ab)) and dmg > 0:
+		var r := _find("resources", ab)
+		var room := int(r.get("max", 0)) - meter(target, ab)
+		var soak := mini(room, dmg)
+		set_meter(target, ab, meter(target, ab) + soak)
+		dmg -= soak
+	return dmg
+
+
+func effect_dc(_u) -> int:
+	return 10
+
+
+func attach(rules_node: Node) -> void:
+	rules_node.hook("attack_resolved", _on_attack)
+
+
+func _on_attack(ctx: Dictionary) -> void:
+	var roll: Dictionary = ctx.get("roll", {})
+	var user = ctx["user"]
+	var op = _combat().get("on_partial_attack", {})
+	if op is Dictionary and str(op.get("status", "")) != "" and user.party_side() and str(roll.get("tier", "")) == "partial" and user.alive \
+			and not roll.has("damage_scale"):
+		user.add_status(str(op["status"]), int(op.get("rounds", 2)))
+	var target = ctx.get("target")
+	if target and target.alive:
+		for th in _sec("harm").get("thresholds", []):
+			if int(target.hp) <= int(th.get("at", 0)) and str(th.get("status", "")) != "":
+				target.add_status(str(th["status"]), int(th.get("rounds", 99)))
+
+
+# --- Units ----------------------------------------------------------------------------------------------
+
+func recalc(u, m: Dictionary) -> void:
+	var h := _sec("harm")
+	var cd: Dictionary = u.class_def()
+	if not cd.is_empty():
+		u.max_hp = int(cd.get(str(h.get("hp_field", "hp")), 6)) + int(m.get("hp", 0))
+	else:
+		u.max_hp = int(u.base.get("hp", 4)) + int(m.get("hp", 0))
+	var armor := clampi(int(u.base.get(str(h.get("armor_field", "armor")), 0)) + int(m.get("ac", 0)), 0, int(h.get("armor_max", 99)))
+	u.ac = armor + (int(h.get("defense_base", 0)) if armor_mode() == "target" else 0)
+
+
+# --- Trackers and dialogue events ---------------------------------------------------------------------
+
+func _flag_prefix() -> String:
+	return str(sys().get("tracker_flag_prefix", "track_"))
+
+
+func track_value(tid: String) -> int:
+	var gs = _gs()
+	var def: Dictionary = _sec("trackers").get(tid, {})
+	return int(gs.flags.get(_flag_prefix() + tid, int(def.get("start", 0)))) if gs else 0
+
+
+func track(tid: String, add: int) -> Array:
+	var gs = _gs()
+	var def: Dictionary = _sec("trackers").get(tid, {})
+	if gs == null or def.is_empty():
+		return []
+	var mx := int(def.get("max", 4))
+	var v := clampi(track_value(tid) + add, 0, mx)
+	gs.set_flag(_flag_prefix() + tid, v)
+	if v >= mx:
+		gs.set_flag("%s%s_full" % [_flag_prefix(), tid], true)
+	return ["%s: %d / %d%s" % [def.get("name", tid), v, mx, " (full!)" if v >= mx else ""]]
+
+
+## {"clock": id, "add": n} | {"harm": n, "who": "leader"|"all"} | {"resource": id, "add": n} | {<meter id>: n}
+func dialogue_event(ev: Dictionary, party: Array) -> Array:
+	var out: Array = []
+	if ev.has("clock"):
+		out.append_array(track(str(ev["clock"]), int(ev.get("add", 1))))
+	if ev.has("harm"):
+		var who: Array = party.filter(func(u): return u.alive)
+		if str(ev.get("who", "leader")) != "all" and not who.is_empty():
+			who = [who[0]]
+		for u in who:
+			out.append("%s takes %d harm." % [u.display_name, u.take_damage(int(ev["harm"]))])
+	for r in meters():
+		var rid := str(r["id"])
+		var amount := 0
+		if str(ev.get("resource", "")) == rid:
+			amount = int(ev.get("add", 1))
+		elif ev.has(rid):
+			amount = int(ev[rid])
+		else:
+			continue
+		for u in party:
+			if _holds(u, r):
+				set_meter(u, rid, meter(u, rid) + amount)
+		out.append("%s %+d for the party." % [r.get("name", rid), amount])
+	return out
+
+
+# --- Advancement -----------------------------------------------------------------------------------------
+
+func level_cap() -> int:
+	var a := _sec("advancement")
+	return 1 if str(a.get("mode", "none")) == "none" else int(a.get("level_cap", 1))
+
+
+func xp_for_level(level: int) -> int:
+	var xp: Array = _sec("advancement").get("xp", [])
+	if level <= 1 or xp.is_empty():
+		return 0
+	return int(xp[mini(level - 2, xp.size() - 1)])
+
+
+func can_level_up(u) -> bool:
+	if str(_sec("advancement").get("mode", "none")) != "xp":
+		return false
+	return u.level < level_cap() and int(u.xp) >= xp_for_level(u.level + 1)
+
+
+func proficiency(_level: int) -> int:
+	return 0
+
+
+# --- Presentation -------------------------------------------------------------------------------------------
+
+func health_label() -> String:
+	var hp := _list("resources").filter(func(r): return r is Dictionary and str(r.get("role", "")) == "hp")
+	return str(hp[0].get("name", "HP")) if not hp.is_empty() else "HP"
+
+
+func defense_label() -> String:
+	return "Armor" if armor_mode() != "target" else "Defense"
+
+
+func hud_line(u) -> String:
+	var parts: Array = []
+	for r in meters():
+		if bool(r.get("hud", false)) and _holds(u, r):
+			parts.append("%s %d" % [r.get("name", r["id"]), meter(u, str(r["id"]))])
+	return "   ".join(parts)
+
+
+func sheet_lines(u) -> Array:
+	var sk: Array = u.proficient_skills.map(func(k): return check_label(str(k)))
+	var lines := ["%s %d / %d   %s %d   Move %.0f m" % [health_label(), u.hp, u.max_hp, defense_label(), u.ac, u.speed]]
+	var ml := hud_line(u)
+	if ml != "":
+		lines.append(ml)
+	if not stats().is_empty():
+		lines.append("   ".join(Array(stats()).map(func(s): return "%s %d" % [check_label(s), stat_value(u, s)])))
+	lines.append("Skills: %s" % (", ".join(sk) if not sk.is_empty() else "none"))
+	for t in _list("tags"):
+		if has_tag(u, str(t["id"])):
+			var own: Dictionary = u.rs.get("tags", {})
+			lines.append("%s: %s" % [t.get("name", t["id"]), own.get(t["id"], u.base.get("tags", {}).get(t["id"], ""))])
+	for tid in _sec("trackers"):
+		lines.append("%s %d / %d" % [_sec("trackers")[tid].get("name", tid), track_value(tid), int(_sec("trackers")[tid].get("max", 4))])
+	return lines
+
+
+func ui_path(kind: String) -> String:
+	return "res://scenes/character_creator.tscn" if kind == "creator" else ""
+
+
+# --- Creator (stub: the shared creator; step 3 designs a form-defined one) ----------------------------------
+
+func _creator() -> Dictionary:
+	return _sec("creator")
+
+
+func creator_scores() -> Dictionary:
+	var c := _creator()
+	if str(c.get("mode", "array")) == "point_buy":
+		return {"mode": "point_buy", "note": str(c.get("note", ""))}
+	var arr: Array = []
+	for x in c.get("array", [10, 10, 10, 10, 10, 10]):
+		arr.append(int(x))   # JSON numbers are floats
+	return {"mode": "array", "array": arr, "note": str(c.get("note", ""))}
+
+
+func creator_tabs() -> PackedStringArray:
+	return PackedStringArray(_creator().get("tabs", ["Identity", "Picks", "Look"]))
+
+
+func creator_picks_title() -> String:
+	return str(_creator().get("picks_title", "Picks"))
+
+
+func creator_picks(cls: String) -> Array:
+	var out: Array = []
+	var bg := backgrounds()
+	if not bg.is_empty():
+		var opts: Array = []
+		for bid in bg:
+			opts.append({"id": bid, "name": bg[bid].get("name", bid), "skill": bg[bid].get("skill", ""),
+				"desc": "%s (skill: %s)" % [bg[bid].get("desc", ""), check_label(str(bg[bid].get("skill", "")))]})
+		out.append({"id": "background", "label": "Background", "options": opts})
+	out.append_array(class_table().get(cls, {}).get("picks", []))
+	return out
+
+
+func creator_finish(def: Dictionary, picks: Dictionary) -> void:
+	def["ruleset"] = "custom"
+	def["system"] = system_id()
+	def["kind"] = "character"
+	def["picks"] = picks.duplicate()
+	def.erase("ac")
+	var skills_now: Array = def.get("skills", []).duplicate()
+	for pk in creator_picks(str(def.get("class", ""))):
+		for o in pk.get("options", []):
+			if str(o.get("id", "")) != str(picks.get(pk.get("id", ""), "")):
+				continue
+			if str(o.get("skill", "")) != "" and not str(o["skill"]) in skills_now:
+				skills_now.append(str(o["skill"]))
+			for slot in o.get("equipment", {}):
+				if not def.has("equipment"):
+					def["equipment"] = {}
+				def["equipment"][slot] = o["equipment"][slot]
+			if o.has("abilities"):
+				def["abilities"] = def.get("abilities", []) + o["abilities"]
+			if o.has("items"):
+				def["start_items"] = o["items"].duplicate()
+	def["skills"] = skills_now
+	if not def.has("stats") and not _list("stats").is_empty():
+		var st := {}
+		for s in _list("stats"):
+			st[str(s["id"])] = int(s.get("default", 0))
+		def["stats"] = st
+
+
+func starting_hp(c: Dictionary, _scores: Dictionary) -> int:
+	return int(c.get(str(_sec("harm").get("hp_field", "hp")), 6))
+
+
+func class_summary(c: Dictionary) -> String:
+	var ab: Array = c.get("levels", {}).get("1", {}).get("abilities", [])
+	return "%s   %s %d\nSkills: %s   Actions: %s\n%s" % [sys().get("meta", {}).get("name", ""), health_label(), starting_hp(c, {}),
+		", ".join(c.get("skills", []).map(func(k): return check_label(str(k)))),
+		", ".join(ab.map(func(a): return str(GameData.content("abilities").get(a, {}).get("name", a)))), c.get("desc", "")]
+
+
+# --- Validation (every data/systems/*/system.json) -------------------------------------------------------------
+
+static func _enum(p: Array, w: String, field: String, v, allowed: Array) -> void:
+	if not str(v) in allowed:
+		p.append("%s: %s '%s' must be one of %s" % [w, field, v, ", ".join(allowed)])
+
+
+func validate(p: Array) -> void:
+	var ab := GameData.content("abilities")
+	var it := GameData.content("items")
+	var st := GameData.content("statuses")
+	var un := GameData.content("units")
+	for sid in system_ids():
+		validate_system(sid, p, ab, it, st, un)
+	for t in ["units", "abilities", "items", "statuses"]:
+		for path in GameData.pack_files(t):
+			if not path.begins_with(SYS_DIR):
+				continue
+			var sid := path.trim_prefix(SYS_DIR).get_slice("/", 0)
+			var d := GameData.table(path.trim_prefix("res://data/").trim_suffix(".json"))
+			for k in d:
+				if not str(k).begins_with("_") and not str(k).begins_with(sid + "_"):
+					p.append("%s: id '%s' must start with %s_" % [path, k, sid])
+	var advs := GameData.table("adventures")
+	for aid in advs:
+		if advs[aid] is Dictionary and str(advs[aid].get("ruleset", "")) == "custom" and not str(advs[aid].get("system", "")) in system_ids():
+			p.append("adventures.json %s: system '%s' isn't a folder in data/systems/ with a system.json" % [aid, advs[aid].get("system", "")])
+
+
+func validate_system(sid: String, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, un: Dictionary) -> void:
+	var s := load_system(sid)
+	var w := "data/systems/%s/system.json" % sid
+	if s.is_empty():
+		p.append("%s: empty or not valid JSON" % w)
+		return
+	if int(s.get("format", 0)) != 1:
+		p.append("%s: format must be 1" % w)
+	var meta = s.get("meta", {})
+	for k in ["name", "version", "author", "licence", "credit", "source_url"]:
+		if not meta is Dictionary or str(meta.get(k, "")) == "":
+			p.append("%s: meta.%s is required" % [w, k])
+	var stat_ids := {}
+	for key in ["stats", "skills", "tags", "resources", "bands"]:
+		if s.has(key) and not s[key] is Array:
+			p.append("%s: %s must be a list" % [w, key])
+	for x in _list("stats", sid):
+		stat_ids[str(x.get("id", ""))] = true
+		if str(x.get("id", "")) == "" or str(x.get("name", "")) == "":
+			p.append("%s: stats entry needs id and name" % w)
+		elif int(x.get("min", 0)) > int(x.get("max", 99)) or int(x.get("default", x.get("min", 0))) < int(x.get("min", 0)):
+			p.append("%s: stats.%s: min <= default <= max" % [w, x["id"]])
+	var ids := check_ids_for(sid)
+	var seen := {}
+	for key in ["stats", "skills", "tags"]:
+		for x in _list(key, sid):
+			var i := str(x.get("id", ""))
+			if seen.has(i):
+				p.append("%s: check id '%s' defined twice (stats, skills and tags share one namespace)" % [w, i])
+			seen[i] = true
+	for x in _list("skills", sid):
+		if str(x.get("id", "")) == "" or str(x.get("name", "")) == "":
+			p.append("%s: skills entry needs id and name" % w)
+		if str(x.get("stat", "")) != "" and not stat_ids.has(str(x["stat"])):
+			p.append("%s: skills.%s.stat '%s' is not a stat" % [w, x.get("id", ""), x["stat"]])
+	var res = s.get("resolution", {})
+	if not res is Dictionary or res.is_empty():
+		p.append("%s: resolution is required" % w)
+		res = {}
+	var fam := str(res.get("family", ""))
+	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate"])
+	if fam != "fate" and int(res.get("die", 0)) < 2:
+		p.append("%s: resolution.die must be >= 2" % w)
+	_enum(p, w, "resolution.direction", res.get("direction", "over"), ["over", "under"])
+	_enum(p, w, "resolution.advantage", res.get("advantage", "modifier"), ["modifier", "keep"])
+	_enum(p, w, "resolution.base_target", res.get("base_target", "none"), ["none", "stat", "skill", "stat_plus_skill"])
+	if fam == "count" and int(res.get("success_on", 0)) < 1:
+		p.append("%s: resolution.success_on is required for family count" % w)
+	var mc = res.get("modifiers", {})
+	if mc is Dictionary:
+		_enum(p, w, "resolution.modifiers.rank", mc.get("rank", "none"), ["none", "add"])
+		_enum(p, w, "resolution.modifiers.stat", mc.get("stat", "none"), ["none", "value", "mod"])
+	_enum(p, w, "band_on", s.get("band_on", "value"), ["value", "margin"])
+	var bands := _list("bands", sid)
+	if bands.is_empty():
+		p.append("%s: bands must list at least one band" % w)
+	for i in bands.size():
+		var b = bands[i]
+		if not b is Dictionary:
+			p.append("%s: bands[%d] must be an object" % [w, i])
+			continue
+		_enum(p, w, "bands[%d].result" % i, b.get("result", ""), RESULTS)
+		if not (b.has("min") or b.has("max") or b.has("values")):
+			p.append("%s: bands[%d] needs min, max or values" % [w, i])
+		if b.has("values") and not b["values"] is Array:
+			p.append("%s: bands[%d].values must be a list of numbers" % [w, i])
+	if fam == "pool_keep" and str(s.get("band_on", "value")) == "value":
+		var old := system_override
+		system_override = sid
+		for v in range(1, maxi(int(res.get("die", 6)), 2) + 1):
+			var hit := false
+			for b in bands:
+				if b is Dictionary and band_for(v) == b:
+					hit = true
+			if not hit:
+				p.append("%s: die face %d matches no band" % [w, v])
+		system_override = old
+	var dif = s.get("difficulty", {})
+	if not dif is Dictionary:
+		dif = {}
+	_enum(p, w, "difficulty.mode", dif.get("mode", ""), ["ladder", "target"])
+	if str(dif.get("mode", "")) == "ladder":
+		var lad = dif.get("ladder", [])
+		if not lad is Array or lad.is_empty():
+			p.append("%s: difficulty.ladder must list rungs for mode ladder" % w)
+		else:
+			var last := -999999
+			for r in lad:
+				if int(r.get("max_dc", 0)) <= last:
+					p.append("%s: difficulty.ladder max_dc must ascend" % w)
+				last = int(r.get("max_dc", 0))
+	var hp_count := 0
+	for r in _list("resources", sid):
+		var rid := str(r.get("id", ""))
+		_enum(p, w, "resources.%s.role" % rid, r.get("role", "meter"), ["hp", "meter"])
+		if str(r.get("role", "meter")) == "hp":
+			hp_count += 1
+			continue
+		_enum(p, w, "resources.%s.refresh" % rid, r.get("refresh", "never"), ["long_rest", "never"])
+		_enum(p, w, "resources.%s.who" % rid, r.get("who", "party"), ["party", "all"])
+		if not (int(r.get("min", 0)) <= int(r.get("start", 0)) and int(r.get("start", 0)) <= int(r.get("max", 0))):
+			p.append("%s: resources.%s: min <= start <= max" % [w, rid])
+		for sp in r.get("spend", []):
+			_enum(p, w, "resources.%s.spend.on" % rid, sp.get("on", ""), ["fail"])
+			_enum(p, w, "resources.%s.spend.effect" % rid, sp.get("effect", ""), ["reroll", "bump"])
+	if hp_count != 1:
+		p.append("%s: resources must have exactly one entry with role hp (has %d)" % [w, hp_count])
+	var h = s.get("harm", {})
+	if not h is Dictionary:
+		h = {}
+	_enum(p, w, "harm.armor_mode", h.get("armor_mode", "steps"), ["steps", "reduce", "target"])
+	if str(h.get("absorb", "")) != "" and _find("resources", str(h["absorb"]), sid).is_empty():
+		p.append("%s: harm.absorb '%s' is not a resource" % [w, h["absorb"]])
+	for th in h.get("thresholds", []):
+		if not st.has(str(th.get("status", ""))):
+			p.append("%s: harm.thresholds status '%s' is not a status" % [w, th.get("status", "")])
+	var c = s.get("combat", {})
+	if not c is Dictionary:
+		c = {}
+	_enum(p, w, "combat.turn_order", c.get("turn_order", "party_first"), ["party_first", "roll"])
+	_enum(p, w, "combat.party_attack", c.get("party_attack", "roll"), ["roll", "auto"])
+	_enum(p, w, "combat.enemy_attack", c.get("enemy_attack", "target_defends"), ["target_defends", "roll"])
+	_enum(p, w, "combat.damage", c.get("damage", "weapon"), ["weapon", "by_band"])
+	_enum(p, w, "combat.critical_damage", c.get("critical_damage", "none"), ["none", "double", "max"])
+	for k in ["default_skill", "defend_skill", "initiative_skill"]:
+		if str(c.get(k, "")) != "" and not str(c[k]) in ids:
+			p.append("%s: combat.%s '%s' is not a skill, tag or stat" % [w, k, c[k]])
+	var op = c.get("on_partial_attack", {})
+	if op is Dictionary and str(op.get("status", "")) != "" and not st.has(str(op["status"])):
+		p.append("%s: combat.on_partial_attack.status '%s' is not a status" % [w, op["status"]])
+	var adv = s.get("advancement", {})
+	if adv is Dictionary:
+		_enum(p, w, "advancement.mode", adv.get("mode", "none"), ["none", "xp", "milestone"])
+	for tid in s.get("trackers", {}):
+		if int(s["trackers"][tid].get("max", 0)) <= 0:
+			p.append("%s: trackers.%s.max must be > 0" % [w, tid])
+	var cr = s.get("creator", {})
+	if cr is Dictionary:
+		_enum(p, w, "creator.mode", cr.get("mode", "array"), ["array", "point_buy"])
+		if str(cr.get("mode", "array")) == "array" and cr.get("array", [10, 10, 10, 10, 10, 10]).size() != 6:
+			p.append("%s: creator.array must have 6 numbers" % w)
+	var hpf := str(h.get("hp_field", "hp"))
+	for bid in s.get("backgrounds", {}):
+		if not str(s["backgrounds"][bid].get("skill", "")) in ids:
+			p.append("%s: backgrounds.%s.skill '%s' unknown" % [w, bid, s["backgrounds"][bid].get("skill", "")])
+	var classes = s.get("classes", {})
+	if not classes is Dictionary or classes.is_empty():
+		p.append("%s: classes must define at least one class" % w)
+		classes = {}
+	for cid in classes:
+		var cd: Dictionary = classes[cid]
+		if int(cd.get(hpf, 0)) <= 0:
+			p.append("%s: classes.%s.%s (harm.hp_field) must be > 0" % [w, cid, hpf])
+		for sk in cd.get("skills", []):
+			if not str(sk) in ids:
+				p.append("%s: classes.%s skill '%s' unknown" % [w, cid, sk])
+		for a in cd.get("levels", {}).get("1", {}).get("abilities", []):
+			if not ab.has(str(a)):
+				p.append("%s: classes.%s: unknown ability '%s'" % [w, cid, a])
+		for slot in cd.get("equipment", {}):
+			var iid := str(cd["equipment"][slot])
+			if not it.has(iid) or str(it[iid].get("slot", "")) != str(slot):
+				p.append("%s: classes.%s: '%s' is not a %s item" % [w, cid, iid, slot])
+		for pick in cd.get("picks", []):
+			for o in pick.get("options", []):
+				for iid in o.get("items", {}):
+					if not it.has(str(iid)):
+						p.append("%s: classes.%s pick: unknown item '%s'" % [w, cid, iid])
+				for a in o.get("abilities", []):
+					if not ab.has(str(a)):
+						p.append("%s: classes.%s pick: unknown ability '%s'" % [w, cid, a])
+		if not un.has(cid):
+			p.append("%s: class %s has no sample unit with the same id" % [w, cid])
