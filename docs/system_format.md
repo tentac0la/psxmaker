@@ -135,7 +135,9 @@ How a dialogue's `"dc"` number enters the model.
 | `wounded_mod` | int | |
 | `absorb` | string | a meter that soaks harm before hp (fills toward its max) |
 | `thresholds` | array `{"at", "status", "rounds"}` | when hp falls to `at` or below, add a status |
-| `overflow` | `{"stat", "fail_status", "save_dc", "rounds"}` | harm past 0 hp comes off `stat` (in `Unit.rs["stats"]`); then a check on that stat at `save_dc`, and on a fail (or the stat reaching 0) the unit gets `fail_status` (Cairn: STR loss and critical damage). The unit still drops at 0 hp, as the engine does. |
+| `zero_hp` | enum `down` \| `stand` | at 0 hp the unit drops (default), or keeps going until overflow or a table row takes it out (Cairn) |
+| `overflow` | `{"stat", "fail_status", "save_dc", "rounds", "fail_down"}` | harm past 0 hp comes off `stat` (in `Unit.rs["stats"]`), then a check on that stat at `save_dc`; on a fail (or the stat reaching 0) the unit gets `fail_status` and, if `fail_down` (default true), drops (Cairn: STR loss, critical damage) |
+| `zero_table` | `{"when": "exact" \| "any", "rows": [...]}` | when a hit lands hp on exactly 0 (or any 0, including past it when there is no overflow stat), the row whose `min`..`max` holds the hp that hit took runs. Row: `name`, `text` (logged), `status` + `rounds`, `save` (a stat/skill check that gates the rolls), `max_hp_dice` + `max_hp_mode` (`raise` = keep the roll if it beats max hp, `add`, `set`), `stat` + `stat_dice` + `stat_mode` (same modes), `down` (the unit drops). Max hp gains are kept in `Unit.rs["max_hp_bonus"]` (Cairn scars). |
 | `risk_partial` | float | a dialogue check's `"risk": n` harm on fail; this fraction of it on a partial (24XX: 0.5) |
 
 ## combat
@@ -305,7 +307,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
   boxes of different sizes, consequences.
 - Skill improvement by use; level-up grants other than stat points, skill ranks and list picks; statuses from level-up picks.
-- Inventory slot limits (Cairn's 10 slots, bulky items), swapping two rolled stats in the creator, scar tables on exactly 0 hp.
+- Inventory slot limits (Cairn's 10 slots, bulky items), swapping two rolled stats in the creator, healing that waits on time (a scar's "after you recover").
 - Free-text gear has no rules effect (it is descriptive); creator steps that depend on another step's choice.
 
 ## 24XX as data: differences from the coded `24xx` ruleset

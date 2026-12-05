@@ -760,19 +760,98 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 		var soak := mini(room, dmg)
 		set_meter(target, ab, meter(target, ab) + soak)
 		dmg -= soak
-	# Overflow (Cairn): harm past 0 hp comes off a stat instead, then a save on that stat or a status.
-	var ov = _sec("harm").get("overflow", {})
-	if ov is Dictionary and str(ov.get("stat", "")) != "" and target and dmg > int(target.hp):
-		var sid := str(ov["stat"])
-		var extra := dmg - int(target.hp)
-		dmg = int(target.hp)
-		var own: Dictionary = target.rs.get("stats", {})
-		own[sid] = maxi(stat_value(target, sid) - extra, 0)
-		target.rs["stats"] = own
-		var st := str(ov.get("fail_status", ""))
-		if st != "" and (int(own[sid]) <= 0 or not bool(check(target, sid, int(ov.get("save_dc", 0)))["success"])):
-			target.add_status(st, int(ov.get("rounds", 99)))
+	if target:
+		target.rs["_last_hit"] = dmg   # the zero-hp table reads "hp lost by this hit"
 	return dmg
+
+
+# --- Reaching 0 hp ----------------------------------------------------------------------------------
+# harm.zero_hp: "down" (default: the unit drops) | "stand" (it keeps going at 0 hp; only overflow or a
+# table row puts it down). harm.overflow: harm past 0 comes off a stat, then a save on it. harm.zero_table:
+# rows keyed on the hp the hit took, run when hp lands on exactly 0 ("exact") or at any 0 ("any").
+
+func on_zero_hp(u, overflow: int) -> bool:
+	var h := _sec("harm")
+	var stand := str(h.get("zero_hp", "down")) == "stand"
+	var ov = h.get("overflow", {})
+	if overflow > 0 and ov is Dictionary and str(ov.get("stat", "")) != "":
+		var sid := str(ov["stat"])
+		var own: Dictionary = u.rs.get("stats", {})
+		own[sid] = maxi(stat_value(u, sid) - overflow, 0)
+		u.rs["stats"] = own
+		_post("%s loses %d %s (now %d)." % [u.display_name, overflow, check_label(sid), int(own[sid])])
+		var failed := int(own[sid]) <= 0 or not bool(check(u, sid, int(ov.get("save_dc", 0)))["success"])
+		if failed:
+			var st := str(ov.get("fail_status", ""))
+			if st != "":
+				u.add_status(st, int(ov.get("rounds", 99)))
+			_post("%s fails the %s save%s" % [u.display_name, check_label(sid), " and is taken out!" if bool(ov.get("fail_down", true)) else "."])
+			if bool(ov.get("fail_down", true)):
+				u.hp = 0
+				return false
+		u.hp = 0
+		return stand
+	var zt = h.get("zero_table", {})
+	if zt is Dictionary and not zt.get("rows", []).is_empty() and (overflow == 0 or str(zt.get("when", "exact")) == "any"):
+		if not apply_zero_row(u, int(u.rs.get("_last_hit", 0))):
+			u.hp = 0
+			return false
+	u.hp = 0
+	return stand
+
+
+## Run the zero-hp table row for a hit that took `lost` hp. Returns false if the row puts the unit down.
+func apply_zero_row(u, lost: int) -> bool:
+	var row := zero_row(lost)
+	if row.is_empty():
+		return true
+	var ok := true
+	var save := str(row.get("save", ""))
+	if save != "":
+		ok = bool(check(u, save, int(row.get("save_dc", 0)))["success"])
+	_post("%s: %s%s" % [u.display_name, str(row.get("name", "Scar")), (" (%s save %s)" % [check_label(save), "passed" if ok else "failed"]) if save != "" else ""])
+	if str(row.get("text", "")) != "":
+		_post("  " + str(row["text"]))
+	if str(row.get("status", "")) != "":
+		u.add_status(str(row["status"]), int(row.get("rounds", 99)))
+	if ok and str(row.get("max_hp_dice", "")) != "":
+		var r := Dice.roll(str(row["max_hp_dice"]))
+		var bonus := int(u.rs.get("max_hp_bonus", 0))
+		var base_max := int(u.max_hp) - bonus
+		match str(row.get("max_hp_mode", "raise")):
+			"add": bonus += r
+			"set": bonus = r - base_max
+			_: bonus = maxi(bonus, r - base_max)   # raise: take the roll if it beats max hp
+		u.rs["max_hp_bonus"] = bonus
+		u.max_hp = base_max + bonus
+		_post("  max %s: %d" % [health_label(), u.max_hp])
+	var st_id := str(row.get("stat", ""))
+	if ok and st_id != "" and str(row.get("stat_dice", "")) != "":
+		var r2 := Dice.roll(str(row["stat_dice"]))
+		var own: Dictionary = u.rs.get("stats", {})
+		var cur := stat_value(u, st_id)
+		match str(row.get("stat_mode", "raise")):
+			"add": cur += r2
+			"set": cur = r2
+			_: cur = maxi(cur, r2)
+		own[st_id] = cur
+		u.rs["stats"] = own
+		_post("  %s: %d" % [check_label(st_id), cur])
+	return not bool(row.get("down", false))
+
+
+func zero_row(lost: int) -> Dictionary:
+	for row in _sec("harm").get("zero_table", {}).get("rows", []):
+		if row is Dictionary and lost >= int(row.get("min", 0)) and lost <= int(row.get("max", 999)):
+			return row
+	return {}
+
+
+func _post(text: String) -> void:
+	print("[custom] ", text)
+	var ml = Engine.get_main_loop()
+	if ml is SceneTree and ml.current_scene != null and "hud" in ml.current_scene and ml.current_scene.hud != null:
+		ml.current_scene.hud.post(text)
 
 
 func effect_dc(_u) -> int:
@@ -829,6 +908,7 @@ func recalc(u, m: Dictionary) -> void:
 		u.max_hp = int(cd.get(str(h.get("hp_field", "hp")), 6)) + int(m.get("hp", 0))
 	else:
 		u.max_hp = int(u.base.get("hp", 4)) + int(m.get("hp", 0))
+	u.max_hp += int(u.rs.get("max_hp_bonus", 0))   # zero-hp table rows (Cairn scars)
 	var armor := clampi(int(u.base.get(str(h.get("armor_field", "armor")), 0)) + int(m.get("ac", 0)), 0, int(h.get("armor_max", 99)))
 	u.ac = armor + (int(h.get("defense_base", 0)) if armor_mode() == "target" else 0)
 
@@ -1378,6 +1458,27 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 	for th in h.get("thresholds", []):
 		if not st.has(str(th.get("status", ""))):
 			p.append("%s: harm.thresholds status '%s' is not a status" % [w, th.get("status", "")])
+	_enum(p, w, "harm.zero_hp", h.get("zero_hp", "down"), ["down", "stand"])
+	var zt = h.get("zero_table", {})
+	if zt is Dictionary:
+		_enum(p, w, "harm.zero_table.when", zt.get("when", "exact"), ["exact", "any"])
+		var zi := 0
+		for row in zt.get("rows", []):
+			var zw := "harm.zero_table.rows[%d]" % zi
+			zi += 1
+			if not row is Dictionary:
+				p.append("%s: %s must be a record" % [w, zw])
+				continue
+			if str(row.get("status", "")) != "" and not st.has(str(row["status"])):
+				p.append("%s: %s.status '%s' is not a status" % [w, zw, row["status"]])
+			for k in ["stat", "save"]:
+				if str(row.get(k, "")) != "" and not str(row[k]) in ids:
+					p.append("%s: %s.%s '%s' is not a stat or skill" % [w, zw, k, row[k]])
+			_enum(p, w, zw + ".max_hp_mode", row.get("max_hp_mode", "raise"), ["raise", "add", "set"])
+			_enum(p, w, zw + ".stat_mode", row.get("stat_mode", "raise"), ["raise", "add", "set"])
+			for k in ["max_hp_dice", "stat_dice"]:
+				if str(row.get(k, "")) != "" and parse_dice(str(row[k])).is_empty():
+					p.append("%s: %s.%s '%s' is not a dice expression" % [w, zw, k, row[k]])
 	var ov = h.get("overflow", {})
 	if ov is Dictionary and str(ov.get("stat", "")) != "":
 		if _find("stats", str(ov["stat"]), sid).is_empty():
