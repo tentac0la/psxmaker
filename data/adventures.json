@@ -275,5 +275,38 @@
 			"ironsworn_ford",
 			"ironsworn_barrow"
 		]
+	},
+	"lancer": {
+		"name": "Relay Station (Lancer)",
+		"desc": "[PLACEHOLDER] A short mech skirmish under the Lancer ruleset: dock, yard, relay, core.",
+		"ruleset": "lancer",
+		"room": "ln_dock",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_lancer": true
+		},
+		"gold": 0,
+		"inventory": {
+			"ln_repair_pack": 1
+		},
+		"companions": [
+			"ln_pilot_nelson",
+			"ln_pilot_swallowtail",
+			"ln_pilot_goblin"
+		],
+		"roster": [
+			"ln_pilot_everest",
+			"ln_pilot_nelson",
+			"ln_pilot_swallowtail",
+			"ln_pilot_goblin"
+		],
+		"credit": "Unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. This adventure uses no Massif Press text, art or logos; rules text is our own wording. Art: Kenney Space, Factory and Tower Defense kits (CC0), LPC terrain (CC-BY-SA / GPL).",
+		"rooms": [
+			"ln_dock",
+			"ln_yard",
+			"ln_relay",
+			"ln_core"
+		]
 	}
 }
