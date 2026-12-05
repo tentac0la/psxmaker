@@ -561,6 +561,16 @@ func _update_followers() -> void:
 
 func _check_sight() -> void:
 	for e in room.get_units():
+		if e.faction == "neutral" and e.alive and e.dialogue_id != "" and e.base.has("confront"):
+			# a threat that talks first (units.json "confront": condition, e.g. "!drones_passed"): on sight it
+			# opens its dialogue (sneak past / fight) instead of standing around like an NPC
+			if Rules.eval(str(e.base["confront"])) and not Dialogue.active and _sees_party(e):
+				hud.post("%s spotted you!" % e.display_name)
+				Audio.sfx("spotted")
+				set_sneaking(false)
+				_talk(e)
+				return
+			continue
 		if e.faction != "enemy":
 			continue
 		for p in party:
@@ -581,6 +591,14 @@ func _check_sight() -> void:
 					hud.post("Ambush! Surprised: " + ", ".join(caught.map(func(m): return m.display_name)))
 				start_combat(caught)
 				return
+
+
+func _sees_party(e: Unit) -> bool:
+	for p in party:
+		if p.alive and MoveRules.flat_dist(e.global_position, p.global_position) <= e.sight_radius \
+				and combat.has_los(e.global_position, combat.aim(p)):
+			return true
+	return false
 
 
 func _apply_dither() -> void:

@@ -207,7 +207,18 @@ func _adventure(rs: Ruleset24xx) -> void:
 		await rest_if_hurt()
 	say("dock: briefed %s crate %s alarm %d" % [GameState.get_flag("briefed"), GameState.get_flag("crate_open"), rs.track_value("alarm")])
 	await go("24xx_derelict_hold", "from_dock")
-	await talk_unit("24xx_derelict_drone", ["Attack"])
+	# the drones are threats, not bystanders: walking up to them makes them confront the crew
+	var lead: Unit = main.leader()
+	lead.follow_path(main.nav_path(lead.global_position, Vector3(0, 0, -1.0)))
+	for i in 40:
+		await _wait(0.25)
+		if Dialogue.active:
+			break
+	ok("drones_confront_on_sight", Dialogue.active)
+	if Dialogue.active:
+		await talk_through(["Attack"])
+	else:
+		await talk_unit("24xx_derelict_drone", ["Attack"])
 	await fight("hold")
 	for i in 5:
 		if GameState.get_flag("locker_open"):
