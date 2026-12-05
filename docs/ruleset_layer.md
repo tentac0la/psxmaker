@@ -185,3 +185,26 @@ Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the
   `{"type": "ruleset", "do": ...}` through `dialogue_event`. The creator uses the shared hooks (`creator_scores` array with
   a spare CON slot, `creator_picks` = three assets, `creator_finish`).
 - Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
+
+## Fate (data/rulesets/fate)
+A generic Fate engine on the Fate Core System SRD (CC-BY 3.0, Evil Hat Productions; `data/rulesets/fate/LICENSE.md`).
+Core rules live in `scripts/rulesets/fate/ruleset.gd` and know no genre: 4dF + ladder, the four actions, aspects with
+invoke/compel and fate points, stunts, stress and consequences, milestones. Genres are **packs**, like PbtA.
+- `data/rulesets/fate/rules.json`: engine settings (`default_pack`, `ladder` names, `invoke_bonus` 2, `default_refresh`, `style_shifts` 3).
+- `data/rulesets/fate/packs/<pack>/pack.json`: `name`, `approaches` (the skill list; dialogue check ids), `approach_array` (ratings dealt
+  in creation, one per approach), `refresh` (starting fate points), `approach_cap`, `defend_with` (approaches a defender rolls, best wins),
+  `consequences` {name: absorbed stress}, `growth_xp` (party XP per milestone), `stunts` {id: {name, desc, approaches, bonus, checks?}},
+  `archetypes` {id: {name, unit (sample hero id = the hero's "class"), stress, stunts, aspects, abilities, approach_order, desc}}.
+  Beside it, `units.json`, `abilities.json`, `items.json`, `statuses.json` are merged by `GameData.content` like any pack.
+- Units: `"fate": {"archetype", "approaches": {name: rating}, "aspects": [..], "stunts": [ids], "refresh"}` for heroes, `{"rating", "consequences", "fp"}`
+  for threats; `"stats"` repeats the ratings (`{"rating": n}` for threats) so a dialogue `"vs"` can roll them; heroes also set `"class": <own id>`.
+  Abilities: `"approach"` (rolled), optional `"stunt"`, `"harm"`.
+- An adventure picks the pack: `"ruleset": "fate", "pack": "majestic"` (also `--fate-pack <id>`; else `default_pack`). Dialogue files carry `"ruleset": "fate"`
+  and may name any pack's approaches. The creator offers the pack's archetypes.
+- Interface use: `check_def` is a coroutine (the dialogue manager awaits it; the roll screen is `fate/roll_picker.gd`); `attack_roll` returns `damage` in shifts
+  and `final_damage` applies it, after consequences absorb; `has_partial_results()` is true (a tie); `dialogue_event` handles `compel` and `fate`;
+  advancement maps onto `level_cap`/`xp_for_level` with `Unit.level` = 1 + milestones spent (`ui_path("level_up")` = `advance_dialog.gd`).
+- A new genre = a new `packs/<pack>/` folder, no code. Validator: each pack's approaches, stunts, archetypes, units and abilities.
+- Ids: pack content here uses `msr_` (the rooms already reference those ids); the id prefix is not enforced.
+- Not done: Create an Advantage as a combat action, zones, teamwork, concede, boosts, aspect-based stress boxes (stress = hp).
+- Test: `-- --adventure majestic --majestic-test` ("[majestic] RESULT ... done=true").

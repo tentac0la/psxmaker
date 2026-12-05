@@ -1,0 +1,15 @@
+{
+	"_doc": "Majestic pack statuses.",
+	"msr_slipstream": {
+		"name": "Slipstream",
+		"mods": {
+			"ac": 2
+		},
+		"desc": "[PLACEHOLDER] +2 to defense totals."
+	},
+	"msr_dazed": {
+		"name": "Dazed",
+		"attack_disadvantage": true,
+		"desc": "[PLACEHOLDER] -2 on attack totals."
+	}
+}

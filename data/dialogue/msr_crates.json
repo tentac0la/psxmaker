@@ -1,0 +1,56 @@
+{
+	"_doc": "Majestic adventure (Fate pack; minimal, original structure; all story text is placeholder). Checks are Fate approaches against a ladder difficulty (dc 2 = Fair, 3 = Good).",
+	"ruleset": "fate",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] (Sneaky: search quietly)",
+					"check": {
+						"skill": "sneaky",
+						"dc": 2
+					},
+					"success": "found",
+					"failure": "nothing"
+				},
+				{
+					"text": "[PLACEHOLDER] (Flashy: vs the lieutenant)",
+					"check": {
+						"skill": "flashy",
+						"vs": {
+							"unit": "msr_lieutenant",
+							"stat": "flashy"
+						}
+					},
+					"success": "found",
+					"failure": "nothing"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"found": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"msr_crates_found": true
+			},
+			"give": {
+				"msr_power_gauntlet": 1,
+				"msr_smoke_pellet": 1
+			}
+		},
+		"nothing": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]"
+		}
+	}
+}

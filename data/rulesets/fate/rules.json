@@ -1,0 +1,20 @@
+{
+	"_doc": "Generic Fate engine settings (scripts/rulesets/fate/ruleset.gd). Genre data is in packs/<pack>/pack.json.",
+	"default_pack": "majestic",
+	"ladder": {
+		"-2": "Terrible",
+		"-1": "Poor",
+		"0": "Mediocre",
+		"1": "Average",
+		"2": "Fair",
+		"3": "Good",
+		"4": "Great",
+		"5": "Superb",
+		"6": "Fantastic",
+		"7": "Epic",
+		"8": "Legendary"
+	},
+	"invoke_bonus": 2,
+	"default_refresh": 3,
+	"style_shifts": 3
+}

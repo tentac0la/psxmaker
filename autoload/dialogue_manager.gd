@@ -194,7 +194,9 @@ func _roll_check(choice: Dictionary) -> void:
 	for b in _choices.get_children():
 		b.queue_free()
 	var adv: bool = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
-	var r: Dictionary = Rules.ruleset.check_def(u, c, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
+	var r: Dictionary = {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
+	if u:
+		r = await Rules.ruleset.check_def(u, c, dc, adv)   # await: a ruleset may open its own check screen (Majestic's dice-pool picker)
 	last_check = r
 	_speaker.text = "%s - %s check" % [u.display_name if u else "?", Rules.pretty(skill)]
 	_text.visible_ratio = 1.0

@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A generic Fate engine (4dF, ladder, four actions, aspects, stunts, stress and consequences); every genre is a pack in packs/<pack>/. Rules from the Fate Core System (CC BY 3.0): see LICENSE.md.",
+	"name": "Fate (Fate Core SRD engine)",
+	"script": "res://scripts/rulesets/fate/ruleset.gd"
+}
