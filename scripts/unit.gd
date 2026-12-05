@@ -290,7 +290,7 @@ func recalc_stats() -> void:
 	str_mod = mod("str")
 	dex_mod = mod("dex")
 	var cd := class_def()
-	proficient_skills = cd.get("skills", []).duplicate() + base.get("skills", [])
+	proficient_skills = cd.get("skills", []).duplicate() + (base["skills"] if base.get("skills") is Array else [])   # BRP stat blocks: a {skill: %} Dictionary
 	proficient_saves = cd.get("saves", []).duplicate()
 	if cd.is_empty():
 		max_hp = int(base.get("hp", 10)) + int(m["hp"])
