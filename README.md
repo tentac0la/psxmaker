@@ -422,6 +422,8 @@ data/dialogue/*.json         conversations
 
 ## AI roles (set per unit in room defs)
 
+Idle wandering: give a unit `"wander": <metres>` in units.json, or set **Wander** on its UnitSpawn in the room (-1 = use the unit's value, 0 = stand still). While the party explores, it strolls to random reachable spots within that radius of where it was placed, pausing 3–8 s between walks, and holds still (facing you) when the party comes within talking distance, during dialogue and in fights.
+
 `aggressive` (default) · `ranged` (keeps distance) · `trickster` (big bonus for hitting 2+ foes with environment objects) · `cautious` (flees under 25% HP) · `hold` (stays put).
 Every enemy shares a 2-round cooldown on environment tricks, so they stay rare. Tune it in `ai_controller.gd`.
 

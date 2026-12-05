@@ -127,6 +127,9 @@ func spawn_contents(main) -> void:
 		u.snap_to_ground(2.0)
 		u.act("", spawns.get("start", Vector3.ZERO))   # face the room's entrance
 		u.died.connect(main._on_unit_died)
+		var wr := float(d.get("wander", -1.0))
+		u.set_meta("wander", wr if wr >= 0.0 else float(GameState.units_db.get(d["id"], {}).get("wander", 0.0)))
+		u.set_meta("home", u.global_position)
 	for d in surface_defs:
 		add_surface(d["type"], d["pos"], d["radius"], d.get("rounds", -1))
 	for d in interactable_defs:
