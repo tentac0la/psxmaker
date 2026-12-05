@@ -1,6 +1,6 @@
 {
 	"_doc": "FU Classic as a system file: dice, bands, descriptors, FU points. No adventure.",
-	"format": 1,
+	"format": 2,
 	"meta": {
 		"name": "FU Classic",
 		"version": "2020",
@@ -175,8 +175,9 @@
 		"xp": [],
 		"per_level": {}
 	},
-	"classes": {
-		"fu_classic_hero": {
+	"classes": [
+		{
+			"id": "fu_classic_hero",
 			"name": "Hero",
 			"desc": "Anyone: three descriptors and a flaw.",
 			"hp": 3,
@@ -189,8 +190,8 @@
 			},
 			"picks": []
 		}
-	},
-	"backgrounds": {},
+	],
+	"backgrounds": [],
 	"creator": {
 		"mode": "array",
 		"array": [

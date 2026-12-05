@@ -1,17 +1,19 @@
 @tool
 extends EditorPlugin
-## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests and Adventures editors.
+## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests, Adventures and Systems editors.
 
 const Dialogue := preload("res://addons/psx_dialogue/dialogue_editor.gd")
 const Cutscenes := preload("res://addons/psx_dialogue/cutscene_editor.gd")
 const Quests := preload("res://addons/psx_dialogue/quest_editor.gd")
 const Adventures := preload("res://addons/psx_dialogue/adventure_editor.gd")
+const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
 
 var panel: TabContainer
 var dialogue: Control
 var cutscenes: Control
 var quests: Control
 var adventures: Control
+var systems: Control
 
 
 func _enter_tree() -> void:
@@ -25,7 +27,9 @@ func _enter_tree() -> void:
 	quests.name = "Quests"
 	adventures = Adventures.new()
 	adventures.name = "Adventures"
-	for ed in [dialogue, cutscenes, quests, adventures]:
+	systems = Systems.new()
+	systems.name = "Systems"
+	for ed in [dialogue, cutscenes, quests, adventures, systems]:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -34,6 +38,8 @@ func _enter_tree() -> void:
 		_open_for_shot.call_deferred(OS.get_environment("PSX_OPEN_DIALOGUE"))
 	if "--psx-dialogue-selftest" in OS.get_cmdline_user_args():
 		_selftest.call_deferred()
+	if "--psx-system-selftest" in OS.get_cmdline_user_args():
+		_system_selftest.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -49,7 +55,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures]:
+			for ed in [dialogue, cutscenes, quests, adventures, systems]:
 				ed.refresh_files()
 
 
@@ -74,6 +80,9 @@ func _open_for_shot(spec: String) -> void:
 			panel.current_tab = 2
 			quests.sel = bits[1]
 			quests.refresh_files()
+		"system":
+			panel.current_tab = 4
+			systems.open_system(bits[1])
 		"adventure":
 			panel.current_tab = 3
 			adventures.sel = bits[1]
@@ -112,4 +121,12 @@ func _selftest() -> void:
 	var f := FileAccess.open("res://data/quests.json", FileAccess.WRITE)
 	f.store_string(before)
 	f.close()
+	get_tree().quit()
+
+
+## godot --headless --editor --path . -- --psx-system-selftest
+func _system_selftest() -> void:
+	await get_tree().create_timer(0.5).timeout
+	var fails: Array = systems.selftest()
+	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
 	get_tree().quit()

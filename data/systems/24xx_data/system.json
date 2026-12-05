@@ -1,6 +1,6 @@
 {
 	"_doc": "24XX (derelict pack) re-expressed as a system file (docs/system_format.md). Reuses the 24xx_* content of data/rulesets/24xx (items, abilities, statuses, units).",
-	"format": 1,
+	"format": 2,
 	"meta": {
 		"name": "24XX (data port)",
 		"version": "1.0",
@@ -178,8 +178,9 @@
 		"xp": [],
 		"per_level": {}
 	},
-	"classes": {
-		"24xx_derelict_pilot": {
+	"classes": [
+		{
+			"id": "24xx_derelict_pilot",
 			"name": "Pilot",
 			"base_hp": 6,
 			"desc": "[PLACEHOLDER] Flies anything, shoots first.",
@@ -234,7 +235,8 @@
 				}
 			]
 		},
-		"24xx_derelict_tech": {
+		{
+			"id": "24xx_derelict_tech",
 			"name": "Tech",
 			"base_hp": 5,
 			"desc": "[PLACEHOLDER] Talks to machines.",
@@ -290,7 +292,8 @@
 				}
 			]
 		},
-		"24xx_derelict_medic": {
+		{
+			"id": "24xx_derelict_medic",
 			"name": "Medic",
 			"base_hp": 6,
 			"desc": "[PLACEHOLDER] Keeps the crew breathing.",
@@ -346,7 +349,8 @@
 				}
 			]
 		},
-		"24xx_derelict_hauler": {
+		{
+			"id": "24xx_derelict_hauler",
 			"name": "Hauler",
 			"base_hp": 8,
 			"desc": "[PLACEHOLDER] Lifts, shoves, outlasts.",
@@ -402,29 +406,33 @@
 				}
 			]
 		}
-	},
-	"backgrounds": {
-		"belt_born": {
+	],
+	"backgrounds": [
+		{
+			"id": "belt_born",
 			"name": "Belt-born",
 			"desc": "[PLACEHOLDER] Grew up in the rocks.",
 			"skill": "sneak"
 		},
-		"dock_rat": {
+		{
+			"id": "dock_rat",
 			"name": "Dock rat",
 			"desc": "[PLACEHOLDER] Knows everyone on the pier.",
 			"skill": "talk"
 		},
-		"yard_kid": {
+		{
+			"id": "yard_kid",
 			"name": "Yard kid",
 			"desc": "[PLACEHOLDER] Raised among half-built ships.",
 			"skill": "fix"
 		},
-		"ex_cadet": {
+		{
+			"id": "ex_cadet",
 			"name": "Ex-cadet",
 			"desc": "[PLACEHOLDER] Dropped out of a good school.",
 			"skill": "know"
 		}
-	},
+	],
 	"creator": {
 		"mode": "array",
 		"array": [
