@@ -1,0 +1,85 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] The guard dog snoozes beside the cellar path, one ear flicking.",
+			"choices": [
+				{
+					"text": "Sneak past",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Tiptoe Pawsteps"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Offer the pie",
+					"if": "heist_pie",
+					"check": {
+						"skill": "animal_handling",
+						"dc": 10,
+						"learn": "Pie Bribery"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Poke the dog",
+					"next": "o2_ok"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the dog snores on)",
+			"set": {
+				"heist_dog_calm": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: a squeaky floorboard in a field)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: best friends forever)",
+			"set": {
+				"heist_dog_calm": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the pie is eaten, the paw is also eaten)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the dog wakes up cranky)",
+			"event": {
+				"type": "start_combat",
+				"group": "dog",
+				"flag": "dog_hostile"
+			}
+		}
+	}
+}

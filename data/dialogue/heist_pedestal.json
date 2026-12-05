@@ -1,0 +1,67 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Pedestal",
+			"portrait": "#b0a090",
+			"text": "[PLACEHOLDER] An empty pedestal with a velvet cushion shaped like a cheese.",
+			"choices": [
+				{
+					"text": "Examine the pedestal",
+					"check": {
+						"skill": "perception",
+						"dc": 10,
+						"learn": "Pedestal Forensics"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Sit on the cushion",
+					"check": {
+						"skill": "performance",
+						"dc": 10,
+						"learn": "Cushion Majesty"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Pedestal",
+			"portrait": "#b0a090",
+			"text": "[PLACEHOLDER] (beat: crumbs lead to the cellar)",
+			"set": {
+				"heist_pedestal": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Pedestal",
+			"portrait": "#b0a090",
+			"text": "[PLACEHOLDER] (beat: just crumbs)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Pedestal",
+			"portrait": "#b0a090",
+			"text": "[PLACEHOLDER] (beat: a crown of crumbs)"
+		},
+		"o1_no": {
+			"speaker": "Pedestal",
+			"portrait": "#b0a090",
+			"text": "[PLACEHOLDER] (beat: politely asked to leave)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

@@ -184,6 +184,17 @@ skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = m
 PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
 Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
 
+**Mouse heist** (adventure `mouse_heist`, "The Cheese Caper"): a longer shoes adventure. A mouse crew steals the prize cheese from a
+village spring festival across four rooms: `shoes_heist_burrow` (briefing, practice objects), `shoes_heist_festival` (distract the
+crowd, stalls, a guard dog, the cellar grate), `shoes_heist_pantry` (cat, mousetrap, vault, the Grand Wheel) and `shoes_heist_escape`
+(owl, obstacles, the getaway hole). Almost every object is a `talk` interactable (`heist_*` kinds in `data/interactables.json`, each
+naming its `data/dialogue/heist_*.json`) whose checks carry `"learn"` names, so failing and fluking teach silly skills. Results end the
+talk, so objects can be retried; no gate depends on a lucky roll (every door/talk has a fallback that costs `heist_alarm`, a counter the
+ending reads). Crew and townsfolk: `data/rulesets/shoes/packs/heist/units.json` (mouse look = appearance head `mouse`; in the creator pick
+the Mouse head in the Look tab). All story text is `[PLACEHOLDER] (beat: ...)`. Rooms: `tools/build_heist_rooms.tscn` writes only
+`rooms/shoes_heist_*.tscn` (`-- shoes_heist_pantry` rebuilds one; it overwrites hand edits). Test: `-- --adventure mouse_heist --heist-test`
+("[heist] RESULT ... done=true"). The validator also checks interactable `dialogue` files and dialogue `open_door`/`disarm_trap`/`spring_trap` uids.
+
 **Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
 list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
 

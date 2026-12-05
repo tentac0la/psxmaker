@@ -1,0 +1,64 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Hay cart",
+			"portrait": "#c0a060",
+			"text": "[PLACEHOLDER] A hay cart rolling toward the burrow road.",
+			"choices": [
+				{
+					"text": "Steer the cart",
+					"check": {
+						"skill": "survival",
+						"dc": 10,
+						"learn": "Hay Cart Piloting"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Burrow into the hay",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Hay Burrowing"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Hay cart",
+			"portrait": "#c0a060",
+			"text": "[PLACEHOLDER] (beat: a smooth getaway)"
+		},
+		"o0_no": {
+			"speaker": "Hay cart",
+			"portrait": "#c0a060",
+			"text": "[PLACEHOLDER] (beat: the cart steers you)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Hay cart",
+			"portrait": "#c0a060",
+			"text": "[PLACEHOLDER] (beat: invisible in hay)"
+		},
+		"o1_no": {
+			"speaker": "Hay cart",
+			"portrait": "#c0a060",
+			"text": "[PLACEHOLDER] (beat: a mouse-shaped lump of hay)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

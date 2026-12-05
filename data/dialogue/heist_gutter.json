@@ -1,0 +1,64 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Drainpipe",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] A drainpipe from the roof to the lane.",
+			"choices": [
+				{
+					"text": "Slide down",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 10,
+						"learn": "Gutter Gymnastics"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Climb up",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Drainpipe Scaling"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Drainpipe",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: a smooth ride)"
+		},
+		"o0_no": {
+			"speaker": "Drainpipe",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: a loud ride)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Drainpipe",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: a view of the whole village)"
+		},
+		"o1_no": {
+			"speaker": "Drainpipe",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: a view of the whole puddle)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

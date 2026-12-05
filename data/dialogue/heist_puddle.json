@@ -1,0 +1,87 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] A very large puddle, to a mouse.",
+			"choices": [
+				{
+					"text": "Leap the puddle",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 10,
+						"learn": "Puddle Parkour"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Wade through",
+					"check": {
+						"skill": "save_con",
+						"dc": 10,
+						"learn": "Mud Tolerance"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Sail a leaf across",
+					"check": {
+						"skill": "survival",
+						"dc": 10,
+						"learn": "Leaf Navigation"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: a clean landing)"
+		},
+		"o0_no": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: a messy landing)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: mud is a lifestyle)"
+		},
+		"o1_no": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: mud wins)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: smooth sailing)"
+		},
+		"o2_no": {
+			"speaker": "Mud puddle",
+			"portrait": "#6a5030",
+			"text": "[PLACEHOLDER] (beat: the leaf is a suggestion)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

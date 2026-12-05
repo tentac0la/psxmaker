@@ -1,0 +1,90 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] A crate of practice cheese, in decreasing order of legality.",
+			"choices": [
+				{
+					"text": "Sniff the samples",
+					"check": {
+						"skill": "perception",
+						"dc": 10,
+						"learn": "Cheese Nose"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Eat the evidence",
+					"check": {
+						"skill": "save_con",
+						"dc": 10,
+						"learn": "Iron Stomach"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Sort them by smell",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Odour Taxonomy"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the nose knows the prize wheel)",
+			"set": {
+				"heist_nose": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: sneezes echo through the burrow)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: tummy of steel)"
+		},
+		"o1_no": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: tummy of cheese)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: a beautiful chart emerges)"
+		},
+		"o2_no": {
+			"speaker": "Cheese crate",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: everything is labelled 'cheese')",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}
