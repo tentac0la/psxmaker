@@ -207,11 +207,12 @@ func _roll_check(choice: Dictionary) -> void:
 	_text.text = "%s%s\n\n%s   %s" % [Rules.ruleset.dc_text(dc), "  (advantage)" if adv else "", Rules.ruleset.roll_text(r), Rules.ruleset.result_text(r)]
 	if str(c.get("who", "")) == "all":   # group check: everyone rolls, all must pass (sneaking past as a party)
 		var lines: Array = []
-		ok = true
+		var results: Array = []
 		for m in GameState.party_ref.filter(func(pu): return pu.alive):
 			var mr: Dictionary = Rules.check(m, skill, dc, adv)
-			ok = ok and mr["success"]
+			results.append(mr)
 			lines.append("%s %s %s" % [m.display_name, Rules.ruleset.roll_text_short(mr), "ok" if mr["success"] else "X"])
+		ok = Rules.ruleset.group_success(results)   # 5e: everyone must pass
 		_speaker.text = "Everyone - %s check" % Rules.pretty(skill)
 		_text.text = "%s   %s\n%s" % [Rules.ruleset.dc_text(dc), "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
 	if r.has("note"):   # ruleset remark (shoes: a skill learned)
@@ -219,6 +220,8 @@ func _roll_check(choice: Dictionary) -> void:
 	_text.add_theme_color_override("font_color", Color("#7aff8a") if ok else Color("#ff7a7a"))
 	if ok and choice.has("xp"):
 		GameState.add_xp(int(choice["xp"]))
+	if u:
+		Rules.ruleset.after_check(u, skill, r)   # consequences of the roll (fitd: a desperate position costs stress)
 	var next := str(choice.get("success" if ok else "failure", choice.get("next", "")))
 	if str(r.get("branch", "")) != "" and choice.has(str(r["branch"])):   # PbtA 7-9: "partial"
 		next = str(choice[str(r["branch"])])

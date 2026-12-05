@@ -1,0 +1,70 @@
+{
+	"_doc": "fitd gear. load: how heavy (sheet). fitd: {armor n (harm reductions per fight), bonus_die [actions], effect_up [actions]}.",
+	"fitd_blade": {
+		"name": "Fine Blade",
+		"slot": "weapon",
+		"load": 1,
+		"grants": [
+			"fitd_blade_cut"
+		],
+		"desc": "[PLACEHOLDER] Fine: +1 effect."
+	},
+	"fitd_pistol": {
+		"name": "Pistol",
+		"slot": "ranged",
+		"load": 1,
+		"grants": [
+			"fitd_pistol_shot"
+		],
+		"desc": "[PLACEHOLDER]"
+	},
+	"fitd_heavy_coat": {
+		"name": "Armored Coat",
+		"slot": "armor",
+		"load": 2,
+		"fitd": {
+			"armor": 1
+		},
+		"desc": "Armor: reduce harm once per fight."
+	},
+	"fitd_signet": {
+		"name": "Signet of Favor",
+		"slot": "accessory",
+		"load": 0,
+		"fitd": {
+			"bonus_die": [
+				"consort"
+			]
+		},
+		"desc": "+1d Consort."
+	},
+	"fitd_occult_charm": {
+		"name": "Occult Charm",
+		"slot": "accessory",
+		"load": 0,
+		"fitd": {
+			"effect_up": [
+				"attune"
+			]
+		},
+		"desc": "+1 effect Attune."
+	},
+	"fitd_lockpicks": {
+		"name": "Fine Lockpicks",
+		"slot": "accessory",
+		"load": 1,
+		"fitd": {
+			"bonus_die": [
+				"finesse"
+			]
+		},
+		"desc": "+1d Finesse."
+	},
+	"fitd_blood_vial": {
+		"name": "Vial of Vitae",
+		"slot": "consumable",
+		"load": 0,
+		"ability": "fitd_drink_vial",
+		"desc": "Clears 2 stress."
+	}
+}

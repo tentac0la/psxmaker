@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_30dac"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_0yi4p"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_dirt/010.png" id="3_52vi2"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_h4qeo"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="5_x7p2f"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="6_njijk"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="7_dx8ot"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="8_7sxb3"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="9_j58bv"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_0dcg8"]
+vertices = PackedVector3Array(5.15125, 0.5, 3.8964024, 5.65125, 0.5, 3.1464024, 5.15125, 0.5, 2.8964024, 2.40125, 0.5, 7.3964024, 5.15125, 0.5, -2.3535976, 6.15125, 0.5, -2.8535976, 5.65125, 0.5, -3.3535976, -5.59875, 0.5, -2.6035976, -5.84875, 0.5, -1.6035976, -5.34875, 0.5, -1.3535976, -5.59875, 0.5, 0.14640236, -5.09875, 0.5, 0.39640236, -5.59875, 0.5, 6.1464024, -5.34875, 0.5, 7.3964024, -4.34875, 0.5, 7.3964024, -5.09875, 0.5, 4.1464024, 5.90125, 0.5, -4.8535976, 5.40125, 0.5, -5.1035976, -5.84875, 0.5, -4.3535976, -6.09875, 0.5, -3.3535976, -1.0987501, 0.5, -7.6035976, -2.59875, 0.5, -7.8535976, -2.84875, 0.5, -7.1035976, -5.09875, 0.5, -4.8535976, -4.09875, 0.5, -7.6035976, -5.34875, 0.5, -7.3535976, 5.15125, 0.5, 1.6464024, 5.65125, 0.5, 1.3964024, 5.90125, 0.5, -0.85359764, 5.15125, 0.5, -1.3535976, -5.09875, 0.5, 1.3964024, -5.84875, 0.5, 1.8964024, -0.5987501, 0.5, 7.3964024, -4.09875, 0.5, 7.8964024, 5.40125, 0.5, -7.8535976, 3.90125, 0.5, -8.103598, 2.40125, 0.5, -7.6035976, -0.3487501, 0.5, 8.646402, 2.15125, 0.5, 8.646402, 2.15125, 0.5, -8.603598, -0.5987501, 0.5, -8.603598, 5.15125, 0.5, 7.3964024, 5.65125, 0.5, 6.6464024)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(9, 8, 7), PackedInt32Array(11, 10, 9), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 15), PackedInt32Array(16, 6, 17), PackedInt32Array(17, 6, 4), PackedInt32Array(7, 19, 18), PackedInt32Array(22, 21, 20), PackedInt32Array(18, 23, 7), PackedInt32Array(7, 23, 9), PackedInt32Array(24, 22, 25), PackedInt32Array(25, 22, 23), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(15, 31, 30), PackedInt32Array(32, 30, 11), PackedInt32Array(14, 15, 33), PackedInt32Array(33, 15, 32), PackedInt32Array(32, 15, 30), PackedInt32Array(35, 34, 36), PackedInt32Array(36, 34, 17), PackedInt32Array(36, 17, 4), PackedInt32Array(37, 32, 38), PackedInt32Array(38, 32, 3), PackedInt32Array(29, 26, 36), PackedInt32Array(36, 26, 23), PackedInt32Array(23, 26, 11), PackedInt32Array(11, 26, 32), PackedInt32Array(39, 36, 40), PackedInt32Array(40, 36, 20), PackedInt32Array(11, 9, 23), PackedInt32Array(36, 4, 29), PackedInt32Array(41, 3, 42), PackedInt32Array(42, 3, 0), PackedInt32Array(2, 3, 26), PackedInt32Array(26, 3, 32), PackedInt32Array(22, 20, 23), PackedInt32Array(23, 20, 36)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snt1x"]
+render_priority = 0
+shader = ExtResource("2_0yi4p")
+shader_parameter/albedo_tex = ExtResource("3_52vi2")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = null
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[node name="fitd_streets" type="Node3D" unique_id=444758050]
+script = ExtResource("1_30dac")
+music = "explore"
+ambient_color = Color(0.3137255, 0.3764706, 0.5019608, 1)
+ambient_energy = 0.35
+sun_energy = 0.25
+sun_color = Color(0.627451, 0.6901961, 0.8156863, 1)
+background = Color(0.03137255, 0.03137255, 0.078431375, 1)
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1349053092]
+navigation_mesh = SubResource("NavigationMesh_0dcg8")
+
+[node name="Street" type="CSGBox3D" parent="Geometry" unique_id=1470062098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(14, 0.5, 18)
+material = SubResource("ShaderMaterial_snt1x")
+script = ExtResource("4_h4qeo")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_52vi2")
+
+[node name="Tree1" type="Node3D" parent="Geometry" unique_id=539175652]
+transform = Transform3D(0.6440232, 0, 0.76500595, 0, 1, 0, -0.76500595, 0, 0.6440232, -6.743519, 0, -8.725541)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree2" type="Node3D" parent="Geometry" unique_id=222192119]
+transform = Transform3D(0.8290224, 0, 0.55921537, 0, 1, 0, -0.55921537, 0, 0.8290224, -6.6098275, 0, 8.607666)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree3" type="Node3D" parent="Geometry" unique_id=687878690]
+transform = Transform3D(0.93620205, 0, -0.3514623, 0, 1, 0, 0.3514623, 0, 0.93620205, -5.1862316, 0, -8.381809)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree4" type="Node3D" parent="Geometry" unique_id=179292766]
+transform = Transform3D(-0.91580456, 0, -0.40162414, 0, 1, 0, 0.40162414, 0, -0.91580456, -4.8279576, 0, 8.486815)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree5" type="Node3D" parent="Geometry" unique_id=1359322862]
+transform = Transform3D(0.98874533, 0, -0.14960825, 0, 1, 0, 0.14960825, 0, 0.98874533, -3.4076176, 0, -8.242386)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree6" type="Node3D" parent="Geometry" unique_id=314652905]
+transform = Transform3D(-0.9661455, 0, -0.25799775, 0, 1, 0, 0.25799775, 0, -0.9661455, -2.988619, 0, 8.753196)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree7" type="Node3D" parent="Geometry" unique_id=1600779457]
+transform = Transform3D(-0.9514318, 0, 0.30785948, 0, 1, 0, -0.30785948, 0, -0.9514318, -1.6825045, 0, -8.635649)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree8" type="Node3D" parent="Geometry" unique_id=1121809832]
+transform = Transform3D(0.9716736, 0, 0.23632696, 0, 1, 0, -0.23632696, 0, 0.9716736, -1.3659552, 0, 8.528838)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree9" type="Node3D" parent="Geometry" unique_id=325596751]
+transform = Transform3D(-0.9892549, 0, -0.14620103, 0, 1, 0, 0.14620103, 0, -0.9892549, 3.1684458, 0, -8.727058)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree10" type="Node3D" parent="Geometry" unique_id=351509902]
+transform = Transform3D(0.034434263, 0, 0.999407, 0, 1, 0, -0.999407, 0, 0.034434263, 3.129166, 0, 8.408593)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree11" type="Node3D" parent="Geometry" unique_id=129519193]
+transform = Transform3D(0.92812157, 0, -0.37227726, 0, 1, 0, 0.37227726, 0, 0.92812157, 4.789905, 0, -8.891124)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree12" type="Node3D" parent="Geometry" unique_id=1193741463]
+transform = Transform3D(-0.99404526, 0, 0.10896785, 0, 1, 0, -0.10896785, 0, -0.99404526, 4.4644594, 0, 8.288541)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree13" type="Node3D" parent="Geometry" unique_id=2036422941]
+transform = Transform3D(-0.33221966, 0, -0.943202, 0, 1, 0, 0.943202, 0, -0.33221966, 6.152898, 0, -8.58251)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree14" type="Node3D" parent="Geometry" unique_id=1356674433]
+transform = Transform3D(0.32383415, 0, 0.9461139, 0, 1, 0, -0.9461139, 0, 0.32383415, 6.6446247, 0, 8.339249)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree15" type="Node3D" parent="Geometry" unique_id=661576283]
+transform = Transform3D(0.9236159, 0, 0.3833193, 0, 1, 0, -0.3833193, 0, 0.9236159, -6.355022, 0, -6.5388722)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree16" type="Node3D" parent="Geometry" unique_id=22164269]
+transform = Transform3D(0.7623732, 0, -0.64713764, 0, 1, 0, 0.64713764, 0, 0.7623732, 6.478702, 0, -7.086623)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree17" type="Node3D" parent="Geometry" unique_id=390017258]
+transform = Transform3D(-0.5635628, 0, -0.8260732, 0, 1, 0, 0.8260732, 0, -0.5635628, -6.262869, 0, -5.202346)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree18" type="Node3D" parent="Geometry" unique_id=287025491]
+transform = Transform3D(-0.4421334, 0, 0.8969493, 0, 1, 0, -0.8969493, 0, -0.4421334, 6.5345106, 0, -5.642447)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree19" type="Node3D" parent="Geometry" unique_id=1460918014]
+transform = Transform3D(-0.76121986, 0, 0.6484939, 0, 1, 0, -0.6484939, 0, -0.76121986, -6.8651204, 0, -3.8080099)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree20" type="Node3D" parent="Geometry" unique_id=50214279]
+transform = Transform3D(-0.75837886, 0, -0.651814, 0, 1, 0, 0.651814, 0, -0.75837886, 6.657833, 0, -4.0425806)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree21" type="Node3D" parent="Geometry" unique_id=1087442968]
+transform = Transform3D(0.5489609, 0, 0.835848, 0, 1, 0, -0.835848, 0, 0.5489609, -6.729479, 0, -2.1489732)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree22" type="Node3D" parent="Geometry" unique_id=706324896]
+transform = Transform3D(-0.638984, 0, -0.76922, 0, 1, 0, 0.76922, 0, -0.638984, 6.2673974, 0, -1.8228455)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree23" type="Node3D" parent="Geometry" unique_id=505741264]
+transform = Transform3D(-0.9945532, 0, 0.10422997, 0, 1, 0, -0.10422997, 0, -0.9945532, -6.409054, 0, -0.6049951)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree24" type="Node3D" parent="Geometry" unique_id=180426240]
+transform = Transform3D(0.21810047, 0, 0.97592634, 0, 1, 0, -0.97592634, 0, 0.21810047, 6.897792, 0, -0.27107748)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree25" type="Node3D" parent="Geometry" unique_id=798709750]
+transform = Transform3D(-0.7749457, 0, -0.63202786, 0, 1, 0, 0.63202786, 0, -0.7749457, -6.188675, 0, 0.9860769)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree26" type="Node3D" parent="Geometry" unique_id=589996417]
+transform = Transform3D(-0.99988586, 0, -0.0151104815, 0, 1, 0, 0.0151104815, 0, -0.99988586, 6.5219193, 0, 0.8290796)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree27" type="Node3D" parent="Geometry" unique_id=1252391221]
+transform = Transform3D(-0.9966534, 0, -0.081744045, 0, 1, 0, 0.081744045, 0, -0.9966534, -6.449722, 0, 2.8665488)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree28" type="Node3D" parent="Geometry" unique_id=1745227704]
+transform = Transform3D(0.20229773, 0, 0.97932404, 0, 1, 0, -0.97932404, 0, 0.20229773, 6.1903996, 0, 2.3362303)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree29" type="Node3D" parent="Geometry" unique_id=1918056573]
+transform = Transform3D(0.936743, 0, 0.35001785, 0, 1, 0, -0.35001785, 0, 0.936743, -6.2773557, 0, 4.522686)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree30" type="Node3D" parent="Geometry" unique_id=273816515]
+transform = Transform3D(0.33051234, 0, -0.9438017, 0, 1, 0, 0.9438017, 0, 0.33051234, 6.2591476, 0, 4.4443817)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree31" type="Node3D" parent="Geometry" unique_id=746580641]
+transform = Transform3D(0.18935336, 0, 0.98190904, 0, 1, 0, -0.98190904, 0, 0.18935336, -6.388527, 0, 5.566907)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree32" type="Node3D" parent="Geometry" unique_id=271149010]
+transform = Transform3D(0.87615395, 0, 0.48203143, 0, 1, 0, -0.48203143, 0, 0.87615395, 6.4506145, 0, 5.848913)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_default_dark"
+
+[node name="Tree33" type="Node3D" parent="Geometry" unique_id=552798452]
+transform = Transform3D(-0.8745814, 0, 0.48487878, 0, 1, 0, -0.48487878, 0, -0.8745814, -6.3239164, 0, 7.3437552)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Tree34" type="Node3D" parent="Geometry" unique_id=840274410]
+transform = Transform3D(-0.4522697, 0, 0.8918812, 0, 1, 0, -0.8918812, 0, -0.4522697, 6.2084403, 0, 7.352383)
+script = ExtResource("5_x7p2f")
+prop = "nature_tree_oak_dark"
+
+[node name="Start" type="Marker3D" parent="." unique_id=255012768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+script = ExtResource("6_njijk")
+
+[node name="FromHaven" type="Marker3D" parent="." unique_id=1686047610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+script = ExtResource("6_njijk")
+spawn_name = "from_haven"
+
+[node name="FromChapel" type="Marker3D" parent="." unique_id=96366105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+script = ExtResource("6_njijk")
+spawn_name = "from_chapel"
+
+[node name="ToHaven" type="Marker3D" parent="." unique_id=655842494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.7)
+script = ExtResource("7_dx8ot")
+to_room = "fitd_haven"
+to_spawn = "from_streets"
+label = "Haven"
+radius = 1.2
+
+[node name="ToChapel" type="Marker3D" parent="." unique_id=1962680562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.7)
+script = ExtResource("7_dx8ot")
+to_room = "fitd_chapel"
+to_spawn = "from_streets"
+label = "Chapel"
+radius = 1.2
+
+[node name="Gate" type="Marker3D" parent="." unique_id=1001805991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3.5)
+script = ExtResource("8_7sxb3")
+kind = "sign"
+dialogue = "fitd_gate"
+prop = "nature_sign"
+
+[node name="Hunters1" type="Marker3D" parent="." unique_id=1493533303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.5)
+script = ExtResource("9_j58bv")
+unit_id = "fitd_hunter"
+
+[node name="Hunters2" type="Marker3D" parent="." unique_id=460777832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3.5)
+script = ExtResource("9_j58bv")
+unit_id = "fitd_hunter"
+
+[node name="Hound" type="Marker3D" parent="." unique_id=189937747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+script = ExtResource("9_j58bv")
+unit_id = "fitd_hound"

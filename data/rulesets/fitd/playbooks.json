@@ -1,0 +1,120 @@
+{
+	"_doc": "Playbooks: starting action dots (3, the creator adds 4 more), special abilities (pick one at creation; more come from playbook XP), and the playbook's XP trigger text. Special effects: bonus_die [actions], effect_up [actions], armor n, stress_max n, resist_die [attributes], grants ability.",
+	"fitd_reaver": {
+		"name": "Reaver",
+		"desc": "[PLACEHOLDER] A brute of the night.",
+		"dots": {
+			"skirmish": 2,
+			"wreck": 1
+		},
+		"xp": "You addressed a challenge with violence or coercion.",
+		"specials": {
+			"red_frenzy": {
+				"name": "Red Frenzy",
+				"desc": "+1d to Skirmish.",
+				"bonus_die": [
+					"skirmish"
+				]
+			},
+			"iron_hide": {
+				"name": "Iron Hide",
+				"desc": "Special armor: reduce harm once more per fight.",
+				"armor": 1
+			},
+			"terror": {
+				"name": "Terror",
+				"desc": "Command a foe to flee in fear.",
+				"grants": "fitd_terrify"
+			}
+		}
+	},
+	"fitd_stalker": {
+		"name": "Stalker",
+		"desc": "[PLACEHOLDER] A hunter in the dark.",
+		"dots": {
+			"hunt": 2,
+			"prowl": 1
+		},
+		"xp": "You addressed a challenge with stealth or tracking.",
+		"specials": {
+			"night_eyes": {
+				"name": "Night Eyes",
+				"desc": "+1d to Hunt.",
+				"bonus_die": [
+					"hunt"
+				]
+			},
+			"from_shadow": {
+				"name": "From Shadow",
+				"desc": "+1 effect with Prowl and Hunt.",
+				"effect_up": [
+					"prowl",
+					"hunt"
+				]
+			},
+			"mist_step": {
+				"name": "Mist Step",
+				"desc": "Turn to mist and move further.",
+				"grants": "fitd_mist_step"
+			}
+		}
+	},
+	"fitd_courtier": {
+		"name": "Courtier",
+		"desc": "[PLACEHOLDER] A predator in silk.",
+		"dots": {
+			"sway": 2,
+			"consort": 1
+		},
+		"xp": "You addressed a challenge with charm or deception.",
+		"specials": {
+			"silver_tongue": {
+				"name": "Silver Tongue",
+				"desc": "+1d to Sway.",
+				"bonus_die": [
+					"sway"
+				]
+			},
+			"thrall": {
+				"name": "Thrall",
+				"desc": "Mesmerize a foe.",
+				"grants": "fitd_mesmerize"
+			},
+			"poise": {
+				"name": "Poise",
+				"desc": "+1 stress box.",
+				"stress_max": 1
+			}
+		}
+	},
+	"fitd_hemomancer": {
+		"name": "Hemomancer",
+		"desc": "[PLACEHOLDER] A sorcerer of blood.",
+		"dots": {
+			"attune": 2,
+			"study": 1
+		},
+		"xp": "You addressed a challenge with knowledge or blood sorcery.",
+		"specials": {
+			"blood_bolt": {
+				"name": "Blood Bolt",
+				"desc": "Hurl your blood as a weapon.",
+				"grants": "fitd_blood_bolt"
+			},
+			"sanguine_ward": {
+				"name": "Sanguine Ward",
+				"desc": "+1d to Resolve resistance rolls.",
+				"resist_die": [
+					"resolve"
+				]
+			},
+			"crimson_rite": {
+				"name": "Crimson Rite",
+				"desc": "+1 effect with Attune.",
+				"effect_up": [
+					"attune"
+				]
+			}
+		}
+	}
+}

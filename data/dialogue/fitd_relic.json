@@ -1,0 +1,60 @@
+{
+	"_doc": "fitd vault: the relic ends the adventure once the Inquisitor is dead.",
+	"ruleset": "fitd",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The reliquary. Something old rests on the plinth.",
+			"choices": [
+				{
+					"text": "Take the relic.",
+					"if": "killed_fitd_inquisitor > 0",
+					"next": "take"
+				},
+				{
+					"text": "The Inquisitor still stands. Go back.",
+					"if": "killed_fitd_inquisitor == 0",
+					"next": ""
+				}
+			]
+		},
+		"take": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The relic is yours. The bells of dawn begin.",
+			"set": {
+				"fitd_done": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "crew",
+				"rep": 2,
+				"coin": 3
+			},
+			"next": "xp"
+		},
+		"xp": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You did what you came to do.",
+			"event": {
+				"type": "ruleset",
+				"do": "xp",
+				"trigger": "beliefs"
+			},
+			"next": "end"
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Dawn.",
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER] The End",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}
