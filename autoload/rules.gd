@@ -22,15 +22,43 @@ var data: Dictionary = {}
 var ruleset: Ruleset
 var modules: Dictionary = {}     # id -> RuleModule
 var _hooks: Dictionary = {}      # event -> [Callable]
+var cli_override := ""           # --ruleset <id>
 
 
-func _ready() -> void:
-	data = GameState.load_json("res://data/rules.json")
-	ruleset = Ruleset.create(data)
+## The ruleset id a game would use: --ruleset, else the adventure's "ruleset", else rules.json.
+func ruleset_id_for(adventure_ruleset: String) -> String:
+	if cli_override != "":
+		return cli_override
+	if adventure_ruleset != "":
+		return adventure_ruleset
+	return str(data.get("ruleset", "dnd5e"))
+
+
+## Switches the active ruleset (GameState.reset / load_game call this) and reloads the modules
+## it supports. Only modules hook events, so the hook table is rebuilt from scratch.
+func use_ruleset(adventure_ruleset: String) -> void:
+	if data.is_empty():   # GameState.reset() may run before this autoload's _ready
+		data = GameState.load_json("res://data/rules.json")
+		var cli := OS.get_cmdline_user_args().find("--ruleset")   # -- --ruleset <id>: overrides rules.json and adventures
+		if cli >= 0 and cli + 1 < OS.get_cmdline_user_args().size():
+			cli_override = OS.get_cmdline_user_args()[cli + 1]
+	var rid := ruleset_id_for(adventure_ruleset)
+	if ruleset and ruleset.id == rid:
+		return
+	ruleset = Ruleset.create(data, rid)
 	print("[rules] ruleset: ", ruleset.id)
+	for m in modules.values():
+		remove_child(m)
+		m.queue_free()
+	modules.clear()
+	_hooks.clear()
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)
+
+
+func _ready() -> void:
+	use_ruleset(GameState.ruleset if GameState.ruleset != "" else "")
 	if OS.is_debug_build():
 		_validate_data.call_deferred()   # after every autoload is ready
 

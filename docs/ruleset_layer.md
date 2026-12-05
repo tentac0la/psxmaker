@@ -69,3 +69,37 @@ godot --headless --path . --quit-after 400000 -- --adventure island --isle-test 
 godot --headless --editor --path . -- --psx-plugin-selftest     # then delete rooms/selftest_room.tscn
 godot --headless --editor --path . -- --psx-dialogue-selftest   # then git checkout data/dialogue/camp.json
 ```
+
+## Registry and per-adventure rulesets (adventure-select)
+- **Registry**: one manifest per system, `data/rulesets/<id>/ruleset.json`:
+  `{"name": "D&D 5e (SRD 5.2.1)", "script": "res://scripts/rulesets/dnd5e/ruleset.gd"}`.
+  The folder name is the id. `Ruleset.ids()` lists them, `Ruleset.path_for(id)` / `Ruleset.name_for(id)` read
+  them (no script load), `Ruleset.exists(id)` checks the script. With no manifest, `path_for` falls back to
+  `scripts/rulesets/<id>/ruleset.gd`. Registering a system touches no shared code. Ruleset-owned data tables
+  can sit next to the manifest in `data/rulesets/<id>/`.
+- **Which ruleset runs**: `--ruleset <id>` (CLI) > the adventure's `"ruleset"` in `data/adventures.json` >
+  `data/rules.json` `"ruleset"`. `Rules.use_ruleset(adventure_ruleset)` swaps `Rules.ruleset` and reloads the
+  modules it supports (hooks are rebuilt; only modules hook). `GameState.reset()` and the title screen's New
+  game call it; `GameState.ruleset` holds the resolved id and is saved (`"ruleset"`; older saves default to
+  rules.json, no version bump). `load_game` switches to the saved ruleset.
+- **Title screen**: an OptionButton lists "Main story" (start.json) and each adventures.json entry with its
+  ruleset name; New game starts the selected one (default = Main story, as before).
+  Screenshot: `godot --path . -- --shot title`.
+- **Validator**: each manifest's script exists; each adventure's `"ruleset"` exists.
+
+### Adding a system: checklist
+1. `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`; implement the interface (checks, attacks,
+   defense/health labels, advancement, `tables()`, `validate()`, `supports_module()`, `ui_path()`).
+2. `data/rulesets/<id>/ruleset.json` with `name` and `script`.
+3. An adventure with `"ruleset": "<id>"` (Story > Adventures has no field for it yet: edit the JSON).
+4. Test: `-- --ruleset <id> --smoke`, `-- --adventure <id>`; boot shows `[data] 0 problem(s)`.
+5. Provide or hide each form below (via `ui_path` returning your own screen, or "" to hide it).
+
+### Forms and editors that read ruleset data (where they assume 5e)
+| Form | Reads ruleset via | 5e assumptions left |
+|---|---|---|
+| Character creator (`scripts/character_creator.gd`, `ui_path("creator")`) | `Rules.pretty`, `Rules.mod` | Wholly 5e: classes.json/backgrounds.json/feats, point-buy costs, six stats, `Rules.data["skills"]` read directly (not `ruleset.skills()`), background +2/+1, extra skill count. A new system should supply its own creator via `ui_path`. |
+| Dialogue editor check fields (`addons/psx_dialogue/dialogue_editor.gd`) | `Ruleset.active().check_ids()/stats()/is_check_id()` | Uses `Ruleset.active()` = rules.json, not the adventure being edited; default new check is `persuasion` DC 12 (5e skill, d20 DC). |
+| Story > Adventures (`addons/psx_dialogue/adventure_editor.gd`) | none | No `ruleset` field yet; "Party level" spin is 1..10 (5e level cap); companions = units with `"class"` (5e classes). |
+| PartyMenu (`scripts/pause_menu.gd`) | `ui_path("level_up"/"spellbook")` | HP shown as `hp/max_hp`; equipment slots from `Unit.EQUIP_SLOTS` (weapon/ranged/shield/armor/accessory); level-up button keyed on `can_level_up()` (XP levels); spells button on `spell_list()`. Dialogs are built once in `_ready`, so the ruleset must be set before the main scene loads (it is). |
+| Spellbook (`scripts/ui/spellbook_dialog.gd`, `ui_path("spellbook")`) | ruleset-owned | Wholly 5e: spell_lists.json, cantrips + prepared counts from classes.json "spellcasting". Return "" from `ui_path` to hide. |

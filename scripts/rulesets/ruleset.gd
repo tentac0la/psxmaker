@@ -17,13 +17,53 @@ var id := ""
 var data: Dictionary = {}   # data/rules.json (the ruleset reads its own tables from it)
 
 
+## REGISTRY: each ruleset has a manifest data/rulesets/<id>/ruleset.json
+## {"name": "...", "script": "res://scripts/rulesets/<id>/ruleset.gd"}. Adding a system means adding
+## a manifest; no shared code changes. Without a manifest the script path falls back to
+## scripts/rulesets/<id>/ruleset.gd (so a half-registered ruleset still loads).
+const MANIFEST_DIR := "res://data/rulesets"
+
+
+static func manifest(ruleset_id: String) -> Dictionary:
+	var path := "%s/%s/ruleset.json" % [MANIFEST_DIR, ruleset_id]
+	if not FileAccess.file_exists(path):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+## Every registered ruleset id (one per data/rulesets/<id>/ruleset.json), sorted.
+static func ids() -> PackedStringArray:
+	var out := PackedStringArray()
+	var dir := DirAccess.open(MANIFEST_DIR)
+	if dir:
+		for sub in dir.get_directories():
+			if FileAccess.file_exists("%s/%s/ruleset.json" % [MANIFEST_DIR, sub]):
+				out.append(sub)
+	out.sort()
+	return out
+
+
+static func exists(ruleset_id: String) -> bool:
+	return ResourceLoader.exists(path_for(ruleset_id))
+
+
+## The ruleset's display name from its manifest (no script load), e.g. for menus.
+static func name_for(ruleset_id: String) -> String:
+	return str(manifest(ruleset_id).get("name", ruleset_id))
+
+
 static func path_for(ruleset_id: String) -> String:
+	var m := manifest(ruleset_id)
+	if m.has("script"):
+		return str(m["script"])
 	return "res://scripts/rulesets/%s/ruleset.gd" % ruleset_id
 
 
 ## Builds the ruleset named in `rules` (data/rules.json contents). Works in the editor.
-static func create(rules: Dictionary) -> Ruleset:
-	var rid := str(rules.get("ruleset", "dnd5e"))
+## `override_id` (an adventure's "ruleset") wins over rules["ruleset"].
+static func create(rules: Dictionary, override_id := "") -> Ruleset:
+	var rid := override_id if override_id != "" else str(rules.get("ruleset", "dnd5e"))
 	var r: Ruleset
 	if ResourceLoader.exists(path_for(rid)):
 		r = load(path_for(rid)).new()

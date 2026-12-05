@@ -42,6 +42,9 @@ static func validate() -> Array:
 			need_item.call(d["consumes"], "ability " + a)
 	if not ResourceLoader.exists(Ruleset.path_for(str(Rules.data.get("ruleset", "dnd5e")))):
 		p.append("rules.json: ruleset '%s' has no %s" % [Rules.data.get("ruleset", ""), Ruleset.path_for(str(Rules.data.get("ruleset", "")))])
+	for reg_id in Ruleset.ids():   # registry: data/rulesets/<id>/ruleset.json -> script
+		if not ResourceLoader.exists(Ruleset.path_for(reg_id)):
+			p.append("data/rulesets/%s/ruleset.json: script '%s' doesn't exist" % [reg_id, Ruleset.path_for(reg_id)])
 	# the ruleset's own tables (classes, feats, backgrounds... for 5e)
 	Rules.ruleset.validate(p)
 	for aid in GameState.abilities_db:
@@ -239,6 +242,8 @@ static func validate() -> Array:
 		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
 			continue
 		var ad: Dictionary = advs[aid]
+		if ad.has("ruleset") and not Ruleset.exists(str(ad["ruleset"])):
+			p.append("adventures.json %s: ruleset '%s' has no %s" % [aid, ad["ruleset"], Ruleset.path_for(str(ad["ruleset"]))])
 		if not ResourceLoader.exists("res://rooms/%s.tscn" % str(ad.get("room", ""))):
 			p.append("adventures.json %s: start room '%s' doesn't exist" % [aid, ad.get("room", "")])
 		for adv_room in ad.get("rooms", []):

@@ -7,11 +7,14 @@ const GAME := "res://scenes/main.tscn"
 var _load: SaveLoadDialog
 var _settings: SettingsDialog
 var _credits: CreditsScreen
+var _adv: OptionButton
+var _adv_ids: Array = []   # option index -> adventures.json id ("" = main story)
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	if "--smoke" in args or "--shot" in args or "--isle-test" in args or "--adventure" in args:
+	var title_shot := "--shot" in args and "title" in args   # -- --shot title: screenshot this screen
+	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--adventure" in args):
 		get_tree().change_scene_to_file.call_deferred(GAME)
 		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -35,12 +38,20 @@ func _ready() -> void:
 	cont.disabled = latest == ""
 	var advs := GameState.load_json("res://data/adventures.json")
 	var adv_ids: Array = advs.keys().filter(func(k): return not str(k).begins_with("_"))
-	if adv_ids.is_empty():
-		UIKit.button(col, "New game", func(): _new_game(""), 220)
-	else:   # one button per adventure (adventures.json), plus the main story (start.json)
-		UIKit.button(col, "New game", func(): _new_game(""), 220)
-		for a in adv_ids:
-			UIKit.button(col, "New: " + str(advs[a].get("name", a)), func(): _new_game(str(a)), 220)
+	# adventure picker: the main story (start.json) first, then adventures.json entries, each with its ruleset
+	_adv = OptionButton.new()
+	_adv.custom_minimum_size.x = 220
+	_adv.add_theme_font_size_override("font_size", 12)
+	_adv_ids = [""]
+	_adv.add_item("Main story  [%s]" % Ruleset.name_for(Rules.ruleset_id_for("")))
+	for a in adv_ids:
+		var ad: Dictionary = advs[a]
+		_adv_ids.append(str(a))
+		_adv.add_item("%s  [%s]" % [str(ad.get("name", a)), Ruleset.name_for(Rules.ruleset_id_for(str(ad.get("ruleset", ""))))])
+	_adv.select(0)
+	_adv.visible = not adv_ids.is_empty()
+	col.add_child(_adv)
+	UIKit.button(col, "New game", func(): _new_game(str(_adv_ids[_adv.selected])), 220)
 	UIKit.button(col, "Load", func(): _load.open("load"), 220).disabled = latest == ""
 	UIKit.button(col, "Settings", func(): _settings.open(), 220)
 	UIKit.button(col, "Credits", func(): _credits.open(), 220)
@@ -58,10 +69,23 @@ func _ready() -> void:
 		_credits.open.call_deferred()
 	if not cont.disabled:
 		cont.grab_focus.call_deferred()
+	if title_shot:
+		_shot()
+
+
+func _shot() -> void:
+	for i in 10:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("res://screenshot.png")
+	print("[shot] title saved")
+	get_tree().quit()
 
 
 func _new_game(adv: String) -> void:
 	GameState.next_adventure = adv
+	var advs := GameState.load_json("res://data/adventures.json")
+	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
 	get_tree().change_scene_to_file(Rules.ruleset.ui_path("creator"))
 
 

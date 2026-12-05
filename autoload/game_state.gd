@@ -21,6 +21,7 @@ var start_spawn := "start"
 var adventure := ""             # adventures.json id this game started from ("" = start.json alone)
 var next_adventure := ""
 var show_credits_next := false   # an adventure just ended: the title screen opens the credits        # picked on the title screen, used by the next reset()
+var ruleset := ""               # ruleset id this game runs on (adventure "ruleset" or rules.json; --ruleset overrides)
 var start_level := 1            # new-game party level (adventures.json "level")
 const MAX_COMPANIONS := 3
 var roster: Array = []          # recruited companion ids (start.json "roster" + recruits)
@@ -87,6 +88,8 @@ func reset(adv := "") -> void:
 	adventure = adv
 	if adv != "":
 		start.merge(load_json("res://data/adventures.json").get(adv, {}), true)
+	Rules.use_ruleset(str(start.get("ruleset", "")))
+	ruleset = Rules.ruleset.id
 	start_level = int(start.get("level", 1))
 	flags = start.get("flags", {}).duplicate()
 	current_room = str(start.get("room", "room_a"))
@@ -400,7 +403,7 @@ func save_game(party: Array, slot := "quick") -> void:
 	for u in party:
 		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
-	var data := {"version": SAVE_VERSION, "adventure": adventure, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+	var data := {"version": SAVE_VERSION, "adventure": adventure, "ruleset": ruleset, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
 		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
 			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
@@ -417,6 +420,9 @@ func load_game(slot := "quick") -> bool:
 	if not d is Dictionary:
 		return false
 	d = migrate(d)
+	ruleset = str(d.get("ruleset", ""))   # older saves: "" = rules.json default
+	Rules.use_ruleset(ruleset)
+	ruleset = Rules.ruleset.id
 	playtime = float(d.get("meta", {}).get("playtime", 0))
 	set_player(d.get("player", {}))
 	flags = d.get("flags", {})
