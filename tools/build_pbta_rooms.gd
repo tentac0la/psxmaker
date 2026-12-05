@@ -88,6 +88,8 @@ func _pbta_hunt_chapel() -> void:
 	_walls(12, 14)
 	_block("Dais", Vector3(0, 0.25, -4.5), Vector3(4, 0.5, 2.5), "platform")
 	_tex("Dais", CEMENT)
+	_block("DaisStep", Vector3(0, 0.125, -2.85), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
+	_tex("DaisStep", CEMENT)
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_spawn("FromGraveyard", "from_graveyard", Vector3(0, 0, 5))
 	_spawn("FromCrypt", "from_crypt", Vector3(0, 0, -5.8))

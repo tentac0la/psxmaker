@@ -92,7 +92,7 @@ func _ironsworn_barrow() -> void:
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_spawn("FromFord", "from_ford", Vector3(0, 0, 5))
 	_pexit("ToFord", "ironsworn_ford", "from_barrow", Vector3(0, 0, 6.9))
-	_talk("Relic", "altar", "ironsworn_relic", "nature_rock_largeA", Vector3(0, 0, -5))
+	_talk("Relic", "altar", "ironsworn_relic", "graveyard_altar_stone", Vector3(0, 0, -4.2))   # props.json ids are lower case
 	var ids := ["ironsworn_raider_chief", "ironsworn_raider", "ironsworn_raider"]
 	var spots := [Vector3(0, 0, -2.2), Vector3(-3, 0, -1.2), Vector3(3, 0, -1.2)]
 	for i in 3:
