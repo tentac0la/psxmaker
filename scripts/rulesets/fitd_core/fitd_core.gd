@@ -926,8 +926,8 @@ func validate(p: Array) -> void:
 					for a in d.get("abilities", []):
 						if not ab.has(str(a)):
 							p.append("%s unit %s: unknown ability '%s'" % [id, k, a])
-				elif not d.has("threat"):
-					p.append("%s unit %s: neither a PC (actions) nor a threat" % [id, k])
+				elif not d.has("threat") and not d.get("npc", false):
+					p.append("%s unit %s: neither a PC (actions), a threat nor an npc" % [id, k])
 				else:
 					for a in d.get("abilities", []):
 						if not ab.has(str(a)):

@@ -275,5 +275,39 @@
 			"ironsworn_ford",
 			"ironsworn_barrow"
 		]
+	},
+	"fitd_vampires": {
+		"name": "The Relic Under the Chapel (Forged in the Dark)",
+		"desc": "[PLACEHOLDER] A vampire crew has one night to steal a relic from a sun-chapel's vault: streets, chapel, vault.",
+		"ruleset": "fitd",
+		"room": "fitd_haven",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_fitd_vampires": true,
+			"fitd_crew": "court"
+		},
+		"gold": 0,
+		"inventory": {
+			"fitd_blood_vial": 2
+		},
+		"companions": [
+			"fitd_stalker",
+			"fitd_courtier",
+			"fitd_hemomancer"
+		],
+		"roster": [
+			"fitd_reaver",
+			"fitd_stalker",
+			"fitd_courtier",
+			"fitd_hemomancer"
+		],
+		"credit": "Rules: Blades in the Dark SRD (One Seven Design, John Harper), CC-BY 3.0, adapted as a general Forged in the Dark engine (data/rulesets/fitd/LICENSE.md). Original vampire hack and adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"fitd_haven",
+			"fitd_streets",
+			"fitd_chapel",
+			"fitd_vault"
+		]
 	}
 }
