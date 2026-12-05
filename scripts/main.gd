@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -105,6 +105,9 @@ func _ready() -> void:
 	if "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
+	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
+		_brp_adv_test = BrpAdventureTest.new()
+		_brp_adv_test.run(self)
 	elif smoke_test and Rules.ruleset is RulesetBrp:   # -- --smoke --ruleset brp
 		_brp_test = BrpTest.new()
 		_brp_test.run(self)
@@ -258,7 +261,8 @@ func _build_viewport() -> void:
 
 
 var _party_ruleset := ""
-var _brp_test: BrpTest   # the ruleset the party units were built under
+var _brp_test: BrpTest
+var _brp_adv_test: BrpAdventureTest   # the ruleset the party units were built under
 
 
 func _create_party() -> void:
@@ -716,6 +720,9 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			mode = Mode.EXPLORE
 		"camp":
 			start_camp()
+		"ruleset":   # ruleset-specific event (BRP: {"type": "ruleset", "sanity": ["0", "1d4"]})
+			for line in Rules.ruleset.dialogue_event(ev, party.filter(func(u): return u.alive)):
+				hud.post(str(line))
 		"cutscene":
 			await get_tree().process_frame
 			cutscenes.play(str(ev.get("id", "")))

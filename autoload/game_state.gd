@@ -159,15 +159,15 @@ func remove_item(id: String, qty := 1) -> bool:
 	return true
 
 
-## Ruleset content packs: data/rulesets/<id>/units.json and abilities.json are merged into
-## units_db / abilities_db at boot whatever ruleset is active (their ids carry the ruleset prefix,
+## Ruleset content packs: data/rulesets/<id>/units, abilities, items and statuses .json are merged into
+## the matching tables at boot whatever ruleset is active (their ids carry the ruleset prefix,
 ## e.g. "brp_soldier"), so rooms, saves and the validator see one table.
 func _merge_ruleset_content() -> void:
 	var dir := DirAccess.open("res://data/rulesets")
 	if dir == null:
 		return
 	for rid in dir.get_directories():
-		for pair in [["units.json", units_db], ["abilities.json", abilities_db]]:
+		for pair in [["units.json", units_db], ["abilities.json", abilities_db], ["items.json", items_db], ["statuses.json", statuses_db]]:
 			var path := "res://data/rulesets/%s/%s" % [rid, pair[0]]
 			if FileAccess.file_exists(path):
 				var t := load_json(path)

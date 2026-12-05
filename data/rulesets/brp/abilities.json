@@ -85,5 +85,38 @@
 		"amount": "1d3",
 		"skill": "first_aid",
 		"uses": 3
+	},
+	"brp_spell_heal": {
+		"name": "Heal (spell)",
+		"type": "heal",
+		"anim": "spellcast",
+		"range": 1.7,
+		"amount": "1d6",
+		"uses": 2,
+		"power": true,
+		"_doc": "BRP magic: Heal. Per-rest uses stand in for power points."
+	},
+	"brp_spell_ward": {
+		"name": "Protection (spell)",
+		"type": "buff",
+		"anim": "spellcast",
+		"range": 6.0,
+		"uses": 2,
+		"power": true,
+		"effects": {
+			"status": "brp_warded",
+			"rounds": 3
+		}
+	},
+	"brp_throw_holy_water": {
+		"name": "Holy Water",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 6.0,
+		"damage": "1d6",
+		"skill": "throw",
+		"db": false,
+		"element": "radiant",
+		"consumes": "brp_holy_water"
 	}
 }

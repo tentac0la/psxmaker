@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 
@@ -127,7 +127,14 @@ static func validate() -> Array:
 			for x in [a, b, GameState.surfaces_db["reactions"][a][b]]:
 				if not surf.has(str(x)):
 					p.append("surface reaction %s+%s: unknown surface '%s'" % [a, b, x])
-	# dialogue files
+	# dialogue files. A dialogue doesn't say which adventure (ruleset) plays it, so a check id must be
+	# known to the active ruleset or to the ruleset of some adventure in adventures.json.
+	var check_rulesets: Array = [Rules.ruleset]
+	var adv_tab := GameState.load_json("res://data/adventures.json")
+	for aid in adv_tab:
+		var arid := str(adv_tab[aid].get("ruleset", "")) if adv_tab[aid] is Dictionary else ""
+		if arid != "" and arid != Rules.ruleset.id and Ruleset.exists(arid):
+			check_rulesets.append(Ruleset.create(Rules.data, arid))
 	for f in GameData.file_ids("res://data/dialogue", "json"):
 		var dd := GameState.load_json("res://data/dialogue/%s.json" % f)
 		var nodes: Dictionary = dd.get("nodes", {})
@@ -138,7 +145,7 @@ static func validate() -> Array:
 			var targets: Array = [node.get("next", ""), node.get("else", "")]
 			for ch in node.get("choices", []):
 				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", "")])
-				if ch.has("check") and not Rules.ruleset.is_check_id(str(ch["check"].get("skill", ""))):
+				if ch.has("check") and not check_rulesets.any(func(r): return r.is_check_id(str(ch["check"].get("skill", "")))):
 					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])
 			for t in targets:
 				if str(t) != "" and not nodes.has(str(t)):

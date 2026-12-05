@@ -1,61 +1,274 @@
 {
 	"_doc": "BRP sample characters (one per professional archetype) and a small creature pool, merged into units_db. \"ruleset\": \"brp\" marks a BRP stat block. stats: STR CON SIZ INT POW DEX APP. skills: full percentages (missing = the skill's base). armor: points subtracted from each hit. parry: the skill used to parry (else Dodge). Story text is [PLACEHOLDER].",
 	"brp_soldier": {
-		"name": "Soldier", "ruleset": "brp", "profession": "soldier", "kind": "character",
-		"stats": {"str": 15, "con": 14, "siz": 14, "int": 11, "pow": 10, "dex": 12, "app": 10},
-		"skills": {"melee_weapon": 60, "brawl": 50, "dodge": 34, "missile_weapon": 40, "throw": 40, "command": 30, "first_aid": 40, "perception": 40, "climb": 50},
-		"armor": 4, "parry": "melee_weapon", "abilities": ["brp_broadsword"], "speed": 8, "sprite": "m_veteran", "color": "#b0b8c8", "role": "aggressive",
+		"name": "Soldier",
+		"ruleset": "brp",
+		"profession": "soldier",
+		"kind": "character",
+		"stats": {
+			"str": 15,
+			"con": 14,
+			"siz": 14,
+			"int": 11,
+			"pow": 10,
+			"dex": 12,
+			"app": 10
+		},
+		"skills": {
+			"melee_weapon": 60,
+			"brawl": 50,
+			"dodge": 34,
+			"missile_weapon": 40,
+			"throw": 40,
+			"command": 30,
+			"first_aid": 40,
+			"perception": 40,
+			"climb": 50
+		},
+		"armor": 4,
+		"parry": "melee_weapon",
+		"abilities": [
+			"brp_broadsword"
+		],
+		"speed": 8,
+		"sprite": "m_veteran",
+		"color": "#b0b8c8",
+		"role": "aggressive",
 		"bio": "[PLACEHOLDER]"
 	},
 	"brp_thief": {
-		"name": "Thief", "ruleset": "brp", "profession": "thief", "kind": "character",
-		"stats": {"str": 11, "con": 12, "siz": 10, "int": 14, "pow": 11, "dex": 16, "app": 12},
-		"skills": {"melee_weapon": 45, "dodge": 52, "stealth": 60, "hide": 50, "sleight_of_hand": 55, "fast_talk": 45, "appraise": 40, "climb": 60, "perception": 45},
-		"armor": 1, "parry": "melee_weapon", "abilities": ["brp_short_sword"], "speed": 10, "sprite": "rogue", "color": "#7a6a9a", "role": "aggressive",
+		"name": "Thief",
+		"ruleset": "brp",
+		"profession": "thief",
+		"kind": "character",
+		"stats": {
+			"str": 11,
+			"con": 12,
+			"siz": 10,
+			"int": 14,
+			"pow": 11,
+			"dex": 16,
+			"app": 12
+		},
+		"skills": {
+			"melee_weapon": 45,
+			"dodge": 52,
+			"stealth": 60,
+			"hide": 50,
+			"sleight_of_hand": 55,
+			"fast_talk": 45,
+			"appraise": 40,
+			"climb": 60,
+			"perception": 45
+		},
+		"armor": 1,
+		"parry": "melee_weapon",
+		"abilities": [
+			"brp_short_sword"
+		],
+		"speed": 10,
+		"sprite": "rogue",
+		"color": "#7a6a9a",
+		"role": "aggressive",
 		"bio": "[PLACEHOLDER]"
 	},
 	"brp_hunter": {
-		"name": "Hunter", "ruleset": "brp", "profession": "hunter", "kind": "character",
-		"stats": {"str": 13, "con": 13, "siz": 12, "int": 12, "pow": 11, "dex": 15, "app": 9},
-		"skills": {"missile_weapon": 60, "melee_weapon": 35, "dodge": 40, "track": 60, "stealth": 50, "listen": 50, "perception": 55, "ride": 40},
-		"armor": 2, "abilities": ["brp_bow", "brp_dagger"], "speed": 9, "sprite": "ranger", "color": "#6a9a5a", "role": "ranged",
+		"name": "Hunter",
+		"ruleset": "brp",
+		"profession": "hunter",
+		"kind": "character",
+		"stats": {
+			"str": 13,
+			"con": 13,
+			"siz": 12,
+			"int": 12,
+			"pow": 11,
+			"dex": 15,
+			"app": 9
+		},
+		"skills": {
+			"missile_weapon": 60,
+			"melee_weapon": 35,
+			"dodge": 40,
+			"track": 60,
+			"stealth": 50,
+			"listen": 50,
+			"perception": 55,
+			"ride": 40
+		},
+		"armor": 2,
+		"abilities": [
+			"brp_bow",
+			"brp_dagger"
+		],
+		"speed": 9,
+		"sprite": "ranger",
+		"color": "#6a9a5a",
+		"role": "ranged",
 		"bio": "[PLACEHOLDER]"
 	},
 	"brp_priest": {
-		"name": "Priest", "ruleset": "brp", "profession": "priest", "kind": "character",
-		"stats": {"str": 11, "con": 12, "siz": 12, "int": 14, "pow": 16, "dex": 10, "app": 13},
-		"skills": {"melee_weapon": 35, "dodge": 25, "persuade": 60, "insight": 50, "knowledge": 55, "perform": 40, "first_aid": 45, "command": 35},
-		"armor": 1, "parry": "melee_weapon", "abilities": ["brp_quarterstaff", "brp_first_aid"], "speed": 8, "sprite": "m_priest", "color": "#d8c890", "role": "aggressive",
+		"name": "Priest",
+		"ruleset": "brp",
+		"profession": "priest",
+		"kind": "character",
+		"stats": {
+			"str": 11,
+			"con": 12,
+			"siz": 12,
+			"int": 14,
+			"pow": 16,
+			"dex": 10,
+			"app": 13
+		},
+		"skills": {
+			"melee_weapon": 35,
+			"dodge": 25,
+			"persuade": 60,
+			"insight": 50,
+			"knowledge": 55,
+			"perform": 40,
+			"first_aid": 45,
+			"command": 35
+		},
+		"armor": 1,
+		"parry": "melee_weapon",
+		"abilities": [
+			"brp_quarterstaff",
+			"brp_spell_heal",
+			"brp_spell_ward"
+		],
+		"speed": 8,
+		"sprite": "m_priest",
+		"color": "#d8c890",
+		"role": "aggressive",
 		"bio": "[PLACEHOLDER]"
 	},
 	"brp_physician": {
-		"name": "Physician", "ruleset": "brp", "profession": "physician", "kind": "character",
-		"stats": {"str": 9, "con": 11, "siz": 11, "int": 16, "pow": 12, "dex": 12, "app": 12},
-		"skills": {"medicine": 60, "first_aid": 70, "research": 55, "knowledge": 45, "insight": 40, "persuade": 35, "melee_weapon": 25, "dodge": 30},
-		"armor": 0, "abilities": ["brp_dagger", "brp_first_aid"], "speed": 8, "sprite": "cleric", "color": "#e0e0e0", "role": "aggressive",
+		"name": "Physician",
+		"ruleset": "brp",
+		"profession": "physician",
+		"kind": "character",
+		"stats": {
+			"str": 9,
+			"con": 11,
+			"siz": 11,
+			"int": 16,
+			"pow": 12,
+			"dex": 12,
+			"app": 12
+		},
+		"skills": {
+			"medicine": 60,
+			"first_aid": 70,
+			"research": 55,
+			"knowledge": 45,
+			"insight": 40,
+			"persuade": 35,
+			"melee_weapon": 25,
+			"dodge": 30
+		},
+		"armor": 0,
+		"abilities": [
+			"brp_dagger",
+			"brp_first_aid"
+		],
+		"speed": 8,
+		"sprite": "cleric",
+		"color": "#e0e0e0",
+		"role": "aggressive",
 		"bio": "[PLACEHOLDER]"
 	},
 	"brp_wolf": {
-		"name": "Wolf", "ruleset": "brp", "kind": "creature", "faction": "enemy",
-		"stats": {"str": 10, "con": 11, "siz": 8, "int": 5, "pow": 10, "dex": 14, "app": 0},
-		"skills": {"bite": 50, "dodge": 40, "perception": 50, "track": 70, "stealth": 50},
-		"armor": 1, "abilities": ["brp_bite"], "speed": 12, "sprite": "lpc_wolf", "scale": 0.8, "role": "aggressive", "sight": 7, "xp": 0,
+		"name": "Wolf",
+		"ruleset": "brp",
+		"kind": "creature",
+		"faction": "enemy",
+		"stats": {
+			"str": 10,
+			"con": 11,
+			"siz": 8,
+			"int": 5,
+			"pow": 10,
+			"dex": 14,
+			"app": 0
+		},
+		"skills": {
+			"bite": 50,
+			"dodge": 40,
+			"perception": 50,
+			"track": 70,
+			"stealth": 50
+		},
+		"armor": 1,
+		"abilities": [
+			"brp_bite"
+		],
+		"speed": 12,
+		"sprite": "lpc_wolf",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 7,
+		"xp": 0,
 		"source": "BRP Universal Game Engine creature list (Wolf), ORC License"
 	},
 	"brp_skeleton": {
-		"name": "Skeleton", "ruleset": "brp", "kind": "creature", "faction": "enemy",
-		"stats": {"str": 11, "con": 10, "siz": 13, "int": 0, "pow": 1, "dex": 11, "app": 0},
+		"name": "Skeleton",
+		"ruleset": "brp",
+		"kind": "creature",
+		"faction": "enemy",
+		"stats": {
+			"str": 11,
+			"con": 10,
+			"siz": 13,
+			"int": 0,
+			"pow": 1,
+			"dex": 11,
+			"app": 0
+		},
 		"hp": 12,
-		"skills": {"melee_weapon": 35, "dodge": 10},
-		"armor": 0, "parry": "melee_weapon", "abilities": ["brp_broadsword"], "speed": 8, "sprite": "m_skeleton", "role": "aggressive", "xp": 0,
+		"skills": {
+			"melee_weapon": 35,
+			"dodge": 10
+		},
+		"armor": 0,
+		"parry": "melee_weapon",
+		"abilities": [
+			"brp_broadsword"
+		],
+		"speed": 8,
+		"sprite": "m_skeleton",
+		"role": "aggressive",
+		"xp": 0,
 		"immune_sanity": true,
 		"source": "BRP Universal Game Engine creature list (Skeleton), ORC License"
 	},
 	"brp_zombie": {
-		"name": "Zombie", "ruleset": "brp", "kind": "creature", "faction": "enemy",
-		"stats": {"str": 18, "con": 16, "siz": 13, "int": 0, "pow": 1, "dex": 6, "app": 0},
-		"skills": {"brawl": 40, "dodge": 0},
-		"armor": 0, "abilities": ["brp_fist"], "speed": 6, "sprite": "m_zombie", "role": "aggressive", "xp": 0,
+		"name": "Zombie",
+		"ruleset": "brp",
+		"kind": "creature",
+		"faction": "enemy",
+		"stats": {
+			"str": 18,
+			"con": 16,
+			"siz": 13,
+			"int": 0,
+			"pow": 1,
+			"dex": 6,
+			"app": 0
+		},
+		"skills": {
+			"brawl": 40,
+			"dodge": 0
+		},
+		"armor": 0,
+		"abilities": [
+			"brp_fist"
+		],
+		"speed": 6,
+		"sprite": "m_zombie",
+		"role": "aggressive",
+		"xp": 0,
 		"source": "BRP Universal Game Engine creature list (Zombie), ORC License"
 	}
 }

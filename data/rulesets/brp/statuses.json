@@ -1,0 +1,10 @@
+{
+	"_doc": "BRP statuses, merged into statuses_db.",
+	"brp_warded": {
+		"name": "Warded",
+		"mods": {
+			"ac": 2
+		},
+		"desc": "Protection: +2 armour."
+	}
+}

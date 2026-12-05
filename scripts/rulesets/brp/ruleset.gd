@@ -498,8 +498,90 @@ func sheet_lines(u) -> Array:
 	]
 
 
-func ui_path(_kind: String) -> String:
-	return ""   # no creator / level-up / spellbook yet: a fixed party of sample characters
+func ui_path(kind: String) -> String:
+	return "res://scenes/brp_creator.tscn" if kind == "creator" else ""   # no levels, no spellbook
+
+
+# --- Ruleset events and items ------------------------------------------------------------
+
+## {"sanity": "1d3"}: restores Sanity up to the maximum.
+func item_use(spec: Dictionary, target) -> Array:
+	var out: Array = []
+	if spec.has("sanity"):
+		var n := Dice.roll(str(spec["sanity"]))
+		target.rs["san"] = mini(int(target.rs.get("san", max_sanity(target))) + n, max_sanity(target))
+		out.append("restores %d Sanity" % n)
+	return out
+
+
+## {"type": "ruleset", "sanity": ["0", "1d4"]}: every party member makes a Sanity roll.
+## Sets flag "sanity_failed" if anyone failed.
+func dialogue_event(ev: Dictionary, party: Array) -> Array:
+	var out: Array = []
+	if ev.has("sanity"):
+		var loss: Array = ev["sanity"]
+		var any_fail := false
+		for u in party:
+			var r := sanity_check(u, str(loss[0]), str(loss[1]))
+			any_fail = any_fail or not r["success"]
+			out.append("%s: Sanity [%02d] %s, loses %d (SAN %d)" % [u.display_name, r["roll"], "ok" if r["success"] else "FAILED", r["loss"], r["san"]])
+		var gs = Engine.get_main_loop().root.get_node_or_null("GameState")
+		if gs:
+			gs.set_flag("sanity_failed", any_fail)
+	return out
+
+
+# --- Character creation (scenes/brp_creator.tscn) -----------------------------------------
+
+func professions() -> Dictionary:
+	var t := GameData.table(DIR + "professions")
+	t.erase("_doc")
+	return t
+
+
+func creation() -> Dictionary:
+	return brp().get("creation", {})
+
+
+## Rolls the seven characteristics (3d6, SIZ and INT 2d6+6).
+func roll_characteristics() -> Dictionary:
+	var out := {}
+	var rolls: Dictionary = creation().get("rolls", {})
+	for ch in characteristics():
+		out[ch] = Dice.roll(str(rolls.get(ch, "3d6")))
+	return out
+
+
+## {"profession": points for professional skills, "personal": INT x 10 for any skill}.
+func skill_points(stats: Dictionary) -> Dictionary:
+	return {"profession": int(creation().get("profession_points", 250)),
+		"personal": int(stats.get("int", 10)) * int(creation().get("personal_mult", 10))}
+
+
+## Base chance of a skill for raw characteristics (before a unit exists).
+func base_for(stats: Dictionary, skill: String) -> int:
+	var b = skill_table().get(skill, {}).get("base", 0)
+	if b is Dictionary:
+		return int(stats.get(str(b.get("stat", "dex")), 10)) * int(b.get("x", 1))
+	return int(b)
+
+
+## The protagonist's units.json-style definition. alloc: skill -> points added to the base.
+func build_character(char_name: String, stats: Dictionary, prof_id: String, alloc: Dictionary) -> Dictionary:
+	var pr: Dictionary = professions().get(prof_id, {})
+	var sk := {}
+	for k in alloc:
+		if int(alloc[k]) > 0:
+			sk[k] = base_for(stats, str(k)) + int(alloc[k])
+	for k in pr.get("skills", []):   # the profession's skills always show on the sheet
+		if not sk.has(k):
+			sk[k] = base_for(stats, str(k))
+	var d := {"name": char_name, "ruleset": "brp", "kind": "character", "profession": prof_id, "stats": stats.duplicate(),
+		"skills": sk, "armor": int(pr.get("armor", 0)), "abilities": pr.get("abilities", []).duplicate(),
+		"sprite": str(pr.get("sprite", "fighter")), "speed": 9, "color": "#e8d27a"}
+	if pr.has("parry"):
+		d["parry"] = pr["parry"]
+	return d
 
 
 # --- Validation ----------------------------------------------------------------------
@@ -578,6 +660,22 @@ static func validate_content(p: Array) -> void:
 			elif professions.has(prof):
 				p.append("%s: profession '%s' already has a sample character (%s)" % [where, prof, professions[prof]])
 			professions[prof] = uid
+	var profs := GameData.table(DIR + "professions")
+	for pid in profs:
+		if str(pid).begins_with("_"):
+			continue
+		var pd: Dictionary = profs[pid]
+		for sk in pd.get("skills", []):
+			if not skills.has(str(sk)):
+				p.append("brp profession %s: unknown skill '%s'" % [pid, sk])
+		for a in pd.get("abilities", []):
+			if not abilities.has(str(a)):
+				p.append("brp profession %s: unknown ability '%s'" % [pid, a])
+		if pd.has("sample") and str(units.get(str(pd["sample"]), {}).get("profession", "")) != str(pid):
+			p.append("brp profession %s: sample '%s' is not a %s" % [pid, pd["sample"], pid])
+	for ch in rules.get("creation", {}).get("rolls", {}):
+		if not ch in chars:
+			p.append("brp rules.json creation: '%s' is not a characteristic" % ch)
 	for pid in rules.get("party", []):
 		if not units.has(str(pid)):
 			p.append("brp rules.json party: unknown unit '%s'" % pid)

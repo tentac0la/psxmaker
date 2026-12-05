@@ -259,6 +259,16 @@ func start_party() -> Array:
 	return []
 
 
+## A consumable's "use": {"ruleset": {...}} block. Returns effect texts. 5e: none.
+func item_use(_spec: Dictionary, _target) -> Array:
+	return []
+
+
+## A dialogue event {"type": "ruleset", ...} for the party. Returns log lines. 5e: none.
+func dialogue_event(_ev: Dictionary, _party: Array) -> Array:
+	return []
+
+
 # --- Advancement -------------------------------------------------------------------
 
 func level_cap() -> int:
