@@ -480,7 +480,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		if ck.has("vs"):
 			var vs: Dictionary = ck["vs"]
 			_pick_row(rv, "", vs, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
-			_pick_row(rv, "using", vs, "stat", ["str", "dex", "con", "int", "wis", "cha"])
+			_pick_row(rv, "using", vs, "stat", Array(Ruleset.active().stats()))
 			dc.editable = false
 			dc.tooltip_text = "Not used: the opponent rolls."
 		var r2 := HBoxContainer.new()
