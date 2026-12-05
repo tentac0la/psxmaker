@@ -36,17 +36,27 @@ func _ready() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 16)
 	add_child(root)
+	# both columns scroll and share the width: long pick-list text used to widen the left one until the
+	# right one was a few pixels wide and its wrapping labels drew one letter per row
+	var lscroll := ScrollContainer.new()
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lscroll.size_flags_stretch_ratio = 1.4
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(300, 0)
-	root.add_child(left)
-	UIKit.title(left, "New character (Forged in the Dark)")
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lscroll.add_child(left)
+	var title_row := HBoxContainer.new()   # title + "?" (the ruleset's plain-language guide, data "help")
+	left.add_child(title_row)
+	UIKit.title(title_row, "New character (Forged in the Dark)")
+	UIKit.help_button(title_row, self, "How %s works" % rs.display_name(), rs.help_text())
 	UIKit.label(left, "Name")
 	_name = LineEdit.new()
 	_name.text = "[PLACEHOLDER]"
 	_name.text_changed.connect(func(_t): _refresh())
 	left.add_child(_name)
 	UIKit.label(left, "Playbook")
-	var pick := OptionButton.new()
+	var pick := _picker()
 	var pbs: Dictionary = rs.class_table()
 	for pid in pbs:
 		pick.add_item(str(pbs[pid].get("name", pid)))
@@ -55,18 +65,18 @@ func _ready() -> void:
 	left.add_child(pick)
 	_info = UIKit.label(left, "", 11)
 	UIKit.label(left, "Special ability")
-	_special_pick = OptionButton.new()
+	_special_pick = _picker()
 	_special_pick.item_selected.connect(func(i): special = str(_special_pick.get_item_metadata(i)); _refresh())
 	left.add_child(_special_pick)
 	UIKit.label(left, "Vice")
-	var vp := OptionButton.new()
+	var vp := _picker()
 	for v in rs.vices():
 		vp.add_item(str(v).capitalize())
 		vp.set_item_metadata(vp.item_count - 1, v)
 	vp.item_selected.connect(func(i): vice = str(vp.get_item_metadata(i)))
 	left.add_child(vp)
 	UIKit.label(left, "Crew type")
-	var cp := OptionButton.new()
+	var cp := _picker()
 	var crews: Dictionary = rs.t("crews")
 	for cid in crews:
 		if not str(cid).begins_with("_"):
@@ -82,12 +92,15 @@ func _ready() -> void:
 	_begin = UIKit.button(brow, "Begin", begin, 110)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.custom_minimum_size.x = 220
 	root.add_child(right)
 	_left = UIKit.label(right, "", 12)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)
 	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(box)
 	for a in rs.stats():
 		UIKit.label(box, str(a).to_upper(), 11)
@@ -96,11 +109,23 @@ func _ready() -> void:
 			box.add_child(row)
 			UIKit.button(row, "-", change.bind(str(act), -1), 28)
 			UIKit.button(row, "+", change.bind(str(act), 1), 28)
-			_rows[str(act)] = UIKit.label(row, "")
+			var rl := UIKit.label(row, "")
+			rl.autowrap_mode = TextServer.AUTOWRAP_OFF   # "Hunt  ●●○" never needs wrapping; wrapping in a row squeezes it to one letter
+			rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_rows[str(act)] = rl
 	if cp.item_count > 0:
 		pick_crew(str(cp.get_item_metadata(0)))
 	if pick.item_count > 0:
 		pick_playbook(str(pick.get_item_metadata(0)))
+
+
+## A pick list that clips long entries instead of stretching the column.
+func _picker() -> OptionButton:
+	var o := OptionButton.new()
+	o.clip_text = true
+	o.fit_to_longest_item = false
+	o.custom_minimum_size.x = 120
+	return o
 
 
 func pick_crew(cid: String) -> void:

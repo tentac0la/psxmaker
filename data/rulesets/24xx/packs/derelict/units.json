@@ -185,7 +185,8 @@
 		],
 		"sprite": "lpc_bat",
 		"role": "aggressive",
-		"sight": 7
+		"sight": 7,
+		"confront": "!drones_passed"
 	},
 	"24xx_derelict_crawler": {
 		"name": "Rust crawler",
@@ -197,7 +198,8 @@
 		],
 		"sprite": "lpc_spider",
 		"role": "aggressive",
-		"sight": 6
+		"sight": 6,
+		"confront": "!crawlers_passed"
 	},
 	"24xx_derelict_warden": {
 		"name": "Deck warden",
@@ -210,6 +212,7 @@
 		"sprite": "m_knight",
 		"role": "aggressive",
 		"sight": 7,
-		"scale": 1.1
+		"scale": 1.1,
+		"confront": "!warden_handled"
 	}
 }

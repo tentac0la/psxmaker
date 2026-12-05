@@ -78,6 +78,8 @@ func _brp_sanctum() -> void:
 	_ground("Floor", Vector3(0, -0.25, 0), Vector3(10, 0.5, 10), DUNGEON)
 	_block("Dais", Vector3(0, 0.25, -2.5), Vector3(4, 0.5, 3), "platform")
 	_tex("Dais", CEMENT)
+	_block("DaisStep", Vector3(0, 0.125, -0.6), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
+	_tex("DaisStep", CEMENT)
 	_edge("Col", ["dungeon_column"], Vector2(4.5, 4.5), 2.2, [{"side": "s", "from": -1.5, "to": 1.5}], 81)
 	_spawn("Start", "start", Vector3(0, 0, 2.0))
 	_spawn("FromCrypt", "from_crypt", Vector3(0, 0, 2.0))

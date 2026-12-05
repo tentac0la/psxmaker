@@ -59,6 +59,7 @@ func run(m) -> void:
 
 
 func _core_checks(rs: Ruleset24xx) -> void:
+	ok("no_bg3_help_action", not rs.help_action() and Ruleset.create({}, "dnd5e").help_action())
 	ok("bands", rs.tier(2) == "fail" and rs.tier(3) == "mixed" and rs.tier(4) == "mixed" and rs.tier(5) == "full" and rs.tier(6) == "full")
 	ok("pool_sizes", rs.roll_pool(0)["rolls"].size() == 1 and rs.roll_pool(1)["rolls"].size() == 2 and rs.roll_pool(-2)["rolls"].size() == 3
 		and rs.roll_pool(9)["rolls"].size() == 3)
@@ -207,7 +208,18 @@ func _adventure(rs: Ruleset24xx) -> void:
 		await rest_if_hurt()
 	say("dock: briefed %s crate %s alarm %d" % [GameState.get_flag("briefed"), GameState.get_flag("crate_open"), rs.track_value("alarm")])
 	await go("24xx_derelict_hold", "from_dock")
-	await talk_unit("24xx_derelict_drone", ["Attack"])
+	# the drones are threats, not bystanders: walking up to them makes them confront the crew
+	var lead: Unit = main.leader()
+	lead.follow_path(main.nav_path(lead.global_position, Vector3(0, 0, -1.0)))
+	for i in 40:
+		await _wait(0.25)
+		if Dialogue.active:
+			break
+	ok("drones_confront_on_sight", Dialogue.active)
+	if Dialogue.active:
+		await talk_through(["Attack"])
+	else:
+		await talk_unit("24xx_derelict_drone", ["Attack"])
 	await fight("hold")
 	for i in 5:
 		if GameState.get_flag("locker_open"):

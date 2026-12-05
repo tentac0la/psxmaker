@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args() or "--campaign-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args() or "--campaign-test" in OS.get_cmdline_user_args() or "--reach-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -102,6 +102,7 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
+		await _adventure_intro()
 	var cut_at := OS.get_cmdline_user_args().find("--cutscene")   # Cutscene editor's Test button
 	if cut_at >= 0 and cut_at + 1 < OS.get_cmdline_user_args().size():
 		await cutscenes.play(OS.get_cmdline_user_args()[cut_at + 1])
@@ -144,6 +145,9 @@ func _ready() -> void:
 	elif "--custom-test" in OS.get_cmdline_user_args():   # -- --adventure 24xx_derelict_data --custom-test
 		_pbta_test = CustomTest.new()
 		_pbta_test.run(self)
+	elif "--reach-test" in OS.get_cmdline_user_args():   # -- --adventure <id> --reach-test <room>,<room>
+		_pbta_test = ReachTest.new()
+		_pbta_test.run(self)
 	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
 		_brp_adv_test = BrpAdventureTest.new()
 		_brp_adv_test.run(self)
@@ -167,6 +171,9 @@ func _ready() -> void:
 			var sbd := SpellbookDialog.new()
 			add_child(sbd)
 			sbd.open(party.filter(func(pu): return pu.unit_id == "wizard")[0])
+		elif "intro" in args:   # -- --adventure <id> --shot intro: the adventure's opening card
+			var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+			chapter_card(str(ad.get("name", "")), str(ad.get("desc", "")), 30.0)
 		elif "partymenu" in args:
 			party_menu.open_menu(self)
 		elif "rotate" in args:
@@ -558,6 +565,19 @@ func _update_followers() -> void:
 
 func _check_sight() -> void:
 	for e in room.get_units():
+		if e.faction == "neutral" and e.alive and e.dialogue_id != "" and e.base.has("confront"):
+			# a threat that talks first (units.json "confront": condition, e.g. "!drones_passed"): on sight it
+			# opens its dialogue (sneak past / fight) instead of standing around like an NPC
+			if not e.has_meta("confronted") and Rules.eval(str(e.base["confront"])) and not Dialogue.active and _sees_party(e):
+				for g in room.get_units():   # once per visit: backing off doesn't loop the same scene
+					if g == e or (e.group_tag != "" and g.group_tag == e.group_tag):
+						g.set_meta("confronted", true)
+				hud.post("%s spotted you!" % e.display_name)
+				Audio.sfx("spotted")
+				set_sneaking(false)
+				_talk(e)
+				return
+			continue
 		if e.faction != "enemy":
 			continue
 		for p in party:
@@ -578,6 +598,14 @@ func _check_sight() -> void:
 					hud.post("Ambush! Surprised: " + ", ".join(caught.map(func(m): return m.display_name)))
 				start_combat(caught)
 				return
+
+
+func _sees_party(e: Unit) -> bool:
+	for p in party:
+		if p.alive and MoveRules.flat_dist(e.global_position, p.global_position) <= e.sight_radius \
+				and combat.has_los(e.global_position, combat.aim(p)):
+			return true
+	return false
 
 
 func _apply_dither() -> void:
@@ -669,6 +697,30 @@ func drop_item(id: String) -> void:
 
 
 ## BG3's Help: get a downed ally back up at 1 HP.
+## A group (or one unit uid) leaves: they head for the nearest exit, then vanish and stay gone (room "dead" list,
+## the same record that keeps the slain from respawning). Used when a dialogue says they go (Compel, sneak past).
+func leave_room(group: String) -> void:
+	var goers: Array = room.get_units().filter(func(u): return u.alive and (u.group_tag == group or u.uid == group))
+	for u in goers:
+		GameState.mark_dead(room.room_id, u.uid)
+		u.faction = "neutral"
+		u.dialogue_id = ""
+		var best: Vector3 = u.global_position + (u.global_position - leader().global_position).normalized() * 6.0
+		var best_d := INF
+		for ex in room.exits:
+			var d := MoveRules.flat_dist(u.global_position, ex["pos"])
+			if d < best_d:
+				best_d = d
+				best = ex["pos"]
+		u.follow_path(nav_path(u.global_position, best))
+	if goers.is_empty():
+		return
+	await get_tree().create_timer(2.0).timeout
+	for u in goers:
+		if is_instance_valid(u):
+			u.queue_free()
+
+
 func help_up(helper: Unit, downed: Unit) -> void:
 	downed.revive(1)
 	helper.act("", downed.global_position)
@@ -854,6 +906,8 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 				active_camp.want_party = true
 			else:
 				await party_menu.open_menu(self)
+		"leave":   # {"type": "leave", "group": "raiders"}: they walk off and are gone from this room for good
+			leave_room(str(ev.get("group", "")))
 		"start_combat":
 			if ev.has("flag"):
 				GameState.set_flag(ev["flag"])
@@ -944,6 +998,15 @@ func _choose_chapter(options: Array) -> int:
 	return picked
 
 
+## A new adventure (not a campaign chapter, which has its own intro) opens on its name and set-up (adventures.json "desc").
+func _adventure_intro() -> void:
+	if GameState.adventure == "" or GameState.campaign != "" or smoke_test:
+		return
+	var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+	if str(ad.get("desc", "")) != "":
+		await chapter_card(str(ad.get("name", GameState.adventure)), str(ad["desc"]), 6.0)
+
+
 ## Full-screen title card over black: a chapter heading and/or a line ("Three days later...").
 func chapter_card(title: String, text: String, seconds := 2.5) -> void:
 	last_card = title
@@ -970,6 +1033,8 @@ func chapter_card(title: String, text: String, seconds := 2.5) -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_font_size_override("font_size", pair[1])
 		l.add_theme_color_override("font_color", pair[2])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long set-up text wraps instead of running off screen
+		l.custom_minimum_size.x = minf(560.0, get_viewport().get_visible_rect().size.x - 40.0)
 		box.add_child(l)
 	var tw := create_tween()
 	tw.tween_property(bg, "modulate:a", 1.0, 0.4)
@@ -1135,7 +1200,7 @@ func _combat_click() -> void:
 	if busy or u == null or combat.is_ai_controlled(u):
 		return
 	var obj = _pick_object()
-	if selected_ability == "" and obj is Unit and obj.faction == "party" and not obj.alive:
+	if selected_ability == "" and obj is Unit and obj.faction == "party" and not obj.alive and Rules.ruleset.help_action():
 		if MoveRules.flat_dist(u.global_position, obj.global_position) > TALK_RANGE:
 			hud.post("Get next to %s to help them up." % obj.display_name)
 		elif not u.has_action:

@@ -1,5 +1,5 @@
 {
-	"_doc": "fitd streets: the checkpoint. A group Prowl check (the best roller carries the crew), Sway as the other way.",
+	"_doc": "fitd streets: the checkpoint (the hunters confront you on sight, or use the Gate sign). A group Prowl check (the best roller carries the crew) or Sway gets you past: the watch is gone for good. A miss or Rush starts the fight.",
 	"ruleset": "fitd",
 	"start": "look",
 	"nodes": {
@@ -32,13 +32,19 @@
 					"if": "!fitd_gate_open"
 				},
 				{
+					"text": "Rush them.",
+					"next": "fight",
+					"if": "!fitd_gate_open"
+				},
+				{
+					"text": "Back off into the dark.",
+					"next": "",
+					"if": "!fitd_gate_open"
+				},
+				{
 					"text": "The way is clear.",
 					"next": "",
 					"if": "fitd_gate_open"
-				},
-				{
-					"text": "Leave.",
-					"next": ""
 				}
 			]
 		},
@@ -53,7 +59,8 @@
 				"type": "ruleset",
 				"do": "xp",
 				"trigger": "playbook"
-			}
+			},
+			"next": "gone"
 		},
 		"slipped_cost": {
 			"speaker": "",
@@ -66,7 +73,8 @@
 				"type": "ruleset",
 				"do": "crew",
 				"heat": 1
-			}
+			},
+			"next": "gone"
 		},
 		"seen": {
 			"speaker": "",
@@ -77,6 +85,25 @@
 				"do": "clock",
 				"clock": "alarm",
 				"ticks": 2
+			},
+			"next": "fight"
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Behind you the watch changes over, none the wiser.",
+			"event": {
+				"type": "leave",
+				"group": "checkpoint"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Steel comes out.",
+			"event": {
+				"type": "start_combat",
+				"group": "checkpoint"
 			}
 		}
 	}

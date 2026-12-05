@@ -1,5 +1,9 @@
 {
 	"_doc": "Ruleset registry entry. The data-driven ruleset: reads data/systems/<system>/system.json (docs/system_format.md). An adventure picks a system with \"ruleset\": \"custom\", \"system\": \"<id>\".",
 	"name": "Custom system (data)",
-	"script": "res://scripts/rulesets/custom/ruleset.gd"
+	"script": "res://scripts/rulesets/custom/ruleset.gd",
+	"help": [
+		"This system is defined in data (Story > Systems). Its creator walks you through the steps the author set up; each step explains what it does.",
+		"Look at the roll description in the system's own help text if the author wrote one."
+	]
 }

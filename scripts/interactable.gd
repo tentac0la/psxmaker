@@ -37,7 +37,17 @@ func _use_prop_art(prop_id: String) -> void:
 	for c in _visual.get_children():
 		if c is MeshInstance3D:
 			c.visible = false
+	if data.get("marker", false):   # make it obvious where to click: art stood on the spot, a "use" ring under it
+		_visual.position = Vector3.ZERO
+		s.ready.connect(func():   # mesh transforms are only known once it's in the tree
+			var box: AABB = PSXProp._aabb(s)
+			var c := box.get_center()
+			s.position = Vector3(-c.x, -box.position.y, -c.z) * s.scale)
 	_visual.add_child(s)
+	if data.get("marker", false):
+		var ring := Placeholder.ground_ring(float(data.get("marker_radius", 0.9)), Color("#7fe0ff"), 0.6)
+		ring.name = "UseMarker"
+		add_child(ring)
 
 
 func display_name() -> String:
@@ -331,6 +341,7 @@ func _build_visual() -> void:
 		mi.mesh = cyl
 		mi.material_override = Placeholder.psx_material(Color("#8a3a22"), Color("#5a2414"))
 		_visual.position.y = 0.45
-		_area = Placeholder.ground_ring(radius(), Color("#ff6a3f"), 0.25)
-		add_child(_area)
+		if data.has("area_radius") or data.has("damage"):   # only things that blow up / spill show what they'd hit
+			_area = Placeholder.ground_ring(radius(), Color("#ff6a3f"), 0.25)
+			add_child(_area)
 	_visual.add_child(mi)

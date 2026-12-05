@@ -58,6 +58,18 @@ func _ready() -> void:
 	_adv.select(0)
 	_adv.visible = not adv_ids.is_empty()
 	col.add_child(_adv)
+	# the picked adventure's set-up in a line or three (adventures.json "desc")
+	var blurb := UIKit.label(col, "", 11)
+	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	blurb.custom_minimum_size = Vector2(360, 0)
+	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	blurb.add_theme_color_override("font_color", Color("#c8c0a8"))
+	var show_blurb := func(i: int) -> void:
+		var aid := str(_adv_ids[i])
+		blurb.text = str(advs.get(aid, {}).get("desc", "")) if aid != "" else ""
+		blurb.visible = blurb.text != ""
+	_adv.item_selected.connect(show_blurb)
+	show_blurb.call(0)
 	UIKit.button(col, "New game", func(): _new_game(str(_adv_ids[_adv.selected])), 220)
 	_campaigns_ui(col)
 	UIKit.button(col, "Load", func(): _load.open("load"), 220).disabled = latest == ""

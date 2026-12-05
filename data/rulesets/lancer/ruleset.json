@@ -1,1 +1,10 @@
-{"name": "Lancer (unofficial, Lancer Third Party License)", "script": "res://scripts/rulesets/lancer/ruleset.gd"}
+{
+	"name": "Lancer (unofficial, Lancer Third Party License)",
+	"script": "res://scripts/rulesets/lancer/ruleset.gd",
+	"help": [
+		"Core roll: roll a d20 and add your bonuses; 10 or higher succeeds on checks, and attacks must beat the target's Evasion or E-Defense. Accuracy adds d6s and keeps the highest, Difficulty subtracts the highest.",
+		"You are a pilot and a mech. Pilot triggers are trained talents (+2, +4 or +6 when they fit). Mech skills: Hull (toughness, armour), Agility (speed, evasion), Systems (tech attacks, electronic defense), Engineering (heat capacity, repairs).",
+		"Structure and stress are your mech's lives: running out of HP or overheating costs one. Heat builds when you push systems.",
+		"Pick a frame that fits your role (sturdy, fast, technical), then raise the matching mech skill and choose weapons and systems for it."
+	]
+}

@@ -108,6 +108,9 @@ static func _sprite_face(id: String, info: Dictionary, full := false) -> Texture
 		if def.has("texture") and ResourceLoader.exists(str(def["texture"])):
 			var sheet: Image = load(str(def["texture"])).get_image()
 			img = _face_from(sheet, def, full)
+	if img == null and id != "player" and GameData.content("units").get(id, {}) is Dictionary \
+			and GameData.content("units")[id].has("class") and GameData.content("units")[id].has("model"):
+		img = _look_face(Appearance.default_look(), full)   # party members drawn as 3D models (Lancer pilots): a face from the default look
 	if img == null:
 		return null
 	if full:
@@ -135,7 +138,17 @@ static func _player_face(full := false) -> Image:
 	if not Engine.get_main_loop() or not Engine.get_main_loop().root.has_node("GameState"):
 		return null
 	var gs = Engine.get_main_loop().root.get_node("GameState")
-	return _look_face(gs.player_def.get("appearance", {}), full)
+	var pdef: Dictionary = gs.player_def
+	var look: Dictionary = pdef.get("appearance", {})
+	if not look.is_empty():
+		return _look_face(look, full)
+	# No layered look (BRP/FitD creators, data systems without a look step, model-only units):
+	# use the player's sprite if it has one, else a face generated from the default appearance.
+	var sdef: Dictionary = GameData.table("sprites").get(str(pdef.get("sprite", "")), {})
+	if sdef.has("texture") and ResourceLoader.exists(str(sdef["texture"])):
+		var sheet: Image = load(str(sdef["texture"])).get_image()
+		return _face_from(sheet, sdef, full)
+	return _look_face(Appearance.default_look(), full)
 
 
 ## Any layered look (creator character or a companion with "appearance"), stacked on the CPU.

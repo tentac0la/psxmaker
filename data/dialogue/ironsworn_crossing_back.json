@@ -1,0 +1,104 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow': the river crossing at the ford. The river can't be waded; Face Danger (+edge) gets you over the stones. Once you've found the way, crossing is free.",
+	"ruleset": "ironsworn",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "The river runs fast and cold over slick stones. The trail home lies beyond.",
+			"if": "!ford_crossed",
+			"else": "known",
+			"choices": [
+				{
+					"text": "Face Danger: pick your way across the stones.",
+					"check": {
+						"skill": "face_danger",
+						"who": "best"
+					},
+					"success": "over",
+					"partial": "over_cost",
+					"failure": "swept"
+				},
+				{
+					"text": "Stay on this bank.",
+					"next": ""
+				}
+			]
+		},
+		"over": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "Strong hit: sure-footed, you cross without a splash.",
+			"set": {
+				"ford_crossed": true
+			},
+			"event": {
+				"type": "travel",
+				"room": "ironsworn_ford",
+				"spawn": "south_bank"
+			}
+		},
+		"over_cost": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "Weak hit: you make it over, but your packs are soaked (-1 supply).",
+			"set": {
+				"ford_crossed": true
+			},
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": -1,
+				"do": "meter"
+			},
+			"next": "over_after"
+		},
+		"over_after": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "You climb out on the far bank.",
+			"event": {
+				"type": "travel",
+				"room": "ironsworn_ford",
+				"spawn": "south_bank"
+			}
+		},
+		"swept": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "Miss: a stone rolls and the current drags you back to the bank (-1 health).",
+			"event": {
+				"type": "ruleset",
+				"meter": "health",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"known": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "You know the stones now.",
+			"choices": [
+				{
+					"text": "Cross over.",
+					"next": "go"
+				},
+				{
+					"text": "Stay on this bank.",
+					"next": ""
+				}
+			]
+		},
+		"go": {
+			"speaker": "",
+			"portrait": "#224466",
+			"text": "You cross the ford.",
+			"event": {
+				"type": "travel",
+				"room": "ironsworn_ford",
+				"spawn": "south_bank"
+			}
+		}
+	}
+}

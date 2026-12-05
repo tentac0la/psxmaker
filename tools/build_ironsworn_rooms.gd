@@ -52,8 +52,10 @@ func _ironsworn_hollow() -> void:
 func _ironsworn_trail() -> void:
 	_begin("ironsworn_trail")
 	_mood("explore", Color("#8090a0"), 0.4, 0.4, Color("#e0e0d0"), Color("#182028"))
-	_ground("Grass", Vector3(0, -0.25, 0), Vector3(16, 0.5, 18), GRASS)
-	_ground("Path", Vector3(0, -0.24, 0), Vector3(3, 0.5, 18), DIRT)
+	# grass either side of the path, not under it: overlapping floors 1 cm apart z-fought (flicker)
+	_ground("GrassW", Vector3(-4.75, -0.25, 0), Vector3(6.5, 0.5, 18), GRASS)
+	_ground("GrassE", Vector3(4.75, -0.25, 0), Vector3(6.5, 0.5, 18), GRASS)
+	_ground("Path", Vector3(0, -0.25, 0), Vector3(3, 0.5, 18), DIRT)
 	_edge("Tree", TREES, Vector2(7.5, 8.5), 1.6, [{"side": "n", "from": -1.5, "to": 1.5}, {"side": "s", "from": -1.5, "to": 1.5}], 112)
 	_spawn("Start", "start", Vector3(0, 0, 6.5))
 	_spawn("FromHollow", "from_hollow", Vector3(0, 0, 6.5))
@@ -69,14 +71,23 @@ func _ironsworn_trail() -> void:
 func _ironsworn_ford() -> void:
 	_begin("ironsworn_ford")
 	_mood("explore", Color("#7090a0"), 0.4, 0.4, Color("#d0e0f0"), Color("#102030"))
-	_ground("Bank", Vector3(0, -0.25, 0), Vector3(16, 0.5, 16), GRASS)
-	_ground("River", Vector3(0, -0.2, 0), Vector3(16, 0.5, 3), WATER)
+	# the river is a sunken channel (0.6 m down, past the navmesh's 0.25 m climb): no wading across,
+	# only the Crossing (Face Danger) on either bank takes you over
+	_ground("BankS", Vector3(0, -0.25, 4.75), Vector3(16, 0.5, 6.5), GRASS)
+	_ground("BankN", Vector3(0, -0.25, -4.75), Vector3(16, 0.5, 6.5), GRASS)
+	_ground("River", Vector3(0, -0.85, 0), Vector3(16, 0.5, 3), WATER)
+	for i in 3:
+		_prop("Stone%d" % i, "nature_rock_smallc", Vector3(-0.3 + i * 0.3, -0.6, -1.0 + i * 1.0), i * 40.0)
 	_edge("Tree", TREES, Vector2(7.5, 7.5), 1.6, [{"side": "n", "from": -1.5, "to": 1.5}, {"side": "s", "from": -1.5, "to": 1.5}], 113)
 	_spawn("Start", "start", Vector3(0, 0, 5.5))
 	_spawn("FromTrail", "from_trail", Vector3(0, 0, 5.5))
 	_spawn("FromBarrow", "from_barrow", Vector3(0, 0, -5.5))
 	_pexit("ToTrail", "ironsworn_trail", "from_ford", Vector3(0, 0, 7.4))
 	_pexit("ToBarrow", "ironsworn_barrow", "from_ford", Vector3(0, 0, -7.4))
+	_spawn("NorthBank", "north_bank", Vector3(0, 0, -2.4))
+	_spawn("SouthBank", "south_bank", Vector3(0, 0, 2.4))
+	_talk("Crossing", "sign", "ironsworn_crossing", "nature_sign", Vector3(-1.6, 0, 2.2))
+	_talk("CrossingBack", "sign", "ironsworn_crossing_back", "nature_sign", Vector3(1.6, 0, -2.2))
 	for i in 2:
 		var w := _unit("Wolf%d" % (i + 1), "ironsworn_wolf", Vector3(-2.5 + i * 5.0, 0, -3.5), "neutral", "aggressive")
 		w.group = "wolves"
@@ -92,7 +103,7 @@ func _ironsworn_barrow() -> void:
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_spawn("FromFord", "from_ford", Vector3(0, 0, 5))
 	_pexit("ToFord", "ironsworn_ford", "from_barrow", Vector3(0, 0, 6.9))
-	_talk("Relic", "altar", "ironsworn_relic", "nature_rock_largeA", Vector3(0, 0, -5))
+	_talk("Relic", "altar", "ironsworn_relic", "graveyard_altar_stone", Vector3(0, 0, -4.2))   # props.json ids are lower case
 	var ids := ["ironsworn_raider_chief", "ironsworn_raider", "ironsworn_raider"]
 	var spots := [Vector3(0, 0, -2.2), Vector3(-3, 0, -1.2), Vector3(3, 0, -1.2)]
 	for i in 3:

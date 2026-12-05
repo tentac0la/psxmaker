@@ -40,7 +40,8 @@
 				"type": "ruleset",
 				"vow": "vow_relic",
 				"do": "mark_progress"
-			}
+			},
+			"next": "go"
 		},
 		"leave_cost": {
 			"speaker": "",
@@ -65,7 +66,8 @@
 				"meter": "supply",
 				"amount": -1,
 				"do": "meter"
-			}
+			},
+			"next": "go"
 		},
 		"fight": {
 			"speaker": "",
@@ -83,6 +85,15 @@
 			"speaker": "",
 			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The raiders are gone."
+		},
+		"go": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The raiders gather their gear and file out of the barrow.",
+			"event": {
+				"type": "leave",
+				"group": "raiders"
+			}
 		}
 	}
 }

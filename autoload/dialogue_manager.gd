@@ -16,6 +16,7 @@ extends CanvasLayer
 ##       "from": ["ranger", "rogue"],   # spoken by the first of these in the party (else the player);
 ##                                     # sets speaker + portrait, so one line works whoever's along
 ##       "set": {"flag": value},                           # applied when shown
+##       "event": {"type": "leave", "group": "raiders"}   # that group walks off and is gone from the room for good
 ##       "next": "node_id",                                # if no choices
 ##       "choices": [{"text": "...", "next": "...", "if": "flag", "set": {...}}],
 ##       "event": {"type": "...", ...}                     # fired when conversation ends

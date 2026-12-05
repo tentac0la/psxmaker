@@ -435,10 +435,17 @@ func _build() -> void:
 	add_child(root)
 
 	# left: preview
+	var lscroll := ScrollContainer.new()   # the preview column scrolls instead of running off the 480 px frame
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.custom_minimum_size.x = 210
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 200
-	root.add_child(left)
-	UIKit.title(left, "New character")
+	lscroll.add_child(left)
+	var title_row := HBoxContainer.new()   # title + "?" (the ruleset's plain-language guide, data "help")
+	left.add_child(title_row)
+	UIKit.title(title_row, "New character")
+	UIKit.help_button(title_row, self, "How %s works" % Rules.ruleset.display_name(), Rules.ruleset.help_text())
 	var frame := PanelContainer.new()
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color("#1a1a26")

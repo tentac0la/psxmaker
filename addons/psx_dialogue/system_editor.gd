@@ -10,7 +10,7 @@ const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
 const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "band_on", "bands", "difficulty",
-	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames"]
+	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
 	"version", "author", "licence", "credit", "source_url", "family", "die", "dice", "direction", "max_steps", "success_on",
@@ -547,6 +547,15 @@ func _meta_section() -> void:
 	for k in ["name", "version", "author", "licence", "credit", "source_url"]:
 		_text(_row(_form, k), m, k, {"licence": "e.g. CC BY 4.0", "credit": "the attribution line the licence asks for"}.get(k, ""), true)
 	_text(_row(_form, "desc"), m, "desc")
+	# the character creator's "?" panel: plain-language guide (core roll, what the stats mean, what to pick)
+	var hr := _row(_form, "help text")
+	var te := TextEdit.new()
+	te.text = str(data.get("help", ""))
+	te.custom_minimum_size = Vector2(360, 90)
+	te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	te.text_changed.connect(func(): data["help"] = te.text; _changed())
+	hr.add_child(te)
 
 
 func _checks_section() -> void:
@@ -911,6 +920,7 @@ func _combat_section() -> void:
 	_label(r, "rounds")
 	_int(r, op, "rounds", 1, 0, 99)
 	_float(_row(_form, "defend partial harm x"), c, "defend_partial_damage", 0.5)
+	_check(_row(_form, "help action"), c, "help_action", "an action in a fight gets a downed ally up (BG3 Help)", false)
 
 
 func _statuses_section() -> void:

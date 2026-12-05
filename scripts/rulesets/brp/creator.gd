@@ -35,10 +35,17 @@ func _ready() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 16)
 	add_child(root)
+	var lscroll := ScrollContainer.new()   # small screens: the column scrolls instead of running off the bottom
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.custom_minimum_size = Vector2(250, 0)
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(250, 0)
-	root.add_child(left)
-	UIKit.title(left, "New investigator (BRP)")
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lscroll.add_child(left)
+	var title_row := HBoxContainer.new()   # title + "?" (the ruleset's plain-language guide, data "help")
+	left.add_child(title_row)
+	UIKit.title(title_row, "New investigator (BRP)")
+	UIKit.help_button(title_row, self, "How %s works" % rs.display_name(), rs.help_text())
 	UIKit.label(left, "Name")
 	_name = LineEdit.new()
 	_name.text = "[PLACEHOLDER]"
@@ -63,8 +70,10 @@ func _ready() -> void:
 	_points = UIKit.label(right, "", 12)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)
 	_skills_box = VBoxContainer.new()
+	_skills_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_skills_box)
 	reroll()
 	if _prof_pick.item_count > 0:

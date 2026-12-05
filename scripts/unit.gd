@@ -919,6 +919,7 @@ func _build_visuals(col: Color, sprite_id := "") -> void:
 		_model.collision = "walk_through"   # the unit itself is what gets clicked and pathed around
 		_model.prop = str(base["model"])
 		_model.scale = Vector3.ONE * float(base.get("scale", 1.0))
+		_model.ready.connect(_seat_model)   # its mesh exists (and has world transforms) once it's in the tree
 		add_child(_model)
 		_sprite = Sprite3D.new()   # invisible stand-in; downed/modulate code still has a target
 		add_child(_sprite)
@@ -949,6 +950,17 @@ func _build_visuals(col: Color, sprite_id := "") -> void:
 
 	add_child(Placeholder.blob_shadow(0.35))
 	_build_ring()
+
+
+## Model art (Kenney kits) often has its pivot off to one side: centre the mesh on the unit and stand it on the
+## floor, so the body is where the unit (ring, label, clicks) is. units.json "hover" (m) lifts real flyers (drones).
+func _seat_model() -> void:
+	var v := _model.get_node_or_null("_prop_visual") as Node3D
+	if v == null:
+		return
+	var box: AABB = PSXProp._aabb(v)
+	var c := box.get_center()
+	v.position = Vector3(-c.x, -box.position.y, -c.z) * v.scale + Vector3(0, float(base.get("hover", 0.0)), 0)
 
 
 func _build_ring() -> void:

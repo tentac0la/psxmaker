@@ -32,11 +32,26 @@ func run(m) -> void:
 	await use_talk("Waystone", ["Undertake"])
 	await use_talk("Campfire", ["Make Camp"])
 	await go("ironsworn_ford", "from_trail")
+	# the river blocks: no navmesh path to the far bank, only the Crossing (Face Danger) takes you over
+	var far := Vector3(0, 0, -4.0)
+	var wade: PackedVector3Array = main.nav_path(main.leader().global_position, far)
+	say("ford: wading blocked %s" % ("PASS" if wade.size() < 2 or MoveRules.flat_dist(wade[wade.size() - 1], far) > 2.0 else "FAIL"))
+	for i in 6:
+		if GameState.get_flag("ford_crossed"):
+			break
+		await use_talk("Crossing", ["Face Danger"])
+		await _wait(1.0)
+	await _wait(1.0)
+	say("ford: crossed %s (leader z %.1f)" % [GameState.get_flag("ford_crossed"), main.leader().global_position.z])
 	await talk_unit("ironsworn_wolf", ["Face Danger"])
 	await fight("ford")
 	await rest()
 	await go("ironsworn_barrow", "from_ford")
 	await talk_unit("ironsworn_raider_chief", ["Compel"])
+	await _wait(3.0)
+	if GameState.get_flag("raiders_left"):   # they said they'd go: they have to actually be gone
+		var still: int = main.room.get_units().filter(func(u): return is_instance_valid(u) and not u.is_queued_for_deletion() and u.group_tag == "raiders").size()
+		say("barrow: raiders gone %s (%d left)" % ["PASS" if still == 0 else "FAIL", still])
 	await fight("barrow")
 	await use_talk("Relic", ["Fulfill"])
 	await _wait(1.0)
