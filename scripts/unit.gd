@@ -386,18 +386,12 @@ func spell_stat() -> String:
 
 
 func spell_dc() -> int:
-	return 8 + proficiency() + mod(spell_stat())
+	return Rules.ruleset.effect_dc(self)
 
 
-## Bonus for a skill ("persuasion"), a save ("save_dex") or a raw stat ("str").
+## Bonus for a skill ("persuasion"), a save ("save_dex") or a raw stat ("str"): asks the ruleset.
 func check_bonus(what: String) -> int:
-	if what.begins_with("save_"):
-		var st := what.substr(5)
-		return mod(st) + (proficiency() if st in proficient_saves else 0) + save_bonus_all
-	if what in STATS:
-		return mod(what)
-	var st := Rules.skill_stat(what)
-	return mod(st) + (proficiency() if what in proficient_skills else 0)
+	return Rules.ruleset.check_bonus(self, what)
 
 
 func save_bonus(stat: String) -> int:
@@ -508,7 +502,7 @@ func level_up(choice_id := "", asi_stat := "") -> void:
 	if p["asi"] and asi_stat.begins_with("feat:"):
 		choices.append(asi_stat)   # a feat instead of the ability score increase
 	elif p["asi"] and asi_stat != "":
-		asi[asi_stat] = int(asi.get(asi_stat, 0)) + int(Rules.data.get("asi_amount", 2))
+		asi[asi_stat] = int(asi.get(asi_stat, 0)) + Rules.ruleset.asi_amount()
 	if not spell_list().is_empty():
 		auto_prepare()   # new room in the spellbook gets filled (change it on the Spells screen)
 	var old_max := max_hp

@@ -113,7 +113,7 @@ func spring(victim: Unit, main) -> void:
 	var dmg := Dice.roll(str(data.get("damage", "1d6")))
 	var note := ""
 	if data.has("save_dc"):
-		var r := Rules.check(victim, "save_" + str(data.get("save_stat", "dex")), int(data["save_dc"]))
+		var r := Rules.ruleset.saving_throw(victim, str(data.get("save_stat", "dex")), int(data["save_dc"]))
 		if r["success"]:
 			dmg = dmg / 2
 			note = " (saved)"

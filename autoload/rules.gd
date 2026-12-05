@@ -1,9 +1,11 @@
 extends Node
-## Core rules: ability math, checks, advantage, the condition language, and the
-## module system. Everything here is shared by combat, dialogue and the UI.
+## Core rules facade: the active RULESET (scripts/rulesets/, chosen by data/rules.json "ruleset"),
+## the condition language, and the module system. Checks, dice and advancement math are
+## answered by `ruleset`; the helpers below (check, d20, proficiency...) forward to it.
 ##
 ## MODULES live in scripts/modules/<id>/module.gd (extends RuleModule) and are switched
-## on in data/rules.json -> "modules". They hook into named events:
+## on in data/rules.json -> "modules". A module loads only if the active ruleset supports it
+## (Ruleset.supports_module; all current modules are 5e modules). They hook into named events:
 ##   unit_abilities(ctx)   ctx.unit, ctx.abilities (Array to append to)
 ##   perform_special(ctx)  ctx.user, ctx.ability_id, ctx.ability, ctx.target, ctx.handled  (async ok)
 ##   after_move(ctx)       ctx.unit, ctx.combat                                            (async ok)
@@ -17,12 +19,15 @@ extends Node
 signal flag_changed(flag_name: String, value)
 
 var data: Dictionary = {}
+var ruleset: Ruleset
 var modules: Dictionary = {}     # id -> RuleModule
 var _hooks: Dictionary = {}      # event -> [Callable]
 
 
 func _ready() -> void:
 	data = GameState.load_json("res://data/rules.json")
+	ruleset = Ruleset.create(data)
+	print("[rules] ruleset: ", ruleset.id)
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)
@@ -41,6 +46,8 @@ func _validate_data() -> void:
 # --- Modules -----------------------------------------------------------------------
 
 func module_enabled(id: String) -> bool:
+	if ruleset and not ruleset.supports_module(id):
+		return false
 	return bool(data.get("modules", {}).get(id, {}).get("enabled", false))
 
 
@@ -86,49 +93,42 @@ func emit_sync(event: String, ctx: Dictionary) -> Dictionary:
 	return ctx
 
 
-# --- Ability math --------------------------------------------------------------------
+# --- Ruleset forwarders ----------------------------------------------------------------
+## Kept so modules and UI read naturally; the answers come from `ruleset`.
 
+## 5e ability modifier (character creator, stat blocks). 5e-only helper.
 static func mod(score: int) -> int:
-	return floori((score - 10) / 2.0)
+	return RulesetDnd5e.ability_mod(score)
 
 
 func proficiency(level: int) -> int:
-	var t: Array = data.get("proficiency_by_level", [2])
-	return int(t[clampi(level - 1, 0, t.size() - 1)])
+	return ruleset.proficiency(level)
 
 
 func skill_stat(skill: String) -> String:
-	return str(data.get("skills", {}).get(skill, "str"))
+	return str(ruleset.skills().get(skill, "str"))
 
 
 func xp_for_level(level: int) -> int:
-	var t: Array = data.get("xp_thresholds", [0])
-	return int(t[clampi(level - 1, 0, t.size() - 1)])
+	return ruleset.xp_for_level(level)
 
 
 func level_cap() -> int:
-	return int(data.get("level_cap", 10))
+	return ruleset.level_cap()
 
 
-## d20 with advantage/disadvantage (they cancel). Returns {"roll", "rolls"}.
+## The ruleset's check die (d20 with advantage/disadvantage in 5e). Returns {"roll", "rolls"}.
 func d20(advantage := false, disadvantage := false) -> Dictionary:
-	var a := Dice.d20()
-	if advantage == disadvantage:
-		return {"roll": a, "rolls": [a]}
-	var b := Dice.d20()
-	return {"roll": max(a, b) if advantage else min(a, b), "rolls": [a, b]}
+	return ruleset.roll_die(advantage, disadvantage)
 
 
-## Skill / ability check for a unit. Returns {"total", "roll", "rolls", "bonus", "success", "dc"}.
+## Check for a unit. Returns {"total", "roll", "rolls", "bonus", "success", "dc"}.
 func check(u: Unit, skill_or_stat: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
-	var r := d20(advantage, disadvantage)
-	var bonus := u.check_bonus(skill_or_stat)
-	var total: int = int(r["roll"]) + bonus
-	return {"total": total, "roll": r["roll"], "rolls": r["rolls"], "bonus": bonus, "dc": dc, "success": total >= dc}
+	return ruleset.check(u, skill_or_stat, dc, advantage, disadvantage)
 
 
-static func pretty(skill: String) -> String:
-	return skill.replace("_", " ").capitalize()
+func pretty(skill: String) -> String:
+	return ruleset.check_label(skill) if ruleset else skill.replace("_", " ").capitalize()
 
 
 # --- Condition language ----------------------------------------------------------------

@@ -155,9 +155,10 @@ func _vs_name(c: Dictionary) -> String:
 	return str(GameState.units_db.get(str(c["vs"].get("unit", "")), {}).get("name", c["vs"].get("unit", "")))
 
 
-func _vs_mod(c: Dictionary) -> int:
+## Contested check: the other side's roll, from the ruleset (5e: d20 + their stat modifier).
+func _vs_roll(c: Dictionary) -> int:
 	var st: Dictionary = GameState.units_db.get(str(c["vs"].get("unit", "")), {}).get("stats", {})
-	return (int(st.get(str(c["vs"].get("stat", "cha")), 10)) - 10) / 2
+	return Rules.ruleset.opposed_roll(st, str(c["vs"].get("stat", "cha")))
 
 
 func _roller(c: Dictionary) -> Unit:
@@ -186,7 +187,7 @@ func _roll_check(choice: Dictionary) -> void:
 	var skill := str(c.get("skill", "str"))
 	var dc := int(c.get("dc", 10))
 	if c.has("vs"):   # contested: the other side rolls d20 + their stat modifier
-		dc = Dice.d20() + _vs_mod(c)
+		dc = _vs_roll(c)
 	for b in _choices.get_children():
 		b.queue_free()
 	var r: Dictionary = Rules.check(u, skill, dc) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false}

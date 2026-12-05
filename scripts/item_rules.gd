@@ -71,14 +71,9 @@ static func describe_unit(u: Unit) -> String:
 			head += "  [color=#ffd23f]LEVEL UP![/color]"
 	if not u.alive:
 		head += "  [color=#ff6a6a](DOWN)[/color]"
-	var stats: Array = []
-	for st in Unit.STATS:
-		stats.append("%s %d(%+d)" % [st.to_upper(), u.scores[st], u.mod(st)])
-	var lines: Array = [
-		head,
-		"HP %d / %d   AC %d   Move %.0f m   Prof +%d   Spell DC %d" % [u.hp, u.max_hp, u.ac, u.speed, u.proficiency(), u.spell_dc()],
-		"  ".join(stats),
-		"Saves: %s   Skills: %s" % [", ".join(u.proficient_saves).to_upper(), ", ".join(u.proficient_skills.map(func(k): return Rules.pretty(k)))],
+	var lines: Array = [head]
+	lines.append_array(Rules.ruleset.sheet_lines(u))   # the ruleset's stat block (5e: HP/AC, scores, saves, skills)
+	lines += [
 		"Abilities: " + ", ".join(u.abilities.map(func(a): return ability_name(a) + ("" if int(GameState.abilities_db.get(a, {}).get("uses", 0)) == 0 else " [%d]" % int(u.uses.get(a, 0))))),
 	]
 	if not u.slots_max.is_empty():

@@ -22,9 +22,9 @@ var _hotbar_note: Label
 var _equip_grid: GridContainer
 var _equip_note: Label
 var _level_btn: Button
-var _level_dialog: LevelUpDialog
+var _level_dialog: Node   # the ruleset's level-up dialog (Ruleset.ui_path)
 var _spells_btn: Button
-var _spell_dialog: SpellbookDialog
+var _spell_dialog: Node   # the ruleset's spellbook dialog, or null
 # inventory tab
 var _items: ItemList
 var _item_info: RichTextLabel
@@ -136,8 +136,8 @@ func _refresh_party() -> void:
 		_party_list.add_child(b)
 	var u: Unit = main.party[_sel_unit]
 	_sheet.text = ItemRules.describe_unit(u)
-	_level_btn.visible = u.can_level_up() and not main.in_combat()
-	_spells_btn.visible = not u.spell_list().is_empty()
+	_level_btn.visible = _level_dialog != null and u.can_level_up() and not main.in_combat()
+	_spells_btn.visible = _spell_dialog != null and not u.spell_list().is_empty()
 	_spells_btn.disabled = main.in_combat()
 	_spells_btn.tooltip_text = "Can't change spells in combat." if main.in_combat() else "Choose cantrips and prepared spells."
 
@@ -333,12 +333,8 @@ func _build() -> void:
 	_spells_btn.text = "Spells..."
 	_spells_btn.pressed.connect(func(): _spell_dialog.open(main.party[_sel_unit]))
 	right.add_child(_spells_btn)
-	_spell_dialog = SpellbookDialog.new()
-	_spell_dialog.done.connect(refresh)
-	add_child(_spell_dialog)
-	_level_dialog = LevelUpDialog.new()
-	_level_dialog.done.connect(refresh)
-	add_child(_level_dialog)
+	_spell_dialog = _ruleset_dialog("spellbook")
+	_level_dialog = _ruleset_dialog("level_up")
 	_hotbar_note = Label.new()
 	_hotbar_note.add_theme_color_override("font_color", Color("#e8d27a"))
 	right.add_child(_hotbar_note)
@@ -447,3 +443,14 @@ func _note(parent: Control) -> Label:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(l)
 	return l
+
+
+## Level-up and spellbook dialogs belong to the ruleset (5e: LevelUpDialog, SpellbookDialog).
+func _ruleset_dialog(kind: String) -> Node:
+	var path := Rules.ruleset.ui_path(kind)
+	if path == "":
+		return null
+	var d: Node = load(path).new()
+	d.done.connect(refresh)
+	add_child(d)
+	return d

@@ -211,7 +211,7 @@ func _single_score(unit: Unit, combat: Combat, ab: Dictionary, t: Unit, from := 
 	var p := combat.hit_chance(unit, ab, t, from)
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
-		var fail: float = clamp((unit.spell_dc() - t.save_bonus(st) - 1) / 20.0, 0.05, 0.95)
+		var fail: float = Rules.ruleset.save_fail_chance(t, st, unit.spell_dc())
 		p = fail + ((1.0 - fail) * 0.5 if ab["save"].get("half", true) else 0.0)
 	var s := p * avg
 	if avg >= t.hp:
