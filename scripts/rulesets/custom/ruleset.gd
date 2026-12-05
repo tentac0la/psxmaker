@@ -1531,3 +1531,28 @@ func _validate_steps(w: String, s: Dictionary, p: Array, ids: PackedStringArray)
 					for f in fields:
 						if not f is Dictionary or str(f.get("id", "")) == "":
 							p.append("%s.fields: each field needs an id" % sw)
+
+
+## Story > Systems records id renames in system.json "renames": [{"kind": "resource"|"stat", "from", "to"}].
+## Rewrites a unit's rules state (Unit.rs) so old saves keep their values: meters live at rs[id], stats at
+## rs.stats[id]. A value already under the new id wins. Returns true if anything changed.
+static func apply_renames(rs: Dictionary, renames: Array) -> bool:
+	var changed := false
+	for r in renames:
+		if not r is Dictionary:
+			continue
+		var from := str(r.get("from", ""))
+		var to := str(r.get("to", ""))
+		if from == "" or to == "" or from == to:
+			continue
+		var into: Dictionary = rs
+		if str(r.get("kind", "resource")) == "stat":
+			if not rs.get("stats", null) is Dictionary:
+				continue
+			into = rs["stats"]
+		if into.has(from):
+			if not into.has(to):
+				into[to] = into[from]
+			into.erase(from)
+			changed = true
+	return changed

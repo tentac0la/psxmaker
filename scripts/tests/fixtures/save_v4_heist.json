@@ -1,0 +1,274 @@
+{
+	"active": [
+		"shoes_mouse_brie",
+		"shoes_mouse_nib"
+	],
+	"adventure": "mouse_heist",
+	"allies": [],
+	"bench": {
+
+	},
+	"flags": {
+		"adventure_mouse_heist": true,
+		"chapter": 1.0,
+		"heist_alarm": 4,
+		"heist_briefed": true,
+		"heist_mapped": true,
+		"heist_nose": true
+	},
+	"gold": 0,
+	"inventory": {
+
+	},
+	"meta": {
+		"level": 1,
+		"playtime": 78,
+		"room": "shoes_heist_burrow",
+		"time": "2026-12-05 14:53:22",
+		"unix": 1796500402.9534
+	},
+	"party": [
+		{
+			"equipment": {
+				"accessory": "",
+				"armor": "",
+				"ranged": "",
+				"shield": "",
+				"weapon": ""
+			},
+			"hp": 10,
+			"id": "player",
+			"pos": [
+				-3.5,
+				3.21521210670471
+			],
+			"progress": {
+				"asi": {
+
+				},
+				"cantrips": [],
+				"choices": [],
+				"level": 1,
+				"loadout": [],
+				"prepared": [],
+				"rs": {
+					"skills": [
+						{
+							"level": 1,
+							"name": "Do Anything",
+							"tags": [
+								"any"
+							]
+						},
+						{
+							"level": 2,
+							"name": "Armchair Cartography",
+							"tags": [
+								"armchair_cartography",
+								"investigation",
+								"notice"
+							]
+						},
+						{
+							"level": 2,
+							"name": "Rope Dangling",
+							"tags": [
+								"rope_dangling",
+								"athletics",
+								"brawn",
+								"combat"
+							]
+						},
+						{
+							"level": 3,
+							"name": "Cheese Nose",
+							"tags": [
+								"cheese_nose",
+								"perception",
+								"notice"
+							]
+						},
+						{
+							"level": 2,
+							"name": "Tall Mouse Impression",
+							"tags": [
+								"tall_mouse_impression",
+								"deception",
+								"social"
+							]
+						},
+						{
+							"level": 3,
+							"name": "Solemn Squeak",
+							"tags": [
+								"solemn_squeak",
+								"persuasion",
+								"social"
+							]
+						},
+						{
+							"level": 2,
+							"name": "Cat Lore",
+							"tags": [
+								"cat_lore",
+								"nature",
+								"wild"
+							]
+						}
+					],
+					"xp": 0
+				},
+				"slots_used": [],
+				"uses": {
+
+				}
+			},
+			"statuses": []
+		},
+		{
+			"equipment": {
+				"accessory": "",
+				"armor": "",
+				"ranged": "",
+				"shield": "",
+				"weapon": ""
+			},
+			"hp": 10,
+			"id": "shoes_mouse_brie",
+			"pos": [
+				-2.70000028610229,
+				4.35000038146973
+			],
+			"progress": {
+				"asi": {
+
+				},
+				"cantrips": [],
+				"choices": [],
+				"level": 1,
+				"loadout": [],
+				"prepared": [],
+				"rs": {
+					"skills": [
+						{
+							"level": 1,
+							"name": "Do Anything",
+							"tags": [
+								"any"
+							]
+						}
+					],
+					"xp": 0
+				},
+				"slots_used": [],
+				"uses": {
+
+				}
+			},
+			"statuses": []
+		},
+		{
+			"equipment": {
+				"accessory": "",
+				"armor": "",
+				"ranged": "",
+				"shield": "",
+				"weapon": ""
+			},
+			"hp": 10,
+			"id": "shoes_mouse_nib",
+			"pos": [
+				-4.30000019073486,
+				4.35000038146973
+			],
+			"progress": {
+				"asi": {
+
+				},
+				"cantrips": [],
+				"choices": [],
+				"level": 1,
+				"loadout": [],
+				"prepared": [],
+				"rs": {
+					"skills": [
+						{
+							"level": 1,
+							"name": "Do Anything",
+							"tags": [
+								"any"
+							]
+						}
+					],
+					"xp": 0
+				},
+				"slots_used": [],
+				"uses": {
+
+				}
+			},
+			"statuses": []
+		}
+	],
+	"party_xp": 0,
+	"player": {
+		"abilities": [
+			"shoes_strike",
+			"shoes_throw"
+		],
+		"appearance": {
+			"armor": "none",
+			"body_type": "a",
+			"colors": {
+				"armor": "#c0c0c8",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"hair": "#5a3420",
+				"horns": "#e8dcc0",
+				"skin": "#f6d6bd"
+			},
+			"ears": "none",
+			"feet": "boots",
+			"hair": "plain",
+			"head": "human",
+			"horns": "none",
+			"legs": "pants",
+			"scale": 1.0,
+			"shirt": "longsleeve",
+			"species": "human",
+			"tail": "none"
+		},
+		"class": "shoes_hero",
+		"color": "#e8d27a",
+		"kind": "character",
+		"level": 1.0,
+		"name": "Hero",
+		"ruleset": "shoes",
+		"speed": 9.0,
+		"stats": {
+			"cha": 10.0,
+			"con": 10.0,
+			"dex": 10.0,
+			"int": 10.0,
+			"str": 10.0,
+			"wis": 10.0
+		}
+	},
+	"room": "shoes_heist_burrow",
+	"room_state": {
+		"shoes_heist_burrow": {
+			"dead": [],
+			"drops": [],
+			"used": []
+		}
+	},
+	"roster": [
+		"shoes_mouse_brie",
+		"shoes_mouse_nib"
+	],
+	"ruleset": "shoes",
+	"shop_stock": {
+
+	},
+	"version": 4
+}

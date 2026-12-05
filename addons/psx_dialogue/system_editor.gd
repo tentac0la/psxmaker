@@ -10,7 +10,7 @@ const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
 const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "band_on", "bands", "difficulty",
-	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text"]
+	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
 	"version", "author", "licence", "credit", "source_url", "family", "die", "dice", "direction", "max_steps", "success_on",
@@ -32,6 +32,7 @@ var _tester_out: RichTextLabel
 var _tester := {"check": "", "trained": true, "rank": 0, "stat": 10, "extra": 0, "rung": 1, "target": 10, "adv": 0, "n": 1000}
 var _content := {}   # abilities/items/statuses/units, read once per refresh
 var problem_list: Array = []
+var _id_snap: Array = []   # [[kind, record Dictionary, id when opened/saved]]: renames are recorded on save
 
 
 func _ready() -> void:
@@ -105,8 +106,49 @@ func open_system(id: String) -> void:
 	data = read_json(_path(id)) if id != "" else {}
 	if not data.is_empty():
 		_upgrade(data)
+	snap_ids()
 	_refresh_problems()
 	_show()
+
+
+## Remember each stat/resource record's id, so a later save can tell a rename from a delete + add.
+func snap_ids() -> void:
+	_id_snap = []
+	for pair in [["stat", "stats"], ["resource", "resources"]]:
+		for r in data.get(pair[1], []):
+			if r is Dictionary:
+				_id_snap.append([pair[0], r, str(r.get("id", ""))])
+
+
+## A stat or resource whose id changed since it was opened (or last saved) gets a "renames" entry
+## {kind, from, to} in system.json; loading a save applies them (RulesetCustom.apply_renames), so units keep
+## their meter and stat values. Chains collapse (a->b then b->c records a->c and b->c).
+func record_renames() -> Array:
+	var made: Array = []
+	var ren: Array = data.get("renames", [])
+	for e in _id_snap:
+		var rec: Dictionary = e[1]
+		var from: String = e[2]
+		var to := str(rec.get("id", ""))
+		if from == "" or to == "" or from == to:
+			continue
+		var still := false   # the record's array must still hold it (a deleted record isn't a rename)
+		for r in data.get("stats" if e[0] == "stat" else "resources", []):
+			if is_same(r, rec):
+				still = true
+		if not still:
+			continue
+		for old in ren:
+			if old is Dictionary and str(old.get("kind", "")) == e[0] and str(old.get("to", "")) == from:
+				old["to"] = to
+		ren = ren.filter(func(o): return not (o is Dictionary and str(o.get("from", "")) == str(o.get("to", ""))))
+		var entry := {"kind": e[0], "from": from, "to": to}
+		ren.append(entry)
+		made.append(entry)
+	if not ren.is_empty():
+		data["renames"] = ren
+	snap_ids()
+	return made
 
 
 ## Format 1 -> 2 in memory (classes/backgrounds keyed by id -> lists); written on the next save.
@@ -189,6 +231,7 @@ func save() -> void:
 	_save_timer.stop()
 	if sid == "" or data.is_empty():
 		return
+	record_renames()
 	write_json(_path(sid), tidy(data))
 	_status.text = "Saved." if problem_list.is_empty() else "Saved (with %d problem(s))." % problem_list.size()
 

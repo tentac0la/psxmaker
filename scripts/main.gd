@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args() or "--campaign-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -84,6 +84,12 @@ func _ready() -> void:
 		var q: Dictionary = GameState.quests_db.get(qid, {})
 		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
 		hud.post("%s: %s" % [tag, q.get("name", qid)]))
+	var camp_at := OS.get_cmdline_user_args().find("--campaign")   # play a campaign: -- --campaign sampler [--chapter <adventure>]
+	if camp_at >= 0 and camp_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
+		var ch_at := OS.get_cmdline_user_args().find("--chapter")
+		GameState.start_campaign(OS.get_cmdline_user_args()[camp_at + 1], OS.get_cmdline_user_args()[ch_at + 1] if ch_at >= 0 and ch_at + 1 < OS.get_cmdline_user_args().size() else "")
+	elif "--campaign-test" in OS.get_cmdline_user_args() and GameState.pending_load == "":
+		GameState.start_campaign("sampler")
 	var adv_at := OS.get_cmdline_user_args().find("--adventure")   # test an adventure: -- --adventure island
 	if adv_at >= 0 and adv_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
 		GameState.reset(OS.get_cmdline_user_args()[adv_at + 1])
@@ -102,7 +108,10 @@ func _ready() -> void:
 	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button
 	if talk_at >= 0 and talk_at + 1 < OS.get_cmdline_user_args().size():
 		_queued_dialogue = OS.get_cmdline_user_args()[talk_at + 1]
-	if "--isle-test" in OS.get_cmdline_user_args():
+	if "--campaign-test" in OS.get_cmdline_user_args():   # -- --campaign-test
+		_pbta_test = CampaignTest.new()
+		_pbta_test.run(self)
+	elif "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
 	elif "--hunt-test" in OS.get_cmdline_user_args():   # -- --adventure pbta_hunters --hunt-test
@@ -784,6 +793,10 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			for k in ev.get("set", {}):
 				GameState.set_flag(k, ev["set"][k])
 			GameState.set_flag("adventure_complete_" + (GameState.adventure if GameState.adventure != "" else "main"), true)
+			if GameState.campaign != "" and not GameState.campaign_done:   # a campaign chapter: on to the next one
+				await chapter_card(str(ev.get("title", "The End")), str(ev.get("text", "")), 4.0)
+				await campaign_next()
+				return
 			if not smoke_test:
 				GameState.save_game(party, "auto")   # flags like island_boon stay in the save
 			await chapter_card(str(ev.get("title", "The End")), str(ev.get("text", "")), 4.0)
@@ -856,8 +869,84 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 				push_warning("Unhandled dialogue event: %s" % ev)
 
 
+# --- Campaigns ------------------------------------------------------------------------------
+
+var campaign_pick := -1          # tests: which option a chapter-select card picks (-1 = wait for the player)
+var last_card := ""              # title of the last chapter card (tests)
+signal _campaign_picked(i: int)
+
+
+## The adventure just ended inside a campaign: pick the next chapter (data/campaigns.json "next"), carry the
+## party's state over by the carry rules, show the chapter card, autosave and play it; or end the campaign.
+func campaign_next() -> void:
+	var c := Campaign.get_campaign(GameState.campaign)
+	var res := Campaign.choose(Campaign.next_options(c, GameState.adventure), func(cond): return Rules.eval(cond))
+	var picked: Dictionary = res["picked"]
+	if picked.is_empty():
+		var choices: Array = res["choices"]
+		picked = choices[await _choose_chapter(choices)]
+	var to := str(picked.get("to", Campaign.END))
+	if to == Campaign.END or Campaign.chapter(c, to).is_empty():
+		await campaign_end()
+		return
+	var r := GameState.advance_campaign(to, party)
+	for n in r["notes"]:
+		print("[campaign] ", n)
+	var ch := Campaign.chapter(c, to)
+	await chapter_card(str(ch.get("title", to)), str(ch.get("intro", "")), 4.0)
+	_create_party()
+	for u in party:
+		for e in r["carry_party"]:
+			if str(e.get("id", "")) == u.unit_id:
+				_apply_saved(u, e)
+				u.revive(u.max_hp)   # a new chapter starts rested
+	hud.refresh(self)
+	await load_room(GameState.current_room, GameState.start_spawn)
+	GameState.save_game(party, "auto")
+	hud.post("%s" % str(ch.get("title", to)))
+
+
+func campaign_end() -> void:
+	var c := Campaign.get_campaign(GameState.campaign)
+	GameState.campaign_done = true
+	GameState.set_flag("campaign_complete_" + GameState.campaign, true)
+	var e: Dictionary = c.get("ending", {})
+	await chapter_card(str(e.get("title", "The End")), str(e.get("text", str(c.get("name", "")))), 5.0)
+	GameState.save_game(party, "auto")
+	GameState.credits_campaign = GameState.campaign
+	if not smoke_test:
+		GameState.show_credits_next = true
+		get_tree().change_scene_to_file("res://scenes/title.tscn")
+	else:
+		hud.post("[campaign] campaign ended")
+
+
+## Chapter-select card: one button per option whose condition holds. Returns the picked index.
+func _choose_chapter(options: Array) -> int:
+	if campaign_pick >= 0:
+		last_card = "choose:" + ",".join(options.map(func(o): return str(o.get("to", ""))))
+		return mini(campaign_pick, options.size() - 1)
+	mode = Mode.BUSY
+	var layer := CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+	var col := UIKit.panel(layer, Vector2(420, 120 + 40 * options.size()))
+	UIKit.title(col, "Where next?")
+	var c := Campaign.get_campaign(GameState.campaign)
+	for i in options.size():
+		var o: Dictionary = options[i]
+		var ch := Campaign.chapter(c, str(o.get("to", "")))
+		var txt := str(o.get("label", "")) if str(o.get("label", "")) != "" else str(ch.get("title", o.get("to", "")))
+		UIKit.button(col, txt, func(): _campaign_picked.emit(i), 380)
+	var picked: int = await _campaign_picked
+	layer.queue_free()
+	mode = Mode.EXPLORE
+	return picked
+
+
 ## Full-screen title card over black: a chapter heading and/or a line ("Three days later...").
 func chapter_card(title: String, text: String, seconds := 2.5) -> void:
+	last_card = title
 	mode = Mode.BUSY
 	var layer := CanvasLayer.new()
 	layer.layer = 30

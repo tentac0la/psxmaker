@@ -34,6 +34,9 @@ func _ready() -> void:
 			advs += "%s: %s\n" % [ad[k].get("name", k), ad[k]["credit"]]
 	if advs != "":
 		advs = "[b]Adventures[/b]\n" + advs + "\n"
+	if GameState.credits_campaign != "":   # a campaign just ended: its chapters' credits first
+		advs = "[b]Campaign[/b]\n" + Campaign.credits_text(Campaign.get_campaign(GameState.credits_campaign), ad) + "\n" + advs
+		GameState.credits_campaign = ""
 	r.text = CREDITS_HEAD + SRD_NOTE + BRP_NOTE + FITD_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)

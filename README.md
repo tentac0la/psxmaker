@@ -647,6 +647,45 @@ and level), description and credit. "▶ Play it" runs the adventure. End an adv
 "End the adventure" event: ending card, autosave (its flags, e.g. `island_boon`, stay in the save), credits,
 title screen.
 
+## Campaigns (adventures chained into chapters)
+`data/campaigns.json` (code: `scripts/campaign.gd`, runtime in `GameState.advance_campaign` and `main.campaign_next`)
+chains adventures of any length, across rulesets and systems. One entry:
+```
+"sampler": {"name", "desc" (context blurb, on the title screen), "credit", "start": "mouse_heist",
+  "ending": {"title", "text"},
+  "carry": {"party": true, "companions": true, "level": "reset", "xp": false, "gold": true, "items": "none", "flags": ["heist_*"]},
+  "chapters": [{"adventure": "mouse_heist", "title": "Chapter 1: ...", "intro": "one or two sentences of context",
+                "carry": {...overrides when entering this chapter...},
+                "next": [{"to": "24xx_derelict_data", "if": "heist_cheese", "label": "..."}, {"to": "brp_horror"}]}, ...]}
+```
+- A chapter is named by its adventure (each adventure once per campaign). `next` options are tried in order with the
+  normal condition language; the first true one wins. If the first true one has `"choice": true` and other true
+  options are choices too, the player picks on a chapter-select card. No true option, or `"to": "end"`, ends the campaign.
+- When a chapter's adventure ends (the "End the adventure" event) the adventure's own card shows, then: next chapter
+  chosen, carry rules applied, chapter card (title + intro), the next adventure starts, autosave. At `end`: the
+  campaign's ending card, flag `campaign_complete_<id>`, autosave, then Credits with the campaign and every
+  chapter's adventure credit first. Without a campaign, "End the adventure" works as before.
+- **Carry** (defaults: everything carries): `gold` adds the carried gold to the next start; `items` `all`/`none`/list
+  (ids the next chapter's tables don't know are dropped); `flags` `all`/`none`/names or `prefix*`
+  (`adventure_complete_*` and `campaign_*` always carry); `xp`; `level` true (units keep level and progress) /
+  `"reset"` (the adventure's own level, XP reset) / a number (start at that level).
+- **System switches.** Whether the party carries depends on the *system key* (`GameState.system_key()`: ruleset id
+  plus the custom system or the 24XX/PbtA/Fate pack). `party` (the protagonist) and `companions` (recruits) carry
+  when `true` **and the key is the same**; if the next chapter's ruleset/system differs, the party is rebuilt from
+  that adventure's own defaults (its companions, the ruleset's fixed start party, or a default protagonist of the
+  ruleset's default class, as `--adventure` does). `"always"` carries them anyway (only sensible when the unit ids
+  and protagonist exist in both systems); `false` never. Gold, items and flags carry across systems by their rules.
+- Saves (SAVE_VERSION 5) hold `campaign: {id, path, done}` and `system` (the key); v4 saves load as lone adventures.
+- Title screen: **Campaigns** picker (name, chapter count, blurb), **New campaign**, **Continue** (newest unfinished
+  save of that campaign). Run one: `godot --path . -- --campaign <id> [--chapter <adventure id>]`.
+- **Story > Campaigns**: list (New / Copy / Delete), name, blurb, credit, start, ending, carry form, chapters
+  (adventure dropdown, title, intro, next options with a condition field that is checked as you type, choice box,
+  per-chapter carry overrides), a read-only outline of the flow, Problems (missing adventures, bad conditions,
+  flags nothing sets, unreachable chapters, loops that can never reach the end), ▶ Play campaign / ▶ Play from here.
+- Packs (docs/system_format.md) carry the campaigns whose chapters are all adventures in the pack.
+- Tests: `godot --headless --path . --quit-after 400000 -- --campaign-test` (`[campaign] RESULT checks=n/n`) and
+  `godot --headless --editor --path . -- --psx-campaign-selftest` (`[campaign-selftest] OK`).
+
 ## Making companions in the creator
 Run the character creator from the editor (open `scenes/character_creator.tscn`, F6) and a "Companion"
 box appears under Begin: give an id and Save, and the character goes into `data/units.json` as a

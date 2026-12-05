@@ -9,6 +9,10 @@ var _settings: SettingsDialog
 var _credits: CreditsScreen
 var _adv: OptionButton
 var _adv_ids: Array = []   # option index -> adventures.json id ("" = main story)
+var _camp: OptionButton
+var _camp_ids: Array = []  # option index -> campaigns.json id
+var _camp_blurb: Label
+var _camp_cont: Button
 
 
 func _ready() -> void:
@@ -17,7 +21,7 @@ func _ready() -> void:
 		_pack_cli.call_deferred(args)
 		return
 	var title_shot := "--shot" in args and "title" in args   # -- --shot title: screenshot this screen
-	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--fitd-test" in args or "--adventure" in args):
+	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--fitd-test" in args or "--adventure" in args or "--campaign" in args or "--campaign-test" in args):
 		get_tree().change_scene_to_file.call_deferred(GAME)
 		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -55,6 +59,7 @@ func _ready() -> void:
 	_adv.visible = not adv_ids.is_empty()
 	col.add_child(_adv)
 	UIKit.button(col, "New game", func(): _new_game(str(_adv_ids[_adv.selected])), 220)
+	_campaigns_ui(col)
 	UIKit.button(col, "Load", func(): _load.open("load"), 220).disabled = latest == ""
 	UIKit.button(col, "Settings", func(): _settings.open(), 220)
 	UIKit.button(col, "Credits", func(): _credits.open(), 220)
@@ -90,7 +95,63 @@ func _shot() -> void:
 	get_tree().quit()
 
 
+## Campaigns (data/campaigns.json): a picker with the blurb and chapter count, New campaign and Continue campaign.
+func _campaigns_ui(col: VBoxContainer) -> void:
+	var camps := Campaign.table()
+	if camps.is_empty():
+		return
+	col.add_child(HSeparator.new())
+	UIKit.label(col, "Campaigns", 12)
+	_camp = OptionButton.new()
+	_camp.custom_minimum_size.x = 220
+	_camp.add_theme_font_size_override("font_size", 12)
+	_camp_ids = []
+	for cid in camps:
+		_camp_ids.append(cid)
+		_camp.add_item("%s  (%d chapters)" % [str(camps[cid].get("name", cid)), Campaign.chapters(camps[cid]).size()])
+	col.add_child(_camp)
+	_camp_blurb = UIKit.label(col, "", 11)
+	_camp_blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_camp_blurb.custom_minimum_size.x = 220
+	var row := HBoxContainer.new()
+	col.add_child(row)
+	UIKit.button(row, "New campaign", func(): _new_campaign(str(_camp_ids[_camp.selected])), 108)
+	var cont_cb := func():
+		var s := campaign_slot(str(_camp_ids[_camp.selected]))
+		if s != "":
+			_start(s)
+	_camp_cont = UIKit.button(row, "Continue", cont_cb, 108)
+	_camp.item_selected.connect(func(_i): _show_campaign())
+	_camp.select(0)
+	_show_campaign()
+	col.add_child(HSeparator.new())
+
+
+func _show_campaign() -> void:
+	var cid := str(_camp_ids[_camp.selected])
+	_camp_blurb.text = str(Campaign.get_campaign(cid).get("desc", ""))
+	_camp_cont.disabled = campaign_slot(cid) == ""
+
+
+## The newest save of campaign `cid` that hasn't reached its end, or "".
+static func campaign_slot(cid: String) -> String:
+	for s in GameState.list_saves():
+		var m: Dictionary = s["meta"]
+		if str(m.get("campaign", "")) == cid:
+			var d = JSON.parse_string(FileAccess.get_file_as_string(GameState.slot_path(str(s["slot"]))))
+			if d is Dictionary and not bool(d.get("campaign", {}).get("done", false)):
+				return str(s["slot"])
+	return ""
+
+
+func _new_campaign(cid: String) -> void:
+	_new_game(Campaign.start_of(Campaign.get_campaign(cid)))
+	GameState.campaign = cid
+	GameState.campaign_path = [GameState.next_adventure]
+
+
 func _new_game(adv: String) -> void:
+	GameState.clear_campaign()
 	GameState.next_adventure = adv
 	var advs := GameState.load_json("res://data/adventures.json")
 	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
@@ -99,6 +160,7 @@ func _new_game(adv: String) -> void:
 
 
 func _start(slot: String) -> void:
+	GameState.clear_campaign()
 	GameState.reset()
 	GameState.pending_load = slot
 	get_tree().change_scene_to_file(GAME)
