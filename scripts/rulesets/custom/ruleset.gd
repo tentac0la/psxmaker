@@ -1157,8 +1157,14 @@ func creator_picks(cls: String) -> Array:
 	if not bg.is_empty():
 		var opts: Array = []
 		for bid in bg:
+			var gear: Array = bg[bid].get("items", []).map(func(i): return str(GameData.content("items").get(str(i), {}).get("name", i)))
+			var bits: Array = []
+			if str(bg[bid].get("skill", "")) != "":
+				bits.append("skill: " + check_label(str(bg[bid]["skill"])))
+			if not gear.is_empty():
+				bits.append("gear: " + ", ".join(gear))
 			opts.append({"id": bid, "name": bg[bid].get("name", bid), "skill": bg[bid].get("skill", ""),
-				"desc": "%s (skill: %s)" % [bg[bid].get("desc", ""), check_label(str(bg[bid].get("skill", "")))]})
+				"desc": "%s%s" % [bg[bid].get("desc", ""), (" (%s)" % "; ".join(bits)) if not bits.is_empty() else ""]})
 		out.append({"id": "background", "label": "Background", "options": opts})
 	out.append_array(class_table().get(cls, {}).get("picks", []))
 	return out
@@ -1417,8 +1423,16 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		p.append("%s: advancement.per_level.picks needs advancement.pick_list" % w)
 	var hpf := str(h.get("hp_field", "hp"))
 	for bid in s.get("backgrounds", {}):
-		if not str(s["backgrounds"][bid].get("skill", "")) in ids:
-			p.append("%s: backgrounds.%s.skill '%s' unknown" % [w, bid, s["backgrounds"][bid].get("skill", "")])
+		var bsk := str(s["backgrounds"][bid].get("skill", ""))
+		if bsk != "" and not bsk in ids:
+			p.append("%s: backgrounds.%s.skill '%s' unknown" % [w, bid, bsk])
+		var bit = s["backgrounds"][bid].get("items", [])
+		if not bit is Array:
+			p.append("%s: backgrounds.%s.items must be a list of item ids" % [w, bid])
+		else:
+			for iid in bit:
+				if not it.has(str(iid)):
+					p.append("%s: backgrounds.%s.items: '%s' is not an item" % [w, bid, iid])
 	var classes = s.get("classes", {})
 	if not classes is Dictionary or classes.is_empty():
 		p.append("%s: classes must define at least one class" % w)

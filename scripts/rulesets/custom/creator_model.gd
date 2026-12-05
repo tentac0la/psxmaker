@@ -419,6 +419,8 @@ func build_def() -> Dictionary:
 	if rs.backgrounds().has(background) and steps().any(func(s): return str(s.get("type", "")) == "background"):
 		picks["background"] = background
 		def["background"] = background
+		for iid in rs.backgrounds()[background].get("items", []):   # starting gear the background brings
+			items[str(iid)] = int(items.get(str(iid), 0)) + 1
 	rs.creator_finish(def, picks)
 	var start: Dictionary = def.get("start_items", {})
 	for iid in items:

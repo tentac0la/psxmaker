@@ -173,7 +173,7 @@ The party menu shows the button while `can_level_up` is true: XP reached, or gra
 
 ## classes, backgrounds
 `classes`: `[{"id", "name", "desc", <hp_field>, "skills", "equipment", "levels": {"1": {"abilities"}}, "picks", "preset"}]`
-(the shape of classes.json / 24XX careers, plus `id`). `backgrounds`: `[{"id", "name", "desc", "skill"}]`. Ids are unique.
+(the shape of classes.json / 24XX careers, plus `id`). `backgrounds`: `[{"id", "name", "desc", "skill", "items"}]`. Ids are unique. `skill` may be empty; `items` (optional) is a list of item ids the character starts with when they pick that background (repeat an id for more than one).
 Format 1 wrote both as objects keyed by id (`{id: {...}}`); the ruleset turns either form into the keyed one on load.
 Custom stats live in `Unit.rs["stats"]`, not in the engine's six scores.
 Each class should have a sample unit with the same id (test runs and companions).
