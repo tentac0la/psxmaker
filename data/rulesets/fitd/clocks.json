@@ -1,0 +1,24 @@
+{
+	"_doc": "Progress clocks. State: flag clock_<id> (ticks). on_full: flags set when it fills. Tick with the dialogue event {\"type\": \"fitd_clock\", \"clock\": id, \"ticks\": n}; the rules.json combat_clock ticks on each bad result in a fight.",
+	"dawn": {
+		"name": "Dawn",
+		"size": 8,
+		"on_full": {
+			"dawn_came": true
+		}
+	},
+	"alarm": {
+		"name": "Alarm",
+		"size": 6,
+		"on_full": {
+			"alarm_raised": true
+		}
+	},
+	"vault": {
+		"name": "Reliquary Lock",
+		"size": 4,
+		"on_full": {
+			"vault_open": true
+		}
+	}
+}
