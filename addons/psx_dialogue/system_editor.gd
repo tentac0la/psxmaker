@@ -106,6 +106,7 @@ func open_system(id: String) -> void:
 	data = read_json(_path(id)) if id != "" else {}
 	if not data.is_empty():
 		_upgrade(data)
+	load_content()
 	snap_ids()
 	_refresh_problems()
 	_show()
@@ -233,6 +234,7 @@ func save() -> void:
 		return
 	record_renames()
 	write_json(_path(sid), tidy(data))
+	save_content()
 	_status.text = "Saved." if problem_list.is_empty() else "Saved (with %d problem(s))." % problem_list.size()
 
 
@@ -937,16 +939,115 @@ func _combat_section() -> void:
 	_check(_row(_form, "help action"), c, "help_action", "an action in a fight gets a downed ally up (BG3 Help)", false)
 
 
+# --- Content: the system's own abilities, items and statuses (data/systems/<sid>/<kind>.json) ----------
+# Edited as flat records; nested JSON fields are flattened on load and rebuilt on save. Fields the form
+# doesn't show are kept as they were.
+
+const CONTENT_KINDS := ["abilities", "items", "statuses"]
+const FLAT := {
+	"items": {"weapon_damage": ["weapon", "damage"], "ranged": ["weapon", "ranged"], "weapon_range": ["weapon", "range"], "armor": ["mods", "ac"]},
+	"statuses": {"hit": ["mods", "hit"], "ac": ["mods", "ac"]},
+	"abilities": {},
+}
+var pack_content := {}   # kind -> Array of flat records ({"id", ...})
+var _content_snap := {}   # kind -> JSON of the records as loaded/saved; save writes a kind only if it changed
+
+
+func _content_path(kind: String) -> String:
+	return DIR + sid + "/" + kind + ".json"
+
+
+func load_content() -> void:
+	pack_content = {}
+	_content_snap = {}
+	for kind in CONTENT_KINDS:
+		var arr: Array = []
+		var d := read_json(_content_path(kind)) if FileAccess.file_exists(_content_path(kind)) else {}
+		for k in d:
+			if str(k).begins_with("_") or not d[k] is Dictionary:
+				continue
+			var rec: Dictionary = (d[k] as Dictionary).duplicate(true)
+			rec["id"] = str(k)
+			for fk in FLAT[kind]:
+				var p: Array = FLAT[kind][fk]
+				var sub = rec.get(p[0], {})
+				if sub is Dictionary and sub.has(p[1]):
+					rec[fk] = sub[p[1]]
+			arr.append(rec)
+		pack_content[kind] = arr
+		_content_snap[kind] = JSON.stringify(arr)
+
+
+## Write each changed kind back as {id: record}; nested fields rebuilt, empty ones dropped.
+func save_content() -> void:
+	for kind in CONTENT_KINDS:
+		if JSON.stringify(pack_content.get(kind, [])) == str(_content_snap.get(kind, "")):
+			continue
+		var out := {}
+		var path := _content_path(kind)
+		var old := read_json(path) if FileAccess.file_exists(path) else {}
+		if old.has("_doc"):
+			out["_doc"] = old["_doc"]
+		for rec in pack_content.get(kind, []):
+			var id := str(rec.get("id", "")).strip_edges()
+			if id == "":
+				continue
+			var r: Dictionary = (rec as Dictionary).duplicate(true)
+			r.erase("id")
+			for fk in FLAT[kind]:
+				var p: Array = FLAT[kind][fk]
+				var v = r.get(fk, null)
+				r.erase(fk)
+				var sub: Dictionary = r.get(p[0], {}) if r.get(p[0], {}) is Dictionary else {}
+				if v == null or (v is String and v == "") or (v is bool and not v) or ((v is int or v is float) and v == 0):
+					sub.erase(p[1])
+				else:
+					sub[p[1]] = v
+				if sub.is_empty():
+					r.erase(p[0])
+				else:
+					r[p[0]] = sub
+			for k in r.keys():
+				if r[k] is String and r[k] == "" and k != "name":
+					r.erase(k)
+			out[id] = r
+			_content[kind][id] = r
+		if out.is_empty() and not FileAccess.file_exists(path):
+			continue
+		write_json(path, out)
+		_content_snap[kind] = JSON.stringify(pack_content[kind])
+
+
+func add_content(kind: String, rec: Dictionary) -> void:
+	pack_content[kind].append(rec)
+	_changed(true)
+
+
 func _statuses_section() -> void:
-	_heading(_form, "Statuses / conditions")
-	var own: Array = _content_ids("statuses", func(_s): return true).filter(func(k): return str(k).begins_with(sid + "_"))
-	var used: Array = []
-	for th in get_field("harm.thresholds", []):
-		used.append(str(th.get("status", "")))
-	used.append(str(get_field("combat.on_partial_attack.status", "")))
-	used = used.filter(func(x): return x != "")
-	_hint(_form, "Statuses are content (data/systems/%s/statuses.json, ids starting %s_, shared status format). This system defines: %s. It uses: %s." %
-		[sid, sid, ", ".join(own) if not own.is_empty() else "none", ", ".join(used) if not used.is_empty() else "none"])
+	_heading(_form, "Abilities, items, statuses")
+	_hint(_form, "This system's own content (data/systems/%s/). Ids must start with \"%s_\". Abilities appear on the hotbar when a class lists them; items in class equipment and creator gear; statuses in harm and combat." % [sid, sid])
+	if pack_content.is_empty():
+		load_content()
+	var checks: Array = [""] + check_ids()
+	var statuses: Array = [""] + _content_ids("statuses")
+	_label(_form, "Abilities (type attack = a hotbar attack; weapon = uses the equipped weapon's damage)")
+	_records(_form, pack_content["abilities"], [{"k": "id", "ph": sid + "_attack"}, {"k": "name"},
+		{"k": "type", "t": "enum", "o": ["attack", "heal", "buff", "self"], "d": "attack"},
+		{"k": "skill", "t": "enum", "o": checks, "h": "check"}, {"k": "weapon", "t": "bool", "h": "weapon dmg"},
+		{"k": "damage", "ph": "1d6", "h": "damage/heal"}, {"k": "range", "t": "float", "h": "range m"},
+		{"k": "anim", "t": "enum", "o": ["slash", "shoot", "cast"], "d": "slash"},
+		{"k": "apply_status", "t": "enum", "o": statuses, "h": "status"}, {"k": "status_rounds", "t": "int", "h": "rounds"}],
+		{"id": sid + "_", "name": "", "type": "attack", "anim": "slash", "range": 1.6, "weapon": true, "damage": ""})
+	_label(_form, "Items (weapon damage and armor are what combat reads; armor is subtracted or used as steps per Harm)")
+	_records(_form, pack_content["items"], [{"k": "id", "ph": sid + "_sword"}, {"k": "name"},
+		{"k": "slot", "t": "enum", "o": ["weapon", "ranged", "armor", "shield", "accessory", "consumable"], "d": "weapon"},
+		{"k": "weapon_damage", "ph": "1d8", "h": "weapon dmg"}, {"k": "ranged", "t": "bool"}, {"k": "weapon_range", "t": "float", "h": "range m"},
+		{"k": "armor", "t": "int"}, {"k": "price", "t": "int"}, {"k": "desc", "h": "description"}],
+		{"id": sid + "_", "name": "", "slot": "weapon", "price": 0, "desc": ""})
+	_label(_form, "Statuses (hit = roll modifier or steps, ac = armor/defense; skip turn = taken out)")
+	_records(_form, pack_content["statuses"], [{"k": "id", "ph": sid + "_deprived"}, {"k": "name"},
+		{"k": "hit", "t": "int"}, {"k": "ac", "t": "int"}, {"k": "skip_turn", "t": "bool", "h": "skip turn"}, {"k": "desc", "h": "description"}],
+		{"id": sid + "_", "name": "", "desc": ""})
 
 
 func _trackers_section() -> void:
@@ -1682,6 +1783,17 @@ func selftest() -> Array:
 	# format 1 still reads
 	var f1 := RulesetCustom.normalized({"classes": {"a": {"name": "A"}}, "backgrounds": [{"id": "b", "skill": "x"}]})
 	expect.call(f1["classes"].has("a") and f1["backgrounds"]["b"]["skill"] == "x", "normalized")
+	# content tables: flat fields round-trip into nested JSON and back
+	add_content("items", {"id": id + "_blade", "name": "Blade", "slot": "weapon", "weapon_damage": "1d8", "armor": 1, "price": 3, "desc": ""})
+	add_content("statuses", {"id": id + "_dazed", "name": "Dazed", "hit": -1, "desc": "x"})
+	add_content("abilities", {"id": id + "_hit", "name": "Hit", "type": "attack", "weapon": true, "range": 1.6, "anim": "slash", "damage": ""})
+	save()
+	var it := read_json(_content_path("items"))
+	expect.call(str(it.get(id + "_blade", {}).get("weapon", {}).get("damage", "")) == "1d8" and int(it[id + "_blade"].get("mods", {}).get("ac", 0)) == 1,
+		"content: item weapon damage/armor not nested on save")
+	expect.call(int(read_json(_content_path("statuses")).get(id + "_dazed", {}).get("mods", {}).get("hit", 0)) == -1, "content: status mods.hit not saved")
+	load_content()
+	expect.call(pack_content["items"].size() == 1 and str(pack_content["items"][0].get("weapon_damage", "")) == "1d8", "content: item did not reload flat")
 	delete_system(id)
 	expect.call(not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIR + id)), "temp system not deleted")
 	# Copy: the whole folder, with "<old>_" prefixes renamed
