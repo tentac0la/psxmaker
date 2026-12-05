@@ -1,7 +1,7 @@
 {
-	"_doc": "PbtA gear (Dungeon World SRD equipment, CC-BY 3.0). Damage comes from the playbook; weapons give +damage (mods.dmg), armor gives armor (mods.ac).",
-	"pb_long_sword": {
-		"name": "Long sword",
+	"_doc": "PbtA gear shared by every pack (Dungeon World SRD equipment, CC-BY 3.0). Damage comes from the playbook; weapons add mods.dmg, armor adds mods.ac (armor soaks damage).",
+	"pbta_heavy_weapon": {
+		"name": "Heavy weapon",
 		"slot": "weapon",
 		"price": 15,
 		"mods": {
@@ -11,50 +11,40 @@
 			"damage": "1d8",
 			"type": "slashing"
 		},
-		"desc": "close, +1 damage, 2 weight"
+		"desc": "close, +1 damage"
 	},
-	"pb_short_sword": {
-		"name": "Short sword",
+	"pbta_light_weapon": {
+		"name": "Light weapon",
 		"slot": "weapon",
 		"price": 8,
 		"weapon": {
 			"damage": "1d6",
 			"type": "slashing"
 		},
-		"desc": "close, 1 weight"
+		"desc": "close"
 	},
-	"pb_dagger": {
-		"name": "Dagger",
+	"pbta_knife": {
+		"name": "Knife",
 		"slot": "weapon",
 		"price": 2,
 		"weapon": {
 			"damage": "1d4",
 			"type": "piercing"
 		},
-		"desc": "hand, 1 weight"
+		"desc": "hand"
 	},
-	"pb_mace": {
-		"name": "Mace",
-		"slot": "weapon",
-		"price": 8,
-		"weapon": {
-			"damage": "1d6",
-			"type": "bludgeoning"
-		},
-		"desc": "close, 1 weight"
-	},
-	"pb_staff": {
-		"name": "Staff",
+	"pbta_club": {
+		"name": "Club",
 		"slot": "weapon",
 		"price": 1,
 		"weapon": {
 			"damage": "1d6",
 			"type": "bludgeoning"
 		},
-		"desc": "close, two-handed, 1 weight"
+		"desc": "close"
 	},
-	"pb_hunters_bow": {
-		"name": "Hunter's bow",
+	"pbta_bow": {
+		"name": "Bow",
 		"slot": "ranged",
 		"price": 100,
 		"weapon": {
@@ -63,10 +53,22 @@
 			"ranged": true,
 			"range": 14
 		},
-		"desc": "near, far, 1 weight"
+		"desc": "near, far"
 	},
-	"pb_throwing_daggers": {
-		"name": "Throwing daggers",
+	"pbta_pistol": {
+		"name": "Pistol",
+		"slot": "ranged",
+		"price": 100,
+		"weapon": {
+			"damage": "1d6",
+			"type": "piercing",
+			"ranged": true,
+			"range": 12
+		},
+		"desc": "near"
+	},
+	"pbta_throwing_knives": {
+		"name": "Throwing knives",
 		"slot": "ranged",
 		"price": 1,
 		"weapon": {
@@ -75,75 +77,75 @@
 			"ranged": true,
 			"range": 8
 		},
-		"desc": "thrown, near, 0 weight"
+		"desc": "thrown, near"
 	},
-	"pb_leather_armor": {
-		"name": "Leather armor",
+	"pbta_light_armor": {
+		"name": "Light armor",
 		"slot": "armor",
 		"price": 10,
 		"mods": {
 			"ac": 1
 		},
-		"desc": "1 armor, worn, 1 weight"
+		"desc": "1 armor"
 	},
-	"pb_chainmail": {
-		"name": "Chainmail",
-		"slot": "armor",
-		"price": 10,
-		"mods": {
-			"ac": 1
-		},
-		"desc": "1 armor, worn, 1 weight"
-	},
-	"pb_scale_armor": {
-		"name": "Scale armor",
+	"pbta_heavy_armor": {
+		"name": "Heavy armor",
 		"slot": "armor",
 		"price": 50,
 		"mods": {
 			"ac": 2
 		},
-		"desc": "2 armor, worn, clumsy, 3 weight"
+		"desc": "2 armor, clumsy"
 	},
-	"pb_shield": {
+	"pbta_shield": {
 		"name": "Shield",
 		"slot": "shield",
 		"price": 15,
 		"mods": {
 			"ac": 1
 		},
-		"desc": "+1 armor, 2 weight"
+		"desc": "+1 armor"
 	},
-	"pb_holy_symbol": {
+	"pbta_holy_symbol": {
 		"name": "Holy symbol",
 		"slot": "accessory",
 		"price": 5,
-		"desc": "Turn Undead needs it. 0 weight"
+		"desc": "A focus for faith."
 	},
-	"pb_bandages": {
+	"pbta_bandages": {
 		"name": "Bandages",
 		"slot": "consumable",
 		"price": 5,
 		"use": {
 			"heal": "4"
 		},
-		"desc": "3 uses, slow: heal 4 HP"
+		"desc": "Heal 4"
 	},
-	"pb_poultices": {
-		"name": "Poultices and herbs",
+	"pbta_poultice": {
+		"name": "Poultice",
 		"slot": "consumable",
 		"price": 10,
 		"use": {
 			"heal": "7"
 		},
-		"desc": "2 uses, slow: heal 7 HP"
+		"desc": "Heal 7"
 	},
-	"pb_healing_potion": {
-		"name": "Healing potion",
+	"pbta_healing_draught": {
+		"name": "Healing draught",
 		"slot": "consumable",
 		"price": 50,
 		"use": {
 			"heal": "10"
 		},
-		"desc": "Heal 10 HP. 0 weight"
+		"desc": "Heal 10"
+	},
+	"pbta_ration": {
+		"name": "Ration",
+		"slot": "consumable",
+		"price": 1,
+		"use": {
+			"heal": "2"
+		},
+		"desc": "Heal 2. Food."
 	}
 }

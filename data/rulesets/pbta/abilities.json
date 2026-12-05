@@ -1,7 +1,7 @@
 {
-	"_doc": "PbtA abilities (content pack merged into abilities). move: the move this action rolls (moves.json; stat from there). CLASS in damage = the playbook's damage die (monsters: their own dice). piercing N ignores N armor.",
-	"pb_hack_and_slash": {
-		"name": "Hack and Slash",
+	"_doc": "PbtA actions shared by every pack (moves as tactical actions). move: the move id rolled (the pack's moves; its stat). CLASS = the playbook damage die. gm_move: on a monster ability, the GM move it stands for (pack gm_moves). piercing N ignores N armor.",
+	"pbta_hack_and_slash": {
+		"name": "Strike",
 		"move": "hack_and_slash",
 		"anim": "slash",
 		"type": "attack",
@@ -10,8 +10,8 @@
 		"range": 1.6,
 		"damage": "CLASS"
 	},
-	"pb_volley": {
-		"name": "Volley",
+	"pbta_volley": {
+		"name": "Shoot",
 		"move": "volley",
 		"anim": "shoot",
 		"type": "attack",
@@ -20,7 +20,7 @@
 		"range": 12.0,
 		"damage": "CLASS"
 	},
-	"pb_called_shot": {
+	"pbta_called_shot": {
 		"name": "Called Shot",
 		"move": "volley",
 		"anim": "shoot",
@@ -29,12 +29,11 @@
 		"weapon": true,
 		"range": 12.0,
 		"damage": "CLASS",
-		"cost": "action",
 		"uses": 2,
-		"apply_status": "pb_hobbled",
+		"apply_status": "pbta_hobbled",
 		"status_rounds": 2
 	},
-	"pb_backstab": {
+	"pbta_backstab": {
 		"name": "Backstab",
 		"move": "backstab",
 		"anim": "slash",
@@ -46,7 +45,7 @@
 		"extra_damage": "1d6",
 		"uses": 2
 	},
-	"pb_defend": {
+	"pbta_defend": {
 		"name": "Defend",
 		"move": "defend",
 		"anim": "spellcast",
@@ -54,12 +53,12 @@
 		"cost": "bonus",
 		"range": 3.0,
 		"effects": {
-			"status": "pb_defended",
+			"status": "pbta_defended",
 			"rounds": 1
 		}
 	},
-	"pb_magic_missile": {
-		"name": "Magic Missile",
+	"pbta_blast": {
+		"name": "Blast",
 		"move": "cast_a_spell",
 		"anim": "spellcast",
 		"type": "attack",
@@ -68,8 +67,8 @@
 		"damage": "2d4",
 		"element": "force"
 	},
-	"pb_sleep": {
-		"name": "Sleep",
+	"pbta_sleep": {
+		"name": "Daze",
 		"move": "cast_a_spell",
 		"anim": "spellcast",
 		"type": "attack",
@@ -82,39 +81,38 @@
 		"status_rounds": 2,
 		"uses": 1
 	},
-	"pb_invisibility": {
-		"name": "Invisibility",
-		"move": "",
+	"pbta_vanish": {
+		"name": "Vanish",
 		"anim": "spellcast",
 		"type": "buff",
 		"range": 6.0,
 		"uses": 1,
 		"effects": {
-			"status": "pb_invisible",
+			"status": "pbta_invisible",
 			"rounds": 3
 		}
 	},
-	"pb_cure_light_wounds": {
-		"name": "Cure Light Wounds",
+	"pbta_mend": {
+		"name": "Mend",
 		"anim": "spellcast",
 		"type": "heal",
 		"range": 6.0,
 		"amount": "1d8",
 		"uses": 3
 	},
-	"pb_bless": {
-		"name": "Bless",
+	"pbta_bless": {
+		"name": "Rally",
 		"anim": "spellcast",
 		"type": "buff",
 		"cost": "bonus",
 		"range": 9.0,
 		"uses": 2,
 		"effects": {
-			"status": "pb_blessed",
+			"status": "pbta_blessed",
 			"rounds": 3
 		}
 	},
-	"pb_turn_undead": {
+	"pbta_turn_undead": {
 		"name": "Turn Undead",
 		"move": "turn_undead",
 		"anim": "spellcast",
@@ -126,39 +124,60 @@
 		"friendly_fire": false,
 		"damage": "0",
 		"element": "radiant",
-		"apply_status": "pb_turned",
+		"apply_status": "pbta_turned",
 		"status_rounds": 1,
 		"uses": 1
 	},
-	"pb_ghoul_talons": {
-		"name": "Talons",
+	"pbta_harm_d4": {
+		"name": "Inflict harm",
+		"gm_move": "harm",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d4"
+	},
+	"pbta_harm_d6": {
+		"name": "Inflict harm",
+		"gm_move": "harm",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"pbta_harm_d8": {
+		"name": "Inflict harm",
+		"gm_move": "harm",
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
 		"damage": "1d8",
 		"piercing": 1
 	},
-	"pb_zombie_bite": {
-		"name": "Bite",
+	"pbta_harm_d10": {
+		"name": "Inflict harm",
+		"gm_move": "harm",
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
+		"damage": "1d10",
+		"piercing": 1
+	},
+	"pbta_shoot_d6": {
+		"name": "Open fire",
+		"gm_move": "harm",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 10.0,
 		"damage": "1d6"
 	},
-	"pb_wight_wolf_pounce": {
-		"name": "Pounce",
+	"pbta_separate": {
+		"name": "Separate them",
+		"gm_move": "separate",
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
-		"damage": "1d6+1",
-		"piercing": 1
-	},
-	"pb_vampire_force": {
-		"name": "Supernatural force",
-		"anim": "slash",
-		"type": "attack",
-		"range": 1.6,
-		"damage": "1d8+5",
-		"piercing": 1
+		"damage": "1d4",
+		"apply_status": "pbta_hobbled",
+		"status_rounds": 2
 	}
 }

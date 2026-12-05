@@ -70,7 +70,7 @@ func _ready() -> void:
 # --- Rules ---------------------------------------------------------------------------
 
 func classes() -> Dictionary:
-	return Rules.ruleset.class_table()
+	return Rules.ruleset.creator_classes()
 
 
 func array_mode() -> bool:
@@ -258,7 +258,12 @@ func load_companion(id: String) -> void:
 
 func begin() -> void:
 	GameState.reset()
-	GameState.set_player(build_def())
+	var def := build_def()
+	var start_items: Dictionary = def.get("start_items", {})   # ruleset picks (PbtA gear)
+	def.erase("start_items")
+	GameState.set_player(def)
+	for k in start_items:
+		GameState.add_item(str(k), int(start_items[k]))
 	if deity != "none" and has_tab("Origin"):
 		GameState.set_flag("deity_" + deity, true)   # dialogue can check it: "if": "deity_dawn"
 	get_tree().change_scene_to_file(GAME)

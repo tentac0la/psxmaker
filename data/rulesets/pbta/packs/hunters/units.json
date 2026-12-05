@@ -1,8 +1,11 @@
 {
-	"_doc": "PbtA units (content pack): the hunters (one sample character per playbook; the player replaces the one of their playbook) and the threats (Dungeon World SRD, Legions of the Undead, CC-BY 3.0). armor: damage soaked. Monsters roll nothing: the hunters defy them.",
-	"pb_brawler": {
+	"_doc": "Pack hunters: one sample character per playbook, and the threats.",
+	"pbta_hunters_brawler": {
 		"name": "[PLACEHOLDER] Brawler",
-		"class": "pb_brawler",
+		"class": "pbta_hunters_brawler",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
 		"level": 1,
 		"speed": 9,
 		"color": "#c94a4a",
@@ -15,8 +18,8 @@
 			"int": 8
 		},
 		"equipment": {
-			"weapon": "pb_long_sword",
-			"armor": "pb_scale_armor"
+			"weapon": "pbta_heavy_weapon",
+			"armor": "pbta_heavy_armor"
 		},
 		"appearance": {
 			"body_type": "a",
@@ -41,13 +44,16 @@
 			"scale": 0.85
 		},
 		"picks": {
-			"drive": "good"
-		},
-		"dialogue": "hunt_companion"
+			"drive": "d1",
+			"gear": "g1"
+		}
 	},
-	"pb_tracker": {
+	"pbta_hunters_tracker": {
 		"name": "[PLACEHOLDER] Tracker",
-		"class": "pb_tracker",
+		"class": "pbta_hunters_tracker",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
 		"level": 1,
 		"speed": 9,
 		"color": "#4ac96a",
@@ -60,9 +66,9 @@
 			"cha": 8
 		},
 		"equipment": {
-			"weapon": "pb_short_sword",
-			"ranged": "pb_hunters_bow",
-			"armor": "pb_leather_armor"
+			"weapon": "pbta_light_weapon",
+			"ranged": "pbta_bow",
+			"armor": "pbta_light_armor"
 		},
 		"appearance": {
 			"body_type": "b",
@@ -87,13 +93,16 @@
 			"scale": 1
 		},
 		"picks": {
-			"drive": "good"
-		},
-		"dialogue": "hunt_companion"
+			"drive": "d1",
+			"gear": "g1"
+		}
 	},
-	"pb_sneak": {
+	"pbta_hunters_sneak": {
 		"name": "[PLACEHOLDER] Sneak",
-		"class": "pb_sneak",
+		"class": "pbta_hunters_sneak",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
 		"level": 1,
 		"speed": 9,
 		"color": "#8a8a8a",
@@ -106,9 +115,9 @@
 			"str": 8
 		},
 		"equipment": {
-			"weapon": "pb_dagger",
-			"ranged": "pb_throwing_daggers",
-			"armor": "pb_leather_armor"
+			"weapon": "pbta_knife",
+			"ranged": "pbta_throwing_knives",
+			"armor": "pbta_light_armor"
 		},
 		"appearance": {
 			"body_type": "b",
@@ -133,13 +142,16 @@
 			"scale": 0.72
 		},
 		"picks": {
-			"drive": "chaotic"
-		},
-		"dialogue": "hunt_companion"
+			"drive": "d1",
+			"gear": "g1"
+		}
 	},
-	"pb_occultist": {
+	"pbta_hunters_occultist": {
 		"name": "[PLACEHOLDER] Occultist",
-		"class": "pb_occultist",
+		"class": "pbta_hunters_occultist",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
 		"level": 1,
 		"speed": 9,
 		"color": "#6a4ac9",
@@ -152,7 +164,7 @@
 			"str": 8
 		},
 		"equipment": {
-			"weapon": "pb_staff"
+			"weapon": "pbta_club"
 		},
 		"appearance": {
 			"body_type": "a",
@@ -177,13 +189,16 @@
 			"scale": 0.68
 		},
 		"picks": {
-			"drive": "good"
-		},
-		"dialogue": "hunt_companion"
+			"drive": "d1",
+			"spell": "vanish"
+		}
 	},
-	"pb_believer": {
+	"pbta_hunters_believer": {
 		"name": "[PLACEHOLDER] Believer",
-		"class": "pb_believer",
+		"class": "pbta_hunters_believer",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
 		"level": 1,
 		"speed": 9,
 		"color": "#e8d27a",
@@ -196,9 +211,9 @@
 			"dex": 8
 		},
 		"equipment": {
-			"weapon": "pb_mace",
-			"armor": "pb_chainmail",
-			"accessory": "pb_holy_symbol"
+			"weapon": "pbta_club",
+			"armor": "pbta_light_armor",
+			"accessory": "pbta_holy_symbol"
 		},
 		"appearance": {
 			"body_type": "b",
@@ -223,63 +238,64 @@
 			"scale": 1
 		},
 		"picks": {
-			"drive": "good"
-		},
-		"dialogue": "hunt_companion"
+			"drive": "d1",
+			"gear": "shield"
+		}
 	},
-	"pb_ghoul": {
+	"pbta_hunters_ghoul": {
 		"name": "Ghoul",
 		"hp": 10,
 		"armor": 1,
 		"speed": 9,
 		"abilities": [
-			"pb_ghoul_talons"
+			"pbta_harm_d8"
 		],
 		"sprite": "m_ghoul",
 		"role": "aggressive",
 		"sight": 7,
-		"undead": true,
-		"srd": "Dungeon World SRD: Ghoul (Group; close, messy; 10 HP, 1 armor; talons d8, 1 piercing). Instinct: to eat."
+		"srd": "Dungeon World SRD: Ghoul (group; 10 HP, 1 armor; talons d8, 1 piercing).",
+		"undead": true
 	},
-	"pb_zombie": {
+	"pbta_hunters_zombie": {
 		"name": "Zombie",
 		"hp": 11,
 		"armor": 1,
 		"speed": 6,
 		"abilities": [
-			"pb_zombie_bite"
+			"pbta_harm_d6"
 		],
 		"sprite": "m_zombie",
 		"role": "aggressive",
-		"sight": 6,
-		"undead": true,
-		"srd": "Dungeon World SRD: Zombie (Horde; close; 11 HP, 1 armor; bite d6). Instinct: braaaaains."
+		"sight": 7,
+		"srd": "Dungeon World SRD: Zombie (horde; 11 HP, 1 armor; bite d6).",
+		"undead": true
 	},
-	"pb_wight_wolf": {
+	"pbta_hunters_wight_wolf": {
 		"name": "Wight-Wolf",
 		"hp": 7,
 		"armor": 1,
 		"speed": 11,
 		"abilities": [
-			"pb_wight_wolf_pounce"
+			"pbta_separate"
 		],
 		"sprite": "lpc_wolf_dark",
 		"role": "aggressive",
-		"sight": 8,
-		"undead": true,
-		"srd": "Dungeon World SRD: Wight-Wolf (Horde, organized, intelligent; close; 7 HP, 1 armor; pounce d6+1, 1 piercing). Instinct: to hunt."
+		"sight": 7,
+		"srd": "Dungeon World SRD: Wight-Wolf (horde; 7 HP, 1 armor; pounce d6+1).",
+		"undead": true
 	},
-	"pb_vampire": {
+	"pbta_hunters_vampire": {
 		"name": "Vampire",
 		"hp": 10,
 		"armor": 2,
 		"speed": 9,
 		"abilities": [
-			"pb_vampire_force"
+			"pbta_hunters_feed"
 		],
 		"sprite": "m_vampire",
 		"role": "aggressive",
-		"sight": 8,
+		"sight": 7,
+		"srd": "Dungeon World SRD: Vampire (group; 10 HP, 2 armor; d8+5, 1 piercing). Immune until its weakness is found: this adventure's addition.",
 		"undead": true,
 		"immune": [
 			"physical",
@@ -289,43 +305,42 @@
 			"cold"
 		],
 		"passives": [
-			"pb_unhallowed"
-		],
-		"srd": "Dungeon World SRD: Vampire (Group, stealthy, organized, intelligent; close, forceful; 10 HP, 2 armor; supernatural force d8+5, 1 piercing). Instinct: to manipulate. Unhallowed (immune until its weakness is found) is this adventure's addition."
+			"pbta_unhallowed"
+		]
 	},
-	"pb_vampire_exposed": {
+	"pbta_hunters_vampire_exposed": {
 		"name": "Vampire (exposed)",
 		"hp": 10,
 		"armor": 2,
 		"speed": 9,
 		"abilities": [
-			"pb_vampire_force"
+			"pbta_hunters_feed"
 		],
 		"sprite": "m_vampire",
 		"role": "aggressive",
-		"sight": 8,
-		"undead": true,
-		"srd": "Dungeon World SRD: Vampire, once its coffin is sanctified: no longer immune."
+		"sight": 7,
+		"srd": "Dungeon World SRD: Vampire, once its coffin is sanctified.",
+		"undead": true
 	},
-	"pb_sheriff": {
+	"pbta_hunters_sheriff": {
 		"name": "[PLACEHOLDER] Sheriff",
 		"hp": 8,
 		"armor": 1,
 		"speed": 9,
 		"abilities": [
-			"pb_zombie_bite"
+			"pbta_harm_d6"
 		],
 		"sprite": "m_guard",
 		"role": "cautious",
 		"sight": 6
 	},
-	"pb_gravedigger": {
+	"pbta_hunters_gravedigger": {
 		"name": "[PLACEHOLDER] Gravedigger",
 		"hp": 6,
 		"armor": 0,
 		"speed": 9,
 		"abilities": [
-			"pb_zombie_bite"
+			"pbta_harm_d4"
 		],
 		"sprite": "m_priest",
 		"role": "cautious",

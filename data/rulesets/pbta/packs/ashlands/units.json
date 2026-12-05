@@ -1,0 +1,235 @@
+{
+	"_doc": "Pack ashlands: one sample character per playbook, and the threats.",
+	"pbta_ashlands_scrapper": {
+		"name": "[PLACEHOLDER] Scrapper",
+		"class": "pbta_ashlands_scrapper",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "ashlands",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"stats": {
+			"str": 16,
+			"con": 15,
+			"dex": 13,
+			"wis": 12,
+			"cha": 9,
+			"int": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"armor": "pbta_heavy_armor"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_ashlands_scout": {
+		"name": "[PLACEHOLDER] Scout",
+		"class": "pbta_ashlands_scout",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "ashlands",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"stats": {
+			"dex": 16,
+			"wis": 15,
+			"con": 13,
+			"str": 12,
+			"int": 9,
+			"cha": 8
+		},
+		"equipment": {
+			"weapon": "pbta_knife",
+			"ranged": "pbta_bow",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_ashlands_mender": {
+		"name": "[PLACEHOLDER] Mender",
+		"class": "pbta_ashlands_mender",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "ashlands",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a8a8a",
+		"stats": {
+			"wis": 16,
+			"con": 15,
+			"str": 13,
+			"cha": 12,
+			"int": 9,
+			"dex": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_ashlands_gearhead": {
+		"name": "[PLACEHOLDER] Gearhead",
+		"class": "pbta_ashlands_gearhead",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "ashlands",
+		"level": 1,
+		"speed": 9,
+		"color": "#6a4ac9",
+		"stats": {
+			"int": 16,
+			"wis": 15,
+			"dex": 13,
+			"con": 12,
+			"cha": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"ranged": "pbta_pistol"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_ashlands_raider": {
+		"name": "Raider",
+		"hp": 6,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d8"
+		],
+		"sprite": "m_berserker",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	},
+	"pbta_ashlands_hound": {
+		"name": "Scab hound",
+		"hp": 3,
+		"armor": 0,
+		"speed": 11,
+		"abilities": [
+			"pbta_ashlands_gnaw"
+		],
+		"sprite": "lpc_wolf",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	},
+	"pbta_ashlands_warlord": {
+		"name": "Warlord",
+		"hp": 12,
+		"armor": 2,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d10"
+		],
+		"sprite": "m_veteran",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	}
+}

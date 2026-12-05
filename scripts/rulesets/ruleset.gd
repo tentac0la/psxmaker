@@ -128,6 +128,11 @@ func class_table() -> Dictionary:
 	return {}
 
 
+## Classes the creator offers (PbtA: only the pack in play). Default: class_table().
+func creator_classes() -> Dictionary:
+	return class_table()
+
+
 ## Class for test runs and F6 when no character was made (--player-class overrides).
 func default_class() -> String:
 	var ids: Array = class_table().keys().filter(func(k): return not str(k).begins_with("_"))

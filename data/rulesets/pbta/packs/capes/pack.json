@@ -1,0 +1,377 @@
+{
+	"_doc": "PbtA pack: everything genre-specific. stat_names relabel the six stat slots. moves: id -> {name, stat, combat (action id or \"\"), text}. playbooks: like classes.json plus base_hp (+CON score = HP), damage die, picks (creator Playbook tab). gm_moves: what monster abilities' gm_move ids mean. threats: the unit ids this genre's enemies come from. trackers: clocks/resources a dialogue event {\"type\": \"ruleset\", \"track\": id, \"add\": n} moves (flag track_<id>; at max, flag track_<id>_full). defy_stat: the stat a hunter rolls against a GM move. Mechanics reskinned from the Dungeon World SRD (CC-BY 3.0); names and text are original. Relationship moves (reach_out, call_out) pair with dialogue \"approve\" (the companion approval system).",
+	"name": "Teen capes",
+	"desc": "Young heroes, big feelings: relationships and influence matter as much as fights.",
+	"stat_names": {
+		"str": "Might",
+		"dex": "Speed",
+		"con": "Grit",
+		"int": "Smarts",
+		"wis": "Heart",
+		"cha": "Nerve"
+	},
+	"score_array": [
+		16,
+		15,
+		13,
+		12,
+		9,
+		8
+	],
+	"defy_stat": "dex",
+	"moves": {
+		"hack_and_slash": {
+			"name": "Throw down",
+			"stat": "str",
+			"combat": "pbta_hack_and_slash",
+			"text": "Attack in melee. 10+: deal damage and avoid the counter. 7-9: deal damage; they hit back."
+		},
+		"volley": {
+			"name": "Hit from afar",
+			"stat": "dex",
+			"combat": "pbta_volley",
+			"text": "Attack at range. 10+: deal damage. 7-9: deal damage -1d6."
+		},
+		"defy_danger": {
+			"name": "Push through",
+			"stat": "dex",
+			"combat": "",
+			"text": "Push through a threat. 10+: you do it. 7-9: you do it at a cost."
+		},
+		"defend": {
+			"name": "Protect",
+			"stat": "con",
+			"combat": "pbta_defend",
+			"text": "Stand between someone and harm."
+		},
+		"spout_lore": {
+			"name": "Know the score",
+			"stat": "int",
+			"combat": "",
+			"text": "Say what you know. 10+: useful. 7-9: only interesting."
+		},
+		"discern_realities": {
+			"name": "Size up",
+			"stat": "wis",
+			"combat": "",
+			"text": "Study a situation. 10+: ask three questions. 7-9: ask one."
+		},
+		"parley": {
+			"name": "Talk them down",
+			"stat": "cha",
+			"combat": "",
+			"text": "Use leverage. 10+: they do it. 7-9: they want assurance first."
+		},
+		"reach_out": {
+			"name": "Reach out",
+			"stat": "wis",
+			"combat": "",
+			"text": "Open up to a teammate. 10+: they trust you more (approval +2). 7-9: +1, and they ask something of you."
+		},
+		"call_out": {
+			"name": "Call them out",
+			"stat": "cha",
+			"combat": "",
+			"text": "Name someone's flaw. 10+: they shift (approval moves your way). 7-9: they shift, and resent it."
+		},
+		"cast_a_spell": {
+			"name": "Cut loose",
+			"stat": "int",
+			"combat": "pbta_blast",
+			"text": "Unleash your power. 7-9: it costs you (-1 ongoing)."
+		}
+	},
+	"gm_moves": {
+		"harm": {
+			"name": "Inflict harm",
+			"text": "A threat deals its damage. The target acts under pressure to soften it."
+		},
+		"separate": {
+			"name": "Separate them",
+			"text": "Harm, and the target is slowed."
+		},
+		"embarrass": {
+			"name": "Embarrass them",
+			"text": "Harm to pride: the target is shaken."
+		}
+	},
+	"playbooks": {
+		"pbta_capes_powerhouse": {
+			"name": "Powerhouse",
+			"srd_class": "Fighter",
+			"base_hp": 10,
+			"damage": "1d10",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"str": 16,
+				"con": 15,
+				"dex": 13,
+				"wis": 12,
+				"cha": 9,
+				"int": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_defend"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Prove you're strong enough",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Keep the team together",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "First aid",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Snack",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_capes_blur": {
+			"name": "Blur",
+			"srd_class": "Thief",
+			"base_hp": 6,
+			"damage": "1d8",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"dex": 16,
+				"cha": 15,
+				"int": 13,
+				"con": 12,
+				"wis": 9,
+				"str": 8
+			},
+			"equipment": {
+				"weapon": "pbta_knife",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_backstab",
+						"pbta_hack_and_slash"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Be first",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Be noticed",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "First aid",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Snack",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_capes_brain": {
+			"name": "Brain",
+			"srd_class": "Wizard",
+			"base_hp": 4,
+			"damage": "1d4",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"int": 16,
+				"wis": 15,
+				"dex": 13,
+				"con": 12,
+				"cha": 9,
+				"str": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_blast",
+						"pbta_sleep"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Solve it",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Be taken seriously",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "First aid",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Gadget charge",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_healing_draught": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_capes_heart": {
+			"name": "Heart",
+			"srd_class": "Cleric",
+			"base_hp": 8,
+			"damage": "1d6",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"wis": 16,
+				"con": 15,
+				"str": 13,
+				"cha": 12,
+				"int": 9,
+				"dex": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_mend",
+						"pbta_bless"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Heal the team",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Win someone over",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "First aid",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Snack",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"threats": [
+		"pbta_capes_goon",
+		"pbta_capes_rival"
+	],
+	"trackers": {}
+}

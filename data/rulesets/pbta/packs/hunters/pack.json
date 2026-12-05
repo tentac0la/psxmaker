@@ -1,0 +1,500 @@
+{
+	"_doc": "PbtA pack: everything genre-specific. stat_names relabel the six stat slots. moves: id -> {name, stat, combat (action id or \"\"), text}. playbooks: like classes.json plus base_hp (+CON score = HP), damage die, picks (creator Playbook tab). gm_moves: what monster abilities' gm_move ids mean. threats: the unit ids this genre's enemies come from. trackers: clocks/resources a dialogue event {\"type\": \"ruleset\", \"track\": id, \"add\": n} moves (flag track_<id>; at max, flag track_<id>_full). defy_stat: the stat a hunter rolls against a GM move. Mechanics reskinned from the Dungeon World SRD (CC-BY 3.0); names and text are original. ",
+	"name": "Monster hunters",
+	"desc": "Hunt the thing that preys on a small town: find clues, learn its weakness, end it.",
+	"stat_names": {
+		"str": "Strength",
+		"dex": "Dexterity",
+		"con": "Constitution",
+		"int": "Intelligence",
+		"wis": "Wisdom",
+		"cha": "Charisma"
+	},
+	"score_array": [
+		16,
+		15,
+		13,
+		12,
+		9,
+		8
+	],
+	"defy_stat": "dex",
+	"moves": {
+		"hack_and_slash": {
+			"name": "Hack and Slash",
+			"stat": "str",
+			"combat": "pbta_hack_and_slash",
+			"text": "Attack in melee. 10+: deal damage and avoid the counter. 7-9: deal damage; they hit back."
+		},
+		"volley": {
+			"name": "Volley",
+			"stat": "dex",
+			"combat": "pbta_volley",
+			"text": "Attack at range. 10+: deal damage. 7-9: deal damage -1d6."
+		},
+		"defy_danger": {
+			"name": "Defy Danger",
+			"stat": "dex",
+			"combat": "",
+			"text": "Push through a threat. 10+: you do it. 7-9: you do it at a cost."
+		},
+		"defend": {
+			"name": "Defend",
+			"stat": "con",
+			"combat": "pbta_defend",
+			"text": "Stand between someone and harm."
+		},
+		"spout_lore": {
+			"name": "Spout Lore",
+			"stat": "int",
+			"combat": "",
+			"text": "Say what you know. 10+: useful. 7-9: only interesting."
+		},
+		"discern_realities": {
+			"name": "Discern Realities",
+			"stat": "wis",
+			"combat": "",
+			"text": "Study a situation. 10+: ask three questions. 7-9: ask one."
+		},
+		"parley": {
+			"name": "Parley",
+			"stat": "cha",
+			"combat": "",
+			"text": "Use leverage. 10+: they do it. 7-9: they want assurance first."
+		},
+		"bend_bars": {
+			"name": "Bend Bars, Lift Gates",
+			"stat": "str",
+			"combat": "",
+			"text": "Break an obstacle by pure strength."
+		},
+		"hunt_and_track": {
+			"name": "Hunt and Track",
+			"stat": "wis",
+			"combat": "",
+			"text": "Follow a trail of clues."
+		},
+		"trap_expert": {
+			"name": "Trap Expert",
+			"stat": "dex",
+			"combat": "",
+			"text": "Survey a dangerous area."
+		},
+		"turn_undead": {
+			"name": "Turn Undead",
+			"stat": "wis",
+			"combat": "pbta_turn_undead",
+			"text": "Raise your symbol: the dead keep back."
+		},
+		"cast_a_spell": {
+			"name": "Cast a Spell",
+			"stat": "int",
+			"combat": "pbta_blast",
+			"text": "10+: it works. 7-9: it works, -1 ongoing."
+		},
+		"backstab": {
+			"name": "Backstab",
+			"stat": "dex",
+			"combat": "pbta_backstab",
+			"text": "Strike the unaware: +1d6 damage."
+		}
+	},
+	"gm_moves": {
+		"harm": {
+			"name": "Inflict harm",
+			"text": "A threat deals its damage. The target acts under pressure to soften it."
+		},
+		"separate": {
+			"name": "Separate them",
+			"text": "Harm, and the target is slowed."
+		},
+		"feed": {
+			"name": "Feed",
+			"text": "The monster drinks: heavy harm."
+		}
+	},
+	"playbooks": {
+		"pbta_hunters_brawler": {
+			"name": "Brawler",
+			"srd_class": "Fighter",
+			"base_hp": 10,
+			"damage": "1d10",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"str": 16,
+				"con": 15,
+				"dex": 13,
+				"wis": 12,
+				"cha": 9,
+				"int": 8
+			},
+			"equipment": {
+				"weapon": "pbta_heavy_weapon",
+				"armor": "pbta_heavy_armor"
+			},
+			"skills": [
+				"bend_bars"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_defend"
+					],
+					"choose": [
+						{
+							"id": "sig_huge",
+							"name": "Signature weapon: huge",
+							"desc": "+1 damage.",
+							"passives": [
+								"pbta_sig_damage"
+							]
+						},
+						{
+							"id": "sig_crafted",
+							"name": "Signature weapon: well-made",
+							"desc": "+1 armor.",
+							"passives": [
+								"pbta_sig_armor"
+							]
+						}
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Protect the weak",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Beat a worthy foe",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Healing draught",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_healing_draught": 1
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Bandages x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_hunters_tracker": {
+			"name": "Tracker",
+			"srd_class": "Ranger",
+			"base_hp": 8,
+			"damage": "1d8",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"dex": 16,
+				"wis": 15,
+				"con": 13,
+				"str": 12,
+				"int": 9,
+				"cha": 8
+			},
+			"equipment": {
+				"weapon": "pbta_light_weapon",
+				"ranged": "pbta_bow",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [
+				"hunt_and_track"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_volley",
+						"pbta_called_shot",
+						"pbta_hack_and_slash"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Face the unnatural",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Help a wild thing",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Poultice",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_poultice": 1
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Bandages x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_hunters_sneak": {
+			"name": "Sneak",
+			"srd_class": "Thief",
+			"base_hp": 6,
+			"damage": "1d8",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"dex": 16,
+				"cha": 15,
+				"int": 13,
+				"con": 12,
+				"wis": 9,
+				"str": 8
+			},
+			"equipment": {
+				"weapon": "pbta_knife",
+				"ranged": "pbta_throwing_knives",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [
+				"trap_expert"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_backstab",
+						"pbta_hack_and_slash",
+						"pbta_volley"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Leap without a plan",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Go unseen",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Healing draught",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_healing_draught": 1
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Bandages x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_hunters_occultist": {
+			"name": "Occultist",
+			"srd_class": "Wizard",
+			"base_hp": 4,
+			"damage": "1d4",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"int": 16,
+				"wis": 15,
+				"dex": 13,
+				"con": 12,
+				"cha": 9,
+				"str": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club"
+			},
+			"skills": [
+				"spout_lore"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_blast",
+						"pbta_sleep"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Magic for others",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Solve a magical mystery",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "spell",
+					"label": "Extra prepared spell",
+					"options": [
+						{
+							"id": "vanish",
+							"name": "Vanish",
+							"desc": "Hide an ally.",
+							"abilities": [
+								"pbta_vanish"
+							]
+						},
+						{
+							"id": "none",
+							"name": "None: a healing draught",
+							"desc": "Heal 10.",
+							"items": {
+								"pbta_healing_draught": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_hunters_believer": {
+			"name": "Believer",
+			"srd_class": "Cleric",
+			"base_hp": 8,
+			"damage": "1d6",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"wis": 16,
+				"con": 15,
+				"str": 13,
+				"cha": 12,
+				"int": 9,
+				"dex": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"armor": "pbta_light_armor",
+				"accessory": "pbta_holy_symbol"
+			},
+			"skills": [
+				"turn_undead"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_mend",
+						"pbta_bless",
+						"pbta_turn_undead"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Risk yourself to heal",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Keep the precepts",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "shield",
+							"name": "Shield",
+							"desc": "+1 armor.",
+							"equipment": {
+								"shield": "pbta_shield"
+							}
+						},
+						{
+							"id": "bandages",
+							"name": "Bandages x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 2
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"threats": [
+		"pbta_hunters_ghoul",
+		"pbta_hunters_zombie",
+		"pbta_hunters_wight_wolf",
+		"pbta_hunters_vampire",
+		"pbta_hunters_vampire_exposed"
+	],
+	"trackers": {}
+}

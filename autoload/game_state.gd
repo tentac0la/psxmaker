@@ -163,17 +163,9 @@ func remove_item(id: String, qty := 1) -> bool:
 ## the matching tables at boot whatever ruleset is active (their ids carry the ruleset prefix,
 ## e.g. "brp_soldier"), so rooms, saves and the validator see one table.
 func _merge_ruleset_content() -> void:
-	var dir := DirAccess.open("res://data/rulesets")
-	if dir == null:
-		return
-	for rid in dir.get_directories():
-		for pair in [["units.json", units_db], ["abilities.json", abilities_db], ["items.json", items_db], ["statuses.json", statuses_db]]:
-			var path := "res://data/rulesets/%s/%s" % [rid, pair[0]]
-			if FileAccess.file_exists(path):
-				var t := load_json(path)
-				t.erase("_doc")
-				var into: Dictionary = pair[1]
-				into.merge(t, false)
+	for pair in [["units", units_db], ["abilities", abilities_db], ["items", items_db], ["statuses", statuses_db]]:
+		var into: Dictionary = pair[1]
+		into.merge(GameData.content(pair[0]), false)   # GameData.content: the one pack loader (packs/ subfolders too)
 
 
 func load_json(path: String) -> Dictionary:
