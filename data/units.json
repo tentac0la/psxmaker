@@ -1870,7 +1870,8 @@
 		"xp": 5000,
 		"abilities": [
 			"treant_slam",
-			"treant_rock"
+			"treant_rock",
+			"animate_trees"
 		],
 		"scale": 1.4,
 		"role": "aggressive",
@@ -1882,7 +1883,7 @@
 		"vulnerable": [
 			"fire"
 		],
-		"srd": "SRD 5.1 (Treant), CR 9; not simulated: Siege Monster, Animate Trees (place extra awakened trees with a when-condition instead)",
+		"srd": "SRD 5.1 (Treant), CR 9; not simulated: Siege Monster",
 		"model": "nature_tree_oak"
 	},
 	"lizardfolk_chief": {

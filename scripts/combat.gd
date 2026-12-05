@@ -35,6 +35,32 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 	_next_turn()
 
 
+## New units appear around `user` on its side and act right after it this round (Animate Trees).
+## Room spawn markers aren't needed; they're gone when the room reloads.
+func _summon(user: Unit, s: Dictionary) -> void:
+	var uid := str(s.get("unit", ""))
+	if not GameState.units_db.has(uid):
+		return
+	var n := int(s.get("count", 1))
+	var r := float(s.get("radius", 2.5))
+	for i in n:
+		var u := Unit.new()
+		u.setup(uid, GameState.units_db[uid])
+		u.uid = "summon_%s_%d_%d" % [uid, round_num, i]
+		u.faction = user.faction
+		u.group_tag = user.group_tag
+		u.ai_role = "aggressive"
+		main.room._units.add_child(u)
+		var a := TAU * i / n + randf() * 0.6
+		u.global_position = user.global_position + Vector3(cos(a), 0, sin(a)) * r
+		u.snap_to_ground()
+		u.has_reaction = true
+		u.died.connect(main._on_unit_died)
+		u.update_label()
+		order.insert(turn_index + 1 + i, u)
+	main.hud.post("%s calls up %s x%d!" % [user.display_name, str(GameState.units_db[uid].get("name", uid)), n])
+
+
 func abort() -> void:
 	active = false
 	order.clear()
@@ -328,6 +354,8 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 			await Rules.emit("perform_special", ctx)
 			if not ctx["handled"]:
 				push_warning("No module handled special ability " + ability_id)
+		"summon":   # {"type": "summon", "summon": {"unit": "awakened_tree", "count": 2, "radius": 3}}
+			_summon(user, ab.get("summon", {}))
 		"self":
 			_apply_effects(user, user, ab)
 		"buff":

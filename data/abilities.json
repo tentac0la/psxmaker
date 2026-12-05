@@ -1821,5 +1821,21 @@
 		"element": "bludgeoning",
 		"attack_bonus": 10,
 		"weapon": true
+	},
+	"animate_trees": {
+		"name": "Animate Trees",
+		"type": "summon",
+		"cost": "action",
+		"range": 0,
+		"anim": "spellcast",
+		"summon": {
+			"unit": "awakened_tree",
+			"count": 2,
+			"radius": 3.0
+		},
+		"ai": "opener",
+		"_srd": "SRD 5.1",
+		"desc": "Once per day: two trees nearby wake and fight (awakened trees). They act right after the treant.",
+		"uses": 1
 	}
 }

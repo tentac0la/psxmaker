@@ -197,8 +197,7 @@ func _isle_camp() -> void:
 	chief.dialogue = "isle_chief"
 	var hurt := _unit("Wounded", "lizardfolk_wounded", Vector3(-3.2, 0, 3.6), "neutral", "cautious")
 	hurt.dialogue = "isle_wounded"
-	var spots := [Vector3(2.5, 0, -0.5), Vector3(-2.0, 0, -0.8), Vector3(3.0, 0, 3.2), Vector3(-1.2, 0, 4.2),
-		Vector3(4.6, 0, 1.2), Vector3(-4.6, 0, 0.6), Vector3(1.5, 0, 5.0), Vector3(-6.0, 0, -2.5)]
+	var spots := [Vector3(2.5, 0, -0.5), Vector3(-2.0, 0, -0.8), Vector3(3.0, 0, 3.2), Vector3(-4.6, 0, 0.6)]   # + chief + wounded = 6
 	for i in spots.size():
 		var l := _unit("Lizardfolk%d" % (i + 1), "lizardfolk", spots[i], "neutral", "aggressive")
 		l.dialogue = "isle_chief"   # anyone in the clan sends you to the chief
@@ -289,11 +288,7 @@ func _isle_summit() -> void:
 	tr.dialogue = "isle_treant"
 	tr.group = "treant"
 	tr.hostile_flag = "treant_hostile"
-	# Animate Trees: two more trees wake when the treant fights (same group)
-	for p in [Vector3(5.0, 0, -1.0), Vector3(-5.5, 0, 2.5)]:
-		var t := _unit("AnimatedTree%d" % (int(p.x) + 10), "awakened_tree", p, "neutral", "aggressive")
-		t.group = "treant"
-		t.hostile_flag = "treant_hostile"
+	# Animate Trees is the treant's own ability now (summons two awakened trees in the fight)
 	var cut := CutsceneTrigger.new()
 	cut.cutscene = "isle_treant_wakes"
 	cut.radius = 2.5

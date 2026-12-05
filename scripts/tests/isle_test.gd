@@ -68,6 +68,7 @@ func run(m) -> void:
 	await fight("treant")
 	await use_talk("Altar", ["Place your hands"])
 	await talk_through([])
+	say("levels: xp %d, can level up %s" % [GameState.party_xp, main.party.map(func(u): return u.can_level_up())])
 	say("RESULT branch=%s quest=%s boon=%s bane=%s killed: trees=%s dryad=%s treant=%s clan=%s giant=%s party alive %s" % [branch,
 		GameState.flags.get("quest_isle"), GameState.get_flag("island_boon"), GameState.get_flag("island_bane"),
 		GameState.flags.get("killed_awakened_tree", 0), GameState.flags.get("killed_dryad", 0), GameState.flags.get("killed_treant", 0),

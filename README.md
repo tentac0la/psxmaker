@@ -435,6 +435,7 @@ over your changes), dialogues `data/dialogue/isle_*.json`, cutscenes `isle_wake/
 New tools it needed (usable anywhere):
 - Units drawn as 3D props (`"model": "<props.json id>"`): awakened trees and treants look like trees.
 - `ambush_dc` on units: party members below that passive Perception start the fight Surprised.
+- Summons: ability `"type": "summon", "summon": {"unit": id, "count": 2, "radius": 3}` (the treant's Animate Trees, once per day; AI casts it in the first rounds).
 - Allies: dialogue event `{"type": "allies", "unit": "lizardfolk", "count": 3}` adds AI-run helpers who follow,
   travel between rooms and fight on your side (faction "ally"); `dismiss_allies` sends them off.
 - Talk objects: interactables of type "talk" (sign, altar, pool) open a dialogue when clicked.

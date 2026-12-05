@@ -35,6 +35,15 @@ func take_turn(unit: Unit, combat: Combat) -> void:
 	if not combat.active or not unit.alive:
 		return
 
+	# 2b. Summons ("type": "summon", e.g. Animate Trees): call them up first, while the fight is young.
+	for ab_id in unit.abilities:
+		var sab: Dictionary = unit.ability(ab_id)
+		if sab.get("type") == "summon" and unit.can_use(ab_id) and combat.round_num <= 2:
+			await combat.perform_ability(unit, ab_id, unit)
+			if is_instance_valid(unit):
+				await bonus_action(unit, combat)
+			return
+
 	# 3. Utility scoring
 	var best := _best_plan(unit, combat, role)
 
