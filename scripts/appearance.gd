@@ -9,7 +9,14 @@ static var _shader: Shader
 static var _canvas_shader: Shader
 
 
+static var _editor_cat: Dictionary = {}
+
+
 static func catalogue() -> Dictionary:
+	if Engine.is_editor_hint():   # editor previews (Story > Dialogue portraits): the autoloads don't run there
+		if _editor_cat.is_empty():
+			_editor_cat = GameData.table("appearance")
+		return _editor_cat
 	return GameState.appearance_db
 
 
