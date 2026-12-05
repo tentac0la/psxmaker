@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 
@@ -289,6 +289,22 @@ static func validate() -> Array:
 				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
 	# start room + travel events + portraits
 	var start: Dictionary = GameState.load_json("res://data/start.json")
+	var advs: Dictionary = GameState.load_json("res://data/adventures.json")
+	for aid in advs:
+		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
+			continue
+		var ad: Dictionary = advs[aid]
+		if not ResourceLoader.exists("res://rooms/%s.tscn" % str(ad.get("room", ""))):
+			p.append("adventures.json %s: start room '%s' doesn't exist" % [aid, ad.get("room", "")])
+		for adv_room in ad.get("rooms", []):
+			if not ResourceLoader.exists("res://rooms/%s.tscn" % str(adv_room)):
+				p.append("adventures.json %s: room '%s' doesn't exist" % [aid, adv_room])
+		for cid in ad.get("companions", []) + ad.get("roster", []):
+			if not GameState.units_db.has(str(cid)):
+				p.append("adventures.json %s: companion '%s' not in units.json" % [aid, cid])
+		for adv_item in ad.get("inventory", {}):
+			if not GameState.items_db.has(str(adv_item)):
+				p.append("adventures.json %s: unknown item '%s'" % [aid, adv_item])
 	for cid in start.get("companions", []) + start.get("roster", []):
 		if not GameState.units_db.has(str(cid)):
 			p.append("start.json: companion '%s' not in units.json" % cid)

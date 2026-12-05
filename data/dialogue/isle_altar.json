@@ -51,7 +51,7 @@
 			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You wake where you were before the storm.",
 			"event": {
-				"type": "chapter",
+				"type": "end_adventure",
 				"title": "Island of Trials",
 				"text": "[PLACEHOLDER] The end. Boon or bane goes with you.",
 				"set": {

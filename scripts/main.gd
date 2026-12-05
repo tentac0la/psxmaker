@@ -722,6 +722,18 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			if ev.has("text"):
 				await chapter_card(str(ev.get("title", "")), str(ev["text"]))
 			await load_room(str(ev.get("room", GameState.current_room)), str(ev.get("spawn", "start")))
+		"end_adventure":   # {"type": "end_adventure", "title": "The End", "text": "..."}: card, autosave, credits, title
+			for k in ev.get("set", {}):
+				GameState.set_flag(k, ev["set"][k])
+			GameState.set_flag("adventure_complete_" + (GameState.adventure if GameState.adventure != "" else "main"), true)
+			if not smoke_test:
+				GameState.save_game(party, "auto")   # flags like island_boon stay in the save
+			await chapter_card(str(ev.get("title", "The End")), str(ev.get("text", "")), 4.0)
+			if not smoke_test:
+				GameState.show_credits_next = true
+				get_tree().change_scene_to_file("res://scenes/title.tscn")
+			else:
+				hud.post("[smoke] adventure ended")
 		"chapter":   # {"type": "chapter", "title": "Chapter 2", "text": "[PLACEHOLDER]", "set": {"chapter": 2}}
 			for k in ev.get("set", {}):
 				GameState.set_flag(k, ev["set"][k])

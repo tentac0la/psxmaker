@@ -1,0 +1,273 @@
+@tool
+extends StoryBase
+## Story > Adventures: edit data/adventures.json, the starting points shown on the title screen
+## ("New: <name>") beside the main story (data/start.json). Each sets where you start, the party's
+## level, who travels and who waits at camp, starting gold and items, starting flags, and a credit line.
+## Rooms ticked as part of an adventure are played with its party when you press F6 on them.
+
+const PATH := "res://data/adventures.json"
+
+var data: Dictionary = {}
+var sel := ""
+var _list: ItemList
+var _new_name: LineEdit
+var _form: VBoxContainer
+var _problems: RichTextLabel
+
+
+func _ready() -> void:
+	split_offset = 240
+	_make_saver(save)
+	var left := VBoxContainer.new()
+	left.custom_minimum_size.x = 230
+	add_child(left)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_form = VBoxContainer.new()
+	_form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_form)
+	_heading(left, "Adventures")
+	_list = ItemList.new()
+	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_list.item_selected.connect(func(i): sel = _list.get_item_metadata(i); _show())
+	left.add_child(_list)
+	var nr := HBoxContainer.new()
+	left.add_child(nr)
+	_new_name = LineEdit.new()
+	_new_name.placeholder_text = "new_adventure"
+	_new_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nr.add_child(_new_name)
+	_btn(nr, "New", _new_adventure)
+	_hint(left, "Each adventure gets a 'New: <name>' button on the title screen. The main story is data/start.json.")
+	_heading(left, "Problems")
+	_problems = RichTextLabel.new()
+	_problems.bbcode_enabled = true
+	_problems.fit_content = true
+	_problems.custom_minimum_size.y = 80
+	left.add_child(_problems)
+	_status = _hint(left, "")
+	refresh_files()
+
+
+func refresh_files() -> void:
+	if _list == null:
+		return
+	data = read_json(PATH)
+	_relist()
+	_refresh_problems()
+	_show()
+
+
+func _relist() -> void:
+	_list.clear()
+	for aid in data:
+		if str(aid).begins_with("_") or not data[aid] is Dictionary:
+			continue
+		var i := _list.add_item(str(data[aid].get("name", aid)))
+		_list.set_item_metadata(i, aid)
+		if aid == sel:
+			_list.select(i)
+
+
+func save() -> void:
+	_save_timer.stop()
+	write_json(PATH, data)
+	_status.text = "Saved."
+
+
+func _changed(relist := false) -> void:
+	_changed_soon()
+	_refresh_problems()
+	if relist:
+		_relist()
+
+
+func _new_adventure() -> void:
+	var id := AssetImporter.slug(_new_name.text if _new_name.text != "" else "new_adventure")
+	if not data.has(id):
+		var start: Dictionary = read_json("res://data/start.json")
+		data[id] = {"name": id.replace("_", " ").capitalize(), "room": str(start.get("room", "room_a")), "spawn": "start",
+			"level": 1, "companions": start.get("companions", []).duplicate(), "roster": [], "gold": 0,
+			"inventory": {}, "flags": {}, "rooms": [], "credit": ""}
+	sel = id
+	_new_name.text = ""
+	_changed(true)
+	_show()
+
+
+func _put(a: Dictionary, key: String, value) -> void:
+	if (value is String and value == "") or (value is Array and value.is_empty()):
+		a.erase(key)
+	else:
+		a[key] = value
+	_changed(key == "name")
+
+
+func _show() -> void:
+	for c in _form.get_children():
+		c.queue_free()
+	if sel == "" or not data.has(sel):
+		_hint(_form, "Pick an adventure on the left, or make one.")
+		return
+	var a: Dictionary = data[sel]
+	var rooms: Array = Array(GameData.file_ids("res://rooms/", "tscn")).filter(func(r): return r != "camp" and not str(r).begins_with("selftest"))
+	var units: Dictionary = GameData.table("units")
+	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and units[k].has("class"))
+
+	var top := HBoxContainer.new()
+	_form.add_child(top)
+	_label(top, "Name on the title screen")
+	var nm := LineEdit.new()
+	nm.text = str(a.get("name", ""))
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.text_changed.connect(func(t): _put(a, "name", t))
+	top.add_child(nm)
+	_btn(top, "▶ Play it", _play)
+
+	_heading(_form, "Where it starts")
+	var r := HBoxContainer.new()
+	_form.add_child(r)
+	_label(r, "Room")
+	_option(r, rooms, str(a.get("room", "")), func(v): _put(a, "room", v))
+	_label(r, "at spawn")
+	_suggest_field(r, str(a.get("spawn", "start")), ["start"], "start", func(t): _put(a, "spawn", t))
+	_label(r, "Party level")
+	_spin(r, int(a.get("level", 1)), 1, 10, 1, func(v): _put(a, "level", int(v)))
+
+	_heading(_form, "The party")
+	_hint(_form, "Travelling: up to 3 companions besides the player. At camp: recruited, waiting to be picked.")
+	var grid := GridContainer.new()
+	grid.columns = 4
+	_form.add_child(grid)
+	for c in companions:
+		var cell := HBoxContainer.new()
+		grid.add_child(cell)
+		_label(cell, str(units[c].get("name", c)))
+		var go := _option(cell, ["", "companions", "roster"], _where(a, c), func(v): _move(a, c, v), ["—", "travels", "at camp"])
+		go.custom_minimum_size.x = 90
+
+	_heading(_form, "Starting kit")
+	var g := HBoxContainer.new()
+	_form.add_child(g)
+	_label(g, "Gold")
+	_spin(g, int(a.get("gold", 0)), 0, 99999, 5, func(v): _put(a, "gold", int(v)))
+	_label(g, "Items")
+	var inv := LineEdit.new()
+	inv.text = ", ".join(a.get("inventory", {}).keys().map(func(k): return "%s:%d" % [k, int(a["inventory"][k])]))
+	inv.placeholder_text = "healing_potion:2, rope:1"
+	inv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inv.text_changed.connect(func(t):
+		var d := {}
+		for part in t.split(",", false):
+			var kv: PackedStringArray = part.strip_edges().split(":")
+			if kv[0] != "":
+				d[kv[0]] = int(kv[1]) if kv.size() > 1 and kv[1].is_valid_int() else 1
+		_put(a, "inventory", d if not d.is_empty() else ""))
+	g.add_child(inv)
+
+	_heading(_form, "Starting flags")
+	var fl := LineEdit.new()
+	fl.text = ", ".join(a.get("flags", {}).keys().map(func(k):
+		var v = a["flags"][k]
+		return "%s=%s" % [k, str(int(v)) if (v is float and v == floorf(v)) else str(v).to_lower()]))
+	fl.placeholder_text = "chapter=1, met_mayor=true"
+	fl.text_changed.connect(func(t):
+		var d := {}
+		for part in t.split(",", false):
+			var kv: PackedStringArray = part.strip_edges().split("=")
+			if kv[0] == "":
+				continue
+			var v: String = kv[1].strip_edges() if kv.size() > 1 else "true"
+			d[kv[0].strip_edges()] = true if v == "true" else (false if v == "false" else (int(v) if v.is_valid_int() else v))
+		_put(a, "flags", d if not d.is_empty() else ""))
+	_form.add_child(fl)
+
+	_heading(_form, "Its rooms")
+	_hint(_form, "Ticked rooms are played with this adventure's party and level when you press F6 on them.")
+	var rg := GridContainer.new()
+	rg.columns = 4
+	_form.add_child(rg)
+	for room in rooms:
+		var cb := CheckBox.new()
+		cb.text = room
+		cb.button_pressed = room in a.get("rooms", [])
+		cb.toggled.connect(func(on):
+			var lst: Array = a.get("rooms", []).duplicate()
+			if on and room not in lst:
+				lst.append(room)
+			elif not on:
+				lst.erase(room)
+			_put(a, "rooms", lst))
+		rg.add_child(cb)
+
+	_heading(_form, "Description and credit")
+	var ds := LineEdit.new()
+	ds.text = str(a.get("desc", ""))
+	ds.placeholder_text = "One line about it"
+	ds.text_changed.connect(func(t): _put(a, "desc", t))
+	_form.add_child(ds)
+	var cr := TextEdit.new()
+	cr.text = str(a.get("credit", ""))
+	cr.placeholder_text = "Shown on the Credits screen: who wrote the original, its licence..."
+	cr.custom_minimum_size.y = 60
+	cr.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	cr.text_changed.connect(func(): _put(a, "credit", cr.text))
+	_form.add_child(cr)
+
+	_heading(_form, "")
+	_btn(_form, "Delete this adventure", func():
+		data.erase(sel)
+		sel = ""
+		_changed(true)
+		_show())
+
+
+func _where(a: Dictionary, c: String) -> String:
+	if c in a.get("companions", []):
+		return "companions"
+	if c in a.get("roster", []):
+		return "roster"
+	return ""
+
+
+func _move(a: Dictionary, c: String, to: String) -> void:
+	for k in ["companions", "roster"]:
+		var lst: Array = a.get(k, []).duplicate()
+		lst.erase(c)
+		if k == to:
+			lst.append(c)
+		a[k] = lst
+	_changed()
+	_refresh_problems()
+
+
+func _refresh_problems() -> void:
+	if _problems == null:
+		return
+	var out: Array = []
+	var rooms: Array = Array(GameData.file_ids("res://rooms/", "tscn"))
+	for aid in data:
+		if str(aid).begins_with("_") or not data[aid] is Dictionary:
+			continue
+		var a: Dictionary = data[aid]
+		if str(a.get("room", "")) not in rooms:
+			out.append("%s: start room '%s' doesn't exist" % [aid, a.get("room", "")])
+		if a.get("companions", []).size() > 3:
+			out.append("%s: %d companions travel; only 3 fit (the rest wait at camp)" % [aid, a["companions"].size()])
+		for it in a.get("inventory", {}):
+			if not GameData.table("items").has(it):
+				out.append("%s: unknown item '%s'" % [aid, it])
+	_problems.text = "None." if out.is_empty() else "• " + "\n• ".join(out)
+
+
+func _play() -> void:
+	if sel == "":
+		return
+	save()
+	var key := "editor/run/main_run_args"
+	var old := str(ProjectSettings.get_setting(key, ""))
+	ProjectSettings.set_setting(key, "-- --adventure " + sel)
+	EditorInterface.play_custom_scene("res://scenes/main.tscn")
+	await get_tree().create_timer(3.0).timeout
+	ProjectSettings.set_setting(key, old)

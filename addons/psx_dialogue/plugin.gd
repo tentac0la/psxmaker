@@ -1,15 +1,17 @@
 @tool
 extends EditorPlugin
-## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes and Quests editors.
+## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests and Adventures editors.
 
 const Dialogue := preload("res://addons/psx_dialogue/dialogue_editor.gd")
 const Cutscenes := preload("res://addons/psx_dialogue/cutscene_editor.gd")
 const Quests := preload("res://addons/psx_dialogue/quest_editor.gd")
+const Adventures := preload("res://addons/psx_dialogue/adventure_editor.gd")
 
 var panel: TabContainer
 var dialogue: Control
 var cutscenes: Control
 var quests: Control
+var adventures: Control
 
 
 func _enter_tree() -> void:
@@ -21,7 +23,9 @@ func _enter_tree() -> void:
 	cutscenes.name = "Cutscenes"
 	quests = Quests.new()
 	quests.name = "Quests"
-	for ed in [dialogue, cutscenes, quests]:
+	adventures = Adventures.new()
+	adventures.name = "Adventures"
+	for ed in [dialogue, cutscenes, quests, adventures]:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -45,7 +49,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests]:
+			for ed in [dialogue, cutscenes, quests, adventures]:
 				ed.refresh_files()
 
 
@@ -70,6 +74,10 @@ func _open_for_shot(spec: String) -> void:
 			panel.current_tab = 2
 			quests.sel = bits[1]
 			quests.refresh_files()
+		"adventure":
+			panel.current_tab = 3
+			adventures.sel = bits[1]
+			adventures.refresh_files()
 		_:
 			dialogue.open_file(bits[0])
 			if bits.size() > 1:

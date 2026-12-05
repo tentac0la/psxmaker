@@ -19,7 +19,8 @@ var flags: Dictionary = {}
 var current_room: String = "room_a"
 var start_spawn := "start"
 var adventure := ""             # adventures.json id this game started from ("" = start.json alone)
-var next_adventure := ""        # picked on the title screen, used by the next reset()
+var next_adventure := ""
+var show_credits_next := false   # an adventure just ended: the title screen opens the credits        # picked on the title screen, used by the next reset()
 var start_level := 1            # new-game party level (adventures.json "level")
 const MAX_COMPANIONS := 3
 var roster: Array = []          # recruited companion ids (start.json "roster" + recruits)

@@ -53,6 +53,9 @@ func _ready() -> void:
 	_credits = CreditsScreen.new()
 	add_child(_credits)
 	Audio.music("explore")
+	if GameState.show_credits_next:
+		GameState.show_credits_next = false
+		_credits.open.call_deferred()
 	if not cont.disabled:
 		cont.grab_focus.call_deferred()
 

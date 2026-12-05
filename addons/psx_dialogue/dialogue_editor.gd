@@ -10,7 +10,10 @@ const END := "(end conversation)"
 const NEW_LINE := "+ new line..."
 const EVENTS := [["Nothing", ""], ["Start a fight", "start_combat"], ["Open a shop", "open_shop"],
 	["Make camp", "camp"], ["Play a cutscene", "cutscene"], ["Start a clash", "clash"],
-	["Go to another room", "travel"], ["Chapter title card", "chapter"]]
+	["Go to another room", "travel"], ["Chapter title card", "chapter"],
+	["Companion joins (recruit)", "recruit"], ["Choose the party", "party_select"],
+	["Allies join you", "allies"], ["Allies leave", "dismiss_allies"], ["Heal the party", "heal_party"],
+	["End the adventure", "end_adventure"]]
 
 var plugin: EditorPlugin
 var file_id := ""
@@ -308,6 +311,16 @@ func _show_line() -> void:
 	clr.button_pressed = str(n.get("stage", "")) == "clear"
 	clr.toggled.connect(func(on): (_put(n, "stage", "clear") if on else _put(n, "stage", "")))
 	stg.add_child(clr)
+	# "from": whoever of these companions is in the party says it (overrides speaker + portrait)
+	var fr := HBoxContainer.new()
+	_form.add_child(fr)
+	_label(fr, "Or: said by whoever's along")
+	var ff := _suggest_field(fr, ", ".join(n.get("from", [])), _companion_ids(), "ranger, rogue, monk (first one in the party; else the player)",
+		func(t):
+			var ids: Array = Array(t.split(",", false)).map(func(x): return str(x).strip_edges()).filter(func(x): return x != "")
+			_put(n, "from", ids if not ids.is_empty() else ""), true)
+	ff.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ff.tooltip_text = "Companion ids in order of preference. The first one travelling with the player says this line, with their name and face."
 	_heading(_form, "What they say")
 	var tx := TextEdit.new()
 	tx.text = str(n.get("text", ""))
@@ -352,6 +365,7 @@ func _show_line() -> void:
 	_flag_rows(_form, n, "approve", "Companion approval (only those in the party react): companion id, +/- amount", "1")
 	_reward_row(_form, n)
 	_give_rows(_form, n)
+	_give_rows(_form, n, "take")
 
 	_heading(_form, "When the conversation ends here")
 	_event_box(_form, n)
@@ -435,7 +449,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		r1.add_child(dc)
 		_label(r1, "Who rolls")
 		var wh := OptionButton.new()
-		var whos := [["Best in party", "best"], ["Party leader", "leader"], ["The player", "player"]]
+		var whos := [["Best in party", "best"], ["Party leader", "leader"], ["The player", "player"], ["Everyone (all must pass)", "all"]]
 		for u in GameData.table("start").get("companions", []):
 			whos.append([str(GameData.table("units").get(u, {}).get("name", u)), u])
 		for w in whos:
@@ -450,6 +464,26 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 				ck["who"] = wh.get_item_metadata(i)
 			_changed())
 		r1.add_child(wh)
+		var rv := HBoxContainer.new()
+		v.add_child(rv)
+		var opp := CheckBox.new()
+		opp.text = "Opposed by"
+		opp.tooltip_text = "Contested: instead of a fixed Difficulty, they roll d20 + their ability modifier."
+		opp.button_pressed = ck.has("vs")
+		rv.add_child(opp)
+		opp.toggled.connect(func(on):
+			if on:
+				ck["vs"] = {"unit": "", "stat": "cha"}
+			else:
+				ck.erase("vs")
+			_changed()
+			_show_line())
+		if ck.has("vs"):
+			var vs: Dictionary = ck["vs"]
+			_pick_row(rv, "", vs, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
+			_pick_row(rv, "using", vs, "stat", ["str", "dex", "con", "int", "wis", "cha"])
+			dc.editable = false
+			dc.tooltip_text = "Not used: the opponent rolls."
 		var r2 := HBoxContainer.new()
 		v.add_child(r2)
 		_label(r2, "Pass → ")
@@ -613,9 +647,9 @@ func _reward_row(parent: Control, d: Dictionary) -> void:
 	r.add_child(xp)
 
 
-func _give_rows(parent: Control, d: Dictionary) -> void:
-	var give: Dictionary = d.get("give", {})
-	_hint(parent, "Give the party items or gold")
+func _give_rows(parent: Control, d: Dictionary, key := "give") -> void:
+	var give: Dictionary = d.get(key, {})
+	_hint(parent, "Give the party items or gold" if key == "give" else "Take items or gold from the party (quest items, payment)")
 	var items: Array = ["gold"] + GameData.table("items").keys().filter(func(k): return not str(k).begins_with("_"))
 	for it in give.keys():
 		var r := HBoxContainer.new()
@@ -639,10 +673,10 @@ func _give_rows(parent: Control, d: Dictionary) -> void:
 			_changed()
 			_show_line())
 		q.value_changed.connect(func(v): give[it] = int(v); _changed())
-		_btn(r, "✕", func(): give.erase(it); if give.is_empty(): d.erase("give"); _changed(); _show_line())
-	_btn(parent, "+ give something", func():
+		_btn(r, "✕", func(): give.erase(it); if give.is_empty(): d.erase(key); _changed(); _show_line())
+	_btn(parent, "+ give something" if key == "give" else "+ take something", func():
 		give["gold"] = int(give.get("gold", 0)) + 10
-		d["give"] = give
+		d[key] = give
 		_changed()
 		_show_line())
 
@@ -672,6 +706,45 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 			_suggest_field(r, str(ev.get("group", "")), _room_groups(), "the 'group' on the enemy Units", func(t): _put(ev, "group", t))
 			_label(r, "Also set flag")
 			_suggest_field(r, str(ev.get("flag", "")), _known_flags(), "optional, e.g. bandits_hostile", func(t): _put(ev, "flag", t))
+			var sur := CheckBox.new()
+			sur.text = "We strike first (they start Surprised)"
+			sur.button_pressed = ev.get("surprise", false)
+			sur.toggled.connect(func(on): _put(ev, "surprise", true if on else ""))
+			parent.add_child(sur)
+		"recruit":
+			_pick_row(parent, "Companion", ev, "unit", _companion_ids())
+			_hint(parent, "Joins the party if there's room, else waits at camp. Their copy in this room leaves with you.")
+		"allies":
+			_pick_row(parent, "Who", ev, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
+			var r := HBoxContainer.new()
+			parent.add_child(r)
+			_label(r, "How many")
+			var cnt := SpinBox.new()
+			cnt.min_value = 1
+			cnt.max_value = 6
+			cnt.value = int(ev.get("count", 1))
+			cnt.value_changed.connect(func(x): _put(ev, "count", int(x)))
+			r.add_child(cnt)
+			_hint(parent, "Computer-run helpers: follow you between rooms and fight on your side. Copies of them in this room come along.")
+		"dismiss_allies":
+			_hint(parent, "All allies leave.")
+		"heal_party":
+			var r := HBoxContainer.new()
+			parent.add_child(r)
+			_label(r, "Heal")
+			_suggest_field(r, str(ev.get("amount", "4d4+4")), ["2d4+2", "4d4+4", "8d4+8"], "dice", func(t): _put(ev, "amount", t))
+			_label(r, "Once per character, remembered as")
+			_suggest_field(r, str(ev.get("once", "")), [], "optional, e.g. healing_pool", func(t): _put(ev, "once", t))
+		"party_select":
+			_hint(parent, "Opens the party screen (at camp, after the talk).")
+		"end_adventure":
+			var r := HBoxContainer.new()
+			parent.add_child(r)
+			_label(r, "Title")
+			_suggest_field(r, str(ev.get("title", "")), [], "The End", func(t): _put(ev, "title", t))
+			_label(r, "Line")
+			_suggest_field(r, str(ev.get("text", "")), [], "[PLACEHOLDER]", func(t): _put(ev, "text", t)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_hint(parent, "Shows the ending card and the credits, then goes back to the title screen. Flags stay in the save.")
 		"open_shop":
 			_pick_row(parent, "Shop", ev, "shop", GameData.table("shops").keys().filter(func(k): return not str(k).begins_with("_")))
 		"cutscene":
@@ -695,6 +768,12 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 			_suggest_field(r, str(ev.get("title", "")), [], "Chapter 2", func(t): _put(ev, "title", t))
 			_label(r, "Line")
 			_suggest_field(r, str(ev.get("text", "")), [], "[PLACEHOLDER]", func(t): _put(ev, "text", t)).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+
+## Companions the player can have (units with a class).
+func _companion_ids() -> Array:
+	var u: Dictionary = GameData.table("units")
+	return u.keys().filter(func(k): return u[k] is Dictionary and u[k].has("class"))
 
 
 func _pick_row(parent: Control, label: String, d: Dictionary, key: String, options: Array) -> void:
