@@ -31,6 +31,12 @@ Shipped examples: `data/systems/24xx_data/` (24XX re-expressed, runs the `24xx_d
 
 ---
 
+## renames (written by the editor)
+`[{"kind": "resource" | "stat", "from", "to"}]`. When an existing stat or resource id is changed in Story > Systems,
+saving records it here; loading a save (`GameState.load_game`) rewrites the units' rules state
+(`RulesetCustom.apply_renames`: meters at `rs[id]`, stats at `rs.stats[id]`) so old saves keep their values.
+Chains collapse (`a`->`b` then `b`->`c` also records `a`->`c`). Deleting a record is not a rename.
+
 ## meta (required)
 | Field | Type | Notes |
 |---|---|---|
@@ -256,7 +262,8 @@ godot --headless --path . --quit-after 400000 -- --pack-test              # scri
 | `adventures` | array of ids | the adventures the pack carries |
 | `files` | array `{"path", "sha256", "size"}` | every file in the pack except pack.json, relative to the pack root |
 
-Pack layout mirrors the project: `data/systems/<id>/*.json`, `data/adventures.json` and `data/quests.json`
+Pack layout mirrors the project: `data/systems/<id>/*.json`, `data/adventures.json`, `data/quests.json` and
+`data/campaigns.json` (the campaigns whose chapters are all adventures in the pack; manifest `campaigns`)
 (**fragments**: only the pack's keys, merged key by key into the project's table on import), `data/dialogue/*.json`,
 `data/cutscenes/*.json`, `rooms/*.tscn`, `art/...`, `audio/...`.
 
@@ -271,7 +278,7 @@ rooms load are taken as core and listed in a warning (not guessed at). Export re
    bad entry rejects the whole pack.
 2. Check pack.json: required fields, `pack_format`, `format_min`, `engine_min`, `depends`, that every listed file is
    present with a matching sha256, that nothing unlisted is in the pack, and that each path is allowed:
-   `data/systems/<id>/*.json` (its own id only), `data/dialogue/*.json`, `data/cutscenes/*.json`, the two merge
+   `data/systems/<id>/*.json` (its own id only), `data/dialogue/*.json`, `data/cutscenes/*.json`, the three merge
    tables, `rooms/*.tscn` (no embedded GDScript), `art/` and `audio/` media files. Nothing else is ever written.
 3. Plan: each file / table key is `write` (new), `same` (identical: not written) or a **conflict**. Policy:
    `skip` (keep yours), `overwrite` (take the pack's) or `rename`: if the system exists it is imported as a new id

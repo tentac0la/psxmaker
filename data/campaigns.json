@@ -1,0 +1,64 @@
+{
+	"_doc": "Campaigns: adventures (adventures.json) chained into chapters, edited in Story > Campaigns. Fields: name, desc (context blurb), credit, start (adventure id), ending {title, text}, carry {party, companions, level, xp, gold, items, flags} (README 'Campaigns'), chapters: [{adventure, title, intro, carry? (overrides when entering this chapter), next: [{to: adventure id or \"end\", if: condition, label, choice?: true (player picks among true choice options)}]}]. Run one: godot --path . -- --campaign <id> [--chapter <adventure id>].",
+	"sampler": {
+		"name": "Sampler: Cheese, Stars and Bones",
+		"desc": "Three short adventures under three different rule systems, told as one strange dream. What the mice bring home decides where the dreamer wakes next.",
+		"credit": "Campaign chaining the shipped demo adventures (original, story text is placeholder).",
+		"start": "mouse_heist",
+		"ending": {
+			"title": "The Dreamer Wakes",
+			"text": "Mice, starships, a chapel in the fog: the dream is over, but the cheese is still in your pocket."
+		},
+		"carry": {
+			"party": true,
+			"companions": true,
+			"level": "reset",
+			"xp": false,
+			"gold": true,
+			"items": "none",
+			"flags": [
+				"heist_*"
+			]
+		},
+		"chapters": [
+			{
+				"adventure": "mouse_heist",
+				"title": "Chapter 1: The Cheese Caper",
+				"intro": "A crew of village mice plans to lift the prize cheese from the spring festival. You lead them through the crowd, past the cat, and out again.",
+				"next": [
+					{
+						"to": "24xx_derelict_data",
+						"if": "heist_cheese",
+						"label": "The cheese glows like a beacon..."
+					},
+					{
+						"to": "brp_horror",
+						"label": "Empty-pawed, the dream turns dark."
+					}
+				]
+			},
+			{
+				"adventure": "24xx_derelict_data",
+				"title": "Chapter 2: Dead Air",
+				"intro": "The stolen cheese hums with a distress signal. Your salvage crew docks with a silent freighter to find out who sent it and switch the beacon back on.",
+				"next": [
+					{
+						"to": "end",
+						"label": "The beacon calls for help."
+					}
+				]
+			},
+			{
+				"adventure": "brp_horror",
+				"title": "Chapter 2: Hollow Chapel",
+				"intro": "With nothing to show for the heist, the dreamer wanders into a fog-bound churchyard. A soldier, a priest and a physician must find what stirs under the altar and put it to rest.",
+				"next": [
+					{
+						"to": "end",
+						"label": "Dawn breaks over the chapel."
+					}
+				]
+			}
+		]
+	}
+}

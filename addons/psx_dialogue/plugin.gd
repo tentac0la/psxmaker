@@ -1,12 +1,13 @@
 @tool
 extends EditorPlugin
-## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests, Adventures and Systems editors.
+## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests, Adventures, Campaigns and Systems editors.
 
 const Dialogue := preload("res://addons/psx_dialogue/dialogue_editor.gd")
 const Cutscenes := preload("res://addons/psx_dialogue/cutscene_editor.gd")
 const Quests := preload("res://addons/psx_dialogue/quest_editor.gd")
 const Adventures := preload("res://addons/psx_dialogue/adventure_editor.gd")
 const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
+const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 
 var panel: TabContainer
 var dialogue: Control
@@ -14,6 +15,7 @@ var cutscenes: Control
 var quests: Control
 var adventures: Control
 var systems: Control
+var campaigns: Control
 
 
 func _enter_tree() -> void:
@@ -29,7 +31,9 @@ func _enter_tree() -> void:
 	adventures.name = "Adventures"
 	systems = Systems.new()
 	systems.name = "Systems"
-	for ed in [dialogue, cutscenes, quests, adventures, systems]:
+	campaigns = Campaigns.new()
+	campaigns.name = "Campaigns"
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns]:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -40,6 +44,8 @@ func _enter_tree() -> void:
 		_selftest.call_deferred()
 	if "--psx-system-selftest" in OS.get_cmdline_user_args():
 		_system_selftest.call_deferred()
+	if "--psx-campaign-selftest" in OS.get_cmdline_user_args():
+		_campaign_selftest.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -55,7 +61,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems]:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns]:
 				ed.refresh_files()
 
 
@@ -129,4 +135,33 @@ func _system_selftest() -> void:
 	await get_tree().create_timer(0.5).timeout
 	var fails: Array = systems.selftest()
 	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
+	get_tree().quit()
+
+
+## godot --headless --editor --path . -- --psx-campaign-selftest: Story > Campaigns, then the Systems editor's
+## rename record (in memory: nothing is written to data/systems).
+func _campaign_selftest() -> void:
+	await get_tree().create_timer(0.5).timeout
+	var fails: Array = campaigns.selftest()
+	systems.sid = ""
+	systems.data = {"stats": [{"id": "grit"}], "resources": [{"id": "hp", "role": "hp"}, {"id": "edge"}]}
+	systems.snap_ids()
+	systems.data["resources"][1]["id"] = "nerve"
+	systems.data["stats"][0]["id"] = "guts"
+	var made: Array = systems.record_renames()
+	if made.size() != 2:
+		fails.append("rename record: %s" % str(made))
+	systems.data["resources"][1]["id"] = "spirit"
+	systems.record_renames()
+	var ren: Array = systems.data.get("renames", [])
+	if not ren.any(func(r): return r["kind"] == "resource" and r["from"] == "edge" and r["to"] == "spirit"):
+		fails.append("rename chain not collapsed: %s" % str(ren))
+	systems.data["resources"].remove_at(1)
+	if not systems.record_renames().is_empty():
+		fails.append("a deleted resource was recorded as a rename")
+	var rs_old := {"edge": 2, "stats": {"grit": 3}}
+	RulesetCustom.apply_renames(rs_old, ren)
+	if not (int(rs_old.get("spirit", 0)) == 2 and not rs_old.has("edge") and int(rs_old["stats"].get("guts", 0)) == 3):
+		fails.append("apply_renames: %s" % str(rs_old))
+	print("[campaign-selftest] OK" if fails.is_empty() else "[campaign-selftest] FAIL: " + " | ".join(fails))
 	get_tree().quit()

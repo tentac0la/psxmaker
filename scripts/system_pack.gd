@@ -9,7 +9,7 @@ const PACK_FORMAT := 1
 const SYSTEM_FORMAT := 3        # the newest system.json format this build reads (docs/system_format.md)
 const MANIFEST := "pack.json"
 ## Shared tables a pack adds entries to (the pack carries a fragment with only its own keys).
-const MERGE_TABLES := ["data/adventures.json", "data/quests.json"]
+const MERGE_TABLES := ["data/adventures.json", "data/quests.json", "data/campaigns.json"]
 const ASSET_EXT := ["png", "jpg", "jpeg", "webp", "svg", "ogg", "wav", "mp3", "glb", "gltf", "bin", "obj", "ttf", "otf"]
 const TEXT_EXT := ["json", "tscn", "tres", "md", "txt"]
 const REQUIRED := ["id", "name", "version", "format_min", "engine_min", "author", "licence", "credit"]
@@ -172,6 +172,10 @@ static func collect(sid: String, opts: Dictionary) -> Dictionary:
 				if not merge.has("data/adventures.json"):
 					merge["data/adventures.json"] = {}
 				merge["data/adventures.json"][str(aid)] = ad
+	# campaigns whose every chapter is one of the pack's adventures travel with them
+	var camps := campaigns_for(mine, GameData.table("campaigns"))
+	if not camps.is_empty():
+		merge["data/campaigns.json"] = camps
 	# rooms the adventures list
 	var room_ids: Array = []
 	for aid in mine:
@@ -250,8 +254,21 @@ static func collect(sid: String, opts: Dictionary) -> Dictionary:
 		owned.append(str(rel).get_file().get_basename())
 	for t in merge.get("data/quests.json", {}):
 		owned.append(str(t))
-	return {"files": files, "merge": merge, "adventures": mine, "warnings": warnings,
+	return {"files": files, "merge": merge, "adventures": mine, "campaigns": camps.keys(), "warnings": warnings,
 		"depends": find_depends(sid, files, merge, owned)}
+
+
+## The campaigns (from table `camps`) whose chapters all play adventures in `advs`: a pack can carry them whole.
+static func campaigns_for(advs: Array, camps: Dictionary) -> Dictionary:
+	var out := {}
+	for cid in camps:
+		var c = camps[cid]
+		if str(cid).begins_with("_") or not c is Dictionary:
+			continue
+		var chs: Array = Campaign.chapters(c)
+		if not chs.is_empty() and chs.all(func(ch): return str(ch.get("adventure", "")) in advs):
+			out[str(cid)] = c
+	return out
 
 
 static func _has_token(text: String, t: String) -> bool:
@@ -313,7 +330,7 @@ static func export_pack(sid: String, out_dir: String, opts: Dictionary, meta: Di
 	var manifest := {"pack_format": PACK_FORMAT, "id": sid, "name": str(m.get("name", sid)), "version": str(m.get("version", "1.0")),
 		"format_min": int(sys.get("format", 1)), "engine_min": "%d.%d" % [int(Engine.get_version_info()["major"]), int(Engine.get_version_info()["minor"])],
 		"author": str(m.get("author", "")), "licence": str(m["licence"]), "credit": str(m["credit"]),
-		"source_url": str(m.get("source_url", "")), "depends": c["depends"], "adventures": c["adventures"], "files": []}
+		"source_url": str(m.get("source_url", "")), "depends": c["depends"], "adventures": c["adventures"], "campaigns": c.get("campaigns", []), "files": []}
 	var blobs := {}
 	for rel in c["files"]:
 		blobs[str(rel)] = FileAccess.get_file_as_bytes(str(c["files"][rel]))

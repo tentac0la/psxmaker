@@ -261,6 +261,9 @@ static func validate() -> Array:
 				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
 	# start room + travel events + portraits
 	var start: Dictionary = GameState.load_json("res://data/start.json")
+	# campaigns.json: chapters name real adventures, options name chapters, conditions parse, carry rules are sane,
+	# every chapter is reachable and every reachable chapter can reach the end
+	p.append_array(Campaign.validate_all(GameState.load_json("res://data/adventures.json"), it))
 	var advs: Dictionary = GameState.load_json("res://data/adventures.json")
 	for aid in advs:
 		if str(aid).begins_with("_") or not advs[aid] is Dictionary:

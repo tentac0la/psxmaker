@@ -9,7 +9,7 @@ signal quest_changed(quest_id: String, stage: int)
 
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5   # v5: campaign context + the active system/pack
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
 var playtime := 0.0          # seconds, saved
@@ -20,6 +20,10 @@ var current_room: String = "room_a"
 var start_spawn := "start"
 var adventure := ""             # adventures.json id this game started from ("" = start.json alone)
 var next_adventure := ""
+var campaign := ""              # campaigns.json id while a campaign runs ("" = a lone adventure)
+var campaign_path: Array = []   # adventure ids of the chapters played so far, in order
+var campaign_done := false      # the campaign reached "end"
+var credits_campaign := ""      # set at a campaign's end: the Credits screen lists its chapters first
 var show_credits_next := false   # an adventure just ended: the title screen opens the credits        # picked on the title screen, used by the next reset()
 var ruleset := ""               # ruleset id this game runs on (adventure "ruleset" or rules.json; --ruleset overrides)
 var start_level := 1            # new-game party level (adventures.json "level")
@@ -413,10 +417,12 @@ func save_game(party: Array, slot := "quick") -> void:
 	for u in party:
 		p.append({"id": u.unit_id, "hp": u.hp, "pos": [u.global_position.x, u.global_position.z],
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
-	var data := {"version": SAVE_VERSION, "adventure": adventure, "ruleset": ruleset, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
+	var data := {"version": SAVE_VERSION, "adventure": adventure, "ruleset": ruleset, "system": system_key(),
+		"campaign": {"id": campaign, "path": campaign_path, "done": campaign_done}, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
 		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
-			"room": current_room, "level": party_level(), "playtime": int(playtime)}}
+			"room": current_room, "level": party_level(), "playtime": int(playtime),
+			"campaign": campaign, "chapter": adventure}}
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data, "\t"))
 	f.close()
@@ -440,6 +446,11 @@ func load_game(slot := "quick") -> bool:
 	room_state = d.get("room_state", {})
 	party_saved = d.get("party", [])
 	adventure = str(d.get("adventure", ""))
+	var camp: Dictionary = d.get("campaign", {})
+	campaign = str(camp.get("id", ""))
+	campaign_path = (camp.get("path", []) as Array).duplicate()
+	campaign_done = bool(camp.get("done", false))
+	apply_system_renames(d)
 	roster = d.get("roster", [])
 	active = d.get("active", [])
 	bench = d.get("bench", {})
@@ -478,6 +489,10 @@ func migrate(d: Dictionary) -> Dictionary:
 				d["roster"].append(c)
 		d["bench"] = {}
 		v = 4
+	if v < 5:   # v5: campaign context and the system/pack key; older saves are lone adventures
+		d["campaign"] = {"id": "", "path": [], "done": false}
+		d["system"] = ""
+		v = 5
 	d["version"] = v
 	return d
 
@@ -506,3 +521,90 @@ func has_save(slot := "") -> bool:
 func latest_slot() -> String:
 	var s := list_saves()
 	return "" if s.is_empty() else str(s[0]["slot"])
+
+
+# --- Systems and campaigns ---------------------------------------------------------------
+
+## "<ruleset>" or "<ruleset>/<system or pack>": what decides whether a party can carry into the next chapter.
+func system_key() -> String:
+	var rs = Rules.ruleset
+	if rs == null:
+		return ruleset
+	if rs.has_method("system_id"):
+		return "%s/%s" % [rs.id, rs.system_id()]
+	if rs.has_method("pack_id"):
+		return "%s/%s" % [rs.id, rs.pack_id()]
+	return str(rs.id)
+
+
+## Resource renames recorded by Story > Systems (system.json "renames") applied to a save's units' rules state,
+## so meters and stats keep their values under the new ids. Only for the custom ruleset.
+func apply_system_renames(d: Dictionary) -> void:
+	if not Rules.ruleset is RulesetCustom:
+		return
+	var renames: Array = (Rules.ruleset as RulesetCustom).sys().get("renames", [])
+	if renames.is_empty():
+		return
+	var entries: Array = d.get("party", []).duplicate()
+	var bn: Dictionary = d.get("bench", {})
+	entries.append_array(bn.values())
+	for e in entries:
+		if e is Dictionary and e.get("progress", {}) is Dictionary and e.get("progress", {}).has("rs"):
+			RulesetCustom.apply_renames(e["progress"]["rs"], renames)
+
+
+## Starts campaign `id` at its start chapter (or `from_adv`): the next reset() plays that adventure.
+func start_campaign(id: String, from_adv := "") -> void:
+	var c := Campaign.get_campaign(id)
+	campaign = id
+	campaign_done = false
+	var a := from_adv if from_adv != "" else Campaign.start_of(c)
+	campaign_path = [a]
+	next_adventure = a
+	reset(a)
+
+
+## Leaves campaign mode (title screen: a plain new game).
+func clear_campaign() -> void:
+	campaign = ""
+	campaign_path = []
+	campaign_done = false
+
+
+func _state_snapshot(party: Array) -> Dictionary:
+	var p: Array = []
+	for u in party:
+		p.append({"id": u.unit_id, "hp": u.hp, "pos": [0, 0], "equipment": u.equipment.duplicate(),
+			"statuses": [], "progress": u.to_save()})
+	return {"gold": gold, "inventory": inventory.duplicate(), "flags": flags.duplicate(true), "party_xp": party_xp,
+		"start_level": start_level, "level": party_level(), "player": player_def.duplicate(true), "roster": roster.duplicate(),
+		"active": active.duplicate(), "bench": bench.duplicate(true), "party": p, "key": system_key()}
+
+
+## Moves the campaign on to chapter `to_adv`: starts that adventure (switching ruleset/system), then lays the
+## carried state over it by the campaign's carry rules. Returns Campaign.carry_state's result (carry_party, notes).
+func advance_campaign(to_adv: String, party: Array) -> Dictionary:
+	var snap := _state_snapshot(party)
+	var carry := Campaign.carry_for(Campaign.get_campaign(campaign), to_adv)
+	next_adventure = to_adv
+	reset(to_adv)
+	var fresh := _state_snapshot([])
+	fresh["party"] = []
+	var r := Campaign.carry_state(snap, fresh, carry, items_db)
+	gold = int(r["gold"])
+	inventory = {}
+	for k in r["inventory"]:
+		inventory[str(k)] = int(r["inventory"][k])
+	flags = r["flags"]
+	party_xp = int(r["party_xp"])
+	start_level = int(r["start_level"])
+	if r.has("level_set"):
+		var th: Array = load_json("res://data/rules.json").get("xp_thresholds", [0])
+		party_xp = int(th[clampi(start_level, 1, th.size()) - 1])
+	set_player(r["player"])
+	roster = r["roster"]
+	active = r["active"]
+	bench = r["bench"]
+	campaign_path.append(to_adv)
+	inventory_changed.emit()
+	return r
