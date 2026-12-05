@@ -1,4 +1,10 @@
 {
 	"name": "Basic Roleplaying (BRP UGE, ORC)",
-	"script": "res://scripts/rulesets/brp/ruleset.gd"
+	"script": "res://scripts/rulesets/brp/ruleset.gd",
+	"help": [
+		"Core roll: everything is a percentage. Roll d100 and get your skill or less to succeed; much lower is a special or critical success, very high is a fumble.",
+		"Characteristics are rolled: STR (strength), CON (toughness), SIZ (body size), INT (reasoning, gives personal skill points), POW (willpower, Sanity and magic), DEX (agility), APP (looks and presence). Hit points come from CON and SIZ; Sanity from POW.",
+		"Pick a profession: its skills (marked *) use profession points. Spend personal points on anything. Keep a few combat skills (Brawl, Dodge, a weapon) and one way to notice things (Spot or Listen); horror goes badly for the unobservant.",
+		"Sanity drops when you face the unnatural. Low Sanity makes you less reliable, so don't be a hero against every horror."
+	]
 }

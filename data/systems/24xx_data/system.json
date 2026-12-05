@@ -463,5 +463,6 @@
 	"text": {
 		"bonus_word": "step",
 		"keep_text": true
-	}
+	},
+	"help": "Core roll: roll a d6, or a bigger die (d8, d10, d12) when one of your skills fits; help steps it up, danger steps it down. 1-2 fails, 3-4 is a success with a cost, 5+ succeeds cleanly.\n\nThere are no stats: skills are everything. Pick a role (hauler, tech, medic, pilot); it brings its skills, then pick an extra that covers a gap in the crew."
 }

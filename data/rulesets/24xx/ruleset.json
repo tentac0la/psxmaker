@@ -1,5 +1,11 @@
 {
 	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A generic 24XX core (d6 steps); every genre is a pack in packs/<pack>/. Mechanics adapted from the 24XX SRD by Jason Tocci (CC BY 4.0): see LICENSE.md.",
 	"name": "24XX (Jason Tocci, CC BY 4.0)",
-	"script": "res://scripts/rulesets/24xx/ruleset.gd"
+	"script": "res://scripts/rulesets/24xx/ruleset.gd",
+	"help": [
+		"Core roll: roll a d6 for an action, or a bigger die if you have a skill that fits (d8, d10, d12). Help from a friend steps the die up; danger steps it down. 1-2 is a failure, 3-4 is a success with a cost, 5+ is a clean success.",
+		"Skills are your character's training: each one says which kind of action it improves. There are no other stats.",
+		"Harm and gear are simple: you can take a few hits before you are out, and armor makes you harder to hurt.",
+		"Pick a role that fits what you want to do (fixing, fighting, healing, flying). Your skills come with it; pick extras that cover something the rest of the crew can't."
+	]
 }

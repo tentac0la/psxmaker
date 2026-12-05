@@ -1,5 +1,11 @@
 {
 	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). Forged in the Dark core (scripts/rulesets/fitd_core) with this hack's data in this folder.",
 	"name": "Forged in the Dark: Vampires (fitd)",
-	"script": "res://scripts/rulesets/fitd/ruleset.gd"
+	"script": "res://scripts/rulesets/fitd/ruleset.gd",
+	"help": [
+		"Core roll: build a pool of six-sided dice (usually your dots in one action) and keep the highest die. 6 is a full success, two 6s a critical, 4 or 5 a success with a cost, 1 to 3 a bad outcome. With no dots you roll two dice and keep the lower.",
+		"Actions are grouped under Insight (Hunt, Study, Survey, Tinker), Prowess (Finesse, Prowl, Skirmish, Wreck) and Resolve (Attune, Command, Consort, Sway). Each dot is one die.",
+		"Stress lets you push for an extra die or resist harm; too much stress gives trauma. Harm hurts your rolls until healed.",
+		"Pick a playbook (it gives starting dots and a special ability), then place the remaining dots. Two dots in the action you'll use most is a good start; spread the rest so you have something in each group."
+	]
 }

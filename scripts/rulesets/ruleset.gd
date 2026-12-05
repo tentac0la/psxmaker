@@ -97,6 +97,13 @@ func supports_module(module_id: String) -> bool:
 	return false
 
 
+## Plain-language guide for the character creator's "?" button: the core roll, what the stats mean, what to pick.
+## From the manifest's "help" (a string, or an array of paragraphs).
+func help_text() -> String:
+	var h = manifest(id).get("help", "")
+	return "\n\n".join(PackedStringArray(h)) if h is Array else str(h)
+
+
 ## BG3-style Help: an action to get a downed party member back up mid-fight (click them).
 ## Off unless the manifest (data/rulesets/<id>/ruleset.json) says "help_action": true; 5e turns it on.
 func help_action() -> bool:

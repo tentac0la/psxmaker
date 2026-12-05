@@ -46,7 +46,10 @@ func _ready() -> void:
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lscroll.add_child(left)
-	UIKit.title(left, "New character (Forged in the Dark)")
+	var title_row := HBoxContainer.new()   # title + "?" (the ruleset's plain-language guide, data "help")
+	left.add_child(title_row)
+	UIKit.title(title_row, "New character (Forged in the Dark)")
+	UIKit.help_button(title_row, self, "How %s works" % rs.display_name(), rs.help_text())
 	UIKit.label(left, "Name")
 	_name = LineEdit.new()
 	_name.text = "[PLACEHOLDER]"

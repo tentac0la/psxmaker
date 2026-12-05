@@ -1,5 +1,11 @@
 {
 	"_doc": "Ruleset registry entry (see docs/ruleset_layer.md). Data here: datasworn.json (generated, CC-BY-4.0 entries only), rules.json (rank/momentum tables, creator, asset effects), units/abilities/items/statuses.json (overlays while Ironsworn is active).",
 	"name": "Ironsworn",
-	"script": "res://scripts/rulesets/ironsworn/ruleset.gd"
+	"script": "res://scripts/rulesets/ironsworn/ruleset.gd",
+	"help": [
+		"Core roll: roll one six-sided action die and add a stat (and any bonus), then roll two ten-sided challenge dice. Beat both for a strong hit, one for a weak hit (success with a cost), neither for a miss. Matching challenge dice mean a twist.",
+		"Stats: Edge (speed, agility, shooting), Heart (courage, empathy, talking), Iron (strength, fighting up close), Shadow (stealth, deception), Wits (knowledge, noticing, wilderness). They run from 1 to 3.",
+		"Momentum builds as things go well and can replace your action die; health, spirit and supply drop as the journey wears on.",
+		"Put your 3 in the stat you want to lean on (Iron to fight, Heart to talk, Shadow to sneak, Wits to scout), then pick assets that support it."
+	]
 }

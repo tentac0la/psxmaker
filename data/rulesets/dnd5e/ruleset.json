@@ -2,5 +2,11 @@
 	"_doc": "Ruleset registry entry: id = this folder name. script = the Ruleset subclass. See docs/ruleset_layer.md.",
 	"name": "D&D 5e (SRD 5.2.1)",
 	"script": "res://scripts/rulesets/dnd5e/ruleset.gd",
-	"help_action": true
+	"help_action": true,
+	"help": [
+		"Core roll: roll a d20, add a bonus, and meet or beat a target number (DC for checks, Armor Class for attacks). Advantage means roll two d20s and keep the higher; disadvantage keeps the lower.",
+		"Ability scores: Strength (hitting hard, lifting), Dexterity (aim, dodging, stealth), Constitution (hit points, staying power), Intelligence (knowledge, wizard magic), Wisdom (noticing things, cleric magic), Charisma (talking, some magic). Each score gives a modifier: 10 is +0, every 2 points up or down is +1 or -1.",
+		"Class sets your role: fighters and barbarians take hits, rogues sneak and strike, rangers shoot, clerics heal, wizards and sorcerers cast big spells. Put your best scores in your class's main abilities (shown on the class card).",
+		"Skills: you add your proficiency bonus to the skills you pick. Pick ones that match your best abilities. If unsure, take the suggested scores and pick Perception, which is useful for everyone."
+	]
 }

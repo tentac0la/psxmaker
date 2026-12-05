@@ -442,7 +442,10 @@ func _build() -> void:
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 200
 	lscroll.add_child(left)
-	UIKit.title(left, "New character")
+	var title_row := HBoxContainer.new()   # title + "?" (the ruleset's plain-language guide, data "help")
+	left.add_child(title_row)
+	UIKit.title(title_row, "New character")
+	UIKit.help_button(title_row, self, "How %s works" % Rules.ruleset.display_name(), Rules.ruleset.help_text())
 	var frame := PanelContainer.new()
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color("#1a1a26")

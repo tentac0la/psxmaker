@@ -39,6 +39,24 @@ static func panel(parent: Node, size: Vector2, border := Color("#5a5a72")) -> VB
 	return col
 
 
+## A small "?" button: opens a scrollable panel over `host` with `text` (a ruleset's plain-language guide).
+static func help_button(parent: Control, host: Control, title_text: String, text: String) -> Button:
+	var b := button(parent, "?", func() -> void:
+		var layer := CanvasLayer.new()
+		layer.layer = 40
+		host.add_child(layer)
+		var root := Control.new()
+		root.set_anchors_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(root)
+		var col := panel(root, Vector2(520, 380))
+		title(col, title_text, 16)
+		var body := label(col, text if text != "" else "No guide written for this system yet.", 12)
+		body.custom_minimum_size.x = 480
+		button(col, "Close", layer.queue_free, 100), 28)
+	b.tooltip_text = "How this system works"
+	return b
+
+
 ## Keeps a hand-built popup (anchored or positioned Control) inside the visible 640x480 frame: caps its size to
 ## the viewport minus a margin and moves it back on screen. Call after its content is built (and on resize).
 static func clamp_to_view(c: Control, margin := 8.0) -> void:

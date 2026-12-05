@@ -32,6 +32,14 @@ func supports_module(_module_id: String) -> bool:
 	return false   # the 5e modules assume d20 math
 
 
+## system.json "help" (Systems form: Meta > Help text), else the custom ruleset's own manifest text.
+func help_text() -> String:
+	var h = sys().get("help", "")
+	if h is Array:
+		h = "\n\n".join(PackedStringArray(h))
+	return str(h) if str(h) != "" else super.help_text()
+
+
 ## system.json combat.help_action (Systems form: Combat > "Help action").
 func help_action() -> bool:
 	return bool(sys().get("combat", {}).get("help_action", false))

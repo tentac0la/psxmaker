@@ -342,5 +342,6 @@
 	"text": {
 		"bonus_word": "die",
 		"keep_text": true
-	}
+	},
+	"help": "Core roll: roll one six-sided die. Each bonus adds a die and you keep the highest; each penalty adds a die and you keep the lowest (a bonus and a penalty cancel out). Even results mean yes (6 'yes, and', 4 'yes', 2 'yes, but'); odd results mean no (5 'no, but', 3 'no', 1 'no, and').\n\nYou are described by short words (descriptors) instead of numbers: when one helps, take a bonus die; when your flaw gets in the way, take a penalty. Pick descriptors that say what you're good at and one flaw that will make trouble."
 }

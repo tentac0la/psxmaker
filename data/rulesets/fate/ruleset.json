@@ -1,5 +1,11 @@
 {
 	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A generic Fate engine (4dF, ladder, four actions, aspects, stunts, stress and consequences); every genre is a pack in packs/<pack>/. Rules from the Fate Core System (CC BY 3.0): see LICENSE.md.",
 	"name": "Fate (Fate Core SRD engine)",
-	"script": "res://scripts/rulesets/fate/ruleset.gd"
+	"script": "res://scripts/rulesets/fate/ruleset.gd",
+	"help": [
+		"Core roll: roll four Fate dice (each is minus, blank or plus, so the total is -4 to +4) and add an approach rating. Compare the result to the difficulty: equal ties, higher succeeds, and three or more over succeeds with style.",
+		"Approaches describe how you act: Careful, Clever, Flashy, Forceful, Quick and Sneaky. Your ratings are fixed numbers (one +3, two +2, two +1, one +0); click two to swap them.",
+		"Aspects are short phrases that are true about you. Spend a fate point to invoke one for +2 or a reroll; when one causes you trouble you earn a fate point.",
+		"Pick an archetype for your powers and stunts, then put your +3 in the approach that matches how your hero solves problems, and write a high concept and a trouble."
+	]
 }
