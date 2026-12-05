@@ -55,7 +55,7 @@ The **Watchpost** (`rooms/room_c.tscn`, south of the toll room) shows all of it 
 
 ## Rules (5e-style core)
 
-`autoload/rules.gd` + `data/rules.json`. SRD-style math with BG3-scale content:
+`autoload/rules.gd` + `data/rules.json` + the 5e ruleset (`scripts/rulesets/dnd5e/`, see Rulesets). SRD-style math with BG3-scale content:
 - **Six ability scores** (`stats` in units.json), modifiers, **proficiency by level**, **skills** (rules.json maps skill to stat), **saving throws**.
 - **Advantage/disadvantage** from conditions (prone, asleep, stunned...). **Crits** double the dice; weapon crit range can improve.
 - **Action economy:** action, **bonus action** (`"cost": "bonus"`), free abilities, movement. Abilities can have **uses per long rest** (camp restores them).
@@ -80,9 +80,49 @@ Unknown flags are false/0. Dialogue can `set` flags, `add` to numeric ones (appr
 The choice shows `[Persuasion DC 14] ... (Fighter +3)`. The d20 spins in the dialogue box, then shows the total and SUCCESS or FAILURE.
 `who`: `best` (default), `leader`, or a unit id. `skill` can also be a stat (`str`) or a save (`save_wis`).
 
+## Rulesets
+
+The game system sits behind one interface so other systems (Shadowdark, Mothership, Call of Cthulhu,
+Vampire, Lancer...) can be added as separate rulesets. **D&D 5e (SRD 5.2.1) is the only ruleset today.**
+
+- `data/rules.json -> "ruleset": "dnd5e"` picks it. Game code reaches it as `Rules.ruleset`; editor tools
+  (no autoloads) use `Ruleset.active()`, which reads rules.json through `GameData`.
+- `scripts/rulesets/ruleset.gd` (`class_name Ruleset`) is the interface, with neutral defaults.
+  `scripts/rulesets/dnd5e/ruleset.gd` (`RulesetDnd5e`) is 5e.
+- **Data stays in `data/`.** A ruleset names the tables it owns in `tables()` (5e: classes, spell_lists,
+  backgrounds, feats, deities, abilities, statuses, units, items) and reads its rule tables (skills, XP,
+  proficiency, ASI) from rules.json. A new ruleset would add its own files next to them (e.g. `data/sd_classes.json`).
+
+What a ruleset answers:
+
+| Area | Methods |
+|---|---|
+| Identity, data | `display_name`, `tables`, `supports_module`, `validate(p)` |
+| Stats and checks | `stats`, `skills`, `check_ids`, `is_check_id`, `check_label`, `check_bonus(u, what)`, `roll_die(adv, dis)`, `check(u, what, dc, adv, dis)`, `opposed_roll(stat_block, stat)`, `saving_throw(u, stat, dc, adv)`, `save_fail_chance` |
+| Combat | `initiative(u)`, `attack_bonus(u, ability)`, `defense(u)`, `attack_roll(...)` -> roll/total/hit/crit, `hit_chance(bonus, defense, adv, dis)`, `crit_extra(expr)`, `effect_dc(u)` |
+| Advancement | `level_cap`, `xp_for_level`, `proficiency`, (5e: `asi_amount`) |
+| Presentation, UI | `health_label`, `defense_label`, `sheet_lines(u)`, `ui_path("creator" / "level_up" / "spellbook")` |
+
+The `Rules` autoload keeps `check()`, `d20()`, `proficiency()`, `xp_for_level()`, `level_cap()` and `pretty()` as
+forwarders, so modules and UI code read the same as before. The data validator calls `ruleset.validate(p)` for
+the ruleset's tables and checks that the named ruleset exists; the dialogue editor's skill list is `check_ids()`.
+
+**Generic engine** (no ruleset knowledge): rooms, movement and path costs, sight and cover geometry, surfaces,
+turn order loop, AI turn structure, dialogue/cutscene/quest flow, the condition language, inventory, shops,
+saves, editors and art.
+
+**Still 5e-only** (see `docs/ruleset_next.md`): `Unit` fields (six scores, proficient saves/skills, spell slots,
+class levels, `recalc_stats`, `catch_up`, save format), damage riders in `combat.gd` (Sneak Attack, Savage
+Attacker, Divine Smite...), the status vocabulary, the creator/level-up/spellbook screens (reached through
+`ui_path`), and every rule module: they load only if `supports_module(id)` is true, and all six are 5e modules.
+
+**Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
+list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
+
 ## Rule modules (optional rules)
 
 Base engine vs add-ons: modules live in `scripts/modules/<id>/module.gd` (extend `RuleModule`) and are switched on in `rules.json -> modules`.
+A module only loads when the active ruleset supports it (`Ruleset.supports_module`); all modules below are 5e modules.
 They hook into events the base fires: `unit_abilities`, `perform_special`, `after_move`, `round_start`, `ai_special`, `dialogue_event`
 (documented at the top of `autoload/rules.gd`). To add a house rule, make a folder, write `register()`, and turn it on.
 
@@ -190,6 +230,7 @@ Everything is a normal node, so Ctrl+D duplicate, undo and copy-paste between ro
 autoload/game_state.gd       flags, data tables, per-room persistence, save/load
 autoload/dialogue_manager.gd JSON dialogue box (swap for Dialogic/Ink later, see below)
 scripts/main.gd              viewport, party, room loading, modes, player input, picking
+scripts/rulesets/            Ruleset interface (ruleset.gd) + dnd5e/: checks, attacks, saves, advancement, 5e validation
 scripts/combat.gd            initiative, turns, plan/execute move, abilities, end conditions
 scripts/move_rules.gd        0.5 m step path costing over the navmesh (surfaces, occupancy)
 scripts/ai_controller.gd     strategy role -> utility scoring -> fallback chain
