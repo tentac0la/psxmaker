@@ -22,6 +22,7 @@ var adventure := ""             # adventures.json id this game started from ("" 
 var next_adventure := ""
 var show_credits_next := false   # an adventure just ended: the title screen opens the credits        # picked on the title screen, used by the next reset()
 var ruleset := ""               # ruleset id this game runs on (adventure "ruleset" or rules.json; --ruleset overrides)
+var start_player := ""          # adventures.json "player": unit id used as the protagonist when no creator ran (tests, F6)
 var start_level := 1            # new-game party level (adventures.json "level")
 const MAX_COMPANIONS := 3
 var roster: Array = []          # recruited companion ids (start.json "roster" + recruits)
@@ -76,7 +77,25 @@ func _ready() -> void:
 	deities_db = load_json("res://data/deities.json")
 	assets_db = load_json("res://data/assets.json")
 	quests_db = load_json("res://data/quests.json")
+	_merge_ruleset_content()
 	reset()
+
+
+## Every registered ruleset's content (Ruleset.content(): units, abilities, items, statuses) joins the
+## shared tables, so rooms and the validator resolve its ids whatever ruleset is active. Ids are prefixed.
+func _merge_ruleset_content() -> void:
+	var tables := {"units": units_db, "abilities": abilities_db, "items": items_db, "statuses": statuses_db}
+	for rid in Ruleset.ids():
+		if not Ruleset.exists(rid):
+			continue
+		var r: Ruleset = load(Ruleset.path_for(rid)).new()
+		var c: Dictionary = r.content()
+		for t in c:
+			if tables.has(t):
+				var extra := load_json(str(c[t]))
+				for k in extra:
+					if not str(k).begins_with("_"):
+						tables[t][k] = extra[k]
 
 
 ## New game: clear flags/rooms and load the starting inventory.
@@ -91,6 +110,7 @@ func reset(adv := "") -> void:
 	Rules.use_ruleset(str(start.get("ruleset", "")))
 	ruleset = Rules.ruleset.id
 	start_level = int(start.get("level", 1))
+	start_player = str(start.get("player", ""))
 	flags = start.get("flags", {}).duplicate()
 	current_room = str(start.get("room", "room_a"))
 	start_spawn = str(start.get("spawn", "start"))
@@ -240,6 +260,12 @@ func set_player(def: Dictionary) -> void:
 
 ## A protagonist for test runs and old saves: the companion of that class, made into "player".
 func default_player(cls := "fighter") -> Dictionary:
+	if cls == "" and units_db.has(start_player):   # the adventure's own sample protagonist (e.g. a Lancer pilot)
+		var sp: Dictionary = units_db[start_player].duplicate(true)
+		sp.erase("sprite")
+		return sp
+	if cls == "":
+		cls = "fighter"
 	var c: Dictionary = units_db.get(cls, {}).duplicate(true)
 	if c.is_empty():   # a class with no companion: build one from the class data
 		var cd: Dictionary = classes_db.get(cls, {})

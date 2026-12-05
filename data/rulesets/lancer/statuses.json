@@ -1,0 +1,18 @@
+{
+	"_doc": "Lancer conditions, talents and core powers (merged into the shared statuses table). ln_* keys read by the Lancer ruleset: ln_tech_bonus, ln_crit_bonus.",
+	"ln_impaired": {"name": "Impaired", "attack_disadvantage": true, "desc": "Difficulty on attacks, checks and saves."},
+	"ln_stunned": {"name": "Stunned", "skip_turn": true, "attackers_advantage": "all", "desc": "No actions; attacks against it get accuracy."},
+	"ln_exposed": {"name": "Exposed", "desc": "Takes double kinetic, explosive and energy damage."},
+	"ln_locked_on": {"name": "Locked On", "desc": "The next attack against it gets +1 accuracy, then this ends."},
+	"ln_shielded": {"name": "Shielded", "resist": ["kinetic", "explosive", "energy"], "desc": "Resists kinetic, explosive and energy damage."},
+	"ln_t_crack_shot": {"name": "Crack Shot", "mods": {"hit": 1}, "desc": "Talent: +1 to attack rolls."},
+	"ln_t_brawler": {"name": "Brawler", "mods": {"dmg": 1, "hp": 2}, "desc": "Talent: +1 weapon damage, +2 HP."},
+	"ln_t_ace": {"name": "Ace", "mods": {"ac": 1, "speed": 1.5}, "desc": "Talent: +1 Evasion, +1 square of speed."},
+	"ln_t_hacker": {"name": "Hacker", "ln_tech_bonus": 1, "desc": "Talent: +1 tech attack."},
+	"ln_t_juggernaut": {"name": "Juggernaut", "mods": {"hp": 4}, "desc": "Talent: +4 HP."},
+	"ln_t_engineer": {"name": "Engineer", "mods": {"heal_bonus": 2}, "desc": "Talent: repairs restore 2 more HP."},
+	"ln_core_overdrive": {"name": "Overdrive", "mods": {"hit": 2, "speed": 4.5}, "desc": "Core power active."},
+	"ln_core_momentum": {"name": "Momentum", "mods": {"ac": 3, "dmg": 2}, "desc": "Core power active."},
+	"ln_core_veil": {"name": "Veil", "mods": {"ac": 4}, "ranged_attackers_disadvantage": true, "desc": "Core power active."},
+	"ln_core_uplink": {"name": "Uplink", "ln_tech_bonus": 3, "mods": {"hit": 1}, "desc": "Core power active."}
+}

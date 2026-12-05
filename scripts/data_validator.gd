@@ -47,6 +47,11 @@ static func validate() -> Array:
 			p.append("data/rulesets/%s/ruleset.json: script '%s' doesn't exist" % [reg_id, Ruleset.path_for(reg_id)])
 	# the ruleset's own tables (classes, feats, backgrounds... for 5e)
 	Rules.ruleset.validate(p)
+	var by_id := {}   # every registered ruleset: its own content (merged into the shared tables) and dialogue checks
+	for reg_id in Ruleset.ids():
+		if Ruleset.exists(reg_id):
+			by_id[reg_id] = Ruleset.create(Rules.data, reg_id)
+			by_id[reg_id].validate_content(p)
 	for aid in GameState.abilities_db:
 		var abd = GameState.abilities_db[aid]
 		if abd is Dictionary:
@@ -129,6 +134,9 @@ static func validate() -> Array:
 	for f in GameData.file_ids("res://data/dialogue", "json"):
 		var dd := GameState.load_json("res://data/dialogue/%s.json" % f)
 		var nodes: Dictionary = dd.get("nodes", {})
+		var drs: Ruleset = by_id.get(str(dd.get("ruleset", "")), Rules.ruleset)   # dialogue "ruleset": checks use that system's ids
+		if dd.has("ruleset") and not by_id.has(str(dd["ruleset"])):
+			p.append("dialogue %s: unknown ruleset '%s'" % [f, dd["ruleset"]])
 		if not nodes.has(str(dd.get("start", ""))):
 			p.append("dialogue %s: start node '%s' missing" % [f, dd.get("start", "")])
 		for n in nodes:
@@ -136,7 +144,7 @@ static func validate() -> Array:
 			var targets: Array = [node.get("next", ""), node.get("else", "")]
 			for ch in node.get("choices", []):
 				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", "")])
-				if ch.has("check") and not Rules.ruleset.is_check_id(str(ch["check"].get("skill", ""))):
+				if ch.has("check") and not drs.is_check_id(str(ch["check"].get("skill", ""))):
 					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])
 			for t in targets:
 				if str(t) != "" and not nodes.has(str(t)):

@@ -14,6 +14,8 @@ extends Node
 ##   dialogue_event(ctx)   ctx.event, ctx.main                                              (async ok)
 ##   attack_advantage(ctx) ctx.user, ctx.ability, ctx.target, ctx.adv, ctx.dis (bools to set)
 ##   attack_resolved(ctx)  ctx.user, ctx.ability, ctx.target, ctx.hit, ctx.crit, ctx.damage, ctx.combat (after one swing)
+##   ability_used(ctx)     ctx.user, ctx.ability_id, ctx.ability, ctx.target, ctx.combat (sync; after the cost is paid)
+## The active ruleset may hook events too (Ruleset.register_hooks).
 ## Handlers receive one Dictionary they may modify. Async handlers are awaited in order.
 
 signal flag_changed(flag_name: String, value)

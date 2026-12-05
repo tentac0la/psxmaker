@@ -76,7 +76,7 @@ func _best_plan(unit: Unit, combat: Combat, role: String) -> Dictionary:
 		var pos_score := _position_score(unit, combat, c, role, foes)
 		for ab_id in unit.abilities:
 			var ab: Dictionary = unit.ability(ab_id)
-			if str(ab.get("cost", "action")) != "action" or not unit.can_use(ab_id):
+			if str(ab.get("cost", "action")) not in ["action", "full"] or not unit.can_use(ab_id):
 				continue
 			if ab.get("type") == "special":
 				for t in foes:

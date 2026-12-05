@@ -28,7 +28,7 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 	for u in order:
 		u.has_reaction = true
 		rolls[u] = Rules.ruleset.initiative(u)
-	order.sort_custom(func(a, b): return rolls[a] > rolls[b])
+	order = Rules.ruleset.order_turns(order, rolls)
 	Audio.music("combat")
 	main.hud.post("-- Combat! Initiative: " + ", ".join(order.map(func(u): return "%s %d" % [u.display_name, rolls[u]])))
 	turn_index = -1
@@ -272,7 +272,7 @@ func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.I
 		return 1.0
 	var m := attack_mods(user, ability, target, from)
 	var a := attack_advantage(user, ability, target)
-	return Rules.ruleset.hit_chance(attack_bonus(user, ability) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]), a["adv"], a["dis"])
+	return Rules.ruleset.hit_chance(attack_bonus(user, ability) + int(m["hit"]), Rules.ruleset.defense_against(target, ability) + int(m["ac"]), a["adv"], a["dis"])
 
 
 func attack_bonus(user: Unit, ability: Dictionary) -> int:
@@ -336,6 +336,7 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 		user.has_action = true
 	if ab.has("consumes"):
 		user.consume(str(ab["consumes"]))
+	Rules.emit_sync("ability_used", {"user": user, "ability_id": ability_id, "ability": ab, "target": target, "combat": self})
 	var tpos := user.global_position if (ab.get("aoe_center", "") == "self" or float(ab.get("range", 1)) == 0.0) else target_position(target)
 	user.act(str(ab.get("anim", "slash")), tpos if tpos != user.global_position else user.global_position + user.facing)
 	await get_tree().create_timer(0.3, false).timeout   # let the wind-up play before the hit
@@ -423,7 +424,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		var a := attack_advantage(user, ab, target)
 		var m := attack_mods(user, ab, target)
 		var r := Rules.ruleset.attack_roll(user, ab, target, a["adv"], a["dis"],
-				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]))
+				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense_against(target, ab) + int(m["ac"]))
 		var roll := int(r["roll"])
 		var total := int(r["total"])
 		crit = bool(r["crit"])
@@ -443,7 +444,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		user.turn_flags["savage"] = true
 		dmg = max(dmg, Dice.roll(dmg_expr))   # Savage Attacker: roll twice, keep the better
 	if crit:
-		dmg += Rules.ruleset.crit_extra(dmg_expr)   # 5e: crits double the dice, not the modifier
+		dmg = Rules.ruleset.crit_damage(dmg_expr, dmg)   # 5e: crits double the dice, not the modifier
 	var riders: Array = []
 	if ab.has("extra_damage"):   # Divine Smite and friends
 		riders.append(str(ab["extra_damage"]))

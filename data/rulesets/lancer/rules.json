@@ -1,0 +1,38 @@
+{
+	"_doc": "Lancer ruleset tables (scripts/rulesets/lancer/ruleset.gd). Mechanics only; every name and description here is written for this project (no Massif Press text). 1 grid square = 1.5 m. Unofficial work published via the Lancer Third Party License; Lancer is copyright Massif Press.",
+	"square": 1.5,
+	"ll_cap": 6,
+	"ll_xp": {"_doc": "party XP needed to reach each license level (milestones: the adventure grants 100 per milestone)", "1": 0, "2": 0, "3": 100, "4": 200, "5": 300, "6": 400},
+	"hase": ["hull", "agility", "systems", "engineering"],
+	"hase_cap": 6,
+	"hase_points": {"_doc": "mech skill points a pilot has at a license level: 2 + LL", "base": 2},
+	"triggers": ["act_unseen", "apply_fists", "assault", "blow_something_up", "charm", "get_somewhere_quickly", "hack_or_fix", "hold_your_ground", "invent_or_create", "lead_or_inspire", "patch", "pull_rank", "read_a_situation", "show_off", "spot", "stay_cool", "survive", "take_control", "threaten", "word_on_the_street"],
+	"trigger_picks": 4,
+	"talent_picks": 3,
+	"system_picks": 2,
+	"difficulty_by_dc": {"_doc": "dialogue DC -> difficulty dice (each: subtract the highest of N d6). Every Lancer check targets 10.", "10": 0, "13": 1, "16": 2, "19": 3},
+	"generic_actions": ["ln_barrage", "ln_overcharge", "ln_stabilize", "ln_lock_on"],
+	"overcharge_heat": ["1", "1d3", "1d6", "1d6+4"],
+	"frames": {
+		"ln_everest": {"name": "Everest", "manufacturer": "GMS", "role": "Balanced", "hp": 10, "evasion": 8, "edef": 8, "heat": 6, "armor": 0, "speed": 4, "sensors": 10, "save": 10, "tech": 0, "repair": 5,
+			"core": "ln_core_overdrive", "model": "kenney_space_astronauta", "weapons": ["ln_w_assault_rifle", "ln_w_tactical_blade", "ln_w_missile_rack", "ln_w_heavy_cannon"], "systems": ["ln_s_repair_drone", "ln_s_projected_shield", "ln_s_scrambler"], "mounts": 3},
+		"ln_nelson": {"name": "Nelson", "manufacturer": "IPS-N", "role": "Striker", "hp": 8, "evasion": 11, "edef": 7, "heat": 6, "armor": 0, "speed": 5, "sensors": 5, "save": 10, "tech": 0, "repair": 5,
+			"core": "ln_core_momentum", "model": "kenney_space_astronautb", "weapons": ["ln_w_war_pike", "ln_w_tactical_blade", "ln_w_assault_rifle", "ln_w_shotgun"], "systems": ["ln_s_projected_shield", "ln_s_repair_drone"], "mounts": 2},
+		"ln_swallowtail": {"name": "Swallowtail", "manufacturer": "SSC", "role": "Support / scout", "hp": 6, "evasion": 10, "edef": 10, "heat": 4, "armor": 0, "speed": 6, "sensors": 20, "save": 10, "tech": 1, "repair": 4,
+			"core": "ln_core_veil", "model": "kenney_space_astronauta", "weapons": ["ln_w_marker_rifle", "ln_w_assault_rifle", "ln_w_tactical_blade"], "systems": ["ln_s_repair_drone", "ln_s_scrambler", "ln_s_projected_shield"], "mounts": 2},
+		"ln_goblin": {"name": "Goblin", "manufacturer": "HORUS", "role": "Controller / hacker", "hp": 6, "evasion": 10, "edef": 11, "heat": 4, "armor": 0, "speed": 5, "sensors": 15, "save": 11, "tech": 2, "repair": 3,
+			"core": "ln_core_uplink", "model": "kenney_space_astronautb", "weapons": ["ln_w_pistol", "ln_w_assault_rifle"], "systems": ["ln_s_scrambler", "ln_s_puppet_hack", "ln_s_repair_drone"], "mounts": 2}
+	},
+	"talents": {"ln_t_crack_shot": "Crack Shot", "ln_t_brawler": "Brawler", "ln_t_ace": "Ace", "ln_t_hacker": "Hacker", "ln_t_juggernaut": "Juggernaut", "ln_t_engineer": "Engineer"},
+	"npc_classes": {
+		"_doc": "Enemy templates (tier 1). grunt: 1 HP, 1 structure, no stress. hase: mech skill bonuses for saves/checks.",
+		"ln_npc_grunt": {"name": "Grunt drone", "template": "grunt", "hp": 1, "evasion": 10, "edef": 8, "armor": 0, "heat": 0, "speed": 4, "structure": 1, "stress": 1, "attack": 1, "tech": 0, "save": 10, "hase": {"hull": 0, "agility": 1, "systems": 0, "engineering": 0}, "weapons": ["ln_w_npc_smg"]},
+		"ln_npc_assault": {"name": "Assault", "hp": 10, "evasion": 8, "edef": 8, "armor": 1, "heat": 8, "speed": 4, "structure": 1, "stress": 1, "attack": 1, "tech": 0, "save": 10, "hase": {"hull": 1, "agility": 0, "systems": 0, "engineering": 1}, "weapons": ["ln_w_npc_rifle"]},
+		"ln_npc_berserker": {"name": "Berserker", "hp": 12, "evasion": 8, "edef": 6, "armor": 1, "heat": 6, "speed": 5, "structure": 1, "stress": 1, "attack": 2, "tech": 0, "save": 10, "hase": {"hull": 2, "agility": 0, "systems": -1, "engineering": 0}, "weapons": ["ln_w_npc_claws"]},
+		"ln_npc_sniper": {"name": "Sniper", "hp": 8, "evasion": 7, "edef": 8, "armor": 0, "heat": 6, "speed": 3, "structure": 1, "stress": 1, "attack": 2, "tech": 0, "save": 10, "hase": {"hull": 0, "agility": 0, "systems": 1, "engineering": 1}, "weapons": ["ln_w_npc_longrifle"]},
+		"ln_npc_scout": {"name": "Scout", "hp": 6, "evasion": 12, "edef": 10, "armor": 0, "heat": 6, "speed": 6, "structure": 1, "stress": 1, "attack": 1, "tech": 1, "save": 11, "hase": {"hull": -1, "agility": 2, "systems": 1, "engineering": 0}, "weapons": ["ln_w_npc_smg"], "systems": ["ln_lock_on"]},
+		"ln_npc_demolisher": {"name": "Demolisher (elite)", "hp": 14, "evasion": 6, "edef": 6, "armor": 2, "heat": 10, "speed": 3, "structure": 2, "stress": 2, "attack": 2, "tech": 0, "save": 11, "hase": {"hull": 2, "agility": -1, "systems": 0, "engineering": 1}, "weapons": ["ln_w_npc_breaker", "ln_w_npc_rifle"]}
+	},
+	"structure_table": {"_doc": "Roll 1d6 per structure point already lost, keep the lowest. Two or more 1s: crushing hit.", "6": "glancing", "5": "glancing", "4": "trauma", "3": "trauma", "2": "trauma", "1": "direct"},
+	"stress_table": {"_doc": "Roll 1d6 per stress point already lost, keep the lowest. Two or more 1s: meltdown.", "6": "shunt", "5": "shunt", "4": "destabilized", "3": "destabilized", "2": "destabilized", "1": "critical"}
+}

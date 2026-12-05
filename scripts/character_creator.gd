@@ -53,6 +53,8 @@ var _skin_row: HBoxContainer
 var _comp_id: LineEdit
 var _comp_camp: CheckBox
 var _comp_status: Label
+var custom := false   # the active ruleset built its own tabs (Ruleset.creator_tabs); the 5e ones are skipped
+signal changed        # ruleset tabs listen to refresh their summaries
 
 
 func _ready() -> void:
@@ -107,6 +109,9 @@ func final_stats() -> Dictionary:
 ## The finished character as a units.json-style entry.
 func build_def() -> Dictionary:
 	var nm := _name.text.strip_edges()
+	if custom:
+		return Rules.ruleset.creator_def(self, {"name": nm if nm != "" else "Pilot", "level": 1, "color": "#e8d27a",
+			"appearance": look.duplicate(true)})
 	var feat := str(bg().get("feat", ""))
 	return {
 		"name": nm if nm != "" else "Hero", "class": cls, "level": 1, "stats": final_stats(),
@@ -282,6 +287,9 @@ func _set_color(group: String, hex: String) -> void:
 
 func _refresh_all() -> void:
 	_refresh_look()
+	if custom:
+		_refresh_summary()
+		return
 	_refresh_stats()
 	_refresh_skills()
 	_refresh_class()
@@ -333,6 +341,9 @@ func _refresh_skills() -> void:
 
 func _refresh_summary() -> void:
 	if _summary == null:
+		return
+	if custom:
+		changed.emit()
 		return
 	var ok := points_left() >= 0
 	_begin.disabled = not ok
@@ -427,6 +438,14 @@ func _build() -> void:
 	_option_row(idt, "Body", "body_type")
 	_option_row(idt, "Species", "species")
 	_species_info = UIKit.label(idt, "", 11)
+	custom = Rules.ruleset.creator_tabs(self, tabs)   # another system's creator steps (Lancer: pilot, mech)
+	if not custom:
+		_build_5e(idt, tabs)
+	_build_look(tabs)
+
+
+## The 5e steps: class, level-1 pick, origin, point-buy abilities, extra skills.
+func _build_5e(idt: Control, tabs: TabContainer) -> void:
 	UIKit.label(idt, "Class")
 	_class_pick = OptionButton.new()
 	for c in GameState.classes_db:
@@ -488,6 +507,8 @@ func _build() -> void:
 		grid.add_child(b)
 		_skill_boxes[k] = b
 
+
+func _build_look(tabs: TabContainer) -> void:
 	var lk := ScrollContainer.new()
 	lk.name = "Look"
 	tabs.add_child(lk)

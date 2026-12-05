@@ -257,7 +257,7 @@ func _build_viewport() -> void:
 func _create_party() -> void:
 	if GameState.player_def.is_empty() and GameState.pending_load == "":
 		var pc_at := OS.get_cmdline_user_args().find("--player-class")   # test any class: -- --smoke --player-class monk
-		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else "fighter"
+		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else ""
 		GameState.set_player(GameState.default_player(pc))   # test runs / F6 on a room skip the creator
 	for u in party:
 		u.queue_free()

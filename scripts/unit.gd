@@ -50,6 +50,8 @@ var loadout: Array = []      # the player's pick of up to HOTBAR abilities for t
 const HOTBAR := 6
 var resists: Array = []      # elements that deal half damage
 var alive := true
+var rs: Dictionary = {}     # ruleset-owned state (Lancer: heat, structure, stress); saved in to_save as "rs"
+var rs_stats: Dictionary = {}   # ruleset-derived numbers (Lancer: armor, E-defense, heat cap); rebuilt by recalc, not saved
 
 var base: Dictionary = {}
 const EQUIP_SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
@@ -335,6 +337,7 @@ func recalc_stats() -> void:
 		var n := int(GameState.abilities_db.get(a, {}).get("uses", 0))
 		if n > 0 and not uses.has(a):
 			uses[a] = n
+	Rules.ruleset.recalc(self)
 	_refresh_look()
 
 
@@ -425,9 +428,12 @@ func can_use(ability_id: String) -> bool:
 		return false   # a monster's per-day spell, used up
 	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0 and free_slot(int(ab["slot"])) == 0:
 		return false
+	if not Rules.ruleset.can_use_ability(self, ability_id, ab):
+		return false
 	match str(ab.get("cost", "action")):
 		"bonus": return has_bonus
 		"free": return true
+		"full": return has_action and has_bonus   # Lancer full action: both quick actions
 	return has_action
 
 
@@ -436,6 +442,9 @@ func spend(ability_id: String) -> void:
 	match str(ab.get("cost", "action")):
 		"bonus": has_bonus = false
 		"free": pass
+		"full":
+			has_action = false
+			has_bonus = false
 		_: has_action = false
 	if int(ab.get("uses", 0)) > 0:
 		uses[ability_id] = max(int(uses.get(ability_id, 0)) - 1, 0)
@@ -464,6 +473,7 @@ func long_rest() -> void:
 	uses = {}
 	slots_used = slots_used.map(func(_n): return 0)
 	statuses = []
+	Rules.ruleset.rest(self)
 	recalc_stats()
 	if not alive:
 		revive(max_hp)
@@ -482,7 +492,7 @@ func status_value(key: String):
 # --- Progression -----------------------------------------------------------------------
 
 func can_level_up() -> bool:
-	return cls != "" and level < Rules.level_cap() and GameState.party_xp >= Rules.xp_for_level(level + 1)
+	return Rules.ruleset.can_level_up(self)
 
 
 ## What the next level gives: {"abilities", "passives", "choose", "asi", "hp_gain"}.
@@ -560,7 +570,7 @@ func hotbar() -> Array:
 
 func to_save() -> Dictionary:
 	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout,
-		"cantrips": cantrips, "prepared": prepared}
+		"cantrips": cantrips, "prepared": prepared, "rs": rs}
 
 
 func from_save(d: Dictionary) -> void:
@@ -576,6 +586,8 @@ func from_save(d: Dictionary) -> void:
 	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
 	cantrips = d.get("cantrips", []).duplicate()   # older saves: [] = auto_prepare() picks
 	prepared = d.get("prepared", []).duplicate()
+	rs = d.get("rs", {}).duplicate(true)   # older saves: {} (the ruleset fills its defaults in recalc)
+	recalc_stats()
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:
@@ -808,6 +820,7 @@ func take_damage(amount: int, element := "") -> int:
 		amount = amount / 2   # "physical" = weapon damage (Rage)
 	elif (element != "" and element in base.get("vulnerable", [])) or (phys and "physical" in base.get("vulnerable", [])):
 		amount = amount * 2
+	amount = Rules.ruleset.damage_taken(self, amount, element)
 	if temp_hp > 0 and amount > 0:
 		var soak: int = min(temp_hp, amount)
 		temp_hp -= soak
@@ -819,6 +832,9 @@ func take_damage(amount: int, element := "") -> int:
 			if GameState.statuses_db.get(st["id"], {}).get("break_on_damage", false):
 				remove_status(st["id"])
 	update_label()
+	if hp <= 0 and Rules.ruleset.on_zero_hp(self):
+		update_label()
+		return amount
 	if hp <= 0:
 		alive = false
 		stop()
@@ -854,7 +870,7 @@ func revive(new_hp: int) -> void:
 
 ## Text the HUD draws above this unit (at full resolution, not in the 320x240 view).
 func label_text() -> String:
-	return "%s %d/%d" % [display_name, hp, max_hp] if alive else "%s DOWN" % display_name
+	return Rules.ruleset.unit_label(self)
 
 
 func update_label() -> void:

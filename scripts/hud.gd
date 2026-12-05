@@ -105,6 +105,9 @@ func refresh(main) -> void:
 			u.movement_left, "ready" if u.has_action else "used", "ready" if u.has_bonus else "used"]
 		if not u.slots_max.is_empty():
 			_status.text += "\nSlots: " + u.slots_text()
+		var rl := Rules.ruleset.hud_line(u)
+		if rl != "":
+			_status.text += "\n" + rl
 		var lines: Array = []
 		for o in c.order:
 			if o.alive:
