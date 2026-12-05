@@ -130,6 +130,8 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | `damage_expr(user, ab, expr)` | Rewrite damage dice (PbtA `CLASS` = playbook die) | unchanged |
 | `final_damage(user, ab, target, dmg, expr, roll)` | **The** damage hook: bonuses, partial-hit scaling, armor soak | unchanged |
 | `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
+| `group_success(results)` | Dialogue group check (`"who": "all"`): every living member's `check()` result in, overall success out. FitD: the best roll carries the group | everyone must pass |
+| `after_check(u, what, r)` | After a dialogue check resolved for the rolling unit (stress, XP marks...) | no-op |
 | `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. Shoes uses it to learn skills | `check(u, c.skill, dc, adv)` |
 | `item_use(spec, target)`, `dialogue_event(ev, party)` | `{"type": "ruleset", ...}` items / dialogue events | none |
 | `creator_scores`, `creator_tabs`, `creator_picks_title`, `creator_picks`, `creator_finish`, `starting_hp`, `class_summary` | **The** creator hook set for the shared `character_creator.gd` (point buy or array; tabs Identity/Origin/Abilities/Skills/Picks/Look). A ruleset may instead return its own scene from `ui_path("creator")` (BRP) | 5e point buy |
@@ -145,7 +147,7 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | fitd, ironsworn | `dialogue_events()` | `{"type": "ruleset", ...}` + `dialogue_event(ev, party)` |
 | fitd, ironsworn | `check_choice_label`, `check_tag`, `check_spin_text`, `check_result_text`, `check_member_text` | `dc_text`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` |
 | fitd | `check_branch(r)` | `check()` result `"branch"` + `has_partial_results()` |
-| fitd | `group_success`, `after_check` | not consolidated yet (keep as additive methods) |
+| fitd | `group_success`, `after_check` | now on `Ruleset` (see the table above); defaults keep 5e |
 | fitd, ironsworn, majestic, lancer | `creator_build`, `creator_def`, `creator_summary`, `creator_begin`, `creator_spec`, `creator_defaults`, `creator_valid`, `creator_tabs(creator, tabs)` | `creator_*` set above, or an own scene via `ui_path("creator")` |
 | ironsworn | `validate_files`, `overlays` | `validate(p)`, `GameData.content` packs |
 | ironsworn | `activate(rules)` | `attach(rules)` |
@@ -174,6 +176,19 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
 - Tests: `-- --adventure pbta_hunters --hunt-test` ("[hunt] RESULT"); `-- --adventure pbta_hearth --pbta-pack-smoke` ("[pbta-pack] DONE 5/5").
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
+
+## Forged in the Dark (data/rulesets/fitd)
+Blades in the Dark SRD (CC-BY 3.0, `data/rulesets/fitd/LICENSE.md`). `RulesetFitdCore` (scripts/rulesets/fitd_core) is the
+generic engine; `RulesetFitd` (scripts/rulesets/fitd) is the vampire hack (a name; content is data). A later crime/heist pack
+extends the core with its own `data/rulesets/<id>/` (rules.json, playbooks.json, crews.json, clocks.json + units/abilities/items/statuses).
+Full mapping: `docs/ruleset_fitd.md`.
+- Shared hooks it added: `group_success`, `after_check` (above). Everything else uses the consolidated interface:
+  `attack_roll` is the action roll (position, assist, push), `final_damage` the clock ticks (or a threat's harm on a PC),
+  the `attack_resolved` hook (`roll`) the consequence; `check()` returns `tier` and `"branch": "partial" | "critical"`
+  (`has_partial_results()` is true); `dialogue_event` handles `{"type": "ruleset", "do": ...}`; `recalc` sets harm boxes as health.
+- Classes are playbooks (`class_table()`); a unit's `"class"` is its playbook id, which is also the id of its sample character.
+- The creator is its own scene (`ui_path("creator")`, `scenes/fitd_creator.tscn`).
+- Test: `-- --adventure fitd_vampires --fitd-test` ("[fitd] RESULT ... done=true").
 
 ## Ironsworn (data/rulesets/ironsworn)
 Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the consolidated interface, no new hooks.
