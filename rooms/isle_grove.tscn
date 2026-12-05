@@ -15,7 +15,7 @@ vertices = PackedVector3Array(-1.9875422, 0.5, -5.283101, -2.2375422, 0.5, -6.53
 polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 6), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(10, 7, 11), PackedInt32Array(11, 7, 12), PackedInt32Array(14, 13, 15), PackedInt32Array(15, 13, 16), PackedInt32Array(16, 17, 7), PackedInt32Array(7, 17, 12), PackedInt32Array(21, 20, 18), PackedInt32Array(18, 20, 19), PackedInt32Array(18, 19, 0), PackedInt32Array(22, 8, 23), PackedInt32Array(23, 8, 9), PackedInt32Array(24, 9, 25), PackedInt32Array(25, 9, 10), PackedInt32Array(0, 19, 2), PackedInt32Array(2, 19, 11), PackedInt32Array(2, 11, 26), PackedInt32Array(26, 11, 12), PackedInt32Array(6, 2, 5), PackedInt32Array(5, 2, 26), PackedInt32Array(27, 17, 13), PackedInt32Array(13, 17, 16), PackedInt32Array(20, 21, 28), PackedInt32Array(28, 21, 29), PackedInt32Array(29, 21, 30), PackedInt32Array(7, 8, 31), PackedInt32Array(29, 10, 28), PackedInt32Array(28, 10, 11), PackedInt32Array(33, 32, 12), PackedInt32Array(12, 32, 26)]
 geometry_parsed_geometry_type = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxq38"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k7htg"]
 render_priority = 0
 shader = ExtResource("2_3hruw")
 shader_parameter/albedo_tex = ExtResource("3_6fjeo")
@@ -24,7 +24,7 @@ shader_parameter/snap_resolution = null
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[node name="isle_grove" type="Node3D" unique_id=1753472732]
+[node name="isle_grove" type="Node3D" unique_id=404689623]
 script = ExtResource("1_ewahf")
 music = "explore"
 ambient_color = Color(0.5647059, 0.7529412, 0.627451, 1)
@@ -33,303 +33,305 @@ sun_energy = 0.5
 sun_color = Color(0.8156863, 1, 0.8156863, 1)
 background = Color(0.09411765, 0.1882353, 0.1254902, 1)
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=746117790]
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=317975992]
 navigation_mesh = SubResource("NavigationMesh_quaxw")
 
-[node name="Moss" type="CSGBox3D" parent="Geometry" unique_id=2011957595]
+[node name="Moss" type="CSGBox3D" parent="Geometry" unique_id=215310596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(14, 0.5, 14)
-material = SubResource("ShaderMaterial_qxq38")
+material = SubResource("ShaderMaterial_k7htg")
 script = ExtResource("4_hisya")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("3_6fjeo")
 
-[node name="Tree1" type="Node3D" parent="Geometry" unique_id=115169266]
+[node name="Tree1" type="Node3D" parent="Geometry" unique_id=663134279]
 transform = Transform3D(-0.7355575, 0, -0.67746234, 0, 1, 0, 0.67746234, 0, -0.7355575, -6.2528887, 0, -6.159247)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_detailed"
 
-[node name="Tree2" type="Node3D" parent="Geometry" unique_id=879470652]
+[node name="Tree2" type="Node3D" parent="Geometry" unique_id=1940262643]
 transform = Transform3D(-0.9922054, 0, 0.12461314, 0, 1, 0, -0.12461314, 0, -0.9922054, -6.7224474, 0, 6.440261)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_palmDetailedTall"
 
-[node name="Tree3" type="Node3D" parent="Geometry" unique_id=51824804]
+[node name="Tree3" type="Node3D" parent="Geometry" unique_id=243484618]
 transform = Transform3D(0.8595876, 0, 0.5109884, 0, 1, 0, -0.5109884, 0, 0.8595876, -5.226265, 0, -6.770444)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree4" type="Node3D" parent="Geometry" unique_id=2025052709]
+[node name="Tree4" type="Node3D" parent="Geometry" unique_id=1569393195]
 transform = Transform3D(0.041574426, 0, -0.99913543, 0, 1, 0, 0.99913543, 0, 0.041574426, -4.974876, 0, 6.1796913)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default_dark"
 
-[node name="Tree5" type="Node3D" parent="Geometry" unique_id=702835743]
+[node name="Tree5" type="Node3D" parent="Geometry" unique_id=1051055003]
 transform = Transform3D(0.88712686, 0, -0.46152568, 0, 1, 0, 0.46152568, 0, 0.88712686, -3.6967518, 0, -6.1004577)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default"
 
-[node name="Tree6" type="Node3D" parent="Geometry" unique_id=1902969621]
+[node name="Tree6" type="Node3D" parent="Geometry" unique_id=81137429]
 transform = Transform3D(-0.9468257, 0, 0.32174692, 0, 1, 0, -0.32174692, 0, -0.9468257, -4.2008295, 0, 6.5256405)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_oak"
 
-[node name="Tree7" type="Node3D" parent="Geometry" unique_id=1068676047]
+[node name="Tree7" type="Node3D" parent="Geometry" unique_id=1953591761]
 transform = Transform3D(0.5309846, 0, 0.8473815, 0, 1, 0, -0.8473815, 0, 0.5309846, -2.8545291, 0, -6.829216)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_palmDetailedTall"
 
-[node name="Tree8" type="Node3D" parent="Geometry" unique_id=705165276]
+[node name="Tree8" type="Node3D" parent="Geometry" unique_id=1604384556]
 transform = Transform3D(-0.35080028, 0, 0.9364503, 0, 1, 0, -0.9364503, 0, -0.35080028, -2.4969192, 0, 6.487821)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_palmDetailedTall"
 
-[node name="Tree9" type="Node3D" parent="Geometry" unique_id=760103216]
+[node name="Tree9" type="Node3D" parent="Geometry" unique_id=1067833374]
 transform = Transform3D(0.56229854, 0, -0.82693434, 0, 1, 0, 0.82693434, 0, 0.56229854, -1.3629358, 0, -6.1554413)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree10" type="Node3D" parent="Geometry" unique_id=844078884]
+[node name="Tree10" type="Node3D" parent="Geometry" unique_id=1172040257]
 transform = Transform3D(0.27868122, 0, -0.96038365, 0, 1, 0, 0.96038365, 0, 0.27868122, -1.3999546, 0, 6.435947)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree11" type="Node3D" parent="Geometry" unique_id=464125899]
+[node name="Tree11" type="Node3D" parent="Geometry" unique_id=597235158]
 transform = Transform3D(0.78553146, 0, -0.61882174, 0, 1, 0, 0.61882174, 0, 0.78553146, -0.2912911, 0, -6.7218633)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_detailed"
 
-[node name="Tree12" type="Node3D" parent="Geometry" unique_id=1147078603]
+[node name="Tree12" type="Node3D" parent="Geometry" unique_id=980477126]
 transform = Transform3D(-0.7740929, 0, 0.633072, 0, 1, 0, -0.633072, 0, -0.7740929, -0.19141708, 0, 6.807168)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree13" type="Node3D" parent="Geometry" unique_id=572612704]
+[node name="Tree13" type="Node3D" parent="Geometry" unique_id=1449144526]
 transform = Transform3D(-0.8984132, 0, -0.4391511, 0, 1, 0, 0.4391511, 0, -0.8984132, 1.0149394, 0, -6.4993615)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree14" type="Node3D" parent="Geometry" unique_id=909857725]
+[node name="Tree14" type="Node3D" parent="Geometry" unique_id=372976440]
 transform = Transform3D(-0.6840661, 0, -0.72942, 0, 1, 0, 0.72942, 0, -0.6840661, 1.3926072, 0, 6.5268664)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree15" type="Node3D" parent="Geometry" unique_id=2093676552]
+[node name="Tree15" type="Node3D" parent="Geometry" unique_id=945933733]
 transform = Transform3D(-0.9967779, 0, -0.08021106, 0, 1, 0, 0.08021106, 0, -0.9967779, 2.3200028, 0, -6.370642)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_oak_dark"
 
-[node name="Tree16" type="Node3D" parent="Geometry" unique_id=843407722]
+[node name="Tree16" type="Node3D" parent="Geometry" unique_id=839574903]
 transform = Transform3D(-0.6030829, 0, -0.79767853, 0, 1, 0, 0.79767853, 0, -0.6030829, 2.6349947, 0, 6.791282)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree17" type="Node3D" parent="Geometry" unique_id=294706377]
+[node name="Tree17" type="Node3D" parent="Geometry" unique_id=645605731]
 transform = Transform3D(-0.37570202, 0, 0.9267405, 0, 1, 0, -0.9267405, 0, -0.37570202, 3.9134579, 0, -6.7280707)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree18" type="Node3D" parent="Geometry" unique_id=1394340634]
+[node name="Tree18" type="Node3D" parent="Geometry" unique_id=700883402]
 transform = Transform3D(0.9969161, 0, 0.07847472, 0, 1, 0, -0.07847472, 0, 0.9969161, 4.05934, 0, 6.8460627)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree19" type="Node3D" parent="Geometry" unique_id=967219832]
+[node name="Tree19" type="Node3D" parent="Geometry" unique_id=49946907]
 transform = Transform3D(-0.5597641, 0, 0.828652, 0, 1, 0, -0.828652, 0, -0.5597641, 4.897632, 0, -6.324881)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default"
 
-[node name="Tree20" type="Node3D" parent="Geometry" unique_id=1927013826]
+[node name="Tree20" type="Node3D" parent="Geometry" unique_id=1719216204]
 transform = Transform3D(0.44962445, 0, -0.8932177, 0, 1, 0, 0.8932177, 0, 0.44962445, 5.213131, 0, 6.6620474)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_oak"
 
-[node name="Tree21" type="Node3D" parent="Geometry" unique_id=1856602728]
+[node name="Tree21" type="Node3D" parent="Geometry" unique_id=1958150074]
 transform = Transform3D(0.4280915, 0, 0.9037354, 0, 1, 0, -0.9037354, 0, 0.4280915, 6.813092, 0, -6.141924)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree22" type="Node3D" parent="Geometry" unique_id=714232281]
+[node name="Tree22" type="Node3D" parent="Geometry" unique_id=1095017003]
 transform = Transform3D(0.8040619, 0, -0.59454566, 0, 1, 0, 0.59454566, 0, 0.8040619, 6.807075, 0, 6.1602015)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_tall"
 
-[node name="Tree23" type="Node3D" parent="Geometry" unique_id=1735623451]
+[node name="Tree23" type="Node3D" parent="Geometry" unique_id=1364123545]
 transform = Transform3D(0.95361567, 0, -0.30102685, 0, 1, 0, 0.30102685, 0, 0.95361567, -6.522041, 0, -5.4291196)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_palmDetailedTall"
 
-[node name="Tree24" type="Node3D" parent="Geometry" unique_id=1294786053]
+[node name="Tree24" type="Node3D" parent="Geometry" unique_id=461999036]
 transform = Transform3D(-0.5935952, 0, 0.80476373, 0, 1, 0, -0.80476373, 0, -0.5935952, 6.783538, 0, -4.841459)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default"
 
-[node name="Tree25" type="Node3D" parent="Geometry" unique_id=850086758]
+[node name="Tree25" type="Node3D" parent="Geometry" unique_id=1526916867]
 transform = Transform3D(-0.9804408, 0, -0.19681427, 0, 1, 0, 0.19681427, 0, -0.9804408, -6.3834114, 0, -4.2173247)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default"
 
-[node name="Tree26" type="Node3D" parent="Geometry" unique_id=907004530]
+[node name="Tree26" type="Node3D" parent="Geometry" unique_id=2095987633]
 transform = Transform3D(-0.9915879, 0, -0.12943505, 0, 1, 0, 0.12943505, 0, -0.9915879, 6.249849, 0, -3.7234406)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_oak"
 
-[node name="Tree27" type="Node3D" parent="Geometry" unique_id=1955034781]
+[node name="Tree27" type="Node3D" parent="Geometry" unique_id=1217790222]
 transform = Transform3D(0.36198324, 0, 0.9321846, 0, 1, 0, -0.9321846, 0, 0.36198324, -6.2549353, 0, -2.3826654)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default_dark"
 
-[node name="Tree28" type="Node3D" parent="Geometry" unique_id=735581951]
+[node name="Tree28" type="Node3D" parent="Geometry" unique_id=1829885358]
 transform = Transform3D(-0.99653924, 0, -0.08312407, 0, 1, 0, 0.08312407, 0, -0.99653924, 6.5046124, 0, -2.6263573)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_oak"
 
-[node name="Tree29" type="Node3D" parent="Geometry" unique_id=1894846528]
+[node name="Tree29" type="Node3D" parent="Geometry" unique_id=821173635]
 transform = Transform3D(0.018826814, 0, -0.99982274, 0, 1, 0, 0.99982274, 0, 0.018826814, -6.848834, 0, 2.7410028)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_detailed"
 
-[node name="Tree30" type="Node3D" parent="Geometry" unique_id=482477206]
+[node name="Tree30" type="Node3D" parent="Geometry" unique_id=1327722995]
 transform = Transform3D(-0.9990433, 0, 0.043732192, 0, 1, 0, -0.043732192, 0, -0.9990433, 6.440358, 0, 2.7953832)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree31" type="Node3D" parent="Geometry" unique_id=209168407]
+[node name="Tree31" type="Node3D" parent="Geometry" unique_id=1861112079]
 transform = Transform3D(-0.28058752, 0, -0.95982844, 0, 1, 0, 0.95982844, 0, -0.28058752, -6.6067505, 0, 3.65369)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_detailed"
 
-[node name="Tree32" type="Node3D" parent="Geometry" unique_id=1675854249]
+[node name="Tree32" type="Node3D" parent="Geometry" unique_id=762328874]
 transform = Transform3D(-0.2079371, 0, -0.9781422, 0, 1, 0, 0.9781422, 0, -0.2079371, 6.572213, 0, 4.0192804)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default_dark"
 
-[node name="Tree33" type="Node3D" parent="Geometry" unique_id=1464441816]
+[node name="Tree33" type="Node3D" parent="Geometry" unique_id=994428491]
 transform = Transform3D(0.8431577, 0, -0.53766626, 0, 1, 0, 0.53766626, 0, 0.8431577, -6.3849382, 0, 5.1738544)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree34" type="Node3D" parent="Geometry" unique_id=854312597]
+[node name="Tree34" type="Node3D" parent="Geometry" unique_id=789117483]
 transform = Transform3D(-0.07757199, 0, 0.99698675, 0, 1, 0, -0.99698675, 0, -0.07757199, 6.618311, 0, 5.0477753)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Tree35" type="Node3D" parent="Geometry" unique_id=1257846027]
+[node name="Tree35" type="Node3D" parent="Geometry" unique_id=379188313]
 transform = Transform3D(-0.9807101, 0, -0.19546789, 0, 1, 0, 0.19546789, 0, -0.9807101, -6.710029, 0, 6.1891665)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_default"
 
-[node name="Tree36" type="Node3D" parent="Geometry" unique_id=574699771]
+[node name="Tree36" type="Node3D" parent="Geometry" unique_id=1310978678]
 transform = Transform3D(0.7800514, 0, 0.62571543, 0, 1, 0, -0.62571543, 0, 0.7800514, 6.273777, 0, 6.7216144)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_palmDetailedTall"
 
-[node name="Flower1" type="Node3D" parent="Geometry" unique_id=800506357]
+[node name="Flower1" type="Node3D" parent="Geometry" unique_id=80291320]
 transform = Transform3D(0.90754426, 0, 0.4199565, 0, 1, 0, -0.4199565, 0, 0.90754426, -3.816298, 0, 1.5903239)
 script = ExtResource("5_ex1tn")
 prop = "nature_flower_purpleA"
 
-[node name="Flower2" type="Node3D" parent="Geometry" unique_id=68886414]
+[node name="Flower2" type="Node3D" parent="Geometry" unique_id=1675592806]
 transform = Transform3D(0.92346627, 0, -0.3836797, 0, 1, 0, 0.3836797, 0, 0.92346627, -3.9126706, 0, -1.267309)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower3" type="Node3D" parent="Geometry" unique_id=1911058453]
+[node name="Flower3" type="Node3D" parent="Geometry" unique_id=1917546235]
 transform = Transform3D(-0.9431561, 0, -0.33234996, 0, 1, 0, 0.33234996, 0, -0.9431561, -3.9868715, 0, -3.211439)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower4" type="Node3D" parent="Geometry" unique_id=279117997]
+[node name="Flower4" type="Node3D" parent="Geometry" unique_id=1502709830]
 transform = Transform3D(-0.048390545, 0, -0.9988285, 0, 1, 0, 0.9988285, 0, -0.048390545, -2.254983, 0, -2.426798)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower5" type="Node3D" parent="Geometry" unique_id=1843743382]
+[node name="Flower5" type="Node3D" parent="Geometry" unique_id=100166978]
 transform = Transform3D(0.910585, 0, -0.41332188, 0, 1, 0, 0.41332188, 0, 0.910585, 1.499897, 0, -2.3882785)
 script = ExtResource("5_ex1tn")
 prop = "nature_mushroom_tanGroup"
 
-[node name="Flower6" type="Node3D" parent="Geometry" unique_id=1298934652]
+[node name="Flower6" type="Node3D" parent="Geometry" unique_id=324343083]
 transform = Transform3D(-0.527655, 0, -0.84945875, 0, 1, 0, 0.84945875, 0, -0.527655, -1.0669117, 0, -2.066485)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower7" type="Node3D" parent="Geometry" unique_id=1028019933]
+[node name="Flower7" type="Node3D" parent="Geometry" unique_id=214558909]
 transform = Transform3D(-0.84629667, 0, -0.53271186, 0, 1, 0, 0.53271186, 0, -0.84629667, -2.7460623, 0, 0.28038263)
 script = ExtResource("5_ex1tn")
 prop = "nature_mushroom_tanGroup"
 
-[node name="Flower8" type="Node3D" parent="Geometry" unique_id=282560962]
+[node name="Flower8" type="Node3D" parent="Geometry" unique_id=460930244]
 transform = Transform3D(-0.7462686, 0, 0.66564494, 0, 1, 0, -0.66564494, 0, -0.7462686, -2.6007333, 0, 3.3935146)
 script = ExtResource("5_ex1tn")
 prop = "nature_flower_purpleA"
 
-[node name="Flower9" type="Node3D" parent="Geometry" unique_id=158486480]
+[node name="Flower9" type="Node3D" parent="Geometry" unique_id=1238218327]
 transform = Transform3D(0.8663948, 0, 0.49935958, 0, 1, 0, -0.49935958, 0, 0.8663948, -2.817991, 0, 3.5178595)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower10" type="Node3D" parent="Geometry" unique_id=1450062458]
+[node name="Flower10" type="Node3D" parent="Geometry" unique_id=24527173]
 transform = Transform3D(-0.2501072, 0, 0.96821815, 0, 1, 0, -0.96821815, 0, -0.2501072, 1.8024735, 0, -1.3836601)
 script = ExtResource("5_ex1tn")
 prop = "nature_flower_purpleA"
 
-[node name="Flower11" type="Node3D" parent="Geometry" unique_id=887535478]
+[node name="Flower11" type="Node3D" parent="Geometry" unique_id=455918363]
 transform = Transform3D(-0.99997157, 0, 0.0075419745, 0, 1, 0, -0.0075419745, 0, -0.99997157, 2.314043, 0, -4.251528)
 script = ExtResource("5_ex1tn")
 prop = "nature_plant_bushSmall"
 
-[node name="Flower12" type="Node3D" parent="Geometry" unique_id=733062876]
+[node name="Flower12" type="Node3D" parent="Geometry" unique_id=254965751]
 transform = Transform3D(0.5229667, 0, 0.8523531, 0, 1, 0, -0.8523531, 0, 0.5229667, 2.301241, 0, 2.3683624)
 script = ExtResource("5_ex1tn")
 prop = "nature_flower_purpleA"
 
-[node name="Flower13" type="Node3D" parent="Geometry" unique_id=2128043936]
+[node name="Flower13" type="Node3D" parent="Geometry" unique_id=175889806]
 transform = Transform3D(-0.87148607, 0, -0.49042025, 0, 1, 0, 0.49042025, 0, -0.87148607, -0.26899624, 0, -4.1038737)
 script = ExtResource("5_ex1tn")
 prop = "nature_flower_purpleA"
 
-[node name="Flower14" type="Node3D" parent="Geometry" unique_id=1383107022]
+[node name="Flower14" type="Node3D" parent="Geometry" unique_id=194059090]
 transform = Transform3D(-0.4365891, 0, 0.899661, 0, 1, 0, -0.899661, 0, -0.4365891, -3.1666403, 0, 2.978836)
 script = ExtResource("5_ex1tn")
 prop = "nature_mushroom_tanGroup"
 
-[node name="HeartTree" type="Node3D" parent="Geometry" unique_id=1832522036]
+[node name="HeartTree" type="Node3D" parent="Geometry" unique_id=1035792410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
 script = ExtResource("5_ex1tn")
 prop = "nature_tree_fat"
 
-[node name="Start" type="Marker3D" parent="." unique_id=1138339177]
+[node name="Start" type="Marker3D" parent="." unique_id=1387512111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0)
 script = ExtResource("6_424my")
 
-[node name="FromCamp" type="Marker3D" parent="." unique_id=510355073]
+[node name="FromCamp" type="Marker3D" parent="." unique_id=194343688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0)
 script = ExtResource("6_424my")
 spawn_name = "from_camp"
 
-[node name="FromJungle" type="Marker3D" parent="." unique_id=1893271094]
+[node name="FromJungle" type="Marker3D" parent="." unique_id=431617829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 0)
 script = ExtResource("6_424my")
 spawn_name = "from_jungle"
 
-[node name="ToCamp" type="Marker3D" parent="." unique_id=2033953699]
+[node name="ToCamp" type="Marker3D" parent="." unique_id=1384985752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 0)
 script = ExtResource("7_n5q21")
 to_room = "isle_camp"
 to_spawn = "from_grove"
+label = "Lizardfolk camp"
 radius = 1.2
 
-[node name="ToJungle" type="Marker3D" parent="." unique_id=1247124856]
+[node name="ToJungle" type="Marker3D" parent="." unique_id=1051156511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, 0)
 script = ExtResource("7_n5q21")
 to_room = "isle_jungle"
 to_spawn = "from_grove"
+label = "Jungle path"
 radius = 1.2
 
-[node name="Dryad" type="Marker3D" parent="." unique_id=65788408]
+[node name="Dryad" type="Marker3D" parent="." unique_id=30135729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
 script = ExtResource("8_bt0vg")
 unit_id = "dryad"
@@ -339,7 +341,7 @@ group = "dryad"
 hostile_flag = "dryad_hostile"
 dialogue = "isle_dryad"
 
-[node name="StolenTools" type="Marker3D" parent="." unique_id=1863447526]
+[node name="StolenTools" type="Marker3D" parent="." unique_id=1423895764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -3.2)
 script = ExtResource("9_tg82h")
 kind = "chest"

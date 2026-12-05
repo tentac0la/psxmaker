@@ -26,7 +26,9 @@ func run(m) -> void:
 		main.party.map(func(u): return u.level), GameState.flags.get("quest_isle")])
 	await use_talk("Sign", [])
 	await go("isle_jungle", "from_beach")
+	await talk_through(["Pick a way"] if branch == "peace" else ["Attack the waking trees"])
 	await fight("jungle trees")
+	say("jungle: calm=%s hostile=%s" % [GameState.get_flag("jungle_trees_calm"), GameState.get_flag("jungle_trees_hostile")])
 	await go("isle_camp", "from_jungle")
 	for i in 6:
 		if GameState.get_flag("clan_trusts"):
@@ -59,7 +61,7 @@ func run(m) -> void:
 	await rest()
 	await go("isle_mountain", "from_camp")
 	await walk_to(Vector3(0, 0, 6.5))   # the giant scene
-	await talk_through(["Sneak past"])
+	await talk_through(["Call out"] if branch == "peace" else ["Sneak past"])
 	await fight("stone giant")
 	if GameState.current_room == "isle_mountain":
 		await go("isle_summit", "from_mountain")

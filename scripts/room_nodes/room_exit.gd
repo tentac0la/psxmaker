@@ -12,6 +12,11 @@ extends RoomMarker
 	set(v):
 		to_spawn = v
 		refresh_preview()
+## Shown over the exit in game, e.g. "East: overgrown path" (blank = just the glowing circle).
+@export var label := "":
+	set(v):
+		label = v
+		refresh_preview()
 @export_range(0.5, 3.0, 0.1) var radius := 0.8:
 	set(v):
 		radius = v
@@ -24,7 +29,7 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func to_def(_room_id: String) -> Dictionary:
-	return {"pos": global_position, "radius": radius, "to_room": to_room, "to_spawn": to_spawn}
+	return {"pos": global_position, "radius": radius, "to_room": to_room, "to_spawn": to_spawn, "label": label}
 
 
 func _build_preview(root: Node3D) -> void:

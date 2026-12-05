@@ -123,7 +123,35 @@ func refresh(main) -> void:
 
 
 ## Name/HP tags projected from 3D, drawn at UI resolution so they stay readable.
+var _exit_labels: Array = []
+
+
+## Signposts: exits with a "label" get readable text over their circle (drawn at screen resolution).
+func _draw_exit_labels(main) -> void:
+	var exits: Array = main.room.exits.filter(func(e): return str(e.get("label", "")) != "") if main.room else []
+	var cam: Camera3D = main.camera_rig.camera
+	var scale := Vector2(get_viewport().get_visible_rect().size) / Vector2(main.subviewport.size)
+	while _exit_labels.size() < exits.size():
+		var l := _label(_name_root, Vector2.ZERO, 12)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.custom_minimum_size = Vector2(160, 0)
+		l.add_theme_color_override("font_color", Color("#9fe8ff"))
+		l.add_theme_constant_override("outline_size", 4)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		_exit_labels.append(l)
+	for i in _exit_labels.size():
+		var l: Label = _exit_labels[i]
+		if i >= exits.size() or main.in_combat():
+			l.visible = false
+			continue
+		var p: Vector3 = exits[i]["pos"] + Vector3(0, 0.9, 0)
+		l.visible = not cam.is_position_behind(p)
+		l.text = "→ " + str(exits[i]["label"])
+		l.position = cam.unproject_position(p) * scale - Vector2(80, 10)
+
+
 func _draw_unit_labels(main) -> void:
+	_draw_exit_labels(main)
 	var units: Array = main.all_units()
 	var cam: Camera3D = main.camera_rig.camera
 	var scale := Vector2(get_viewport().get_visible_rect().size) / Vector2(main.subviewport.size)
@@ -138,6 +166,9 @@ func _draw_unit_labels(main) -> void:
 			l.visible = false
 			continue
 		var u: Unit = units[i]
+		if u.base.has("model") and u.faction == "neutral":   # still pretending to be scenery (awakened trees)
+			l.visible = false
+			continue
 		l.visible = true
 		l.text = u.label_text()
 		var col := Color("#9fd0ff")

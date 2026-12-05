@@ -1,5 +1,5 @@
 {
-	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Lets you pass if the dryad speaks for you, or if you've killed no trees and not the dryad; otherwise fights (with two animated trees).",
+	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Lets you pass if the dryad speaks for you (ally or truce), or if you've killed no trees and not the dryad; otherwise fights (with two animated trees).",
 	"start": "wake",
 	"nodes": {
 		"wake": {
@@ -9,7 +9,7 @@
 			"next": "judge"
 		},
 		"judge": {
-			"if": "dryad_ally",
+			"if": "dryad_ally or dryad_truce",
 			"else": "judge2",
 			"speaker": "Dryad",
 			"text": "[PLACEHOLDER] The dryad appears and speaks for you.",

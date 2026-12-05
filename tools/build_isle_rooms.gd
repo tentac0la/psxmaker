@@ -33,10 +33,15 @@ func _ground(n: String, center: Vector3, size: Vector3, tex: String) -> void:
 		(geo.get_node(n) as PSXBlock).texture = t
 
 
+const SIGNS := {"isle_beach": "Beach", "isle_jungle": "Jungle path", "isle_camp": "Lizardfolk camp",
+	"isle_grove": "Overgrown grove", "isle_mountain": "Mountain path", "isle_summit": "Summit"}
+
+
 func _exit(n: String, to_room: String, to_spawn: String, pos: Vector3) -> void:
 	var ex := RoomExit.new()
 	ex.to_room = to_room
 	ex.to_spawn = to_spawn
+	ex.label = str(SIGNS.get(to_room, ""))
 	ex.radius = 1.2
 	_marker(n, ex, pos)
 
@@ -160,9 +165,17 @@ func _isle_jungle() -> void:
 	_exit("ToBeach", "isle_beach", "from_jungle", Vector3(0, 0, 9.3))
 	_exit("ToCamp", "isle_camp", "from_jungle", Vector3(0, 0, -9.3))
 	_exit("ToGrove", "isle_grove", "from_jungle", Vector3(9.3, 0, 0))
+	_prop("SignGrove", "nature_sign", Vector3(8.0, 0, -1.4), -90)
+	_prop("SignCamp", "nature_sign", Vector3(1.4, 0, -8.0), 0)
 	for p in [Vector3(4.5, 0, 5.2), Vector3(-6.5, 0, 0.8), Vector3(-2.5, 0, -5.4)]:
-		var t := _unit("AwakenedTree%d" % (int(p.x) + 10), "awakened_tree", p, "enemy", "aggressive")
+		var t := _unit("AwakenedTree%d" % (int(p.x) + 10), "awakened_tree", p, "neutral", "aggressive")
 		t.group = "jungle_trees"
+		t.hostile_flag = "jungle_trees_hostile"   # wake on a failed check (isle_jungle_trees dialogue)
+	for e in [["FromBeachScene", Vector3(0, 0, 6.2)], ["FromCampScene", Vector3(0, 0, -6.2)], ["FromGroveScene", Vector3(6.2, 0, 0)]]:
+		var cut := CutsceneTrigger.new()
+		cut.cutscene = "isle_jungle_trees"
+		cut.radius = 2.0
+		_marker(e[0], cut, e[1])
 
 
 ## The clearing: the lizardfolk clan's tents, the healing pool under the waterfall, the mountain path.
@@ -191,6 +204,8 @@ func _isle_camp() -> void:
 	_spawn("FromMountain", "from_mountain", Vector3(8.6, 0, -6.6))
 	_exit("ToJungle", "isle_jungle", "from_camp", Vector3(0, 0, 9.2))
 	_exit("ToGrove", "isle_grove", "from_camp", Vector3(-9.8, 0, 0))
+	_prop("SignGrove", "nature_sign", Vector3(-8.6, 0, 1.4), 90)
+	_prop("SignMountain", "nature_sign", Vector3(7.6, 0, -7.0), 0)
 	_exit("ToMountain", "isle_mountain", "from_camp", Vector3(9.0, 0, -8.4))
 	_talk("Pool", "pool", "isle_pool", "", Vector3(6.5, 0, -6.2))
 	var chief := _unit("Chief", "lizardfolk_chief", Vector3(0.5, 0, -1.2), "neutral", "aggressive")

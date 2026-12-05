@@ -27,6 +27,7 @@ extends CanvasLayer
 ## Conditions ("if") use the full condition language: "a and not b", "gold >= 50".
 ## Skill checks on a choice:
 ##   {"text": "Talk them down.", "check": {"skill": "persuasion", "dc": 14, "who": "best"},
+##   advantage: "advantage_if": "party_class_druid or party_class_ranger" (any condition) rolls with advantage.
 ##   group: "who": "all" - every party member rolls and all must succeed (sneaking past together).
 ##   contested: "check": {"skill": "persuasion", "vs": {"unit": "lizardfolk_chief", "stat": "cha"}}: the DC is their roll
 ##   (d20 + that stat's modifier, rolled when you pick it).
@@ -132,7 +133,8 @@ func _show(node_id: String) -> void:
 			if c.has("vs"):
 				label = "[%s vs %s] %s" % [Rules.pretty(str(c.get("skill", "str"))), _vs_name(c), label]
 			else:
-				label = "[%s DC %d] %s" % [Rules.pretty(str(c.get("skill", "str"))), int(c.get("dc", 10)), label]
+				label = "[%s DC %d%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), int(c.get("dc", 10)),
+					", advantage" if c.has("advantage_if") and GameState.check(str(c["advantage_if"])) else "", label]
 			if roller:
 				label += "   (%s %+d)" % [roller.display_name, roller.check_bonus(str(c.get("skill", "str")))]
 		_add_button(label, _on_choice.bind(choice))
@@ -189,7 +191,8 @@ func _roll_check(choice: Dictionary) -> void:
 		dc = Dice.d20() + _vs_mod(c)
 	for b in _choices.get_children():
 		b.queue_free()
-	var r: Dictionary = Rules.check(u, skill, dc) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false}
+	var adv: bool = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
+	var r: Dictionary = Rules.check(u, skill, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false}
 	last_check = r
 	_speaker.text = "%s - %s check" % [u.display_name if u else "?", Rules.pretty(skill)]
 	_text.visible_ratio = 1.0
@@ -199,12 +202,12 @@ func _roll_check(choice: Dictionary) -> void:
 		await get_tree().create_timer(0.05).timeout
 	var ok: bool = r["success"]
 	_text.visible_ratio = 1.0
-	_text.text = "DC %d\n\n[ %d ] %+d = %d   %s" % [dc, r["roll"], r["bonus"], r["total"], "SUCCESS" if ok else "FAILURE"]
+	_text.text = "DC %d%s\n\n[ %d ] %+d = %d   %s" % [dc, "  (advantage)" if adv else "", r["roll"], r["bonus"], r["total"], "SUCCESS" if ok else "FAILURE"]
 	if str(c.get("who", "")) == "all":   # group check: everyone rolls, all must pass (sneaking past as a party)
 		var lines: Array = []
 		ok = true
 		for m in GameState.party_ref.filter(func(pu): return pu.alive):
-			var mr: Dictionary = Rules.check(m, skill, dc)
+			var mr: Dictionary = Rules.check(m, skill, dc, adv)
 			ok = ok and mr["success"]
 			lines.append("%s [%d]%+d = %d %s" % [m.display_name, mr["roll"], mr["bonus"], mr["total"], "ok" if mr["success"] else "X"])
 		_speaker.text = "Everyone - %s check" % Rules.pretty(skill)

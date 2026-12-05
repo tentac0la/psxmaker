@@ -1,43 +1,46 @@
 {
-	"_doc": "Island of Trials: the stone giant on the mountain path. Passive Perception 15 spots him first; then the whole party can try to sneak past (Stealth DC 25 each) or fight. Spotted first = Surprised.",
+	"_doc": "Island of Trials: the stone giant on the mountain path. Sneak past together (Stealth DC 15 each), talk your way by (Persuasion DC 14), or fight; a party with passive Perception 15+ can strike first.",
 	"start": "look",
 	"nodes": {
 		"look": {
-			"if": "party_passive_perception >= 15",
-			"else": "unseen",
 			"speaker": "",
 			"portrait": "#222222",
-			"text": "[PLACEHOLDER] Halfway up, a boulder shifts: a stone giant, not yet looking your way.",
+			"text": "[PLACEHOLDER] Halfway up, a boulder shifts: a stone giant. He hasn't decided about you yet.",
 			"choices": [
 				{
 					"text": "Sneak past together.",
 					"check": {
 						"skill": "stealth",
-						"dc": 25,
+						"dc": 15,
 						"who": "all"
 					},
 					"success": "past",
 					"failure": "seen"
 				},
 				{
+					"text": "Call out: you're only passing through to the summit.",
+					"check": {
+						"skill": "persuasion",
+						"dc": 14
+					},
+					"success": "talked",
+					"failure": "seen"
+				},
+				{
 					"text": "Attack first (he starts Surprised).",
+					"if": "party_passive_perception >= 15",
 					"next": "ambush"
+				},
+				{
+					"text": "Attack.",
+					"if": "party_passive_perception < 15",
+					"next": "seen"
 				},
 				{
 					"text": "Fall back down the path.",
 					"next": "back"
 				}
 			]
-		},
-		"unseen": {
-			"speaker": "",
-			"portrait": "#222222",
-			"text": "[PLACEHOLDER] Rocks shift on the ledge above. Something huge is already moving.",
-			"event": {
-				"type": "start_combat",
-				"group": "giant",
-				"flag": "giant_hostile"
-			}
 		},
 		"past": {
 			"speaker": "",
@@ -81,6 +84,19 @@
 			"event": {
 				"type": "travel",
 				"room": "isle_camp",
+				"spawn": "from_mountain"
+			}
+		},
+		"talked": {
+			"speaker": "Stone Giant",
+			"text": "[PLACEHOLDER] He grunts and waves you up the path.",
+			"set": {
+				"giant_bypassed": true
+			},
+			"xp": 400,
+			"event": {
+				"type": "travel",
+				"room": "isle_summit",
 				"spawn": "from_mountain"
 			}
 		}

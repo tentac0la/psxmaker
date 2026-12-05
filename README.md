@@ -438,6 +438,8 @@ New tools it needed (usable anywhere):
 - Summons: ability `"type": "summon", "summon": {"unit": id, "count": 2, "radius": 3}` (the treant's Animate Trees, once per day; AI casts it in the first rounds).
 - Allies: dialogue event `{"type": "allies", "unit": "lizardfolk", "count": 3}` adds AI-run helpers who follow,
   travel between rooms and fight on your side (faction "ally"); `dismiss_allies` sends them off.
+- Signposts: an exit's `label` (Inspector) shows over it in game ("→ Overgrown grove").
+- Checks with `"advantage_if": "<condition>"`; condition `party_class_<id>` (anyone in the party has that class).
 - Talk objects: interactables of type "talk" (sign, altar, pool) open a dialogue when clicked.
 - Dialogue: contested checks (`"vs": {"unit": id, "stat": "cha"}`), group checks (`"who": "all"`), `"take"`,
   event `heal_party` (with a once-per-character flag), `start_combat` with `"surprise": true`.

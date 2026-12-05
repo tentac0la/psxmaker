@@ -257,3 +257,4 @@ func _build_exit_markers() -> void:
 		mi.material_override = Placeholder.flat_material(Color("#3fd0ff"), 0.5)
 		mi.position = ex["pos"] + Vector3(0, 0.03, 0)
 		add_child(mi)
+		# exit "label" text is drawn by the HUD (readable at screen resolution)

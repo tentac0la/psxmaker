@@ -1,0 +1,9 @@
+{
+	"_doc": "Island of Trials: the awakened trees by the jungle path (every entrance; ends once calm or fought).",
+	"when": "not jungle_trees_calm and not jungle_trees_hostile",
+	"steps": [
+		{
+			"say": "isle_jungle_trees"
+		}
+	]
+}

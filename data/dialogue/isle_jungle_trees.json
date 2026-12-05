@@ -1,0 +1,116 @@
+{
+	"_doc": "Island of Trials: entering the jungle. The trees are awake. Notice and slip past (Nature or Survival, advantage for a druid, ranger or bard - plant and animal speakers), or fight. Met the dryad on good terms? She has asked them to let you be.",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"if": "dryad_ally or dryad_truce",
+			"else": "look2",
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The trees by the path rustle and settle. The dryad has asked them to let you pass.",
+			"set": {
+				"jungle_trees_calm": true
+			}
+		},
+		"look2": {
+			"if": "not jungle_trees_calm",
+			"else": "",
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Some trees along the path lean in too close. Branches creak with no wind.",
+			"next": "speaker"
+		},
+		"speaker": {
+			"if": "party_class_druid",
+			"else": "squirrel",
+			"from": [
+				"druid"
+			],
+			"text": "[PLACEHOLDER] (Druid) The trees are whispering: wary of strangers, ready to strike.",
+			"next": "choose"
+		},
+		"squirrel": {
+			"if": "party_class_ranger or party_class_bard",
+			"else": "choose",
+			"speaker": "Squirrel",
+			"portrait": "#8a5a30",
+			"text": "[PLACEHOLDER] A squirrel chatters at your ranger/bard: the big trees here are awake and grumpy. Walk soft, stay on the stones.",
+			"next": "choose"
+		},
+		"choose": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] How do you get past?",
+			"choices": [
+				{
+					"text": "Pick a way along the path without disturbing them.",
+					"check": {
+						"skill": "nature",
+						"dc": 14,
+						"advantage_if": "party_class_druid or party_class_ranger or party_class_bard"
+					},
+					"success": "past",
+					"failure": "woken"
+				},
+				{
+					"text": "Read the ground and keep clear of the roots.",
+					"check": {
+						"skill": "survival",
+						"dc": 14,
+						"advantage_if": "party_class_druid or party_class_ranger or party_class_bard"
+					},
+					"success": "past",
+					"failure": "woken"
+				},
+				{
+					"text": "Ask the trees to let you pass.",
+					"if": "party_class_druid",
+					"check": {
+						"skill": "persuasion",
+						"dc": 12,
+						"advantage_if": "party_class_druid"
+					},
+					"success": "past",
+					"failure": "woken"
+				},
+				{
+					"text": "Attack the waking trees.",
+					"next": "attack",
+					"approve": {
+						"druid": -2
+					}
+				}
+			]
+		},
+		"past": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You pass without waking them. They'll let you be.",
+			"set": {
+				"jungle_trees_calm": true
+			},
+			"xp": 150
+		},
+		"woken": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A root snags a boot. The trees tear free of the earth.",
+			"event": {
+				"type": "start_combat",
+				"group": "jungle_trees",
+				"flag": "jungle_trees_hostile"
+			}
+		},
+		"attack": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weapons out.",
+			"event": {
+				"type": "start_combat",
+				"group": "jungle_trees",
+				"flag": "jungle_trees_hostile",
+				"surprise": true
+			}
+		}
+	}
+}

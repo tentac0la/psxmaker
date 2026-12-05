@@ -188,6 +188,12 @@ func _value(n: String):
 				if u.alive:
 					best = maxi(best, 10 + u.check_bonus("perception"))
 			return best
+	if n.begins_with("party_class_"):   # party_class_druid: someone travelling (player included) has that class
+		var want := n.substr(12)
+		for u in GameState.party_ref:
+			if is_instance_valid(u) and str(u.cls) == want:
+				return true
+		return false
 	if n.begins_with("has_"):   # has_watch_key: the party carries at least one
 		return GameState.count(n.substr(4)) > 0
 	if n.begins_with("with_"):   # with_ranger: that companion is travelling with the player

@@ -45,10 +45,10 @@
 		"flag": "quest_isle",
 		"stages": {
 			"1": "[PLACEHOLDER] Reach the altar atop the mountain.",
-			"2": "[PLACEHOLDER] The lizardfolk clan is losing things, and blaming each other.",
-			"3": "[PLACEHOLDER] A clan member was attacked in the jungle. Find whoever did it.",
-			"4": "[PLACEHOLDER] You've chosen a side. Climb the mountain.",
-			"5": "[PLACEHOLDER] The treant guards the altar.",
+			"2": "[PLACEHOLDER] The lizardfolk clan is losing things and blaming each other. (Ask around the camp.)",
+			"3": "[PLACEHOLDER] A clan member was attacked from the trees east of the jungle path. The overgrown grove lies that way (east of the jungle, west of the camp).",
+			"4": "[PLACEHOLDER] You've settled things with the dryad and the clan. Climb the mountain path north of the camp.",
+			"5": "[PLACEHOLDER] The treant guards the altar at the summit.",
 			"99": "[PLACEHOLDER] The gods have judged you.",
 			"-1": "[PLACEHOLDER] Failed."
 		},
