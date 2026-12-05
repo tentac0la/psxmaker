@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist guard. Trick/distract/bribe/calm checks calm it; tiptoeing past only skips it (heist_cat_skipped); fighting raises heist_alarm by 2.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -39,6 +39,26 @@
 					"failure": "o2_no"
 				},
 				{
+					"text": "Bribe with a thimble of cream",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Dairy Diplomacy"
+					},
+					"success": "bribe_ok",
+					"failure": "bribe_no"
+				},
+				{
+					"text": "Sing a lullaby",
+					"check": {
+						"skill": "performance",
+						"dc": 10,
+						"learn": "Purr-fect Pitch"
+					},
+					"success": "calm_ok",
+					"failure": "calm_no"
+				},
+				{
 					"text": "Wake the cat and fight",
 					"next": "o3_ok"
 				},
@@ -51,9 +71,9 @@
 		"o0_ok": {
 			"speaker": "Cat",
 			"portrait": "#c09050",
-			"text": "[PLACEHOLDER] (beat: the cat purrs on)",
+			"text": "[PLACEHOLDER] (beat: one eye follows the crew out)",
 			"set": {
-				"heist_cat_calm": true
+				"heist_cat_skipped": true
 			}
 		},
 		"o0_no": {
@@ -104,6 +124,41 @@
 				"type": "start_combat",
 				"group": "cat",
 				"flag": "cat_hostile"
+			},
+			"add": {
+				"heist_alarm": 2
+			}
+		},
+		"bribe_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat laps and looks away)",
+			"set": {
+				"heist_cat_calm": true
+			}
+		},
+		"bribe_no": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: cream on the floor, cat on the cream)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"calm_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat is asleep, properly this time)",
+			"set": {
+				"heist_cat_calm": true
+			}
+		},
+		"calm_no": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat joins in, loudly)",
+			"add": {
+				"heist_alarm": 1
 			}
 		}
 	}

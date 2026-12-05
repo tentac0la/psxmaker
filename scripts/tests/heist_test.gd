@@ -74,6 +74,20 @@ func work_door(node_name: String, picks_a: Array, picks_b: Array, tries: int) ->
 	return d2 != null and d2.open
 
 
+## Reload the pre-ending save, set the alarm (-1: keep it but clear it to 0) and play the getaway hole.
+func ending(alarm: int, picks: Array) -> void:
+	await main.load_saved_game("heist_end")
+	await _wait(0.5)
+	GameState.set_flag("heist_alarm", maxi(alarm, 0))
+	for g in ["dog", "cat", "owl"]:
+		GameState.set_flag("heist_%s_skipped" % g, false)
+	rs.force_sixes = true
+	await use_talk("Getaway", picks)
+	await _wait(5.0)
+	say("ending alarm=%d flags clean=%s messy=%s caught=%s" % [alarm, GameState.get_flag("heist_escape_clean"),
+		GameState.get_flag("heist_escape_messy"), GameState.get_flag("heist_ending_caught")])
+
+
 func run(m) -> void:
 	main = m
 	Engine.time_scale = 6.0
@@ -121,7 +135,11 @@ func run(m) -> void:
 	rs.force_sixes = true
 	await talk_unit("shoes_vendor", ["Charm the vendor"])
 	ok("sixes taught Pastry Diplomacy", learner("Pastry Diplomacy") != null, str(skill_names()))
-	await talk_unit("shoes_dog", ["Offer the pie", "Sneak past"])
+	var alarm0 := int(GameState.flags.get("heist_alarm", 0))
+	rs.force_sixes = true
+	await talk_unit("shoes_dog", ["Scratch behind the ears"])
+	ok("calm path: ear scratch calms the dog and teaches", GameState.get_flag("heist_dog_calm") and learner("Ear Scratch Mastery") != null
+		and int(GameState.flags.get("heist_alarm", 0)) == alarm0, str(skill_names()))
 	for o in ["RingToss", "Puddle", "RibbonPole", "Scarecrow", "Bunting", "NoticeBoard", "Pedestal"]:
 		await use_talk(o, [])
 	var open_grate := await work_door("Grate", ["Pick the lock"], ["Force"], 5)
@@ -174,14 +192,26 @@ func run(m) -> void:
 
 	# --- rooftops: the owl, the obstacles, the getaway hole
 	await enter("shoes_heist_escape", "from_pantry")
-	await talk_unit("shoes_owl", ["Hoot back", "Hide under"])
-	await talk_unit("shoes_owl", ["Challenge"])   # calm or not, the crew tries the fight path once
+	var alarm1 := int(GameState.flags.get("heist_alarm", 0))
+	await talk_unit("shoes_owl", ["Challenge"])   # the fight path: noisy
+	ok("fighting raises the alarm by 2", int(GameState.flags.get("heist_alarm", 0)) == alarm1 + 2, "%d -> %d" % [alarm1, int(GameState.flags.get("heist_alarm", 0))])
 	await fight("owl")
 	ok("owl turned hostile and the fight ended", GameState.get_flag("owl_hostile") and main.mode != main.Mode.COMBAT)
 	for o in ["Drainpipe", "Clothesline", "HayCart"]:
 		await use_talk(o, [])
-	await use_talk("Getaway", ["Count the haul"])
-	await use_talk("Getaway", ["Hide the cheese"])
+	# --- the three endings, each from the same save: alarm decides the route, forced sixes win the dash
+	GameState.set_flag("heist_cheese", true)
+	GameState.save_game(main.party, "heist_end")
+	await ending(-1, ["Make the dash", "Hide the cheese"])
+	ok("clean escape: home with the cheese", GameState.get_flag("heist_escape_clean") and GameState.get_flag("heist_ending_hide") and GameState.get_flag("heist_done"))
+	await ending(4, ["Drop the cheese", "Hide the cheese", "Go home empty-pawed"])
+	ok("messy escape: cheese dropped, cheese options gated", GameState.get_flag("heist_escape_messy") and not GameState.get_flag("heist_cheese")
+		and not GameState.get_flag("heist_ending_hide") and GameState.get_flag("heist_ending_empty"))
+	await ending(4, ["Leave a crew mouse", "Eat the cheese"])
+	ok("messy escape: crew mouse lost, cheese kept", GameState.get_flag("heist_crew_lost") and GameState.get_flag("heist_ending_eat"))
+	await ending(6, ["Hide the cheese"])
+	ok("caught: try again next year", GameState.get_flag("heist_ending_caught") and not GameState.get_flag("heist_escape_clean")
+		and not GameState.get_flag("heist_ending_hide") and GameState.get_flag("heist_done"))
 	await _wait(6.0)
 	var learned: Array = skill_names()
 	ok("the crew learned several silly skills", learned.size() >= 4, str(learned))

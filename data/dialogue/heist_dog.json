@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist guard. Calm/distract/bribe/trick checks teach skills and calm the guard; sneaking past only skips it (heist_dog_skipped: it can notice the crew at the rooftop escape); fighting is noisy (heist_alarm +2).",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -19,6 +19,26 @@
 					"failure": "o0_no"
 				},
 				{
+					"text": "Scratch behind the ears",
+					"check": {
+						"skill": "animal_handling",
+						"dc": 10,
+						"learn": "Ear Scratch Mastery"
+					},
+					"success": "calm_ok",
+					"failure": "calm_no"
+				},
+				{
+					"text": "Throw a stick far away",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Stick Fetch Logistics"
+					},
+					"success": "dist_ok",
+					"failure": "dist_no"
+				},
+				{
 					"text": "Offer the pie",
 					"if": "heist_pie",
 					"check": {
@@ -28,6 +48,16 @@
 					},
 					"success": "o1_ok",
 					"failure": "o1_no"
+				},
+				{
+					"text": "Pretend to be the postman",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Postman Impersonation"
+					},
+					"success": "trick_ok",
+					"failure": "trick_no"
 				},
 				{
 					"text": "Poke the dog",
@@ -42,9 +72,9 @@
 		"o0_ok": {
 			"speaker": "Guard dog",
 			"portrait": "#706050",
-			"text": "[PLACEHOLDER] (beat: the dog snores on)",
+			"text": "[PLACEHOLDER] (beat: the dog snores on, for now)",
 			"set": {
-				"heist_dog_calm": true
+				"heist_dog_skipped": true
 			}
 		},
 		"o0_no": {
@@ -79,6 +109,57 @@
 				"type": "start_combat",
 				"group": "dog",
 				"flag": "dog_hostile"
+			},
+			"add": {
+				"heist_alarm": 2
+			}
+		},
+		"calm_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: a thumping tail; the dog rolls over)",
+			"set": {
+				"heist_dog_calm": true
+			}
+		},
+		"calm_no": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: a sneeze directly onto the crew)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"dist_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the dog is gone, the stick is the mission now)",
+			"set": {
+				"heist_dog_calm": true
+			}
+		},
+		"dist_no": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the stick lands on the dog)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"trick_ok": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: the dog waits politely for a parcel)",
+			"set": {
+				"heist_dog_calm": true
+			}
+		},
+		"trick_no": {
+			"speaker": "Guard dog",
+			"portrait": "#706050",
+			"text": "[PLACEHOLDER] (beat: dogs hate the postman)",
+			"add": {
+				"heist_alarm": 1
 			}
 		}
 	}
