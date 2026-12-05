@@ -60,6 +60,16 @@
 		"xp": 25,
 		"set_on_open": "watch_door_open"
 	},
+	"shoes_door": {
+		"name": "Stuck door",
+		"type": "door",
+		"locked": true,
+		"lock_dc": 10,
+		"break_dc": 15,
+		"learn": "Lockwork",
+		"width": 2.0,
+		"height": 1.0
+	},
 	"spike_trap": {
 		"name": "Spike trap",
 		"type": "trap",

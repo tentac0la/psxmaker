@@ -221,5 +221,28 @@
 		"rooms": [
 			"pbta_hearth_demo"
 		]
+	},
+	"shoes_demo": {
+		"name": "Do Anything demo",
+		"desc": "[PLACEHOLDER] One-room demo of the skills-from-play ruleset.",
+		"ruleset": "shoes",
+		"room": "shoes_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {},
+		"companions": [
+			"shoes_friend"
+		],
+		"roster": [
+			"shoes_hero",
+			"shoes_friend"
+		],
+		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/rulesets/shoes/LICENSE.md). Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"shoes_demo"
+		]
 	}
 }

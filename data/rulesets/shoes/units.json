@@ -1,0 +1,103 @@
+{
+	"_doc": "Shoes units. Characters start with Do Anything 1 (set in recalc). Threats carry 'threat' (dice) and 'hp'.",
+	"shoes_hero": {
+		"name": "[PLACEHOLDER] Hero",
+		"class": "shoes_hero",
+		"ruleset": "shoes",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#e8d27a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"abilities": [
+			"shoes_strike",
+			"shoes_throw"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		}
+	},
+	"shoes_friend": {
+		"name": "[PLACEHOLDER] Friend",
+		"class": "shoes_friend",
+		"ruleset": "shoes",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#7ae8a0",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"abilities": [
+			"shoes_strike",
+			"shoes_throw"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3ab05a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		}
+	},
+	"shoes_brute": {
+		"name": "[PLACEHOLDER] Brute",
+		"ruleset": "shoes",
+		"threat": 2,
+		"hp": 4,
+		"speed": 9,
+		"abilities": [
+			"shoes_strike"
+		],
+		"sprite": "m_goblin",
+		"scale": 0.9,
+		"role": "aggressive",
+		"sight": 7
+	}
+}

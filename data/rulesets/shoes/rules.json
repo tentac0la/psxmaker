@@ -1,0 +1,102 @@
+{
+	"_doc": "Tables for scripts/rulesets/shoes/ruleset.gd. dc_per_die: a DC n becomes round(n / dc_per_die) opposing d6 (at least 1). max_level: top skill level (dice). damage_cap: most HP one hit takes. aliases: a check id -> extra tags, used both to find a matching skill and to tag a newly learned one. hp_character / hp_per_threat / threat_hp_divisor: health of characters, of shoes_ threats without hp, and of 5e stat blocks run under this system. threat_per_hp: a 5e stat block's threat = 1 + hp / threat_per_hp (capped at max_threat).",
+	"dc_per_die": 5,
+	"max_level": 6,
+	"max_threat": 6,
+	"damage_cap": 6,
+	"xp_per_fail": 1,
+	"hp_character": 10,
+	"hp_per_threat": 3,
+	"threat_hp_divisor": 10,
+	"threat_per_hp": 20,
+	"base_skill": "Do Anything",
+	"aliases": {
+		"persuasion": [
+			"social"
+		],
+		"deception": [
+			"social"
+		],
+		"intimidation": [
+			"social"
+		],
+		"insight": [
+			"social"
+		],
+		"performance": [
+			"social"
+		],
+		"stealth": [
+			"sneak"
+		],
+		"sleight_of_hand": [
+			"nimble"
+		],
+		"acrobatics": [
+			"nimble",
+			"combat"
+		],
+		"athletics": [
+			"brawn",
+			"combat"
+		],
+		"perception": [
+			"notice"
+		],
+		"investigation": [
+			"notice"
+		],
+		"survival": [
+			"wild"
+		],
+		"nature": [
+			"wild"
+		],
+		"animal_handling": [
+			"wild"
+		],
+		"arcana": [
+			"lore"
+		],
+		"history": [
+			"lore"
+		],
+		"religion": [
+			"lore"
+		],
+		"medicine": [
+			"care"
+		]
+	},
+	"classes": {
+		"shoes_hero": {
+			"name": "Adventurer",
+			"desc": "Anyone at all. You begin with Do Anything 1 and learn the rest by trying things.",
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"equipment": {},
+			"levels": {}
+		},
+		"shoes_friend": {
+			"name": "Friend",
+			"desc": "Anyone at all. You begin with Do Anything 1 and learn the rest by trying things.",
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"equipment": {},
+			"levels": {},
+			"hidden": true
+		}
+	}
+}

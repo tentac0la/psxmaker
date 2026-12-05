@@ -144,6 +144,20 @@ A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/
 GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
 `Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
 
+### Do Anything (`shoes`, inspired by "I roll to see if I have shoes on!")
+Skills from play. A check rolls d6s equal to the matching skill level; the higher total beats an opposing roll
+(a DC becomes opposing dice: DC 10 = 2d6; ties lose). Everyone starts with "Do Anything 1". A dialogue check or an
+interactable (door/trap data) may carry `"learn": "<Skill Name>"` (default: the check id, prettified): if every die
+shows 6 the character learns it one level higher than the skill rolled; a failed roll gives 1 XP, and XP is spent
+automatically (1 per non-six die) to turn dice into sixes, only to earn that skill. Never in combat.
+**Matching:** a skill stores tags `[slug(name), check id, aliases of the id]`; a check looks for `[slug(learn), check id,
+aliases]`; the highest-level skill sharing a tag is rolled (ties: learned later), else Do Anything. `rules.json aliases`
+maps 5e ids (persuasion -> social, athletics -> brawn + combat...). Combat: opposed rolls with the best `combat`
+skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = margin, 1..6. State: `Unit.rs`
+(`skills`, `xp`; `threat` for monsters). 5e adventures run (stat blocks get threat from HP). Sheet shows skills in the
+PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
+Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
+
 **Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
 list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
 

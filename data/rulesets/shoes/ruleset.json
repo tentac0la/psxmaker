@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A dice-pool system where skills are learned from play (dialogue checks and object interactions). Inspired by the free game 'I roll to see if I have shoes on!' (see LICENSE.md); every rule here is written in our own words.",
+	"name": "Do Anything",
+	"script": "res://scripts/rulesets/shoes/ruleset.gd"
+}
