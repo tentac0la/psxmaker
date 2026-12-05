@@ -1,0 +1,21 @@
+{
+	"_doc": "Noir sample detective (the class's sample unit).",
+	"noir_detective": {
+		"name": "Detective",
+		"class": "noir_detective",
+		"ruleset": "custom",
+		"system": "noir",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#b8a888",
+		"equipment": {
+			"weapon": "noir_knuckles"
+		},
+		"rs": {
+			"text": {
+				"vice": "Black coffee"
+			}
+		}
+	}
+}

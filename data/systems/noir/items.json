@@ -1,0 +1,24 @@
+{
+	"noir_knuckles": {
+		"name": "Bare knuckles",
+		"slot": "weapon",
+		"price": 0,
+		"weapon": {
+			"damage": "1d3",
+			"type": "bludgeoning"
+		},
+		"desc": "Your own two hands."
+	},
+	"noir_coffee": {
+		"name": "Coffee",
+		"slot": "consumable",
+		"price": 1,
+		"desc": "Black, hot."
+	},
+	"noir_cigarettes": {
+		"name": "Pack of smokes",
+		"slot": "consumable",
+		"price": 2,
+		"desc": "Twenty."
+	}
+}

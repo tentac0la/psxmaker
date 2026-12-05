@@ -1,0 +1,10 @@
+{
+	"noir_punch": {
+		"name": "Punch",
+		"type": "attack",
+		"skill": "scrap",
+		"weapon": true,
+		"range": 1.6,
+		"anim": "slash"
+	}
+}

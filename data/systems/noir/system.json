@@ -1,0 +1,283 @@
+{
+	"_doc": "Noir: a light, mostly non-combat system for the apartment-complex mystery slice. Original rules for psxmaker.",
+	"format": 3,
+	"meta": {
+		"name": "Noir",
+		"version": "0.1",
+		"author": "psxmaker",
+		"licence": "CC BY 4.0",
+		"credit": "Noir rules for psxmaker",
+		"source_url": "https://github.com/tentac0la/psxmaker",
+		"desc": "A detective's rules: skills, nerve, and the habits that keep you going."
+	},
+	"stats": [],
+	"skills": [
+		{
+			"id": "notice",
+			"name": "Notice",
+			"text": "Spot what's out of place: a scuff, a smell, a lie in someone's eyes."
+		},
+		{
+			"id": "talk",
+			"name": "Talk",
+			"text": "Get people to open up, charm, lean, or bluff."
+		},
+		{
+			"id": "nerve",
+			"name": "Nerve",
+			"text": "Keep your head: threats, bodies, bad nights."
+		},
+		{
+			"id": "streetwise",
+			"name": "Streetwise",
+			"text": "Know how the city works: who owes whom, where things go."
+		},
+		{
+			"id": "search",
+			"name": "Search",
+			"text": "Toss a room properly, read papers, find what's hidden."
+		},
+		{
+			"id": "scrap",
+			"name": "Scrap",
+			"text": "Fight when talking has failed."
+		}
+	],
+	"resolution": {
+		"family": "pool_keep",
+		"die": 6,
+		"dice": 1,
+		"max_steps": 2,
+		"advantage": "modifier",
+		"modifiers": {
+			"trained": 1,
+			"rank": "none",
+			"stat": "none",
+			"gear_field": "steps",
+			"statuses": true
+		}
+	},
+	"band_on": "value",
+	"bands": [
+		{
+			"min": 5,
+			"result": "success",
+			"label": "CLEAN"
+		},
+		{
+			"min": 3,
+			"max": 4,
+			"result": "partial",
+			"label": "AT A COST"
+		},
+		{
+			"max": 2,
+			"result": "fail",
+			"label": "NO DICE"
+		}
+	],
+	"difficulty": {
+		"mode": "ladder",
+		"ladder": [
+			{
+				"max_dc": 7,
+				"mod": 1,
+				"label": "Easy"
+			},
+			{
+				"max_dc": 12,
+				"mod": 0,
+				"label": "Standard"
+			},
+			{
+				"max_dc": 16,
+				"mod": -1,
+				"label": "Hard"
+			},
+			{
+				"max_dc": 99,
+				"mod": -2,
+				"label": "Long shot"
+			}
+		],
+		"hint": "6 easy, 10 standard, 14 hard, 18 long shot.",
+		"opposed": 10
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "Grit",
+			"role": "hp"
+		},
+		{
+			"id": "noir_hunger",
+			"name": "Hunger",
+			"role": "meter",
+			"min": 0,
+			"max": 4,
+			"start": 1,
+			"refresh": "never",
+			"who": "party",
+			"hud": true
+		},
+		{
+			"id": "noir_caffeine",
+			"name": "Coffee",
+			"role": "meter",
+			"min": 0,
+			"max": 4,
+			"start": 2,
+			"refresh": "never",
+			"who": "party",
+			"hud": true
+		},
+		{
+			"id": "noir_nicotine",
+			"name": "Smokes",
+			"role": "meter",
+			"min": 0,
+			"max": 4,
+			"start": 2,
+			"refresh": "never",
+			"who": "party",
+			"hud": true
+		},
+		{
+			"id": "noir_fatigue",
+			"name": "Fatigue",
+			"role": "meter",
+			"min": 0,
+			"max": 4,
+			"start": 0,
+			"refresh": "long_rest",
+			"who": "party",
+			"hud": true
+		}
+	],
+	"harm": {
+		"hp_field": "base_hp",
+		"armor_field": "armor",
+		"armor_max": 2,
+		"armor_mode": "steps",
+		"wounded_at": 0.5,
+		"wounded_mod": -1,
+		"absorb": "",
+		"thresholds": [],
+		"risk_partial": 0.5,
+		"zero_hp": "down"
+	},
+	"combat": {
+		"turn_order": "party_first",
+		"initiative_skill": "notice",
+		"party_attack": "roll",
+		"enemy_attack": "target_defends",
+		"default_skill": "scrap",
+		"defend_skill": "nerve",
+		"damage": "weapon",
+		"critical_damage": "none",
+		"on_partial_attack": {},
+		"defend_partial_damage": 0.5,
+		"help_action": false
+	},
+	"trackers": {},
+	"tracker_flag_prefix": "noir_track_",
+	"advancement": {
+		"mode": "none",
+		"level_cap": 1,
+		"xp": [],
+		"per_level": {}
+	},
+	"classes": [
+		{
+			"id": "noir_detective",
+			"name": "Detective",
+			"base_hp": 5,
+			"desc": "A private investigator living in the building.",
+			"skills": [
+				"notice",
+				"talk",
+				"search"
+			],
+			"equipment": {
+				"weapon": "noir_knuckles"
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"noir_punch"
+					]
+				}
+			},
+			"picks": []
+		}
+	],
+	"backgrounds": [
+		{
+			"id": "ex_cop",
+			"name": "Ex-cop",
+			"skill": "nerve",
+			"items": [],
+			"desc": "You carried a badge once."
+		},
+		{
+			"id": "insurance",
+			"name": "Insurance man",
+			"skill": "streetwise",
+			"items": [],
+			"desc": "You chased fraud for an underwriter."
+		},
+		{
+			"id": "reporter",
+			"name": "Ex-reporter",
+			"skill": "talk",
+			"items": [],
+			"desc": "You worked the crime desk until the paper folded."
+		}
+	],
+	"creator": {
+		"steps": [
+			{
+				"id": "identity",
+				"type": "name_look",
+				"title": "Identity",
+				"help": "Your name and look.",
+				"required": true
+			},
+			{
+				"id": "job",
+				"type": "class",
+				"title": "Detective",
+				"tab": "Identity",
+				"help": "You're the building's private eye.",
+				"required": true
+			},
+			{
+				"id": "past",
+				"type": "background",
+				"title": "Before this",
+				"help": "What you did before. It gives one more trained skill.",
+				"required": true
+			},
+			{
+				"id": "vice",
+				"type": "text",
+				"title": "Habits",
+				"help": "A line about your habits.",
+				"required": false,
+				"max_length": 60,
+				"fields": [
+					{
+						"id": "vice",
+						"label": "Vice",
+						"placeholder": "e.g. black coffee, too much of it"
+					}
+				]
+			}
+		]
+	},
+	"text": {
+		"bonus_word": "step",
+		"keep_text": true
+	},
+	"help": "Roll a d6. A trained skill or good help rolls an extra die and keeps the best; trouble rolls extra and keeps the worst. 5-6 is clean, 3-4 works at a cost, 1-2 is no dice.\n\nKeep your habits up: hunger, coffee and smokes run down as the day goes; let them run out and your rolls suffer. Brood at the window to steady yourself."
+}

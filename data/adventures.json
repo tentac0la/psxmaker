@@ -468,5 +468,35 @@
 			"24xx_derelict_bridge"
 		],
 		"system": "24xx_data"
+	},
+	"noir_case": {
+		"name": "The Building (noir slice)",
+		"desc": "You're a private eye living in apartment 2B of a run-down apartment building. Something has happened to one of your neighbours, and the people down the hall all have something to hide.",
+		"ruleset": "custom",
+		"system": "noir",
+		"room": "noir_apt_2b",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_noir_case": true
+		},
+		"gold": 20,
+		"inventory": {
+			"noir_coffee": 1,
+			"noir_cigarettes": 1
+		},
+		"companions": [],
+		"roster": [],
+		"credit": "Original noir slice for psxmaker; story text is placeholder. Art: LPC objects and terrain (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
+		"rooms": [
+			"noir_apt_2b",
+			"noir_hall_2",
+			"noir_hall_1",
+			"noir_lobby",
+			"noir_apt_1a",
+			"noir_apt_1b",
+			"noir_apt_2a",
+			"noir_roof"
+		]
 	}
 }

@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir: the bed.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The bed is unmade. It always is."
+		}
+	}
+}

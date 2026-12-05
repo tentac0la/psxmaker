@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir: brood at the window (cutscene + small buff or clue comes in the routine step).",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Rain on the glass. The city goes on without you."
+		}
+	}
+}

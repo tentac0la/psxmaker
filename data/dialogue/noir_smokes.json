@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir: the ashtray by the chair.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] An ashtray, nearly full."
+		}
+	}
+}
