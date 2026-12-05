@@ -1,0 +1,67 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Notice board",
+			"portrait": "#8a7a5a",
+			"text": "[PLACEHOLDER] The festival schedule, with a hand-drawn cheese.",
+			"choices": [
+				{
+					"text": "Read the schedule",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Schedule Sleuthing"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Forge a new schedule",
+					"check": {
+						"skill": "deception",
+						"dc": 15,
+						"learn": "Creative Paperwork"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Notice board",
+			"portrait": "#8a7a5a",
+			"text": "[PLACEHOLDER] (beat: the judging is at dusk)",
+			"set": {
+				"heist_schedule": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Notice board",
+			"portrait": "#8a7a5a",
+			"text": "[PLACEHOLDER] (beat: everything is a pie contest)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Notice board",
+			"portrait": "#8a7a5a",
+			"text": "[PLACEHOLDER] (beat: the village follows your schedule)"
+		},
+		"o1_no": {
+			"speaker": "Notice board",
+			"portrait": "#8a7a5a",
+			"text": "[PLACEHOLDER] (beat: everyone follows the schedule, to your door)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

@@ -1,0 +1,128 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] Gran lays out the job: steal the prize cheese from under the whole village's nose.",
+			"choices": [
+				{
+					"text": "Ask about the cat",
+					"check": {
+						"skill": "nature",
+						"dc": 10,
+						"learn": "Cat Lore"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Ask about the dog",
+					"check": {
+						"skill": "animal_handling",
+						"dc": 10,
+						"learn": "Dog Whispering"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Ask about the owl",
+					"check": {
+						"skill": "arcana",
+						"dc": 10,
+						"learn": "Owl Trivia"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "Wheedle a family secret",
+					"check": {
+						"skill": "insight",
+						"dc": 10,
+						"learn": "Grandmotherly Guilt"
+					},
+					"success": "o3_ok",
+					"failure": "o3_no"
+				},
+				{
+					"text": "Finish the briefing",
+					"next": "o4_ok"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: cats hate bath day and being ignored)",
+			"set": {
+				"heist_catlore": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: a long story about a different cat)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: the dog loves pie)",
+			"set": {
+				"heist_doglore": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: dog facts, all wrong)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: the owl hates being mimicked badly)"
+		},
+		"o2_no": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: she changes the subject to knitting)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o3_ok": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: a secret tunnel is revealed)"
+		},
+		"o3_no": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: she wheedles you instead)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o4_ok": {
+			"speaker": "Gran",
+			"portrait": "#a09090",
+			"text": "[PLACEHOLDER] (beat: the plan is set; the festival awaits)",
+			"set": {
+				"heist_briefed": true
+			}
+		}
+	}
+}

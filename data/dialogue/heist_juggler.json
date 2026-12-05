@@ -1,0 +1,108 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] A juggler keeps the crowd's eyes on three flaming turnips.",
+			"choices": [
+				{
+					"text": "Join the act",
+					"check": {
+						"skill": "performance",
+						"dc": 10,
+						"learn": "Juggling Mouse"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Heckle loudly",
+					"check": {
+						"skill": "intimidation",
+						"dc": 10,
+						"learn": "Heckler's Roar"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Yell 'Look over there!'",
+					"next": "o2_ok"
+				},
+				{
+					"text": "Ask for tips",
+					"check": {
+						"skill": "insight",
+						"dc": 10,
+						"learn": "Stagecraft Gossip"
+					},
+					"success": "o3_ok",
+					"failure": "o3_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: the crowd is thrilled, nobody watches the cellar)",
+			"set": {
+				"heist_distracted": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: the juggler is not thrilled)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: everyone turns to see who is shouting)",
+			"set": {
+				"heist_distracted": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: the heckle is a squeak)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: it works, loudly)",
+			"set": {
+				"heist_distracted": true
+			},
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o3_ok": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: the judges leave at three)"
+		},
+		"o3_no": {
+			"speaker": "Juggler",
+			"portrait": "#c08040",
+			"text": "[PLACEHOLDER] (beat: wrong tips, mostly about juggling)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

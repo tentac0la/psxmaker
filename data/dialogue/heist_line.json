@@ -1,0 +1,64 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Clothesline",
+			"portrait": "#c0c0b0",
+			"text": "[PLACEHOLDER] A clothesline strung over the lane, hung with socks.",
+			"choices": [
+				{
+					"text": "Tightrope across",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 10,
+						"learn": "Laundry Tightrope"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Hide in a sock",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Sock Hiding"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Clothesline",
+			"portrait": "#c0c0b0",
+			"text": "[PLACEHOLDER] (beat: a perfect balance)"
+		},
+		"o0_no": {
+			"speaker": "Clothesline",
+			"portrait": "#c0c0b0",
+			"text": "[PLACEHOLDER] (beat: a perfect plunge into laundry)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Clothesline",
+			"portrait": "#c0c0b0",
+			"text": "[PLACEHOLDER] (beat: the world's best hiding place)"
+		},
+		"o1_no": {
+			"speaker": "Clothesline",
+			"portrait": "#c0c0b0",
+			"text": "[PLACEHOLDER] (beat: the sock smells)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

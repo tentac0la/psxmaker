@@ -1,0 +1,67 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Pulley",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] A rope and pulley that lifts cheese baskets to the rafters.",
+			"choices": [
+				{
+					"text": "Work the pulley",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Pulley Logic"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Hang off the rope",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Counterweight Hanging"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Pulley",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: the basket rises smoothly)",
+			"set": {
+				"heist_pulley": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Pulley",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: the basket falls quickly)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Pulley",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: a heroic descent)"
+		},
+		"o1_no": {
+			"speaker": "Pulley",
+			"portrait": "#7a7a80",
+			"text": "[PLACEHOLDER] (beat: an ungainly ascent)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

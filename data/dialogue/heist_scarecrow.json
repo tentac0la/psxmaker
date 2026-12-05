@@ -1,0 +1,87 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] A scarecrow in a festival hat, glaring at the sky.",
+			"choices": [
+				{
+					"text": "Stare it down",
+					"check": {
+						"skill": "intimidation",
+						"dc": 10,
+						"learn": "Straw Staring"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Swap hats",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Hat Swapping"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Stand perfectly still beside it",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Scarecrow Impression"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: the scarecrow blinks first)"
+		},
+		"o0_no": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: it does not blink)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: a trade nobody notices)"
+		},
+		"o1_no": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: the scarecrow wins the trade)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: just another scarecrow)"
+		},
+		"o2_no": {
+			"speaker": "Scarecrow",
+			"portrait": "#a09060",
+			"text": "[PLACEHOLDER] (beat: a scarecrow that sneezes)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

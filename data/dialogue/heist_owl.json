@@ -1,0 +1,84 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] An owl perches on the roof and blinks, slowly, twice.",
+			"choices": [
+				{
+					"text": "Hoot back",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Owl Impression"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Hide under the cheese",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Cheese Camouflage"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Challenge the owl",
+					"next": "o2_ok"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl nods respectfully)",
+			"set": {
+				"heist_owl_calm": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl is offended)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: a cheese with legs, unnoticed)",
+			"set": {
+				"heist_owl_calm": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: a cheese with eyes, noticed)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl drops from the roof)",
+			"event": {
+				"type": "start_combat",
+				"group": "owl",
+				"flag": "owl_hostile"
+			}
+		}
+	}
+}

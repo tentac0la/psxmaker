@@ -127,6 +127,8 @@ static func validate() -> Array:
 			need_status.call(d["status"], "interactable " + k)
 		if d.has("surface") and not surf.has(str(d["surface"])):
 			p.append("interactable %s: unknown surface '%s'" % [k, d["surface"]])
+		if d.has("dialogue") and not FileAccess.file_exists("res://data/dialogue/%s.json" % str(d["dialogue"])):
+			p.append("interactable %s: dialogue '%s' missing" % [k, d["dialogue"]])
 	# surface reactions
 	for a in GameState.surfaces_db.get("reactions", {}):
 		for b in GameState.surfaces_db["reactions"][a]:
@@ -283,11 +285,15 @@ static func validate() -> Array:
 	if not FileAccess.file_exists("res://rooms/%s.tscn" % start.get("room", "room_a")):
 		p.append("start.json: room '%s' has no rooms/%s.tscn" % [start.get("room", ""), start.get("room", "")])
 	var pids := Portraits.known_ids()
+	var room_ids: Array = Array(GameData.file_ids("res://rooms", "tscn"))
 	for f in GameData.file_ids("res://data/dialogue/", "json"):
 		var dd: Dictionary = GameState.load_json("res://data/dialogue/%s.json" % f)
 		for nid in dd.get("nodes", {}):
 			var nd: Dictionary = dd["nodes"][nid]
 			var ev: Dictionary = nd.get("event", {})
+			if ev.get("type", "") in ["open_door", "disarm_trap", "spring_trap"] and ev.has("uid"):   # uid = "<room id>_<node name>"
+				if not room_ids.any(func(rid): return str(ev["uid"]).begins_with(str(rid) + "_")):
+					p.append("dialogue %s/%s: %s uid '%s' doesn't start with a room id" % [f, nid, ev["type"], ev["uid"]])
 			if ev.get("type", "") == "travel" and not FileAccess.file_exists("res://rooms/%s.tscn" % ev.get("room", "")):
 				p.append("dialogue %s/%s: travel to unknown room '%s'" % [f, nid, ev.get("room", "")])
 			var specs: Array = [str(nd.get("portrait", ""))]

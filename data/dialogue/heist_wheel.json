@@ -1,0 +1,87 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] The prize wheel of cheese sits on a pillow, glowing with destiny.",
+			"choices": [
+				{
+					"text": "Roll the wheel",
+					"check": {
+						"skill": "athletics",
+						"dc": 15,
+						"learn": "Wheel Wrangling"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Swap in a decoy",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Rind Forgery"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Carve a travel-sized piece",
+					"next": "o2_ok"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] (beat: the wheel rolls obediently)",
+			"set": {
+				"heist_cheese": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] (beat: the wheel rolls over a mouse)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] (beat: the decoy fools everyone)",
+			"set": {
+				"heist_cheese": true,
+				"heist_decoy": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] (beat: the decoy is a turnip)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Grand cheese",
+			"portrait": "#e0c040",
+			"text": "[PLACEHOLDER] (beat: a smaller haul, a louder exit)",
+			"set": {
+				"heist_cheese": true,
+				"heist_small": true
+			},
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}
