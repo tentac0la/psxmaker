@@ -1,5 +1,7 @@
 {
 	"_doc": "Core rule tables (5e SRD-style math) and which rule modules are on. Module options are read by each module.",
+	"ruleset": "dnd5e",
+	"_ruleset": "The game system: scripts/rulesets/<id>/ruleset.gd. dnd5e is the only one so far; its tables are named by Ruleset.tables().",
 	"level_cap": 10,
 	"xp_thresholds": [
 		0,

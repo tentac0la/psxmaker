@@ -62,7 +62,7 @@ func _ready() -> void:
 
 func _new_game(adv: String) -> void:
 	GameState.next_adventure = adv
-	get_tree().change_scene_to_file("res://scenes/character_creator.tscn")
+	get_tree().change_scene_to_file(Rules.ruleset.ui_path("creator"))
 
 
 func _start(slot: String) -> void:

@@ -40,42 +40,13 @@ static func validate() -> Array:
 			p.append("ability %s: unknown surface '%s'" % [a, d["surface"]])
 		if d.has("consumes"):
 			need_item.call(d["consumes"], "ability " + a)
-	# classes
-	for c in GameState.classes_db:
-		if c.begins_with("_"):
-			continue
-		for lvl in GameState.classes_db[c].get("levels", {}):
-			var f: Dictionary = GameState.classes_db[c]["levels"][lvl]
-			var feats: Array = [f] + f.get("choose", [])
-			for x in feats:
-				for a in x.get("abilities", []):
-					need_ability.call(a, "class %s level %s" % [c, lvl])
-				for s in x.get("passives", []):
-					need_status.call(s, "class %s level %s" % [c, lvl])
-		for slot in GameState.classes_db[c].get("equipment", {}):
-			var iid := str(GameState.classes_db[c]["equipment"][slot])
-			if not GameState.items_db.has(iid):
-				p.append("class %s: starting %s '%s' is not an item" % [c, slot, iid])
-			elif str(GameState.items_db[iid].get("slot", "")) != str(slot):
-				p.append("class %s: '%s' goes in the %s slot, not %s" % [c, iid, GameState.items_db[iid].get("slot", ""), slot])
-	for c in GameState.spell_lists_db:
-		if str(c).begins_with("_"):
-			continue
-		if not GameState.classes_db.has(c):
-			p.append("spell_lists.json: '%s' is not a class" % c)
-		for spl in GameState.spell_lists_db[c]:
-			need_ability.call(spl, "spell_lists %s" % c)
-	# pools: every ability's pool must be granted by some class
-	var pools := {}
-	for c in GameState.classes_db:
-		if not c.begins_with("_"):
-			for pl in GameState.classes_db[c].get("pools", {}):
-				pools[pl] = true
+	if not ResourceLoader.exists(Ruleset.path_for(str(Rules.data.get("ruleset", "dnd5e")))):
+		p.append("rules.json: ruleset '%s' has no %s" % [Rules.data.get("ruleset", ""), Ruleset.path_for(str(Rules.data.get("ruleset", "")))])
+	# the ruleset's own tables (classes, feats, backgrounds... for 5e)
+	Rules.ruleset.validate(p)
 	for aid in GameState.abilities_db:
 		var abd = GameState.abilities_db[aid]
 		if abd is Dictionary:
-			if abd.has("pool") and not pools.has(str(abd["pool"])):
-				p.append("ability %s: pool '%s' isn't given by any class (classes.json pools)" % [aid, abd["pool"]])
 			if abd.has("requires_status"):
 				need_status.call(str(abd["requires_status"]), "ability %s requires_status" % aid)
 	for sid in GameState.statuses_db:
@@ -83,34 +54,9 @@ static func validate() -> Array:
 		if sd is Dictionary:
 			for g in sd.get("grants", []):
 				need_ability.call(g, "status %s grants" % sid)
-	# feats, backgrounds, deities
-	for fid in GameState.feats_db:
-		if fid.begins_with("_"):
-			continue
-		for a in GameState.feats_db[fid].get("abilities", []):
-			need_ability.call(a, "feat " + fid)
-		for s in GameState.feats_db[fid].get("passives", []):
-			need_status.call(s, "feat " + fid)
-	for bid in GameState.backgrounds_db:
-		if bid.begins_with("_"):
-			continue
-		var b: Dictionary = GameState.backgrounds_db[bid]
-		if not GameState.feats_db.has(str(b.get("feat", ""))):
-			p.append("background %s: feat '%s' not in feats.json" % [bid, b.get("feat", "")])
-		for bst in b.get("abilities", []):
-			if not bst in Unit.STATS:
-				p.append("background %s: '%s' is not a stat" % [bid, bst])
-		for sk in b.get("skills", []):
-			if not Rules.data.get("skills", {}).has(sk):
-				p.append("background %s: unknown skill '%s'" % [bid, sk])
 	for uid in GameState.units_db:
 		var ud = GameState.units_db[uid]
 		if ud is Dictionary:
-			for f in ud.get("feats", []):
-				if not GameState.feats_db.has(str(f)):
-					p.append("unit %s: feat '%s' not in feats.json" % [uid, f])
-			if ud.has("deity") and not GameState.deities_db.has(str(ud["deity"])):
-				p.append("unit %s: deity '%s' not in deities.json" % [uid, ud["deity"]])
 			for ps in ud.get("passives", []):
 				if not GameState.statuses_db.has(str(ps)):
 					p.append("unit %s: passive '%s' not in statuses.json" % [uid, ps])
@@ -187,8 +133,7 @@ static func validate() -> Array:
 			var targets: Array = [node.get("next", ""), node.get("else", "")]
 			for ch in node.get("choices", []):
 				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", "")])
-				if ch.has("check") and str(ch["check"].get("skill", "")) not in Rules.data.get("skills", {}) \
-						and str(ch["check"].get("skill", "")) not in Unit.STATS and not str(ch["check"].get("skill", "")).begins_with("save_"):
+				if ch.has("check") and not Rules.ruleset.is_check_id(str(ch["check"].get("skill", ""))):
 					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])
 			for t in targets:
 				if str(t) != "" and not nodes.has(str(t)):

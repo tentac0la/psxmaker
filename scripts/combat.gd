@@ -27,7 +27,7 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 	order = participants.filter(func(u): return u.alive)
 	for u in order:
 		u.has_reaction = true
-		rolls[u] = Dice.d20() + u.initiative_mod()
+		rolls[u] = Rules.ruleset.initiative(u)
 	order.sort_custom(func(a, b): return rolls[a] > rolls[b])
 	Audio.music("combat")
 	main.hud.post("-- Combat! Initiative: " + ", ".join(order.map(func(u): return "%s %d" % [u.display_name, rolls[u]])))
@@ -271,19 +271,12 @@ func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.I
 	if ability.get("auto_hit", false) or ability.has("save"):
 		return 1.0
 	var m := attack_mods(user, ability, target, from)
-	var p: float = clamp((21.0 - (target.ac + int(m["ac"]) - attack_bonus(user, ability) - int(m["hit"]))) / 20.0, 0.05, 0.95)
 	var a := attack_advantage(user, ability, target)
-	if a["adv"] and not a["dis"]:
-		p = 1.0 - (1.0 - p) * (1.0 - p)
-	elif a["dis"] and not a["adv"]:
-		p = p * p
-	return p
+	return Rules.ruleset.hit_chance(attack_bonus(user, ability) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]), a["adv"], a["dis"])
 
 
 func attack_bonus(user: Unit, ability: Dictionary) -> int:
-	if ability.has("attack_bonus"):
-		return int(ability["attack_bonus"])
-	return user.mod_for(str(ability.get("stat", "str"))) + user.proficiency() + user.hit_bonus + int(ability.get("magic", 0))
+	return Rules.ruleset.attack_bonus(user, ability)
 
 
 ## Damage expression for this user: level scaling + MOD substitution.
@@ -416,7 +409,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
 		var dc := int(ab["dc"]) if ab.has("dc") else user.spell_dc()   # monsters: the stat block's DC
-		var r := Rules.check(target, "save_" + st, dc, st in str(target.status_value("save_advantage")))
+		var r := Rules.ruleset.saving_throw(target, st, dc, st in str(target.status_value("save_advantage")))
 		hit = not r["success"]
 		half = r["success"] and ab["save"].get("half", true)
 		if st == "dex" and target.status_value("evasion") and ab["save"].get("half", true):
@@ -429,12 +422,12 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	else:
 		var a := attack_advantage(user, ab, target)
 		var m := attack_mods(user, ab, target)
-		var r := Rules.d20(a["adv"], a["dis"])
+		var r := Rules.ruleset.attack_roll(user, ab, target, a["adv"], a["dis"],
+				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]))
 		var roll := int(r["roll"])
-		var total := roll + attack_bonus(user, ab) + int(m["hit"])
-		var crit_min := user.crit_min if ab.get("weapon", false) else 20
-		crit = roll >= crit_min
-		hit = crit or (roll != 1 and total >= target.ac + int(m["ac"]))
+		var total := int(r["total"])
+		crit = bool(r["crit"])
+		hit = bool(r["hit"])
 		var tag := " (adv)" if a["adv"] and not a["dis"] else (" (dis)" if a["dis"] and not a["adv"] else "")
 		if not m["notes"].is_empty():
 			tag += " [" + ", ".join(m["notes"]) + "]"
@@ -450,7 +443,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		user.turn_flags["savage"] = true
 		dmg = max(dmg, Dice.roll(dmg_expr))   # Savage Attacker: roll twice, keep the better
 	if crit:
-		dmg += Dice.roll(dmg_expr.split("+")[0])   # crits double the dice, not the modifier
+		dmg += Rules.ruleset.crit_extra(dmg_expr)   # 5e: crits double the dice, not the modifier
 	var riders: Array = []
 	if ab.has("extra_damage"):   # Divine Smite and friends
 		riders.append(str(ab["extra_damage"]))
@@ -498,7 +491,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	if ab.has("apply_status") and target.alive and not half:
 		var resisted := false
 		if ab.has("status_save"):   # Stunning Strike, Open Hand: the target gets a save
-			resisted = Rules.check(target, "save_" + str(ab["status_save"]), int(ab["dc"]) if ab.has("dc") else user.spell_dc())["success"]
+			resisted = Rules.ruleset.saving_throw(target, str(ab["status_save"]), int(ab["dc"]) if ab.has("dc") else user.spell_dc())["success"]
 		if resisted:
 			main.hud.post("  %s resists" % target.display_name)
 		else:

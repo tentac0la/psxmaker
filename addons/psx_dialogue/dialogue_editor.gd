@@ -429,11 +429,10 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		v.add_child(r1)
 		_label(r1, "Skill")
 		var sk := OptionButton.new()
-		var opts: Array = GameData.table("rules").get("skills", {}).keys()
-		opts.sort()
-		opts += ["str", "dex", "con", "int", "wis", "cha", "save_str", "save_dex", "save_con", "save_int", "save_wis", "save_cha"]
-		for o in opts:
-			sk.add_item(str(o).capitalize() if not o in ["str", "dex", "con", "int", "wis", "cha"] else o.to_upper())
+		var rs := Ruleset.active()   # the skills/stats/saves come from the active ruleset
+		var stat_ids := rs.stats()
+		for o in rs.check_ids():
+			sk.add_item(str(o).capitalize() if not o in stat_ids else o.to_upper())
 			sk.set_item_metadata(sk.item_count - 1, o)
 			if o == ck.get("skill", ""):
 				sk.select(sk.item_count - 1)
@@ -481,7 +480,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		if ck.has("vs"):
 			var vs: Dictionary = ck["vs"]
 			_pick_row(rv, "", vs, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
-			_pick_row(rv, "using", vs, "stat", ["str", "dex", "con", "int", "wis", "cha"])
+			_pick_row(rv, "using", vs, "stat", Array(Ruleset.active().stats()))
 			dc.editable = false
 			dc.tooltip_text = "Not used: the opponent rolls."
 		var r2 := HBoxContainer.new()
@@ -871,7 +870,7 @@ func _refresh_problems() -> Dictionary:
 				msgs.append("%s: a choice has no text." % id)
 				bad[id] = true
 			var sk := str(c.get("check", {}).get("skill", ""))
-			if c.has("check") and not (GameData.table("rules").get("skills", {}).has(sk) or sk.trim_prefix("save_") in ["str", "dex", "con", "int", "wis", "cha"]):
+			if c.has("check") and not Ruleset.active().is_check_id(sk):
 				msgs.append("%s: unknown skill '%s'." % [id, sk])
 				bad[id] = true
 		for l in links:

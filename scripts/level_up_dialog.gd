@@ -56,7 +56,7 @@ func open(u: Unit) -> void:
 	_asi.clear()
 	_asi_ids = []
 	for st in Unit.STATS:
-		_asi.add_item("%s  %d -> %d" % [st.to_upper(), u.scores[st], u.scores[st] + int(Rules.data.get("asi_amount", 2))])
+		_asi.add_item("%s  %d -> %d" % [st.to_upper(), u.scores[st], u.scores[st] + Rules.ruleset.asi_amount()])
 		_asi_ids.append(st)
 	for fid in u.available_feats():   # or a feat instead
 		var f: Dictionary = GameState.feats_db[fid]
