@@ -1,42 +1,23 @@
 {
-	"_doc": "Ending: only with the cheese. Placeholder text; the variants are chosen by flags.",
+	"_doc": "Ending. Skipped guards get one last look (heist_alarm +1 each), then the rooftop dash decides it: alarm >= 6 caught; alarm 3-5 messy (drop the cheese or lose a crew mouse); otherwise a dash check: success clean, failure messy. Taking the cheese home needs a clean or messy-with-cheese escape.",
 	"ruleset": "shoes",
-	"start": "start",
+	"start": "resume",
 	"nodes": {
+		"resume": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] Back home, the crew catches its breath.",
+			"if": "heist_escape_clean or heist_escape_messy",
+			"else": "start",
+			"next": "home"
+		},
 		"start": {
 			"speaker": "Getaway hole",
 			"portrait": "#5a4a3a",
-			"text": "[PLACEHOLDER] The hole home.",
+			"text": "[PLACEHOLDER] The getaway hole, across the rooftops.",
 			"if": "heist_cheese",
 			"else": "empty",
-			"choices": [
-				{
-					"text": "Count the haul",
-					"check": {
-						"skill": "investigation",
-						"dc": 10,
-						"learn": "Loot Accounting"
-					},
-					"success": "counted",
-					"failure": "miscounted"
-				},
-				{
-					"text": "Hide the cheese at home",
-					"next": "end_hide"
-				},
-				{
-					"text": "Return the cheese dramatically",
-					"next": "end_return"
-				},
-				{
-					"text": "Eat the cheese",
-					"next": "end_eat"
-				},
-				{
-					"text": "[Leave]",
-					"next": ""
-				}
-			]
+			"next": "look_dog"
 		},
 		"empty": {
 			"speaker": "Getaway hole",
@@ -105,6 +86,182 @@
 				"type": "end_adventure",
 				"title": "The Cheese Caper",
 				"text": "[PLACEHOLDER]"
+			}
+		},
+		"look_dog": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: the guard dog you tiptoed past wakes up and barks)",
+			"if": "heist_dog_skipped",
+			"else": "look_cat",
+			"add": {
+				"heist_alarm": 1
+			},
+			"next": "look_cat"
+		},
+		"look_cat": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: the cat you skipped watches from the window, and yowls)",
+			"if": "heist_cat_skipped",
+			"else": "look_owl",
+			"add": {
+				"heist_alarm": 1
+			},
+			"next": "look_owl"
+		},
+		"look_owl": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: the owl you hid from spots the walking cheese)",
+			"if": "heist_owl_skipped",
+			"else": "dash",
+			"add": {
+				"heist_alarm": 1
+			},
+			"next": "dash"
+		},
+		"dash": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] Lights come on all over the village. Nets, lanterns, a broom.",
+			"if": "heist_alarm >= 6",
+			"else": "dash_mid",
+			"next": "caught"
+		},
+		"dash_mid": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] Somebody is coming up the ladder. No time for finesse.",
+			"if": "heist_alarm >= 3",
+			"else": "dash_run",
+			"next": "messy"
+		},
+		"dash_run": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] The rooftops are quiet. One last dash.",
+			"choices": [
+				{
+					"text": "Make the dash",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Rooftop Parkour"
+					},
+					"success": "clean",
+					"failure": "messy"
+				}
+			]
+		},
+		"clean": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: a clean escape, cheese and all)",
+			"set": {
+				"heist_escape_clean": true
+			},
+			"next": "home"
+		},
+		"messy": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The cheese is heavy and the pursuers are close. Something has to go.",
+			"choices": [
+				{
+					"text": "Drop the cheese",
+					"set": {
+						"heist_cheese": false,
+						"heist_escape_messy": true,
+						"heist_cheese_dropped": true
+					},
+					"next": "dropped"
+				},
+				{
+					"text": "Leave a crew mouse behind",
+					"set": {
+						"heist_escape_messy": true,
+						"heist_crew_lost": true
+					},
+					"next": "lost"
+				}
+			]
+		},
+		"dropped": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: the cheese rolls off the roof, majestically)",
+			"next": "home"
+		},
+		"lost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (beat: Nib salutes and dives into the hay, they'll be home by Tuesday)",
+			"next": "home"
+		},
+		"home": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] Home, at last.",
+			"choices": [
+				{
+					"text": "Count the haul",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Loot Accounting"
+					},
+					"success": "counted",
+					"failure": "miscounted"
+				},
+				{
+					"text": "Hide the cheese at home",
+					"next": "end_hide",
+					"if": "heist_cheese and (heist_escape_clean or heist_escape_messy)"
+				},
+				{
+					"text": "Return the cheese dramatically",
+					"next": "end_return",
+					"if": "heist_cheese and (heist_escape_clean or heist_escape_messy)"
+				},
+				{
+					"text": "Eat the cheese",
+					"next": "end_eat",
+					"if": "heist_cheese and (heist_escape_clean or heist_escape_messy)"
+				},
+				{
+					"text": "Go home empty-pawed",
+					"if": "!heist_cheese",
+					"next": "end_empty"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"end_empty": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (ending: no cheese, but everyone got home)",
+			"set": {
+				"heist_ending_empty": true
+			},
+			"next": "tally"
+		},
+		"caught": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (ending: the crew is caught in a butterfly net)",
+			"set": {
+				"heist_ending_caught": true,
+				"heist_cheese": false,
+				"heist_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "The Cheese Caper",
+				"text": "[PLACEHOLDER] Caught! Try again next year."
 			}
 		}
 	}

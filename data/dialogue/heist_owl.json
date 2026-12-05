@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist guard. Trick/bribe/distract/calm checks calm it; hiding only skips it (heist_owl_skipped); fighting raises heist_alarm by 2.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -27,6 +27,36 @@
 					},
 					"success": "o1_ok",
 					"failure": "o1_no"
+				},
+				{
+					"text": "Trade a shiny button",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Button Economics"
+					},
+					"success": "bribe_ok",
+					"failure": "bribe_no"
+				},
+				{
+					"text": "Ask it a riddle",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Riddle Stalling"
+					},
+					"success": "dist_ok",
+					"failure": "dist_no"
+				},
+				{
+					"text": "Fluff its feathers kindly",
+					"check": {
+						"skill": "animal_handling",
+						"dc": 10,
+						"learn": "Feather Grooming"
+					},
+					"success": "calm_ok",
+					"failure": "calm_no"
 				},
 				{
 					"text": "Challenge the owl",
@@ -57,9 +87,9 @@
 		"o1_ok": {
 			"speaker": "Owl",
 			"portrait": "#907050",
-			"text": "[PLACEHOLDER] (beat: a cheese with legs, unnoticed)",
+			"text": "[PLACEHOLDER] (beat: a cheese with legs, unnoticed... probably)",
 			"set": {
-				"heist_owl_calm": true
+				"heist_owl_skipped": true
 			}
 		},
 		"o1_no": {
@@ -78,6 +108,57 @@
 				"type": "start_combat",
 				"group": "owl",
 				"flag": "owl_hostile"
+			},
+			"add": {
+				"heist_alarm": 2
+			}
+		},
+		"bribe_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl admires the button)",
+			"set": {
+				"heist_owl_calm": true
+			}
+		},
+		"bribe_no": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl takes the button and the hat)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"dist_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl is still thinking)",
+			"set": {
+				"heist_owl_calm": true
+			}
+		},
+		"dist_no": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: the owl knows the answer, and says it loudly)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"calm_ok": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: a contented hoo)",
+			"set": {
+				"heist_owl_calm": true
+			}
+		},
+		"calm_no": {
+			"speaker": "Owl",
+			"portrait": "#907050",
+			"text": "[PLACEHOLDER] (beat: ruffled, in every sense)",
+			"add": {
+				"heist_alarm": 1
 			}
 		}
 	}
