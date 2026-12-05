@@ -55,6 +55,7 @@ func use_ruleset(adventure_ruleset: String) -> void:
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)
+	ruleset.register_hooks(self)   # rulesets may hook events too (Lancer: heat on ability use)
 
 
 func _ready() -> void:

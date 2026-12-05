@@ -234,3 +234,91 @@ func sheet_lines(u) -> Array:
 ## open(unit) and a `done` signal). "" = this ruleset has none (the menu hides the button).
 func ui_path(_kind: String) -> String:
 	return ""
+
+
+# --- Engine hooks (added for Lancer; additive, base versions keep 5e behaviour) --------------
+## Rulesets whose units are not "one HP pool + one target number" (Lancer: structure, heat, armor,
+## E-defense, quick/full actions) plug in here. Every default is a no-op that matches today's code.
+
+## Called by Rules.use_ruleset after modules load: hook events the same way modules do.
+func register_hooks(_rules) -> void:
+	pass
+
+
+## End of Unit.recalc_stats: derive this system's numbers (max_hp, ac, speed, abilities, u.rs).
+func recalc(_u) -> void:
+	pass
+
+
+## Unit.take_damage, after resistances and before temp HP: armor, heat damage... Returns HP damage.
+func damage_taken(_u, amount: int, _element: String) -> int:
+	return amount
+
+
+## HP reached 0. Return true if the unit stays up (Lancer: loses a structure point, HP refills).
+func on_zero_hp(_u) -> bool:
+	return false
+
+
+## The defense an ability is rolled against (Lancer: tech attacks use E-Defense).
+func defense_against(u, _ability: Dictionary) -> int:
+	return defense(u)
+
+
+## Damage on a critical hit, given the first damage roll.
+func crit_damage(dmg_expr: String, first_roll: int) -> int:
+	return first_roll + crit_extra(dmg_expr)
+
+
+## Turn order from initiative rolls (unit -> int). Lancer alternates sides instead.
+func order_turns(units: Array, rolls: Dictionary) -> Array:
+	var out := units.duplicate()
+	out.sort_custom(func(a, b): return rolls[a] > rolls[b])
+	return out
+
+
+## Extra per-ability gate beyond action economy and uses (Lancer: once-per-turn Overcharge, disabled mounts).
+func can_use_ability(_u, _ability_id: String, _ability: Dictionary) -> bool:
+	return true
+
+
+## Long rest / full repair: reset this system's pools (Unit.long_rest).
+func rest(_u) -> void:
+	pass
+
+
+## Whether a party unit can advance now (pause menu badge, level-up button).
+func can_level_up(u) -> bool:
+	return u.cls != "" and u.level < level_cap() and GameState.party_xp >= xp_for_level(u.level + 1)
+
+
+## Extra line under the HUD's turn status (Lancer: heat / structure / stress). "" = none.
+func hud_line(_u) -> String:
+	return ""
+
+
+## Name tag text above a unit.
+func unit_label(u) -> String:
+	return "%s %d/%d" % [u.display_name, u.hp, u.max_hp] if u.alive else "%s DOWN" % u.display_name
+
+
+## Character creator: build this ruleset's tabs into `tabs` and return true to replace the 5e
+## class/origin/abilities/skills tabs (Identity name and Look stay). Default: false (5e tabs).
+func creator_tabs(_creator, _tabs) -> bool:
+	return false
+
+
+## Character creator: finish the units.json-style entry (`def` holds name, appearance, level).
+func creator_def(_creator, def: Dictionary) -> Dictionary:
+	return def
+
+
+## Content this ruleset adds to the shared tables, merged by GameState at load (ids must not clash;
+## prefix them). {"units": "res://data/rulesets/<id>/units.json", ...}. Validated by validate_content().
+func content() -> Dictionary:
+	return {}
+
+
+## Checks this ruleset's own content even when another ruleset is active (boot validation).
+func validate_content(_p: Array) -> void:
+	pass
