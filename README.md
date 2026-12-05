@@ -164,9 +164,11 @@ bridge; `tools/build_24xx_rooms.tscn` writes only `rooms/24xx_derelict_*.tscn`).
 in the same folder (merged like packs; ids start `<system>_`). An adventure picks one: `"ruleset": "custom", "system": "<id>"`
 (or `--system <id>`). The file covers meta/licence, stats, skills, descriptor tags, a dice model (`pool_keep`, `sum`, `count`,
 `fate`), ordered result bands (critical/success/partial/fail/fumble), a difficulty ladder or target, resources (hp + meters with
-automatic spends), harm, combat style, trackers, advancement and a stub creator. The validator checks every system file by
+automatic spends), harm, combat style, trackers, advancement with a level-up screen for its grants, named pick lists, and a character creator built from
+ordered steps (name/look, class, background, stats by array/point buy/fixed/roll, skills, descriptor tags, gear, picks,
+starting resources, free text). The validator checks every system file by
 field. Shipped: `24xx_data` (24XX re-expressed; adventure `24xx_derelict_data` reuses the 24XX rooms and dialogue) and
-`fu_classic` (FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0; dice only).
+`fu_classic` (FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0; dice, descriptors and its creator).
 Test: `-- --adventure 24xx_derelict_data --custom-test` ("[custom] RESULT ... done=true").
 
 ### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)

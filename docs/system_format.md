@@ -19,13 +19,15 @@ adventure's `"system"`, else the first system folder in alphabetical order.
 The format is meant to be filled in by a form: every field has one type, enums are closed lists of words,
 lists of records are arrays of flat objects, and the only expression language is dice notation
 (`NdX`, `NdX+M`, `NdF`). Unknown keys are ignored; keys starting with `_` are comments.
-`"format": 2` is required (the version of this document). Format 1 files (classes and backgrounds keyed by id)
-still load; format 2 makes them lists of records with an `"id"`, which suits forms. Edit a system in the editor:
+`"format": 3` is the version of this document. Format 1 files (classes and backgrounds keyed by id) and format 2
+files (the same as lists of records with an `"id"`, which suits forms) still load; format 3 adds `lists` and the
+character creator's `creator.steps`. Edit a system in the editor:
 **Story > Systems** (meta, stats/skills/tags, resolution, bands with live odds, difficulty, resources, harm, combat,
-advancement, classes/backgrounds, trackers, a dice tester, and the validator's problems).
+advancement, classes/backgrounds and their picks, lists, creator steps with a **Preview creator** button, trackers,
+a dice tester, and the validator's problems).
 
 Shipped examples: `data/systems/24xx_data/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
-`data/systems/fu_classic/` (FU Classic, dice and bands only).
+`data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation).
 
 ---
 
@@ -147,8 +149,19 @@ How a dialogue's `"dc"` number enters the model.
 `{"type": "ruleset", "clock": id, "add": n}`. Also `{"harm": n, "who": "leader"|"all"}`.
 
 ## advancement
-`{"mode": "none"|"xp"|"milestone", "level_cap", "xp": [xp for level 2, 3, ...], "per_level": {"stat_points", "skill_ranks", "picks"}}`.
-`xp` levels use the shared XP; what a level grants is recorded in `Unit.rs["unspent"]` (no level-up screen yet).
+| Field | Type | Meaning |
+|---|---|---|
+| `mode` | enum `none` \| `xp` \| `milestone` | `xp`: the shared party XP reaching `xp[level-2]` lets a unit gain a level (party menu > Level up); `milestone`: a dialogue event `{"type": "ruleset", "advance": true}` gives every party member a level |
+| `level_cap` | int | |
+| `xp` | array of ints | XP for level 2, 3, ... |
+| `per_level` | object `{"stat_points", "skill_ranks", "picks"}` | grants each new level adds to `Unit.rs["unspent"]` |
+| `pick_list` | string | the `lists` id level-up picks come from (required when `per_level.picks` > 0) |
+| `max_rank` | int | the highest skill rank a level-up rank can reach (default 99) |
+
+The level-up dialog (`scripts/rulesets/custom/level_up_dialog.gd`, the ruleset's `ui_path("level_up")`) gains the level
+and spends grants one at a time: a stat point raises a stat by 1 (up to its `max`, into `rs.stats`), a skill rank adds
+to `rs.skill_ranks`, a pick takes a list entry not taken yet (its abilities, skill and items, recorded in `rs.picks`).
+The party menu shows the button while `can_level_up` is true: XP reached, or grants are left to spend.
 
 ## classes, backgrounds
 `classes`: `[{"id", "name", "desc", <hp_field>, "skills", "equipment", "levels": {"1": {"abilities"}}, "picks", "preset"}]`
@@ -157,9 +170,63 @@ Format 1 wrote both as objects keyed by id (`{id: {...}}`); the ruleset turns ei
 Custom stats live in `Unit.rs["stats"]`, not in the engine's six scores.
 Each class should have a sample unit with the same id (test runs and companions).
 
-## creator (stub; step 3 designs it)
-`{"mode": "array"|"point_buy", "array": [6 ints], "tabs": [...], "picks_title", "note"}`. The shared creator is used:
-background (if any) then the class's picks; scores are the six engine stats.
+## lists (array, optional)
+Named lists that `picks`/`gear` steps and level-up picks choose from:
+`{"id", "name", "kind", "entries": [{"id", "name", "desc", "abilities"?, "items"?, "skill"?, "status"?}]}`.
+- `kind`: `abilities` \| `items` \| `statuses` \| `text` (a hint; `text` entries are also written on the sheet as gear).
+- An entry grants: `abilities` (ids, added to the unit through `Unit.rs["abilities"]`), `items` (`{id: n}` added to the
+  party inventory), `skill` (trained, `Unit.rs["skills"]`), `status` (a lasting passive; creator only, not level-up).
+
+## creator (format 3: ordered steps)
+`{"steps": [step, ...]}`. The creator (`scenes/custom_creator.tscn`, `scripts/rulesets/custom/creator.gd`; its state
+and checks are `CustomCreator`, `scripts/rulesets/custom/creator_model.gd`) draws one tab per step, in order; steps
+with the same `tab` share a tab. **Begin** stays disabled while any step has a problem (listed under the preview).
+Files without `steps` (format 1/2) get: `name_look`, `class`, `background` if there are backgrounds, and `stats`
+(array or fixed) if there are stats.
+
+Every step has:
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | string | unique among the steps; the key of its value |
+| `type` | enum | one of the types below |
+| `title` | string | the tab name (and heading) |
+| `tab` | string | optional: put this step on another step's tab |
+| `help` | string | shown under the title |
+| `required` | bool | the step must be completed before Begin |
+
+Types and their own fields:
+| type | Fields | Player's choice | Stored on the character |
+|---|---|---|---|
+| `name_look` | `max_length` (name, default 20) | name, body, species, and a **Look** tab (the shared appearance editor) | `name`, `appearance` |
+| `class` | | a class, then one option of each of the class's `picks` | `class` (hp, skills, equipment, level-1 abilities) and the picks' grants |
+| `background` | | a background | `background`; its skill is trained |
+| `stats` | `mode`: `array` (`array`: one value per stat, assigned as a permutation), `point_buy` (`points`, `min`, `max`, `cost`: `[{"value", "cost"}]` covering min..max, empty = 1 per step above min; `spend_all`), `fixed` (each stat's `default`), `roll` (`dice`: `NdX` or `NdX+M` per stat, clamped to the stat's min/max; `rerolls`: whole rerolls allowed) | values | `Unit.rs["stats"]` (and the unit's `"stats"`) |
+| `skills` | `mode`: `pick` (`count`) or `ranks` (`budget`, `max_rank`); `from`: skill ids (empty = all) | skills, or ranks | `"skills"` / `Unit.rs["skill_ranks"]` |
+| `tags` | `slots`: `[{"tag", "placeholder", "suggestions": [strings], "optional"}]`, `max_length` | free text per tag slot (suggestions are a menu, not a limit) | `Unit.rs["tags"]` |
+| `gear` | `mode`: `list` (`list`, `count`) or `text` (`count`, `label`, `placeholder` e.g. "adjective + noun", `suggestions`, `max_length`) | entries of a list, or free-text items | list: the entries' grants; text: `Unit.rs["gear"]` (descriptive, on the sheet) |
+| `picks` | `list`, `count` | entries of a list | their grants; ids in `Unit.rs["picks"]` |
+| `resources` | `resources`: meter ids (empty = all), `budget` (max total, 0 = none) | starting values within each meter's min..max | `Unit.rs[meter]` |
+| `text` | `fields`: `[{"id", "label", "placeholder", "multiline", "optional"}]`, `max_length` | free text | `Unit.rs["text"][field]` |
+
+Checks: a required step must be complete (name given, each array value used once, stats rolled, `count` skills/entries
+chosen, all ranks spent, every non-optional tag slot and text field filled). Limits apply to every step: point-buy
+budget and min/max, ranks over budget or `max_rank`, more than `count`, text over `max_length`, resources over `budget`.
+
+The finished units.json-style entry carries `"rs": {...}` (stats, tags, text, gear, skill_ranks, skills, abilities,
+picks, meters), which the unit copies into `Unit.rs` (saved with the unit), plus `"_creator"` (the step values) so the
+editor's companion tools can load the character back. Companions saved from the creator are units.json entries like any
+other. Run `-- --creator-preview --system <id>` (Story > Systems > Preview creator) to try a system's creator.
+
+Example (FU Classic, abridged):
+```json
+"creator": {"steps": [
+  {"id": "identity", "type": "name_look", "title": "Identity", "required": true},
+  {"id": "descriptors", "type": "tags", "title": "Descriptors", "required": true, "max_length": 24,
+   "slots": [{"tag": "body", "suggestions": ["Strong", "Agile"]}, {"tag": "flaw", "suggestions": ["Reckless"]}]},
+  {"id": "gear", "type": "gear", "title": "Gear", "mode": "text", "count": 2, "placeholder": "adjective + noun", "required": true},
+  {"id": "fu_points", "type": "resources", "title": "FU points", "resources": ["fu"], "budget": 1}
+]}
+```
 
 ## text
 `{"bonus_word": "step", "keep_text": true}`: display only.
@@ -175,8 +242,8 @@ background (if any) then the class's picks; scores are the six engine stats.
 - Per-ability custom outcomes (only global bands), counter-attacks, clocks driven by combat.
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
   boxes of different sizes, consequences.
-- Advancement grants beyond counting them (no level-up screen), skill improvement by use.
-- A creator beyond the shared one (step 3).
+- Skill improvement by use; level-up grants other than stat points, skill ranks and list picks; statuses from level-up picks.
+- Free-text gear has no rules effect (it is descriptive); creator steps that depend on another step's choice.
 
 ## 24XX as data: differences from the coded `24xx` ruleset
 `data/systems/24xx_data/system.json` runs the `24xx_derelict` rooms, dialogue and content unchanged. Known differences:

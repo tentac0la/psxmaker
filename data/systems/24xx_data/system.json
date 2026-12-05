@@ -1,6 +1,6 @@
 {
 	"_doc": "24XX (derelict pack) re-expressed as a system file (docs/system_format.md). Reuses the 24xx_* content of data/rulesets/24xx (items, abilities, statuses, units).",
-	"format": 2,
+	"format": 3,
 	"meta": {
 		"name": "24XX (data port)",
 		"version": "1.0",
@@ -434,22 +434,31 @@
 		}
 	],
 	"creator": {
-		"mode": "array",
-		"array": [
-			10,
-			10,
-			10,
-			10,
-			10,
-			10
-		],
-		"tabs": [
-			"Identity",
-			"Picks",
-			"Look"
-		],
-		"picks_title": "Career",
-		"note": "24XX has no ability scores: leave this tab as it is. Your career and background are on the Career tab."
+		"steps": [
+			{
+				"id": "identity",
+				"type": "name_look",
+				"title": "Identity",
+				"help": "Your name and look.",
+				"required": true
+			},
+			{
+				"id": "career",
+				"type": "class",
+				"title": "Career",
+				"tab": "Career",
+				"help": "Your career sets your hit points, trained skills, gear and actions.",
+				"required": true
+			},
+			{
+				"id": "background",
+				"type": "background",
+				"title": "Background",
+				"tab": "Career",
+				"help": "Where you come from: one more trained skill.",
+				"required": true
+			}
+		]
 	},
 	"text": {
 		"bonus_word": "step",

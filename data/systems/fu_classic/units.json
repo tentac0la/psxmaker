@@ -15,6 +15,17 @@
 			"edge": "Lucky",
 			"flaw": "Reckless"
 		},
-		"equipment": {}
+		"equipment": {},
+		"rs": {
+			"text": {
+				"concept": "Runaway apprentice",
+				"drive": "Prove the guild wrong",
+				"relationship": "Sister in the city watch"
+			},
+			"gear": [
+				"Stolen Spellbook",
+				"Lucky Coin"
+			]
+		}
 	}
 }

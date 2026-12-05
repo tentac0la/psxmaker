@@ -53,6 +53,7 @@ func run(m) -> void:
 	_unit_checks(rs)
 	_creator_checks(rs)
 	_fu_checks(rs)
+	_steps_checks(rs)
 	rs.use_system("")
 	await _adventure(rs)
 	var done: bool = GameState.get_flag("adventure_complete_24xx_derelict_data")
@@ -205,6 +206,20 @@ func _creator_checks(rs: RulesetCustom) -> void:
 			detail += " " + cid
 	ok("creator_builds_characters", good, detail)
 	ok("creator_scores", rs.creator_scores()["array"] == [10, 10, 10, 10, 10, 10] and rs.default_class() != "" and rs.creator_picks_title() == "Career")
+	# the same characters through the format-3 steps (identity, career, background)
+	var cc := CustomCreator.new(rs)
+	ok("steps_24xx_required_name", not cc.can_begin() and cc.problems().any(func(m): return str(m).contains("name")), str(cc.problems()))
+	cc.name = "Vex"
+	var steps_ok := true
+	for cid in rs.creator_classes():
+		cc.set_class(cid)
+		for bid in rs.backgrounds():
+			cc.background = bid
+			var def := cc.build_def()
+			var bsk := str(rs.backgrounds()[bid]["skill"])
+			steps_ok = steps_ok and cc.can_begin() and def["class"] == cid and bsk in def["skills"] and def.has("start_items") \
+				and def["system"] == "24xx_data" and def["background"] == bid
+	ok("steps_24xx_build", steps_ok)
 
 
 ## FU Classic, a system written only as data: even/odd six-band table, bonus/penalty dice cancel, descriptors.
@@ -241,6 +256,138 @@ func _fu_checks(rs: RulesetCustom) -> void:
 	ok("fu_critical_branch", crit)
 	ok("fu_check_ids", rs.check_ids() == PackedStringArray(["body", "edge", "flaw", "mind"]) and rs.is_check_id("body"))
 	hero.queue_free()
+
+
+## Format-3 creator steps driven headlessly: FU Classic's form, then a made-up system with every stats mode,
+## skill ranks, picks, resources and a level-up grant spend.
+func _steps_checks(rs: RulesetCustom) -> void:
+	rs.use_system("fu_classic")
+	var cc := CustomCreator.new(rs)
+	var types: Array = cc.steps().map(func(s): return str(s["type"]))
+	ok("fu_steps", types == ["name_look", "text", "class", "tags", "gear", "text", "resources"], str(types))
+	ok("fu_required_blocks", not cc.can_begin() and cc.problems().size() >= 4, str(cc.problems()))
+	cc.name = "Moss"
+	cc.values["concept"]["concept"] = "Hedge witch"
+	for t in ["body", "mind", "edge", "flaw"]:
+		cc.values["descriptors"][t] = {"body": "Wiry", "mind": "Herb-wise", "edge": "Cat familiar", "flaw": "Superstitious"}[t]
+	cc.values["gear"] = ["Gnarled Staff", "Pungent Satchel"]
+	ok("fu_drive_required", not cc.can_begin() and cc.problems().size() == 1 and str(cc.problems()[0]).contains("Drive"), str(cc.problems()))
+	cc.values["drive"] = {"drive": "Lift the curse", "relationship": "Owes the miller"}
+	cc.values["descriptors"]["flaw"] = "x".repeat(30)
+	ok("fu_max_length", not cc.can_begin())
+	cc.values["descriptors"]["flaw"] = "Superstitious"
+	cc.values["fu_points"]["fu"] = 2
+	ok("fu_resource_budget", not cc.can_begin())
+	cc.values["fu_points"]["fu"] = 1
+	ok("fu_can_begin", cc.can_begin(), str(cc.problems()))
+	var def := cc.build_def()
+	var hero := Unit.new()
+	hero.setup("fu_built", def)
+	hero.faction = "party"
+	main.world.add_child(hero)
+	ok("fu_def", def["rs"]["tags"]["mind"] == "Herb-wise" and def["rs"]["gear"] == ["Gnarled Staff", "Pungent Satchel"]
+		and def["rs"]["text"]["drive"] == "Lift the curse" and def["class"] == "fu_classic_hero")
+	ok("fu_unit_rs", rs.has_tag(hero, "flaw") and str(hero.rs["tags"]["flaw"]) == "Superstitious" and rs.meter(hero, "fu") == 1
+		and rs.unit_mod(hero, "body") == 1)
+	var back := Unit.new()
+	back.setup("fu_built", def)
+	back.from_save(JSON.parse_string(JSON.stringify(hero.to_save())))
+	ok("fu_save_round_trip", str(back.rs["tags"]["body"]) == "Wiry" and str(back.rs["text"]["concept"]) == "Hedge witch"
+		and back.rs["gear"].size() == 2)
+	var reload := CustomCreator.new(rs)
+	reload.load_def(JSON.parse_string(JSON.stringify(def)))
+	ok("fu_load_def", reload.name == "Moss" and reload.values["gear"] == ["Gnarled Staff", "Pungent Satchel"] and reload.can_begin())
+	# the creator scene builds from the steps (no clicks)
+	var prev: Ruleset = Rules.ruleset
+	Rules.ruleset = rs
+	var scene: Control = load("res://scenes/custom_creator.tscn").instantiate()
+	main.add_child(scene)
+	ok("fu_creator_scene", scene.get("model") != null and scene._step_boxes.size() == 7 and scene._begin.disabled)
+	scene.queue_free()
+	Rules.ruleset = prev
+	hero.queue_free()
+	back.free()
+	_made_up_checks(rs)
+
+
+func _made_up_checks(rs: RulesetCustom) -> void:
+	var sysd := {"format": 3, "meta": {"name": "T", "version": "1", "author": "a", "licence": "l", "credit": "c", "source_url": "u"},
+		"stats": [{"id": "might", "name": "Might", "min": 1, "max": 18, "default": 3}, {"id": "wits", "name": "Wits", "min": 1, "max": 18, "default": 3}],
+		"skills": [{"id": "climb", "name": "Climb", "stat": "might"}, {"id": "lore", "name": "Lore", "stat": "wits"}, {"id": "talk", "name": "Talk"}],
+		"resolution": {"family": "sum", "die": 6, "dice": 2, "modifiers": {"rank": "add", "stat": "none"}},
+		"bands": [{"result": "success", "label": "Yes", "min": 7}, {"result": "fail", "label": "No", "max": 6}],
+		"difficulty": {"mode": "target"}, "harm": {"hp_field": "hp"},
+		"resources": [{"id": "hp", "role": "hp"}, {"id": "luck", "name": "Luck", "role": "meter", "min": 0, "max": 5, "start": 2}],
+		"advancement": {"mode": "xp", "level_cap": 3, "xp": [10, 20], "per_level": {"stat_points": 1, "skill_ranks": 1, "picks": 1}, "pick_list": "tricks"},
+		"lists": [{"id": "tricks", "name": "Tricks", "entries": [{"id": "dodge", "name": "Dodge", "skill": "talk"}, {"id": "kit", "name": "Kit", "items": {"healing_potion": 1}}]}],
+		"classes": [{"id": "t_hero", "name": "Hero", "hp": 6}],
+		"creator": {"steps": [
+			{"id": "pb", "type": "stats", "title": "Buy", "mode": "point_buy", "points": 4, "min": 1, "max": 4,
+				"cost": [{"value": 1, "cost": 0}, {"value": 2, "cost": 1}, {"value": 3, "cost": 2}, {"value": 4, "cost": 4}], "required": true},
+			{"id": "sk", "type": "skills", "title": "Skills", "mode": "ranks", "budget": 2, "max_rank": 1, "required": true},
+			{"id": "tr", "type": "picks", "title": "Tricks", "list": "tricks", "count": 1, "required": true},
+			{"id": "lk", "type": "resources", "title": "Luck", "resources": ["luck"]}]}}
+	var probs: Array = []
+	rs.validate_data("t_sys", sysd, probs, GameState.abilities_db, GameState.items_db, GameState.statuses_db, {"t_hero": {}})
+	ok("steps_validate_clean", probs.is_empty(), str(probs))
+	rs.use_system("t_sys")
+	var cc := CustomCreator.new(rs)
+	ok("pb_start", cc.values["pb"] == {"might": 1, "wits": 1} and not cc.can_begin())
+	ok("pb_buy", cc.buy("pb", "might", 1) and cc.buy("pb", "might", 1) and cc.buy("pb", "wits", 1) and cc.points_spent(cc.step("pb"), cc.values["pb"]) == 3)
+	ok("pb_budget_enforced", not cc.buy("pb", "might", 1) and cc.values["pb"]["might"] == 3)
+	cc.values["pb"] = {"might": 4, "wits": 4}
+	ok("pb_over_budget_flagged", cc.problems().any(func(m): return str(m).contains("over budget")))
+	cc.values["pb"] = {"might": 3, "wits": 2}
+	cc.values["sk"] = {"climb": 2}
+	ok("ranks_max_flagged", cc.problems().any(func(m): return str(m).contains("at most 1")))
+	cc.values["sk"] = {"climb": 1, "lore": 1}
+	cc.values["tr"] = ["dodge"]
+	ok("made_up_can_begin", cc.can_begin(), str(cc.problems()))
+	var def := cc.build_def()
+	ok("made_up_def", def["rs"]["stats"] == {"might": 3, "wits": 2} and def["rs"]["skill_ranks"] == {"climb": 1, "lore": 1}
+		and "talk" in def["rs"]["skills"] and int(def["rs"]["luck"]) == 2, str(def["rs"]))
+	# roll mode: same seed, same stats; rerolls run out
+	var rsys: Dictionary = sysd.duplicate(true)
+	rsys["creator"]["steps"][0] = {"id": "pb", "type": "stats", "title": "Roll", "mode": "roll", "dice": "3d6", "rerolls": 1, "required": true}
+	rs.set_system_data("t_sys", rsys)
+	var r1 := CustomCreator.new(rs)
+	var r2 := CustomCreator.new(rs)
+	ok("roll_needs_rolling", r1.problems().any(func(m): return str(m).contains("roll")))
+	r1.roll("pb", 1234)
+	r2.roll("pb", 1234)
+	var v1: Dictionary = r1.values["pb"]
+	ok("roll_deterministic", v1 == r2.values["pb"] and int(v1["might"]) >= 3 and int(v1["might"]) <= 18, str(v1))
+	ok("roll_reroll_limit", r1.roll("pb", 99) and not r1.roll("pb", 98))
+	# array mode keeps a permutation
+	rsys["creator"]["steps"][0] = {"id": "pb", "type": "stats", "title": "Array", "mode": "array", "array": [4, 2], "required": true}
+	rs.set_system_data("t_sys", rsys)
+	var ar := CustomCreator.new(rs)
+	ar.cycle_array("pb", "wits", 1)
+	ok("array_swap", ar.values["pb"] == {"might": 2, "wits": 4} and ar.can_begin() == false)
+	# a unit made from the def: stats/ranks/skills from Unit.rs, then a level up and grant spends
+	rs.set_system_data("t_sys", sysd)
+	var u := Unit.new()
+	u.setup("t_hero", def)
+	u.faction = "party"
+	main.world.add_child(u)
+	ok("unit_stats_from_rs", rs.stat_value(u, "might") == 3 and "talk" in u.proficient_skills and rs.unit_mod(u, "climb") == 1)
+	ok("no_level_yet", not rs.can_level_up(u))
+	var xp0: int = GameState.party_xp
+	GameState.party_xp = 10
+	ok("can_level", rs.can_level_up(u) and rs.advance(u) and u.level == 2 and rs.unspent(u) == {"stat_points": 1, "skill_ranks": 1, "picks": 1})
+	ok("spend_stat", rs.spend_grant(u, "stat_points", "wits") and rs.stat_value(u, "wits") == 3 and not rs.spend_grant(u, "stat_points", "wits"))
+	ok("spend_rank", rs.spend_grant(u, "skill_ranks", "talk") and rs.unit_mod(u, "talk") == 1)
+	var pots := int(GameState.inventory.get("healing_potion", 0))
+	ok("spend_pick", not rs.spend_grant(u, "picks", "dodge") and rs.spend_grant(u, "picks", "kit") and int(GameState.inventory.get("healing_potion", 0)) == pots + 1)
+	ok("grants_spent", not rs.has_unspent(u) and not rs.can_level_up(u))
+	GameState.party_xp = xp0
+	var u2 := Unit.new()
+	u2.setup("t_hero", def)
+	u2.from_save(JSON.parse_string(JSON.stringify(u.to_save())))
+	ok("level_up_saved", rs.stat_value(u2, "wits") == 3 and "kit" in u2.rs["picks"])
+	u.queue_free()
+	u2.free()
+	rs.use_system("")
 
 
 func _adventure(rs: RulesetCustom) -> void:
