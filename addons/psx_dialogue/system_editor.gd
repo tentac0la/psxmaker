@@ -911,6 +911,7 @@ func _combat_section() -> void:
 	_label(r, "rounds")
 	_int(r, op, "rounds", 1, 0, 99)
 	_float(_row(_form, "defend partial harm x"), c, "defend_partial_damage", 0.5)
+	_check(_row(_form, "help action"), c, "help_action", "an action in a fight gets a downed ally up (BG3 Help)", false)
 
 
 func _statuses_section() -> void:

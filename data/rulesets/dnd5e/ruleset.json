@@ -1,5 +1,6 @@
 {
 	"_doc": "Ruleset registry entry: id = this folder name. script = the Ruleset subclass. See docs/ruleset_layer.md.",
 	"name": "D&D 5e (SRD 5.2.1)",
-	"script": "res://scripts/rulesets/dnd5e/ruleset.gd"
+	"script": "res://scripts/rulesets/dnd5e/ruleset.gd",
+	"help_action": true
 }

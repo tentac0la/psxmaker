@@ -90,7 +90,8 @@ godot --headless --editor --path . -- --psx-dialogue-selftest   # then git check
 ### Adding a system: checklist
 1. `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`; implement the interface (checks, attacks,
    defense/health labels, advancement, `tables()`, `validate()`, `supports_module()`, `ui_path()`).
-2. `data/rulesets/<id>/ruleset.json` with `name` and `script`.
+2. `data/rulesets/<id>/ruleset.json` with `name` and `script` (optional `"help_action": true` turns on the BG3-style
+   Help action, clicking a downed ally in a fight to get them up; only 5e has it. Custom systems: `combat.help_action`).
 3. An adventure with `"ruleset": "<id>"` (Story > Adventures has no field for it yet: edit the JSON).
 4. Test: `-- --ruleset <id> --smoke`, `-- --adventure <id>`; boot shows `[data] 0 problem(s)`.
 5. Provide or hide each form below (via `ui_path` returning your own screen, or "" to hide it).

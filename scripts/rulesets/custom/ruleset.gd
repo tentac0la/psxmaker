@@ -32,6 +32,11 @@ func supports_module(_module_id: String) -> bool:
 	return false   # the 5e modules assume d20 math
 
 
+## system.json combat.help_action (Systems form: Combat > "Help action").
+func help_action() -> bool:
+	return bool(sys().get("combat", {}).get("help_action", false))
+
+
 # --- Systems ----------------------------------------------------------------------------
 
 static func system_ids() -> PackedStringArray:

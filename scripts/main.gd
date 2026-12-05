@@ -1171,7 +1171,7 @@ func _combat_click() -> void:
 	if busy or u == null or combat.is_ai_controlled(u):
 		return
 	var obj = _pick_object()
-	if selected_ability == "" and obj is Unit and obj.faction == "party" and not obj.alive:
+	if selected_ability == "" and obj is Unit and obj.faction == "party" and not obj.alive and Rules.ruleset.help_action():
 		if MoveRules.flat_dist(u.global_position, obj.global_position) > TALK_RANGE:
 			hud.post("Get next to %s to help them up." % obj.display_name)
 		elif not u.has_action:

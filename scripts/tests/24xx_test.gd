@@ -59,6 +59,7 @@ func run(m) -> void:
 
 
 func _core_checks(rs: Ruleset24xx) -> void:
+	ok("no_bg3_help_action", not rs.help_action() and Ruleset.create({}, "dnd5e").help_action())
 	ok("bands", rs.tier(2) == "fail" and rs.tier(3) == "mixed" and rs.tier(4) == "mixed" and rs.tier(5) == "full" and rs.tier(6) == "full")
 	ok("pool_sizes", rs.roll_pool(0)["rolls"].size() == 1 and rs.roll_pool(1)["rolls"].size() == 2 and rs.roll_pool(-2)["rolls"].size() == 3
 		and rs.roll_pool(9)["rolls"].size() == 3)

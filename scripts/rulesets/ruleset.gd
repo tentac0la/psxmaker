@@ -97,6 +97,12 @@ func supports_module(module_id: String) -> bool:
 	return false
 
 
+## BG3-style Help: an action to get a downed party member back up mid-fight (click them).
+## Off unless the manifest (data/rulesets/<id>/ruleset.json) says "help_action": true; 5e turns it on.
+func help_action() -> bool:
+	return bool(manifest(id).get("help_action", false))
+
+
 ## Appends problems with this ruleset's own tables and references to `p`.
 func validate(_p: Array) -> void:
 	pass
