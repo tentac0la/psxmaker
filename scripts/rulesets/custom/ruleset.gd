@@ -730,6 +730,21 @@ func effect_dc(_u) -> int:
 
 func attach(rules_node: Node) -> void:
 	rules_node.hook("attack_resolved", _on_attack)
+	rules_node.hook("unit_abilities", _on_unit_abilities)
+
+
+## Abilities a creator pick or a level-up pick gave (Unit.rs["abilities"]).
+func _on_unit_abilities(ctx: Dictionary) -> void:
+	var u = ctx.get("unit")
+	if u == null:
+		return
+	var abil: Array = ctx["abilities"]
+	var own = u.rs.get("abilities", [])
+	if not own is Array:
+		own = u.base.get("rs", {}).get("abilities", []) if u.base.get("rs", {}) is Dictionary else []
+	for a in own:
+		if not str(a) in abil:
+			abil.append(str(a))
 
 
 func _on_attack(ctx: Dictionary) -> void:
@@ -749,6 +764,14 @@ func _on_attack(ctx: Dictionary) -> void:
 # --- Units ----------------------------------------------------------------------------------------------
 
 func recalc(u, m: Dictionary) -> void:
+	var seed = u.base.get("rs", {})   # creator-made characters: their starting rules state (stats, tags, text...)
+	if seed is Dictionary:
+		for k in seed:
+			if not u.rs.has(k):
+				u.rs[k] = seed[k].duplicate(true) if (seed[k] is Dictionary or seed[k] is Array) else seed[k]
+	for sk in u.rs.get("skills", []):
+		if not sk in u.proficient_skills:
+			u.proficient_skills.append(sk)
 	var h := _sec("harm")
 	var cd: Dictionary = u.class_def()
 	if not cd.is_empty():
@@ -795,6 +818,10 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 			who = [who[0]]
 		for u in who:
 			out.append("%s takes %d harm." % [u.display_name, u.take_damage(int(ev["harm"]))])
+	if bool(ev.get("advance", false)):   # a milestone: every party member gains a level
+		for u in party:
+			if advance(u):
+				out.append("%s reaches level %d." % [u.display_name, u.level])
 	for r in meters():
 		var rid := str(r["id"])
 		var amount := 0
@@ -826,9 +853,18 @@ func xp_for_level(level: int) -> int:
 
 
 func can_level_up(u) -> bool:
+	if has_unspent(u):
+		return true   # grants left to spend (the level-up dialog)
 	if str(_sec("advancement").get("mode", "none")) != "xp":
 		return false
-	return u.level < level_cap() and int(u.xp) >= xp_for_level(u.level + 1)
+	return xp_reached(u)
+
+
+## The shared party XP reached the next level (and the cap allows it).
+func xp_reached(u) -> bool:
+	var gs = _gs()
+	return str(_sec("advancement").get("mode", "none")) == "xp" and gs != null and u.level < level_cap() \
+		and int(gs.party_xp) >= xp_for_level(u.level + 1)
 
 
 func proficiency(_level: int) -> int:
@@ -867,16 +903,177 @@ func sheet_lines(u) -> Array:
 		if has_tag(u, str(t["id"])):
 			var own: Dictionary = u.rs.get("tags", {})
 			lines.append("%s: %s" % [t.get("name", t["id"]), own.get(t["id"], u.base.get("tags", {}).get(t["id"], ""))])
+	var gear: Array = u.rs.get("gear", [])
+	if not gear.is_empty():
+		lines.append("Gear: " + ", ".join(gear))
+	var txt: Dictionary = u.rs.get("text", {})
+	for k in txt:
+		if str(txt[k]) != "":
+			lines.append("%s: %s" % [str(k).capitalize(), txt[k]])
+	if has_unspent(u):
+		lines.append("To spend: " + ", ".join(unspent(u).keys().filter(func(k): return int(unspent(u)[k]) > 0).map(func(k): return "%d %s" % [int(unspent(u)[k]), str(k).replace("_", " ")])))
 	for tid in _sec("trackers"):
 		lines.append("%s %d / %d" % [_sec("trackers")[tid].get("name", tid), track_value(tid), int(_sec("trackers")[tid].get("max", 4))])
 	return lines
 
 
 func ui_path(kind: String) -> String:
-	return "res://scenes/character_creator.tscn" if kind == "creator" else ""
+	match kind:
+		"creator": return "res://scenes/custom_creator.tscn"
+		"level_up": return "res://scripts/rulesets/custom/level_up_dialog.gd"
+	return ""
 
 
-# --- Creator (stub: the shared creator; step 3 designs a form-defined one) ----------------------------------
+# --- Creator steps (format 3: creator.steps; docs/system_format.md) ------------------------------------------
+
+const STEP_TYPES := ["name_look", "class", "background", "stats", "skills", "tags", "gear", "picks", "resources", "text"]
+const STAT_MODES := ["array", "point_buy", "fixed", "roll"]
+
+
+## The creator's ordered steps. Files without creator.steps (format 1/2) get the steps the old stub meant:
+## name and look, class (with its picks), background if any, stats if any.
+func creator_steps() -> Array:
+	var cr := _creator()
+	var st = cr.get("steps", null)
+	if st is Array:
+		return st.filter(func(x): return x is Dictionary)
+	var out: Array = [{"id": "identity", "type": "name_look", "title": "Identity", "required": true}]
+	out.append({"id": "class", "type": "class", "title": str(cr.get("picks_title", "Class")), "required": true})
+	if not backgrounds().is_empty():
+		out.append({"id": "background", "type": "background", "title": "Background", "required": true})
+	if not _list("stats").is_empty():
+		var arr: Array = cr.get("array", [])
+		out.append({"id": "stats", "type": "stats", "title": "Stats", "mode": "array" if arr.size() == _list("stats").size() else "fixed",
+			"array": arr, "required": true})
+	return out
+
+
+## A named list (top-level "lists") of things picks/gear steps and advancement picks choose from.
+func pick_list(lid: String) -> Dictionary:
+	return _find("lists", lid)
+
+
+func list_entry(lid: String, eid: String) -> Dictionary:
+	for e in pick_list(lid).get("entries", []):
+		if e is Dictionary and str(e.get("id", "")) == eid:
+			return e
+	return {}
+
+
+## Point-buy cost of one value: the cost table's entry (records {"value", "cost"}), else 1 per point above min.
+static func point_cost(step: Dictionary, v: int) -> int:
+	for c in step.get("cost", []):
+		if c is Dictionary and int(c.get("value", -999)) == v:
+			return int(c.get("cost", 0))
+	return v - int(step.get("min", 0))
+
+
+## "NdX", "NdX+M", "NdX-M" -> [n, x, m]; [] if not dice.
+static func parse_dice(expr: String) -> Array:
+	var re := RegEx.create_from_string("^\\s*(\\d*)d(\\d+)\\s*([+-]\\s*\\d+)?\\s*$")
+	var m := re.search(expr)
+	if m == null:
+		return []
+	var n := int(m.get_string(1)) if m.get_string(1) != "" else 1
+	return [n, int(m.get_string(2)), int(m.get_string(3).replace(" ", "")) if m.get_string(3) != "" else 0]
+
+
+# --- Level up: spend the grants advancement.per_level counts --------------------------------------------------
+
+func _adv() -> Dictionary:
+	return _sec("advancement")
+
+
+func unspent(u) -> Dictionary:
+	var g = u.rs.get("unspent", {})
+	return g if g is Dictionary else {}
+
+
+func has_unspent(u) -> bool:
+	for k in unspent(u):
+		if int(unspent(u)[k]) > 0:
+			return true
+	return false
+
+
+## Gain a level (xp reached, or a milestone event): add per_level's grants to rs.unspent.
+func advance(u) -> bool:
+	if u.level >= level_cap():
+		return false
+	u.level += 1
+	var g := unspent(u).duplicate()
+	var pl = _adv().get("per_level", {})
+	if pl is Dictionary:
+		for k in ["stat_points", "skill_ranks", "picks"]:
+			if int(pl.get(k, 0)) > 0:
+				g[k] = int(g.get(k, 0)) + int(pl[k])
+	u.rs["unspent"] = g
+	var old_max: int = u.max_hp
+	u.recalc_stats()
+	u.heal(u.max_hp - old_max)
+	return true
+
+
+## Spend one grant: kind stat_points (what = stat id), skill_ranks (skill id), picks (entry id of advancement.pick_list).
+func spend_grant(u, kind: String, what: String) -> bool:
+	var g := unspent(u)
+	if int(g.get(kind, 0)) <= 0 or what == "":
+		return false
+	match kind:
+		"stat_points":
+			var st := _find("stats", what)
+			if st.is_empty() or stat_value(u, what) >= int(st.get("max", 99)):
+				return false
+			var own: Dictionary = u.rs.get("stats", {})
+			own[what] = stat_value(u, what) + 1
+			u.rs["stats"] = own
+		"skill_ranks":
+			if _find("skills", what).is_empty():
+				return false
+			var ranks: Dictionary = u.rs.get("skill_ranks", {})
+			var br = u.base.get("skill_ranks", {})
+			var cur := int(ranks.get(what, br.get(what, 0) if br is Dictionary else 0))
+			if cur >= int(_adv().get("max_rank", 99)):
+				return false
+			ranks[what] = cur + 1
+			u.rs["skill_ranks"] = ranks
+		"picks":
+			var lid := str(_adv().get("pick_list", ""))
+			var e := list_entry(lid, what)
+			var taken: Array = u.rs.get("picks", [])
+			if e.is_empty() or what in taken:
+				return false
+			taken.append(what)
+			u.rs["picks"] = taken
+			grant_entry(u.rs, e)
+			var gs = _gs()
+			if gs:
+				for iid in e.get("items", {}):
+					gs.add_item(str(iid), int(e["items"][iid]))
+		_:
+			return false
+	g[kind] = int(g[kind]) - 1
+	u.rs["unspent"] = g
+	u.recalc_stats()
+	return true
+
+
+## A list entry's abilities and skill go into a unit's rules state (items are added by the caller).
+static func grant_entry(rsd: Dictionary, e: Dictionary) -> void:
+	var ab: Array = rsd.get("abilities", [])
+	for a in e.get("abilities", []):
+		if not str(a) in ab:
+			ab.append(str(a))
+	if not ab.is_empty():
+		rsd["abilities"] = ab
+	if str(e.get("skill", "")) != "":
+		var sk: Array = rsd.get("skills", [])
+		if not str(e["skill"]) in sk:
+			sk.append(str(e["skill"]))
+		rsd["skills"] = sk
+
+
+# --- Creator (format 1/2 stub, still used to finish a character) --------------------------------------------
 
 func _creator() -> Dictionary:
 	return _sec("creator")
@@ -897,6 +1094,9 @@ func creator_tabs() -> PackedStringArray:
 
 
 func creator_picks_title() -> String:
+	for st in creator_steps():
+		if str(st.get("type", "")) == "class":
+			return str(st.get("title", "Picks"))
 	return str(_creator().get("picks_title", "Picks"))
 
 
@@ -994,11 +1194,11 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		p.append("%s: empty or not valid JSON" % w)
 		return
 	var fmt := int(raw.get("format", 0))
-	if not fmt in [1, 2]:
-		p.append("%s: format must be 1 or 2" % w)
+	if not fmt in [1, 2, 3]:
+		p.append("%s: format must be 1, 2 or 3" % w)
 	for key in KEYED_LISTS:
-		var v = raw.get(key, [] if fmt == 2 else {})
-		if fmt == 2 and not v is Array:
+		var v = raw.get(key, [] if fmt >= 2 else {})
+		if fmt >= 2 and not v is Array:
 			p.append("%s: %s must be a list of records with an id (format 2)" % [w, key])
 		elif fmt == 1 and not v is Dictionary:
 			p.append("%s: %s must be an object keyed by id (format 1)" % [w, key])
@@ -1142,10 +1342,15 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		if int(s["trackers"][tid].get("max", 0)) <= 0:
 			p.append("%s: trackers.%s.max must be > 0" % [w, tid])
 	var cr = s.get("creator", {})
-	if cr is Dictionary:
+	if cr is Dictionary and not cr.has("steps"):
 		_enum(p, w, "creator.mode", cr.get("mode", "array"), ["array", "point_buy"])
-		if str(cr.get("mode", "array")) == "array" and cr.get("array", [10, 10, 10, 10, 10, 10]).size() != 6:
-			p.append("%s: creator.array must have 6 numbers" % w)
+	_validate_lists(w, s, p, ab, it, st, ids)
+	_validate_steps(w, s, p, ids)
+	if adv is Dictionary and str(adv.get("pick_list", "")) != "" and _find_in(s, "lists", str(adv["pick_list"])).is_empty():
+		p.append("%s: advancement.pick_list '%s' is not a list" % [w, adv["pick_list"]])
+	if adv is Dictionary and adv.get("per_level", {}) is Dictionary and int(adv.get("per_level", {}).get("picks", 0)) > 0 \
+			and str(adv.get("pick_list", "")) == "":
+		p.append("%s: advancement.per_level.picks needs advancement.pick_list" % w)
 	var hpf := str(h.get("hp_field", "hp"))
 	for bid in s.get("backgrounds", {}):
 		if not str(s["backgrounds"][bid].get("skill", "")) in ids:
@@ -1178,3 +1383,151 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 						p.append("%s: classes.%s pick: unknown ability '%s'" % [w, cid, a])
 		if not un.has(cid):
 			p.append("%s: class %s has no sample unit with the same id" % [w, cid])
+
+
+static func _find_in(s: Dictionary, key: String, id: String) -> Dictionary:
+	var v = s.get(key, [])
+	if v is Array:
+		for e in v:
+			if e is Dictionary and str(e.get("id", "")) == id:
+				return e
+	return {}
+
+
+func _validate_lists(w: String, s: Dictionary, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, ids: PackedStringArray) -> void:
+	var v = s.get("lists", [])
+	if not v is Array:
+		p.append("%s: lists must be a list" % w)
+		return
+	var seen := {}
+	for i in v.size():
+		var l = v[i]
+		var where := "lists[%d]" % i
+		if not l is Dictionary or str(l.get("id", "")) == "":
+			p.append("%s: %s.id is required" % [w, where])
+			continue
+		if seen.has(str(l["id"])):
+			p.append("%s: %s.id '%s' is used twice" % [w, where, l["id"]])
+		seen[str(l["id"])] = true
+		var eseen := {}
+		var entries = l.get("entries", [])
+		if not entries is Array or entries.is_empty():
+			p.append("%s: %s.entries must be a non-empty list" % [w, where])
+			continue
+		for j in entries.size():
+			var e = entries[j]
+			var ew := "%s.entries[%d]" % [where, j]
+			if not e is Dictionary or str(e.get("id", "")) == "":
+				p.append("%s: %s.id is required" % [w, ew])
+				continue
+			if eseen.has(str(e["id"])):
+				p.append("%s: %s.id '%s' is used twice" % [w, ew, e["id"]])
+			eseen[str(e["id"])] = true
+			for a in e.get("abilities", []):
+				if not ab.has(str(a)):
+					p.append("%s: %s: unknown ability '%s'" % [w, ew, a])
+			for iid in e.get("items", {}):
+				if not it.has(str(iid)):
+					p.append("%s: %s: unknown item '%s'" % [w, ew, iid])
+			if str(e.get("status", "")) != "" and not st.has(str(e["status"])):
+				p.append("%s: %s: unknown status '%s'" % [w, ew, e["status"]])
+			if str(e.get("skill", "")) != "" and not str(e["skill"]) in ids:
+				p.append("%s: %s: unknown skill '%s'" % [w, ew, e["skill"]])
+
+
+## creator.steps (format 3): types, the fields each type needs, references to stats/skills/tags/lists/resources.
+func _validate_steps(w: String, s: Dictionary, p: Array, ids: PackedStringArray) -> void:
+	var cr = s.get("creator", {})
+	if not cr is Dictionary or not cr.has("steps"):
+		return
+	if not cr["steps"] is Array:
+		p.append("%s: creator.steps must be a list" % w)
+		return
+	var stat_ids: Array = s.get("stats", []).map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
+	var skill_ids: Array = s.get("skills", []).map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
+	var tag_ids: Array = s.get("tags", []).map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
+	var meter_ids: Array = s.get("resources", []).filter(func(x): return x is Dictionary and str(x.get("role", "meter")) == "meter").map(func(x): return str(x.get("id", "")))
+	var seen := {}
+	for i in cr["steps"].size():
+		var stp = cr["steps"][i]
+		var sw := "%s: creator.steps[%d]" % [w, i]
+		if not stp is Dictionary:
+			p.append("%s must be a record" % sw)
+			continue
+		var sid := str(stp.get("id", ""))
+		if sid == "":
+			p.append("%s.id is required" % sw)
+		elif seen.has(sid):
+			p.append("%s.id '%s' is used twice" % [sw, sid])
+		seen[sid] = true
+		var t := str(stp.get("type", ""))
+		if not t in STEP_TYPES:
+			p.append("%s.type '%s' must be one of %s" % [sw, t, ", ".join(STEP_TYPES)])
+			continue
+		match t:
+			"class":
+				if s.get("classes", {}).is_empty():
+					p.append("%s: a class step needs classes" % sw)
+			"background":
+				if s.get("backgrounds", {}).is_empty():
+					p.append("%s: a background step needs backgrounds" % sw)
+			"stats":
+				if stat_ids.is_empty():
+					p.append("%s: a stats step needs stats" % sw)
+				var mode := str(stp.get("mode", "fixed"))
+				if not mode in STAT_MODES:
+					p.append("%s.mode '%s' must be one of %s" % [sw, mode, ", ".join(STAT_MODES)])
+				match mode:
+					"array":
+						if stp.get("array", []).size() != stat_ids.size():
+							p.append("%s.array must have one value per stat (%d)" % [sw, stat_ids.size()])
+					"point_buy":
+						if int(stp.get("points", 0)) <= 0:
+							p.append("%s.points must be > 0" % sw)
+						if int(stp.get("min", 0)) > int(stp.get("max", 0)):
+							p.append("%s: min must be <= max" % sw)
+						var cost = stp.get("cost", [])
+						if cost is Array and not cost.is_empty():
+							for v in range(int(stp.get("min", 0)), int(stp.get("max", 0)) + 1):
+								if not cost.any(func(c): return c is Dictionary and int(c.get("value", -999)) == v):
+									p.append("%s.cost has no entry for value %d" % [sw, v])
+					"roll":
+						if parse_dice(str(stp.get("dice", ""))).is_empty():
+							p.append("%s.dice '%s' is not dice (NdX or NdX+M)" % [sw, stp.get("dice", "")])
+			"skills":
+				_enum(p, w, "creator.steps[%d].mode" % i, stp.get("mode", "pick"), ["pick", "ranks"])
+				for k in stp.get("from", []):
+					if not str(k) in skill_ids:
+						p.append("%s.from: unknown skill '%s'" % [sw, k])
+				if str(stp.get("mode", "pick")) == "pick" and int(stp.get("count", 0)) <= 0:
+					p.append("%s.count must be > 0" % sw)
+				if str(stp.get("mode", "pick")) == "ranks" and int(stp.get("budget", 0)) <= 0:
+					p.append("%s.budget must be > 0" % sw)
+			"tags":
+				var slots = stp.get("slots", [])
+				if not slots is Array or slots.is_empty():
+					p.append("%s.slots must list at least one tag slot" % sw)
+				else:
+					for sl in slots:
+						if not sl is Dictionary or not str(sl.get("tag", "")) in tag_ids:
+							p.append("%s.slots: '%s' is not a tag" % [sw, sl.get("tag", "") if sl is Dictionary else sl])
+			"gear", "picks":
+				var mode := str(stp.get("mode", "list")) if t == "gear" else "list"
+				if t == "gear":
+					_enum(p, w, "creator.steps[%d].mode" % i, mode, ["list", "text"])
+				if mode == "list" and _find_in(s, "lists", str(stp.get("list", ""))).is_empty():
+					p.append("%s.list '%s' is not a list" % [sw, stp.get("list", "")])
+				if int(stp.get("count", 0)) <= 0:
+					p.append("%s.count must be > 0" % sw)
+			"resources":
+				for r in stp.get("resources", []):
+					if not str(r) in meter_ids:
+						p.append("%s.resources: '%s' is not a meter" % [sw, r])
+			"text":
+				var fields = stp.get("fields", [])
+				if not fields is Array or fields.is_empty():
+					p.append("%s.fields must list at least one field" % sw)
+				else:
+					for f in fields:
+						if not f is Dictionary or str(f.get("id", "")) == "":
+							p.append("%s.fields: each field needs an id" % sw)

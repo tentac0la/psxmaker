@@ -1,6 +1,6 @@
 {
-	"_doc": "FU Classic as a system file: dice, bands, descriptors, FU points. No adventure.",
-	"format": 2,
+	"_doc": "FU Classic as a system file: dice, bands, descriptors, FU points, and its character creation. No adventure.",
+	"format": 3,
 	"meta": {
 		"name": "FU Classic",
 		"version": "2020",
@@ -193,21 +193,151 @@
 	],
 	"backgrounds": [],
 	"creator": {
-		"mode": "array",
-		"array": [
-			10,
-			10,
-			10,
-			10,
-			10,
-			10
-		],
-		"tabs": [
-			"Identity",
-			"Look"
-		],
-		"picks_title": "Descriptors",
-		"note": "FU has no scores."
+		"steps": [
+			{
+				"id": "identity",
+				"type": "name_look",
+				"title": "Identity",
+				"help": "Name your hero and pick a look.",
+				"required": true
+			},
+			{
+				"id": "concept",
+				"type": "text",
+				"title": "Concept",
+				"tab": "Identity",
+				"help": "Who are you, in a few words?",
+				"required": true,
+				"max_length": 40,
+				"fields": [
+					{
+						"id": "concept",
+						"label": "Concept",
+						"placeholder": "e.g. Disgraced knight seeking redemption"
+					}
+				]
+			},
+			{
+				"id": "hero",
+				"type": "class",
+				"title": "Hero",
+				"tab": "Identity",
+				"help": "Everyone in FU starts as a Hero.",
+				"required": true
+			},
+			{
+				"id": "descriptors",
+				"type": "tags",
+				"title": "Descriptors",
+				"help": "One word or short phrase each. A descriptor that helps gives a bonus die; your Flaw gives a penalty die when it gets in the way.",
+				"required": true,
+				"max_length": 24,
+				"slots": [
+					{
+						"tag": "body",
+						"placeholder": "Body",
+						"suggestions": [
+							"Strong",
+							"Agile",
+							"Tough",
+							"Wiry",
+							"Graceful",
+							"Quick"
+						]
+					},
+					{
+						"tag": "mind",
+						"placeholder": "Mind",
+						"suggestions": [
+							"Clever",
+							"Book-smart",
+							"Perceptive",
+							"Cunning",
+							"Wise",
+							"Streetwise"
+						]
+					},
+					{
+						"tag": "edge",
+						"placeholder": "Edge",
+						"suggestions": [
+							"Lucky",
+							"Charming",
+							"Well-connected",
+							"Fearless",
+							"Rich",
+							"Famous"
+						]
+					},
+					{
+						"tag": "flaw",
+						"placeholder": "Flaw",
+						"suggestions": [
+							"Reckless",
+							"Greedy",
+							"Gullible",
+							"Arrogant",
+							"Cowardly",
+							"Hot-headed"
+						]
+					}
+				]
+			},
+			{
+				"id": "gear",
+				"type": "gear",
+				"title": "Gear",
+				"help": "Two notable things you carry, written as adjective + noun (Rusty Sword, Lucky Coin).",
+				"required": true,
+				"mode": "text",
+				"count": 2,
+				"label": "Gear",
+				"placeholder": "adjective + noun",
+				"max_length": 24,
+				"suggestions": [
+					"Rusty Sword",
+					"Lucky Coin",
+					"Battered Shield",
+					"Trusty Rope",
+					"Old Map",
+					"Silver Dagger",
+					"Hunting Bow",
+					"Warm Cloak"
+				]
+			},
+			{
+				"id": "drive",
+				"type": "text",
+				"title": "Drive and relationship",
+				"help": "What pushes you on, and who matters to you.",
+				"required": true,
+				"max_length": 60,
+				"fields": [
+					{
+						"id": "drive",
+						"label": "Drive",
+						"placeholder": "e.g. Find my missing sister"
+					},
+					{
+						"id": "relationship",
+						"label": "Relationship",
+						"placeholder": "e.g. Owes a debt to the harbourmaster"
+					}
+				]
+			},
+			{
+				"id": "fu_points",
+				"type": "resources",
+				"title": "FU points",
+				"tab": "Drive and relationship",
+				"help": "You start with one FU point; spend it to reroll a failure.",
+				"required": false,
+				"resources": [
+					"fu"
+				],
+				"budget": 1
+			}
+		]
 	},
 	"text": {
 		"bonus_word": "die",
