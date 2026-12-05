@@ -1,0 +1,60 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Fulfill Your Vow (progress roll) and the ending.",
+	"ruleset": "ironsworn",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The relic rests on a stone.",
+			"if": "raiders_left or killed_ironsworn_raider_chief > 0",
+			"else": "blocked",
+			"choices": [
+				{
+					"text": "Fulfill Your Vow.",
+					"next": "claim"
+				},
+				{
+					"text": "Not yet",
+					"next": ""
+				}
+			]
+		},
+		"blocked": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The raiders stand between you and the relic."
+		},
+		"claim": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You take the relic.",
+			"give": {
+				"ironsworn_relic": 1
+			},
+			"set": {
+				"quest_ironsworn_vow": 99
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"move": "fulfill_your_vow",
+				"do": "progress_roll"
+			},
+			"next": "end"
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You return.",
+			"event": {
+				"type": "end_adventure",
+				"title": "The Iron Vow",
+				"text": "[PLACEHOLDER] The end.",
+				"set": {
+					"ironsworn_vow_done": true
+				}
+			}
+		}
+	}
+}

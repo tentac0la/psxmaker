@@ -174,3 +174,14 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
 - Tests: `-- --adventure pbta_hunters --hunt-test` ("[hunt] RESULT"); `-- --adventure pbta_hearth --pbta-pack-smoke` ("[pbta-pack] DONE 5/5").
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
+
+## Ironsworn (data/rulesets/ironsworn)
+Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the consolidated interface, no new hooks.
+- `check()` returns `tier` strong/weak/miss and `"branch": "partial"` for a weak hit; `has_partial_results()` is true.
+- Combat: `attack_roll` is the Strike action roll (or End the Fight progress roll; for a threat, the target's Clash);
+  `final_damage` turns a hit into progress ticks (party) or harm (threat); `defense_against` is 0; the `attack_resolved`
+  hook (`roll`) charges momentum for a weak/missed End the Fight. `recalc` sets health 0-5.
+- `GameData.content` ids are `ironsworn_*`; dialogue files carry `"ruleset": "ironsworn"`; events are
+  `{"type": "ruleset", "do": ...}` through `dialogue_event`. The creator uses the shared hooks (`creator_scores` array with
+  a spare CON slot, `creator_picks` = three assets, `creator_finish`).
+- Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").

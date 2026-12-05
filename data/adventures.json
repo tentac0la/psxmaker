@@ -244,5 +244,36 @@
 		"rooms": [
 			"shoes_demo"
 		]
+	},
+	"ironsworn": {
+		"name": "The Iron Vow (Ironsworn)",
+		"desc": "[PLACEHOLDER] Swear a vow, cross the trail and the ford, win the relic.",
+		"ruleset": "ironsworn",
+		"room": "ironsworn_hollow",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_ironsworn": true,
+			"ironsworn_supply": 5
+		},
+		"gold": 0,
+		"inventory": {
+			"ironsworn_herbs": 2
+		},
+		"companions": [
+			"ironsworn_mystic",
+			"ironsworn_warden"
+		],
+		"roster": [
+			"ironsworn_mystic",
+			"ironsworn_warden"
+		],
+		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/rulesets/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"ironsworn_hollow",
+			"ironsworn_trail",
+			"ironsworn_ford",
+			"ironsworn_barrow"
+		]
 	}
 }

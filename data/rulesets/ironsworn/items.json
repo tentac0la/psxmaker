@@ -1,0 +1,18 @@
+{
+	"_doc": "Ironsworn overlay on items.json. Gear is abstract in Ironsworn (supply); these are story items and healing herbs.",
+	"ironsworn_herbs": {
+		"name": "Healing herbs",
+		"slot": "consumable",
+		"use": {
+			"heal": "1"
+		},
+		"price": 0,
+		"desc": "+1 health."
+	},
+	"ironsworn_relic": {
+		"name": "[PLACEHOLDER] Relic",
+		"slot": "key",
+		"price": 0,
+		"desc": "The object of the vow."
+	}
+}

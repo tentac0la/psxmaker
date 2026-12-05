@@ -1,0 +1,210 @@
+{
+	"_doc": "Ironsworn overlay on units.json (active only under the ironsworn ruleset). Party: hp = health (0-5). Threats: hp = progress track in ticks (40 = 10 boxes), rank sets ticks per harm and harm dealt. Threat names are generic; Datasworn's NPC entries are CC-BY-NC-SA and are not used.",
+	"ironsworn_wayfarer": {
+		"name": "[PLACEHOLDER] Wayfarer",
+		"archetype": "ironsworn_wayfarer",
+		"hp": 5,
+		"ac": 0,
+		"speed": 9,
+		"color": "#4fa05a",
+		"stats": {
+			"edge": 3,
+			"heart": 1,
+			"iron": 1,
+			"shadow": 2,
+			"wits": 2
+		},
+		"assets": [
+			"wayfinder",
+			"archer",
+			"hawk"
+		],
+		"abilities": [
+			"ironsworn_strike",
+			"ironsworn_end_the_fight",
+			"ironsworn_shoot"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "elf",
+		"_doc": "Sample character (archetype). Stats edge/heart/iron/shadow/wits; assets from datasworn.json."
+	},
+	"ironsworn_mystic": {
+		"name": "[PLACEHOLDER] Mystic",
+		"archetype": "ironsworn_mystic",
+		"hp": 5,
+		"ac": 0,
+		"speed": 9,
+		"color": "#5a8a3a",
+		"stats": {
+			"edge": 1,
+			"heart": 2,
+			"iron": 1,
+			"shadow": 2,
+			"wits": 3
+		},
+		"assets": [
+			"ritualist",
+			"herbalist",
+			"ward"
+		],
+		"abilities": [
+			"ironsworn_strike",
+			"ironsworn_end_the_fight",
+			"ironsworn_heal",
+			"ironsworn_secure_advantage"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		},
+		"species": "harengon",
+		"_doc": "Sample character (archetype). Stats edge/heart/iron/shadow/wits; assets from datasworn.json."
+	},
+	"ironsworn_warden": {
+		"name": "[PLACEHOLDER] Warden",
+		"archetype": "ironsworn_warden",
+		"hp": 5,
+		"ac": 0,
+		"speed": 9,
+		"color": "#4a7ac9",
+		"stats": {
+			"edge": 1,
+			"heart": 3,
+			"iron": 2,
+			"shadow": 1,
+			"wits": 2
+		},
+		"assets": [
+			"veteran",
+			"shield_bearer",
+			"swordmaster"
+		],
+		"abilities": [
+			"ironsworn_strike",
+			"ironsworn_end_the_fight"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"species": "dwarf",
+		"_doc": "Sample character (archetype). Stats edge/heart/iron/shadow/wits; assets from datasworn.json."
+	},
+	"ironsworn_raider": {
+		"name": "Raider",
+		"rank": "troublesome",
+		"hp": 40,
+		"ac": 0,
+		"speed": 8,
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"ironsworn_threat_strike"
+		],
+		"sprite": "m_thug",
+		"role": "aggressive",
+		"sight": 6,
+		"stats": {}
+	},
+	"ironsworn_raider_chief": {
+		"name": "Raider chief",
+		"rank": "formidable",
+		"hp": 40,
+		"ac": 0,
+		"speed": 8,
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"ironsworn_threat_strike"
+		],
+		"sprite": "m_thug",
+		"role": "aggressive",
+		"sight": 6,
+		"stats": {},
+		"scale": 1.15
+	},
+	"ironsworn_wolf": {
+		"name": "Wolf",
+		"rank": "dangerous",
+		"hp": 40,
+		"ac": 0,
+		"speed": 11,
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"ironsworn_threat_bite"
+		],
+		"sprite": "lpc_wolf",
+		"role": "aggressive",
+		"sight": 6,
+		"stats": {},
+		"scale": 0.8
+	},
+	"ironsworn_elder": {
+		"name": "[PLACEHOLDER] Elder",
+		"hp": 5,
+		"ac": 0,
+		"speed": 0,
+		"stats": {},
+		"sprite": "m_priest",
+		"role": "cautious",
+		"abilities": []
+	}
+}

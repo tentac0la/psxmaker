@@ -1,0 +1,74 @@
+{
+	"_doc": "Ironsworn overlay on abilities.json. move: the Ironsworn move this ability rolls (datasworn.json id or end_the_fight); stat: the stat rolled (party). harm: harm on a hit (+1 on a strong hit). damage: AI hint only (same as harm). Resolved by RulesetIronsworn.resolve_hit, not the d20 path.",
+	"ironsworn_strike": {
+		"name": "Strike",
+		"move": "strike",
+		"stat": "iron",
+		"harm": 1,
+		"damage": "1",
+		"range": 1.6,
+		"anim": "slash",
+		"type": "attack",
+		"id": "ironsworn_strike"
+	},
+	"ironsworn_shoot": {
+		"name": "Strike (ranged)",
+		"move": "strike",
+		"stat": "edge",
+		"harm": 1,
+		"damage": "1",
+		"range": 8.0,
+		"anim": "shoot",
+		"type": "attack",
+		"id": "ironsworn_shoot"
+	},
+	"ironsworn_end_the_fight": {
+		"name": "End the Fight",
+		"move": "end_the_fight",
+		"harm": 0,
+		"damage": "1",
+		"range": 1.6,
+		"anim": "slash",
+		"type": "attack",
+		"id": "ironsworn_end_the_fight"
+	},
+	"ironsworn_secure_advantage": {
+		"name": "Secure an Advantage",
+		"move": "secure_an_advantage",
+		"type": "self",
+		"cost": "bonus",
+		"effects": {
+			"status": "ironsworn_prepared",
+			"rounds": 3
+		},
+		"anim": "spellcast",
+		"id": "ironsworn_secure_advantage"
+	},
+	"ironsworn_heal": {
+		"name": "Heal",
+		"move": "heal",
+		"type": "heal",
+		"amount": "1",
+		"range": 1.6,
+		"anim": "spellcast",
+		"id": "ironsworn_heal"
+	},
+	"ironsworn_threat_strike": {
+		"name": "Attack",
+		"move": "threat",
+		"damage": "1",
+		"range": 1.6,
+		"anim": "slash",
+		"type": "attack",
+		"id": "ironsworn_threat_strike"
+	},
+	"ironsworn_threat_bite": {
+		"name": "Bite",
+		"move": "threat",
+		"damage": "2",
+		"range": 1.6,
+		"anim": "slash",
+		"type": "attack",
+		"id": "ironsworn_threat_bite"
+	}
+}
