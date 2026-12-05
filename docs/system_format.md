@@ -143,8 +143,8 @@ How a dialogue's `"dc"` number enters the model.
 |---|---|---|
 | `turn_order` | enum `party_first` \| `roll` | spotlight (party, then threats) or a check on `initiative_skill` |
 | `initiative_skill` | string | |
-| `party_attack` | enum `roll` \| `auto` | party rolls the ability's `"skill"` (default `default_skill`) |
-| `enemy_attack` | enum `target_defends` \| `roll` | 24XX: the target rolls (`defend_skill`, armor as modifier); `roll`: the enemy rolls with its `"attack"` modifier |
+| `party_attack` | enum `roll` \| `auto` | party rolls the ability's `"skill"` (default `default_skill`); `auto`: always hits, only damage is rolled (Cairn) |
+| `enemy_attack` | enum `target_defends` \| `roll` \| `auto` | 24XX: the target rolls (`defend_skill`, armor as modifier); `roll`: the enemy rolls with its `"attack"` modifier |
 | `default_skill` | string | |
 | `defend_skill` | string | "" = no skill, only armor/statuses/wounds |
 | `damage` | enum `weapon` \| `by_band` | weapon/ability dice, or `damage_by_band` `{"partial": n, "success": n, "critical": n}` |
