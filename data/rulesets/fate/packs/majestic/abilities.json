@@ -1,0 +1,147 @@
+{
+	"_doc": "Majestic pack abilities: 'approach' is the skill rolled (Fate approach), 'stunt' (optional) is a pack stunt that adds +2 to this action, 'harm' adds shifts of stress on a hit. 'damage' is only the AI's estimate.",
+	"msr_haymaker": {
+		"name": "Haymaker",
+		"anim": "slash",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 1.6,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"harm": 1,
+		"stunt": "super_strength"
+	},
+	"msr_shockwave": {
+		"name": "Shockwave",
+		"anim": "spellcast",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"aoe_radius": 2.5,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"uses": 1,
+		"stunt": "super_strength"
+	},
+	"msr_arc_bolt": {
+		"name": "Arc Bolt",
+		"anim": "spellcast",
+		"type": "attack",
+		"approach": "flashy",
+		"range": 12.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"stunt": "energy_blast"
+	},
+	"msr_overload": {
+		"name": "Overload",
+		"anim": "spellcast",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 10.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"aoe_radius": 2.0,
+		"friendly_fire": false,
+		"uses": 1,
+		"can_target_ground": true,
+		"stunt": "energy_blast"
+	},
+	"msr_hundred_fists": {
+		"name": "Hundred Fists",
+		"anim": "slash",
+		"type": "attack",
+		"approach": "quick",
+		"range": 1.6,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"swings": 2,
+		"stunt": "super_speed"
+	},
+	"msr_slipstream": {
+		"name": "Slipstream",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"uses": 2,
+		"effects": {
+			"status": "msr_slipstream",
+			"rounds": 2
+		},
+		"ai": "opener",
+		"desc": "[PLACEHOLDER]"
+	},
+	"msr_mind_spike": {
+		"name": "Mind Spike",
+		"anim": "spellcast",
+		"type": "attack",
+		"approach": "clever",
+		"range": 12.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"apply_status": "msr_dazed",
+		"status_rounds": 1,
+		"stunt": "telepathy"
+	},
+	"msr_tk_shove": {
+		"name": "Telekinetic Shove",
+		"anim": "spellcast",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 8.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"stunt": "telekinesis"
+	},
+	"msr_rally": {
+		"name": "Rally",
+		"anim": "spellcast",
+		"type": "heal",
+		"range": 10.0,
+		"uses": 2,
+		"effects": {
+			"heal": "3"
+		},
+		"desc": "[PLACEHOLDER] Clears 3 stress from an ally."
+	},
+	"msr_punch": {
+		"name": "Punch",
+		"anim": "slash",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 1.6,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]"
+	},
+	"msr_pistol": {
+		"name": "Pistol",
+		"anim": "shoot",
+		"type": "attack",
+		"approach": "careful",
+		"range": 12.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]"
+	},
+	"msr_laser": {
+		"name": "Laser",
+		"anim": "shoot",
+		"type": "attack",
+		"approach": "careful",
+		"range": 12.0,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]"
+	},
+	"msr_power_fist": {
+		"name": "Power Fist",
+		"anim": "slash",
+		"type": "attack",
+		"approach": "forceful",
+		"range": 1.6,
+		"damage": "2",
+		"desc": "[PLACEHOLDER]",
+		"harm": 1
+	}
+}

@@ -62,5 +62,14 @@
 				"stage": 5
 			}
 		]
+	},
+	"msr_night_shift": {
+		"name": "Night Shift",
+		"flag": "quest_msr",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]"
+		}
 	}
 }

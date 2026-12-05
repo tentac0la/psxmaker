@@ -1,0 +1,40 @@
+{
+	"_doc": "Majestic pack gear.",
+	"msr_stim_patch": {
+		"name": "Stim Patch",
+		"price": 20,
+		"slot": "consumable",
+		"use": {
+			"heal": "3"
+		},
+		"desc": "[PLACEHOLDER] Clears 3 stress."
+	},
+	"msr_smoke_pellet": {
+		"name": "Smoke Pellet",
+		"price": 15,
+		"slot": "consumable",
+		"use": {
+			"status": "msr_slipstream",
+			"rounds": 2
+		},
+		"desc": "[PLACEHOLDER]"
+	},
+	"msr_power_gauntlet": {
+		"name": "Power Gauntlet",
+		"price": 100,
+		"slot": "accessory",
+		"mods": {
+			"hit": 1
+		},
+		"desc": "[PLACEHOLDER] +1 to attack totals."
+	},
+	"msr_kevlar_vest": {
+		"name": "Kevlar Vest",
+		"price": 80,
+		"slot": "armor",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "[PLACEHOLDER] +1 to defense totals."
+	}
+}
