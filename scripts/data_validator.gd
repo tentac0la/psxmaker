@@ -158,7 +158,7 @@ static func validate() -> Array:
 			var node: Dictionary = nodes[n]
 			var targets: Array = [node.get("next", ""), node.get("else", "")]
 			for ch in node.get("choices", []):
-				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", ""), ch.get("partial", "")])
+				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", ""), ch.get("partial", ""), ch.get("critical", "")])
 				var ck_id := str(ch["check"].get("skill", "")) if ch.has("check") else ""
 				if ch.has("check") and not (dlg_rs.is_check_id(ck_id) if dlg_rs else check_rulesets.any(func(r): return r.is_check_id(ck_id))):
 					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])

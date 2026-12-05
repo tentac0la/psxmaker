@@ -1,0 +1,49 @@
+{
+	"_doc": "Majestic adventure (Fate pack; minimal, original structure; all story text is placeholder). Checks are Fate approaches against a ladder difficulty (dc 2 = Fair, 3 = Good).",
+	"ruleset": "fate",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] (Clever: hack the console)",
+					"check": {
+						"skill": "clever",
+						"dc": 3,
+						"advantage_if": "msr_intel"
+					},
+					"success": "open",
+					"failure": "alarm"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"open": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"msr_lab_open": true,
+				"quest_msr": 2
+			},
+			"xp": 100,
+			"give": {
+				"msr_kevlar_vest": 1
+			}
+		},
+		"alarm": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"quest_msr": 2
+			}
+		}
+	}
+}

@@ -130,6 +130,8 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | `damage_expr(user, ab, expr)` | Rewrite damage dice (PbtA `CLASS` = playbook die) | unchanged |
 | `final_damage(user, ab, target, dmg, expr, roll)` | **The** damage hook: bonuses, partial-hit scaling, armor soak | unchanged |
 | `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
+| `group_success(results)` | Dialogue group check (`"who": "all"`): every living member's `check()` result in, overall success out. FitD: the best roll carries the group | everyone must pass |
+| `after_check(u, what, r)` | After a dialogue check resolved for the rolling unit (stress, XP marks...) | no-op |
 | `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. Shoes uses it to learn skills | `check(u, c.skill, dc, adv)` |
 | `order_turns(order, rolls)` | The turn order for a fight (`Combat.start`) | highest roll first (Lancer alternates sides) |
 | `can_use_ability(u, id, ab)` | Extra limits on an ability, called from `Unit.can_use` (heat interlock, systems offline, once-per-turn) | true |
@@ -153,7 +155,7 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | fitd, ironsworn | `dialogue_events()` | `{"type": "ruleset", ...}` + `dialogue_event(ev, party)` |
 | fitd, ironsworn | `check_choice_label`, `check_tag`, `check_spin_text`, `check_result_text`, `check_member_text` | `dc_text`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` |
 | fitd | `check_branch(r)` | `check()` result `"branch"` + `has_partial_results()` |
-| fitd | `group_success`, `after_check` | not consolidated yet (keep as additive methods) |
+| fitd | `group_success`, `after_check` | now on `Ruleset` (see the table above); defaults keep 5e |
 | fitd, ironsworn, majestic, lancer | `creator_build`, `creator_def`, `creator_summary`, `creator_begin`, `creator_spec`, `creator_defaults`, `creator_valid`, `creator_tabs(creator, tabs)` | `creator_*` set above, or an own scene via `ui_path("creator")` |
 | ironsworn | `validate_files`, `overlays` | `validate(p)`, `GameData.content` packs |
 | ironsworn | `activate(rules)` | `attach(rules)` |
@@ -183,6 +185,19 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
 
+## Forged in the Dark (data/rulesets/fitd)
+Blades in the Dark SRD (CC-BY 3.0, `data/rulesets/fitd/LICENSE.md`). `RulesetFitdCore` (scripts/rulesets/fitd_core) is the
+generic engine; `RulesetFitd` (scripts/rulesets/fitd) is the vampire hack (a name; content is data). A later crime/heist pack
+extends the core with its own `data/rulesets/<id>/` (rules.json, playbooks.json, crews.json, clocks.json + units/abilities/items/statuses).
+Full mapping: `docs/ruleset_fitd.md`.
+- Shared hooks it added: `group_success`, `after_check` (above). Everything else uses the consolidated interface:
+  `attack_roll` is the action roll (position, assist, push), `final_damage` the clock ticks (or a threat's harm on a PC),
+  the `attack_resolved` hook (`roll`) the consequence; `check()` returns `tier` and `"branch": "partial" | "critical"`
+  (`has_partial_results()` is true); `dialogue_event` handles `{"type": "ruleset", "do": ...}`; `recalc` sets harm boxes as health.
+- Classes are playbooks (`class_table()`); a unit's `"class"` is its playbook id, which is also the id of its sample character.
+- The creator is its own scene (`ui_path("creator")`, `scenes/fitd_creator.tscn`).
+- Test: `-- --adventure fitd_vampires --fitd-test` ("[fitd] RESULT ... done=true").
+
 ## Ironsworn (data/rulesets/ironsworn)
 Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the consolidated interface, no new hooks.
 - `check()` returns `tier` strong/weak/miss and `"branch": "partial"` for a weak hit; `has_partial_results()` is true.
@@ -193,6 +208,29 @@ Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the
   `{"type": "ruleset", "do": ...}` through `dialogue_event`. The creator uses the shared hooks (`creator_scores` array with
   a spare CON slot, `creator_picks` = three assets, `creator_finish`).
 - Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
+
+## Fate (data/rulesets/fate)
+A generic Fate engine on the Fate Core System SRD (CC-BY 3.0, Evil Hat Productions; `data/rulesets/fate/LICENSE.md`).
+Core rules live in `scripts/rulesets/fate/ruleset.gd` and know no genre: 4dF + ladder, the four actions, aspects with
+invoke/compel and fate points, stunts, stress and consequences, milestones. Genres are **packs**, like PbtA.
+- `data/rulesets/fate/rules.json`: engine settings (`default_pack`, `ladder` names, `invoke_bonus` 2, `default_refresh`, `style_shifts` 3).
+- `data/rulesets/fate/packs/<pack>/pack.json`: `name`, `approaches` (the skill list; dialogue check ids), `approach_array` (ratings dealt
+  in creation, one per approach), `refresh` (starting fate points), `approach_cap`, `defend_with` (approaches a defender rolls, best wins),
+  `consequences` {name: absorbed stress}, `growth_xp` (party XP per milestone), `stunts` {id: {name, desc, approaches, bonus, checks?}},
+  `archetypes` {id: {name, unit (sample hero id = the hero's "class"), stress, stunts, aspects, abilities, approach_order, desc}}.
+  Beside it, `units.json`, `abilities.json`, `items.json`, `statuses.json` are merged by `GameData.content` like any pack.
+- Units: `"fate": {"archetype", "approaches": {name: rating}, "aspects": [..], "stunts": [ids], "refresh"}` for heroes, `{"rating", "consequences", "fp"}`
+  for threats; `"stats"` repeats the ratings (`{"rating": n}` for threats) so a dialogue `"vs"` can roll them; heroes also set `"class": <own id>`.
+  Abilities: `"approach"` (rolled), optional `"stunt"`, `"harm"`.
+- An adventure picks the pack: `"ruleset": "fate", "pack": "majestic"` (also `--fate-pack <id>`; else `default_pack`). Dialogue files carry `"ruleset": "fate"`
+  and may name any pack's approaches. The creator offers the pack's archetypes.
+- Interface use: `check_def` is a coroutine (the dialogue manager awaits it; the roll screen is `fate/roll_picker.gd`); `attack_roll` returns `damage` in shifts
+  and `final_damage` applies it, after consequences absorb; `has_partial_results()` is true (a tie); `dialogue_event` handles `compel` and `fate`;
+  advancement uses `can_level_up(u)` (growth to spend: XP milestones and recovered consequences), `Unit.level` = 1 + milestones spent, `ui_path("level_up")` = `advance_dialog.gd`.
+- A new genre = a new `packs/<pack>/` folder, no code. Validator: each pack's approaches, stunts, archetypes, units and abilities.
+- Ids: pack content here uses `msr_` (the rooms already reference those ids); the id prefix is not enforced.
+- Not done: Create an Advantage as a combat action, zones, teamwork, concede, boosts, aspect-based stress boxes (stress = hp).
+- Test: `-- --adventure majestic --majestic-test` ("[majestic] RESULT ... done=true").
 
 ## Lancer (data/rulesets/lancer)
 Unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. Own wording only; every rule

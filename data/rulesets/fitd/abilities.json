@@ -1,0 +1,153 @@
+{
+	"_doc": "fitd actions as tactical abilities. action = the action rolled; damage = shown effect (ticks are worked out from effect level); fitd_effect: +effect; tags (blood...) meet a threat's weakness; fitd_feed: success clears harm and stress; no_harm: only the status. gm_move: a threat's GM move (harm level).",
+	"fitd_claws": {
+		"name": "Claws",
+		"type": "attack",
+		"action": "skirmish",
+		"range": 1.6,
+		"damage": "2",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER]"
+	},
+	"fitd_feed": {
+		"name": "Feed",
+		"type": "attack",
+		"action": "skirmish",
+		"range": 1.6,
+		"damage": "1",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER]",
+		"fitd_feed": true
+	},
+	"fitd_blade_cut": {
+		"name": "Fine Blade",
+		"type": "attack",
+		"action": "skirmish",
+		"range": 1.6,
+		"damage": "2",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER]",
+		"fitd_effect": 1
+	},
+	"fitd_pistol_shot": {
+		"name": "Pistol",
+		"type": "attack",
+		"action": "hunt",
+		"range": 10.0,
+		"damage": "2",
+		"anim": "shoot",
+		"desc": "[PLACEHOLDER]"
+	},
+	"fitd_blood_bolt": {
+		"name": "Blood Bolt",
+		"type": "attack",
+		"action": "attune",
+		"range": 8.0,
+		"damage": "2",
+		"anim": "spellcast",
+		"desc": "[PLACEHOLDER]",
+		"tags": [
+			"blood"
+		]
+	},
+	"fitd_mesmerize": {
+		"name": "Mesmerize",
+		"type": "attack",
+		"action": "sway",
+		"range": 5.0,
+		"damage": "0",
+		"anim": "spellcast",
+		"desc": "[PLACEHOLDER]",
+		"no_harm": true,
+		"apply_status": "fitd_entranced",
+		"status_rounds": 2
+	},
+	"fitd_terrify": {
+		"name": "Terrify",
+		"type": "attack",
+		"action": "command",
+		"range": 4.0,
+		"damage": "0",
+		"anim": "spellcast",
+		"desc": "[PLACEHOLDER]",
+		"no_harm": true,
+		"apply_status": "fitd_terrified",
+		"status_rounds": 1
+	},
+	"fitd_mist_step": {
+		"name": "Mist Step",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"anim": "spellcast",
+		"effects": {
+			"status": "fitd_mist",
+			"rounds": 2
+		},
+		"desc": "[PLACEHOLDER]"
+	},
+	"fitd_drink_vial": {
+		"name": "Drink Vitae",
+		"type": "self",
+		"cost": "bonus",
+		"range": 0,
+		"anim": "idle",
+		"consumes": "fitd_blood_vial",
+		"effects": {
+			"status": "fitd_vitae",
+			"rounds": 1
+		},
+		"desc": "Clears 2 stress at the start of the next round."
+	},
+	"fitd_gm_bite": {
+		"name": "Bite",
+		"type": "attack",
+		"gm_move": true,
+		"harm": 1,
+		"range": 1.6,
+		"damage": "1",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+	},
+	"fitd_gm_strike": {
+		"name": "Hunter's Blades",
+		"type": "attack",
+		"gm_move": true,
+		"harm": 2,
+		"range": 1.6,
+		"damage": "2",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+	},
+	"fitd_gm_bolt": {
+		"name": "Crossbow",
+		"type": "attack",
+		"gm_move": true,
+		"harm": 2,
+		"range": 10.0,
+		"damage": "2",
+		"anim": "shoot",
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+	},
+	"fitd_gm_sunfire": {
+		"name": "Sunfire",
+		"type": "attack",
+		"gm_move": true,
+		"harm": 2,
+		"range": 8.0,
+		"damage": "2",
+		"anim": "spellcast",
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
+		"resist": "resolve"
+	},
+	"fitd_gm_smite": {
+		"name": "Holy Smite",
+		"type": "attack",
+		"gm_move": true,
+		"harm": 3,
+		"range": 1.6,
+		"damage": "3",
+		"anim": "slash",
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+	}
+}

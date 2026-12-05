@@ -10,6 +10,8 @@ const SRD_NOTE := "[b]Rules[/b]\nIncludes material from the System Reference Doc
 
 const BRP_NOTE := "[b]Basic Roleplaying[/b]\nThis product is licensed under the ORC License held in the Library of Congress at TX 9-307-067 and available online at various locations including www.chaosium.com/orclicense, www.azoralaw.com/orclicense, www.gencon.com/orclicense and others. All warranties are disclaimed as set forth therein. Based on \"Basic Roleplaying: Universal Game Engine,\" copyright (c) 2024 Chaosium Inc., by Jason Durall and Steve Perrin. Full notice: docs/licenses_brp.md.\n\n"
 
+const FITD_NOTE := "[b]Forged in the Dark[/b]\nThis work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/). Full notice: data/rulesets/fitd/LICENSE.md.\n\n"
+
 
 func _ready() -> void:
 	layer = 27
@@ -32,7 +34,7 @@ func _ready() -> void:
 			advs += "%s: %s\n" % [ad[k].get("name", k), ad[k]["credit"]]
 	if advs != "":
 		advs = "[b]Adventures[/b]\n" + advs + "\n"
-	r.text = CREDITS_HEAD + SRD_NOTE + BRP_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
+	r.text = CREDITS_HEAD + SRD_NOTE + BRP_NOTE + FITD_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)
 	UIKit.button(col, "Back", func(): visible = false; closed.emit())

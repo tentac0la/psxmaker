@@ -1,0 +1,40 @@
+{
+	"_doc": "Majestic adventure (Fate pack; minimal, original structure; all story text is placeholder). Checks are Fate approaches against a ladder difficulty (dc 2 = Fair, 3 = Good).",
+	"ruleset": "fate",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"if": "killed_msr_overlord > 0",
+			"else": "blocked",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] (Shut down the beacon)",
+					"next": "end"
+				}
+			]
+		},
+		"blocked": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]"
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"quest_msr": 99,
+				"msr_done": true
+			},
+			"xp": 100,
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER]",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}

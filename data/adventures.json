@@ -304,6 +304,70 @@
 			"ironsworn_barrow"
 		]
 	},
+	"fitd_vampires": {
+		"name": "The Relic Under the Chapel (Forged in the Dark)",
+		"desc": "[PLACEHOLDER] A vampire crew has one night to steal a relic from a sun-chapel's vault: streets, chapel, vault.",
+		"ruleset": "fitd",
+		"room": "fitd_haven",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_fitd_vampires": true,
+			"fitd_crew": "court"
+		},
+		"gold": 0,
+		"inventory": {
+			"fitd_blood_vial": 2
+		},
+		"companions": [
+			"fitd_stalker",
+			"fitd_courtier",
+			"fitd_hemomancer"
+		],
+		"roster": [
+			"fitd_reaver",
+			"fitd_stalker",
+			"fitd_courtier",
+			"fitd_hemomancer"
+		],
+		"credit": "Rules: Blades in the Dark SRD (One Seven Design, John Harper), CC-BY 3.0, adapted as a general Forged in the Dark engine (data/rulesets/fitd/LICENSE.md). Original vampire hack and adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"fitd_haven",
+			"fitd_streets",
+			"fitd_chapel",
+			"fitd_vault"
+		]
+	},
+	"majestic": {
+		"name": "Majestic: Night Shift",
+		"desc": "[PLACEHOLDER] Superhero one-shot: the Majestic pack of the Fate ruleset.",
+		"ruleset": "fate",
+		"room": "msr_street",
+		"spawn": "start",
+		"level": 1,
+		"flags": {
+			"adventure_majestic": true
+		},
+		"gold": 0,
+		"inventory": {
+			"msr_stim_patch": 2
+		},
+		"companions": [
+			"msr_bulwark",
+			"msr_voltage",
+			"msr_blur",
+			"msr_oracle"
+		],
+		"roster": [],
+		"credit": "Rules: the generic Fate engine, from the Fate Core System SRD (Evil Hat Productions, CC BY 3.0), with a homebrew superhero pack; the Majestic Superheroic Roleplaying SRD's own attribution is still pending (see data/rulesets/fate/LICENSE.md). Story: original, placeholder text. Art: Kenney (CC0) kits and LPC characters already in the repo.",
+		"rooms": [
+			"msr_street",
+			"msr_warehouse",
+			"msr_lab",
+			"msr_rooftop"
+		],
+		"pack": "majestic"
+	},
 	"lancer": {
 		"name": "Relay Station (Lancer)",
 		"desc": "[PLACEHOLDER] A short mech skirmish under the Lancer ruleset: dock, yard, relay, core.",
