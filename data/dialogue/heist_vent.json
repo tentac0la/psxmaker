@@ -1,0 +1,86 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] A narrow vent that opens beside the vault.",
+			"choices": [
+				{
+					"text": "Squeeze into the vent",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 10,
+						"learn": "Vent Contortion"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Tap the vent for echoes",
+					"check": {
+						"skill": "perception",
+						"dc": 10,
+						"learn": "Echo Mapping"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] (beat: popped out inside the vault)",
+			"event": {
+				"type": "open_door",
+				"uid": "shoes_heist_pantry_VaultDoor"
+			}
+		},
+		"o0_no": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] (beat: stuck halfway)",
+			"add": {
+				"heist_alarm": 1
+			},
+			"choices": [
+				{
+					"text": "Wiggle onward",
+					"next": "wiggle"
+				}
+			]
+		},
+		"o1_ok": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] (beat: the vault is empty of guards)"
+		},
+		"o1_no": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] (beat: the echo answers rudely)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"wiggle": {
+			"speaker": "Air vent",
+			"portrait": "#6a6a70",
+			"text": "[PLACEHOLDER] (beat: popped free, noisily, and unlatched the vault from inside)",
+			"add": {
+				"heist_alarm": 1
+			},
+			"event": {
+				"type": "open_door",
+				"uid": "shoes_heist_pantry_VaultDoor"
+			}
+		}
+	}
+}

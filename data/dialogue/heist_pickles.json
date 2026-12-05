@@ -1,0 +1,67 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Pickle barrel",
+			"portrait": "#5a8a4a",
+			"text": "[PLACEHOLDER] A barrel of pickles, brine at the brim.",
+			"choices": [
+				{
+					"text": "Dive into the brine",
+					"check": {
+						"skill": "save_con",
+						"dc": 10,
+						"learn": "Brine Resistance"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Fish out a pickle",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Pickle Angling"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Pickle barrel",
+			"portrait": "#5a8a4a",
+			"text": "[PLACEHOLDER] (beat: emerge pickled and proud)"
+		},
+		"o0_no": {
+			"speaker": "Pickle barrel",
+			"portrait": "#5a8a4a",
+			"text": "[PLACEHOLDER] (beat: emerge pickled and sorry)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Pickle barrel",
+			"portrait": "#5a8a4a",
+			"text": "[PLACEHOLDER] (beat: one perfect pickle)",
+			"set": {
+				"heist_pickle": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Pickle barrel",
+			"portrait": "#5a8a4a",
+			"text": "[PLACEHOLDER] (beat: one slippery fish)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

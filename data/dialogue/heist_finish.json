@@ -1,0 +1,111 @@
+{
+	"_doc": "Ending: only with the cheese. Placeholder text; the variants are chosen by flags.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] The hole home.",
+			"if": "heist_cheese",
+			"else": "empty",
+			"choices": [
+				{
+					"text": "Count the haul",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Loot Accounting"
+					},
+					"success": "counted",
+					"failure": "miscounted"
+				},
+				{
+					"text": "Hide the cheese at home",
+					"next": "end_hide"
+				},
+				{
+					"text": "Return the cheese dramatically",
+					"next": "end_return"
+				},
+				{
+					"text": "Eat the cheese",
+					"next": "end_eat"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"empty": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] (beat: no cheese, no heist)"
+		},
+		"counted": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] (beat: the numbers add up)"
+		},
+		"miscounted": {
+			"speaker": "Getaway hole",
+			"portrait": "#5a4a3a",
+			"text": "[PLACEHOLDER] (beat: the numbers do not add up)"
+		},
+		"end_hide": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (ending: the cheese is hidden)",
+			"set": {
+				"heist_ending_hide": true
+			},
+			"next": "tally"
+		},
+		"end_return": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (ending: the cheese is returned)",
+			"set": {
+				"heist_ending_return": true
+			},
+			"next": "tally"
+		},
+		"end_eat": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (ending: the cheese is eaten)",
+			"set": {
+				"heist_ending_eat": true
+			},
+			"next": "tally"
+		},
+		"tally": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The whole village heard.",
+			"if": "heist_alarm >= 4",
+			"else": "quiet",
+			"next": "finale"
+		},
+		"quiet": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Nobody noticed a thing.",
+			"next": "finale"
+		},
+		"finale": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The end.",
+			"set": {
+				"heist_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "The Cheese Caper",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}

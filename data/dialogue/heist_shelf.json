@@ -1,0 +1,87 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] A tall shelf of jars, labelled in a hand too small to read.",
+			"choices": [
+				{
+					"text": "Climb the shelf",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Shelf Alpinism"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Juggle the jars",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Jar Juggling"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Read the labels",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Label Literacy"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: a summit of paprika)"
+		},
+		"o0_no": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: a landslide of paprika)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: all jars airborne)"
+		},
+		"o1_no": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: all jars floor-borne)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: the vault key is not here but the code is)"
+		},
+		"o2_no": {
+			"speaker": "Spice shelf",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: everything says 'pepper')",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

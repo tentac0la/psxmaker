@@ -1,0 +1,90 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] Hats, a trench coat and a suspicious moustache.",
+			"choices": [
+				{
+					"text": "Stack up in a trench coat",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Tall Mouse Impression"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Try the big hat",
+					"check": {
+						"skill": "performance",
+						"dc": 10,
+						"learn": "Hat Confidence"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Sew a fake moustache",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Whisker Tailoring"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: three mice pass for one tall stranger)",
+			"set": {
+				"heist_costume": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the coat has too many tails)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the hat commands respect)"
+		},
+		"o1_no": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the hat commands a nap)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: a moustache fit for a mayor)"
+		},
+		"o2_no": {
+			"speaker": "Costume rack",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: stitched to own nose)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}
