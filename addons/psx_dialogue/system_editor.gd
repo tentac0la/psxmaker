@@ -894,7 +894,11 @@ func _harm_section() -> void:
 		h["thresholds"] = []
 	_records(_form, h["thresholds"], [{"k": "at", "t": "int"}, {"k": "status", "t": "enum", "o": _content_ids("statuses")}, {"k": "rounds", "t": "int", "d": 1}],
 		{"at": 0, "status": "", "rounds": 1})
-	_hint(_form, "Overflow: harm past 0 hp comes off this stat, then a save on it; failing (or the stat reaching 0) adds the status (Cairn: STR, critical damage).")
+	_label(_form, "At 0 hp")
+	r = _row(_form, "a unit at 0 hp")
+	_enum(r, h, "zero_hp", ["down", "stand"], "down")
+	_hint(r, "down: it drops (5e, 24XX). stand: it keeps going; only overflow or a table row takes it out (Cairn).")
+	_hint(_form, "Overflow: harm past 0 hp comes off this stat, then a save on it; failing (or the stat reaching 0) adds the status and, if ticked, takes the unit out (Cairn: STR, critical damage).")
 	var ov := _sub(h, "overflow")
 	r = _row(_form, "overflow stat")
 	_enum(r, ov, "stat", [""] + _ids("stats"), "")
@@ -902,6 +906,24 @@ func _harm_section() -> void:
 	_enum(r, ov, "fail_status", [""] + _content_ids("statuses"), "")
 	_label(r, "save dc")
 	_int(r, ov, "save_dc", 0, 0, 100)
+	_check(r, ov, "fail_down", "fail takes it out", true)
+	_hint(_form, "Zero-hp table: when a hit lands hp on exactly 0 (or any 0), the row matching the hp that hit took runs (Cairn scars). Each row can add a status, raise max hp or a stat by a roll (raise = keep the roll if higher, add, set), gate those on a save, and take the unit out.")
+	var zt := _sub(h, "zero_table")
+	r = _row(_form, "table runs when hp is")
+	_enum(r, zt, "when", ["exact", "any"], "exact")
+	if not zt.get("rows", []) is Array or not zt.has("rows"):
+		zt["rows"] = []
+	var chk: Array = [""] + check_ids()
+	_records(_form, zt["rows"], [{"k": "min", "t": "int", "d": 1, "h": "hp lost from"}, {"k": "max", "t": "int", "d": 1, "h": "to"},
+		{"k": "name"}, {"k": "text", "h": "what happens"},
+		{"k": "status", "t": "enum", "o": [""] + _content_ids("statuses")}, {"k": "rounds", "t": "int", "d": 99},
+		{"k": "save", "t": "enum", "o": chk, "h": "save first"},
+		{"k": "max_hp_dice", "ph": "1d6", "h": "max hp roll"}, {"k": "max_hp_mode", "t": "enum", "o": ["raise", "add", "set"], "d": "raise", "h": "max hp"},
+		{"k": "stat", "t": "enum", "o": [""] + _ids("stats")}, {"k": "stat_dice", "ph": "3d6", "h": "stat roll"},
+		{"k": "stat_mode", "t": "enum", "o": ["raise", "add", "set"], "d": "raise", "h": "stat"},
+		{"k": "down", "t": "bool", "h": "takes out"}],
+		{"min": 1, "max": 1, "name": "", "text": "", "status": "", "rounds": 99, "save": "", "max_hp_dice": "", "max_hp_mode": "raise",
+			"stat": "", "stat_dice": "", "stat_mode": "raise", "down": false})
 
 
 func _combat_section() -> void:
