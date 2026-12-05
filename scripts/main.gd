@@ -105,6 +105,9 @@ func _ready() -> void:
 	if "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
+	elif smoke_test and Rules.ruleset is RulesetBrp:   # -- --smoke --ruleset brp
+		_brp_test = BrpTest.new()
+		_brp_test.run(self)
 	elif smoke_test:
 		_run_smoke_test()
 	elif "--shot" in OS.get_cmdline_user_args():
@@ -254,7 +257,8 @@ func _build_viewport() -> void:
 	world.add_child(path_preview)
 
 
-var _party_ruleset := ""   # the ruleset the party units were built under
+var _party_ruleset := ""
+var _brp_test: BrpTest   # the ruleset the party units were built under
 
 
 func _create_party() -> void:
