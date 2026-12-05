@@ -1,0 +1,51 @@
+{
+	"_doc": "Majestic adventure (Fate pack; minimal, original structure; all story text is placeholder). Checks are Fate approaches against a ladder difficulty (dc 2 = Fair, 3 = Good).",
+	"ruleset": "fate",
+	"start": "hi",
+	"nodes": {
+		"hi": {
+			"speaker": "Contact",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"quest_msr": 1
+			},
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] (Clever: read the intel)",
+					"check": {
+						"skill": "clever",
+						"dc": 2
+					},
+					"success": "intel",
+					"failure": "no_intel"
+				},
+				{
+					"text": "[PLACEHOLDER] (Leave)",
+					"next": ""
+				}
+			]
+		},
+		"intel": {
+			"speaker": "Contact",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER]",
+			"set": {
+				"msr_intel": true
+			},
+			"give": {
+				"msr_stim_patch": 1
+			}
+		},
+		"no_intel": {
+			"speaker": "Contact",
+			"portrait": "#222244",
+			"text": "[PLACEHOLDER] (Compel: your Trouble complicates things; you accept and gain a fate point.)",
+			"event": {
+				"type": "ruleset",
+				"do": "compel",
+				"aspect": 1
+			}
+		}
+	}
+}

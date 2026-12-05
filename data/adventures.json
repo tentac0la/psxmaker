@@ -310,6 +310,36 @@
 			"fitd_vault"
 		]
 	},
+	"majestic": {
+		"name": "Majestic: Night Shift",
+		"desc": "[PLACEHOLDER] Superhero one-shot: the Majestic pack of the Fate ruleset.",
+		"ruleset": "fate",
+		"room": "msr_street",
+		"spawn": "start",
+		"level": 1,
+		"flags": {
+			"adventure_majestic": true
+		},
+		"gold": 0,
+		"inventory": {
+			"msr_stim_patch": 2
+		},
+		"companions": [
+			"msr_bulwark",
+			"msr_voltage",
+			"msr_blur",
+			"msr_oracle"
+		],
+		"roster": [],
+		"credit": "Rules: the generic Fate engine, from the Fate Core System SRD (Evil Hat Productions, CC BY 3.0), with a homebrew superhero pack; the Majestic Superheroic Roleplaying SRD's own attribution is still pending (see data/rulesets/fate/LICENSE.md). Story: original, placeholder text. Art: Kenney (CC0) kits and LPC characters already in the repo.",
+		"rooms": [
+			"msr_street",
+			"msr_warehouse",
+			"msr_lab",
+			"msr_rooftop"
+		],
+		"pack": "majestic"
+	},
 	"lancer": {
 		"name": "Relay Station (Lancer)",
 		"desc": "[PLACEHOLDER] A short mech skirmish under the Lancer ruleset: dock, yard, relay, core.",

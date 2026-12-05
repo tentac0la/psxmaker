@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -113,6 +113,9 @@ func _ready() -> void:
 		_pbta_test.run(self)
 	elif "--shoes-test" in OS.get_cmdline_user_args():   # -- --adventure shoes_demo --shoes-test
 		_pbta_test = ShoesTest.new()
+		_pbta_test.run(self)
+	elif "--majestic-test" in OS.get_cmdline_user_args():   # -- --adventure majestic --majestic-test
+		_pbta_test = MajesticTest.new()
 		_pbta_test.run(self)
 	elif "--ironsworn-test" in OS.get_cmdline_user_args():   # -- --adventure ironsworn --ironsworn-test
 		_pbta_test = IronswornTest.new()
