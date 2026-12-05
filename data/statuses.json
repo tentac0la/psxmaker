@@ -519,5 +519,17 @@
 		"desc": "Won't attack the one who charmed them; ends if they're harmed.",
 		"skip_turn": true,
 		"break_on_damage": true
+	},
+	"sapped": {
+		"name": "Sapped",
+		"attack_disadvantage": true,
+		"desc": "Weapon mastery (Sap): next attack roll has disadvantage."
+	},
+	"slowed_mastery": {
+		"name": "Slowed",
+		"mods": {
+			"speed": -3
+		},
+		"desc": "Weapon mastery (Slow): -3 m speed."
 	}
 }

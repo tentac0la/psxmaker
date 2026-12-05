@@ -69,6 +69,10 @@
 			"cone_degrees": 110,
 			"close_radius": 1.5,
 			"reroll_seconds": 2.0
+		},
+		"weapon_mastery": {
+			"enabled": true,
+			"_doc": "SRD 5.2.1 Weapon Mastery for barbarian, fighter, paladin, ranger, rogue (scripts/modules/weapon_mastery)."
 		}
 	},
 	"approval": {

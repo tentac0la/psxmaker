@@ -1850,9 +1850,26 @@ func _smoke_phase1() -> void:
 	rgr.setup("ranger", GameState.units_db["ranger"])
 	add_child(rgr)
 	var bowr: float = float(rgr.ability("bow")["range"])
-	ok.call("weapons", w1h == "1d8+MOD" and w2h == "1d10+MOD" and ac_sh == 18 and ftr.ac == 16 and int(mag["magic"]) == 1 \
+	var wm = Rules.modules.get("weapon_mastery")
+	var mast_ok: bool = wm == null or (wm.mastered(ftr) == ["longsword_plus1", "light_crossbow"] and wm.mastery_of(ftr, ftr.ability("melee")) == "sap" \
+		and wm.mastery_of(rgr, rgr.ability("bow")) == "slow")
+	ftr.global_position = party[0].global_position + Vector3(0, 0, 30)
+	var dummy := Unit.new()
+	dummy.setup("bandit", GameState.units_db["bandit"])
+	dummy.faction = "enemy"
+	add_child(dummy)
+	dummy.global_position = ftr.global_position + Vector3(1, 0, 0)
+	dummy.max_hp = 999
+	dummy.hp = 999
+	var sapped := false
+	for i in 12:
+		combat._resolve_hit(ftr, ftr.ability("melee"), "test", dummy)
+		sapped = sapped or dummy.all_status_ids().has("sapped")
+	mast_ok = mast_ok and (wm == null or sapped)
+	dummy.free()
+	ok.call("weapons", mast_ok and w1h == "1d8+MOD" and w2h == "1d10+MOD" and ac_sh == 18 and ftr.ac == 16 and int(mag["magic"]) == 1 \
 		and str(mag["damage"]).ends_with("+1") and bowr == 24.0 and str(rgr.ability("bow")["stat"]) == "dex",
-		"longsword %s / two-handed %s, AC %d -> %d, +1 %s, longbow %.0f m" % [w1h, w2h, ac_sh, ftr.ac, mag["damage"], bowr])
+		"longsword %s / two-handed %s, AC %d -> %d, +1 %s, longbow %.0f m, mastery %s" % [w1h, w2h, ac_sh, ftr.ac, mag["damage"], bowr, mast_ok])
 	ftr.free()
 	rgr.free()
 	# recruitment and party choice: swap companions (benched state kept), recruit into a full party,

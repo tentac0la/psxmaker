@@ -40,7 +40,7 @@
 					},
 					{
 						"name": "Weapon Mastery",
-						"desc": "Sheet only for now."
+						"desc": "Master 2 weapons (more later): the weapons you carry use their mastery property (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)."
 					}
 				]
 			},
@@ -152,6 +152,11 @@
 			"int": 8,
 			"wis": 12,
 			"cha": 10
+		},
+		"weapon_mastery": {
+			"1": 2,
+			"4": 3,
+			"10": 4
 		}
 	},
 	"bard": {
@@ -941,7 +946,7 @@
 					},
 					{
 						"name": "Weapon Mastery",
-						"desc": "Sheet only for now."
+						"desc": "Master 3 weapons (more later): the weapons you carry use their mastery property (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)."
 					}
 				]
 			},
@@ -1086,6 +1091,11 @@
 			"int": 8,
 			"wis": 12,
 			"cha": 10
+		},
+		"weapon_mastery": {
+			"1": 3,
+			"4": 4,
+			"10": 5
 		}
 	},
 	"monk": {
@@ -1348,6 +1358,10 @@
 					{
 						"name": "Spellcasting",
 						"desc": "CHA spells; Divine Smite adds 2d8 radiant to a hit."
+					},
+					{
+						"name": "Weapon Mastery",
+						"desc": "Master 2 weapons (more later): the weapons you carry use their mastery property (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)."
 					}
 				]
 			},
@@ -1509,6 +1523,9 @@
 				"9": 9,
 				"10": 9
 			}
+		},
+		"weapon_mastery": {
+			"1": 2
 		}
 	},
 	"ranger": {
@@ -1582,6 +1599,10 @@
 					{
 						"name": "Spellcasting",
 						"desc": "WIS spells."
+					},
+					{
+						"name": "Weapon Mastery",
+						"desc": "Master 2 weapons (more later): the weapons you carry use their mastery property (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)."
 					}
 				]
 			},
@@ -1775,6 +1796,9 @@
 				"9": 9,
 				"10": 9
 			}
+		},
+		"weapon_mastery": {
+			"1": 2
 		}
 	},
 	"rogue": {
@@ -1813,6 +1837,10 @@
 					{
 						"name": "Thieves' Cant",
 						"desc": "Sheet only."
+					},
+					{
+						"name": "Weapon Mastery",
+						"desc": "Master 2 weapons (more later): the weapons you carry use their mastery property (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex)."
 					}
 				]
 			},
@@ -1912,6 +1940,9 @@
 			"int": 13,
 			"wis": 12,
 			"cha": 10
+		},
+		"weapon_mastery": {
+			"1": 2
 		}
 	},
 	"sorcerer": {

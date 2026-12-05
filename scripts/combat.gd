@@ -263,7 +263,8 @@ func attack_advantage(user: Unit, ability: Dictionary, target: Unit) -> Dictiona
 		dis = true
 	if user.status_value("attack_disadvantage"):
 		dis = true
-	return {"adv": adv, "dis": dis}
+	var ctx := Rules.emit_sync("attack_advantage", {"user": user, "ability": ability, "target": target, "adv": adv, "dis": dis})
+	return {"adv": ctx["adv"], "dis": ctx["dis"]}
 
 
 func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.INF) -> float:
@@ -441,6 +442,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	if not hit and not half:
 		Audio.sfx("miss")
 		main.hud.post("%s %s -> %s: %s MISS" % [user.display_name, ab_name, target.display_name, text])
+		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": false, "crit": false, "damage": 0, "combat": self})
 		return
 	Audio.sfx("crit" if crit else "hit")
 	var dmg := Dice.roll(dmg_expr)
@@ -491,6 +493,8 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		if dob != null:
 			user.temp_hp = max(user.temp_hp, user.mod(str(dob)) + user.level)
 			main.hud.post("  %s gains %d temporary HP" % [user.display_name, user.temp_hp])
+	if not ab.has("save"):
+		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": true, "crit": crit, "damage": taken, "combat": self})
 	if ab.has("apply_status") and target.alive and not half:
 		var resisted := false
 		if ab.has("status_save"):   # Stunning Strike, Open Hand: the target gets a save

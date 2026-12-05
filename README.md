@@ -445,3 +445,10 @@ New tools it needed (usable anywhere):
 - Weapon attacks carry their damage type, so "resists bludgeoning, piercing" works.
 - SRD monsters: thrown weapons get their range; a Multiattack that repeats one attack repeats only that one
   (`tools/srd_multiattack.py`).
+
+## Weapon mastery (rules module)
+`scripts/modules/weapon_mastery` (on in `data/rules.json`; switch off with "enabled": false). Barbarian,
+fighter, paladin, ranger and rogue master the weapons they carry (weapon + ranged slots, up to the class's
+`weapon_mastery` count per level in classes.json) and get each weapon's SRD property: Cleave, Graze, Nick
+(stand-in: one extra no-modifier swing per turn, since there are no off-hand attacks), Push, Sap, Slow,
+Topple, Vex. New rule hooks it uses: `attack_advantage` and `attack_resolved` (see autoload/rules.gd).

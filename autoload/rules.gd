@@ -10,6 +10,8 @@ extends Node
 ##   round_start(ctx)      ctx.combat                                                       (async ok)
 ##   ai_special(ctx)       ctx.unit, ctx.ability_id, ctx.ability, ctx.target, ctx.from, ctx.score (number to set)
 ##   dialogue_event(ctx)   ctx.event, ctx.main                                              (async ok)
+##   attack_advantage(ctx) ctx.user, ctx.ability, ctx.target, ctx.adv, ctx.dis (bools to set)
+##   attack_resolved(ctx)  ctx.user, ctx.ability, ctx.target, ctx.hit, ctx.crit, ctx.damage, ctx.combat (after one swing)
 ## Handlers receive one Dictionary they may modify. Async handlers are awaited in order.
 
 signal flag_changed(flag_name: String, value)
