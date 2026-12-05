@@ -1,0 +1,13 @@
+{
+	"_doc": "Capes pack abilities.",
+	"pbta_capes_snipe": {
+		"name": "Cheap shot",
+		"gm_move": "embarrass",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 8.0,
+		"damage": "1d8",
+		"apply_status": "pbta_drained",
+		"status_rounds": 2
+	}
+}

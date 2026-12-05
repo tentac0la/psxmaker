@@ -1,0 +1,349 @@
+{
+	"_doc": "Pack hunters: one sample character per playbook, and the threats.",
+	"pbta_hunters_brawler": {
+		"name": "[PLACEHOLDER] Brawler",
+		"class": "pbta_hunters_brawler",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"stats": {
+			"str": 16,
+			"con": 15,
+			"dex": 13,
+			"wis": 12,
+			"cha": 9,
+			"int": 8
+		},
+		"equipment": {
+			"weapon": "pbta_heavy_weapon",
+			"armor": "pbta_heavy_armor"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hunters_tracker": {
+		"name": "[PLACEHOLDER] Tracker",
+		"class": "pbta_hunters_tracker",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"stats": {
+			"dex": 16,
+			"wis": 15,
+			"con": 13,
+			"str": 12,
+			"int": 9,
+			"cha": 8
+		},
+		"equipment": {
+			"weapon": "pbta_light_weapon",
+			"ranged": "pbta_bow",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hunters_sneak": {
+		"name": "[PLACEHOLDER] Sneak",
+		"class": "pbta_hunters_sneak",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a8a8a",
+		"stats": {
+			"dex": 16,
+			"cha": 15,
+			"int": 13,
+			"con": 12,
+			"wis": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_knife",
+			"ranged": "pbta_throwing_knives",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a1a10",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "halfling",
+			"head": "human_small",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.72
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hunters_occultist": {
+		"name": "[PLACEHOLDER] Occultist",
+		"class": "pbta_hunters_occultist",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
+		"level": 1,
+		"speed": 9,
+		"color": "#6a4ac9",
+		"stats": {
+			"int": 16,
+			"wis": 15,
+			"dex": 13,
+			"con": 12,
+			"cha": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"picks": {
+			"drive": "d1",
+			"spell": "vanish"
+		}
+	},
+	"pbta_hunters_believer": {
+		"name": "[PLACEHOLDER] Believer",
+		"class": "pbta_hunters_believer",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hunters",
+		"level": 1,
+		"speed": 9,
+		"color": "#e8d27a",
+		"stats": {
+			"wis": 16,
+			"con": 15,
+			"str": 13,
+			"cha": 12,
+			"int": 9,
+			"dex": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"armor": "pbta_light_armor",
+			"accessory": "pbta_holy_symbol"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#c8a060",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "shield"
+		}
+	},
+	"pbta_hunters_ghoul": {
+		"name": "Ghoul",
+		"hp": 10,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d8"
+		],
+		"sprite": "m_ghoul",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Dungeon World SRD: Ghoul (group; 10 HP, 1 armor; talons d8, 1 piercing).",
+		"undead": true
+	},
+	"pbta_hunters_zombie": {
+		"name": "Zombie",
+		"hp": 11,
+		"armor": 1,
+		"speed": 6,
+		"abilities": [
+			"pbta_harm_d6"
+		],
+		"sprite": "m_zombie",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Dungeon World SRD: Zombie (horde; 11 HP, 1 armor; bite d6).",
+		"undead": true
+	},
+	"pbta_hunters_wight_wolf": {
+		"name": "Wight-Wolf",
+		"hp": 7,
+		"armor": 1,
+		"speed": 11,
+		"abilities": [
+			"pbta_separate"
+		],
+		"sprite": "lpc_wolf_dark",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Dungeon World SRD: Wight-Wolf (horde; 7 HP, 1 armor; pounce d6+1).",
+		"undead": true
+	},
+	"pbta_hunters_vampire": {
+		"name": "Vampire",
+		"hp": 10,
+		"armor": 2,
+		"speed": 9,
+		"abilities": [
+			"pbta_hunters_feed"
+		],
+		"sprite": "m_vampire",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Dungeon World SRD: Vampire (group; 10 HP, 2 armor; d8+5, 1 piercing). Immune until its weakness is found: this adventure's addition.",
+		"undead": true,
+		"immune": [
+			"physical",
+			"force",
+			"radiant",
+			"fire",
+			"cold"
+		],
+		"passives": [
+			"pbta_unhallowed"
+		]
+	},
+	"pbta_hunters_vampire_exposed": {
+		"name": "Vampire (exposed)",
+		"hp": 10,
+		"armor": 2,
+		"speed": 9,
+		"abilities": [
+			"pbta_hunters_feed"
+		],
+		"sprite": "m_vampire",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Dungeon World SRD: Vampire, once its coffin is sanctified.",
+		"undead": true
+	},
+	"pbta_hunters_sheriff": {
+		"name": "[PLACEHOLDER] Sheriff",
+		"hp": 8,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d6"
+		],
+		"sprite": "m_guard",
+		"role": "cautious",
+		"sight": 6
+	},
+	"pbta_hunters_gravedigger": {
+		"name": "[PLACEHOLDER] Gravedigger",
+		"hp": 6,
+		"armor": 0,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d4"
+		],
+		"sprite": "m_priest",
+		"role": "cautious",
+		"sight": 6
+	}
+}

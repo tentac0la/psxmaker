@@ -1,0 +1,57 @@
+{
+	"_doc": "Hunters: the case. Parley for the first clue.",
+	"ruleset": "pbta",
+	"start": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "Sheriff",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The case.",
+			"choices": [
+				{
+					"text": "Press for details (Parley).",
+					"check": {
+						"skill": "parley",
+						"dc": 7
+					},
+					"success": "told",
+					"partial": "told_cost",
+					"failure": "shut",
+					"if": "!clue_sheriff"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"told": {
+			"speaker": "Sheriff",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A clue.",
+			"set": {
+				"clue_sheriff": true
+			},
+			"add": {
+				"clues": 1
+			}
+		},
+		"told_cost": {
+			"speaker": "Sheriff",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A clue, if you promise something.",
+			"set": {
+				"clue_sheriff": true,
+				"promised_sheriff": true
+			},
+			"add": {
+				"clues": 1
+			}
+		},
+		"shut": {
+			"speaker": "Sheriff",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Nothing more."
+		}
+	}
+}

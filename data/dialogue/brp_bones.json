@@ -1,0 +1,18 @@
+{
+	"_doc": "BRP horror: the crypt's dead stir. Sanity roll (1/1d6).",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Bones, piled and moving.",
+			"event": {
+				"type": "ruleset",
+				"sanity": [
+					"1",
+					"1d6"
+				]
+			}
+		}
+	}
+}

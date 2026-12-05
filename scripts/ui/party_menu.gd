@@ -80,7 +80,7 @@ func _card(id: String) -> Control:
 	b.toggle_mode = true
 	b.button_pressed = on
 	b.disabled = not on and _picked.size() >= GameState.MAX_COMPANIONS
-	b.tooltip_text = str(GameState.classes_db.get(str(d.get("class", "")), {}).get("subclass", ""))
+	b.tooltip_text = str(Rules.ruleset.class_table().get(str(d.get("class", "")), {}).get("subclass", ""))
 	var face := TextureRect.new()
 	face.texture = Portraits.resolve(id)["texture"]
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # before size, or the texture's size wins
@@ -91,7 +91,7 @@ func _card(id: String) -> Control:
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(face)
 	var l := Label.new()
-	var cls := str(GameState.classes_db.get(str(d.get("class", "")), {}).get("name", d.get("class", "")))
+	var cls := str(Rules.ruleset.class_table().get(str(d.get("class", "")), {}).get("name", d.get("class", "")))
 	var hp := ""
 	if GameState.bench.has(id):
 		hp = "\nHP %d (resting)" % int(GameState.bench[id]["hp"])

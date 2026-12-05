@@ -7,6 +7,10 @@ extends Ruleset
 ## game in scripts/rulesets/fitd/, a later monster-hunter one) extends this class and only overrides
 ## names or adds its own rules.
 ##
+## It sits on the shared Ruleset interface (docs/ruleset_layer.md) with no special cases in shared code except
+## the two generic hooks group_success() and after_check(). A crime/heist pack (a Blades-style city, a space
+## crew) reuses this class and only supplies a data folder.
+##
 ## How a fiction-first, turn-less system runs in the tactical layer (docs/ruleset_fitd.md):
 ##   - Turn order: the crew acts first (party initiative 100+), then the GM (every threat, in turn).
 ##   - A PC's action = an action roll: pool = action dots (+1d assist, push, specials, crew, gear;
@@ -18,6 +22,9 @@ extends Ruleset
 ##     position. A threat's own turn is a GM move too: it inflicts its harm level, no roll.
 ##   - The PC may resist harm: roll the attribute, pay 6 - highest stress, harm drops a level. Armor
 ##     reduces it for free once per fight. Stress past the max = trauma and out of the fight.
+##   - Mapping onto the shared combat: attack_roll() is the action roll (it also spends assist/push stress),
+##     final_damage() turns the result into clock ticks on the threat (or, for a threat's turn, the harm that
+##     the PC resists), and the attack_resolved hook adds the consequence of a partial or bad result.
 ##   - Desperate rolls mark attribute XP; dialogue events mark playbook XP triggers.
 
 const POSITIONS := ["controlled", "risky", "desperate"]
@@ -25,6 +32,7 @@ const EFFECTS := ["zero", "limited", "standard", "great", "extreme"]
 
 var _rules_cache: Dictionary = {}
 var _tables: Dictionary = {}
+var _combat = null   # the running Combat (cached from the round_start hook; position and assists need the map)
 
 
 func display_name() -> String:
@@ -32,22 +40,47 @@ func display_name() -> String:
 
 
 func tables() -> PackedStringArray:
-	return PackedStringArray()   # shared 5e tables are not used; own data via table()
+	return PackedStringArray()   # shared 5e tables are not used; own data via rule_table()
 
 
 func supports_module(_module_id: String) -> bool:
 	return false   # the 5e modules (shove, clash, reactions...) don't apply
 
 
+func _gs():
+	var ml = Engine.get_main_loop()
+	return ml.root.get_node_or_null("GameState") if ml is SceneTree else null
+
+
+func _flag(key: String, default_value = 0):
+	var gs = _gs()
+	return gs.flags.get(key, default_value) if gs else default_value
+
+
+## Playbooks are the ruleset's classes (unit "class" = playbook id, which is also its sample character's id).
+func class_table() -> Dictionary:
+	var out := {}
+	var pb: Dictionary = t("playbooks")
+	for k in pb:
+		if not str(k).begins_with("_"):
+			out[k] = pb[k]
+	return out
+
+
+func default_class() -> String:
+	var ids: Array = class_table().keys()
+	return str(ids[0]) if not ids.is_empty() else ""
+
+
 func r() -> Dictionary:
 	if _rules_cache.is_empty():
-		_rules_cache = table("rules")
+		_rules_cache = rule_table("rules")
 	return _rules_cache
 
 
 func t(name: String) -> Dictionary:
 	if not _tables.has(name):
-		_tables[name] = table(name)
+		_tables[name] = rule_table(name)
 	return _tables[name]
 
 
@@ -93,6 +126,10 @@ func is_check_id(what: String) -> bool:
 	return what in check_ids()
 
 
+func playbook_of(u) -> Dictionary:
+	return t("playbooks").get(str(u.cls), {})
+
+
 static func is_pc(u) -> bool:
 	return u != null and u.base.has("actions")
 
@@ -128,16 +165,21 @@ func check_bonus(u, what: String) -> int:
 ## Every effect block that applies to a PC: its specials, its gear's "fitd", the crew type.
 func effect_sources(u) -> Array:
 	var out: Array = []
-	var pb: Dictionary = t("playbooks").get(str(u.base.get("playbook", "")), {})
+	var pb: Dictionary = playbook_of(u)
 	for sid in specials_of(u):
 		out.append(pb.get("specials", {}).get(sid, {}))
 	for slot in u.equipment:
-		var it: Dictionary = GameState.item(str(u.equipment[slot]))
+		var it: Dictionary = _item(str(u.equipment[slot]))
 		if it.has("fitd"):
 			out.append(it["fitd"])
 	if u.faction == "party":
-		out.append(t("crews").get(str(GameState.flags.get("fitd_crew", "")), {}))
+		out.append(t("crews").get(str(_flag("fitd_crew", "")), {}))
 	return out
+
+
+func _item(id: String) -> Dictionary:
+	var gs = _gs()
+	return gs.item(id) if gs else GameData.content("items").get(id, {})
 
 
 func specials_of(u) -> Array:
@@ -209,12 +251,20 @@ func position_for_dc(dc: int) -> String:
 
 
 ## A check outside combat: an action roll (or a resistance roll for an attribute).
-## Result keeps the shared keys (total/roll/rolls/bonus/success/dc) plus tier and position.
+## Result keeps the shared keys (total/roll/rolls/bonus/success/dc) plus tier, position and the dialogue
+## branch ("partial" / "critical"; a bad result is a plain failure).
 func check(u, what: String, dc: int, advantage := false, _disadvantage := false) -> Dictionary:
 	var pool: int = check_bonus(u, what) + (1 if advantage else 0)
 	var p := roll_pool(pool)
+	var branch := ""
+	if p["tier"] == "partial" or p["tier"] == "critical":
+		branch = p["tier"]
 	return {"total": p["highest"], "roll": p["highest"], "rolls": p["dice"], "bonus": pool, "dc": dc,
-		"success": p["tier"] != "bad", "tier": p["tier"], "position": position_for_dc(dc), "action": what}
+		"success": p["tier"] != "bad", "tier": p["tier"], "position": position_for_dc(dc), "action": what, "branch": branch}
+
+
+func has_partial_results() -> bool:
+	return true
 
 
 ## Contested: the other side's tier sets the position ("dc" 8 / 13 / 18).
@@ -225,6 +275,10 @@ func opposed_roll(stat_block: Dictionary, _stat: String) -> int:
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 	var attr := stat if stat in stats() else str(r().get("resist_attribute", "prowess"))
 	return check(u, attr, dc, advantage)
+
+
+func stat_save(u, stat: String, dc: int) -> bool:
+	return bool(saving_throw(u, stat, dc)["success"])
 
 
 func save_fail_chance(_u, _stat: String, _dc: int) -> float:
@@ -347,36 +401,43 @@ func harm_name(level: int) -> String:
 
 # --- Clocks and XP --------------------------------------------------------------------------
 
-func tick_clock(id: String, n: int, main = null) -> void:
+## Tick a progress clock (flag clock_<id>). Returns the log line; a full clock sets its on_full flags.
+func tick_clock(id: String, n: int, main = null) -> String:
 	var c: Dictionary = t("clocks").get(id, {})
-	if c.is_empty():
-		return
+	var gs = _gs()
+	if c.is_empty() or gs == null:
+		return ""
 	var size: int = int(c.get("size", 4))
-	var before: int = int(GameState.flags.get("clock_" + id, 0))
+	var before: int = int(gs.flags.get("clock_" + id, 0))
 	var now := clampi(before + n, 0, size)
-	GameState.set_flag("clock_" + id, now)
-	_post(main, "Clock %s: %d/%d" % [str(c.get("name", id)), now, size])
+	gs.set_flag("clock_" + id, now)
 	if now >= size and before < size:
 		for k in c.get("on_full", {}):
-			GameState.set_flag(str(k), c["on_full"][k])
+			gs.set_flag(str(k), c["on_full"][k])
+	var line := "Clock %s: %d/%d" % [str(c.get("name", id)), now, size]
+	_post(main, line)
+	return line
 
 
-func mark_xp(u, track: String, n := 1, main = null) -> void:
+## Mark XP on a track ("playbook" or an attribute). A full track gives a new special ability or an action dot.
+## Returns log lines (also posted when `main` is given).
+func mark_xp(u, track: String, n := 1, main = null) -> Array:
+	var out: Array = []
 	var xp: Dictionary = u.rs.get("xp", {})
 	xp[track] = int(xp.get(track, 0)) + n
 	u.rs["xp"] = xp
 	var cap: int = int(r().get("playbook_xp" if track == "playbook" else "attribute_xp", 6))
 	if int(xp[track]) < cap:
-		return
+		return out
 	xp[track] = int(xp[track]) - cap
 	if track == "playbook":   # a new special ability: the next one the playbook offers
-		var pb: Dictionary = t("playbooks").get(str(u.base.get("playbook", "")), {})
+		var pb: Dictionary = playbook_of(u)
 		for sid in pb.get("specials", {}):
 			if sid not in specials_of(u):
 				var sp: Array = u.rs.get("specials", [])
 				sp.append(sid)
 				u.rs["specials"] = sp
-				_post(main, "%s learns %s" % [u.display_name, pb["specials"][sid].get("name", sid)])
+				out.append("%s learns %s" % [u.display_name, pb["specials"][sid].get("name", sid)])
 				u.recalc_stats()
 				break
 	else:   # an action dot in that attribute: the lowest-rated action
@@ -384,13 +445,20 @@ func mark_xp(u, track: String, n := 1, main = null) -> void:
 		for act in attributes().get(track, []):
 			if best == "" or dots(u, str(act)) < dots(u, best):
 				best = str(act)
-		var d: Dictionary = u.rs.get("dots", {})
-		d[best] = int(d.get(best, 0)) + 1
-		u.rs["dots"] = d
-		_post(main, "%s gains a dot in %s" % [u.display_name, best.capitalize()])
+		if best != "":
+			var d: Dictionary = u.rs.get("dots", {})
+			d[best] = int(d.get(best, 0)) + 1
+			u.rs["dots"] = d
+			out.append("%s gains a dot in %s" % [u.display_name, best.capitalize()])
+	for line in out:
+		_post(main, str(line))
+	return out
 
 
 # --- Combat --------------------------------------------------------------------------------
+# A PC's turn is one action roll (attack_roll), the result sets ticks on the threat's clock (final_damage),
+# and a partial or bad result brings a consequence (attack_resolved hook). A threat's turn is a GM move:
+# it inflicts harm on the target, no roll (attack_roll flags it, final_damage applies it).
 
 func initiative(u) -> int:
 	return (100 if u.party_side() else 0) + Dice.roll("1d6")   # the crew acts, then the GM moves
@@ -415,19 +483,16 @@ func hit_chance(bonus: int, _target_defense: int, _adv: bool, _dis: bool) -> flo
 	return 1.0 - pow(0.5, bonus)
 
 
-func attack_roll(_user, _ability: Dictionary, _target, _adv: bool, _dis: bool, bonus: int, _target_defense: int) -> Dictionary:
-	var p := roll_pool(bonus)
-	return {"roll": p["highest"], "total": p["highest"], "hit": p["tier"] != "bad", "crit": p["tier"] == "critical"}
-
-
-func position(combat, user, ability: Dictionary) -> String:
-	var i := POSITIONS.find(str(GameState.flags.get("fitd_position", "risky")))
+func position(user, ability: Dictionary) -> String:
+	var i := POSITIONS.find(str(_flag("fitd_position", "risky")))
 	if i < 0:
 		i = 1
+	if _combat == null or not is_instance_valid(_combat):
+		return POSITIONS[i]
 	var near := 0
 	var close := 0
-	for o in combat.opponents_of(user):
-		var d := MoveRules.flat_dist(o.global_position, user.global_position)
+	for o in _combat.opponents_of(user):
+		var d: float = MoveRules.flat_dist(o.global_position, user.global_position)
 		if d <= 2.0:
 			near += 1
 		if d <= 3.0:
@@ -451,60 +516,81 @@ func effect_level(user, ability: Dictionary, target, action: String) -> int:
 	return clampi(e, 0, 4)
 
 
-func resolve_hit(combat, user, ab: Dictionary, ab_name: String, target) -> bool:
-	var main = combat.main
-	if not is_pc(user):   # a threat's turn: a GM move, no roll
-		var lvl: int = int(ab.get("harm", user.base.get("threat", {}).get("harm", 1)))
-		Audio.sfx("hit")
-		main.hud.post("%s %s -> %s (GM move, %s harm)" % [user.display_name, ab_name, target.display_name, harm_name(lvl)])
-		if is_pc(target):
-			main.hud.post(suffer_harm(target, lvl, ab_name, str(ab.get("resist", r().get("resist_attribute", "prowess"))), main))
-		else:
-			target.take_damage(lvl)
-		_status(main, user, ab, target)
-		return true
-	var action := str(ab.get("action", "skirmish"))
-	var pos := position(combat, user, ab)
-	var pool := check_bonus(user, action)
+func _hud_post(line: String) -> void:
+	if _combat != null and is_instance_valid(_combat) and line != "":
+		_combat.main.hud.post(line)
+
+
+func attack_roll(user, ability: Dictionary, target, _adv: bool, _dis: bool, bonus: int, _target_defense: int) -> Dictionary:
+	if not is_pc(user):   # a threat's turn: a GM move, no roll; the harm level rides on the result
+		var lvl: int = int(ability.get("harm", user.base.get("threat", {}).get("harm", 1)))
+		return {"roll": lvl, "total": lvl, "hit": true, "crit": false, "tier": "gm", "harm": lvl,
+			"note": "GM move, %s harm" % harm_name(lvl)}
+	var action := str(ability.get("action", "skirmish"))
+	var pos := position(user, ability)
+	var pool := bonus
 	var notes: Array = []
-	for o in combat.allies_of(user):   # assist: an ally next to the target adds 1d for 1 stress
-		if o != user and is_pc(o) and MoveRules.flat_dist(o.global_position, target.global_position) <= 1.8 \
-				and stress(o) + int(r().get("assist_stress", 1)) < stress_max(o):
-			add_stress(o, int(r().get("assist_stress", 1)), main)
-			pool += 1
-			notes.append("%s assists" % o.display_name)
-			break
+	if _combat != null and is_instance_valid(_combat):
+		for o in _combat.allies_of(user):   # assist: an ally next to the target adds 1d for 1 stress
+			if o != user and is_pc(o) and MoveRules.flat_dist(o.global_position, target.global_position) <= 1.8 \
+					and stress(o) + int(r().get("assist_stress", 1)) < stress_max(o):
+				add_stress(o, int(r().get("assist_stress", 1)), _combat.main)
+				pool += 1
+				notes.append("%s assists" % o.display_name)
+				break
 	if pos == "desperate" and stress(user) + int(r().get("push_stress", 2)) < stress_max(user) - 2:
-		add_stress(user, int(r().get("push_stress", 2)), main)   # push yourself
+		add_stress(user, int(r().get("push_stress", 2)), _combat.main if _combat != null else null)   # push yourself
 		pool += 1
 		notes.append("pushes")
 	var p := roll_pool(pool)
 	var tier: String = p["tier"]
-	var eff := effect_level(user, ab, target, action) + (1 if tier == "critical" else 0)
-	var ticks: int = int(r().get("effect_ticks", {}).get(EFFECTS[clampi(eff, 0, 4)], eff))
-	Audio.sfx("miss" if tier == "bad" else ("crit" if tier == "critical" else "hit"))
-	main.hud.post("%s %s -> %s: %s %dd %s %s, %s/%s%s" % [user.display_name, ab_name, target.display_name, action.capitalize(), pool,
-		p["dice"], tier.to_upper(), pos, EFFECTS[clampi(eff, 0, 4)], (" [" + ", ".join(notes) + "]") if not notes.is_empty() else ""])
+	var eff := effect_level(user, ability, target, action) + (1 if tier == "critical" else 0)
+	var eff_name: String = EFFECTS[clampi(eff, 0, 4)]
+	var ticks: int = int(r().get("effect_ticks", {}).get(eff_name, eff))
 	if pos == "desperate":
-		mark_xp(user, attribute_of(action), 1, main)
-	if tier != "bad":
-		if not ab.get("no_harm", false) and ticks > 0:
-			var taken: int = target.take_damage(ticks)
-			main.hud.post("  %s's clock +%d (%d/%d)" % [target.display_name, taken, target.max_hp - target.hp, target.max_hp])
-		if ab.get("fitd_feed", false):
-			_feed(user, main)
-		_status(main, user, ab, target)
-	else:
+		mark_xp(user, attribute_of(action), 1, _combat.main if _combat != null else null)
+	return {"roll": p["highest"], "total": p["highest"], "hit": tier != "bad", "crit": tier == "critical", "tier": tier,
+		"position": pos, "effect": eff_name, "ticks": ticks, "dice": p["dice"],
+		"note": "%s %dd %s %s, %s/%s%s" % [action.capitalize(), pool, p["dice"], tier.to_upper(), pos, eff_name,
+			(" [" + ", ".join(notes) + "]") if not notes.is_empty() else ""]}
+
+
+## PC: the clock ticks the effect earned. Threat: the harm lands on the PC here (armor, resistance, harm boxes)
+## and no hit points are removed; against a non-PC it is plain damage of the harm level.
+func final_damage(user, ability: Dictionary, target, dmg: int, _dmg_expr: String, roll: Dictionary) -> int:
+	if is_pc(user):
+		if ability.get("no_harm", false):
+			return 0
+		return int(roll.get("ticks", dmg)) if roll.has("ticks") else maxi(dmg, 0)
+	var lvl: int = int(roll.get("harm", ability.get("harm", 1)))
+	if not is_pc(target):
+		return lvl
+	var main = _combat.main if _combat != null and is_instance_valid(_combat) else null
+	_hud_post(suffer_harm(target, lvl, str(ability.get("name", "an attack")), str(ability.get("resist", r().get("resist_attribute", "prowess"))), main))
+	return 0
+
+
+## After the roll: feeding, the alarm clock on a bad result, and the consequence of a partial or bad result.
+func _on_attack(ctx: Dictionary) -> void:
+	var user = ctx["user"]
+	var target = ctx["target"]
+	var roll: Dictionary = ctx.get("roll", {})
+	if not is_pc(user) or not roll.has("tier"):
+		return
+	var tier := str(roll["tier"])
+	var ab: Dictionary = ctx["ability"]
+	var main = ctx["combat"].main
+	if tier != "bad" and ab.get("fitd_feed", false):
+		_feed(user, main)
+	if tier == "bad":
 		var clock := str(r().get("combat_clock", ""))
 		if clock != "":
 			tick_clock(clock, 1, main)
-	if tier in ["partial", "bad"] and target.alive and target.faction not in ["neutral"]:
-		var lvl: int = int(r().get("consequence", {}).get(pos, {}).get(tier, 1))
+	if tier in ["partial", "bad"] and is_instance_valid(target) and target.alive and target.faction not in ["neutral"]:
+		var lvl: int = int(r().get("consequence", {}).get(str(roll.get("position", "risky")), {}).get(tier, 1))
 		if lvl > 0:
 			main.hud.post("  Consequence: %s strikes back" % target.display_name)
 			main.hud.post(suffer_harm(user, lvl, "wounded by " + target.display_name, str(r().get("resist_attribute", "prowess")), main))
-	Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": tier != "bad", "crit": tier == "critical", "damage": ticks, "combat": combat})
-	return true
 
 
 func _feed(u, main) -> void:
@@ -518,18 +604,25 @@ func _feed(u, main) -> void:
 	_post(main, "  %s feeds: harm eases, stress -2" % u.display_name)
 
 
-func _status(main, _user, ab: Dictionary, target) -> void:
-	if ab.has("apply_status") and target.alive:
-		target.add_status(str(ab["apply_status"]), int(ab.get("status_rounds", 2)))
-		_post(main, "  %s is %s" % [target.display_name, GameState.statuses_db.get(ab["apply_status"], {}).get("name", "")])
-
-
 func crit_extra(_dmg_expr: String) -> int:
 	return 0
 
 
 func effect_dc(_u) -> int:
 	return 0
+
+
+## Health is the harm boxes (PCs) or the clock (threats); defense does not exist (armor is a special).
+func recalc(u, m: Dictionary) -> void:
+	if is_pc(u):
+		var rows: Dictionary = r().get("harm_rows", {"1": 2, "2": 2, "3": 1})
+		var n := 0
+		for k in rows:
+			n += int(rows[k])
+		u.max_hp = n
+	else:
+		u.max_hp = int(u.base.get("hp", 4)) + int(m.get("hp", 0))
+	u.ac = 0
 
 
 # --- Advancement (XP tracks; no levels) -----------------------------------------------------
@@ -567,78 +660,80 @@ func on_long_rest(u) -> void:
 
 # --- Hooks: unit abilities, rounds, dialogue events ------------------------------------------
 
-func register(rules) -> void:
-	rules.hook("unit_abilities", _on_unit_abilities)
-	rules.hook("round_start", _on_round_start)
-	rules.hook("dialogue_event", _on_dialogue_event)
+func attach(rules_node: Node) -> void:
+	rules_node.hook("unit_abilities", _on_unit_abilities)
+	rules_node.hook("round_start", _on_round_start)
+	rules_node.hook("attack_resolved", _on_attack)
 
 
 func _on_unit_abilities(ctx: Dictionary) -> void:
 	var u = ctx["unit"]
 	if not is_pc(u):
 		return
-	var pb: Dictionary = t("playbooks").get(str(u.base.get("playbook", "")), {})
+	var pb: Dictionary = playbook_of(u)
 	for sid in specials_of(u):
 		var g := str(pb.get("specials", {}).get(sid, {}).get("grants", ""))
 		if g != "" and g not in ctx["abilities"]:
 			ctx["abilities"].append(g)
-	if not u.rs.has("harm"):
-		sync_hp(u)
 
 
 func _on_round_start(ctx: Dictionary) -> void:
 	var combat = ctx["combat"]
+	_combat = combat
 	for u in combat.order:
 		if u.alive and u.status_value("fitd_clear_stress") != null:
-			add_stress(u, -int(u.status_value("fitd_clear_stress")))
+			add_stress(u, -int(u.status_value("fitd_clear_stress")), combat.main)
 			u.remove_status("fitd_vitae")
 
 
-func dialogue_events() -> PackedStringArray:
-	return PackedStringArray(["fitd_clock", "fitd_xp", "fitd_stress", "fitd_downtime", "fitd_crew", "fitd_engagement"])
+## The events a dialogue node may fire: {"type": "ruleset", "do": <one of these>, ...}.
+const EVENTS := ["clock", "xp", "stress", "downtime", "crew", "engagement"]
 
 
-func _on_dialogue_event(ctx: Dictionary) -> void:
-	var ev: Dictionary = ctx["event"]
-	var main = ctx["main"]
-	var pcs: Array = main.party.filter(func(u): return is_pc(u))
-	match str(ev.get("type", "")):
-		"fitd_clock":   # {"clock": "dawn", "ticks": 1}
-			tick_clock(str(ev.get("clock", "")), int(ev.get("ticks", 1)), main)
-		"fitd_xp":   # {"trigger": "playbook"|"beliefs"|"vice", "amount": 1}: playbook XP for the crew
+func dialogue_event(ev: Dictionary, party: Array) -> Array:
+	var pcs: Array = party.filter(func(u): return is_pc(u))
+	var out: Array = []
+	var gs = _gs()
+	match str(ev.get("do", "")):
+		"clock":   # {"do": "clock", "clock": "dawn", "ticks": 1}
+			out.append(tick_clock(str(ev.get("clock", "")), int(ev.get("ticks", 1))))
+		"xp":   # {"do": "xp", "trigger": "playbook"|"beliefs"|"vice", "amount": 1}: playbook XP for the crew
 			for u in pcs:
-				mark_xp(u, "playbook", int(ev.get("amount", 1)), main)
-			_post(main, "XP: " + str(r().get("xp_triggers", {}).get(str(ev.get("trigger", "")), "")))
-		"fitd_stress":   # {"amount": 1}
+				out.append_array(mark_xp(u, "playbook", int(ev.get("amount", 1))))
+			out.append("XP: " + str(r().get("xp_triggers", {}).get(str(ev.get("trigger", "")), "")))
+		"stress":   # {"do": "stress", "amount": 1}
 			for u in pcs:
-				add_stress(u, int(ev.get("amount", 1)), main)
-		"fitd_downtime":
+				add_stress(u, int(ev.get("amount", 1)))
+			out.append("The crew feels the strain (stress %+d)." % int(ev.get("amount", 1)))
+		"downtime":
 			for u in pcs:
 				on_long_rest(u)
-			_post(main, "Downtime: vices indulged, harm eases.")
-		"fitd_crew":   # {"rep": 2, "heat": 1, "coin": 2, "xp": 1}
-			for k in ["rep", "heat", "coin", "xp"]:
-				if ev.has(k):
-					var key := "fitd_crew_" + k if k in ["rep", "xp"] else "fitd_" + k
-					GameState.add_flag(key, int(ev[k]))
-			_post(main, "Crew: rep %d, heat %d, coin %d" % [int(GameState.flags.get("fitd_crew_rep", 0)),
-				int(GameState.flags.get("fitd_heat", 0)), int(GameState.flags.get("fitd_coin", 0))])
-		"fitd_engagement":   # {"bonus": n, "bonus_if": "flag"}: 1d + bonuses -> the score's starting position
+			out.append("Downtime: vices indulged, harm eases.")
+		"crew":   # {"do": "crew", "rep": 2, "heat": 1, "coin": 2, "xp": 1}
+			if gs:
+				for k in ["rep", "heat", "coin", "xp"]:
+					if ev.has(k):
+						gs.add_flag("fitd_crew_" + k if k in ["rep", "xp"] else "fitd_" + k, int(ev[k]))
+			out.append("Crew: rep %d, heat %d, coin %d" % [int(_flag("fitd_crew_rep")), int(_flag("fitd_heat")), int(_flag("fitd_coin"))])
+		"engagement":   # {"do": "engagement", "bonus": n, "bonus_if": "flag"}: 1d + bonuses -> the score's starting position
 			var n: int = 1 + int(ev.get("bonus", 0))
-			if ev.has("bonus_if") and GameState.check(str(ev["bonus_if"])):
+			if gs and ev.has("bonus_if") and gs.check(str(ev["bonus_if"])):
 				n += 1
 			var p := roll_pool(n)
 			var pos := "desperate" if p["tier"] == "bad" else ("risky" if p["tier"] == "partial" else "controlled")
-			GameState.set_flag("fitd_position", pos)
-			_post(main, "Engagement roll %dd %s: %s, you start in a %s position" % [n, p["dice"], str(p["tier"]).to_upper(), pos])
-		_:
-			return
-	ctx["handled"] = true
+			if gs:
+				gs.set_flag("fitd_position", pos)
+			out.append("Engagement roll %dd %s: %s, you start in a %s position" % [n, p["dice"], str(p["tier"]).to_upper(), pos])
+	return out
 
 
-static func _post(main, line: String) -> void:
-	if main != null and line != "":
+func _post(main, line: String) -> void:
+	if line == "":
+		return
+	if main != null:
 		main.hud.post(line)
+	elif _combat != null and is_instance_valid(_combat):
+		_combat.main.hud.post(line)
 
 
 # --- Dialogue check display ---------------------------------------------------------------
@@ -647,34 +742,34 @@ func check_label(what: String) -> String:
 	return what.capitalize()
 
 
-func check_choice_label(c: Dictionary, label: String, roller, vs_name: String) -> String:
-	var what := str(c.get("skill", "sway"))
-	var pos := "vs " + vs_name if c.has("vs") else position_for_dc(int(c.get("dc", 10)))
-	label = "[%s, %s%s] %s" % [check_label(what), pos, ", +1d" if c.get("_adv", false) else "", label]
-	if roller:
-		label += "   (%s %dd)" % [roller.display_name, maxi(roller.check_bonus(what), 0)]
-	return label
+func die_faces() -> int:
+	return 6
 
 
-func check_spin_text(dc: int) -> String:
-	return "%s\n\n[ %d ]" % [position_for_dc(dc).capitalize(), randi_range(1, 6)]
+## The position a dialogue "dc" stands for (the number is the editor's, the table is rules.json dc_position).
+func dc_text(dc: int) -> String:
+	return position_for_dc(dc)
 
 
-func check_result_text(res: Dictionary, dc: int, adv: bool) -> String:
-	var word: String = {"critical": "CRITICAL", "full": "FULL SUCCESS", "partial": "PARTIAL (success with a cost)", "bad": "BAD OUTCOME"}.get(str(res.get("tier", "bad")), "")
-	return "%s%s\n\n%dd %s -> %d   %s" % [position_for_dc(dc).capitalize(), "  (+1d)" if adv else "", int(res["bonus"]), res["rolls"], int(res["roll"]), word]
+func dc_hint() -> String:
+	var dp: Dictionary = r().get("dc_position", {})
+	return "Position: %d or less controlled, %d or less risky, above that desperate" % [int(dp.get("controlled_max", 10)), int(dp.get("risky_max", 15))]
 
 
-func check_member_text(name: String, res: Dictionary) -> String:
-	return "%s %s %s" % [name, res["rolls"], str(res.get("tier", ""))]
+func bonus_text(bonus: int) -> String:
+	return "%dd" % maxi(bonus, 0)
 
 
-func check_branch(res: Dictionary) -> String:
-	match str(res.get("tier", "")):
-		"critical": return "critical"
-		"partial": return "partial"
-		"bad": return "failure"
-	return "success"
+func roll_text(res: Dictionary) -> String:
+	return "%dd %s -> %d" % [int(res["bonus"]), res["rolls"], int(res["roll"])]
+
+
+func roll_text_short(res: Dictionary) -> String:
+	return "%s -> %d" % [res["rolls"], int(res["roll"])]
+
+
+func result_text(res: Dictionary) -> String:
+	return {"critical": "CRITICAL", "full": "FULL SUCCESS", "partial": "PARTIAL (success with a cost)", "bad": "BAD OUTCOME"}.get(str(res.get("tier", "")), "")
 
 
 ## Group action: the best roll counts.
@@ -705,8 +800,8 @@ func sheet_lines(u) -> Array:
 	if not is_pc(u):
 		var th: Dictionary = u.base.get("threat", {})
 		return ["Clock %d/%d   Harm %s   Scale %d   Armor %d" % [u.max_hp - u.hp, u.max_hp, harm_name(int(th.get("harm", 1))),
-			int(th.get("scale", 0)), int(th.get("armor", 0)))]
-	var pb: Dictionary = t("playbooks").get(str(u.base.get("playbook", "")), {})
+			int(th.get("scale", 0)), int(th.get("armor", 0))]]
+	var pb: Dictionary = playbook_of(u)
 	var h := harm_of(u)
 	var out: Array = ["%s   Stress %d/%d   Trauma %s   Armor %d   Move %.0f m" % [str(pb.get("name", "")), stress(u), stress_max(u),
 		", ".join(u.rs.get("trauma", [])) if not u.rs.get("trauma", []).is_empty() else "-", armor_total(u), u.speed]]
@@ -718,168 +813,64 @@ func sheet_lines(u) -> Array:
 			parts.append("%s %s" % [str(act).capitalize(), "*".repeat(dots(u, str(act))) if dots(u, str(act)) > 0 else "-"])
 		out.append("%s %d (xp %d): %s" % [str(a).to_upper(), rating(u, a), int(u.rs.get("xp", {}).get(a, 0)), "  ".join(parts)])
 	var sp: Array = specials_of(u).map(func(s): return str(pb.get("specials", {}).get(s, {}).get("name", s)))
-	var load := 0
+	var weight := 0
 	for slot in u.equipment:
-		load += int(GameState.item(str(u.equipment[slot])).get("load", 0))
-	out.append("Specials: %s   Playbook xp %d   Vice: %s   Load %d" % [", ".join(sp), int(u.rs.get("xp", {}).get("playbook", 0)), str(u.base.get("vice", "")), load])
-	var crew: Dictionary = t("crews").get(str(GameState.flags.get("fitd_crew", "")), {})
+		weight += int(_item(str(u.equipment[slot])).get("load", 0))
+	out.append("Specials: %s   Playbook xp %d   Vice: %s   Load %d" % [", ".join(sp), int(u.rs.get("xp", {}).get("playbook", 0)), str(u.base.get("vice", "")), weight])
+	var crew: Dictionary = t("crews").get(str(_flag("fitd_crew", "")), {})
 	var clocks: Array = []
 	for cid in t("clocks"):
-		if not str(cid).begins_with("_") and GameState.flags.has("clock_" + str(cid)):
-			clocks.append("%s %d/%d" % [t("clocks")[cid].get("name", cid), int(GameState.flags["clock_" + str(cid)]), int(t("clocks")[cid].get("size", 4))])
-	out.append("Crew: %s (rep %d, heat %d, coin %d)   Clocks: %s" % [str(crew.get("name", "-")), int(GameState.flags.get("fitd_crew_rep", 0)),
-		int(GameState.flags.get("fitd_heat", 0)), int(GameState.flags.get("fitd_coin", 0)), ", ".join(clocks) if not clocks.is_empty() else "-"])
+		if not str(cid).begins_with("_") and _gs().flags.has("clock_" + str(cid)):
+			clocks.append("%s %d/%d" % [t("clocks")[cid].get("name", cid), int(_flag("clock_" + str(cid))), int(t("clocks")[cid].get("size", 4))])
+	out.append("Crew: %s (rep %d, heat %d, coin %d)   Clocks: %s" % [str(crew.get("name", "-")), int(_flag("fitd_crew_rep")),
+		int(_flag("fitd_heat")), int(_flag("fitd_coin")), ", ".join(clocks) if not clocks.is_empty() else "-"])
 	return out
 
 
+
+
 func ui_path(kind: String) -> String:
-	return "res://scenes/character_creator.tscn" if kind == "creator" else ""
+	return "res://scenes/fitd_creator.tscn" if kind == "creator" else ""
 
 
-# --- Character creator: playbook, action dots, special, crew, vice --------------------------------
+# --- Creator support (the form is scripts/rulesets/fitd_core/creator.gd) --------------------------------
 
-func creator_build(cr, tabs: TabContainer) -> bool:
-	var pbs: Dictionary = t("playbooks")
-	var ids: Array = pbs.keys().filter(func(k): return not str(k).begins_with("_"))
-	cr.rs_state = {"playbook": ids[0], "dots": {}, "special": "", "crew": "", "vice": "hunger", "labels": {}}
-	var pt := VBoxContainer.new()
-	pt.name = "Playbook"
-	tabs.add_child(pt)
-	UIKit.label(pt, "Playbook")
-	var pick := OptionButton.new()
-	for id in ids:
-		pick.add_item(str(pbs[id].get("name", id)))
-		pick.set_item_metadata(pick.item_count - 1, id)
-	pt.add_child(pick)
-	var info := UIKit.label(pt, "", 11)
-	UIKit.label(pt, "Special ability")
-	var sp := OptionButton.new()
-	pt.add_child(sp)
-	UIKit.label(pt, "Vice")
-	var vice := OptionButton.new()
-	for v in ["hunger", "pleasure", "obligation", "stupor", "faith"]:
-		vice.add_item(v.capitalize())
-		vice.set_item_metadata(vice.item_count - 1, v)
-	vice.item_selected.connect(func(i): cr.rs_state["vice"] = vice.get_item_metadata(i))
-	pt.add_child(vice)
-	UIKit.label(pt, "Your character replaces the sample character of the same playbook.", 11).modulate = Color(1, 1, 1, 0.6)
-
-	var at := VBoxContainer.new()
-	at.name = "Actions"
-	tabs.add_child(at)
-	var left := UIKit.label(at, "")
-	cr.rs_state["left_label"] = left
-	for a in stats():
-		UIKit.label(at, str(a).to_upper(), 11)
-		for act in attributes()[a]:
-			var row := HBoxContainer.new()
-			at.add_child(row)
-			UIKit.button(row, "-", func(): _creator_dot(cr, str(act), -1), 28)
-			UIKit.button(row, "+", func(): _creator_dot(cr, str(act), 1), 28)
-			cr.rs_state["labels"][str(act)] = UIKit.label(row, "")
-
-	var ct := VBoxContainer.new()
-	ct.name = "Crew"
-	tabs.add_child(ct)
-	UIKit.label(ct, "Crew type")
-	var crews: Dictionary = t("crews")
-	var cpick := OptionButton.new()
-	for cid in crews:
-		if not str(cid).begins_with("_"):
-			cpick.add_item(str(crews[cid].get("name", cid)))
-			cpick.set_item_metadata(cpick.item_count - 1, cid)
-	ct.add_child(cpick)
-	var cinfo := UIKit.label(ct, "", 11)
-	var on_crew := func(i: int):
-		cr.rs_state["crew"] = cpick.get_item_metadata(i)
-		var cd: Dictionary = crews[cr.rs_state["crew"]]
-		cinfo.text = "%s\n%s" % [cd.get("desc", ""), cd.get("ability", "")]
-		cr._refresh_summary()
-	cpick.item_selected.connect(on_crew)
-	on_crew.call(0)
-
-	var on_pb := func(i: int):
-		var pid: String = pick.get_item_metadata(i)
-		cr.rs_state["playbook"] = pid
-		var pb: Dictionary = pbs[pid]
-		cr.rs_state["dots"] = pb.get("dots", {}).duplicate()
-		info.text = "%s\nStarting dots: %s\nXP: %s" % [pb.get("desc", ""), pb.get("dots", {}), pb.get("xp", "")]
-		sp.clear()
-		for sid in pb.get("specials", {}):
-			sp.add_item("%s - %s" % [pb["specials"][sid].get("name", sid), pb["specials"][sid].get("desc", "")])
-			sp.set_item_metadata(sp.item_count - 1, sid)
-		cr.rs_state["special"] = sp.get_item_metadata(0) if sp.item_count > 0 else ""
-		_creator_refresh(cr)
-	pick.item_selected.connect(on_pb)
-	sp.item_selected.connect(func(i): cr.rs_state["special"] = sp.get_item_metadata(i); cr._refresh_summary())
-	on_pb.call(0)
-	return true
+## The starting character for a playbook: its sample unit with the player's action dots, special, vice and crew.
+func build_character(char_name: String, playbook: String, dots_set: Dictionary, special: String, vice: String) -> Dictionary:
+	var sample: Dictionary = GameData.content("units").get(playbook, {}).duplicate(true)
+	sample.erase("sprite")
+	sample["name"] = char_name if char_name != "" else "Hero"
+	sample["actions"] = dots_set.duplicate()
+	sample["specials"] = [special] if special != "" else []
+	sample["vice"] = vice
+	return sample
 
 
-func _creator_dots_used(cr) -> int:
+## Action dots a character starts with: the playbook's own, which creation can raise (max per action, total).
+func creation_dots_used(dots_set: Dictionary) -> int:
 	var n := 0
-	for k in cr.rs_state["dots"]:
-		n += int(cr.rs_state["dots"][k])
+	for k in dots_set:
+		n += int(dots_set[k])
 	return n
 
 
-func _creator_dot(cr, act: String, d: int) -> void:
-	var base_dots: int = int(t("playbooks")[cr.rs_state["playbook"]].get("dots", {}).get(act, 0))
-	var v: int = int(cr.rs_state["dots"].get(act, 0)) + d
-	if v < base_dots or v > int(r().get("max_creation_dots", 2)):
-		return
-	if d > 0 and _creator_dots_used(cr) >= int(r().get("creation_dots", 7)):
-		return
-	cr.rs_state["dots"][act] = v
-	_creator_refresh(cr)
-
-
-func _creator_refresh(cr) -> void:
-	for act in cr.rs_state["labels"]:
-		var n: int = int(cr.rs_state["dots"].get(act, 0))
-		cr.rs_state["labels"][act].text = "%s  %s" % [str(act).capitalize(), "*".repeat(n) if n > 0 else "-"]
-	cr.rs_state["left_label"].text = "Action dots: %d of %d placed (max %d per action at creation)" % [_creator_dots_used(cr),
-		int(r().get("creation_dots", 7)), int(r().get("max_creation_dots", 2))]
-	cr._refresh_summary()
-
-
-func creator_def(cr) -> Dictionary:
-	var st: Dictionary = cr.rs_state
-	var sample: Dictionary = GameState.units_db.get("fitd_" + str(st["playbook"]), {})
-	var pb: Dictionary = t("playbooks").get(str(st["playbook"]), {})
-	var abil: Array = ["fitd_claws", "fitd_feed"]
-	return {"playbook": st["playbook"], "actions": st["dots"].duplicate(), "specials": [st["special"]] if st["special"] != "" else [],
-		"vice": st["vice"], "hp": 5, "ac": 10, "abilities": abil,
-		"equipment": sample.get("equipment", {"weapon": "fitd_blade"}).duplicate(), "_playbook_name": pb.get("name", "")}
-
-
-func creator_summary(cr) -> String:
-	var st: Dictionary = cr.rs_state
-	if st.is_empty() or not st.has("left_label"):
-		return ""
-	var left: int = int(r().get("creation_dots", 7)) - _creator_dots_used(cr)
-	cr._begin.disabled = left != 0
-	return "%s the %s   Crew: %s\n%s" % [cr._name.text if cr._name.text != "" else "Hero",
-		str(t("playbooks").get(str(st["playbook"]), {}).get("name", "")), str(t("crews").get(str(st["crew"]), {}).get("name", "")),
-		"" if left == 0 else "(place %d more action dots)" % left]
-
-
-func creator_begin(cr) -> void:
-	GameState.set_flag("fitd_crew", str(cr.rs_state.get("crew", "")))
+func vices() -> Array:
+	return r().get("vices", ["hunger", "pleasure", "obligation", "stupor", "faith"])
 
 
 # --- Validation ------------------------------------------------------------------------------
 
 func validate(p: Array) -> void:
 	var acts := actions()
+	var ab := GameData.content("abilities")
+	var it := GameData.content("items")
+	var un := GameData.content("units")
 	if acts.is_empty():
 		p.append("ruleset %s: rules.json has no attributes/actions" % id)
-	var ab: Dictionary = GameData.table("abilities")
-	var it: Dictionary = GameData.table("items")
-	var pbs: Dictionary = t("playbooks")
+	var pbs: Dictionary = class_table()
 	for pid in pbs:
-		if str(pid).begins_with("_"):
-			continue
+		if not un.has(pid):
+			p.append("%s playbook %s: no sample character (unit '%s')" % [id, pid, pid])
 		for a in pbs[pid].get("dots", {}):
 			if not str(a) in acts:
 				p.append("%s playbook %s: unknown action '%s'" % [id, pid, a])
@@ -903,41 +894,64 @@ func validate(p: Array) -> void:
 	var clock := str(r().get("combat_clock", ""))
 	if clock != "" and not t("clocks").has(clock):
 		p.append("%s rules.json: combat_clock '%s' not in clocks.json" % [id, clock])
-	for aid in table("abilities"):
-		var a = table("abilities")[aid]
-		if a is Dictionary and a.has("action") and not str(a["action"]) in acts:
-			p.append("%s ability %s: unknown action '%s'" % [id, aid, a["action"]])
-	for iid in table("items"):
-		var itd = table("items")[iid]
-		if itd is Dictionary:
-			for k in ["bonus_die", "effect_up"]:
-				for a in itd.get("fitd", {}).get(k, []):
-					if not str(a) in acts:
-						p.append("%s item %s: unknown action '%s'" % [id, iid, a])
-	var units := table("units")
-	for uid in units:
-		var u = units[uid]
-		if not u is Dictionary:
+	var prefix := id + "_"
+	for tb in ["units", "abilities", "items", "statuses"]:   # this ruleset's own content files
+		var own := rule_table(tb)
+		for k in own:
+			if str(k).begins_with("_"):
+				continue
+			if not str(k).begins_with(prefix):
+				p.append("data/rulesets/%s/%s.json: id '%s' must start with %s" % [id, tb, k, prefix])
+			var d = own[k]
+			if tb == "abilities" and d is Dictionary and d.has("action") and not str(d["action"]) in acts:
+				p.append("%s ability %s: unknown action '%s'" % [id, k, d["action"]])
+			if tb == "items" and d is Dictionary:
+				for kk in ["bonus_die", "effect_up"]:
+					for a in d.get("fitd", {}).get(kk, []):
+						if not str(a) in acts:
+							p.append("%s item %s: unknown action '%s'" % [id, k, a])
+			if tb == "units" and d is Dictionary:
+				if d.has("actions"):
+					if not pbs.has(str(d.get("class", ""))):
+						p.append("%s unit %s: unknown playbook '%s'" % [id, k, d.get("class", "")])
+					for a in d["actions"]:
+						if not str(a) in acts:
+							p.append("%s unit %s: unknown action '%s'" % [id, k, a])
+					for sp in d.get("specials", []):
+						if not pbs.get(str(d.get("class", "")), {}).get("specials", {}).has(str(sp)):
+							p.append("%s unit %s: special '%s' not in its playbook" % [id, k, sp])
+					for slot in d.get("equipment", {}):
+						if not it.has(str(d["equipment"][slot])):
+							p.append("%s unit %s: unknown item '%s'" % [id, k, d["equipment"][slot]])
+					for a in d.get("abilities", []):
+						if not ab.has(str(a)):
+							p.append("%s unit %s: unknown ability '%s'" % [id, k, a])
+				elif not d.has("threat"):
+					p.append("%s unit %s: neither a PC (actions) nor a threat" % [id, k])
+				else:
+					for a in d.get("abilities", []):
+						if not ab.has(str(a)):
+							p.append("%s unit %s: unknown ability '%s'" % [id, k, a])
+	# dialogue files written for this ruleset: their events and check ids
+	for f in GameData.file_ids("res://data/dialogue", "json"):
+		var dd := GameData.table("dialogue/" + f)
+		if str(dd.get("ruleset", "")) != id:
 			continue
-		if u.has("actions"):
-			if not pbs.has(str(u.get("playbook", ""))):
-				p.append("%s unit %s: unknown playbook '%s'" % [id, uid, u.get("playbook", "")])
-			for a in u["actions"]:
-				if not str(a) in acts:
-					p.append("%s unit %s: unknown action '%s'" % [id, uid, a])
-			for s in u.get("specials", []):
-				if not pbs.get(str(u.get("playbook", "")), {}).get("specials", {}).has(str(s)):
-					p.append("%s unit %s: special '%s' not in its playbook" % [id, uid, s])
-		elif not u.has("threat"):
-			p.append("%s unit %s: neither a PC (actions) nor a threat" % [id, uid])
-	# ids merged into the shared tables must not clash with them
-	for tb in GameData.RULESET_TABLES:
-		var shared := GameData.raw_table(tb)
-		for k in table(tb):
-			if not str(k).begins_with("_") and shared.has(k):
-				p.append("data/rulesets/%s/%s.json: id '%s' clashes with data/%s.json" % [id, tb, k, tb])
-	for pid in pbs:
-		if not str(pid).begins_with("_") and not GameData.table("units").has("fitd_" + str(pid)) and id == "fitd":
-			p.append("%s playbook %s: no sample character fitd_%s" % [id, pid, pid])
-	if it.is_empty():
-		p.append("items table empty")
+		for n in dd.get("nodes", {}):
+			var node: Dictionary = dd["nodes"][n]
+			var ev = node.get("event", {})
+			if ev is Dictionary and str(ev.get("type", "")) == "ruleset":
+				if not str(ev.get("do", "")) in EVENTS:
+					p.append("dialogue %s/%s: %s event do '%s' unknown (%s)" % [f, n, id, ev.get("do", ""), EVENTS])
+				if str(ev.get("do", "")) == "clock" and not t("clocks").has(str(ev.get("clock", ""))):
+					p.append("dialogue %s/%s: clock '%s' not in clocks.json" % [f, n, ev.get("clock", "")])
+			for ch in node.get("choices", []):
+				if ch.has("check") and not is_check_id(str(ch["check"].get("skill", ""))):
+					p.append("dialogue %s/%s: '%s' is not an action or attribute of %s" % [f, n, ch["check"].get("skill", ""), id])
+	# adventures that run on this ruleset: a crew type that exists
+	var advs := GameData.table("adventures")
+	for aid in advs:
+		if advs[aid] is Dictionary and str(advs[aid].get("ruleset", "")) == id:
+			var crew := str(advs[aid].get("flags", {}).get("fitd_crew", ""))
+			if crew != "" and not t("crews").has(crew):
+				p.append("adventures.json %s: crew '%s' not in crews.json" % [aid, crew])

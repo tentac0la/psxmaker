@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -105,6 +105,24 @@ func _ready() -> void:
 	if "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
+	elif "--hunt-test" in OS.get_cmdline_user_args():   # -- --adventure pbta_hunters --hunt-test
+		_pbta_test = PbtaHuntTest.new()
+		_pbta_test.run(self)
+	elif "--pbta-pack-smoke" in OS.get_cmdline_user_args():   # -- --adventure pbta_hearth --pbta-pack-smoke
+		_pbta_test = PbtaPackSmoke.new()
+		_pbta_test.run(self)
+	elif "--shoes-test" in OS.get_cmdline_user_args():   # -- --adventure shoes_demo --shoes-test
+		_pbta_test = ShoesTest.new()
+		_pbta_test.run(self)
+	elif "--ironsworn-test" in OS.get_cmdline_user_args():   # -- --adventure ironsworn --ironsworn-test
+		_pbta_test = IronswornTest.new()
+		_pbta_test.run(self)
+	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
+		_brp_adv_test = BrpAdventureTest.new()
+		_brp_adv_test.run(self)
+	elif smoke_test and Rules.ruleset is RulesetBrp:   # -- --smoke --ruleset brp
+		_brp_test = BrpTest.new()
+		_brp_test.run(self)
 	elif smoke_test:
 		_run_smoke_test()
 	elif "--shot" in OS.get_cmdline_user_args():
@@ -254,10 +272,22 @@ func _build_viewport() -> void:
 	world.add_child(path_preview)
 
 
+var _party_ruleset := ""
+var _brp_test: BrpTest
+var _pbta_test: RefCounted
+var _brp_adv_test: BrpAdventureTest   # the ruleset the party units were built under
+
+
 func _create_party() -> void:
-	if GameState.player_def.is_empty() and GameState.pending_load == "":
+	_party_ruleset = Rules.ruleset.id
+	var rs_party: Array = Rules.ruleset.start_party()   # rulesets without a creator (BRP): a fixed party
+	if not rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "" \
+			and not GameState.active.all(func(c): return c in rs_party):
+		GameState.active = rs_party.duplicate()
+		GameState.roster = rs_party.duplicate()
+	if rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "":
 		var pc_at := OS.get_cmdline_user_args().find("--player-class")   # test any class: -- --smoke --player-class monk
-		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else "fighter"
+		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else Rules.ruleset.default_class()
 		GameState.set_player(GameState.default_player(pc))   # test runs / F6 on a room skip the creator
 	for u in party:
 		u.queue_free()
@@ -654,9 +684,9 @@ func _door_interact(door: Interactable) -> void:
 		return
 	var choices: Array = []
 	if door.data.has("lock_dc"):
-		choices.append({"text": "Pick the lock.", "check": {"skill": "sleight_of_hand", "dc": int(door.data["lock_dc"])}, "success": "ok", "failure": "fail"})
+		choices.append({"text": "Pick the lock.", "check": _learn_check({"skill": "sleight_of_hand", "dc": int(door.data["lock_dc"])}, door.data), "success": "ok", "failure": "fail"})
 	if door.data.has("break_dc"):
-		choices.append({"text": "Force it open.", "check": {"skill": "athletics", "dc": int(door.data["break_dc"])}, "success": "ok", "failure": "fail"})
+		choices.append({"text": "Force it open.", "check": _learn_check({"skill": "athletics", "dc": int(door.data["break_dc"])}, door.data), "success": "ok", "failure": "fail"})
 	choices.append({"text": "Leave it.", "next": ""})
 	mode = Mode.DIALOGUE
 	Dialogue.start_data({"start": "menu", "nodes": {
@@ -665,11 +695,18 @@ func _door_interact(door: Interactable) -> void:
 		"fail": {"speaker": door.display_name(), "portrait": "#5a4a5a", "text": "It holds. You can try again."}}})
 
 
+## An interactable's "learn" (skill name a ruleset may teach, e.g. Do Anything) rides on its checks.
+func _learn_check(c: Dictionary, idata: Dictionary) -> Dictionary:
+	if idata.has("learn"):
+		c["learn"] = str(idata["learn"])
+	return c
+
+
 func _trap_interact(trap: Interactable) -> void:
 	mode = Mode.DIALOGUE
 	Dialogue.start_data({"start": "menu", "nodes": {
 		"menu": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "A trap. Carefully...", "choices": [
-			{"text": "Disarm it.", "check": {"skill": "sleight_of_hand", "dc": int(trap.data.get("disarm_dc", 12))}, "success": "ok", "failure": "fail"},
+			{"text": "Disarm it.", "check": _learn_check({"skill": "sleight_of_hand", "dc": int(trap.data.get("disarm_dc", 12))}, trap.data), "success": "ok", "failure": "fail"},
 			{"text": "Leave it.", "next": ""}]},
 		"ok": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Disarmed.", "event": {"type": "disarm_trap", "uid": trap.uid}},
 		"fail": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Click.", "event": {"type": "spring_trap", "uid": trap.uid}}}})
@@ -703,6 +740,9 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			mode = Mode.EXPLORE
 		"camp":
 			start_camp()
+		"ruleset":   # ruleset-specific event (BRP: {"type": "ruleset", "sanity": ["0", "1d4"]})
+			for line in Rules.ruleset.dialogue_event(ev, party.filter(func(u): return u.alive)):
+				hud.post(str(line))
 		"cutscene":
 			await get_tree().process_frame
 			cutscenes.play(str(ev.get("id", "")))
@@ -1303,7 +1343,7 @@ func load_saved_game(slot := "quick") -> void:
 	if not GameState.load_game(slot):
 		hud.post("No save found.")
 		return
-	if party.map(func(u): return u.unit_id) != GameState.party_ids():
+	if party.map(func(u): return u.unit_id) != GameState.party_ids() or _party_ruleset != Rules.ruleset.id:
 		_create_party()   # a save made with a different protagonist
 	combat.abort()
 	selected_ability = ""

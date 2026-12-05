@@ -218,8 +218,7 @@ func trigger(main) -> void:
 		var dmg: int = Dice.roll(str(data.get("damage", "0")))
 		var note := ""
 		if data.has("save_dc"):
-			var save: int = Dice.d20() + u.mod_for(str(data.get("save_stat", "dex")))
-			if save >= int(data["save_dc"]):
+			if Rules.ruleset.stat_save(u, str(data.get("save_stat", "dex")), int(data["save_dc"])):
 				dmg = dmg / 2
 				note = " (saved)"
 		var taken: int = u.take_damage(dmg, str(data.get("element", "")))

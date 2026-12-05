@@ -1,0 +1,59 @@
+{
+	"_doc": "PbtA statuses shared by every pack.",
+	"pbta_defended": {
+		"name": "Defended",
+		"mods": {
+			"ac": 2
+		},
+		"desc": "Someone stands in your defense: +2 armor."
+	},
+	"pbta_blessed": {
+		"name": "+1 forward",
+		"mods": {
+			"hit": 1
+		},
+		"desc": "+1 to your moves."
+	},
+	"pbta_drained": {
+		"name": "Strain",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "-1 ongoing (a 7-9 on a spell-like move)."
+	},
+	"pbta_hobbled": {
+		"name": "Hobbled",
+		"mods": {
+			"speed": -4
+		},
+		"desc": "Slowed."
+	},
+	"pbta_invisible": {
+		"name": "Unseen",
+		"attackers_disadvantage": "all",
+		"desc": "Attacks against you are hard."
+	},
+	"pbta_turned": {
+		"name": "Turned",
+		"skip_turn": true,
+		"desc": "Held back: loses its turn."
+	},
+	"pbta_sig_damage": {
+		"name": "Signature weapon (huge)",
+		"mods": {
+			"dmg": 1
+		},
+		"desc": "+1 damage."
+	},
+	"pbta_sig_armor": {
+		"name": "Signature weapon (well-crafted)",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 armor."
+	},
+	"pbta_unhallowed": {
+		"name": "Unhallowed",
+		"desc": "Nothing harms it until its weakness is found."
+	}
+}

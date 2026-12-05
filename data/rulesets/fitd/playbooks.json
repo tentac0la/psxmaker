@@ -1,6 +1,6 @@
 {
 	"_doc": "Playbooks: starting action dots (3, the creator adds 4 more), special abilities (pick one at creation; more come from playbook XP), and the playbook's XP trigger text. Special effects: bonus_die [actions], effect_up [actions], armor n, stress_max n, resist_die [attributes], grants ability.",
-	"reaver": {
+	"fitd_reaver": {
 		"name": "Reaver",
 		"desc": "[PLACEHOLDER] A brute of the night.",
 		"dots": {
@@ -28,7 +28,7 @@
 			}
 		}
 	},
-	"stalker": {
+	"fitd_stalker": {
 		"name": "Stalker",
 		"desc": "[PLACEHOLDER] A hunter in the dark.",
 		"dots": {
@@ -59,7 +59,7 @@
 			}
 		}
 	},
-	"courtier": {
+	"fitd_courtier": {
 		"name": "Courtier",
 		"desc": "[PLACEHOLDER] A predator in silk.",
 		"dots": {
@@ -87,7 +87,7 @@
 			}
 		}
 	},
-	"hemomancer": {
+	"fitd_hemomancer": {
 		"name": "Hemomancer",
 		"desc": "[PLACEHOLDER] A sorcerer of blood.",
 		"dots": {

@@ -31,5 +31,249 @@
 			"isle_mountain",
 			"isle_summit"
 		]
+	},
+	"brp_horror": {
+		"name": "Hollow Chapel (BRP)",
+		"desc": "[PLACEHOLDER] A short horror one-shot under Basic Roleplaying: churchyard, crypt, altar.",
+		"ruleset": "brp",
+		"room": "brp_churchyard",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_brp_horror": true
+		},
+		"gold": 10,
+		"inventory": {
+			"brp_first_aid_kit": 2,
+			"brp_tonic": 1
+		},
+		"companions": [
+			"brp_soldier",
+			"brp_priest",
+			"brp_physician"
+		],
+		"roster": [
+			"brp_soldier",
+			"brp_priest",
+			"brp_physician",
+			"brp_thief",
+			"brp_hunter"
+		],
+		"credit": "Original minimal adventure (story text is placeholder). Rules: Basic Roleplaying Universal Game Engine (Chaosium, ORC License). Art: Kenney Graveyard Kit and Nature Kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"brp_churchyard",
+			"brp_crypt",
+			"brp_sanctum"
+		]
+	},
+	"pbta_hunters": {
+		"name": "The Thing in the Crypt (PbtA hunters)",
+		"desc": "[PLACEHOLDER] Find clues, learn the weakness, end the monster.",
+		"ruleset": "pbta",
+		"pack": "hunters",
+		"room": "pbta_hunt_town",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_pbta_hunters": true,
+			"clues": 0
+		},
+		"gold": 0,
+		"inventory": {
+			"pbta_bandages": 2
+		},
+		"companions": [
+			"pbta_hunters_tracker",
+			"pbta_hunters_occultist",
+			"pbta_hunters_believer"
+		],
+		"roster": [
+			"pbta_hunters_tracker",
+			"pbta_hunters_occultist",
+			"pbta_hunters_believer",
+			"pbta_hunters_brawler",
+			"pbta_hunters_sneak"
+		],
+		"credit": "Rules: Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0, adapted as a general PbtA engine (data/rulesets/pbta/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"pbta_hunt_town",
+			"pbta_hunt_graveyard",
+			"pbta_hunt_chapel",
+			"pbta_hunt_crypt"
+		]
+	},
+	"pbta_capes": {
+		"name": "Teen capes demo (PbtA)",
+		"desc": "[PLACEHOLDER] One-room demo of the capes pack.",
+		"ruleset": "pbta",
+		"pack": "capes",
+		"room": "pbta_capes_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {
+			"pbta_bandages": 1
+		},
+		"companions": [
+			"pbta_capes_blur",
+			"pbta_capes_brain",
+			"pbta_capes_heart"
+		],
+		"roster": [
+			"pbta_capes_powerhouse",
+			"pbta_capes_blur",
+			"pbta_capes_brain",
+			"pbta_capes_heart"
+		],
+		"credit": "Rules: Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0, adapted as a general PbtA engine (data/rulesets/pbta/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"pbta_capes_demo"
+		]
+	},
+	"pbta_neon": {
+		"name": "Neon jobs demo (PbtA)",
+		"desc": "[PLACEHOLDER] One-room demo of the neon pack.",
+		"ruleset": "pbta",
+		"pack": "neon",
+		"room": "pbta_neon_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {
+			"pbta_bandages": 1
+		},
+		"companions": [
+			"pbta_neon_runner",
+			"pbta_neon_decker",
+			"pbta_neon_patch"
+		],
+		"roster": [
+			"pbta_neon_muscle",
+			"pbta_neon_runner",
+			"pbta_neon_decker",
+			"pbta_neon_patch"
+		],
+		"credit": "Rules: Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0, adapted as a general PbtA engine (data/rulesets/pbta/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"pbta_neon_demo"
+		]
+	},
+	"pbta_ashlands": {
+		"name": "Ashlands demo (PbtA)",
+		"desc": "[PLACEHOLDER] One-room demo of the ashlands pack.",
+		"ruleset": "pbta",
+		"pack": "ashlands",
+		"room": "pbta_ashlands_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {
+			"pbta_bandages": 1
+		},
+		"companions": [
+			"pbta_ashlands_scout",
+			"pbta_ashlands_mender",
+			"pbta_ashlands_gearhead"
+		],
+		"roster": [
+			"pbta_ashlands_scrapper",
+			"pbta_ashlands_scout",
+			"pbta_ashlands_mender",
+			"pbta_ashlands_gearhead"
+		],
+		"credit": "Rules: Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0, adapted as a general PbtA engine (data/rulesets/pbta/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"pbta_ashlands_demo"
+		]
+	},
+	"pbta_hearth": {
+		"name": "Hearthside demo (PbtA)",
+		"desc": "[PLACEHOLDER] One-room demo of the hearth pack.",
+		"ruleset": "pbta",
+		"pack": "hearth",
+		"room": "pbta_hearth_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {
+			"pbta_bandages": 1
+		},
+		"companions": [
+			"pbta_hearth_tinker",
+			"pbta_hearth_neighbor",
+			"pbta_hearth_wanderer"
+		],
+		"roster": [
+			"pbta_hearth_gardener",
+			"pbta_hearth_tinker",
+			"pbta_hearth_neighbor",
+			"pbta_hearth_wanderer"
+		],
+		"credit": "Rules: Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0, adapted as a general PbtA engine (data/rulesets/pbta/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"pbta_hearth_demo"
+		]
+	},
+	"shoes_demo": {
+		"name": "Do Anything demo",
+		"desc": "[PLACEHOLDER] One-room demo of the skills-from-play ruleset.",
+		"ruleset": "shoes",
+		"room": "shoes_demo",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1
+		},
+		"gold": 0,
+		"inventory": {},
+		"companions": [
+			"shoes_friend"
+		],
+		"roster": [
+			"shoes_hero",
+			"shoes_friend"
+		],
+		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/rulesets/shoes/LICENSE.md). Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"shoes_demo"
+		]
+	},
+	"ironsworn": {
+		"name": "The Iron Vow (Ironsworn)",
+		"desc": "[PLACEHOLDER] Swear a vow, cross the trail and the ford, win the relic.",
+		"ruleset": "ironsworn",
+		"room": "ironsworn_hollow",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_ironsworn": true,
+			"ironsworn_supply": 5
+		},
+		"gold": 0,
+		"inventory": {
+			"ironsworn_herbs": 2
+		},
+		"companions": [
+			"ironsworn_mystic",
+			"ironsworn_warden"
+		],
+		"roster": [
+			"ironsworn_mystic",
+			"ironsworn_warden"
+		],
+		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/rulesets/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"ironsworn_hollow",
+			"ironsworn_trail",
+			"ironsworn_ford",
+			"ironsworn_barrow"
+		]
 	}
 }

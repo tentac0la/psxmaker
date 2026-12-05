@@ -1,0 +1,7 @@
+{
+	"_doc": "Ironsworn overlay on statuses.json.",
+	"ironsworn_prepared": {
+		"name": "Prepared",
+		"desc": "Secure an Advantage: +1 on the next roll."
+	}
+}

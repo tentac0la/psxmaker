@@ -1,0 +1,220 @@
+{
+	"_doc": "Pack capes: one sample character per playbook, and the threats.",
+	"pbta_capes_powerhouse": {
+		"name": "[PLACEHOLDER] Powerhouse",
+		"class": "pbta_capes_powerhouse",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "capes",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"stats": {
+			"str": 16,
+			"con": 15,
+			"dex": 13,
+			"wis": 12,
+			"cha": 9,
+			"int": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "shorts",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a8a8b0",
+				"hair": "#2a1a10",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "goliath",
+			"head": "human_gaunt",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.15
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_capes_blur": {
+		"name": "[PLACEHOLDER] Blur",
+		"class": "pbta_capes_blur",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "capes",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"stats": {
+			"dex": 16,
+			"cha": 15,
+			"int": 13,
+			"con": 12,
+			"wis": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_knife",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#f0f0f0",
+				"cloth1": "#e8c040",
+				"cloth2": "#c0602a",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_elderly",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_capes_brain": {
+		"name": "[PLACEHOLDER] Brain",
+		"class": "pbta_capes_brain",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "capes",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a8a8a",
+		"stats": {
+			"int": 16,
+			"wis": 15,
+			"dex": 13,
+			"con": 12,
+			"cha": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "dreadlocks_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c8d8a8",
+				"hair": "#a02a2a",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "orc",
+			"head": "orc",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.05
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_capes_heart": {
+		"name": "[PLACEHOLDER] Heart",
+		"class": "pbta_capes_heart",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "capes",
+		"level": 1,
+		"speed": 9,
+		"color": "#6a4ac9",
+		"stats": {
+			"wis": 16,
+			"con": 15,
+			"str": 13,
+			"cha": 12,
+			"int": 9,
+			"dex": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club",
+			"armor": "pbta_light_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#b04a70",
+				"hair": "#6a3aa8",
+				"cloth1": "#c95ab0",
+				"cloth2": "#e8c040",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "tiefling",
+			"head": "human",
+			"ears": "elven",
+			"horns": "upward",
+			"tail": "cat",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_capes_goon": {
+		"name": "Goon",
+		"hp": 3,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pbta_harm_d6"
+		],
+		"sprite": "m_thug",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	},
+	"pbta_capes_rival": {
+		"name": "Rival",
+		"hp": 12,
+		"armor": 1,
+		"speed": 10,
+		"abilities": [
+			"pbta_capes_snipe"
+		],
+		"sprite": "m_spy",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	}
+}

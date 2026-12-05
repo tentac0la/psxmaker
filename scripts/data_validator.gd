@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 
@@ -17,6 +17,9 @@ static func validate() -> Array:
 	var surf: Dictionary = GameState.surfaces_db.get("types", {})
 	var inter: Dictionary = GameState.interactables_db
 
+	var all_classes := {}
+	for rid in Ruleset.ids():
+		all_classes.merge(Ruleset.create(Rules.data, rid).class_table())
 	var need_ability := func(id, where):
 		if not ab.has(str(id)):
 			p.append("%s: unknown ability '%s'" % [where, id])
@@ -47,6 +50,11 @@ static func validate() -> Array:
 			p.append("data/rulesets/%s/ruleset.json: script '%s' doesn't exist" % [reg_id, Ruleset.path_for(reg_id)])
 	# the ruleset's own tables (classes, feats, backgrounds... for 5e)
 	Rules.ruleset.validate(p)
+	if not Rules.ruleset is RulesetBrp:
+		RulesetBrp.validate_content(p)   # ruleset content packs are always loaded, so always checked
+	for other_id in Ruleset.ids():   # other rulesets' own tables (BRP's are covered by validate_content above)
+		if other_id != Rules.ruleset.id and other_id != "brp" and Ruleset.exists(other_id):
+			Ruleset.create(Rules.data, other_id).validate(p)
 	for aid in GameState.abilities_db:
 		var abd = GameState.abilities_db[aid]
 		if abd is Dictionary:
@@ -95,7 +103,7 @@ static func validate() -> Array:
 			need_item.call(d["equipment"][slot], "unit %s equipment" % u)
 			if GameState.items_db.has(str(d["equipment"][slot])) and str(GameState.items_db[str(d["equipment"][slot])].get("slot", "")) != str(slot):
 				p.append("unit %s: '%s' isn't a %s item" % [u, d["equipment"][slot], slot])
-		if d.has("class") and not GameState.classes_db.has(str(d["class"])):
+		if d.has("class") and not all_classes.has(str(d["class"])):   # any registered ruleset's classes
 			p.append("unit %s: unknown class '%s'" % [u, d["class"]])
 		var sprite := str(d.get("sprite", u))
 		if sp.has(sprite):
@@ -125,18 +133,32 @@ static func validate() -> Array:
 			for x in [a, b, GameState.surfaces_db["reactions"][a][b]]:
 				if not surf.has(str(x)):
 					p.append("surface reaction %s+%s: unknown surface '%s'" % [a, b, x])
-	# dialogue files
+	# dialogue files. A dialogue doesn't say which adventure (ruleset) plays it, so a check id must be
+	# known to the active ruleset or to the ruleset of some adventure in adventures.json.
+	var check_rulesets: Array = [Rules.ruleset]
+	var adv_tab := GameState.load_json("res://data/adventures.json")
+	for aid in adv_tab:
+		var arid := str(adv_tab[aid].get("ruleset", "")) if adv_tab[aid] is Dictionary else ""
+		if arid != "" and arid != Rules.ruleset.id and Ruleset.exists(arid):
+			check_rulesets.append(Ruleset.create(Rules.data, arid))
 	for f in GameData.file_ids("res://data/dialogue", "json"):
 		var dd := GameState.load_json("res://data/dialogue/%s.json" % f)
 		var nodes: Dictionary = dd.get("nodes", {})
+		var dlg_rs: Ruleset = null   # a dialogue written for one system names it: "ruleset": "pbta" (else: any adventure's ruleset)
+		if dd.has("ruleset"):
+			if not Ruleset.exists(str(dd["ruleset"])):
+				p.append("dialogue %s: ruleset '%s' isn't registered" % [f, dd["ruleset"]])
+			else:
+				dlg_rs = Ruleset.create(Rules.data, str(dd["ruleset"]))
 		if not nodes.has(str(dd.get("start", ""))):
 			p.append("dialogue %s: start node '%s' missing" % [f, dd.get("start", "")])
 		for n in nodes:
 			var node: Dictionary = nodes[n]
 			var targets: Array = [node.get("next", ""), node.get("else", "")]
 			for ch in node.get("choices", []):
-				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", "")])
-				if ch.has("check") and not Rules.ruleset.is_check_id(str(ch["check"].get("skill", ""))):
+				targets.append_array([ch.get("next", ""), ch.get("success", ""), ch.get("failure", ""), ch.get("partial", "")])
+				var ck_id := str(ch["check"].get("skill", "")) if ch.has("check") else ""
+				if ch.has("check") and not (dlg_rs.is_check_id(ck_id) if dlg_rs else check_rulesets.any(func(r): return r.is_check_id(ck_id))):
 					p.append("dialogue %s/%s: unknown skill '%s'" % [f, n, ch["check"].get("skill", "")])
 			for t in targets:
 				if str(t) != "" and not nodes.has(str(t)):

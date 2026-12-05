@@ -4,21 +4,7 @@ class_name GameData
 ## Used for inspector dropdowns and editor previews.
 
 
-## Shared content tables a ruleset may add to from its own folder (data/rulesets/<id>/<table>.json).
-## Their ids must not clash with the shared ones (the validator checks); prefix them with the ruleset id.
-const RULESET_TABLES := ["units", "abilities", "items", "statuses"]
-
-
 static func table(file: String) -> Dictionary:
-	var d := raw_table(file)
-	if file in RULESET_TABLES:
-		for rid in ruleset_dirs():
-			d.merge(raw_table("rulesets/%s/%s" % [rid, file]), false)
-	return d
-
-
-## One data file as it is on disk (no ruleset tables merged in). Use this before writing a table back.
-static func raw_table(file: String) -> Dictionary:
 	var path := "res://data/%s.json" % file
 	if not FileAccess.file_exists(path):
 		return {}
@@ -26,14 +12,35 @@ static func raw_table(file: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
-## Ruleset content folders under data/rulesets/ (one per ruleset that has its own data).
-static func ruleset_dirs() -> PackedStringArray:
+## Content-pack files for a table: data/rulesets/<id>/<file>.json and data/rulesets/<id>/packs/<pack>/<file>.json.
+## Ids inside must start with "<id>_" (the validator checks it).
+static func pack_files(file: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	var da := DirAccess.open("res://data/rulesets")
 	if da == null:
 		return out
-	for d in da.get_directories():
-		out.append(d)
+	for rid in da.get_directories():
+		var base := "res://data/rulesets/%s/" % rid
+		if FileAccess.file_exists(base + file + ".json"):
+			out.append(base + file + ".json")
+		var pd := DirAccess.open(base + "packs")
+		if pd:
+			for pk in pd.get_directories():
+				if FileAccess.file_exists("%spacks/%s/%s.json" % [base, pk, file]):
+					out.append("%spacks/%s/%s.json" % [base, pk, file])
+	return out
+
+
+## THE content loader: a shared table plus every ruleset content pack of it (pack_files). Shared ids win.
+## GameState builds its tables with it; editors read it. Read-only: edit the files themselves.
+static func content(file: String) -> Dictionary:
+	var out := table(file)
+	for path in pack_files(file):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if d is Dictionary:
+			for k in d:
+				if not str(k).begins_with("_") and not out.has(k):
+					out[k] = d[k]
 	return out
 
 

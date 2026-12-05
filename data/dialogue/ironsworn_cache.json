@@ -1,0 +1,65 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Resupply (+wits).",
+	"ruleset": "ironsworn",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A village store.",
+			"if": "!resupplied",
+			"else": "empty",
+			"choices": [
+				{
+					"text": "Resupply.",
+					"check": {
+						"skill": "resupply",
+						"who": "best"
+					},
+					"success": "strong",
+					"partial": "weak",
+					"failure": "miss",
+					"set": {
+						"resupplied": true
+					}
+				},
+				{
+					"text": "Leave",
+					"next": ""
+				}
+			]
+		},
+		"strong": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: +2 supply.",
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": 2,
+				"do": "meter"
+			}
+		},
+		"weak": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weak hit: +1 supply.",
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": 1,
+				"do": "meter"
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Miss: nothing useful (-1 momentum)."
+		},
+		"empty": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Nothing more here."
+		}
+	}
+}

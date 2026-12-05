@@ -1,0 +1,37 @@
+{
+	"_doc": "Hunters: the coffin. With 2+ clues the hunters know the weakness and sanctify it (flag vampire_weakness), which swaps the crypt's immune vampire for the exposed one.",
+	"ruleset": "pbta",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The coffin.",
+			"choices": [
+				{
+					"text": "Sanctify it: you know what it fears.",
+					"if": "clues >= 2 and !vampire_weakness",
+					"next": "done"
+				},
+				{
+					"text": "You don't know enough yet.",
+					"if": "clues < 2",
+					"next": ""
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Sanctified.",
+			"set": {
+				"vampire_weakness": true
+			},
+			"xp": 1
+		}
+	}
+}

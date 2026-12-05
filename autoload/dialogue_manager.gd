@@ -34,6 +34,7 @@ extends CanvasLayer
 ##    "success": "node_a", "failure": "node_b", "xp": 25}
 ##   who: "best" (highest bonus in the party, default), "leader", "player", or a unit id ("wizard").
 ##   skill can also be a stat ("str") or a save ("save_wis").
+##   "partial": node for a mixed result when the ruleset has one (PbtA 7-9); without it, a partial counts as success.
 
 signal finished
 signal event_triggered(event: Dictionary)
@@ -128,9 +129,15 @@ func _show(node_id: String) -> void:
 			continue
 		var label := str(choice.get("text", "..."))
 		if choice.has("check"):
-			var c: Dictionary = choice["check"].duplicate()
-			c["_adv"] = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
-			label = Rules.ruleset.check_choice_label(c, label, _roller(c), _vs_name(c) if c.has("vs") else "")
+			var c: Dictionary = choice["check"]
+			var roller := _roller(c)
+			if c.has("vs"):
+				label = "[%s vs %s] %s" % [Rules.pretty(str(c.get("skill", "str"))), _vs_name(c), label]
+			else:
+				label = "[%s %s%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), Rules.ruleset.dc_text(int(c.get("dc", 10))),
+					", advantage" if c.has("advantage_if") and GameState.check(str(c["advantage_if"])) else "", label]
+			if roller:
+				label += "   (%s %s)" % [roller.display_name, Rules.ruleset.bonus_text(roller.check_bonus(str(c.get("skill", "str"))))]
 		_add_button(label, _on_choice.bind(choice))
 		shown += 1
 	if shown == 0:
@@ -187,35 +194,37 @@ func _roll_check(choice: Dictionary) -> void:
 	for b in _choices.get_children():
 		b.queue_free()
 	var adv: bool = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
-	var r: Dictionary = Rules.check(u, skill, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false}
+	var r: Dictionary = Rules.ruleset.check_def(u, c, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
 	last_check = r
 	_speaker.text = "%s - %s check" % [u.display_name if u else "?", Rules.pretty(skill)]
 	_text.visible_ratio = 1.0
 	for i in 12:   # spinning die
 		Audio.sfx("dice")
-		_text.text = Rules.ruleset.check_spin_text(dc)
+		_text.text = "%s\n\n[ %d ]" % [Rules.ruleset.dc_text(dc), randi_range(1, Rules.ruleset.die_faces())]
 		await get_tree().create_timer(0.05).timeout
 	var ok: bool = r["success"]
 	_text.visible_ratio = 1.0
-	_text.text = Rules.ruleset.check_result_text(r, dc, adv)
-	var branch := Rules.ruleset.check_branch(r)
+	_text.text = "%s%s\n\n%s   %s" % [Rules.ruleset.dc_text(dc), "  (advantage)" if adv else "", Rules.ruleset.roll_text(r), Rules.ruleset.result_text(r)]
 	if str(c.get("who", "")) == "all":   # group check: everyone rolls, all must pass (sneaking past as a party)
 		var lines: Array = []
 		var results: Array = []
 		for m in GameState.party_ref.filter(func(pu): return pu.alive):
 			var mr: Dictionary = Rules.check(m, skill, dc, adv)
 			results.append(mr)
-			lines.append(Rules.ruleset.check_member_text(m.display_name, mr))
-		ok = Rules.ruleset.group_success(results)
-		branch = "success" if ok else "failure"
+			lines.append("%s %s %s" % [m.display_name, Rules.ruleset.roll_text_short(mr), "ok" if mr["success"] else "X"])
+		ok = Rules.ruleset.group_success(results)   # 5e: everyone must pass
 		_speaker.text = "Everyone - %s check" % Rules.pretty(skill)
-		_text.text = "DC %d   %s\n%s" % [dc, "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
+		_text.text = "%s   %s\n%s" % [Rules.ruleset.dc_text(dc), "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
+	if r.has("note"):   # ruleset remark (shoes: a skill learned)
+		_text.text += "\n" + str(r["note"])
 	_text.add_theme_color_override("font_color", Color("#7aff8a") if ok else Color("#ff7a7a"))
 	if ok and choice.has("xp"):
 		GameState.add_xp(int(choice["xp"]))
 	if u:
-		Rules.ruleset.after_check(u, skill, r)
-	var next := str(choice.get(branch, choice.get("success" if ok else "failure", choice.get("next", ""))))
+		Rules.ruleset.after_check(u, skill, r)   # consequences of the roll (fitd: a desperate position costs stress)
+	var next := str(choice.get("success" if ok else "failure", choice.get("next", "")))
+	if str(r.get("branch", "")) != "" and choice.has(str(r["branch"])):   # PbtA 7-9: "partial"
+		next = str(choice[str(r["branch"])])
 	_add_button("[Continue]", func():
 		_text.remove_theme_color_override("font_color")
 		_show(next))

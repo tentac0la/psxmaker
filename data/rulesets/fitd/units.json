@@ -2,7 +2,9 @@
 	"_doc": "fitd sample characters (one per playbook) and threats. PCs: actions (dots), specials, vice; hp = free harm boxes (5). Threats: hp = their clock; threat.harm = harm level their GM moves inflict; scale (gangs) and armor reduce a PC's effect; weakness = PC ability tags that get +1 effect.",
 	"fitd_reaver": {
 		"name": "Varga",
-		"playbook": "reaver",
+		"class": "fitd_reaver",
+		"ruleset": "fitd",
+		"kind": "character",
 		"actions": {
 			"skirmish": 2,
 			"wreck": 2,
@@ -52,7 +54,9 @@
 	},
 	"fitd_stalker": {
 		"name": "Nyx",
-		"playbook": "stalker",
+		"class": "fitd_stalker",
+		"ruleset": "fitd",
+		"kind": "character",
 		"actions": {
 			"hunt": 2,
 			"prowl": 2,
@@ -102,7 +106,9 @@
 	},
 	"fitd_courtier": {
 		"name": "Lucien",
-		"playbook": "courtier",
+		"class": "fitd_courtier",
+		"ruleset": "fitd",
+		"kind": "character",
 		"actions": {
 			"sway": 2,
 			"consort": 2,
@@ -153,7 +159,9 @@
 	},
 	"fitd_hemomancer": {
 		"name": "Sabine",
-		"playbook": "hemomancer",
+		"class": "fitd_hemomancer",
+		"ruleset": "fitd",
+		"kind": "character",
 		"actions": {
 			"attune": 2,
 			"study": 2,

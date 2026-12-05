@@ -272,7 +272,7 @@ func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.I
 		return 1.0
 	var m := attack_mods(user, ability, target, from)
 	var a := attack_advantage(user, ability, target)
-	return Rules.ruleset.hit_chance(attack_bonus(user, ability) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]), a["adv"], a["dis"])
+	return Rules.ruleset.hit_chance(attack_bonus(user, ability) + int(m["hit"]), Rules.ruleset.defense_against(user, target) + int(m["ac"]), a["adv"], a["dis"])
 
 
 func attack_bonus(user: Unit, ability: Dictionary) -> int:
@@ -287,9 +287,9 @@ func damage_expr(user: Unit, ability: Dictionary, key := "damage") -> String:
 		if user.level >= int(lvl) and int(lvl) > best:
 			best = int(lvl)
 			expr = str(ability["scale"][lvl])
-	expr = expr.replace("MOD", str(user.mod_for(str(ability.get("stat", "str")))))
+	expr = expr.replace("MOD", str(Rules.ruleset.damage_mod(user, str(ability.get("stat", "str")))))
 	expr = expr.replace("LEVEL", str(user.level))
-	return expr
+	return Rules.ruleset.damage_expr(user, ability, expr)
 
 
 func avg_damage(user: Unit, ability: Dictionary) -> float:
@@ -400,14 +400,13 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 
 ## One attack roll (or saving throw) against one unit, with damage and on-hit status.
 func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> void:
-	if Rules.ruleset.resolve_hit(self, user, ab, ab_name, target):   # rulesets with their own resolution (fitd)
-		return
 	var element := str(ab.get("element", ""))
 	var dmg_expr := damage_expr(user, ab)
 	var hit := false
 	var crit := false
 	var half := false
 	var text := ""
+	var roll_info: Dictionary = {}
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
 		var dc := int(ab["dc"]) if ab.has("dc") else user.spell_dc()   # monsters: the stat block's DC
@@ -425,7 +424,8 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		var a := attack_advantage(user, ab, target)
 		var m := attack_mods(user, ab, target)
 		var r := Rules.ruleset.attack_roll(user, ab, target, a["adv"], a["dis"],
-				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]))
+				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense_against(user, target) + int(m["ac"]))
+		roll_info = r
 		var roll := int(r["roll"])
 		var total := int(r["total"])
 		crit = bool(r["crit"])
@@ -434,10 +434,12 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		if not m["notes"].is_empty():
 			tag += " [" + ", ".join(m["notes"]) + "]"
 		text = "%d (%s)%s" % [total, "nat %d" % roll if crit else str(roll), tag]
+		if r.has("note"):   # ruleset detail (BRP: success level, parry/dodge)
+			text += " " + str(r["note"])
 	if not hit and not half:
 		Audio.sfx("miss")
 		main.hud.post("%s %s -> %s: %s MISS" % [user.display_name, ab_name, target.display_name, text])
-		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": false, "crit": false, "damage": 0, "combat": self})
+		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": false, "crit": false, "damage": 0, "combat": self, "roll": roll_info})
 		return
 	Audio.sfx("crit" if crit else "hit")
 	var dmg := Dice.roll(dmg_expr)
@@ -476,6 +478,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	var extra = target.status_value("extra_damage_taken")
 	if extra != null and dmg > 0:
 		dmg += Dice.roll(str(extra))
+	dmg = Rules.ruleset.final_damage(user, ab, target, dmg, dmg_expr, roll_info)   # BRP: damage bonus, armour
 	if half:
 		dmg = dmg / 2
 	var taken := 0
@@ -489,7 +492,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 			user.temp_hp = max(user.temp_hp, user.mod(str(dob)) + user.level)
 			main.hud.post("  %s gains %d temporary HP" % [user.display_name, user.temp_hp])
 	if not ab.has("save"):
-		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": true, "crit": crit, "damage": taken, "combat": self})
+		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": true, "crit": crit, "damage": taken, "combat": self, "roll": roll_info})
 	if ab.has("apply_status") and target.alive and not half:
 		var resisted := false
 		if ab.has("status_save"):   # Stunning Strike, Open Hand: the target gets a save

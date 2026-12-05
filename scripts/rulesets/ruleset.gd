@@ -80,6 +80,7 @@ static func active() -> Ruleset:
 	return create(GameData.table("rules"))
 
 
+
 # --- Identity / data ----------------------------------------------------------------
 
 func display_name() -> String:
@@ -101,7 +102,50 @@ func validate(_p: Array) -> void:
 	pass
 
 
+## Called once when the ruleset becomes active in game: hook Rules events here
+## (Rules.hook("attack_resolved", ...)). Hooks are cleared when the ruleset changes.
+func attach(_rules: Node) -> void:
+	pass
+
+
+## The ruleset's own data folder: data/rulesets/<id>/. Rule tables live there (read with rule_table);
+## content packs there (units/abilities/items/statuses .json) are merged into the shared tables
+## by GameData.content(), so rooms and dialogue reference them by id like any other content.
+func data_dir() -> String:
+	return "res://data/rulesets/%s/" % id
+
+
+func rule_table(table_name: String) -> Dictionary:
+	var path := data_dir() + table_name + ".json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+## Classes / playbooks / archetypes: id -> definition (Unit.class_def, the creator).
+func class_table() -> Dictionary:
+	return {}
+
+
+## Classes the creator offers (PbtA: only the pack in play). Default: class_table().
+func creator_classes() -> Dictionary:
+	return class_table()
+
+
+## Class for test runs and F6 when no character was made (--player-class overrides).
+func default_class() -> String:
+	var ids: Array = class_table().keys().filter(func(k): return not str(k).begins_with("_"))
+	return str(ids[0]) if not ids.is_empty() else ""
+
+
 # --- Stats, skills, checks ----------------------------------------------------------
+
+## Modifier for a raw stat score (Unit.mod). Default: the 5e table.
+func stat_mod(score: int) -> int:
+	return floori((score - 10) / 2.0)
+
+
 
 ## Raw stats a check can name ("str", ...). Editors and the validator use it.
 func stats() -> PackedStringArray:
@@ -148,9 +192,73 @@ func check(u, what: String, dc: int, advantage := false, disadvantage := false) 
 	return {"total": total, "roll": r["roll"], "rolls": r["rolls"], "bonus": bonus, "dc": dc, "success": total >= dc}
 
 
+## A dialogue / interactable check dict {"skill", "dc", "learn"?...}. Default: check() on its skill.
+## A ruleset may add result keys: "note" (a log line appended under the result, e.g. a skill learned).
+func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	return check(u, str(c.get("skill", "str")), dc, advantage)
+
+
+## One raw stat roll against a difficulty, no proficiency (traps: interactables.json "save_dc").
+func stat_save(u, stat: String, dc: int) -> bool:
+	return Dice.d20() + int(u.mod_for(stat)) >= dc
+
+
+## Faces of the check die (the spinning die in the dialogue box).
+func die_faces() -> int:
+	return 20
+
+
+## How a check's difficulty reads on a dialogue choice ("DC 12").
+func dc_text(dc: int) -> String:
+	return "DC %d" % dc
+
+
+## Editor tooltip for a check's difficulty number.
+func dc_hint() -> String:
+	return "5 very easy · 10 easy · 15 medium · 20 hard · 25 very hard"
+
+
+## How a unit's chance at a check reads next to a choice ("+5").
+func bonus_text(bonus: int) -> String:
+	return "%+d" % bonus
+
+
+## A check result for the dialogue box: "[ 14 ] +3 = 17".
+func roll_text(r: Dictionary) -> String:
+	return "[ %d ] %+d = %d" % [r["roll"], r["bonus"], r["total"]]
+
+
+## Short result for group-check lines: "[14]+3 = 17".
+func roll_text_short(r: Dictionary) -> String:
+	return "[%d]%+d = %d" % [r["roll"], r["bonus"], r["total"]]
+
+
+## The result word in the dialogue box ("SUCCESS"). A check() result may carry "branch"
+## (e.g. "partial") to send the dialogue to the choice's node of that name.
+func result_text(r: Dictionary) -> String:
+	return "SUCCESS" if r["success"] else "FAILURE"
+
+
+## True when check() can return "branch": "partial" (a mixed result); editors offer a Partial target.
+func has_partial_results() -> bool:
+	return false
+
+
 ## Opposed side of a contested check from a raw stat block (dialogue "vs").
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 	return Dice.d20()
+
+
+## Group check ("who": "all"): `results` is every living member's check() result. Returns the overall
+## success. Default (5e): everyone must pass. FitD: the best roller carries the group.
+func group_success(results: Array) -> bool:
+	return results.all(func(r): return r["success"])
+
+
+## After a dialogue check resolved for `u` with result `r` (consequences, XP marks, stress...).
+## Not called for group checks' other members. Default: nothing.
+func after_check(_u, _what: String, _r: Dictionary) -> void:
+	pass
 
 
 ## Saving throw / resistance roll against an effect.
@@ -174,6 +282,17 @@ func defense(u) -> int:
 	return int(u.get("ac"))
 
 
+## The number `attacker`'s attack on `target` has to beat (combat + AI). Default: defense(target).
+func defense_against(_attacker, target) -> int:
+	return defense(target)
+
+
+## Damage expression after combat's MOD/LEVEL substitution (a ruleset can swap in its own dice).
+func damage_expr(_user, _ability: Dictionary, expr: String) -> String:
+	return expr
+
+
+
 ## One attack roll. Returns {"roll", "total", "hit", "crit"}.
 func attack_roll(_user, _ability: Dictionary, _target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
 	var r := roll_die(adv, dis)
@@ -191,6 +310,17 @@ func save_fail_chance(u, stat: String, dc: int) -> float:
 	return clampf((dc - check_bonus(u, stat) - 1) / 20.0, 0.0, 1.0)
 
 
+## The number a damage expression's "MOD" stands for (5e: the ability modifier).
+func damage_mod(u, stat: String) -> int:
+	return int(u.mod_for(stat))
+
+
+## Last word on one hit's damage, after dice, crits and riders (before resistances/halving).
+## `roll` is attack_roll()'s result ({} for saves and auto hits). 5e: unchanged.
+func final_damage(_user, _ability: Dictionary, _target, dmg: int, _dmg_expr: String, _roll: Dictionary) -> int:
+	return dmg
+
+
 ## Extra damage on a critical hit for a damage expression.
 func crit_extra(_dmg_expr: String) -> int:
 	return 0
@@ -199,6 +329,33 @@ func crit_extra(_dmg_expr: String) -> int:
 ## Difficulty of a unit's own effects (spell save DC in 5e).
 func effect_dc(_u) -> int:
 	return 10
+
+
+# --- Units ---------------------------------------------------------------------------
+## Unit is still built 5e-shaped by Unit.recalc_stats; a ruleset finishes it here
+## (derived health, defense, its own stats). `mods` = summed item/status "mods".
+func recalc(_u, _mods: Dictionary) -> void:
+	pass
+
+
+## A long rest / camp for one unit (after Unit.long_rest restored it).
+func on_long_rest(_u) -> void:
+	pass
+
+
+## Party unit ids a new game starts with instead of start.json/adventure companions ([] = those).
+func start_party() -> Array:
+	return []
+
+
+## A consumable's "use": {"ruleset": {...}} block. Returns effect texts. 5e: none.
+func item_use(_spec: Dictionary, _target) -> Array:
+	return []
+
+
+## A dialogue event {"type": "ruleset", ...} for the party. Returns log lines. 5e: none.
+func dialogue_event(_ev: Dictionary, _party: Array) -> Array:
+	return []
 
 
 # --- Advancement -------------------------------------------------------------------
@@ -230,105 +387,42 @@ func sheet_lines(u) -> Array:
 	return ["%s %d / %d   %s %d   Move %.0f m" % [health_label(), u.hp, u.max_hp, defense_label(), defense(u), u.speed]]
 
 
+## Character creator (scripts/character_creator.gd asks these).
+## Scores: {"mode": "point_buy", "points", "min", "max", "cost": {score: cost}} or {"mode": "array", "array": [..]}.
+func creator_scores() -> Dictionary:
+	return {"mode": "array", "array": [10, 10, 10, 10, 10, 10]}
+
+
+## Which creator tabs to show: Identity, Origin, Abilities, Skills, Picks, Look.
+func creator_tabs() -> PackedStringArray:
+	return PackedStringArray(["Identity", "Abilities", "Look"])
+
+
+## Title of the "Picks" tab and its picks for class `cls`: [{"id", "label", "options": [{"id", "name", "desc"}]}].
+func creator_picks_title() -> String:
+	return "Picks"
+
+
+func creator_picks(_cls: String) -> Array:
+	return []
+
+
+## Finish the units.json-style def the creator built (picks: pick id -> option id).
+func creator_finish(_def: Dictionary, _picks: Dictionary) -> void:
+	pass
+
+
+## Starting health for a class def and final scores (creator summary).
+func starting_hp(_class_def: Dictionary, _scores: Dictionary) -> int:
+	return 10
+
+
+## One-paragraph class info under the class dropdown.
+func class_summary(c: Dictionary) -> String:
+	return str(c.get("desc", ""))
+
+
 ## Ruleset-owned screens: "creator" (a scene), "level_up" and "spellbook" (node scripts with
 ## open(unit) and a `done` signal). "" = this ruleset has none (the menu hides the button).
 func ui_path(_kind: String) -> String:
 	return ""
-
-
-# --- Added for plug-in rulesets (additive; the base versions keep 5e behaviour) -------------
-
-## Called once the ruleset is active in game (Rules autoload): hook Rules events here
-## (dialogue_event, round_start...). Hooks owned by this object are dropped when the ruleset changes.
-func register(_rules) -> void:
-	pass
-
-
-## This ruleset's own data folder (data/rulesets/<id>/). Its units/abilities/items/statuses.json are
-## merged into the shared tables by GameData.table(); other files are read with table().
-func content_dir() -> String:
-	return "res://data/rulesets/%s/" % id
-
-
-func table(name: String) -> Dictionary:
-	return GameData.raw_table("rulesets/%s/%s" % [id, name])
-
-
-## Take over one attack/effect against one unit (combat.gd _resolve_hit). Return true when handled;
-## false = the shared 5e-style resolution (attack roll or save vs damage dice) runs.
-func resolve_hit(_combat, _user, _ability: Dictionary, _ability_name: String, _target) -> bool:
-	return false
-
-
-## After Unit.long_rest() (camp, rest events): a ruleset's own recovery (stress, harm...).
-func on_long_rest(_u) -> void:
-	pass
-
-
-## Extra dialogue event types this ruleset handles (validator; handled through register()'s hooks).
-func dialogue_events() -> PackedStringArray:
-	return PackedStringArray()
-
-
-## Text on a dialogue choice with a check. c = the choice's "check"; roller = who would roll (or null).
-func check_choice_label(c: Dictionary, label: String, roller, vs_name: String) -> String:
-	if c.has("vs"):
-		label = "[%s vs %s] %s" % [check_label(str(c.get("skill", "str"))), vs_name, label]
-	else:
-		label = "[%s DC %d%s] %s" % [check_label(str(c.get("skill", "str"))), int(c.get("dc", 10)),
-			", advantage" if c.get("_adv", false) else "", label]
-	if roller:
-		label += "   (%s %+d)" % [roller.display_name, roller.check_bonus(str(c.get("skill", "str")))]
-	return label
-
-
-## The dialogue box while the dice spin, then the result line.
-func check_spin_text(dc: int) -> String:
-	return "DC %d\n\n[ %d ]" % [dc, randi_range(1, 20)]
-
-
-func check_result_text(r: Dictionary, dc: int, adv: bool) -> String:
-	return "DC %d%s\n\n[ %d ] %+d = %d   %s" % [dc, "  (advantage)" if adv else "", r["roll"], r["bonus"], r["total"], "SUCCESS" if r["success"] else "FAILURE"]
-
-
-func check_member_text(name: String, r: Dictionary) -> String:
-	return "%s [%d]%+d = %d %s" % [name, r["roll"], r["bonus"], r["total"], "ok" if r["success"] else "X"]
-
-
-## Which branch of the choice a result takes: "success", "failure", or a ruleset tier
-## ("partial", "critical") that falls back to success/failure when the choice lacks it.
-func check_branch(r: Dictionary) -> String:
-	return "success" if r["success"] else "failure"
-
-
-## Group check ("who": "all"): 5e = everyone must pass. Returns the overall success.
-func group_success(results: Array) -> bool:
-	return results.all(func(r): return r["success"])
-
-
-## After a dialogue check resolved for `u` (consequences, XP marks...).
-func after_check(_u, _what: String, _r: Dictionary) -> void:
-	pass
-
-
-# --- Character creator extension -----------------------------------------------------------
-
-## Build this ruleset's creator tabs into `tabs` (the creator keeps the preview, name and Look tab).
-## Return false to use the 5e tabs (class, origin, point-buy, skills).
-func creator_build(_creator, _tabs: TabContainer) -> bool:
-	return false
-
-
-## The finished character (units.json-style entry) from this ruleset's tabs.
-func creator_def(_creator) -> Dictionary:
-	return {}
-
-
-## Summary text under the preview.
-func creator_summary(_creator) -> String:
-	return ""
-
-
-## Called on Begin, after GameState.set_player (crew choice, flags...).
-func creator_begin(_creator) -> void:
-	pass

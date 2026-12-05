@@ -1,0 +1,83 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Make Camp (+supply).",
+	"ruleset": "ironsworn",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A sheltered campsite.",
+			"if": "!camped",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Make Camp.",
+					"check": {
+						"skill": "make_camp",
+						"who": "best"
+					},
+					"success": "strong",
+					"partial": "weak",
+					"failure": "miss",
+					"set": {
+						"camped": true
+					}
+				},
+				{
+					"text": "Move on",
+					"next": ""
+				}
+			]
+		},
+		"strong": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: you rest well (+1 health, +1 spirit).",
+			"event": {
+				"type": "ruleset",
+				"meter": "health",
+				"amount": 1,
+				"do": "meter"
+			},
+			"next": "spirit"
+		},
+		"spirit": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] ",
+			"event": {
+				"type": "ruleset",
+				"meter": "spirit",
+				"amount": 1,
+				"do": "meter"
+			}
+		},
+		"weak": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weak hit: +1 health.",
+			"event": {
+				"type": "ruleset",
+				"meter": "health",
+				"amount": 1,
+				"do": "meter"
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Miss: a restless night (-1 spirit).",
+			"event": {
+				"type": "ruleset",
+				"meter": "spirit",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The fire is cold."
+		}
+	}
+}

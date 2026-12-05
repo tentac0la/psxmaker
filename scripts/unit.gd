@@ -50,7 +50,6 @@ var loadout: Array = []      # the player's pick of up to HOTBAR abilities for t
 const HOTBAR := 6
 var resists: Array = []      # elements that deal half damage
 var alive := true
-var rs: Dictionary = {}      # ruleset-owned state (fitd: stress, trauma, harm, xp marks); saved in to_save()
 
 var base: Dictionary = {}
 const EQUIP_SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
@@ -59,6 +58,7 @@ var cantrips: Array = []     # chosen from data/spell_lists.json (classes with "
 var prepared: Array = []     # leveled spells ready to cast; [] = never chosen -> auto_prepare()
 var statuses: Array = []     # timed statuses: [{"id": String, "rounds": int}]
 var loot: Dictionary = {}
+var rs: Dictionary = {}      # ruleset-owned state, saved as-is (BRP: skill gains, experience checks, sanity)
 var bag: Dictionary = {}     # non-party units carry their own consumables (party uses GameState.inventory)
 
 # combat runtime
@@ -113,7 +113,7 @@ const STATS := ["str", "dex", "con", "int", "wis", "cha"]
 
 
 func class_def() -> Dictionary:
-	return GameState.classes_db.get(cls, {})
+	return Rules.ruleset.class_table().get(cls, {})   # 5e: classes.json; other rulesets: their own table
 
 
 ## Features unlocked so far: [{abilities, passives}] from class levels + chosen options,
@@ -290,7 +290,7 @@ func recalc_stats() -> void:
 	str_mod = mod("str")
 	dex_mod = mod("dex")
 	var cd := class_def()
-	proficient_skills = cd.get("skills", []).duplicate() + base.get("skills", [])
+	proficient_skills = cd.get("skills", []).duplicate() + (base["skills"] if base.get("skills") is Array else [])   # BRP stat blocks: a {skill: %} Dictionary
 	proficient_saves = cd.get("saves", []).duplicate()
 	if cd.is_empty():
 		max_hp = int(base.get("hp", 10)) + int(m["hp"])
@@ -316,6 +316,7 @@ func recalc_stats() -> void:
 	heal_bonus = int(m["heal_bonus"])
 	attacks = 1 + int(m["attacks"])
 	crit_min = 20 - int(m["crit"])
+	Rules.ruleset.recalc(self, m)   # non-5e rulesets derive their own health/defense/stats here
 	abilities = abil
 	resists = res
 	hp = min(hp, max_hp)
@@ -374,7 +375,7 @@ func uses_key(ability_id: String) -> String:
 
 
 func mod(stat: String) -> int:
-	return Rules.mod(int(scores.get(stat, 10)))
+	return Rules.ruleset.stat_mod(int(scores.get(stat, 10)))
 
 
 func proficiency() -> int:
@@ -578,7 +579,7 @@ func from_save(d: Dictionary) -> void:
 	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
 	cantrips = d.get("cantrips", []).duplicate()   # older saves: [] = auto_prepare() picks
 	prepared = d.get("prepared", []).duplicate()
-	rs = d.get("rs", {}).duplicate(true)   # older saves: none
+	rs = d.get("rs", {}).duplicate(true)   # older saves: {} (no ruleset state)
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:

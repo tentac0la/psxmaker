@@ -1,0 +1,77 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Undertake a Journey; marks vow progress.",
+	"ruleset": "ironsworn",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The trail forks at a waystone.",
+			"if": "!journeyed",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Undertake a Journey.",
+					"check": {
+						"skill": "undertake_a_journey",
+						"who": "best"
+					},
+					"success": "strong",
+					"partial": "weak",
+					"failure": "miss",
+					"set": {
+						"journeyed": true
+					}
+				}
+			]
+		},
+		"strong": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: you make good time.",
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			}
+		},
+		"weak": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weak hit: progress, at a cost of supply.",
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			},
+			"next": "cost"
+		},
+		"cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] -1 supply.",
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Miss: the trail turns against you (-1 supply).",
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The way is behind you."
+		}
+	}
+}

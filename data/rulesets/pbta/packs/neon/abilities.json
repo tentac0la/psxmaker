@@ -1,0 +1,11 @@
+{
+	"_doc": "Neon pack abilities.",
+	"pbta_neon_ping": {
+		"name": "Ping",
+		"gm_move": "tick",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 10.0,
+		"damage": "1d4"
+	}
+}

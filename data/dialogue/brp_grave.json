@@ -1,0 +1,55 @@
+{
+	"_doc": "BRP horror: an open grave. Sanity roll (0/1d3), then a Spot-style Perception check finds the key.",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] An open grave.",
+			"event": {
+				"type": "ruleset",
+				"sanity": [
+					"0",
+					"1d3"
+				]
+			},
+			"next": "search"
+		},
+		"search": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Search the grave?",
+			"choices": [
+				{
+					"text": "Search the earth.",
+					"check": {
+						"skill": "perception",
+						"dc": 12
+					},
+					"success": "found",
+					"failure": "nothing"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"found": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Something iron in the dirt.",
+			"give": {
+				"brp_chapel_key": 1
+			},
+			"set": {
+				"found_key": true
+			}
+		},
+		"nothing": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Only earth."
+		}
+	}
+}

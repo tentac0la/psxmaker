@@ -1,0 +1,151 @@
+{
+	"_doc": "PbtA gear shared by every pack (Dungeon World SRD equipment, CC-BY 3.0). Damage comes from the playbook; weapons add mods.dmg, armor adds mods.ac (armor soaks damage).",
+	"pbta_heavy_weapon": {
+		"name": "Heavy weapon",
+		"slot": "weapon",
+		"price": 15,
+		"mods": {
+			"dmg": 1
+		},
+		"weapon": {
+			"damage": "1d8",
+			"type": "slashing"
+		},
+		"desc": "close, +1 damage"
+	},
+	"pbta_light_weapon": {
+		"name": "Light weapon",
+		"slot": "weapon",
+		"price": 8,
+		"weapon": {
+			"damage": "1d6",
+			"type": "slashing"
+		},
+		"desc": "close"
+	},
+	"pbta_knife": {
+		"name": "Knife",
+		"slot": "weapon",
+		"price": 2,
+		"weapon": {
+			"damage": "1d4",
+			"type": "piercing"
+		},
+		"desc": "hand"
+	},
+	"pbta_club": {
+		"name": "Club",
+		"slot": "weapon",
+		"price": 1,
+		"weapon": {
+			"damage": "1d6",
+			"type": "bludgeoning"
+		},
+		"desc": "close"
+	},
+	"pbta_bow": {
+		"name": "Bow",
+		"slot": "ranged",
+		"price": 100,
+		"weapon": {
+			"damage": "1d6",
+			"type": "piercing",
+			"ranged": true,
+			"range": 14
+		},
+		"desc": "near, far"
+	},
+	"pbta_pistol": {
+		"name": "Pistol",
+		"slot": "ranged",
+		"price": 100,
+		"weapon": {
+			"damage": "1d6",
+			"type": "piercing",
+			"ranged": true,
+			"range": 12
+		},
+		"desc": "near"
+	},
+	"pbta_throwing_knives": {
+		"name": "Throwing knives",
+		"slot": "ranged",
+		"price": 1,
+		"weapon": {
+			"damage": "1d4",
+			"type": "piercing",
+			"ranged": true,
+			"range": 8
+		},
+		"desc": "thrown, near"
+	},
+	"pbta_light_armor": {
+		"name": "Light armor",
+		"slot": "armor",
+		"price": 10,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "1 armor"
+	},
+	"pbta_heavy_armor": {
+		"name": "Heavy armor",
+		"slot": "armor",
+		"price": 50,
+		"mods": {
+			"ac": 2
+		},
+		"desc": "2 armor, clumsy"
+	},
+	"pbta_shield": {
+		"name": "Shield",
+		"slot": "shield",
+		"price": 15,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 armor"
+	},
+	"pbta_holy_symbol": {
+		"name": "Holy symbol",
+		"slot": "accessory",
+		"price": 5,
+		"desc": "A focus for faith."
+	},
+	"pbta_bandages": {
+		"name": "Bandages",
+		"slot": "consumable",
+		"price": 5,
+		"use": {
+			"heal": "4"
+		},
+		"desc": "Heal 4"
+	},
+	"pbta_poultice": {
+		"name": "Poultice",
+		"slot": "consumable",
+		"price": 10,
+		"use": {
+			"heal": "7"
+		},
+		"desc": "Heal 7"
+	},
+	"pbta_healing_draught": {
+		"name": "Healing draught",
+		"slot": "consumable",
+		"price": 50,
+		"use": {
+			"heal": "10"
+		},
+		"desc": "Heal 10"
+	},
+	"pbta_ration": {
+		"name": "Ration",
+		"slot": "consumable",
+		"price": 1,
+		"use": {
+			"heal": "2"
+		},
+		"desc": "Heal 2. Food."
+	}
+}

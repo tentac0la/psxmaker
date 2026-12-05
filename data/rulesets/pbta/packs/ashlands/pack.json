@@ -1,0 +1,387 @@
+{
+	"_doc": "PbtA pack: everything genre-specific. stat_names relabel the six stat slots. moves: id -> {name, stat, combat (action id or \"\"), text}. playbooks: like classes.json plus base_hp (+CON score = HP), damage die, picks (creator Playbook tab). gm_moves: what monster abilities' gm_move ids mean. threats: the unit ids this genre's enemies come from. trackers: clocks/resources a dialogue event {\"type\": \"ruleset\", \"track\": id, \"add\": n} moves (flag track_<id>; at max, flag track_<id>_full). defy_stat: the stat a hunter rolls against a GM move. Mechanics reskinned from the Dungeon World SRD (CC-BY 3.0); names and text are original. ",
+	"name": "Ashlands",
+	"desc": "Survive the ruined world. Supply runs out; every trip outside costs something.",
+	"stat_names": {
+		"str": "Hard",
+		"dex": "Quick",
+		"con": "Tough",
+		"int": "Sharp",
+		"wis": "Wary",
+		"cha": "Hot"
+	},
+	"score_array": [
+		16,
+		15,
+		13,
+		12,
+		9,
+		8
+	],
+	"defy_stat": "con",
+	"moves": {
+		"hack_and_slash": {
+			"name": "Go at them",
+			"stat": "str",
+			"combat": "pbta_hack_and_slash",
+			"text": "Attack in melee. 10+: deal damage and avoid the counter. 7-9: deal damage; they hit back."
+		},
+		"volley": {
+			"name": "Take the shot",
+			"stat": "dex",
+			"combat": "pbta_volley",
+			"text": "Attack at range. 10+: deal damage. 7-9: deal damage -1d6."
+		},
+		"defy_danger": {
+			"name": "Brave it",
+			"stat": "dex",
+			"combat": "",
+			"text": "Push through a threat. 10+: you do it. 7-9: you do it at a cost."
+		},
+		"defend": {
+			"name": "Protect",
+			"stat": "con",
+			"combat": "pbta_defend",
+			"text": "Stand between someone and harm."
+		},
+		"spout_lore": {
+			"name": "Remember the old world",
+			"stat": "int",
+			"combat": "",
+			"text": "Say what you know. 10+: useful. 7-9: only interesting."
+		},
+		"discern_realities": {
+			"name": "Scout",
+			"stat": "wis",
+			"combat": "",
+			"text": "Study a situation. 10+: ask three questions. 7-9: ask one."
+		},
+		"parley": {
+			"name": "Barter",
+			"stat": "cha",
+			"combat": "",
+			"text": "Use leverage. 10+: they do it. 7-9: they want assurance first."
+		},
+		"scavenge": {
+			"name": "Scavenge",
+			"stat": "wis",
+			"combat": "",
+			"text": "Search the ruins. 10+: supply +2. 7-9: supply +1, and something hears you."
+		},
+		"make_do": {
+			"name": "Make do",
+			"stat": "int",
+			"combat": "",
+			"text": "Fix it with junk. 7-9: it works for now."
+		}
+	},
+	"gm_moves": {
+		"harm": {
+			"name": "Inflict harm",
+			"text": "A threat deals its damage. The target acts under pressure to soften it."
+		},
+		"separate": {
+			"name": "Separate them",
+			"text": "Harm, and the target is slowed."
+		},
+		"spend": {
+			"name": "Use up their resources",
+			"text": "Something is lost: supply -1.",
+			"track": "supply",
+			"add": -1
+		}
+	},
+	"playbooks": {
+		"pbta_ashlands_scrapper": {
+			"name": "Scrapper",
+			"srd_class": "Fighter",
+			"base_hp": 10,
+			"damage": "1d10",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"str": 16,
+				"con": 15,
+				"dex": 13,
+				"wis": 12,
+				"cha": 9,
+				"int": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"armor": "pbta_heavy_armor"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_defend"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Keep the camp safe",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Take what's owed",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Ration x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Bandages",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_ashlands_scout": {
+			"name": "Scout",
+			"srd_class": "Ranger",
+			"base_hp": 8,
+			"damage": "1d8",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"dex": 16,
+				"wis": 15,
+				"con": 13,
+				"str": 12,
+				"int": 9,
+				"cha": 8
+			},
+			"equipment": {
+				"weapon": "pbta_knife",
+				"ranged": "pbta_bow",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [
+				"scavenge"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_volley",
+						"pbta_called_shot"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Find the way",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Leave nobody behind",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Ration x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Poultice",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_poultice": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_ashlands_mender": {
+			"name": "Mender",
+			"srd_class": "Cleric",
+			"base_hp": 8,
+			"damage": "1d6",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"wis": 16,
+				"con": 15,
+				"str": 13,
+				"cha": 12,
+				"int": 9,
+				"dex": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"armor": "pbta_light_armor"
+			},
+			"skills": [],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_hack_and_slash",
+						"pbta_mend",
+						"pbta_bless"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Heal anyone",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Hold on to hope",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Ration x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Bandages",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_bandages": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"pbta_ashlands_gearhead": {
+			"name": "Gearhead",
+			"srd_class": "Wizard",
+			"base_hp": 4,
+			"damage": "1d4",
+			"desc": "[PLACEHOLDER]",
+			"preset": {
+				"int": 16,
+				"wis": 15,
+				"dex": 13,
+				"con": 12,
+				"cha": 9,
+				"str": 8
+			},
+			"equipment": {
+				"weapon": "pbta_club",
+				"ranged": "pbta_pistol"
+			},
+			"skills": [
+				"make_do"
+			],
+			"levels": {
+				"1": {
+					"abilities": [
+						"pbta_blast",
+						"pbta_volley"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "drive",
+					"label": "Drive",
+					"options": [
+						{
+							"id": "d1",
+							"name": "Make it run",
+							"desc": "[PLACEHOLDER]"
+						},
+						{
+							"id": "d2",
+							"name": "Rebuild",
+							"desc": "[PLACEHOLDER]"
+						}
+					]
+				},
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Ration x2",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_ration": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Scrap draught",
+							"desc": "[PLACEHOLDER]",
+							"items": {
+								"pbta_healing_draught": 1
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"threats": [
+		"pbta_ashlands_raider",
+		"pbta_ashlands_hound",
+		"pbta_ashlands_warlord"
+	],
+	"trackers": {
+		"supply": {
+			"name": "Supply",
+			"kind": "resource",
+			"max": 6,
+			"start": 3
+		}
+	}
+}

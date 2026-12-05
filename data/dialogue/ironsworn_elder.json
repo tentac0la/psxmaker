@@ -1,0 +1,108 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Swear an Iron Vow (dangerous).",
+	"ruleset": "ironsworn",
+	"start": "greet",
+	"nodes": {
+		"greet": {
+			"speaker": "Elder",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The elder asks for help.",
+			"if": "!vow_sworn",
+			"else": "again",
+			"choices": [
+				{
+					"text": "Swear an iron vow to recover the relic.",
+					"check": {
+						"skill": "swear_an_iron_vow",
+						"who": "best"
+					},
+					"success": "sworn_strong",
+					"partial": "sworn",
+					"failure": "sworn_miss"
+				}
+			]
+		},
+		"sworn_strong": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Your resolve is clear.",
+			"set": {
+				"vow_sworn": true,
+				"quest_ironsworn_vow": 1
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"rank": "dangerous",
+				"name": "Recover the relic",
+				"do": "swear_vow"
+			},
+			"next": "momentum2"
+		},
+		"momentum2": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: +2 momentum.",
+			"event": {
+				"type": "ruleset",
+				"meter": "momentum",
+				"amount": 2,
+				"who": "leader",
+				"do": "meter"
+			}
+		},
+		"sworn": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You swear, with a question left open.",
+			"set": {
+				"vow_sworn": true,
+				"quest_ironsworn_vow": 1
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"rank": "dangerous",
+				"name": "Recover the relic",
+				"do": "swear_vow"
+			},
+			"next": "oracle"
+		},
+		"sworn_miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A complication: the oracle names it.",
+			"set": {
+				"vow_sworn": true,
+				"quest_ironsworn_vow": 1
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"rank": "dangerous",
+				"name": "Recover the relic",
+				"do": "swear_vow"
+			},
+			"next": "oracle"
+		},
+		"oracle": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] (Ask the Oracle)",
+			"event": {
+				"type": "ruleset",
+				"tables": [
+					"action_and_theme_action",
+					"action_and_theme_theme"
+				],
+				"flag": "vow_twist",
+				"do": "oracle"
+			}
+		},
+		"again": {
+			"speaker": "Elder",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The elder points the way."
+		}
+	}
+}

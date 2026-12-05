@@ -59,12 +59,12 @@ var shop_stock: Dictionary = {}   # shop id -> {item: qty}; created on first vis
 
 
 func _ready() -> void:
-	units_db = GameData.table("units")   # + data/rulesets/*/units.json
-	abilities_db = GameData.table("abilities")   # + data/rulesets/*/abilities.json
+	units_db = load_json("res://data/units.json")
+	abilities_db = load_json("res://data/abilities.json")
 	surfaces_db = load_json("res://data/surfaces.json")
 	interactables_db = load_json("res://data/interactables.json")
-	items_db = GameData.table("items")   # + data/rulesets/*/items.json
-	statuses_db = GameData.table("statuses")   # + data/rulesets/*/statuses.json
+	items_db = load_json("res://data/items.json")
+	statuses_db = load_json("res://data/statuses.json")
 	shops_db = load_json("res://data/shops.json")
 	sprites_db = load_json("res://data/sprites.json")
 	classes_db = load_json("res://data/classes.json")
@@ -76,6 +76,7 @@ func _ready() -> void:
 	deities_db = load_json("res://data/deities.json")
 	assets_db = load_json("res://data/assets.json")
 	quests_db = load_json("res://data/quests.json")
+	_merge_ruleset_content()
 	reset()
 
 
@@ -156,6 +157,15 @@ func remove_item(id: String, qty := 1) -> bool:
 		inventory.erase(id)
 	inventory_changed.emit()
 	return true
+
+
+## Ruleset content packs: data/rulesets/<id>/units, abilities, items and statuses .json are merged into
+## the matching tables at boot whatever ruleset is active (their ids carry the ruleset prefix,
+## e.g. "brp_soldier"), so rooms, saves and the validator see one table.
+func _merge_ruleset_content() -> void:
+	for pair in [["units", units_db], ["abilities", abilities_db], ["items", items_db], ["statuses", statuses_db]]:
+		var into: Dictionary = pair[1]
+		into.merge(GameData.content(pair[0]), false)   # GameData.content: the one pack loader (packs/ subfolders too)
 
 
 func load_json(path: String) -> Dictionary:
@@ -242,7 +252,7 @@ func set_player(def: Dictionary) -> void:
 func default_player(cls := "fighter") -> Dictionary:
 	var c: Dictionary = units_db.get(cls, {}).duplicate(true)
 	if c.is_empty():   # a class with no companion: build one from the class data
-		var cd: Dictionary = classes_db.get(cls, {})
+		var cd: Dictionary = Rules.ruleset.class_table().get(cls, {})
 		c = {"class": cls, "level": 1, "ac": 10, "speed": 9, "color": "#e8d27a", "stats": cd.get("preset", {}).duplicate(),
 			"equipment": cd.get("equipment", {}).duplicate(), "background": "soldier", "feats": ["savage_attacker"]}
 	c.erase("sprite")
@@ -260,12 +270,7 @@ func party_ids() -> Array:
 
 ## A recruited companion the player can take along: not the player's own class (they'd be twins).
 func available(id: String) -> bool:
-	return id in roster and (player_def.is_empty() or _role(units_db.get(id, {}), id) != _role(player_def, ""))
-
-
-## What makes two party members "twins": the 5e class, or a ruleset's playbook.
-func _role(def: Dictionary, fallback: String) -> String:
-	return str(def.get("class", def.get("playbook", fallback)))
+	return id in roster and (player_def.is_empty() or str(units_db.get(id, {}).get("class", id)) != str(player_def.get("class", "")))
 
 
 ## Adds a companion to the roster (dialogue event "recruit"). Joins the party if there's room.

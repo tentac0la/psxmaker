@@ -116,6 +116,62 @@ class levels, `recalc_stats`, `catch_up`, save format), damage riders in `combat
 Attacker, Divine Smite...), the status vocabulary, the creator/level-up/spellbook screens (reached through
 `ui_path`), and every rule module: they load only if `supports_module(id)` is true, and all six are 5e modules.
 
+### Basic Roleplaying (BRP) ruleset
+`scripts/rulesets/brp/ruleset.gd` (`RulesetBrp`, ORC License, see `docs/licenses_brp.md`), data in `data/rulesets/brp/`
+(`rules.json` tables, `skills.json`, `professions.json`, and `units`/`abilities`/`items`/`statuses.json`, which GameState merges
+into the shared tables at boot; their ids start with `brp_`). Run it with `-- --ruleset brp` or the `brp_horror` adventure.
+- d100 roll-under: critical (1/20 of skill), special (1/5), success, failure, fumble; 01-05 always succeed, 96-00 fail.
+- STR CON SIZ INT POW DEX APP; HP = (CON+SIZ)/2; damage bonus from STR+SIZ; armour points subtract from damage
+  (criticals ignore it); specials roll the weapon dice again.
+- Attacks roll the ability's `"skill"`; the target parries (melee, `"parry"` skill) or dodges; it works if its success
+  level is at least the attack's; each extra defence before the defender's next turn is at -30%.
+- 5e content runs too: dialogue skills map through `rules.json skill_map` (persuasion -> Persuade), a DC becomes
+  Easy / Normal / Difficult, saves are resistance rolls (50 + 5 x (stat - DC)), 5e stat blocks borrow their scores.
+- Experience: successful rolls tick skills; at a long rest each ticked skill improves by 1d6 if d100 beats it.
+- Sanity (POW x 5): dialogue event `{"type": "ruleset", "sanity": ["0", "1d4"]}`, items `"use": {"ruleset": {"sanity": "1d3"}}`.
+- Creator: `scenes/brp_creator.tscn` (roll characteristics, profession, 250 profession + INT x 10 personal points).
+- No levels, no spellbook (the menu hides them); spells are per-rest abilities (Heal, Protection). Only the `terrain` module runs.
+- New shared hooks (5e keeps its behaviour): `recalc`, `on_long_rest`, `start_party`, `damage_mod`, `final_damage`,
+  `stat_save`, `item_use`, `dialogue_event`, `die_faces`/`dc_text`/`dc_hint`/`bonus_text`/`roll_text*`. `Unit.rs` is
+  ruleset-owned saved state (`to_save()["rs"]`, `{}` in older saves).
+- Tests: `-- --smoke --ruleset brp` (rule checks + an encounter, ends "[brp] DONE");
+  `-- --adventure brp_horror --brp-test` (creator, three rooms, ends "[brp-adv] RESULT").
+  Rooms: `tools/build_brp_rooms.tscn` builds only `rooms/brp_*.tscn`.
+
+### PbtA (`pbta`, Dungeon World SRD, CC-BY 3.0)
+A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/rulesets/pbta/packs/<pack>/`
+(hunters, capes, neon, ashlands, hearth). 2d6 + stat, 10+ / 7-9 (dialogue `"partial"`) / 6-; moves are actions,
+GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
+`Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
+
+### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)
+Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's `"partial"`).
+Momentum is burned automatically when it improves the result. Moves, assets and oracles are Datasworn data
+(`data/rulesets/ironsworn/datasworn.json`, CC-BY-4.0 entries only; `tools/datasworn_import.py`). Dialogue checks name a
+move (`face_danger`, `compel`...); events are `{"type": "ruleset", "do": "swear_vow" | "mark_progress" | "progress_roll" |
+"oracle" | "meter", "vow": ...}`. **Tactical layer** (the game has no turn order): Enter the Fray sets the order; a party
+turn is one move: Strike marks progress on the threat's track (its HP = 40 ticks; harm x rank ticks, +1 harm on a strong
+hit), End the Fight is a progress roll that ends it; a threat's turn is a GM move: the target Clashes (strong = no harm,
+weak = harm - 1, miss = full harm, harm set by rank). Health is 0-5; spirit, supply and momentum are flags.
+Creator: the shared one in array mode (STR/DEX/INT/WIS/CHA carry Iron/Edge/Wits/Shadow/Heart, CON unused) with three
+asset picks. Adventure `ironsworn` (hollow, trail, ford, barrow; `tools/build_ironsworn_rooms.tscn` writes only
+`rooms/ironsworn_*.tscn`). Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
+Attribution: `data/rulesets/ironsworn/LICENSE.md`.
+
+### Do Anything (`shoes`, inspired by "I roll to see if I have shoes on!")
+Skills from play. A check rolls d6s equal to the matching skill level; the higher total beats an opposing roll
+(a DC becomes opposing dice: DC 10 = 2d6; ties lose). Everyone starts with "Do Anything 1". A dialogue check or an
+interactable (door/trap data) may carry `"learn": "<Skill Name>"` (default: the check id, prettified): if every die
+shows 6 the character learns it one level higher than the skill rolled; a failed roll gives 1 XP, and XP is spent
+automatically (1 per non-six die) to turn dice into sixes, only to earn that skill. Never in combat.
+**Matching:** a skill stores tags `[slug(name), check id, aliases of the id]`; a check looks for `[slug(learn), check id,
+aliases]`; the highest-level skill sharing a tag is rolled (ties: learned later), else Do Anything. `rules.json aliases`
+maps 5e ids (persuasion -> social, athletics -> brawn + combat...). Combat: opposed rolls with the best `combat`
+skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = margin, 1..6. State: `Unit.rs`
+(`skills`, `xp`; `threat` for monsters). 5e adventures run (stat blocks get threat from HP). Sheet shows skills in the
+PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
+Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
+
 **Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
 list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
 

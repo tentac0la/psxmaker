@@ -112,8 +112,10 @@ func _show() -> void:
 		return
 	var a: Dictionary = data[sel]
 	var rooms: Array = Array(GameData.file_ids("res://rooms/", "tscn")).filter(func(r): return r != "camp" and not str(r).begins_with("selftest"))
-	var units: Dictionary = GameData.table("units")
-	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and units[k].has("class"))
+	var units: Dictionary = GameData.content("units")
+	var a_rs := str(a.get("ruleset", ""))
+	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and (units[k].has("class") \
+		or (a_rs != "" and str(units[k].get("ruleset", "")) == a_rs and str(units[k].get("kind", "")) == "character")))
 
 	var top := HBoxContainer.new()
 	_form.add_child(top)
@@ -133,7 +135,15 @@ func _show() -> void:
 	_label(r, "at spawn")
 	_suggest_field(r, str(a.get("spawn", "start")), ["start"], "start", func(t): _put(a, "spawn", t))
 	_label(r, "Party level")
-	_spin(r, int(a.get("level", 1)), 1, 10, 1, func(v): _put(a, "level", int(v)))
+	var rid := str(a.get("ruleset", ""))
+	var lcap := Ruleset.create(GameData.table("rules"), rid).level_cap()   # BRP: 1 (no levels)
+	_spin(r, mini(int(a.get("level", 1)), lcap), 1, maxi(lcap, 1), 1, func(v): _put(a, "level", int(v)))
+	var rr := HBoxContainer.new()
+	_form.add_child(rr)
+	_label(rr, "Ruleset")
+	var rids: Array = [""] + Array(Ruleset.ids())
+	_option(rr, rids, rid, func(v): _put(a, "ruleset", v),
+		["(rules.json)"] + Array(Ruleset.ids()).map(func(i): return Ruleset.name_for(i)))
 
 	_heading(_form, "The party")
 	_hint(_form, "Travelling: up to 3 companions besides the player. At camp: recruited, waiting to be picked.")
