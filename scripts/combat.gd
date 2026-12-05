@@ -287,7 +287,7 @@ func damage_expr(user: Unit, ability: Dictionary, key := "damage") -> String:
 		if user.level >= int(lvl) and int(lvl) > best:
 			best = int(lvl)
 			expr = str(ability["scale"][lvl])
-	expr = expr.replace("MOD", str(user.mod_for(str(ability.get("stat", "str")))))
+	expr = expr.replace("MOD", str(Rules.ruleset.damage_mod(user, str(ability.get("stat", "str")))))
 	expr = expr.replace("LEVEL", str(user.level))
 	return expr
 
@@ -406,6 +406,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	var crit := false
 	var half := false
 	var text := ""
+	var roll_info: Dictionary = {}
 	if ab.has("save"):
 		var st := str(ab["save"].get("stat", "dex"))
 		var dc := int(ab["dc"]) if ab.has("dc") else user.spell_dc()   # monsters: the stat block's DC
@@ -424,6 +425,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		var m := attack_mods(user, ab, target)
 		var r := Rules.ruleset.attack_roll(user, ab, target, a["adv"], a["dis"],
 				attack_bonus(user, ab) + int(m["hit"]), Rules.ruleset.defense(target) + int(m["ac"]))
+		roll_info = r
 		var roll := int(r["roll"])
 		var total := int(r["total"])
 		crit = bool(r["crit"])
@@ -432,6 +434,8 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		if not m["notes"].is_empty():
 			tag += " [" + ", ".join(m["notes"]) + "]"
 		text = "%d (%s)%s" % [total, "nat %d" % roll if crit else str(roll), tag]
+		if r.has("note"):   # ruleset detail (BRP: success level, parry/dodge)
+			text += " " + str(r["note"])
 	if not hit and not half:
 		Audio.sfx("miss")
 		main.hud.post("%s %s -> %s: %s MISS" % [user.display_name, ab_name, target.display_name, text])
@@ -474,6 +478,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 	var extra = target.status_value("extra_damage_taken")
 	if extra != null and dmg > 0:
 		dmg += Dice.roll(str(extra))
+	dmg = Rules.ruleset.final_damage(user, ab, target, dmg, dmg_expr, roll_info)   # BRP: damage bonus, armour
 	if half:
 		dmg = dmg / 2
 	var taken := 0

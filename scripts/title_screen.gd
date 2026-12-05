@@ -86,7 +86,8 @@ func _new_game(adv: String) -> void:
 	GameState.next_adventure = adv
 	var advs := GameState.load_json("res://data/adventures.json")
 	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
-	get_tree().change_scene_to_file(Rules.ruleset.ui_path("creator"))
+	var creator := Rules.ruleset.ui_path("creator")
+	get_tree().change_scene_to_file(creator if creator != "" else GAME)   # no creator: the ruleset's start party
 
 
 func _start(slot: String) -> void:

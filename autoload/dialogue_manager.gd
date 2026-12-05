@@ -133,10 +133,10 @@ func _show(node_id: String) -> void:
 			if c.has("vs"):
 				label = "[%s vs %s] %s" % [Rules.pretty(str(c.get("skill", "str"))), _vs_name(c), label]
 			else:
-				label = "[%s DC %d%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), int(c.get("dc", 10)),
+				label = "[%s %s%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), Rules.ruleset.dc_text(int(c.get("dc", 10))),
 					", advantage" if c.has("advantage_if") and GameState.check(str(c["advantage_if"])) else "", label]
 			if roller:
-				label += "   (%s %+d)" % [roller.display_name, roller.check_bonus(str(c.get("skill", "str")))]
+				label += "   (%s %s)" % [roller.display_name, Rules.ruleset.bonus_text(roller.check_bonus(str(c.get("skill", "str"))))]
 		_add_button(label, _on_choice.bind(choice))
 		shown += 1
 	if shown == 0:
@@ -199,20 +199,20 @@ func _roll_check(choice: Dictionary) -> void:
 	_text.visible_ratio = 1.0
 	for i in 12:   # spinning die
 		Audio.sfx("dice")
-		_text.text = "DC %d\n\n[ %d ]" % [dc, randi_range(1, 20)]
+		_text.text = "%s\n\n[ %d ]" % [Rules.ruleset.dc_text(dc), randi_range(1, Rules.ruleset.die_faces())]
 		await get_tree().create_timer(0.05).timeout
 	var ok: bool = r["success"]
 	_text.visible_ratio = 1.0
-	_text.text = "DC %d%s\n\n[ %d ] %+d = %d   %s" % [dc, "  (advantage)" if adv else "", r["roll"], r["bonus"], r["total"], "SUCCESS" if ok else "FAILURE"]
+	_text.text = "%s%s\n\n%s   %s" % [Rules.ruleset.dc_text(dc), "  (advantage)" if adv else "", Rules.ruleset.roll_text(r), "SUCCESS" if ok else "FAILURE"]
 	if str(c.get("who", "")) == "all":   # group check: everyone rolls, all must pass (sneaking past as a party)
 		var lines: Array = []
 		ok = true
 		for m in GameState.party_ref.filter(func(pu): return pu.alive):
 			var mr: Dictionary = Rules.check(m, skill, dc, adv)
 			ok = ok and mr["success"]
-			lines.append("%s [%d]%+d = %d %s" % [m.display_name, mr["roll"], mr["bonus"], mr["total"], "ok" if mr["success"] else "X"])
+			lines.append("%s %s %s" % [m.display_name, Rules.ruleset.roll_text_short(mr), "ok" if mr["success"] else "X"])
 		_speaker.text = "Everyone - %s check" % Rules.pretty(skill)
-		_text.text = "DC %d   %s\n%s" % [dc, "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
+		_text.text = "%s   %s\n%s" % [Rules.ruleset.dc_text(dc), "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
 	_text.add_theme_color_override("font_color", Color("#7aff8a") if ok else Color("#ff7a7a"))
 	if ok and choice.has("xp"):
 		GameState.add_xp(int(choice["xp"]))

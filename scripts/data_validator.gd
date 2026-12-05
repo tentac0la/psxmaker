@@ -47,6 +47,8 @@ static func validate() -> Array:
 			p.append("data/rulesets/%s/ruleset.json: script '%s' doesn't exist" % [reg_id, Ruleset.path_for(reg_id)])
 	# the ruleset's own tables (classes, feats, backgrounds... for 5e)
 	Rules.ruleset.validate(p)
+	if not Rules.ruleset is RulesetBrp:
+		RulesetBrp.validate_content(p)   # ruleset content packs are always loaded, so always checked
 	for aid in GameState.abilities_db:
 		var abd = GameState.abilities_db[aid]
 		if abd is Dictionary:

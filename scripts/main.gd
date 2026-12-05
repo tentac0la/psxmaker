@@ -254,8 +254,17 @@ func _build_viewport() -> void:
 	world.add_child(path_preview)
 
 
+var _party_ruleset := ""   # the ruleset the party units were built under
+
+
 func _create_party() -> void:
-	if GameState.player_def.is_empty() and GameState.pending_load == "":
+	_party_ruleset = Rules.ruleset.id
+	var rs_party: Array = Rules.ruleset.start_party()   # rulesets without a creator (BRP): a fixed party
+	if not rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "" \
+			and not GameState.active.all(func(c): return c in rs_party):
+		GameState.active = rs_party.duplicate()
+		GameState.roster = rs_party.duplicate()
+	if rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "":
 		var pc_at := OS.get_cmdline_user_args().find("--player-class")   # test any class: -- --smoke --player-class monk
 		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else "fighter"
 		GameState.set_player(GameState.default_player(pc))   # test runs / F6 on a room skip the creator
@@ -1303,7 +1312,7 @@ func load_saved_game(slot := "quick") -> void:
 	if not GameState.load_game(slot):
 		hud.post("No save found.")
 		return
-	if party.map(func(u): return u.unit_id) != GameState.party_ids():
+	if party.map(func(u): return u.unit_id) != GameState.party_ids() or _party_ruleset != Rules.ruleset.id:
 		_create_party()   # a save made with a different protagonist
 	combat.abort()
 	selected_ability = ""
