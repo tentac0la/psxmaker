@@ -12,7 +12,7 @@ const EVENTS := [["Nothing", ""], ["Start a fight", "start_combat"], ["Open a sh
 	["Make camp", "camp"], ["Play a cutscene", "cutscene"], ["Start a clash", "clash"],
 	["Go to another room", "travel"], ["Chapter title card", "chapter"],
 	["Companion joins (recruit)", "recruit"], ["Choose the party", "party_select"],
-	["Allies join you", "allies"], ["Allies leave", "dismiss_allies"], ["Heal the party", "heal_party"],
+	["Allies join you", "allies"], ["Allies leave", "dismiss_allies"], ["A group walks off (leave)", "leave"], ["Heal the party", "heal_party"],
 	["End the adventure", "end_adventure"]]
 
 var plugin: EditorPlugin
@@ -713,6 +713,11 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 		_changed()
 		_show_line())
 	match str(ev.get("type", "")):
+		"leave":
+			var lr := HBoxContainer.new()
+			parent.add_child(lr)
+			_label(lr, "Group")
+			_suggest_field(lr, str(ev.get("group", "")), _room_groups(), "the 'group' on the Units that walk off", func(t): _put(ev, "group", t))
 		"start_combat":
 			var r := HBoxContainer.new()
 			parent.add_child(r)

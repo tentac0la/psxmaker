@@ -694,6 +694,30 @@ func drop_item(id: String) -> void:
 
 
 ## BG3's Help: get a downed ally back up at 1 HP.
+## A group (or one unit uid) leaves: they head for the nearest exit, then vanish and stay gone (room "dead" list,
+## the same record that keeps the slain from respawning). Used when a dialogue says they go (Compel, sneak past).
+func leave_room(group: String) -> void:
+	var goers: Array = room.get_units().filter(func(u): return u.alive and (u.group_tag == group or u.uid == group))
+	for u in goers:
+		GameState.mark_dead(room.room_id, u.uid)
+		u.faction = "neutral"
+		u.dialogue_id = ""
+		var best: Vector3 = u.global_position + (u.global_position - leader().global_position).normalized() * 6.0
+		var best_d := INF
+		for ex in room.exits:
+			var d := MoveRules.flat_dist(u.global_position, ex["pos"])
+			if d < best_d:
+				best_d = d
+				best = ex["pos"]
+		u.follow_path(nav_path(u.global_position, best))
+	if goers.is_empty():
+		return
+	await get_tree().create_timer(2.0).timeout
+	for u in goers:
+		if is_instance_valid(u):
+			u.queue_free()
+
+
 func help_up(helper: Unit, downed: Unit) -> void:
 	downed.revive(1)
 	helper.act("", downed.global_position)
@@ -879,6 +903,8 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 				active_camp.want_party = true
 			else:
 				await party_menu.open_menu(self)
+		"leave":   # {"type": "leave", "group": "raiders"}: they walk off and are gone from this room for good
+			leave_room(str(ev.get("group", "")))
 		"start_combat":
 			if ev.has("flag"):
 				GameState.set_flag(ev["flag"])
