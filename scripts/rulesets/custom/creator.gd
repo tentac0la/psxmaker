@@ -19,6 +19,11 @@ func _ready() -> void:
 	_build()
 	_refresh_look()
 	_refresh_summary()
+	if "--creator-shot" in OS.get_cmdline_user_args():   # screenshot: -- --creator-preview --system <id> --creator-shot
+		await get_tree().create_timer(1.0).timeout
+		get_viewport().get_texture().get_image().save_png("user://creator_shot.png")
+		print("[shot] creator saved")
+		get_tree().quit()
 
 
 func build_def() -> Dictionary:
