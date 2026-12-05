@@ -452,3 +452,10 @@ fighter, paladin, ranger and rogue master the weapons they carry (weapon + range
 `weapon_mastery` count per level in classes.json) and get each weapon's SRD property: Cleave, Graze, Nick
 (stand-in: one extra no-modifier swing per turn, since there are no off-hand attacks), Push, Sap, Slow,
 Topple, Vex. New rule hooks it uses: `attack_advantage` and `attack_resolved` (see autoload/rules.gd).
+
+## Story > Adventures
+Edit `data/adventures.json` without typing JSON: name, start room and spawn, party level, who travels and who
+waits at camp, starting gold/items/flags, the adventure's rooms (F6 on one of them plays it with this party
+and level), description and credit. "▶ Play it" runs the adventure. End an adventure from dialogue with the
+"End the adventure" event: ending card, autosave (its flags, e.g. `island_boon`, stay in the save), credits,
+title screen.
