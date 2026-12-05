@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (see docs/ruleset_layer.md). Data here: datasworn.json (generated, CC-BY-4.0 entries only), rules.json (rank/momentum tables, creator, asset effects), units/abilities/items/statuses.json (overlays while Ironsworn is active).",
+	"name": "Ironsworn",
+	"script": "res://scripts/rulesets/ironsworn/ruleset.gd"
+}

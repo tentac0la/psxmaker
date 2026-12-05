@@ -1,0 +1,37 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Ask the Oracle.",
+	"ruleset": "ironsworn",
+	"start": "read",
+	"nodes": {
+		"read": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A carved stone.",
+			"choices": [
+				{
+					"text": "Ask the Oracle (Action + Theme).",
+					"next": "ask"
+				},
+				{
+					"text": "Leave",
+					"next": ""
+				}
+			]
+		},
+		"ask": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The stone answers.",
+			"event": {
+				"type": "ruleset",
+				"tables": [
+					"action_and_theme_action",
+					"action_and_theme_theme",
+					"place_location"
+				],
+				"flag": "oracle_last",
+				"do": "oracle"
+			}
+		}
+	}
+}

@@ -1,0 +1,82 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Face Danger (+shadow) or fight.",
+	"ruleset": "ironsworn",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Wolves watch the ford.",
+			"if": "!wolves_passed",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Face Danger: slip past quietly.",
+					"check": {
+						"skill": "face_danger",
+						"who": "best"
+					},
+					"success": "past",
+					"partial": "past_cost",
+					"failure": "fight",
+					"set": {
+						"wolves_passed": true
+					}
+				},
+				{
+					"text": "Attack the wolves.",
+					"next": "fight"
+				}
+			]
+		},
+		"past": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: you pass unseen.",
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			}
+		},
+		"past_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weak hit: you pass, shaken (-1 spirit).",
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			},
+			"next": "shaken"
+		},
+		"shaken": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] ",
+			"event": {
+				"type": "ruleset",
+				"meter": "spirit",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The wolves attack!",
+			"set": {
+				"wolves_passed": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "wolves"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The ford is quiet."
+		}
+	}
+}

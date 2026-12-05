@@ -1,0 +1,88 @@
+{
+	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Compel (+heart) or fight.",
+	"ruleset": "ironsworn",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "Raider chief",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The raider chief holds the barrow.",
+			"if": "!raiders_settled",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Compel: convince them to leave.",
+					"check": {
+						"skill": "compel",
+						"who": "best"
+					},
+					"success": "leave",
+					"partial": "leave_cost",
+					"failure": "fight",
+					"set": {
+						"raiders_settled": true
+					}
+				},
+				{
+					"text": "Enter the Fray.",
+					"next": "fight"
+				}
+			]
+		},
+		"leave": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Strong hit: they leave.",
+			"set": {
+				"raiders_left": true
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			}
+		},
+		"leave_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weak hit: they leave, for a price (-1 supply).",
+			"set": {
+				"raiders_left": true
+			},
+			"event": {
+				"type": "ruleset",
+				"vow": "vow_relic",
+				"do": "mark_progress"
+			},
+			"next": "cost"
+		},
+		"cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] ",
+			"event": {
+				"type": "ruleset",
+				"meter": "supply",
+				"amount": -1,
+				"do": "meter"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Weapons are drawn.",
+			"set": {
+				"raiders_settled": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "raiders"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The raiders are gone."
+		}
+	}
+}
