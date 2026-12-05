@@ -1,0 +1,11 @@
+{
+	"_doc": "Ashlands pack abilities.",
+	"pbta_ashlands_gnaw": {
+		"name": "Gnaw the packs",
+		"gm_move": "spend",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d6"
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"_doc": "Hunters: the crypt's end. Destroying the exposed vampire ends the adventure.",
+	"ruleset": "pbta",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The crypt.",
+			"choices": [
+				{
+					"text": "It's over.",
+					"if": "killed_pbta_hunters_vampire_exposed > 0",
+					"next": "end"
+				},
+				{
+					"text": "It can't be harmed. Go back.",
+					"if": "killed_pbta_hunters_vampire_exposed == 0",
+					"next": ""
+				}
+			]
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Dawn.",
+			"set": {
+				"hunt_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER] The End",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}

@@ -103,3 +103,73 @@ godot --headless --editor --path . -- --psx-dialogue-selftest   # then git check
 | Story > Adventures (`addons/psx_dialogue/adventure_editor.gd`) | none | No `ruleset` field yet; "Party level" spin is 1..10 (5e level cap); companions = units with `"class"` (5e classes). |
 | PartyMenu (`scripts/pause_menu.gd`) | `ui_path("level_up"/"spellbook")` | HP shown as `hp/max_hp`; equipment slots from `Unit.EQUIP_SLOTS` (weapon/ranged/shield/armor/accessory); level-up button keyed on `can_level_up()` (XP levels); spells button on `spell_list()`. Dialogs are built once in `_ready`, so the ruleset must be set before the main scene loads (it is). |
 | Spellbook (`scripts/ui/spellbook_dialog.gd`, `ui_path("spellbook")`) | ruleset-owned | Wholly 5e: spell_lists.json, cantrips + prepared counts from classes.json "spellcasting". Return "" from `ui_path` to hide. |
+
+## Consolidated interface (after BRP + PbtA)
+One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. All in `scripts/rulesets/ruleset.gd`.
+
+| Method | Purpose | Base / 5e default |
+|---|---|---|
+| `attach(rules)` | Hook `Rules` events when the ruleset becomes active (`Rules.use_ruleset`; hooks rebuilt on switch) | no-op |
+| `data_dir()`, `rule_table(name)` | The ruleset's folder `data/rulesets/<id>/` and its rule tables | — |
+| `GameData.content(table)` / `GameData.pack_files(table)` | **The** content-pack loader: `data/rulesets/<id>/{units,abilities,items,statuses}.json` and `.../packs/<pack>/*.json` merged into the shared tables (GameState at boot, editors read-only). Ids must start with `<id>_` | shared ids win |
+| `class_table()` | Classes / playbooks / professions (`Unit.class_def`, party menu, validator) | 5e: classes.json |
+| `creator_classes()` | Classes the creator offers | `class_table()` |
+| `default_class()` | Test runs / F6 without a creator | first class (5e: fighter) |
+| `start_party()` | Fixed party instead of a creator (BRP) | `[]` |
+| `stat_mod(score)` | Score -> modifier (`Unit.mod`) | 5e table |
+| `recalc(u, mods)` | Finish `Unit.recalc_stats`: health, defense, own stats | no-op |
+| `on_long_rest(u)` | After `Unit.long_rest` | no-op |
+| `u.rs` (Unit field) | **The** per-unit ruleset state dict, saved as-is | `{}` |
+| `check(u, what, dc, adv, dis)` | A check. Result may add `"tier"` and `"branch"` | d20 + bonus >= dc |
+| `has_partial_results()` | `check()` can return `"branch": "partial"`; dialogue goes to the choice's `"partial"` node (else success). Editor shows a Partial target | false |
+| `stat_save(u, stat, dc)` | Trap rolls | d20 + mod |
+| `die_faces`, `dc_text`, `dc_hint`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` | Dialogue / editor check display | d20, "DC n", "SUCCESS"/"FAILURE" |
+| `defense_against(attacker, target)` | The number an attack must beat (combat + AI hit chance) | `defense(target)` |
+| `attack_roll(...)` | Result may add `"note"` (log text) and any keys `final_damage` / hooks read | d20 vs defense |
+| `damage_mod(u, stat)` | What `MOD` in damage means | ability mod |
+| `damage_expr(user, ab, expr)` | Rewrite damage dice (PbtA `CLASS` = playbook die) | unchanged |
+| `final_damage(user, ab, target, dmg, expr, roll)` | **The** damage hook: bonuses, partial-hit scaling, armor soak | unchanged |
+| `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
+| `item_use(spec, target)`, `dialogue_event(ev, party)` | `{"type": "ruleset", ...}` items / dialogue events | none |
+| `creator_scores`, `creator_tabs`, `creator_picks_title`, `creator_picks`, `creator_finish`, `starting_hp`, `class_summary` | **The** creator hook set for the shared `character_creator.gd` (point buy or array; tabs Identity/Origin/Abilities/Skills/Picks/Look). A ruleset may instead return its own scene from `ui_path("creator")` (BRP) | 5e point buy |
+| Dialogue `"ruleset"` (per file) | Checks validated / edited against that ruleset; without it, any adventure's ruleset is accepted | — |
+
+### Old names on the paused branches -> consolidated names
+| Branch | Old name | Use instead |
+|---|---|---|
+| fitd | `register(rules)` | `attach(rules)` |
+| fitd | `content_dir()`, `table(name)` | `data_dir()`, `rule_table(name)` |
+| fitd, ironsworn | `resolve_hit(combat, user, ab, name, target) -> bool` | `attack_roll` (+ `note`), `final_damage`, `attack_resolved` hook |
+| fitd, majestic, lancer | `on_long_rest` / `on_rest` / `rest` | `on_long_rest(u)` |
+| fitd, ironsworn | `dialogue_events()` | `{"type": "ruleset", ...}` + `dialogue_event(ev, party)` |
+| fitd, ironsworn | `check_choice_label`, `check_tag`, `check_spin_text`, `check_result_text`, `check_member_text` | `dc_text`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` |
+| fitd | `check_branch(r)` | `check()` result `"branch"` + `has_partial_results()` |
+| fitd | `group_success`, `after_check` | not consolidated yet (keep as additive methods) |
+| fitd, ironsworn, majestic, lancer | `creator_build`, `creator_def`, `creator_summary`, `creator_begin`, `creator_spec`, `creator_defaults`, `creator_valid`, `creator_tabs(creator, tabs)` | `creator_*` set above, or an own scene via `ui_path("creator")` |
+| ironsworn | `validate_files`, `overlays` | `validate(p)`, `GameData.content` packs |
+| ironsworn | `activate(rules)` | `attach(rules)` |
+| ironsworn, majestic | `default_player_class()` | `default_class()` |
+| lancer | `register_hooks(rules)` | `attach(rules)` |
+| lancer | `recalc(u)` | `recalc(u, mods)` |
+| lancer, majestic | `damage_taken`, `absorb_harm` | `final_damage(...)` |
+| lancer | `defense_against(u, ability)` | `defense_against(attacker, target)` |
+| lancer | `crit_damage(expr, roll)` | `crit_extra(expr)` |
+| lancer | `content()`, `validate_content(p)` | `GameData.content(table)`, `validate(p)` |
+| lancer | `on_zero_hp`, `order_turns`, `can_use_ability`, `can_level_up`, `hud_line`, `unit_label` | not consolidated yet (additive) |
+| majestic | `opposed_roll_unit`, `can_advance`, `check_picker_path` | `opposed_roll`; `level_cap`/`xp_for_level`; dialogue editor reads `check_ids()` |
+
+## PbtA (data/rulesets/pbta)
+A general Powered-by-the-Apocalypse engine on the Dungeon World SRD (CC-BY 3.0, `data/rulesets/pbta/LICENSE.md`).
+Genres are **packs**: `data/rulesets/pbta/packs/<pack>/pack.json` (stat names, score array, defy stat, moves, playbooks,
+GM moves, threats, trackers) plus that pack's units/abilities. An adventure names its pack (`"ruleset": "pbta", "pack": "neon"`);
+the creator offers that pack's playbooks. A new genre is a folder, no code.
+- Moves as actions: Strike (hack and slash) 10+ damage, 7-9 damage + counter-blow, 6- miss + counter-blow (and mark XP);
+  Shoot 7-9 = -1d6; spell-like 7-9 = -1 ongoing. Party acts first (spotlight), then the GM.
+- GM moves as enemy turns: a threat's ability carries `gm_move`; the target acts under pressure (pack `defy_stat`):
+  10+ avoids, 7-9 half, 6- full. A GM move may move a tracker (clock / resource).
+- Dialogue: moves are check ids; 7-9 goes to `"partial"`. Trackers: event `{"type": "ruleset", "track": "heat", "add": 1}`
+  (flags `track_<id>`, `track_<id>_full`). Relationship moves use the approval system (`"approve"`).
+- Packs: hunters (full 4-room adventure `pbta_hunters`), capes, neon, ashlands, hearth (one-room demos `pbta_<pack>`).
+- Tests: `-- --adventure pbta_hunters --hunt-test` ("[hunt] RESULT"); `-- --adventure pbta_hearth --pbta-pack-smoke` ("[pbta-pack] DONE 5/5").
+- Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
+- Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.

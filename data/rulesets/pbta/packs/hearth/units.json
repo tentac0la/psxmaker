@@ -1,0 +1,217 @@
+{
+	"_doc": "Pack hearth: one sample character per playbook, and the threats.",
+	"pbta_hearth_gardener": {
+		"name": "[PLACEHOLDER] Gardener",
+		"class": "pbta_hearth_gardener",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hearth",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"stats": {
+			"dex": 16,
+			"wis": 15,
+			"con": 13,
+			"str": 12,
+			"int": 9,
+			"cha": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hearth_tinker": {
+		"name": "[PLACEHOLDER] Tinker",
+		"class": "pbta_hearth_tinker",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hearth",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"stats": {
+			"int": 16,
+			"wis": 15,
+			"dex": 13,
+			"con": 12,
+			"cha": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hearth_neighbor": {
+		"name": "[PLACEHOLDER] Neighbor",
+		"class": "pbta_hearth_neighbor",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hearth",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a8a8a",
+		"stats": {
+			"cha": 16,
+			"dex": 15,
+			"con": 13,
+			"int": 12,
+			"wis": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#b04a70",
+				"hair": "#6a3aa8",
+				"cloth1": "#c95ab0",
+				"cloth2": "#e8c040",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "tiefling",
+			"head": "human",
+			"ears": "elven",
+			"horns": "upward",
+			"tail": "cat",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hearth_wanderer": {
+		"name": "[PLACEHOLDER] Wanderer",
+		"class": "pbta_hearth_wanderer",
+		"ruleset": "pbta",
+		"kind": "character",
+		"pack": "hearth",
+		"level": 1,
+		"speed": 9,
+		"color": "#6a4ac9",
+		"stats": {
+			"dex": 16,
+			"cha": 15,
+			"int": 13,
+			"con": 12,
+			"wis": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pbta_club"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e05a4a",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#4a6ab0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dragonborn",
+			"head": "lizard",
+			"ears": "none",
+			"horns": "short",
+			"tail": "none",
+			"scale": 1.05
+		},
+		"picks": {
+			"drive": "d1",
+			"gear": "g1"
+		}
+	},
+	"pbta_hearth_goose": {
+		"name": "Cross goose",
+		"hp": 3,
+		"armor": 0,
+		"speed": 10,
+		"abilities": [
+			"pbta_hearth_honk"
+		],
+		"sprite": "lpc_bat",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	},
+	"pbta_hearth_fox": {
+		"name": "Sly fox",
+		"hp": 6,
+		"armor": 0,
+		"speed": 11,
+		"abilities": [
+			"pbta_harm_d4"
+		],
+		"sprite": "lpc_wolf",
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "Stat line from the Dungeon World SRD monster-creation rules (horde 3 HP / group 6 / solitary 12; d6/d8/d10 damage), CC-BY 3.0."
+	}
+}

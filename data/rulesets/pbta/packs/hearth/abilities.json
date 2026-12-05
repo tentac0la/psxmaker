@@ -1,0 +1,13 @@
+{
+	"_doc": "Hearth pack abilities.",
+	"pbta_hearth_honk": {
+		"name": "Honk",
+		"gm_move": "fluster",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d4",
+		"apply_status": "pbta_hobbled",
+		"status_rounds": 1
+	}
+}

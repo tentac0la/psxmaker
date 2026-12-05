@@ -72,7 +72,7 @@ static func known_ids() -> Array:
 	for k in _table():
 		if not str(k).begins_with("_"):
 			seen[k] = true
-	var units := GameData.table("units")
+	var units := GameData.content("units")
 	var sprites := GameData.table("sprites")
 	for u in units:
 		if sprites.has(str(units[u].get("sprite", u))) if units[u] is Dictionary else false:
@@ -96,13 +96,13 @@ static func _table() -> Dictionary:
 ## A close-up of the character's face from its sprite sheet, scaled up pixel-sharp. null if none.
 static func _sprite_face(id: String, info: Dictionary, full := false) -> Texture2D:
 	var img: Image = null
-	var unit_look: Dictionary = GameData.table("units").get(id, {}).get("appearance", {}) if GameData.table("units").get(id, {}) is Dictionary else {}
+	var unit_look: Dictionary = GameData.content("units").get(id, {}).get("appearance", {}) if GameData.content("units").get(id, {}) is Dictionary else {}
 	if id == "player":
 		img = _player_face(full)
 	elif not unit_look.is_empty():   # layered companions (units.json "appearance")
 		img = _look_face(unit_look, full)
 	else:
-		var units := GameData.table("units")
+		var units := GameData.content("units")
 		var sprite_id := str(info.get("sprite", units.get(id, {}).get("sprite", id) if units.get(id, {}) is Dictionary else id))
 		var def: Dictionary = GameData.table("sprites").get(sprite_id, {})
 		if def.has("texture") and ResourceLoader.exists(str(def["texture"])):

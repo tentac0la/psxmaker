@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A general Powered-by-the-Apocalypse engine; every genre is a pack in packs/<pack>/. Mechanics adapted from the Dungeon World SRD (CC-BY 3.0): see LICENSE.md.",
+	"name": "PbtA (Dungeon World SRD engine)",
+	"script": "res://scripts/rulesets/pbta/ruleset.gd"
+}

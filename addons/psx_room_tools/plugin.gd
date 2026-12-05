@@ -261,7 +261,7 @@ func _validate() -> void:
 	if root == null:
 		return
 	var problems: Array = []
-	var units := GameData.table("units")
+	var units := GameData.content("units")
 	var kinds := GameData.table("interactables")
 	var surfaces: Dictionary = GameData.table("surfaces").get("types", {})
 	var spawn_names: Array = []

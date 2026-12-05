@@ -1,0 +1,84 @@
+{
+	"_doc": "Demo for the hearth pack: two checks (with a partial branch), then the ending.",
+	"ruleset": "pbta",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Someone needs help.",
+			"choices": [
+				{
+					"text": "First move.",
+					"check": {
+						"skill": "share_moment",
+						"dc": 7
+					},
+					"success": "a_ok",
+					"partial": "a_part",
+					"failure": "a_miss"
+				}
+			]
+		},
+		"a_ok": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It works.",
+			"add": {
+				"demo_score": 2
+			},
+			"next": "second",
+			"approve": {
+				"pbta_hearth_neighbor": 2
+			}
+		},
+		"a_part": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partly.",
+			"add": {
+				"demo_score": 1
+			},
+			"next": "second",
+			"approve": {
+				"pbta_hearth_neighbor": 1
+			}
+		},
+		"a_miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It doesn't.",
+			"next": "second"
+		},
+		"second": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] One more thing.",
+			"choices": [
+				{
+					"text": "Second move.",
+					"check": {
+						"skill": "make_something",
+						"dc": 7
+					},
+					"success": "end",
+					"partial": "end",
+					"failure": "end"
+				}
+			]
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The end.",
+			"set": {
+				"demo_hearth_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER] The End",
+				"text": "[PLACEHOLDER]"
+			}
+		}
+	}
+}

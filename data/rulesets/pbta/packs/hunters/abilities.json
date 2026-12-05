@@ -1,0 +1,12 @@
+{
+	"_doc": "Hunters pack abilities.",
+	"pbta_hunters_feed": {
+		"name": "Supernatural force",
+		"gm_move": "feed",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d8+5",
+		"piercing": 1
+	}
+}

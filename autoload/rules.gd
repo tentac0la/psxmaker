@@ -52,6 +52,7 @@ func use_ruleset(adventure_ruleset: String) -> void:
 		m.queue_free()
 	modules.clear()
 	_hooks.clear()
+	ruleset.attach(self)   # the ruleset's own hooks (PbtA: counterattacks, marking XP)
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)

@@ -1,0 +1,57 @@
+{
+	"_doc": "Hunters: the old tomb (Spout Lore). A clue: 10+ the clue, 7-9 the clue at a cost (the GM's move: harm), 6- nothing.",
+	"ruleset": "pbta",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The tomb.",
+			"choices": [
+				{
+					"text": "Study it.",
+					"check": {
+						"skill": "spout_lore",
+						"dc": 7
+					},
+					"success": "strong",
+					"partial": "weak",
+					"failure": "miss",
+					"if": "!clue_tomb"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"strong": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A clue.",
+			"set": {
+				"clue_tomb": true
+			},
+			"add": {
+				"clues": 1
+			}
+		},
+		"weak": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A clue, but it costs you.",
+			"set": {
+				"clue_tomb": true,
+				"hunt_cost": true
+			},
+			"add": {
+				"clues": 1
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Nothing, and the night gets colder."
+		}
+	}
+}
