@@ -1,0 +1,26 @@
+{
+	"_doc": "fitd conditions.",
+	"fitd_entranced": {
+		"name": "Entranced",
+		"skip_turn": true,
+		"break_on_damage": true,
+		"desc": "Loses its turns until hurt."
+	},
+	"fitd_terrified": {
+		"name": "Terrified",
+		"skip_turn": true,
+		"desc": "Cowers."
+	},
+	"fitd_mist": {
+		"name": "Mist Form",
+		"mods": {
+			"speed": 4
+		},
+		"desc": "+4 m movement."
+	},
+	"fitd_vitae": {
+		"name": "Vitae",
+		"fitd_clear_stress": 2,
+		"desc": "Clears 2 stress next round."
+	}
+}

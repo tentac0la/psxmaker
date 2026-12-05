@@ -1,0 +1,110 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] The pantry cat sprawls over a sack of flour, one eye very slightly open.",
+			"choices": [
+				{
+					"text": "Tiptoe past",
+					"check": {
+						"skill": "stealth",
+						"dc": 10,
+						"learn": "Velvet Toes"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Do a dragon impression",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Dragon Impression"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Roll the yarn ball",
+					"check": {
+						"skill": "performance",
+						"dc": 10,
+						"learn": "Yarn Choreography"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "Wake the cat and fight",
+					"next": "o3_ok"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat purrs on)",
+			"set": {
+				"heist_cat_calm": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: a tiny squeak)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat is terrified)",
+			"set": {
+				"heist_cat_calm": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat is delighted)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat is hypnotised)",
+			"set": {
+				"heist_cat_calm": true
+			}
+		},
+		"o2_no": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the yarn rolls away)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o3_ok": {
+			"speaker": "Cat",
+			"portrait": "#c09050",
+			"text": "[PLACEHOLDER] (beat: the cat stretches, claws out)",
+			"event": {
+				"type": "start_combat",
+				"group": "cat",
+				"flag": "cat_hostile"
+			}
+		}
+	}
+}

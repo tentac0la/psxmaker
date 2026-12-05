@@ -1,0 +1,103 @@
+{
+	"_doc": "fitd haven: the patron gives the job. Consort for better terms; the engagement roll sets the starting position of the score.",
+	"ruleset": "fitd",
+	"start": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The job: a relic in the vault under the sun-chapel. Dawn is coming.",
+			"choices": [
+				{
+					"text": "Haggle over the payment (Consort).",
+					"check": {
+						"skill": "consort",
+						"dc": 10
+					},
+					"success": "paid_well",
+					"partial": "paid_cost",
+					"failure": "paid_poor",
+					"if": "!fitd_paid"
+				},
+				{
+					"text": "Ask about the plan (engagement roll).",
+					"next": "plan",
+					"if": "!fitd_briefed"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"paid_well": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Generous terms.",
+			"set": {
+				"fitd_paid": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "crew",
+				"coin": 2
+			},
+			"next": "intro"
+		},
+		"paid_cost": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Fair coin, but the patron wants a favor later.",
+			"set": {
+				"fitd_paid": true,
+				"fitd_owes_patron": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "crew",
+				"coin": 1
+			},
+			"next": "intro"
+		},
+		"paid_poor": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Barely enough to buy the knives.",
+			"set": {
+				"fitd_paid": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "stress",
+				"amount": 1
+			},
+			"next": "intro"
+		},
+		"plan": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The plan: slip through the streets, find the key in the chapel, take the relic from the vault.",
+			"set": {
+				"fitd_briefed": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "engagement",
+				"bonus_if": "fitd_paid"
+			},
+			"next": "clock"
+		},
+		"clock": {
+			"speaker": "Patron",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The night is short.",
+			"event": {
+				"type": "ruleset",
+				"do": "clock",
+				"clock": "dawn",
+				"ticks": 1
+			},
+			"next": ""
+		}
+	}
+}

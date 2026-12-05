@@ -1,0 +1,96 @@
+{
+	"_doc": "Forged in the Dark core numbers for this hack (read by scripts/rulesets/fitd_core/fitd_core.gd). Mechanics from the Blades in the Dark SRD (CC-BY 3.0, see LICENSE.md).",
+	"attributes": {
+		"insight": [
+			"hunt",
+			"study",
+			"survey",
+			"tinker"
+		],
+		"prowess": [
+			"finesse",
+			"prowl",
+			"skirmish",
+			"wreck"
+		],
+		"resolve": [
+			"attune",
+			"command",
+			"consort",
+			"sway"
+		]
+	},
+	"max_creation_dots": 2,
+	"creation_dots": 7,
+	"max_dots": 4,
+	"stress_max": 9,
+	"trauma_max": 4,
+	"traumas": [
+		"cold",
+		"haunted",
+		"obsessed",
+		"paranoid",
+		"reckless",
+		"soft",
+		"unstable",
+		"vicious"
+	],
+	"harm_rows": {
+		"1": 2,
+		"2": 2,
+		"3": 1
+	},
+	"harm_names": {
+		"1": "lesser",
+		"2": "moderate",
+		"3": "severe",
+		"4": "fatal"
+	},
+	"effect_ticks": {
+		"zero": 0,
+		"limited": 1,
+		"standard": 2,
+		"great": 3,
+		"extreme": 4
+	},
+	"positions": [
+		"controlled",
+		"risky",
+		"desperate"
+	],
+	"_consequence": "harm level the threat inflicts on the actor: [position][result]",
+	"consequence": {
+		"controlled": {
+			"partial": 0,
+			"bad": 1
+		},
+		"risky": {
+			"partial": 1,
+			"bad": 2
+		},
+		"desperate": {
+			"partial": 2,
+			"bad": 3
+		}
+	},
+	"_dc_position": "dialogue 'dc' -> position: dc <= controlled_max controlled, <= risky_max risky, else desperate",
+	"dc_position": {
+		"controlled_max": 10,
+		"risky_max": 15
+	},
+	"dialogue_stress": {
+		"partial": 1,
+		"bad": 2
+	},
+	"push_stress": 2,
+	"assist_stress": 1,
+	"attribute_xp": 6,
+	"playbook_xp": 8,
+	"xp_triggers": {
+		"playbook": "You addressed a challenge with your playbook's approach.",
+		"beliefs": "You expressed your beliefs, drives, heritage or background.",
+		"vice": "You struggled with your vice or traumas."
+	},
+	"combat_clock": "alarm",
+	"resist_attribute": "prowess"
+}

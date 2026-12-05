@@ -1,0 +1,352 @@
+{
+	"_doc": "fitd sample characters (one per playbook) and threats. PCs: actions (dots), specials, vice; hp = free harm boxes (5). Threats: hp = their clock; threat.harm = harm level their GM moves inflict; scale (gangs) and armor reduce a PC's effect; weakness = PC ability tags that get +1 effect.",
+	"fitd_reaver": {
+		"name": "Varga",
+		"class": "fitd_reaver",
+		"ruleset": "fitd",
+		"kind": "character",
+		"actions": {
+			"skirmish": 2,
+			"wreck": 2,
+			"command": 1,
+			"prowl": 1,
+			"attune": 1
+		},
+		"specials": [
+			"red_frenzy"
+		],
+		"vice": "hunger",
+		"hp": 5,
+		"ac": 10,
+		"speed": 9,
+		"color": "#a03030",
+		"abilities": [
+			"fitd_claws",
+			"fitd_feed"
+		],
+		"equipment": {
+			"weapon": "fitd_blade",
+			"armor": "fitd_heavy_coat"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e0c8b0",
+				"hair": "#202020",
+				"cloth1": "#602020",
+				"cloth2": "#202020",
+				"armor": "#606070",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "human",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human"
+	},
+	"fitd_stalker": {
+		"name": "Nyx",
+		"class": "fitd_stalker",
+		"ruleset": "fitd",
+		"kind": "character",
+		"actions": {
+			"hunt": 2,
+			"prowl": 2,
+			"skirmish": 1,
+			"survey": 1,
+			"finesse": 1
+		},
+		"specials": [
+			"night_eyes"
+		],
+		"vice": "hunger",
+		"hp": 5,
+		"ac": 10,
+		"speed": 9,
+		"color": "#4040a0",
+		"abilities": [
+			"fitd_claws",
+			"fitd_feed"
+		],
+		"equipment": {
+			"weapon": "fitd_blade",
+			"ranged": "fitd_pistol"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#d8c0b0",
+				"hair": "#202020",
+				"cloth1": "#303040",
+				"cloth2": "#101010",
+				"armor": "#606070",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "human",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human"
+	},
+	"fitd_courtier": {
+		"name": "Lucien",
+		"class": "fitd_courtier",
+		"ruleset": "fitd",
+		"kind": "character",
+		"actions": {
+			"sway": 2,
+			"consort": 2,
+			"finesse": 1,
+			"skirmish": 1,
+			"study": 1
+		},
+		"specials": [
+			"thrall"
+		],
+		"vice": "pleasure",
+		"hp": 5,
+		"ac": 10,
+		"speed": 9,
+		"color": "#c0a0e0",
+		"abilities": [
+			"fitd_claws",
+			"fitd_feed",
+			"fitd_mesmerize"
+		],
+		"equipment": {
+			"weapon": "fitd_blade",
+			"accessory": "fitd_signet"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f0d8c8",
+				"hair": "#202020",
+				"cloth1": "#e0e0e0",
+				"cloth2": "#402040",
+				"armor": "#606070",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "human",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human"
+	},
+	"fitd_hemomancer": {
+		"name": "Sabine",
+		"class": "fitd_hemomancer",
+		"ruleset": "fitd",
+		"kind": "character",
+		"actions": {
+			"attune": 2,
+			"study": 2,
+			"skirmish": 1,
+			"survey": 1,
+			"command": 1
+		},
+		"specials": [
+			"blood_bolt"
+		],
+		"vice": "obligation",
+		"hp": 5,
+		"ac": 10,
+		"speed": 9,
+		"color": "#c02040",
+		"abilities": [
+			"fitd_claws",
+			"fitd_feed",
+			"fitd_blood_bolt"
+		],
+		"equipment": {
+			"weapon": "fitd_blade",
+			"accessory": "fitd_occult_charm"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8d0c0",
+				"hair": "#202020",
+				"cloth1": "#400010",
+				"cloth2": "#200008",
+				"armor": "#606070",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "human",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human"
+	},
+	"fitd_hound": {
+		"name": "Hunting Hound",
+		"sprite": "lpc_wolf_dark",
+		"hp": 3,
+		"ac": 10,
+		"speed": 11,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_bite"
+		],
+		"threat": {
+			"clock": 3,
+			"harm": 1,
+			"scale": 0,
+			"armor": 0,
+			"tier": 1,
+			"weakness": []
+		},
+		"desc": "[PLACEHOLDER]",
+		"stats": {}
+	},
+	"fitd_hunter": {
+		"name": "Witch-hunter Gang",
+		"sprite": "m_guard",
+		"hp": 5,
+		"ac": 10,
+		"speed": 8,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_strike"
+		],
+		"threat": {
+			"clock": 5,
+			"harm": 2,
+			"scale": 1,
+			"armor": 0,
+			"tier": 1,
+			"weakness": []
+		},
+		"desc": "[PLACEHOLDER] A gang: their scale reduces your effect.",
+		"stats": {}
+	},
+	"fitd_crossbow": {
+		"name": "Witch-hunter Marksman",
+		"sprite": "m_scout",
+		"hp": 4,
+		"ac": 10,
+		"speed": 8,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_bolt"
+		],
+		"threat": {
+			"clock": 4,
+			"harm": 2,
+			"scale": 0,
+			"armor": 0,
+			"tier": 1,
+			"weakness": []
+		},
+		"desc": "[PLACEHOLDER]",
+		"stats": {}
+	},
+	"fitd_sun_priest": {
+		"name": "Sun-Priest",
+		"sprite": "m_priest",
+		"hp": 5,
+		"ac": 10,
+		"speed": 8,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_sunfire"
+		],
+		"threat": {
+			"clock": 5,
+			"harm": 2,
+			"scale": 0,
+			"armor": 0,
+			"tier": 1,
+			"weakness": [
+				"blood"
+			]
+		},
+		"desc": "[PLACEHOLDER]",
+		"stats": {}
+	},
+	"fitd_ghoul": {
+		"name": "Ghoul Servant",
+		"sprite": "m_ghoul",
+		"hp": 3,
+		"ac": 10,
+		"speed": 8,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_bite"
+		],
+		"threat": {
+			"clock": 3,
+			"harm": 1,
+			"scale": 0,
+			"armor": 0,
+			"tier": 1,
+			"weakness": []
+		},
+		"desc": "[PLACEHOLDER]",
+		"stats": {}
+	},
+	"fitd_inquisitor": {
+		"name": "Inquisitor",
+		"sprite": "m_knight",
+		"hp": 8,
+		"ac": 10,
+		"speed": 8,
+		"color": "#c04040",
+		"abilities": [
+			"fitd_gm_smite"
+		],
+		"threat": {
+			"clock": 8,
+			"harm": 3,
+			"scale": 0,
+			"armor": 1,
+			"tier": 1,
+			"weakness": []
+		},
+		"desc": "[PLACEHOLDER] Armored: -1 effect.",
+		"stats": {}
+	},
+	"fitd_patron": {
+		"name": "[PLACEHOLDER] Patron",
+		"sprite": "m_spy",
+		"hp": 4,
+		"ac": 10,
+		"speed": 8,
+		"color": "#8a6aa0",
+		"npc": true,
+		"desc": "[PLACEHOLDER] Who hires the crew.",
+		"stats": {}
+	}
+}

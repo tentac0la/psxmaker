@@ -14,7 +14,7 @@ var _adv_ids: Array = []   # option index -> adventures.json id ("" = main story
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var title_shot := "--shot" in args and "title" in args   # -- --shot title: screenshot this screen
-	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--adventure" in args):
+	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--fitd-test" in args or "--adventure" in args):
 		get_tree().change_scene_to_file.call_deferred(GAME)
 		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)

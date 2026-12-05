@@ -1,0 +1,64 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Ring toss",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] Hoop the bottle, win a ribbon.",
+			"choices": [
+				{
+					"text": "Throw a ring",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Ring Fling"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Cheat with a hook",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Honest Cheating"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Ring toss",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: a ringer)"
+		},
+		"o0_no": {
+			"speaker": "Ring toss",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: the ring hits the booth owner)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Ring toss",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: a perfect score nobody questions)"
+		},
+		"o1_no": {
+			"speaker": "Ring toss",
+			"portrait": "#8a6a4a",
+			"text": "[PLACEHOLDER] (beat: the hook wins a prize for being a hook)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

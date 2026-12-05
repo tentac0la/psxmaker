@@ -1,0 +1,84 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] A gardener's cart, parked beside the cellar grate.",
+			"choices": [
+				{
+					"text": "Ask the gardener nicely",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Gardener Whispering"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Wait for the gardener",
+					"next": "o1_ok"
+				},
+				{
+					"text": "Hop onto the cart",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Cart Hopping"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] (beat: the gardener props the grate open)",
+			"event": {
+				"type": "open_door",
+				"uid": "shoes_heist_festival_Grate"
+			}
+		},
+		"o0_no": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] (beat: the gardener asks you to wait)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] (beat: eventually the grate is opened, with some noise)",
+			"add": {
+				"heist_alarm": 1
+			},
+			"event": {
+				"type": "open_door",
+				"uid": "shoes_heist_festival_Grate"
+			}
+		},
+		"o2_ok": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] (beat: a good seat)"
+		},
+		"o2_no": {
+			"speaker": "Garden cart",
+			"portrait": "#6a8a5a",
+			"text": "[PLACEHOLDER] (beat: the cart goes without you)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

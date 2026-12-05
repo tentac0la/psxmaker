@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). Forged in the Dark core (scripts/rulesets/fitd_core) with this hack's data in this folder.",
+	"name": "Forged in the Dark: Vampires (fitd)",
+	"script": "res://scripts/rulesets/fitd/ruleset.gd"
+}

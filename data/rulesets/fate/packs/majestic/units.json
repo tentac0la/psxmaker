@@ -1,0 +1,396 @@
+{
+	"_doc": "Majestic heroes (one sample per archetype) and the threat pool. 'msr' blocks: see scripts/rulesets/majestic/ruleset.gd. Merged into units at boot (GameState._merge_ruleset_content).",
+	"msr_bulwark": {
+		"name": "Bulwark",
+		"hp": 8,
+		"ac": 10,
+		"speed": 9,
+		"color": "#4a7ac9",
+		"abilities": [
+			"msr_haymaker",
+			"msr_shockwave"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#4a7ac9",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"species": "dwarf",
+		"class": "msr_bulwark",
+		"stats": {
+			"careful": 2,
+			"clever": 1,
+			"flashy": 2,
+			"forceful": 3,
+			"quick": 1,
+			"sneaky": 0
+		},
+		"fate": {
+			"archetype": "brick",
+			"approaches": {
+				"careful": 2,
+				"clever": 1,
+				"flashy": 2,
+				"forceful": 3,
+				"quick": 1,
+				"sneaky": 0
+			},
+			"aspects": [
+				"[PLACEHOLDER] High Concept",
+				"[PLACEHOLDER] Trouble",
+				"[PLACEHOLDER] Aspect",
+				"Super Strength",
+				"Invulnerability"
+			],
+			"stunts": [
+				"super_strength",
+				"invulnerability"
+			],
+			"refresh": 3
+		}
+	},
+	"msr_voltage": {
+		"name": "Voltage",
+		"hp": 6,
+		"ac": 10,
+		"speed": 9,
+		"color": "#e8c040",
+		"abilities": [
+			"msr_arc_bolt",
+			"msr_overload"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#e8c040",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "elf",
+		"class": "msr_voltage",
+		"stats": {
+			"careful": 1,
+			"clever": 1,
+			"flashy": 3,
+			"forceful": 2,
+			"quick": 2,
+			"sneaky": 0
+		},
+		"fate": {
+			"archetype": "blaster",
+			"approaches": {
+				"careful": 1,
+				"clever": 1,
+				"flashy": 3,
+				"forceful": 2,
+				"quick": 2,
+				"sneaky": 0
+			},
+			"aspects": [
+				"[PLACEHOLDER] High Concept",
+				"[PLACEHOLDER] Trouble",
+				"[PLACEHOLDER] Aspect",
+				"Energy Blast",
+				"Flight"
+			],
+			"stunts": [
+				"energy_blast",
+				"flight"
+			],
+			"refresh": 3
+		}
+	},
+	"msr_blur": {
+		"name": "Blur",
+		"hp": 6,
+		"ac": 10,
+		"speed": 9,
+		"color": "#c94a4a",
+		"abilities": [
+			"msr_hundred_fists",
+			"msr_slipstream"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a1a10",
+				"cloth1": "#c94a4a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "halfling",
+			"head": "human_small",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.72
+		},
+		"species": "halfling",
+		"class": "msr_blur",
+		"stats": {
+			"careful": 1,
+			"clever": 0,
+			"flashy": 2,
+			"forceful": 1,
+			"quick": 3,
+			"sneaky": 2
+		},
+		"fate": {
+			"archetype": "speedster",
+			"approaches": {
+				"careful": 1,
+				"clever": 0,
+				"flashy": 2,
+				"forceful": 1,
+				"quick": 3,
+				"sneaky": 2
+			},
+			"aspects": [
+				"[PLACEHOLDER] High Concept",
+				"[PLACEHOLDER] Trouble",
+				"[PLACEHOLDER] Aspect",
+				"Super Speed",
+				"Enhanced Reflexes"
+			],
+			"stunts": [
+				"super_speed",
+				"enhanced_reflexes"
+			],
+			"refresh": 3
+		}
+	},
+	"msr_oracle": {
+		"name": "Oracle",
+		"hp": 6,
+		"ac": 10,
+		"speed": 9,
+		"color": "#8a5ac9",
+		"abilities": [
+			"msr_mind_spike",
+			"msr_rally",
+			"msr_tk_shove"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#8a5ac9",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"species": "gnome",
+		"class": "msr_oracle",
+		"stats": {
+			"careful": 2,
+			"clever": 3,
+			"flashy": 1,
+			"forceful": 0,
+			"quick": 1,
+			"sneaky": 2
+		},
+		"fate": {
+			"archetype": "mentalist",
+			"approaches": {
+				"careful": 2,
+				"clever": 3,
+				"flashy": 1,
+				"forceful": 0,
+				"quick": 1,
+				"sneaky": 2
+			},
+			"aspects": [
+				"[PLACEHOLDER] High Concept",
+				"[PLACEHOLDER] Trouble",
+				"[PLACEHOLDER] Aspect",
+				"Telepathy",
+				"Telekinesis"
+			],
+			"stunts": [
+				"telepathy",
+				"telekinesis"
+			],
+			"refresh": 3
+		}
+	},
+	"msr_thug": {
+		"name": "Thug",
+		"hp": 3,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_thug",
+		"color": "#b33a3a",
+		"abilities": [
+			"msr_punch"
+		],
+		"sight": 7,
+		"xp": 30,
+		"level": 1,
+		"stats": {
+			"rating": 1
+		},
+		"fate": {
+			"rating": 1
+		}
+	},
+	"msr_gunner": {
+		"name": "Gunner",
+		"hp": 3,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_scout",
+		"color": "#b33a3a",
+		"abilities": [
+			"msr_pistol"
+		],
+		"sight": 7,
+		"xp": 30,
+		"level": 1,
+		"stats": {
+			"rating": 1
+		},
+		"fate": {
+			"rating": 1
+		}
+	},
+	"msr_drone": {
+		"name": "Drone",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_cultist",
+		"color": "#b33a3a",
+		"abilities": [
+			"msr_laser"
+		],
+		"sight": 7,
+		"xp": 40,
+		"level": 1,
+		"stats": {
+			"rating": 2
+		},
+		"fate": {
+			"rating": 2,
+			"fp": 1
+		}
+	},
+	"msr_lieutenant": {
+		"name": "Lieutenant",
+		"hp": 6,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_veteran",
+		"color": "#b33a3a",
+		"abilities": [
+			"msr_punch",
+			"msr_pistol"
+		],
+		"sight": 7,
+		"xp": 80,
+		"level": 1,
+		"stats": {
+			"rating": 2
+		},
+		"fate": {
+			"rating": 2,
+			"consequences": [
+				"mild"
+			],
+			"fp": 1
+		}
+	},
+	"msr_overlord": {
+		"name": "Overlord",
+		"hp": 8,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_knight",
+		"color": "#b33a3a",
+		"abilities": [
+			"msr_power_fist",
+			"msr_laser"
+		],
+		"sight": 7,
+		"xp": 200,
+		"level": 1,
+		"stats": {
+			"rating": 3
+		},
+		"fate": {
+			"rating": 3,
+			"consequences": [
+				"mild",
+				"moderate"
+			],
+			"fp": 2
+		}
+	},
+	"msr_contact": {
+		"name": "Contact",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"sprite": "m_guard",
+		"color": "#3a8a5a",
+		"abilities": [],
+		"level": 1,
+		"stats": {
+			"rating": 1
+		},
+		"fate": {
+			"rating": 1
+		}
+	}
+}

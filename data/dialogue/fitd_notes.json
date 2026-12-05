@@ -1,0 +1,88 @@
+{
+	"_doc": "fitd chapel: the sexton's notes name the vault key (Study). Ticks the Reliquary Lock clock.",
+	"ruleset": "fitd",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A sexton's desk, papers and a ring of keys.",
+			"choices": [
+				{
+					"text": "Study the notes.",
+					"check": {
+						"skill": "study",
+						"dc": 10
+					},
+					"success": "found",
+					"partial": "found_cost",
+					"critical": "found_big",
+					"failure": "nothing",
+					"if": "!fitd_key"
+				},
+				{
+					"text": "You have the key.",
+					"next": "",
+					"if": "fitd_key"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"found": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The vault key, and which stair it opens.",
+			"set": {
+				"fitd_key": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "clock",
+				"clock": "vault",
+				"ticks": 2
+			}
+		},
+		"found_big": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The key, and the guards' rota.",
+			"set": {
+				"fitd_key": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "clock",
+				"clock": "vault",
+				"ticks": 4
+			}
+		},
+		"found_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The key, but the ink was wet: someone is near.",
+			"set": {
+				"fitd_key": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "clock",
+				"clock": "vault",
+				"ticks": 1
+			}
+		},
+		"nothing": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Nothing useful, and a page tears loudly.",
+			"event": {
+				"type": "ruleset",
+				"do": "clock",
+				"clock": "alarm",
+				"ticks": 1
+			}
+		}
+	}
+}

@@ -1,0 +1,117 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] A vendor shouts about pies, tarts and things shaped like pies.",
+			"choices": [
+				{
+					"text": "Charm the vendor",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Pastry Diplomacy"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Pocket a crumb",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Crumb Pocketing"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Order in the tall disguise",
+					"if": "heist_costume",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Customer Cosplay"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "Ask about the prize",
+					"check": {
+						"skill": "insight",
+						"dc": 10,
+						"learn": "Gossip Mining"
+					},
+					"success": "o3_ok",
+					"failure": "o3_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: a free pie for the crew)",
+			"set": {
+				"heist_pie": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: the pie is only for paying customers)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: crumb acquired)",
+			"set": {
+				"heist_pie": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: caught with a whole tart)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: served like a real customer)"
+		},
+		"o2_no": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: asked where the coat ends)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o3_ok": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: the prize is in the pantry cellar)"
+		},
+		"o3_no": {
+			"speaker": "Pie vendor",
+			"portrait": "#d0a060",
+			"text": "[PLACEHOLDER] (beat: recipes, mostly)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

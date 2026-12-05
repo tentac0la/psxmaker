@@ -1,0 +1,67 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Bunting",
+			"portrait": "#c0a040",
+			"text": "[PLACEHOLDER] Bunting strung from a pole toward the cellar roof.",
+			"choices": [
+				{
+					"text": "Zip down the bunting",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 10,
+						"learn": "Bunting Zip-line"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Tie it tighter",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 10,
+						"learn": "Bunting Knots"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Bunting",
+			"portrait": "#c0a040",
+			"text": "[PLACEHOLDER] (beat: a quick shortcut)",
+			"set": {
+				"heist_zip": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Bunting",
+			"portrait": "#c0a040",
+			"text": "[PLACEHOLDER] (beat: a long drop)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Bunting",
+			"portrait": "#c0a040",
+			"text": "[PLACEHOLDER] (beat: pennants for everyone)"
+		},
+		"o1_no": {
+			"speaker": "Bunting",
+			"portrait": "#c0a040",
+			"text": "[PLACEHOLDER] (beat: a pennant tornado)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}

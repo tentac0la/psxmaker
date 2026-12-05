@@ -114,5 +114,169 @@
 		"name": "Glowing pool",
 		"type": "talk",
 		"height": 0.1
+	},
+	"heist_map": {
+		"name": "Plan table",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_map"
+	},
+	"heist_taste": {
+		"name": "Cheese samples",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_taste"
+	},
+	"heist_costumes": {
+		"name": "Costume rack",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_costumes"
+	},
+	"heist_rope": {
+		"name": "Training rope",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_rope"
+	},
+	"heist_oath": {
+		"name": "Oath jar",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_oath"
+	},
+	"heist_rings": {
+		"name": "Ring toss",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_rings"
+	},
+	"heist_puddle": {
+		"name": "Mud puddle",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_puddle"
+	},
+	"heist_pole": {
+		"name": "Ribbon pole",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_pole"
+	},
+	"heist_scarecrow": {
+		"name": "Scarecrow",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_scarecrow"
+	},
+	"heist_bunting": {
+		"name": "Bunting line",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_bunting"
+	},
+	"heist_board": {
+		"name": "Notice board",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_board"
+	},
+	"heist_pedestal": {
+		"name": "Prize pedestal",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_pedestal"
+	},
+	"heist_shelf": {
+		"name": "Spice shelf",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_shelf"
+	},
+	"heist_pulley": {
+		"name": "Pulley",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_pulley"
+	},
+	"heist_pickles": {
+		"name": "Pickle barrel",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_pickles"
+	},
+	"heist_gutter": {
+		"name": "Drainpipe",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_gutter"
+	},
+	"heist_line": {
+		"name": "Clothesline",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_line"
+	},
+	"heist_hay": {
+		"name": "Hay cart",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_hay"
+	},
+	"heist_gardener": {
+		"name": "Garden cart",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_gardener"
+	},
+	"heist_vent": {
+		"name": "Air vent",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_vent"
+	},
+	"heist_wheel": {
+		"name": "Grand cheese",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_wheel"
+	},
+	"heist_finish": {
+		"name": "Getaway hole",
+		"type": "talk",
+		"height": 0.9,
+		"dialogue": "heist_finish"
+	},
+	"heist_gate": {
+		"name": "Cellar grate",
+		"type": "door",
+		"locked": true,
+		"lock_dc": 10,
+		"break_dc": 15,
+		"learn": "Latch Fiddling",
+		"width": 2.0,
+		"height": 1.0
+	},
+	"heist_vault": {
+		"name": "Vault door",
+		"type": "door",
+		"locked": true,
+		"lock_dc": 15,
+		"break_dc": 20,
+		"learn": "Tumbler Whispering",
+		"width": 2.0,
+		"height": 1.0
+	},
+	"heist_trap": {
+		"name": "Mousetrap",
+		"type": "trap",
+		"detect_dc": 10,
+		"disarm_dc": 10,
+		"trigger_radius": 0.8,
+		"damage": "1d4",
+		"save_stat": "dex",
+		"save_dc": 10,
+		"learn": "Trap Appreciation",
+		"height": 0.1
 	}
 }

@@ -249,6 +249,18 @@ func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 	return Dice.d20()
 
 
+## Group check ("who": "all"): `results` is every living member's check() result. Returns the overall
+## success. Default (5e): everyone must pass. FitD: the best roller carries the group.
+func group_success(results: Array) -> bool:
+	return results.all(func(r): return r["success"])
+
+
+## After a dialogue check resolved for `u` with result `r` (consequences, XP marks, stress...).
+## Not called for group checks' other members. Default: nothing.
+func after_check(_u, _what: String, _r: Dictionary) -> void:
+	pass
+
+
 ## Saving throw / resistance roll against an effect.
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 	return check(u, stat, dc, advantage)

@@ -198,6 +198,55 @@ skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = m
 PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
 Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
 
+**Mouse heist** (adventure `mouse_heist`, "The Cheese Caper"): a longer shoes adventure. A mouse crew steals the prize cheese from a
+village spring festival across four rooms: `shoes_heist_burrow` (briefing, practice objects), `shoes_heist_festival` (distract the
+crowd, stalls, a guard dog, the cellar grate), `shoes_heist_pantry` (cat, mousetrap, vault, the Grand Wheel) and `shoes_heist_escape`
+(owl, obstacles, the getaway hole). Almost every object is a `talk` interactable (`heist_*` kinds in `data/interactables.json`, each
+naming its `data/dialogue/heist_*.json`) whose checks carry `"learn"` names, so failing and fluking teach silly skills. Results end the
+talk, so objects can be retried; no gate depends on a lucky roll (every door/talk has a fallback that costs `heist_alarm`, a counter the
+ending reads). Crew and townsfolk: `data/rulesets/shoes/packs/heist/units.json` (mouse look = appearance head `mouse`; in the creator pick
+the Mouse head in the Look tab). All story text is `[PLACEHOLDER] (beat: ...)`. Rooms: `tools/build_heist_rooms.tscn` writes only
+`rooms/shoes_heist_*.tscn` (`-- shoes_heist_pantry` rebuilds one; it overwrites hand edits). Test: `-- --adventure mouse_heist --heist-test`
+("[heist] RESULT ... done=true"). The validator also checks interactable `dialogue` files and dialogue `open_door`/`disarm_trap`/`spring_trap` uids.
+
+### Forged in the Dark (`fitd`, Blades in the Dark SRD, CC-BY 3.0)
+A general Forged in the Dark engine (`scripts/rulesets/fitd_core/fitd_core.gd`) with a vampire hack on top
+(`scripts/rulesets/fitd/ruleset.gd`, data in `data/rulesets/fitd/`; a crime or heist pack extends the core and ships a
+data folder). Action rolls are d6 pools: highest die 6 full, two 6s critical, 4-5 partial (dialogue `"partial"`), 1-3 bad
+(zero dots: roll two, keep the lowest). Position (controlled / risky / desperate; a dialogue `"dc"` of 10 / 15 / above) and
+effect set the cost and the result. **Tactical layer:** a PC turn is one action roll, effect ticks the threat's clock (its HP),
+a partial or bad result lets the target hit back (harm by position, resisted for stress; armor once per fight); a threat's turn
+is a GM move that inflicts harm. Stress past the max is trauma; rest clears stress and eases harm; desperate rolls and
+dialogue events mark XP. Dialogue events: `{"type": "ruleset", "do": "clock" | "xp" | "stress" | "downtime" | "crew" |
+"engagement"}`. Creator: `scenes/fitd_creator.tscn` (playbook, special, vice, crew, action dots). Adventure `fitd_vampires`
+(haven, streets, chapel, vault; `tools/build_fitd_rooms.tscn` writes only `rooms/fitd_*.tscn`). Test:
+`-- --adventure fitd_vampires --fitd-test` ("[fitd] RESULT"). Rules are in our own words; the SRD attribution is in
+`data/rulesets/fitd/LICENSE.md` and the Credits screen. Details: `docs/ruleset_fitd.md`.
+
+### Fate (`fate`, Fate Core System SRD, CC BY 3.0) with genre packs; first pack: Majestic (superheroes)
+A generic Fate engine (`scripts/rulesets/fate/ruleset.gd`, `RulesetFate`); genres are **packs** in
+`data/rulesets/fate/packs/<pack>/` (`pack.json`: approaches, approach array, stunts, archetypes, consequence sizes; plus the
+pack's units/abilities/items/statuses). An adventure names its pack: `"ruleset": "fate", "pack": "majestic"`.
+- **Rolls:** 4dF + approach rating (+ stunt) against a ladder difficulty (dialogue `"dc": 2` = Fair, 3 = Good...). Shifts >= 0
+  succeeds, 3+ is style, a tie is success at a cost (the choice's `"partial"` node). Dialogue checks open a roll screen:
+  invoke an aspect for +2 or a reroll (1 fate point each). Elsewhere fate points are spent automatically, only to turn a miss into a hit.
+- **Four actions:** Overcome (dialogue/interactable checks), Create an Advantage (a check's `advantage_if` = +2), Attack and Defend
+  (every attack is an opposed roll against the defender's better of the pack's `defend_with` approaches; harm = shifts + the
+  ability's `harm`, +1 on style).
+- **Aspects, compels, fate points:** heroes carry aspects (high concept, trouble, powers...); a dialogue event
+  `{"type": "ruleset", "do": "compel", "aspect": 1}` gives a fate point; a long rest refreshes them. **Stunts:** `+2` to an
+  ability naming `"stunt": id`, or (`"checks": true`) to checks of its approaches.
+- **Stress and consequences:** stress is the unit's hp; at zero a mild / moderate / severe consequence absorbs 2 / 4 / 6 first; with none
+  left the unit is taken out. Rest clears stress, steps consequences down, each one recovered is a growth point. **Milestones:**
+  the party menu's level-up button spends growth (growth = recovered consequences + one per the pack's `growth_xp` of party XP) to raise an
+  approach or learn a stunt. State is `Unit.rs` (`fp`, `cons`, `growth`, `spent`, `up`, `stunts`).
+- Units carry a `"fate"` block (hero: approaches, aspects, stunts; threat: `rating`). Creator: its own scene
+  (`ui_path("creator")`): archetype, approach array, three aspects. Pack format: `docs/ruleset_layer.md` ("Fate").
+- Majestic adventure `majestic` (street, warehouse, lab, rooftop; `tools/build_msr_rooms.tscn` writes only `rooms/msr_*.tscn`;
+  pack content ids start `msr_`). Test: `-- --adventure majestic --majestic-test` ("[majestic] RESULT").
+- **Attribution:** `data/rulesets/fate/LICENSE.md`. The Majestic Superheroic Roleplaying SRD itself was not available, so its
+  attribution is still pending and no text from it is used.
+
 **Adding a ruleset:** make `scripts/rulesets/<id>/ruleset.gd` extending `Ruleset`, override what differs,
 list its tables, add its validation, then set `"ruleset": "<id>"` in rules.json.
 

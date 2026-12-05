@@ -1,0 +1,93 @@
+{
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] A crude map of the village spring festival, held down by acorns.",
+			"choices": [
+				{
+					"text": "Study the map",
+					"check": {
+						"skill": "investigation",
+						"dc": 10,
+						"learn": "Armchair Cartography"
+					},
+					"success": "o0_ok",
+					"failure": "o0_no"
+				},
+				{
+					"text": "Add more arrows",
+					"check": {
+						"skill": "shoes_arrows",
+						"dc": 10,
+						"learn": "Arrow Drawing"
+					},
+					"success": "o1_ok",
+					"failure": "o1_no"
+				},
+				{
+					"text": "Memorise the guard rota",
+					"check": {
+						"skill": "perception",
+						"dc": 10,
+						"learn": "Rota Memory"
+					},
+					"success": "o2_ok",
+					"failure": "o2_no"
+				},
+				{
+					"text": "[Leave]",
+					"next": ""
+				}
+			]
+		},
+		"o0_ok": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the map finally makes sense)",
+			"set": {
+				"heist_mapped": true
+			}
+		},
+		"o0_no": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the map is upside down)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o1_ok": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: arrows everywhere, all correct)",
+			"set": {
+				"heist_arrows": true
+			}
+		},
+		"o1_no": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the arrows point at each other)",
+			"add": {
+				"heist_alarm": 1
+			}
+		},
+		"o2_ok": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the dog sleeps at noon)"
+		},
+		"o2_no": {
+			"speaker": "Plan table",
+			"portrait": "#6a5a4a",
+			"text": "[PLACEHOLDER] (beat: the rota is a recipe)",
+			"add": {
+				"heist_alarm": 1
+			}
+		}
+	}
+}
