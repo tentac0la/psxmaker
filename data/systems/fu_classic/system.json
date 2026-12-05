@@ -1,0 +1,215 @@
+{
+	"_doc": "FU Classic as a system file: dice, bands, descriptors, FU points. No adventure.",
+	"format": 1,
+	"meta": {
+		"name": "FU Classic",
+		"version": "2020",
+		"author": "Nathan Russell",
+		"licence": "CC BY 4.0",
+		"credit": "FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0",
+		"source_url": "https://perilplanet.com/fu/"
+	},
+	"stats": [],
+	"skills": [],
+	"tags": [
+		{
+			"id": "body",
+			"name": "Body",
+			"roll_mod": 1
+		},
+		{
+			"id": "mind",
+			"name": "Mind",
+			"roll_mod": 1
+		},
+		{
+			"id": "edge",
+			"name": "Edge",
+			"roll_mod": 1
+		},
+		{
+			"id": "flaw",
+			"name": "Flaw",
+			"roll_mod": -1
+		}
+	],
+	"resolution": {
+		"family": "pool_keep",
+		"die": 6,
+		"dice": 1,
+		"max_steps": 5,
+		"advantage": "modifier",
+		"modifiers": {
+			"trained": 0,
+			"rank": "none",
+			"stat": "none",
+			"gear_field": "bonus_dice",
+			"statuses": true
+		}
+	},
+	"band_on": "value",
+	"bands": [
+		{
+			"values": [
+				6
+			],
+			"result": "critical",
+			"label": "Yes, and..."
+		},
+		{
+			"values": [
+				4
+			],
+			"result": "success",
+			"label": "Yes..."
+		},
+		{
+			"values": [
+				2
+			],
+			"result": "partial",
+			"label": "Yes, but..."
+		},
+		{
+			"values": [
+				5
+			],
+			"result": "fail",
+			"label": "No, but..."
+		},
+		{
+			"values": [
+				3
+			],
+			"result": "fail",
+			"label": "No..."
+		},
+		{
+			"values": [
+				1
+			],
+			"result": "fumble",
+			"label": "No, and..."
+		}
+	],
+	"difficulty": {
+		"mode": "ladder",
+		"ladder": [
+			{
+				"max_dc": 7,
+				"mod": 1,
+				"label": "Easy (bonus die)"
+			},
+			{
+				"max_dc": 12,
+				"mod": 0,
+				"label": "Even odds"
+			},
+			{
+				"max_dc": 16,
+				"mod": -1,
+				"label": "Hard (penalty die)"
+			},
+			{
+				"max_dc": 99,
+				"mod": -2,
+				"label": "Very hard (2 penalty dice)"
+			}
+		],
+		"hint": "Odds. 6 bonus die · 10 even · 14 penalty die · 18 two penalty dice.",
+		"opposed": 10
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "Harm",
+			"role": "hp"
+		},
+		{
+			"id": "fu",
+			"name": "FU points",
+			"role": "meter",
+			"min": 0,
+			"max": 3,
+			"start": 1,
+			"refresh": "never",
+			"who": "party",
+			"hud": true,
+			"spend": [
+				{
+					"on": "fail",
+					"effect": "reroll",
+					"cost": 1
+				}
+			]
+		}
+	],
+	"harm": {
+		"hp_field": "hp",
+		"armor_field": "armor",
+		"armor_max": 2,
+		"armor_mode": "steps",
+		"wounded_at": 0.34,
+		"wounded_mod": -1,
+		"absorb": "",
+		"thresholds": [],
+		"risk_partial": 1.0
+	},
+	"combat": {
+		"turn_order": "party_first",
+		"initiative_skill": "",
+		"party_attack": "roll",
+		"enemy_attack": "target_defends",
+		"default_skill": "body",
+		"defend_skill": "body",
+		"damage": "weapon",
+		"critical_damage": "max",
+		"on_partial_attack": {},
+		"defend_partial_damage": 0.5
+	},
+	"trackers": {},
+	"tracker_flag_prefix": "fu_track_",
+	"advancement": {
+		"mode": "milestone",
+		"level_cap": 1,
+		"xp": [],
+		"per_level": {}
+	},
+	"classes": {
+		"fu_classic_hero": {
+			"name": "Hero",
+			"desc": "Anyone: three descriptors and a flaw.",
+			"hp": 3,
+			"skills": [],
+			"equipment": {},
+			"levels": {
+				"1": {
+					"abilities": []
+				}
+			},
+			"picks": []
+		}
+	},
+	"backgrounds": {},
+	"creator": {
+		"mode": "array",
+		"array": [
+			10,
+			10,
+			10,
+			10,
+			10,
+			10
+		],
+		"tabs": [
+			"Identity",
+			"Look"
+		],
+		"picks_title": "Descriptors",
+		"note": "FU has no scores."
+	},
+	"text": {
+		"bonus_word": "die",
+		"keep_text": true
+	}
+}

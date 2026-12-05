@@ -1,0 +1,450 @@
+{
+	"_doc": "24XX (derelict pack) re-expressed as a system file (docs/system_format.md). Reuses the 24xx_* content of data/rulesets/24xx (items, abilities, statuses, units).",
+	"format": 1,
+	"meta": {
+		"name": "24XX (data port)",
+		"version": "1.0",
+		"author": "Jason Tocci",
+		"licence": "CC BY 4.0",
+		"credit": "24XX rules are CC BY Jason Tocci",
+		"source_url": "https://jasontocci.itch.io/24xx",
+		"desc": "24XX SRD core with the Derelict pack, as data."
+	},
+	"stats": [],
+	"skills": [
+		{
+			"id": "scrap",
+			"name": "Scrap",
+			"text": "Fight up close."
+		},
+		{
+			"id": "shoot",
+			"name": "Shoot",
+			"text": "Fight at range."
+		},
+		{
+			"id": "sneak",
+			"name": "Sneak",
+			"text": "Move unseen, slip past, take what is not offered."
+		},
+		{
+			"id": "talk",
+			"name": "Talk",
+			"text": "Persuade, bluff, calm a frightened machine or a frightened person."
+		},
+		{
+			"id": "know",
+			"name": "Know the ship",
+			"text": "Read manifests, logs and schematics; recall how ships are built."
+		},
+		{
+			"id": "fix",
+			"name": "Jury-rig",
+			"text": "Repair, bypass, pick a lock, restart a dead system."
+		},
+		{
+			"id": "endure",
+			"name": "Endure",
+			"text": "Take a hit, a long night, a bad smell."
+		},
+		{
+			"id": "notice",
+			"name": "Notice",
+			"text": "Spot, search, sense that something is wrong."
+		}
+	],
+	"resolution": {
+		"family": "pool_keep",
+		"die": 6,
+		"dice": 1,
+		"max_steps": 2,
+		"advantage": "modifier",
+		"modifiers": {
+			"trained": 1,
+			"rank": "none",
+			"stat": "none",
+			"gear_field": "steps",
+			"statuses": true
+		}
+	},
+	"band_on": "value",
+	"bands": [
+		{
+			"min": 5,
+			"result": "success",
+			"label": "FULL SUCCESS"
+		},
+		{
+			"min": 3,
+			"max": 4,
+			"result": "partial",
+			"label": "PARTIAL: SUCCESS WITH A COST"
+		},
+		{
+			"max": 2,
+			"result": "fail",
+			"label": "FAILURE"
+		}
+	],
+	"difficulty": {
+		"mode": "ladder",
+		"ladder": [
+			{
+				"max_dc": 7,
+				"mod": 1,
+				"label": "Easy"
+			},
+			{
+				"max_dc": 12,
+				"mod": 0,
+				"label": "Standard"
+			},
+			{
+				"max_dc": 16,
+				"mod": -1,
+				"label": "Hard"
+			},
+			{
+				"max_dc": 99,
+				"mod": -2,
+				"label": "Daunting"
+			}
+		],
+		"hint": "Difficulty word. 6 easy (+1 step) · 10 standard · 14 hard (-1 step) · 18 daunting (-2 steps).",
+		"opposed": 10
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "HP",
+			"role": "hp"
+		},
+		{
+			"id": "edge",
+			"name": "Edge",
+			"role": "meter",
+			"min": 0,
+			"max": 3,
+			"start": 1,
+			"refresh": "long_rest",
+			"who": "party",
+			"hud": true,
+			"spend": [
+				{
+					"on": "fail",
+					"effect": "reroll",
+					"cost": 1
+				}
+			]
+		}
+	],
+	"harm": {
+		"hp_field": "base_hp",
+		"armor_field": "armor",
+		"armor_max": 2,
+		"armor_mode": "steps",
+		"wounded_at": 0.5,
+		"wounded_mod": -1,
+		"absorb": "",
+		"thresholds": [],
+		"risk_partial": 0.5
+	},
+	"combat": {
+		"turn_order": "party_first",
+		"initiative_skill": "notice",
+		"party_attack": "roll",
+		"enemy_attack": "target_defends",
+		"default_skill": "scrap",
+		"defend_skill": "",
+		"damage": "weapon",
+		"critical_damage": "none",
+		"on_partial_attack": {
+			"status": "24xx_exposed",
+			"rounds": 2
+		},
+		"defend_partial_damage": 0.5
+	},
+	"trackers": {
+		"alarm": {
+			"name": "Ship alarm",
+			"max": 4,
+			"start": 0
+		}
+	},
+	"tracker_flag_prefix": "x24_track_",
+	"advancement": {
+		"mode": "none",
+		"level_cap": 1,
+		"xp": [],
+		"per_level": {}
+	},
+	"classes": {
+		"24xx_derelict_pilot": {
+			"name": "Pilot",
+			"base_hp": 6,
+			"desc": "[PLACEHOLDER] Flies anything, shoots first.",
+			"skills": [
+				"shoot",
+				"notice"
+			],
+			"equipment": {
+				"weapon": "24xx_knife",
+				"ranged": "24xx_sidearm"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_help"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_tech": {
+			"name": "Tech",
+			"base_hp": 5,
+			"desc": "[PLACEHOLDER] Talks to machines.",
+			"skills": [
+				"fix",
+				"know"
+			],
+			"equipment": {
+				"weapon": "24xx_wrench",
+				"ranged": "24xx_sidearm",
+				"accessory": "24xx_toolkit"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_derelict_overload"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_medic": {
+			"name": "Medic",
+			"base_hp": 6,
+			"desc": "[PLACEHOLDER] Keeps the crew breathing.",
+			"skills": [
+				"know",
+				"endure"
+			],
+			"equipment": {
+				"weapon": "24xx_knife",
+				"ranged": "24xx_sidearm",
+				"armor": "24xx_vest"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_patch"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_hauler": {
+			"name": "Hauler",
+			"base_hp": 8,
+			"desc": "[PLACEHOLDER] Lifts, shoves, outlasts.",
+			"skills": [
+				"scrap",
+				"endure"
+			],
+			"equipment": {
+				"weapon": "24xx_wrench",
+				"ranged": "24xx_scattergun",
+				"armor": "24xx_vest"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_brace"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"backgrounds": {
+		"belt_born": {
+			"name": "Belt-born",
+			"desc": "[PLACEHOLDER] Grew up in the rocks.",
+			"skill": "sneak"
+		},
+		"dock_rat": {
+			"name": "Dock rat",
+			"desc": "[PLACEHOLDER] Knows everyone on the pier.",
+			"skill": "talk"
+		},
+		"yard_kid": {
+			"name": "Yard kid",
+			"desc": "[PLACEHOLDER] Raised among half-built ships.",
+			"skill": "fix"
+		},
+		"ex_cadet": {
+			"name": "Ex-cadet",
+			"desc": "[PLACEHOLDER] Dropped out of a good school.",
+			"skill": "know"
+		}
+	},
+	"creator": {
+		"mode": "array",
+		"array": [
+			10,
+			10,
+			10,
+			10,
+			10,
+			10
+		],
+		"tabs": [
+			"Identity",
+			"Picks",
+			"Look"
+		],
+		"picks_title": "Career",
+		"note": "24XX has no ability scores: leave this tab as it is. Your career and background are on the Career tab."
+	},
+	"text": {
+		"bonus_word": "step",
+		"keep_text": true
+	}
+}

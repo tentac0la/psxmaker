@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry. The data-driven ruleset: reads data/systems/<system>/system.json (docs/system_format.md). An adventure picks a system with \"ruleset\": \"custom\", \"system\": \"<id>\".",
+	"name": "Custom system (data)",
+	"script": "res://scripts/rulesets/custom/ruleset.gd"
+}

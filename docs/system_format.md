@@ -1,0 +1,192 @@
+# System file format (`ruleset: custom`)
+
+A **system file** describes a tabletop RPG's rules as data, so a user can bring their own system without
+code. The `custom` ruleset (`scripts/rulesets/custom/ruleset.gd`) implements the whole shared `Ruleset`
+interface (docs/ruleset_layer.md) by reading it.
+
+```
+data/systems/<system_id>/system.json      the rules (this document)
+data/systems/<system_id>/units.json       optional content, merged like a ruleset pack
+data/systems/<system_id>/abilities.json   (GameData.content); ids must start "<system_id>_"
+data/systems/<system_id>/items.json
+data/systems/<system_id>/statuses.json
+```
+
+An adventure selects it: `"ruleset": "custom", "system": "<system_id>"` in `data/adventures.json` (like
+`"pack"` for 24XX/PbtA/Fate). Which system is active: a test's `system_override`, `--system <id>`, the
+adventure's `"system"`, else the first system folder in alphabetical order.
+
+The format is meant to be filled in by a form: every field has one type, enums are closed lists of words,
+lists of records are arrays of flat objects, and the only expression language is dice notation
+(`NdX`, `NdX+M`, `NdF`). Unknown keys are ignored; keys starting with `_` are comments.
+`"format": 1` is required (the version of this document).
+
+Shipped examples: `data/systems/24xx_data/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
+`data/systems/fu_classic/` (FU Classic, dice and bands only).
+
+---
+
+## meta (required)
+| Field | Type | Notes |
+|---|---|---|
+| `name` | string | shown on the title screen and sheets |
+| `version` | string | the system file's own version |
+| `author` | string | the rules' author |
+| `licence` | string | e.g. `CC BY 4.0` |
+| `credit` | string | the attribution line the licence asks for (shown in credits) |
+| `source_url` | string | where the rules come from |
+| `desc` | string | optional |
+
+## stats (array, may be empty)
+`{"id", "name", "min", "max", "default", "desc"?}` (ints). A unit's value: `rs.stats[id]` (advancement),
+else the unit's `"stats"` in units.json, else `default`.
+
+## skills (array)
+`{"id", "name", "text"?, "stat"?}`. Skill ids are the **check ids** dialogues name. `stat` = the stat the
+skill keys off (its value is added per `resolution.modifiers.stat`). A unit is **trained** in a skill if it is
+in its class's `skills`, its own `"skills"` list, or a background/pick gave it; a unit's `"skill_ranks"`
+(`{id: n}`) gives ranks. A check may also name a stat id directly.
+
+## tags (array, optional)
+Free-text descriptor slots (FU's Body/Mind/Edge/Flaw): `{"id", "name", "roll_mod", "auto"}`. A unit carries
+`"tags": {"body": "Strong", "flaw": "Reckless"}`. A check on a tag id applies its `roll_mod` if the unit has
+that tag; a dialogue check may also list `"invoke": ["flaw"]` to apply other tags. `auto: true` applies the
+tag to every roll (rarely right).
+
+## resolution (required)
+| Field | Type | Meaning |
+|---|---|---|
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` | the dice model |
+| `die` | int | faces (ignored for `fate`) |
+| `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
+| `direction` | enum `over` \| `under` | `sum`/`fate`: roll over a target, or roll under it (BRP-style) |
+| `max_steps` | int | `pool_keep`: modifiers are **steps**, capped at +-this; each step adds a die, keep highest (>=0) or lowest (<0) |
+| `success_on` | int | `count`: a die at or above this is one success |
+| `min_dice` | int | `count`: pool never drops below this (default 1) |
+| `advantage` | enum `modifier` \| `keep` | `modifier`: advantage = +1 modifier, disadvantage = -1 (a step for pools); `keep` (`sum` only): roll one extra die, drop the lowest (advantage) or highest |
+| `modifiers` | object | where the modifier comes from, below |
+| `base_target` | enum `none` \| `stat` \| `skill` \| `stat_plus_skill` | `direction: under`: the number to roll under |
+
+`modifiers` (all optional ints/enums; the sum is the roll's modifier: steps for `pool_keep`, extra dice for
+`count`, a flat add for `sum`/`fate`):
+| Field | Type | Meaning |
+|---|---|---|
+| `trained` | int | added when the unit is trained in the checked skill (24XX: 1) |
+| `rank` | enum `none` \| `add` | add the unit's `skill_ranks[skill]` |
+| `stat` | enum `none` \| `value` \| `mod` | add the keyed stat's value, or `(value - 10) / 2` |
+| `gear_field` | string | item field `{skill: n, "*": n}` added while equipped (24XX: `steps`) |
+| `statuses` | bool | add the unit's status `mods.hit` (shared status format) |
+
+## bands (required, ordered: first match wins)
+`{"result", "label", "min"?, "max"?, "values"?}`. `result` is one of `critical` \| `success` \| `partial` \|
+`fail` \| `fumble`. A band matches the **band value** if it is within `min..max` (either may be omitted) or
+listed in `values` (FU's even/odd table). `band_on` (top level, enum `value` \| `margin`): `value` = the kept
+die / the total / the success count; `margin` = total minus target (`over`) or target minus roll (`under`).
+
+Mapping onto the engine:
+| result | dialogue branch | `success` | combat (party attack) | combat (target defends) |
+|---|---|---|---|---|
+| critical | `"critical"` if the choice has it, else success | true | hit, `combat.critical_damage` | avoided |
+| success | success | true | hit | avoided |
+| partial | `"partial"` if present, else success | true | hit + `on_partial_attack` | `defend_partial_damage` x harm |
+| fail | failure | false | miss | full harm |
+| fumble | failure | false | miss | full harm |
+
+## difficulty (required)
+How a dialogue's `"dc"` number enters the model.
+| Field | Type | Meaning |
+|---|---|---|
+| `mode` | enum `ladder` \| `target` | `ladder`: dc picks a rung that adds a modifier; `target`: dc is the target number (`band_on: margin`) |
+| `ladder` | array `{"max_dc", "mod", "label"}` | ascending; the first rung with `dc <= max_dc` (last rung otherwise) |
+| `hint` | string | editor hint text for the dc field |
+| `opposed` | int | the dc used when a dialogue check is contested (`vs`) |
+
+## resources (array)
+`{"id", "name", "min", "max", "start", "role", "refresh", "hud", "spend"}`.
+- `role`: `hp` (the unit's health: `u.hp`; `max` is ignored, see `harm`) \| `meter` (stored in `Unit.rs[id]`).
+- `refresh`: `long_rest` \| `never`; refill to `start`.
+- `who`: `party` \| `all` (who holds it; default party).
+- `spend`: array `{"on": "fail", "effect": "reroll", "cost": 1}`. The only automatic spend for now:
+  `on: fail` + `effect: reroll` (a failed party roll is rolled again once, the better result kept) or
+  `effect: bump` (`amount` added to the band value). Dialogue events can add to a meter:
+  `{"type": "ruleset", "resource": "edge", "add": 1}` (also `{"edge": 1}` for any meter id).
+
+## harm
+| Field | Type | Meaning |
+|---|---|---|
+| `hp_field` | string | class field with max hp (24XX: `base_hp`); units without a class use their `"hp"` |
+| `armor_field` | string | unit field with armor (24XX: `armor`); plus gear/status `mods.ac` |
+| `armor_max` | int | cap on armor |
+| `armor_mode` | enum `steps` \| `reduce` \| `target` | `steps`: armor is a modifier against the attacker and for the defender's roll; `reduce`: subtract from damage; `target`: armor + `defense_base` is the target number |
+| `defense_base` | int | for `armor_mode: target` |
+| `wounded_at` | float | hp fraction at or below which `wounded_mod` applies (24XX: 0.5, Bloodied) |
+| `wounded_mod` | int | |
+| `absorb` | string | a meter that soaks harm before hp (fills toward its max) |
+| `thresholds` | array `{"at", "status", "rounds"}` | when hp falls to `at` or below, add a status |
+| `risk_partial` | float | a dialogue check's `"risk": n` harm on fail; this fraction of it on a partial (24XX: 0.5) |
+
+## combat
+| Field | Type | Meaning |
+|---|---|---|
+| `turn_order` | enum `party_first` \| `roll` | spotlight (party, then threats) or a check on `initiative_skill` |
+| `initiative_skill` | string | |
+| `party_attack` | enum `roll` \| `auto` | party rolls the ability's `"skill"` (default `default_skill`) |
+| `enemy_attack` | enum `target_defends` \| `roll` | 24XX: the target rolls (`defend_skill`, armor as modifier); `roll`: the enemy rolls with its `"attack"` modifier |
+| `default_skill` | string | |
+| `defend_skill` | string | "" = no skill, only armor/statuses/wounds |
+| `damage` | enum `weapon` \| `by_band` | weapon/ability dice, or `damage_by_band` `{"partial": n, "success": n, "critical": n}` |
+| `critical_damage` | enum `none` \| `double` \| `max` | |
+| `on_partial_attack` | `{"status", "rounds"}` | 24XX: Exposed |
+| `defend_partial_damage` | float | harm scale on a partial defense (min 1) |
+
+## trackers
+`{id: {"name", "max", "start"}}`, flag `<tracker_flag_prefix><id>` and `..._full`. Event
+`{"type": "ruleset", "clock": id, "add": n}`. Also `{"harm": n, "who": "leader"|"all"}`.
+
+## advancement
+`{"mode": "none"|"xp"|"milestone", "level_cap", "xp": [xp for level 2, 3, ...], "per_level": {"stat_points", "skill_ranks", "picks"}}`.
+`xp` levels use the shared XP; what a level grants is recorded in `Unit.rs["unspent"]` (no level-up screen yet).
+
+## classes, backgrounds
+`classes`: `{id: {"name", "desc", <hp_field>, "skills", "equipment", "levels": {"1": {"abilities"}}, "picks", "preset"}}`
+(the shape of classes.json / 24XX careers). `backgrounds`: `{id: {"name", "desc", "skill"}}`.
+Each class should have a sample unit with the same id (test runs and companions).
+
+## creator (stub; step 3 designs it)
+`{"mode": "array"|"point_buy", "array": [6 ints], "tabs": [...], "picks_title", "note"}`. The shared creator is used:
+background (if any) then the class's picks; scores are the six engine stats.
+
+## text
+`{"bonus_word": "step", "keep_text": true}`: display only.
+
+---
+
+## Not expressible yet (use a code ruleset)
+- Natural-die triggers (5e nat 20 crit / nat 1 fumble independent of total), exploding dice, dice that
+  change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves with
+  move-specific outcome lists, FitD position/effect, Fate invokes/compels, Lancer heat/structure.
+- Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
+- Opposed rolls where both sides roll and compare (`vs` uses `difficulty.opposed`).
+- Per-ability custom outcomes (only global bands), counter-attacks, clocks driven by combat.
+- Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
+  boxes of different sizes, consequences.
+- Advancement grants beyond counting them (no level-up screen), skill improvement by use.
+- A creator beyond the shared one (step 3).
+
+## 24XX as data: differences from the coded `24xx` ruleset
+`data/systems/24xx_data/system.json` runs the `24xx_derelict` rooms, dialogue and content unchanged. Known differences:
+- **Content is shared, not copied**: the system reuses the `24xx_*` items, abilities, statuses and units of
+  `data/rulesets/24xx` (the classes/backgrounds/trackers are copied from the derelict pack). A system brought by a user
+  would ship its own `<system>_*` content.
+- **One system, not core + packs**: the core skill list and the pack's renames are merged into one `skills` list.
+- **Armor in a party attack** also counts attack-time `mods.ac` from the combat layer (cover etc.); the coded ruleset reads
+  only `target.ac`. Same odds when there are no such modifiers.
+- **Defend rolls** use `combat.defend_skill` (empty) through the generic modifier, so an equipped item's `steps."*"` also
+  helps defense (no 24XX item has one).
+- **Results are named** `success`/`partial`/`fail` (`tier`), not `full`/`mixed`/`fail`; the attack note prints the band
+  label ("FULL SUCCESS") instead of "full".
+- **Validator**: the 24XX-specific checks (career id prefix, preset all 10s, item `steps` naming known skills, tracker ids in
+  dialogue events) are either generic now or not done (dialogue files say `"ruleset": "24xx"` and are validated by the
+  coded ruleset).
+- Initiative, Edge, risk, Bloodied, Exposed, half harm, trackers (`x24_track_` flags) and the creator behave the same; the
+  test compares pool odds and hit chances numerically against `Ruleset24xx`.
