@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). A generic 24XX core (d6 steps); every genre is a pack in packs/<pack>/. Mechanics adapted from the 24XX SRD by Jason Tocci (CC BY 4.0): see LICENSE.md.",
+	"name": "24XX (Jason Tocci, CC BY 4.0)",
+	"script": "res://scripts/rulesets/24xx/ruleset.gd"
+}

@@ -1,0 +1,42 @@
+{
+	"_doc": "Derelict: the bridge console. Needs the power on and the warden dealt with. Ends the adventure.",
+	"ruleset": "24xx",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The beacon console.",
+			"if": "power_on and (warden_calmed or killed_24xx_derelict_warden > 0)",
+			"else": "blocked",
+			"choices": [
+				{
+					"text": "Send the beacon.",
+					"next": "end"
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"blocked": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] No power, or the warden is still in the way."
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The signal goes out.",
+			"set": {
+				"derelict_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "[PLACEHOLDER] The End",
+				"text": "[PLACEHOLDER] Help is coming."
+			}
+		}
+	}
+}

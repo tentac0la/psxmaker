@@ -1,0 +1,64 @@
+{
+	"_doc": "Derelict: the generator (Fix, hard, risk 2; advantage once the deck plan is mapped). Powers the bridge console.",
+	"ruleset": "24xx",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The generator is cold.",
+			"if": "!power_on",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Restart it.",
+					"check": {
+						"skill": "fix",
+						"dc": 14,
+						"who": "best",
+						"risk": 2,
+						"advantage_if": "mapped"
+					},
+					"success": "full",
+					"partial": "mixed",
+					"failure": "miss"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"full": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: it hums. Lights all down the ship.",
+			"set": {
+				"power_on": true
+			}
+		},
+		"mixed": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: it runs, hot and loud. The ship is awake.",
+			"set": {
+				"power_on": true
+			},
+			"event": {
+				"type": "ruleset",
+				"clock": "alarm",
+				"add": 1
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Failure: it coughs and dies. You get burned."
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Humming."
+		}
+	}
+}

@@ -400,5 +400,39 @@
 			"ln_relay",
 			"ln_core"
 		]
+	},
+	"24xx_derelict": {
+		"name": "Dead Air (24XX derelict)",
+		"desc": "[PLACEHOLDER] A salvage crew boards a dead hauler: dock, hold, engine room, bridge.",
+		"ruleset": "24xx",
+		"pack": "derelict",
+		"room": "24xx_derelict_dock",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_24xx_derelict": true
+		},
+		"gold": 0,
+		"inventory": {
+			"24xx_medkit": 1
+		},
+		"companions": [
+			"24xx_derelict_pilot",
+			"24xx_derelict_tech",
+			"24xx_derelict_medic"
+		],
+		"roster": [
+			"24xx_derelict_pilot",
+			"24xx_derelict_tech",
+			"24xx_derelict_medic",
+			"24xx_derelict_hauler"
+		],
+		"credit": "Rules: 24XX by Jason Tocci, CC BY 4.0 (24XX rules are CC BY Jason Tocci; data/rulesets/24xx/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Space, Factory and Tower Defense kits (CC0), LPC terrain (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"24xx_derelict_dock",
+			"24xx_derelict_hold",
+			"24xx_derelict_engine",
+			"24xx_derelict_bridge"
+		]
 	}
 }

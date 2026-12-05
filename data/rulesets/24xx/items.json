@@ -1,0 +1,105 @@
+{
+	"_doc": "24XX gear shared by every pack. steps: {skill: n, '*': n} adds steps to those rolls while the item is equipped. Armor adds mods.ac (steps on defense rolls). Weapon dice are the harm dealt.",
+	"24xx_wrench": {
+		"name": "Wrench",
+		"slot": "weapon",
+		"price": 5,
+		"weapon": {
+			"damage": "1d6",
+			"type": "bludgeoning"
+		},
+		"desc": "Heavy and honest."
+	},
+	"24xx_knife": {
+		"name": "Knife",
+		"slot": "weapon",
+		"price": 3,
+		"weapon": {
+			"damage": "1d4",
+			"type": "piercing"
+		},
+		"steps": {
+			"sneak": 1
+		},
+		"desc": "Small and quiet: +1 step to Sneak."
+	},
+	"24xx_sidearm": {
+		"name": "Sidearm",
+		"slot": "ranged",
+		"price": 20,
+		"weapon": {
+			"damage": "1d6",
+			"type": "piercing",
+			"ranged": true,
+			"range": 10
+		},
+		"desc": "Short range."
+	},
+	"24xx_scattergun": {
+		"name": "Scattergun",
+		"slot": "ranged",
+		"price": 30,
+		"weapon": {
+			"damage": "1d8",
+			"type": "piercing",
+			"ranged": true,
+			"range": 7
+		},
+		"desc": "Loud, close, hard."
+	},
+	"24xx_vest": {
+		"name": "Padded vest",
+		"slot": "armor",
+		"price": 15,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "Armor 1: one step up when defending."
+	},
+	"24xx_plating": {
+		"name": "Hard plating",
+		"slot": "armor",
+		"price": 40,
+		"mods": {
+			"ac": 2
+		},
+		"desc": "Armor 2."
+	},
+	"24xx_toolkit": {
+		"name": "Toolkit",
+		"slot": "accessory",
+		"price": 10,
+		"steps": {
+			"fix": 1
+		},
+		"desc": "+1 step to Fix."
+	},
+	"24xx_scanner": {
+		"name": "Scanner",
+		"slot": "accessory",
+		"price": 10,
+		"steps": {
+			"notice": 1,
+			"know": 1
+		},
+		"desc": "+1 step to Notice and Know."
+	},
+	"24xx_medkit": {
+		"name": "Medkit",
+		"slot": "consumable",
+		"price": 10,
+		"use": {
+			"heal": "4"
+		},
+		"desc": "Heal 4."
+	},
+	"24xx_stim": {
+		"name": "Stim",
+		"slot": "consumable",
+		"price": 5,
+		"use": {
+			"heal": "2"
+		},
+		"desc": "Heal 2."
+	}
+}

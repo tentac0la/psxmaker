@@ -1,0 +1,64 @@
+{
+	"_doc": "Derelict: the dock console (Know). Full: mapped. Partial: mapped, but the log pings the ship (alarm +1).",
+	"ruleset": "24xx",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The dock console still has power.",
+			"if": "!briefed",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Read the manifest and the deck plan.",
+					"check": {
+						"skill": "know",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "full",
+					"partial": "mixed",
+					"failure": "miss"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"full": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: you know the way, and where the trouble sleeps.",
+			"set": {
+				"briefed": true,
+				"mapped": true
+			}
+		},
+		"mixed": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: you learn the layout, and the console pings the dead ship awake.",
+			"set": {
+				"briefed": true,
+				"mapped": true
+			},
+			"event": {
+				"type": "ruleset",
+				"clock": "alarm",
+				"add": 1
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Failure: the screen scrolls past too fast. Try again."
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The deck plan is saved to your wristpads."
+		}
+	}
+}

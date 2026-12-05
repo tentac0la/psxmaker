@@ -1,0 +1,73 @@
+{
+	"_doc": "Derelict: the warden on the bridge (Talk, hard; advantage once the power is on; or fight). Partial: it stands down, but clips you.",
+	"ruleset": "24xx",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The deck warden blocks the console.",
+			"if": "!warden_handled",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Talk it down.",
+					"check": {
+						"skill": "talk",
+						"dc": 14,
+						"who": "best",
+						"advantage_if": "power_on"
+					},
+					"success": "calm",
+					"partial": "calm_cost",
+					"failure": "fight",
+					"set": {
+						"warden_handled": true
+					}
+				},
+				{
+					"text": "Attack.",
+					"next": "fight"
+				}
+			]
+		},
+		"calm": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: it steps aside.",
+			"set": {
+				"warden_calmed": true
+			}
+		},
+		"calm_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: it steps aside, and swats you as it goes.",
+			"set": {
+				"warden_calmed": true
+			},
+			"event": {
+				"type": "ruleset",
+				"harm": 1,
+				"who": "leader"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It lunges!",
+			"set": {
+				"warden_handled": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "warden"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The warden stands aside."
+		}
+	}
+}
