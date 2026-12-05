@@ -171,7 +171,8 @@
 		"sight": 10,
 		"xp": 10,
 		"color": "#c04040",
-		"ruleset": "lancer"
+		"ruleset": "lancer",
+		"hover": 0.6
 	},
 	"ln_assault": {
 		"name": "Assault unit",

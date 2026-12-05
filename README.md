@@ -619,6 +619,7 @@ over your changes), dialogues `data/dialogue/isle_*.json`, cutscenes `isle_wake/
 
 New tools it needed (usable anywhere):
 - Units drawn as 3D props (`"model": "<props.json id>"`): awakened trees and treants look like trees.
+- `hover` on model units (metres): lifts the body off the floor; only for real flyers (the Lancer grunt drone). Other model bodies are centred on the unit and stand on the floor.
 - `ambush_dc` on units: party members below that passive Perception start the fight Surprised.
 - `confront` on units (a condition, e.g. `"!drones_passed"`): a neutral unit with a dialogue that opens that dialogue as soon as it sees the party while the condition holds (threats you can talk past or fight, like the Dead Air drones).
 - Summons: ability `"type": "summon", "summon": {"unit": id, "count": 2, "radius": 3}` (the treant's Animate Trees, once per day; AI casts it in the first rounds).
