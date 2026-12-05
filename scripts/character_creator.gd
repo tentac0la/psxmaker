@@ -53,6 +53,8 @@ var _skin_row: HBoxContainer
 var _comp_id: LineEdit
 var _comp_camp: CheckBox
 var _comp_status: Label
+var rs_mode := false        # the active ruleset builds its own tabs (Ruleset.creator_build); 5e uses the ones here
+var rs_state: Dictionary = {}   # scratch space for the ruleset's creator tabs
 
 
 func _ready() -> void:
@@ -107,6 +109,14 @@ func final_stats() -> Dictionary:
 ## The finished character as a units.json-style entry.
 func build_def() -> Dictionary:
 	var nm := _name.text.strip_edges()
+	if rs_mode:   # the ruleset's character, plus the shared name and look
+		var d: Dictionary = Rules.ruleset.creator_def(self)
+		d["name"] = nm if nm != "" else "Hero"
+		d["appearance"] = look.duplicate(true)
+		d["species"] = str(look.get("species", "human"))
+		d["speed"] = float(Appearance.species(str(look.get("species", ""))).get("speed", 9.0))
+		d["color"] = "#e8d27a"
+		return d
 	var feat := str(bg().get("feat", ""))
 	return {
 		"name": nm if nm != "" else "Hero", "class": cls, "level": 1, "stats": final_stats(),
@@ -221,6 +231,8 @@ func load_companion(id: String) -> void:
 func begin() -> void:
 	GameState.reset()
 	GameState.set_player(build_def())
+	if rs_mode:
+		Rules.ruleset.creator_begin(self)
 	if deity != "none":
 		GameState.set_flag("deity_" + deity, true)   # dialogue can check it: "if": "deity_dawn"
 	get_tree().change_scene_to_file(GAME)
@@ -282,6 +294,9 @@ func _set_color(group: String, hex: String) -> void:
 
 func _refresh_all() -> void:
 	_refresh_look()
+	if rs_mode:
+		_refresh_summary()
+		return
 	_refresh_stats()
 	_refresh_skills()
 	_refresh_class()
@@ -333,6 +348,9 @@ func _refresh_skills() -> void:
 
 func _refresh_summary() -> void:
 	if _summary == null:
+		return
+	if rs_mode:
+		_summary.text = Rules.ruleset.creator_summary(self)
 		return
 	var ok := points_left() >= 0
 	_begin.disabled = not ok
@@ -427,6 +445,10 @@ func _build() -> void:
 	_option_row(idt, "Body", "body_type")
 	_option_row(idt, "Species", "species")
 	_species_info = UIKit.label(idt, "", 11)
+	rs_mode = Rules.ruleset.creator_build(self, tabs)
+	if rs_mode:   # the ruleset's own tabs (playbook, actions...) replace class/origin/abilities/skills
+		_build_look(tabs)
+		return
 	UIKit.label(idt, "Class")
 	_class_pick = OptionButton.new()
 	for c in GameState.classes_db:
@@ -488,6 +510,10 @@ func _build() -> void:
 		grid.add_child(b)
 		_skill_boxes[k] = b
 
+	_build_look(tabs)
+
+
+func _build_look(tabs: TabContainer) -> void:
 	var lk := ScrollContainer.new()
 	lk.name = "Look"
 	tabs.add_child(lk)

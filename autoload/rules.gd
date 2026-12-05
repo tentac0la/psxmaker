@@ -55,6 +55,7 @@ func use_ruleset(adventure_ruleset: String) -> void:
 	for id in data.get("modules", {}):
 		if module_enabled(id):
 			_load_module(id)
+	ruleset.register(self)   # a ruleset may hook events too (fitd: its dialogue events)
 
 
 func _ready() -> void:

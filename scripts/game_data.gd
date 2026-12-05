@@ -4,12 +4,37 @@ class_name GameData
 ## Used for inspector dropdowns and editor previews.
 
 
+## Shared content tables a ruleset may add to from its own folder (data/rulesets/<id>/<table>.json).
+## Their ids must not clash with the shared ones (the validator checks); prefix them with the ruleset id.
+const RULESET_TABLES := ["units", "abilities", "items", "statuses"]
+
+
 static func table(file: String) -> Dictionary:
+	var d := raw_table(file)
+	if file in RULESET_TABLES:
+		for rid in ruleset_dirs():
+			d.merge(raw_table("rulesets/%s/%s" % [rid, file]), false)
+	return d
+
+
+## One data file as it is on disk (no ruleset tables merged in). Use this before writing a table back.
+static func raw_table(file: String) -> Dictionary:
 	var path := "res://data/%s.json" % file
 	if not FileAccess.file_exists(path):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return d if d is Dictionary else {}
+
+
+## Ruleset content folders under data/rulesets/ (one per ruleset that has its own data).
+static func ruleset_dirs() -> PackedStringArray:
+	var out := PackedStringArray()
+	var da := DirAccess.open("res://data/rulesets")
+	if da == null:
+		return out
+	for d in da.get_directories():
+		out.append(d)
+	return out
 
 
 static func keys(file: String, sub := "") -> PackedStringArray:

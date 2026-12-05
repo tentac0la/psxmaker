@@ -59,12 +59,12 @@ var shop_stock: Dictionary = {}   # shop id -> {item: qty}; created on first vis
 
 
 func _ready() -> void:
-	units_db = load_json("res://data/units.json")
-	abilities_db = load_json("res://data/abilities.json")
+	units_db = GameData.table("units")   # + data/rulesets/*/units.json
+	abilities_db = GameData.table("abilities")   # + data/rulesets/*/abilities.json
 	surfaces_db = load_json("res://data/surfaces.json")
 	interactables_db = load_json("res://data/interactables.json")
-	items_db = load_json("res://data/items.json")
-	statuses_db = load_json("res://data/statuses.json")
+	items_db = GameData.table("items")   # + data/rulesets/*/items.json
+	statuses_db = GameData.table("statuses")   # + data/rulesets/*/statuses.json
 	shops_db = load_json("res://data/shops.json")
 	sprites_db = load_json("res://data/sprites.json")
 	classes_db = load_json("res://data/classes.json")
@@ -260,7 +260,12 @@ func party_ids() -> Array:
 
 ## A recruited companion the player can take along: not the player's own class (they'd be twins).
 func available(id: String) -> bool:
-	return id in roster and (player_def.is_empty() or str(units_db.get(id, {}).get("class", id)) != str(player_def.get("class", "")))
+	return id in roster and (player_def.is_empty() or _role(units_db.get(id, {}), id) != _role(player_def, ""))
+
+
+## What makes two party members "twins": the 5e class, or a ruleset's playbook.
+func _role(def: Dictionary, fallback: String) -> String:
+	return str(def.get("class", def.get("playbook", fallback)))
 
 
 ## Adds a companion to the roster (dialogue event "recruit"). Joins the party if there's room.

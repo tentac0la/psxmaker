@@ -234,3 +234,101 @@ func sheet_lines(u) -> Array:
 ## open(unit) and a `done` signal). "" = this ruleset has none (the menu hides the button).
 func ui_path(_kind: String) -> String:
 	return ""
+
+
+# --- Added for plug-in rulesets (additive; the base versions keep 5e behaviour) -------------
+
+## Called once the ruleset is active in game (Rules autoload): hook Rules events here
+## (dialogue_event, round_start...). Hooks owned by this object are dropped when the ruleset changes.
+func register(_rules) -> void:
+	pass
+
+
+## This ruleset's own data folder (data/rulesets/<id>/). Its units/abilities/items/statuses.json are
+## merged into the shared tables by GameData.table(); other files are read with table().
+func content_dir() -> String:
+	return "res://data/rulesets/%s/" % id
+
+
+func table(name: String) -> Dictionary:
+	return GameData.raw_table("rulesets/%s/%s" % [id, name])
+
+
+## Take over one attack/effect against one unit (combat.gd _resolve_hit). Return true when handled;
+## false = the shared 5e-style resolution (attack roll or save vs damage dice) runs.
+func resolve_hit(_combat, _user, _ability: Dictionary, _ability_name: String, _target) -> bool:
+	return false
+
+
+## After Unit.long_rest() (camp, rest events): a ruleset's own recovery (stress, harm...).
+func on_long_rest(_u) -> void:
+	pass
+
+
+## Extra dialogue event types this ruleset handles (validator; handled through register()'s hooks).
+func dialogue_events() -> PackedStringArray:
+	return PackedStringArray()
+
+
+## Text on a dialogue choice with a check. c = the choice's "check"; roller = who would roll (or null).
+func check_choice_label(c: Dictionary, label: String, roller, vs_name: String) -> String:
+	if c.has("vs"):
+		label = "[%s vs %s] %s" % [check_label(str(c.get("skill", "str"))), vs_name, label]
+	else:
+		label = "[%s DC %d%s] %s" % [check_label(str(c.get("skill", "str"))), int(c.get("dc", 10)),
+			", advantage" if c.get("_adv", false) else "", label]
+	if roller:
+		label += "   (%s %+d)" % [roller.display_name, roller.check_bonus(str(c.get("skill", "str")))]
+	return label
+
+
+## The dialogue box while the dice spin, then the result line.
+func check_spin_text(dc: int) -> String:
+	return "DC %d\n\n[ %d ]" % [dc, randi_range(1, 20)]
+
+
+func check_result_text(r: Dictionary, dc: int, adv: bool) -> String:
+	return "DC %d%s\n\n[ %d ] %+d = %d   %s" % [dc, "  (advantage)" if adv else "", r["roll"], r["bonus"], r["total"], "SUCCESS" if r["success"] else "FAILURE"]
+
+
+func check_member_text(name: String, r: Dictionary) -> String:
+	return "%s [%d]%+d = %d %s" % [name, r["roll"], r["bonus"], r["total"], "ok" if r["success"] else "X"]
+
+
+## Which branch of the choice a result takes: "success", "failure", or a ruleset tier
+## ("partial", "critical") that falls back to success/failure when the choice lacks it.
+func check_branch(r: Dictionary) -> String:
+	return "success" if r["success"] else "failure"
+
+
+## Group check ("who": "all"): 5e = everyone must pass. Returns the overall success.
+func group_success(results: Array) -> bool:
+	return results.all(func(r): return r["success"])
+
+
+## After a dialogue check resolved for `u` (consequences, XP marks...).
+func after_check(_u, _what: String, _r: Dictionary) -> void:
+	pass
+
+
+# --- Character creator extension -----------------------------------------------------------
+
+## Build this ruleset's creator tabs into `tabs` (the creator keeps the preview, name and Look tab).
+## Return false to use the 5e tabs (class, origin, point-buy, skills).
+func creator_build(_creator, _tabs: TabContainer) -> bool:
+	return false
+
+
+## The finished character (units.json-style entry) from this ruleset's tabs.
+func creator_def(_creator) -> Dictionary:
+	return {}
+
+
+## Summary text under the preview.
+func creator_summary(_creator) -> String:
+	return ""
+
+
+## Called on Begin, after GameState.set_player (crew choice, flags...).
+func creator_begin(_creator) -> void:
+	pass

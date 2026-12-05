@@ -50,6 +50,7 @@ var loadout: Array = []      # the player's pick of up to HOTBAR abilities for t
 const HOTBAR := 6
 var resists: Array = []      # elements that deal half damage
 var alive := true
+var rs: Dictionary = {}      # ruleset-owned state (fitd: stress, trauma, harm, xp marks); saved in to_save()
 
 var base: Dictionary = {}
 const EQUIP_SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
@@ -468,6 +469,7 @@ func long_rest() -> void:
 	if not alive:
 		revive(max_hp)
 	heal(max_hp)
+	Rules.ruleset.on_long_rest(self)
 
 
 ## Any active status with this key set (prone, asleep...).
@@ -560,7 +562,7 @@ func hotbar() -> Array:
 
 func to_save() -> Dictionary:
 	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout,
-		"cantrips": cantrips, "prepared": prepared}
+		"cantrips": cantrips, "prepared": prepared, "rs": rs}
 
 
 func from_save(d: Dictionary) -> void:
@@ -576,6 +578,7 @@ func from_save(d: Dictionary) -> void:
 	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
 	cantrips = d.get("cantrips", []).duplicate()   # older saves: [] = auto_prepare() picks
 	prepared = d.get("prepared", []).duplicate()
+	rs = d.get("rs", {}).duplicate(true)   # older saves: none
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:

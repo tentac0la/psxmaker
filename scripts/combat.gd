@@ -400,6 +400,8 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 
 ## One attack roll (or saving throw) against one unit, with damage and on-hit status.
 func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> void:
+	if Rules.ruleset.resolve_hit(self, user, ab, ab_name, target):   # rulesets with their own resolution (fitd)
+		return
 	var element := str(ab.get("element", ""))
 	var dmg_expr := damage_expr(user, ab)
 	var hit := false
