@@ -613,8 +613,12 @@ func advance(u, kind: String, what: String) -> bool:
 	return true
 
 
-## Advancement runs on the shared level-up button: a "level" is one growth point, one per growth_xp of party XP
-## (growth from recovered consequences is also spendable in the advancement dialog once the button shows).
+## The party menu's level-up button shows whenever a hero has growth to spend (XP milestones and recovered
+## consequences). Unit.level only counts the milestones taken.
+func can_level_up(u) -> bool:
+	return is_hero(u) and growth(u) > 0
+
+
 func level_cap() -> int:
 	return 30
 

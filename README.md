@@ -199,7 +199,7 @@ pack's units/abilities/items/statuses). An adventure names its pack: `"ruleset":
   ability naming `"stunt": id`, or (`"checks": true`) to checks of its approaches.
 - **Stress and consequences:** stress is the unit's hp; at zero a mild / moderate / severe consequence absorbs 2 / 4 / 6 first; with none
   left the unit is taken out. Rest clears stress, steps consequences down, each one recovered is a growth point. **Milestones:**
-  the party menu's level-up button spends growth (a "level" = one growth = the pack's `growth_xp` of party XP) to raise an
+  the party menu's level-up button spends growth (growth = recovered consequences + one per the pack's `growth_xp` of party XP) to raise an
   approach or learn a stunt. State is `Unit.rs` (`fp`, `cons`, `growth`, `spent`, `up`, `stunts`).
 - Units carry a `"fate"` block (hero: approaches, aspects, stunts; threat: `rating`). Creator: its own scene
   (`ui_path("creator")`): archetype, approach array, three aspects. Pack format: `docs/ruleset_layer.md` ("Fate").

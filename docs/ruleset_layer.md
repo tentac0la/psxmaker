@@ -211,7 +211,7 @@ invoke/compel and fate points, stunts, stress and consequences, milestones. Genr
   and may name any pack's approaches. The creator offers the pack's archetypes.
 - Interface use: `check_def` is a coroutine (the dialogue manager awaits it; the roll screen is `fate/roll_picker.gd`); `attack_roll` returns `damage` in shifts
   and `final_damage` applies it, after consequences absorb; `has_partial_results()` is true (a tie); `dialogue_event` handles `compel` and `fate`;
-  advancement maps onto `level_cap`/`xp_for_level` with `Unit.level` = 1 + milestones spent (`ui_path("level_up")` = `advance_dialog.gd`).
+  advancement uses `can_level_up(u)` (growth to spend: XP milestones and recovered consequences), `Unit.level` = 1 + milestones spent, `ui_path("level_up")` = `advance_dialog.gd`.
 - A new genre = a new `packs/<pack>/` folder, no code. Validator: each pack's approaches, stunts, archetypes, units and abilities.
 - Ids: pack content here uses `msr_` (the rooms already reference those ids); the id prefix is not enforced.
 - Not done: Create an Advantage as a combat action, zones, teamwork, concede, boosts, aspect-based stress boxes (stress = hp).
