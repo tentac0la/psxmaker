@@ -489,6 +489,7 @@ func _explore_process(delta: float) -> void:
 			for line in u.tick_statuses():
 				hud.post(line)
 
+	_npc_wander(delta)
 	room.detect_traps(self)
 	for p in party:
 		room.check_traps(p, self)
@@ -624,6 +625,39 @@ func set_sneaking(on: bool) -> void:
 # --- Mode switching --------------------------------------------------------------------
 
 ## surprised: units that lose their first turn (they were hit before noticing you).
+## Idle life while exploring: units with a "wander" radius stroll to random reachable spots around where they
+## were placed, pausing a few seconds between walks. They hold still while the party is close (so you can talk
+## to them), during dialogue and in fights (start_combat stops everyone).
+func _npc_wander(delta: float) -> void:
+	if Dialogue.active or room == null:
+		return
+	var lead := leader()
+	for u in room.get_units():
+		if not u.alive or u.faction == "party" or u == _pending_talk:
+			continue
+		var r := float(u.get_meta("wander", 0.0))
+		if r <= 0.0:
+			continue
+		if lead and MoveRules.flat_dist(lead.global_position, u.global_position) <= TALK_RANGE * 1.6:
+			if u.is_moving():
+				u.stop()
+				u.act("", lead.global_position)   # turn to face whoever walked up
+			continue
+		if u.is_moving():
+			continue
+		var t := float(u.get_meta("wander_t", randf_range(0.5, 4.0))) - delta
+		if t > 0.0:
+			u.set_meta("wander_t", t)
+			continue
+		u.set_meta("wander_t", randf_range(3.0, 8.0))
+		var home: Vector3 = u.get_meta("home", u.global_position)
+		var ang := randf() * TAU
+		var to := home + Vector3(cos(ang), 0.0, sin(ang)) * randf_range(0.4, 1.0) * r
+		var path := nav_path(u.global_position, to)
+		if path.size() > 1:
+			u.follow_path(path)
+
+
 func start_combat(surprised: Array = []) -> void:
 	if mode == Mode.COMBAT:
 		return
