@@ -100,7 +100,7 @@ func _msr_rooftop() -> void:
 		[Vector3(0, 6, 2.5), Vector3(0, -3, 3.5)], 74)
 	_spawn("FromLab", "from_lab", Vector3(0, 0, 6))
 	_exit("ToLab", "msr_lab", "from_rooftop", Vector3(0, 0, 7.6))
-	_talk("Beacon", "sign", "msr_finale", "dungeon_banner", Vector3(0, 0, -6.5))
+	_talk("Beacon", "msr_beacon", "msr_finale", "dungeon_banner", Vector3(0, 0, -5.6))   # off the wall, with a use ring
 	_unit("Overlord", "msr_overlord", Vector3(0, 0, -4), "enemy", "aggressive")
 	_unit("Thug1", "msr_thug", Vector3(-3, 0, -3), "enemy", "aggressive")
 	_unit("Thug2", "msr_thug", Vector3(3, 0, -3), "enemy", "aggressive")

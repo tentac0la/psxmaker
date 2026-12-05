@@ -37,7 +37,17 @@ func _use_prop_art(prop_id: String) -> void:
 	for c in _visual.get_children():
 		if c is MeshInstance3D:
 			c.visible = false
+	if data.get("marker", false):   # make it obvious where to click: art stood on the spot, a "use" ring under it
+		_visual.position = Vector3.ZERO
+		s.ready.connect(func():   # mesh transforms are only known once it's in the tree
+			var box: AABB = PSXProp._aabb(s)
+			var c := box.get_center()
+			s.position = Vector3(-c.x, -box.position.y, -c.z) * s.scale)
 	_visual.add_child(s)
+	if data.get("marker", false):
+		var ring := Placeholder.ground_ring(float(data.get("marker_radius", 0.9)), Color("#7fe0ff"), 0.6)
+		ring.name = "UseMarker"
+		add_child(ring)
 
 
 func display_name() -> String:

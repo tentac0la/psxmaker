@@ -1,5 +1,5 @@
 {
-	"_doc": "type: trap-object (default; advertised to AI: chandeliers, barrels) | container (click to loot) | door (blocks movement and sight until opened; locked doors take a key item, or a lockpick / force check) | trap (hidden until spotted by passive Perception >= detect_dc; triggers on anyone within trigger_radius; spotted traps can be disarmed with Sleight of Hand). Rotate a door's node to orient it (it spans its local X axis). set_on_open: flag set when the door opens. | talk (click to open a conversation: the spawn's dialogue, else this entry's \"dialogue\"; signs, altars, pools).",
+	"_doc": "type: trap-object (default; advertised to AI: chandeliers, barrels) | container (click to loot) | door (blocks movement and sight until opened; locked doors take a key item, or a lockpick / force check) | trap (hidden until spotted by passive Perception >= detect_dc; triggers on anyone within trigger_radius; spotted traps can be disarmed with Sleight of Hand). Rotate a door's node to orient it (it spans its local X axis). set_on_open: flag set when the door opens. | talk (click to open a conversation: the spawn's dialogue, else this entry's \"dialogue\"; signs, altars, pools). marker: true (talk objects) stands the prop art on the spot and draws a pale-blue use ring (marker_radius) so it is clear where to click.",
 	"chandelier": {
 		"name": "Chandelier",
 		"action": "Drop",
@@ -104,6 +104,13 @@
 		"name": "Sign",
 		"type": "talk",
 		"height": 1.2
+	},
+	"msr_beacon": {
+		"name": "Signal banner",
+		"type": "talk",
+		"height": 1.4,
+		"marker": true,
+		"marker_radius": 0.9
 	},
 	"altar": {
 		"name": "Stone altar",
