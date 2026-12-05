@@ -301,7 +301,7 @@
 			"ln_pilot_swallowtail",
 			"ln_pilot_goblin"
 		],
-		"credit": "Unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. This adventure uses no Massif Press text, art or logos; rules text is our own wording. Art: Kenney Space, Factory and Tower Defense kits (CC0), LPC terrain (CC-BY-SA / GPL).",
+		"credit": "This is unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. This adventure uses no Massif Press text, art or logos; all rule text is our own wording. Art: Kenney Space, Factory and Tower Defense kits (CC0), LPC terrain (CC-BY-SA / GPL).",
 		"rooms": [
 			"ln_dock",
 			"ln_yard",

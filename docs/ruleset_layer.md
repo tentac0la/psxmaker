@@ -131,6 +131,14 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | `final_damage(user, ab, target, dmg, expr, roll)` | **The** damage hook: bonuses, partial-hit scaling, armor soak | unchanged |
 | `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
 | `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. Shoes uses it to learn skills | `check(u, c.skill, dc, adv)` |
+| `order_turns(order, rolls)` | The turn order for a fight (`Combat.start`) | highest roll first (Lancer alternates sides) |
+| `can_use_ability(u, id, ab)` | Extra limits on an ability, called from `Unit.can_use` (heat interlock, systems offline, once-per-turn) | true |
+| `on_zero_hp(u, overflow)` | HP just hit 0 (`Unit.take_damage`): return true if the ruleset keeps the unit up (it sets `u.hp`; Lancer structure damage) | false |
+| `can_level_up(u)` | The party menu / HUD level-up test | XP reached the next level, below `level_cap()` |
+| `hud_line(u)` | Extra line under the turn status in the HUD | "" |
+| `unit_label(u)` | Text over a unit in the world | `name hp/max` |
+| `"cost": "full"` (ability field) | Needs and spends both the action and the bonus action (`Unit.can_use`/`spend`; the AI considers it) | unused in 5e |
+| Rules events `ability_used`, `combat_end`, `ai_turn` | After an ability's cost is spent / a fight ends / an AI unit's turn starts (async ok); see `autoload/rules.gd` | no handlers |
 | `item_use(spec, target)`, `dialogue_event(ev, party)` | `{"type": "ruleset", ...}` items / dialogue events | none |
 | `creator_scores`, `creator_tabs`, `creator_picks_title`, `creator_picks`, `creator_finish`, `starting_hp`, `class_summary` | **The** creator hook set for the shared `character_creator.gd` (point buy or array; tabs Identity/Origin/Abilities/Skills/Picks/Look). A ruleset may instead return its own scene from `ui_path("creator")` (BRP) | 5e point buy |
 | Dialogue `"ruleset"` (per file) | Checks validated / edited against that ruleset; without it, any adventure's ruleset is accepted | — |
@@ -156,7 +164,7 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | lancer | `defense_against(u, ability)` | `defense_against(attacker, target)` |
 | lancer | `crit_damage(expr, roll)` | `crit_extra(expr)` |
 | lancer | `content()`, `validate_content(p)` | `GameData.content(table)`, `validate(p)` |
-| lancer | `on_zero_hp`, `order_turns`, `can_use_ability`, `can_level_up`, `hud_line`, `unit_label` | not consolidated yet (additive) |
+| lancer | `on_zero_hp`, `order_turns`, `can_use_ability`, `can_level_up`, `hud_line`, `unit_label` | same names, now in the shared interface (table above) |
 | majestic | `opposed_roll_unit`, `can_advance`, `check_picker_path` | `opposed_roll`; `level_cap`/`xp_for_level`; dialogue editor reads `check_ids()` |
 
 ## PbtA (data/rulesets/pbta)
@@ -185,3 +193,17 @@ Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the
   `{"type": "ruleset", "do": ...}` through `dialogue_event`. The creator uses the shared hooks (`creator_scores` array with
   a spare CON slot, `creator_picks` = three assets, `creator_finish`).
 - Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
+
+## Lancer (data/rulesets/lancer)
+Unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. Own wording only; every rule
+detail was written without the source book (see docs/wip_lancer.md for the uncertain ones).
+- Pilot and mech are one `Unit`: class = pilot class (`ln_pilot_<frame>`, from `class_table()`), HASE on STR/DEX/INT/CON,
+  `Unit.level` = license level (1..6, `level_cap`/`xp_for_level` from `ll_xp`, level-up raises one HASE through `Unit.asi`, own dialog
+  `ui_path("level_up")`). Enemies: `{"lancer": {"npc": "<npc class>"}}`. `recalc` derives HP, Evasion, speed, hit bonus and caches the rest
+  as unit meta `ln`; saved state (heat, structure/stress lost, offline systems, Overcharge count) lives in `Unit.rs`.
+- Attacks: `attack_roll` (d20 + bonus + accuracy dice; Locked On used up), `final_damage` (crit keeps the higher of two rolls, Exposed, armor, heat
+  damage onto the meter), reliable damage on a miss via the `attack_resolved` hook. Heat costs via `ability_used`; Barrage/Stabilize via
+  `perform_special`; AI via `ai_special` / `ai_turn`.
+- Content: `GameData.content` packs (`ln_*` ids; the validator checks the prefix). Creator: the shared one in array mode with picks (weapons,
+  systems, triggers, talents) through `creator_*`. Dialogue files carry `"ruleset": "lancer"`; the `{"type": "ruleset", "do": "repair"}` event is a field repair.
+- Test: `-- --adventure lancer --lancer-test`.
