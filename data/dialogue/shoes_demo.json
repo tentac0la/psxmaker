@@ -1,0 +1,62 @@
+{
+	"_doc": "Demo for the shoes ruleset: checks that can teach skills (learn), then a check on a plain id.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Someone needs convincing.",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] Talk them round.",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Silver Tongue"
+					},
+					"success": "second",
+					"failure": "second"
+				}
+			]
+		},
+		"second": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Now they need a bargain.",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] Haggle.",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Haggling"
+					},
+					"success": "third",
+					"failure": "third"
+				}
+			]
+		},
+		"third": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A knot to untie.",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER] Fiddle with it.",
+					"check": {
+						"skill": "shoes_tinkering",
+						"dc": 10
+					},
+					"success": "done",
+					"failure": "done"
+				}
+			]
+		},
+		"done": {
+			"speaker": "[PLACEHOLDER]",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] That will do."
+		}
+	}
+}

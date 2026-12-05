@@ -1,0 +1,19 @@
+{
+	"_doc": "Shoes actions. The attack uses the unit's best combat-tagged skill (or its threat); damage comes from the margin, so 'damage' is only a placeholder.",
+	"shoes_strike": {
+		"name": "Strike",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"weapon": true,
+		"damage": "1d6"
+	},
+	"shoes_throw": {
+		"name": "Throw",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 8.0,
+		"weapon": true,
+		"damage": "1d6"
+	}
+}

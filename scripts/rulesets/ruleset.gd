@@ -192,6 +192,12 @@ func check(u, what: String, dc: int, advantage := false, disadvantage := false) 
 	return {"total": total, "roll": r["roll"], "rolls": r["rolls"], "bonus": bonus, "dc": dc, "success": total >= dc}
 
 
+## A dialogue / interactable check dict {"skill", "dc", "learn"?...}. Default: check() on its skill.
+## A ruleset may add result keys: "note" (a log line appended under the result, e.g. a skill learned).
+func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	return check(u, str(c.get("skill", "str")), dc, advantage)
+
+
 ## One raw stat roll against a difficulty, no proficiency (traps: interactables.json "save_dc").
 func stat_save(u, stat: String, dc: int) -> bool:
 	return Dice.d20() + int(u.mod_for(stat)) >= dc

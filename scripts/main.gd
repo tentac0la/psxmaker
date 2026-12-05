@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -110,6 +110,9 @@ func _ready() -> void:
 		_pbta_test.run(self)
 	elif "--pbta-pack-smoke" in OS.get_cmdline_user_args():   # -- --adventure pbta_hearth --pbta-pack-smoke
 		_pbta_test = PbtaPackSmoke.new()
+		_pbta_test.run(self)
+	elif "--shoes-test" in OS.get_cmdline_user_args():   # -- --adventure shoes_demo --shoes-test
+		_pbta_test = ShoesTest.new()
 		_pbta_test.run(self)
 	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
 		_brp_adv_test = BrpAdventureTest.new()
@@ -678,9 +681,9 @@ func _door_interact(door: Interactable) -> void:
 		return
 	var choices: Array = []
 	if door.data.has("lock_dc"):
-		choices.append({"text": "Pick the lock.", "check": {"skill": "sleight_of_hand", "dc": int(door.data["lock_dc"])}, "success": "ok", "failure": "fail"})
+		choices.append({"text": "Pick the lock.", "check": _learn_check({"skill": "sleight_of_hand", "dc": int(door.data["lock_dc"])}, door.data), "success": "ok", "failure": "fail"})
 	if door.data.has("break_dc"):
-		choices.append({"text": "Force it open.", "check": {"skill": "athletics", "dc": int(door.data["break_dc"])}, "success": "ok", "failure": "fail"})
+		choices.append({"text": "Force it open.", "check": _learn_check({"skill": "athletics", "dc": int(door.data["break_dc"])}, door.data), "success": "ok", "failure": "fail"})
 	choices.append({"text": "Leave it.", "next": ""})
 	mode = Mode.DIALOGUE
 	Dialogue.start_data({"start": "menu", "nodes": {
@@ -689,11 +692,18 @@ func _door_interact(door: Interactable) -> void:
 		"fail": {"speaker": door.display_name(), "portrait": "#5a4a5a", "text": "It holds. You can try again."}}})
 
 
+## An interactable's "learn" (skill name a ruleset may teach, e.g. Do Anything) rides on its checks.
+func _learn_check(c: Dictionary, idata: Dictionary) -> Dictionary:
+	if idata.has("learn"):
+		c["learn"] = str(idata["learn"])
+	return c
+
+
 func _trap_interact(trap: Interactable) -> void:
 	mode = Mode.DIALOGUE
 	Dialogue.start_data({"start": "menu", "nodes": {
 		"menu": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "A trap. Carefully...", "choices": [
-			{"text": "Disarm it.", "check": {"skill": "sleight_of_hand", "dc": int(trap.data.get("disarm_dc", 12))}, "success": "ok", "failure": "fail"},
+			{"text": "Disarm it.", "check": _learn_check({"skill": "sleight_of_hand", "dc": int(trap.data.get("disarm_dc", 12))}, trap.data), "success": "ok", "failure": "fail"},
 			{"text": "Leave it.", "next": ""}]},
 		"ok": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Disarmed.", "event": {"type": "disarm_trap", "uid": trap.uid}},
 		"fail": {"speaker": trap.display_name(), "portrait": "#8a2a2a", "text": "Click.", "event": {"type": "spring_trap", "uid": trap.uid}}}})

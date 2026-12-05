@@ -194,7 +194,7 @@ func _roll_check(choice: Dictionary) -> void:
 	for b in _choices.get_children():
 		b.queue_free()
 	var adv: bool = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
-	var r: Dictionary = Rules.check(u, skill, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
+	var r: Dictionary = Rules.ruleset.check_def(u, c, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
 	last_check = r
 	_speaker.text = "%s - %s check" % [u.display_name if u else "?", Rules.pretty(skill)]
 	_text.visible_ratio = 1.0
@@ -214,6 +214,8 @@ func _roll_check(choice: Dictionary) -> void:
 			lines.append("%s %s %s" % [m.display_name, Rules.ruleset.roll_text_short(mr), "ok" if mr["success"] else "X"])
 		_speaker.text = "Everyone - %s check" % Rules.pretty(skill)
 		_text.text = "%s   %s\n%s" % [Rules.ruleset.dc_text(dc), "SUCCESS" if ok else "FAILURE", "\n".join(lines)]
+	if r.has("note"):   # ruleset remark (shoes: a skill learned)
+		_text.text += "\n" + str(r["note"])
 	_text.add_theme_color_override("font_color", Color("#7aff8a") if ok else Color("#ff7a7a"))
 	if ok and choice.has("xp"):
 		GameState.add_xp(int(choice["xp"]))

@@ -130,6 +130,7 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | `damage_expr(user, ab, expr)` | Rewrite damage dice (PbtA `CLASS` = playbook die) | unchanged |
 | `final_damage(user, ab, target, dmg, expr, roll)` | **The** damage hook: bonuses, partial-hit scaling, armor soak | unchanged |
 | `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
+| `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. Shoes uses it to learn skills | `check(u, c.skill, dc, adv)` |
 | `item_use(spec, target)`, `dialogue_event(ev, party)` | `{"type": "ruleset", ...}` items / dialogue events | none |
 | `creator_scores`, `creator_tabs`, `creator_picks_title`, `creator_picks`, `creator_finish`, `starting_hp`, `class_summary` | **The** creator hook set for the shared `character_creator.gd` (point buy or array; tabs Identity/Origin/Abilities/Skills/Picks/Look). A ruleset may instead return its own scene from `ui_path("creator")` (BRP) | 5e point buy |
 | Dialogue `"ruleset"` (per file) | Checks validated / edited against that ruleset; without it, any adventure's ruleset is accepted | — |
