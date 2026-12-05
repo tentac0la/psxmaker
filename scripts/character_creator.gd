@@ -6,16 +6,18 @@ extends Control
 
 const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
-const POINTS := 27
-const COST := {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
-const EXTRA_SKILLS := 2
-## Point-buy spreads per class (27 points each), used by "Recommended".
+## Score method, tabs, picks, classes and HP come from the ruleset (Rules.ruleset.creator_*()):
+## 5e = 27-point buy + Origin + Skills; PbtA = standard array + a Playbook tab of picks.
 const DIRS := ["down", "left", "up", "right"]
 const PREVIEW_ANIMS := ["idle", "walk", "slash", "spellcast"]
 
 var look: Dictionary = {}
 var stats: Dictionary = {}
-var cls := "fighter"
+var cls := ""
+var picks: Dictionary = {}   # ruleset picks tab: pick id -> option id
+var _scores: Dictionary = {}   # Rules.ruleset.creator_scores()
+var _tabs: PackedStringArray = []
+var _picks_box: VBoxContainer
 var extra_skills: Array = []
 var background := "soldier"
 var bonus_two := "str"     # background: +2 to this...
@@ -57,7 +59,9 @@ var _comp_status: Label
 
 func _ready() -> void:
 	look = Appearance.default_look()
-	cls = "fighter"
+	_scores = Rules.ruleset.creator_scores()
+	_tabs = Rules.ruleset.creator_tabs()
+	cls = Rules.ruleset.default_class()
 	stats = preset(cls)
 	_build()
 	_refresh_all()
@@ -65,16 +69,40 @@ func _ready() -> void:
 
 # --- Rules ---------------------------------------------------------------------------
 
+func classes() -> Dictionary:
+	return Rules.ruleset.class_table()
+
+
+func array_mode() -> bool:
+	return str(_scores.get("mode", "")) == "array"
+
+
+func has_tab(t: String) -> bool:
+	return t in _tabs
+
+
+func cost(v: int) -> int:
+	var c: Dictionary = _scores.get("cost", {})
+	return int(c.get(v, c.get(str(v), 0)))
+
+
+## Point buy: points left (negative = overspent). Array: 0 when the scores are exactly the array, else -1.
 func points_left() -> int:
+	if array_mode():
+		var want: Array = _scores.get("array", []).map(func(x): return int(x))
+		var have: Array = Unit.STATS.map(func(st): return int(stats[st]))
+		want.sort()
+		have.sort()
+		return 0 if want == have else -1
 	var used := 0
 	for st in Unit.STATS:
-		used += int(COST[int(stats[st])])
-	return POINTS - used
+		used += cost(int(stats[st]))
+	return int(_scores.get("points", 27)) - used
 
 
 ## Recommended point-buy scores for a class (classes.json "preset").
 func preset(c: String) -> Dictionary:
-	var p: Dictionary = GameState.classes_db.get(c, {}).get("preset", {"str": 10, "dex": 14, "con": 14, "int": 10, "wis": 12, "cha": 13})
+	var p: Dictionary = classes().get(c, {}).get("preset", {"str": 10, "dex": 14, "con": 14, "int": 10, "wis": 12, "cha": 13})
 	var out := {}
 	for st in Unit.STATS:
 		out[st] = int(p.get(st, 10))
@@ -82,7 +110,7 @@ func preset(c: String) -> Dictionary:
 
 
 func class_skills() -> Array:
-	return GameState.classes_db.get(cls, {}).get("skills", [])
+	return classes().get(cls, {}).get("skills", [])
 
 
 func bg() -> Dictionary:
@@ -92,6 +120,8 @@ func bg() -> Dictionary:
 ## Point-buy scores plus the background's bonuses.
 func final_stats() -> Dictionary:
 	var out := stats.duplicate()
+	if not has_tab("Origin"):
+		return out
 	var allowed: Array = bg().get("abilities", [])
 	if bonus_spread:
 		for st in allowed:
@@ -107,20 +137,25 @@ func final_stats() -> Dictionary:
 ## The finished character as a units.json-style entry.
 func build_def() -> Dictionary:
 	var nm := _name.text.strip_edges()
-	var feat := str(bg().get("feat", ""))
-	return {
+	var feat := str(bg().get("feat", "")) if has_tab("Origin") else ""
+	var def := {
 		"name": nm if nm != "" else "Hero", "class": cls, "level": 1, "stats": final_stats(),
 		"skills": extra_skills.duplicate() + bg().get("skills", []).filter(func(k): return k not in class_skills()),
 		"ac": 10, "color": "#e8d27a", "background": background, "deity": deity,
 		"feats": [feat] if feat != "" else [], "choices": [first_choice] if first_choice != "" else [],
-		"equipment": GameState.classes_db.get(cls, {}).get("equipment", {}).duplicate(), "appearance": look.duplicate(true),
+		"equipment": classes().get(cls, {}).get("equipment", {}).duplicate(), "appearance": look.duplicate(true),
 		"species": str(look.get("species", "human")),
 		"speed": float(Appearance.species(str(look.get("species", ""))).get("speed", 9.0)),
 		"resists": Appearance.species(str(look.get("species", ""))).get("resists", []).duplicate(),
 		# the creator's own inputs, so "Load" can bring this character back for editing
 		"_creator": {"stats": stats.duplicate(), "bonus_two": bonus_two, "bonus_one": bonus_one, "spread": bonus_spread,
-			"extra_skills": extra_skills.duplicate()},
+			"extra_skills": extra_skills.duplicate(), "picks": picks.duplicate()},
 	}
+	if not has_tab("Origin"):   # systems without 5e backgrounds/feats/deities
+		for k in ["background", "deity", "feats"]:
+			def.erase(k)
+	Rules.ruleset.creator_finish(def, picks)
+	return def
 
 
 # --- Companions (editor runs only) ---------------------------------------------------------
@@ -165,7 +200,7 @@ func save_companion() -> void:
 		_comp_status.text = "Give them an id."
 		return
 	var def := build_def()
-	if deity == "none":
+	if deity == "none" or not has_tab("Origin"):
 		def.erase("deity")
 	var all: Dictionary = GameState.load_json("res://data/units.json")
 	var existed: bool = all.has(id)
@@ -203,25 +238,28 @@ func load_companion(id: String) -> void:
 		bonus_one = str(cr.get("bonus_one", bonus_one))
 		bonus_spread = bool(cr.get("spread", false))
 		extra_skills = cr.get("extra_skills", []).duplicate()
+		picks = cr.get("picks", {}).duplicate()
 	else:
 		stats = preset(cls)
 	first_choice = str(d.get("choices", [""])[0]) if not d.get("choices", []).is_empty() else ""
 	for i in _class_pick.item_count:
 		if _class_pick.get_item_metadata(i) == cls:
 			_class_pick.select(i)
-	for i in _bg_pick.item_count:
-		if _bg_pick.get_item_metadata(i) == background:
-			_bg_pick.select(i)
-	_spread.button_pressed = bonus_spread
+	if has_tab("Origin"):
+		for i in _bg_pick.item_count:
+			if _bg_pick.get_item_metadata(i) == background:
+				_bg_pick.select(i)
+		_spread.button_pressed = bonus_spread
 	_refresh_all()
-	_refresh_origin()
+	if has_tab("Origin"):
+		_refresh_origin()
 	_comp_status.text = "Loaded '%s'." % id + ("" if not cr.is_empty() else " Ability scores reset to the class preset (made before the creator could save them).")
 
 
 func begin() -> void:
 	GameState.reset()
 	GameState.set_player(build_def())
-	if deity != "none":
+	if deity != "none" and has_tab("Origin"):
 		GameState.set_flag("deity_" + deity, true)   # dialogue can check it: "if": "deity_dawn"
 	get_tree().change_scene_to_file(GAME)
 
@@ -288,7 +326,7 @@ func _refresh_all() -> void:
 
 
 func _refresh_class() -> void:
-	var c: Dictionary = GameState.classes_db.get(cls, {})
+	var c: Dictionary = classes().get(cls, {})
 	if _class_pick:   # keep the dropdown on the actual class (it showed the first entry at start)
 		for i in _class_pick.item_count:
 			if _class_pick.get_item_metadata(i) == cls and _class_pick.selected != i:
@@ -306,28 +344,36 @@ func _refresh_class() -> void:
 		for i in _choice_pick.item_count:
 			if _choice_pick.get_item_metadata(i) == first_choice:
 				_choice_pick.select(i)
-	_class_info.text = "Hit die d%d   Saves: %s\nSkills: %s\nSpellcasting: %s" % [int(c.get("hit_die", 8)),
-		", ".join(c.get("saves", [])).to_upper(), ", ".join(c.get("skills", []).map(func(k): return Rules.pretty(k))),
-		str(c.get("spell_stat", "")).to_upper() if str(c.get("spell_stat", "")) != "" else "none"]
+	_class_info.text = Rules.ruleset.class_summary(c)
+	_refresh_picks()
 	_refresh_summary()
 
 
 func _refresh_stats() -> void:
 	for st in Unit.STATS:
 		var v := int(stats[st])
-		_stat_labels[st].text = "%s  %2d  (%+d)   cost %d" % [st.to_upper(), v, Rules.mod(v), int(COST[v])]
-	_points_label.text = "Points left: %d / %d" % [points_left(), POINTS]
+		if array_mode():
+			_stat_labels[st].text = "%s  %2d  (%+d)" % [st.to_upper(), v, Rules.ruleset.stat_mod(v)]
+		else:
+			_stat_labels[st].text = "%s  %2d  (%+d)   cost %d" % [st.to_upper(), v, Rules.ruleset.stat_mod(v), cost(v)]
+	if array_mode():
+		_points_label.text = "Assign %s (each once)%s" % [", ".join(_scores.get("array", []).map(func(x): return str(int(x)))),
+			"" if points_left() == 0 else "   - a value is used twice"]
+	else:
+		_points_label.text = "Points left: %d / %d" % [points_left(), int(_scores.get("points", 27))]
 	_refresh_summary()
 
 
 func _refresh_skills() -> void:
+	if _skills_note == null:
+		return
 	var cs := class_skills()
 	extra_skills = extra_skills.filter(func(k): return k not in cs)
 	for k in _skill_boxes:
 		var b: CheckBox = _skill_boxes[k]
 		b.set_pressed_no_signal(k in cs or k in extra_skills)
-		b.disabled = k in cs or (k not in extra_skills and extra_skills.size() >= EXTRA_SKILLS)
-	_skills_note.text = "Class skills are fixed. Pick %d more (%d chosen)." % [EXTRA_SKILLS, extra_skills.size()]
+		b.disabled = k in cs or (k not in extra_skills and extra_skills.size() >= int(_scores.get("extra_skills", 0)))
+	_skills_note.text = "Class skills are fixed. Pick %d more (%d chosen)." % [int(_scores.get("extra_skills", 0)), extra_skills.size()]
 	_refresh_summary()
 
 
@@ -337,17 +383,25 @@ func _refresh_summary() -> void:
 	var ok := points_left() >= 0
 	_begin.disabled = not ok
 	var fs := final_stats()
-	var needs_god: bool = cls in ["cleric", "paladin"] and deity == "none"
-	_summary.text = "%s the %s %s   HP %d\n%s%s" % [_name.text if _name.text != "" else "Hero",
-		str(bg().get("name", "")), GameState.classes_db.get(cls, {}).get("name", cls),
-		int(GameState.classes_db.get(cls, {}).get("hit_die", 8)) + Rules.mod(int(fs["con"])),
-		"" if ok else "(too many points spent) ", "(clerics and paladins serve a god: pick one in Origin)" if needs_god else ""]
+	var needs_god: bool = has_tab("Origin") and cls in ["cleric", "paladin"] and deity == "none"
+	_summary.text = "%s the %s%s   %s %d\n%s%s" % [_name.text if _name.text != "" else "Hero",
+		(str(bg().get("name", "")) + " ") if has_tab("Origin") else "", classes().get(cls, {}).get("name", cls),
+		Rules.ruleset.health_label(), Rules.ruleset.starting_hp(classes().get(cls, {}), fs),
+		"" if ok else ("(each array value once) " if array_mode() else "(too many points spent) "), "(clerics and paladins serve a god: pick one in Origin)" if needs_god else ""]
 	_begin.disabled = not ok or needs_god
 
 
 func _change_stat(st: String, d: int) -> void:
+	if array_mode():   # step through the array's values
+		var vals: Array = _scores.get("array", []).map(func(x): return int(x))
+		vals.sort()
+		var i := vals.find(int(stats[st]))
+		stats[st] = vals[wrapi(i + d, 0, vals.size())]
+		Audio.sfx("blip")
+		_refresh_stats()
+		return
 	var v := int(stats[st]) + d
-	if v < 8 or v > 15:
+	if v < int(_scores.get("min", 8)) or v > int(_scores.get("max", 15)):
 		return
 	var old := int(stats[st])
 	stats[st] = v
@@ -429,9 +483,9 @@ func _build() -> void:
 	_species_info = UIKit.label(idt, "", 11)
 	UIKit.label(idt, "Class")
 	_class_pick = OptionButton.new()
-	for c in GameState.classes_db:
+	for c in classes():
 		if not c.begins_with("_"):
-			_class_pick.add_item(str(GameState.classes_db[c].get("name", c)))
+			_class_pick.add_item(str(classes()[c].get("name", c)))
 			_class_pick.set_item_metadata(_class_pick.item_count - 1, c)
 	_class_pick.item_selected.connect(func(i):
 		cls = _class_pick.get_item_metadata(i)
@@ -447,7 +501,15 @@ func _build() -> void:
 	idt.add_child(_choice_pick)
 	UIKit.label(idt, "Your character replaces the companion of the same class.", 11).modulate = Color(1, 1, 1, 0.6)
 
-	_build_origin(tabs)
+	if has_tab("Origin"):
+		_build_origin(tabs)
+	if has_tab("Picks"):
+		var pk := ScrollContainer.new()
+		pk.name = Rules.ruleset.creator_picks_title()
+		tabs.add_child(pk)
+		_picks_box = VBoxContainer.new()
+		_picks_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pk.add_child(_picks_box)
 
 	var ab := VBoxContainer.new()
 	ab.name = "Abilities"
@@ -462,8 +524,14 @@ func _build() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		_stat_labels[s] = l
 	UIKit.button(ab, "Recommended for class", func(): stats = preset(cls); _refresh_stats())
-	UIKit.label(ab, "27-point buy: scores 8-15. 14 costs 7, 15 costs 9.", 11).modulate = Color(1, 1, 1, 0.6)
+	UIKit.label(ab, str(_scores.get("note", "27-point buy: scores 8-15. 14 costs 7, 15 costs 9.")), 11).modulate = Color(1, 1, 1, 0.6)
 
+	if has_tab("Skills"):
+		_build_skills(tabs)
+	_build_look(tabs)
+
+
+func _build_skills(tabs: TabContainer) -> void:
 	var sk := ScrollContainer.new()
 	sk.name = "Skills"
 	tabs.add_child(sk)
@@ -473,11 +541,11 @@ func _build() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	skc.add_child(grid)
-	var names: Array = Rules.data.get("skills", {}).keys()
+	var names: Array = Rules.ruleset.skills().keys()
 	names.sort()
 	for k in names:
 		var b := CheckBox.new()
-		b.text = "%s (%s)" % [Rules.pretty(k), str(Rules.data["skills"][k]).to_upper()]
+		b.text = "%s (%s)" % [Rules.pretty(k), str(Rules.ruleset.skills()[k]).to_upper()]
 		b.add_theme_font_size_override("font_size", 11)
 		b.toggled.connect(func(on):
 			if on and k not in extra_skills:
@@ -488,6 +556,8 @@ func _build() -> void:
 		grid.add_child(b)
 		_skill_boxes[k] = b
 
+
+func _build_look(tabs: TabContainer) -> void:
 	var lk := ScrollContainer.new()
 	lk.name = "Look"
 	tabs.add_child(lk)
@@ -613,3 +683,34 @@ func _refresh_origin() -> void:
 	var d: Dictionary = GameState.deities_db.get(deity, {})
 	_deity_info.text = ("Domains: %s\n" % ", ".join(d.get("domains", [])) if not d.get("domains", []).is_empty() else "") + str(d.get("desc", ""))
 	_refresh_summary()
+
+
+# --- Ruleset picks (PbtA: drive, gear...) ------------------------------------------------------
+
+func _refresh_picks() -> void:
+	if _picks_box == null:
+		return
+	for c in _picks_box.get_children():
+		c.queue_free()
+	for pk in Rules.ruleset.creator_picks(cls):
+		var pid := str(pk.get("id", ""))
+		var opts: Array = pk.get("options", [])
+		if opts.is_empty():
+			continue
+		if not opts.any(func(o): return str(o.get("id", "")) == str(picks.get(pid, ""))):
+			picks[pid] = str(opts[0].get("id", ""))
+		UIKit.label(_picks_box, str(pk.get("label", pid)))
+		var ob := OptionButton.new()
+		for o in opts:
+			ob.add_item(str(o.get("name", o.get("id", ""))))
+			ob.set_item_metadata(ob.item_count - 1, str(o.get("id", "")))
+			if str(o.get("id", "")) == str(picks[pid]):
+				ob.select(ob.item_count - 1)
+		_picks_box.add_child(ob)
+		var info := UIKit.label(_picks_box, "", 11)
+		var show := func():
+			for o in opts:
+				if str(o.get("id", "")) == str(picks[pid]):
+					info.text = str(o.get("desc", ""))
+		show.call()
+		ob.item_selected.connect(func(i): picks[pid] = str(ob.get_item_metadata(i)); show.call(); _refresh_summary())

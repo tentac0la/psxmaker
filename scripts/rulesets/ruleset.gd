@@ -80,6 +80,7 @@ static func active() -> Ruleset:
 	return create(GameData.table("rules"))
 
 
+
 # --- Identity / data ----------------------------------------------------------------
 
 func display_name() -> String:
@@ -101,7 +102,45 @@ func validate(_p: Array) -> void:
 	pass
 
 
+## Called once when the ruleset becomes active in game: hook Rules events here
+## (Rules.hook("attack_resolved", ...)). Hooks are cleared when the ruleset changes.
+func attach(_rules: Node) -> void:
+	pass
+
+
+## The ruleset's own data folder: data/rulesets/<id>/. Rule tables live there (read with rule_table);
+## content packs there (units/abilities/items/statuses .json) are merged into the shared tables
+## by GameData.content(), so rooms and dialogue reference them by id like any other content.
+func data_dir() -> String:
+	return "res://data/rulesets/%s/" % id
+
+
+func rule_table(table_name: String) -> Dictionary:
+	var path := data_dir() + table_name + ".json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+## Classes / playbooks / archetypes: id -> definition (Unit.class_def, the creator).
+func class_table() -> Dictionary:
+	return {}
+
+
+## Class for test runs and F6 when no character was made (--player-class overrides).
+func default_class() -> String:
+	var ids: Array = class_table().keys().filter(func(k): return not str(k).begins_with("_"))
+	return str(ids[0]) if not ids.is_empty() else ""
+
+
 # --- Stats, skills, checks ----------------------------------------------------------
+
+## Modifier for a raw stat score (Unit.mod). Default: the 5e table.
+func stat_mod(score: int) -> int:
+	return floori((score - 10) / 2.0)
+
+
 
 ## Raw stats a check can name ("str", ...). Editors and the validator use it.
 func stats() -> PackedStringArray:
@@ -183,6 +222,17 @@ func roll_text_short(r: Dictionary) -> String:
 	return "[%d]%+d = %d" % [r["roll"], r["bonus"], r["total"]]
 
 
+## The result word in the dialogue box ("SUCCESS"). A check() result may carry "branch"
+## (e.g. "partial") to send the dialogue to the choice's node of that name.
+func result_text(r: Dictionary) -> String:
+	return "SUCCESS" if r["success"] else "FAILURE"
+
+
+## True when check() can return "branch": "partial" (a mixed result); editors offer a Partial target.
+func has_partial_results() -> bool:
+	return false
+
+
 ## Opposed side of a contested check from a raw stat block (dialogue "vs").
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 	return Dice.d20()
@@ -207,6 +257,17 @@ func attack_bonus(_user, _ability: Dictionary) -> int:
 ## The number an attack has to beat ("AC" in 5e).
 func defense(u) -> int:
 	return int(u.get("ac"))
+
+
+## The number `attacker`'s attack on `target` has to beat (combat + AI). Default: defense(target).
+func defense_against(_attacker, target) -> int:
+	return defense(target)
+
+
+## Damage expression after combat's MOD/LEVEL substitution (a ruleset can swap in its own dice).
+func damage_expr(_user, _ability: Dictionary, expr: String) -> String:
+	return expr
+
 
 
 ## One attack roll. Returns {"roll", "total", "hit", "crit"}.
@@ -301,6 +362,41 @@ func defense_label() -> String:
 ## Stat-block lines for the character sheet (pause menu / inspect), under the name line.
 func sheet_lines(u) -> Array:
 	return ["%s %d / %d   %s %d   Move %.0f m" % [health_label(), u.hp, u.max_hp, defense_label(), defense(u), u.speed]]
+
+
+## Character creator (scripts/character_creator.gd asks these).
+## Scores: {"mode": "point_buy", "points", "min", "max", "cost": {score: cost}} or {"mode": "array", "array": [..]}.
+func creator_scores() -> Dictionary:
+	return {"mode": "array", "array": [10, 10, 10, 10, 10, 10]}
+
+
+## Which creator tabs to show: Identity, Origin, Abilities, Skills, Picks, Look.
+func creator_tabs() -> PackedStringArray:
+	return PackedStringArray(["Identity", "Abilities", "Look"])
+
+
+## Title of the "Picks" tab and its picks for class `cls`: [{"id", "label", "options": [{"id", "name", "desc"}]}].
+func creator_picks_title() -> String:
+	return "Picks"
+
+
+func creator_picks(_cls: String) -> Array:
+	return []
+
+
+## Finish the units.json-style def the creator built (picks: pick id -> option id).
+func creator_finish(_def: Dictionary, _picks: Dictionary) -> void:
+	pass
+
+
+## Starting health for a class def and final scores (creator summary).
+func starting_hp(_class_def: Dictionary, _scores: Dictionary) -> int:
+	return 10
+
+
+## One-paragraph class info under the class dropdown.
+func class_summary(c: Dictionary) -> String:
+	return str(c.get("desc", ""))
 
 
 ## Ruleset-owned screens: "creator" (a scene), "level_up" and "spellbook" (node scripts with

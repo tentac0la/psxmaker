@@ -21,6 +21,39 @@ func supports_module(module_id: String) -> bool:
 	return module_id in MODULES
 
 
+## classes.json (GameState in game, GameData in editor tools).
+func class_table() -> Dictionary:
+	var gs = Engine.get_main_loop().root.get_node_or_null("GameState") if Engine.get_main_loop() is SceneTree else null
+	return gs.classes_db if gs else GameData.table("classes")
+
+
+func default_class() -> String:
+	return "fighter"
+
+
+# --- Character creator: 27-point buy, background (Origin), extra skills ------------------
+
+const POINT_COST := {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+
+
+func creator_scores() -> Dictionary:
+	return {"mode": "point_buy", "points": 27, "min": 8, "max": 15, "cost": POINT_COST, "extra_skills": 2}
+
+
+func creator_tabs() -> PackedStringArray:
+	return PackedStringArray(["Identity", "Origin", "Abilities", "Skills", "Look"])
+
+
+func starting_hp(c: Dictionary, scores: Dictionary) -> int:
+	return int(c.get("hit_die", 8)) + ability_mod(int(scores.get("con", 10)))
+
+
+func class_summary(c: Dictionary) -> String:
+	return "Hit die d%d   Saves: %s\nSkills: %s\nSpellcasting: %s" % [int(c.get("hit_die", 8)),
+		", ".join(c.get("saves", [])).to_upper(), ", ".join(c.get("skills", []).map(func(k): return check_label(k))),
+		str(c.get("spell_stat", "")).to_upper() if str(c.get("spell_stat", "")) != "" else "none"]
+
+
 # --- Stats, skills, checks ----------------------------------------------------------
 
 static func ability_mod(score: int) -> int:

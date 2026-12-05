@@ -26,7 +26,7 @@ extends RoomMarker
 func _validate_property(property: Dictionary) -> void:
 	match property["name"]:
 		"unit_id":
-			GameData.enum_hint(property, GameData.keys("units"))
+			GameData.enum_hint(property, PackedStringArray(GameData.content("units").keys().filter(func(k): return not str(k).begins_with("_"))))
 		"dialogue":
 			GameData.enum_hint(property, GameData.file_ids("res://data/dialogue", "json"), true)
 
@@ -37,7 +37,7 @@ func to_def(room_id: String) -> Dictionary:
 
 
 func _build_preview(root: Node3D) -> void:
-	var data: Dictionary = GameData.table("units").get(unit_id, {})
+	var data: Dictionary = GameData.content("units").get(unit_id, {})
 	var s := Sprite3D.new()
 	var sheet: Dictionary = GameData.table("sprites").get(str(data.get("sprite", unit_id)), {})
 	if not sheet.is_empty() and ResourceLoader.exists(str(sheet["texture"])):

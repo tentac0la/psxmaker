@@ -113,7 +113,7 @@ const STATS := ["str", "dex", "con", "int", "wis", "cha"]
 
 
 func class_def() -> Dictionary:
-	return GameState.classes_db.get(cls, {})
+	return Rules.ruleset.class_table().get(cls, {})   # 5e: classes.json; other rulesets: their own table
 
 
 ## Features unlocked so far: [{abilities, passives}] from class levels + chosen options,
@@ -375,7 +375,7 @@ func uses_key(ability_id: String) -> String:
 
 
 func mod(stat: String) -> int:
-	return Rules.mod(int(scores.get(stat, 10)))
+	return Rules.ruleset.stat_mod(int(scores.get(stat, 10)))
 
 
 func proficiency() -> int:

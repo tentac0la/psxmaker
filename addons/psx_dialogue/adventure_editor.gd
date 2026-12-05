@@ -112,7 +112,7 @@ func _show() -> void:
 		return
 	var a: Dictionary = data[sel]
 	var rooms: Array = Array(GameData.file_ids("res://rooms/", "tscn")).filter(func(r): return r != "camp" and not str(r).begins_with("selftest"))
-	var units: Dictionary = GameData.table("units")
+	var units: Dictionary = GameData.content("units")
 	var a_rs := str(a.get("ruleset", ""))
 	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and (units[k].has("class") \
 		or (a_rs != "" and str(units[k].get("ruleset", "")) == a_rs and str(units[k].get("kind", "")) == "character")))

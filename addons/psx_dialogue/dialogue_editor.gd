@@ -159,6 +159,14 @@ func _changed(relist := false) -> void:
 
 # --- Lines list --------------------------------------------------------------------------
 
+## The ruleset this dialogue's checks use: its own "ruleset" field (dialogues for another system's
+## adventure), else the active one in rules.json.
+func _ruleset() -> Ruleset:
+	if data.has("ruleset") and Ruleset.exists(str(data["ruleset"])):
+		return Ruleset.create(GameData.table("rules"), str(data["ruleset"]))
+	return Ruleset.active()
+
+
 func nodes() -> Dictionary:
 	return data.get("nodes", {})
 
@@ -249,7 +257,7 @@ func _rename(old: String, new_id: String) -> void:
 			if n.get(key, "") == old:
 				n[key] = new_id
 		for c in n.get("choices", []):
-			for key in ["next", "success", "failure"]:
+			for key in ["next", "success", "failure", "partial"]:
 				if c.get(key, "") == old:
 					c[key] = new_id
 	sel = new_id
@@ -429,7 +437,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		v.add_child(r1)
 		_label(r1, "Skill")
 		var sk := OptionButton.new()
-		var rs := Ruleset.active()   # the skills/stats/saves come from the active ruleset
+		var rs := _ruleset()   # the skills/stats/saves come from this dialogue's ruleset
 		var stat_ids := rs.stats()
 		for o in rs.check_ids():
 			sk.add_item(str(o).capitalize() if not o in stat_ids else o.to_upper())
@@ -454,7 +462,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		var wh := OptionButton.new()
 		var whos := [["Best in party", "best"], ["Party leader", "leader"], ["The player", "player"], ["Everyone (all must pass)", "all"]]
 		for u in GameData.table("start").get("companions", []):
-			whos.append([str(GameData.table("units").get(u, {}).get("name", u)), u])
+			whos.append([str(GameData.content("units").get(u, {}).get("name", u)), u])
 		for w in whos:
 			wh.add_item(w[0])
 			wh.set_item_metadata(wh.item_count - 1, w[1])
@@ -483,8 +491,8 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 			_show_line())
 		if ck.has("vs"):
 			var vs: Dictionary = ck["vs"]
-			_pick_row(rv, "", vs, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
-			_pick_row(rv, "using", vs, "stat", Array(Ruleset.active().stats()))
+			_pick_row(rv, "", vs, "unit", GameData.content("units").keys().filter(func(k): return not str(k).begins_with("_")))
+			_pick_row(rv, "using", vs, "stat", Array(_ruleset().stats()))
 			dc.editable = false
 			dc.tooltip_text = "Not used: the opponent rolls."
 		var r2 := HBoxContainer.new()
@@ -493,6 +501,9 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		_target(r2, str(c.get("success", "")), func(x): _put(c, "success", x))
 		_label(r2, "  Fail → ")
 		_target(r2, str(c.get("failure", "")), func(x): _put(c, "failure", x))
+		if _ruleset().has_partial_results():   # PbtA 7-9: mixed result
+			_label(r2, "  Partial → ")
+			_target(r2, str(c.get("partial", "")), func(x): _put(c, "partial", x))
 	else:
 		var r := HBoxContainer.new()
 		v.add_child(r)
@@ -718,7 +729,7 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 			_pick_row(parent, "Companion", ev, "unit", _companion_ids())
 			_hint(parent, "Joins the party if there's room, else waits at camp. Their copy in this room leaves with you.")
 		"allies":
-			_pick_row(parent, "Who", ev, "unit", GameData.table("units").keys().filter(func(k): return not str(k).begins_with("_")))
+			_pick_row(parent, "Who", ev, "unit", GameData.content("units").keys().filter(func(k): return not str(k).begins_with("_")))
 			var r := HBoxContainer.new()
 			parent.add_child(r)
 			_label(r, "How many")
@@ -775,7 +786,7 @@ func _event_box(parent: Control, n: Dictionary) -> void:
 
 ## Companions the player can have (units with a class).
 func _companion_ids() -> Array:
-	var u: Dictionary = GameData.table("units")
+	var u: Dictionary = GameData.content("units")
 	return u.keys().filter(func(k): return u[k] is Dictionary and u[k].has("class"))
 
 
@@ -869,12 +880,12 @@ func _refresh_problems() -> Dictionary:
 		var n: Dictionary = nodes()[id]
 		var links: Array = [["next", n], ["else", n]]
 		for c in n.get("choices", []):
-			links += [["next", c], ["success", c], ["failure", c]]
+			links += [["next", c], ["success", c], ["failure", c], ["partial", c]]
 			if str(c.get("text", "")).strip_edges() == "":
 				msgs.append("%s: a choice has no text." % id)
 				bad[id] = true
 			var sk := str(c.get("check", {}).get("skill", ""))
-			if c.has("check") and not Ruleset.active().is_check_id(sk):
+			if c.has("check") and not _ruleset().is_check_id(sk):
 				msgs.append("%s: unknown skill '%s'." % [id, sk])
 				bad[id] = true
 		for l in links:

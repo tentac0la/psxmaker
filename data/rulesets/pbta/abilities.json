@@ -1,0 +1,164 @@
+{
+	"_doc": "PbtA abilities (content pack merged into abilities). move: the move this action rolls (moves.json; stat from there). CLASS in damage = the playbook's damage die (monsters: their own dice). piercing N ignores N armor.",
+	"pb_hack_and_slash": {
+		"name": "Hack and Slash",
+		"move": "hack_and_slash",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "str",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "CLASS"
+	},
+	"pb_volley": {
+		"name": "Volley",
+		"move": "volley",
+		"anim": "shoot",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 12.0,
+		"damage": "CLASS"
+	},
+	"pb_called_shot": {
+		"name": "Called Shot",
+		"move": "volley",
+		"anim": "shoot",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 12.0,
+		"damage": "CLASS",
+		"cost": "action",
+		"uses": 2,
+		"apply_status": "pb_hobbled",
+		"status_rounds": 2
+	},
+	"pb_backstab": {
+		"name": "Backstab",
+		"move": "backstab",
+		"anim": "slash",
+		"type": "attack",
+		"stat": "dex",
+		"weapon": true,
+		"range": 1.6,
+		"damage": "CLASS",
+		"extra_damage": "1d6",
+		"uses": 2
+	},
+	"pb_defend": {
+		"name": "Defend",
+		"move": "defend",
+		"anim": "spellcast",
+		"type": "buff",
+		"cost": "bonus",
+		"range": 3.0,
+		"effects": {
+			"status": "pb_defended",
+			"rounds": 1
+		}
+	},
+	"pb_magic_missile": {
+		"name": "Magic Missile",
+		"move": "cast_a_spell",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "int",
+		"range": 12.0,
+		"damage": "2d4",
+		"element": "force"
+	},
+	"pb_sleep": {
+		"name": "Sleep",
+		"move": "cast_a_spell",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "int",
+		"range": 10.0,
+		"damage": "0",
+		"aoe_radius": 2.0,
+		"friendly_fire": false,
+		"apply_status": "asleep",
+		"status_rounds": 2,
+		"uses": 1
+	},
+	"pb_invisibility": {
+		"name": "Invisibility",
+		"move": "",
+		"anim": "spellcast",
+		"type": "buff",
+		"range": 6.0,
+		"uses": 1,
+		"effects": {
+			"status": "pb_invisible",
+			"rounds": 3
+		}
+	},
+	"pb_cure_light_wounds": {
+		"name": "Cure Light Wounds",
+		"anim": "spellcast",
+		"type": "heal",
+		"range": 6.0,
+		"amount": "1d8",
+		"uses": 3
+	},
+	"pb_bless": {
+		"name": "Bless",
+		"anim": "spellcast",
+		"type": "buff",
+		"cost": "bonus",
+		"range": 9.0,
+		"uses": 2,
+		"effects": {
+			"status": "pb_blessed",
+			"rounds": 3
+		}
+	},
+	"pb_turn_undead": {
+		"name": "Turn Undead",
+		"move": "turn_undead",
+		"anim": "spellcast",
+		"type": "attack",
+		"stat": "wis",
+		"range": 0,
+		"aoe_radius": 3.0,
+		"aoe_center": "self",
+		"friendly_fire": false,
+		"damage": "0",
+		"element": "radiant",
+		"apply_status": "pb_turned",
+		"status_rounds": 1,
+		"uses": 1
+	},
+	"pb_ghoul_talons": {
+		"name": "Talons",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d8",
+		"piercing": 1
+	},
+	"pb_zombie_bite": {
+		"name": "Bite",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"pb_wight_wolf_pounce": {
+		"name": "Pounce",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d6+1",
+		"piercing": 1
+	},
+	"pb_vampire_force": {
+		"name": "Supernatural force",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d8+5",
+		"piercing": 1
+	}
+}

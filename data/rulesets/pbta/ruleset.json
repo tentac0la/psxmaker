@@ -1,0 +1,5 @@
+{
+	"_doc": "Ruleset registry entry (docs/ruleset_layer.md). Rules text adapted from the Dungeon World SRD (Sage LaTorra, Adam Koebel; HTML SRD by Andrew Codispoti), CC-BY 3.0; see LICENSE.md here.",
+	"name": "Monster hunt (PbtA, Dungeon World SRD)",
+	"script": "res://scripts/rulesets/pbta/ruleset.gd"
+}

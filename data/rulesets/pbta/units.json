@@ -1,0 +1,334 @@
+{
+	"_doc": "PbtA units (content pack): the hunters (one sample character per playbook; the player replaces the one of their playbook) and the threats (Dungeon World SRD, Legions of the Undead, CC-BY 3.0). armor: damage soaked. Monsters roll nothing: the hunters defy them.",
+	"pb_brawler": {
+		"name": "[PLACEHOLDER] Brawler",
+		"class": "pb_brawler",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"stats": {
+			"str": 16,
+			"con": 15,
+			"dex": 13,
+			"wis": 12,
+			"cha": 9,
+			"int": 8
+		},
+		"equipment": {
+			"weapon": "pb_long_sword",
+			"armor": "pb_scale_armor"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"picks": {
+			"drive": "good"
+		},
+		"dialogue": "hunt_companion"
+	},
+	"pb_tracker": {
+		"name": "[PLACEHOLDER] Tracker",
+		"class": "pb_tracker",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"stats": {
+			"dex": 16,
+			"wis": 15,
+			"con": 13,
+			"str": 12,
+			"int": 9,
+			"cha": 8
+		},
+		"equipment": {
+			"weapon": "pb_short_sword",
+			"ranged": "pb_hunters_bow",
+			"armor": "pb_leather_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "good"
+		},
+		"dialogue": "hunt_companion"
+	},
+	"pb_sneak": {
+		"name": "[PLACEHOLDER] Sneak",
+		"class": "pb_sneak",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a8a8a",
+		"stats": {
+			"dex": 16,
+			"cha": 15,
+			"int": 13,
+			"con": 12,
+			"wis": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pb_dagger",
+			"ranged": "pb_throwing_daggers",
+			"armor": "pb_leather_armor"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a1a10",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "halfling",
+			"head": "human_small",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.72
+		},
+		"picks": {
+			"drive": "chaotic"
+		},
+		"dialogue": "hunt_companion"
+	},
+	"pb_occultist": {
+		"name": "[PLACEHOLDER] Occultist",
+		"class": "pb_occultist",
+		"level": 1,
+		"speed": 9,
+		"color": "#6a4ac9",
+		"stats": {
+			"int": 16,
+			"wis": 15,
+			"dex": 13,
+			"con": 12,
+			"cha": 9,
+			"str": 8
+		},
+		"equipment": {
+			"weapon": "pb_staff"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"picks": {
+			"drive": "good"
+		},
+		"dialogue": "hunt_companion"
+	},
+	"pb_believer": {
+		"name": "[PLACEHOLDER] Believer",
+		"class": "pb_believer",
+		"level": 1,
+		"speed": 9,
+		"color": "#e8d27a",
+		"stats": {
+			"wis": 16,
+			"con": 15,
+			"str": 13,
+			"cha": 12,
+			"int": 9,
+			"dex": 8
+		},
+		"equipment": {
+			"weapon": "pb_mace",
+			"armor": "pb_chainmail",
+			"accessory": "pb_holy_symbol"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#c8a060",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"drive": "good"
+		},
+		"dialogue": "hunt_companion"
+	},
+	"pb_ghoul": {
+		"name": "Ghoul",
+		"hp": 10,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pb_ghoul_talons"
+		],
+		"sprite": "m_ghoul",
+		"role": "aggressive",
+		"sight": 7,
+		"undead": true,
+		"srd": "Dungeon World SRD: Ghoul (Group; close, messy; 10 HP, 1 armor; talons d8, 1 piercing). Instinct: to eat."
+	},
+	"pb_zombie": {
+		"name": "Zombie",
+		"hp": 11,
+		"armor": 1,
+		"speed": 6,
+		"abilities": [
+			"pb_zombie_bite"
+		],
+		"sprite": "m_zombie",
+		"role": "aggressive",
+		"sight": 6,
+		"undead": true,
+		"srd": "Dungeon World SRD: Zombie (Horde; close; 11 HP, 1 armor; bite d6). Instinct: braaaaains."
+	},
+	"pb_wight_wolf": {
+		"name": "Wight-Wolf",
+		"hp": 7,
+		"armor": 1,
+		"speed": 11,
+		"abilities": [
+			"pb_wight_wolf_pounce"
+		],
+		"sprite": "lpc_wolf_dark",
+		"role": "aggressive",
+		"sight": 8,
+		"undead": true,
+		"srd": "Dungeon World SRD: Wight-Wolf (Horde, organized, intelligent; close; 7 HP, 1 armor; pounce d6+1, 1 piercing). Instinct: to hunt."
+	},
+	"pb_vampire": {
+		"name": "Vampire",
+		"hp": 10,
+		"armor": 2,
+		"speed": 9,
+		"abilities": [
+			"pb_vampire_force"
+		],
+		"sprite": "m_vampire",
+		"role": "aggressive",
+		"sight": 8,
+		"undead": true,
+		"immune": [
+			"physical",
+			"force",
+			"radiant",
+			"fire",
+			"cold"
+		],
+		"passives": [
+			"pb_unhallowed"
+		],
+		"srd": "Dungeon World SRD: Vampire (Group, stealthy, organized, intelligent; close, forceful; 10 HP, 2 armor; supernatural force d8+5, 1 piercing). Instinct: to manipulate. Unhallowed (immune until its weakness is found) is this adventure's addition."
+	},
+	"pb_vampire_exposed": {
+		"name": "Vampire (exposed)",
+		"hp": 10,
+		"armor": 2,
+		"speed": 9,
+		"abilities": [
+			"pb_vampire_force"
+		],
+		"sprite": "m_vampire",
+		"role": "aggressive",
+		"sight": 8,
+		"undead": true,
+		"srd": "Dungeon World SRD: Vampire, once its coffin is sanctified: no longer immune."
+	},
+	"pb_sheriff": {
+		"name": "[PLACEHOLDER] Sheriff",
+		"hp": 8,
+		"armor": 1,
+		"speed": 9,
+		"abilities": [
+			"pb_zombie_bite"
+		],
+		"sprite": "m_guard",
+		"role": "cautious",
+		"sight": 6
+	},
+	"pb_gravedigger": {
+		"name": "[PLACEHOLDER] Gravedigger",
+		"hp": 6,
+		"armor": 0,
+		"speed": 9,
+		"abilities": [
+			"pb_zombie_bite"
+		],
+		"sprite": "m_priest",
+		"role": "cautious",
+		"sight": 6
+	}
+}

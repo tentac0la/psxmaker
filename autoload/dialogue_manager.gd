@@ -34,6 +34,7 @@ extends CanvasLayer
 ##    "success": "node_a", "failure": "node_b", "xp": 25}
 ##   who: "best" (highest bonus in the party, default), "leader", "player", or a unit id ("wizard").
 ##   skill can also be a stat ("str") or a save ("save_wis").
+##   "partial": node for a mixed result when the ruleset has one (PbtA 7-9); without it, a partial counts as success.
 
 signal finished
 signal event_triggered(event: Dictionary)
@@ -193,7 +194,7 @@ func _roll_check(choice: Dictionary) -> void:
 	for b in _choices.get_children():
 		b.queue_free()
 	var adv: bool = c.has("advantage_if") and GameState.check(str(c["advantage_if"]))
-	var r: Dictionary = Rules.check(u, skill, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false}
+	var r: Dictionary = Rules.check(u, skill, dc, adv) if u else {"roll": 1, "bonus": 0, "total": 1, "success": false, "dc": dc}
 	last_check = r
 	_speaker.text = "%s - %s check" % [u.display_name if u else "?", Rules.pretty(skill)]
 	_text.visible_ratio = 1.0
@@ -203,7 +204,7 @@ func _roll_check(choice: Dictionary) -> void:
 		await get_tree().create_timer(0.05).timeout
 	var ok: bool = r["success"]
 	_text.visible_ratio = 1.0
-	_text.text = "%s%s\n\n%s   %s" % [Rules.ruleset.dc_text(dc), "  (advantage)" if adv else "", Rules.ruleset.roll_text(r), "SUCCESS" if ok else "FAILURE"]
+	_text.text = "%s%s\n\n%s   %s" % [Rules.ruleset.dc_text(dc), "  (advantage)" if adv else "", Rules.ruleset.roll_text(r), Rules.ruleset.result_text(r)]
 	if str(c.get("who", "")) == "all":   # group check: everyone rolls, all must pass (sneaking past as a party)
 		var lines: Array = []
 		ok = true
@@ -217,6 +218,8 @@ func _roll_check(choice: Dictionary) -> void:
 	if ok and choice.has("xp"):
 		GameState.add_xp(int(choice["xp"]))
 	var next := str(choice.get("success" if ok else "failure", choice.get("next", "")))
+	if str(r.get("branch", "")) != "" and choice.has(str(r["branch"])):   # PbtA 7-9: "partial"
+		next = str(choice[str(r["branch"])])
 	_add_button("[Continue]", func():
 		_text.remove_theme_color_override("font_color")
 		_show(next))

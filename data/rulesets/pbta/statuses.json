@@ -1,0 +1,59 @@
+{
+	"_doc": "PbtA statuses (content pack). Same keys as data/statuses.json.",
+	"pb_sig_damage": {
+		"name": "Signature weapon (huge)",
+		"mods": {
+			"dmg": 1
+		},
+		"desc": "+1 damage."
+	},
+	"pb_sig_armor": {
+		"name": "Signature weapon (well-crafted)",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 armor."
+	},
+	"pb_defended": {
+		"name": "Defended",
+		"mods": {
+			"ac": 2
+		},
+		"desc": "Someone stands in your defense: +2 armor."
+	},
+	"pb_blessed": {
+		"name": "Blessed",
+		"mods": {
+			"hit": 1
+		},
+		"desc": "+1 ongoing to your moves."
+	},
+	"pb_drained": {
+		"name": "Spell strain",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "-1 ongoing to cast (a 7-9 on Cast a Spell)."
+	},
+	"pb_hobbled": {
+		"name": "Hobbled",
+		"mods": {
+			"speed": -4
+		},
+		"desc": "Called Shot to the legs: slowed."
+	},
+	"pb_invisible": {
+		"name": "Invisible",
+		"attackers_disadvantage": "all",
+		"desc": "Unseen: attacks against you are hard."
+	},
+	"pb_turned": {
+		"name": "Turned",
+		"skip_turn": true,
+		"desc": "Held back by faith: loses its turn."
+	},
+	"pb_unhallowed": {
+		"name": "Unhallowed",
+		"desc": "Nothing harms it until its weakness is found."
+	}
+}

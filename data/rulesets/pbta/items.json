@@ -1,0 +1,149 @@
+{
+	"_doc": "PbtA gear (Dungeon World SRD equipment, CC-BY 3.0). Damage comes from the playbook; weapons give +damage (mods.dmg), armor gives armor (mods.ac).",
+	"pb_long_sword": {
+		"name": "Long sword",
+		"slot": "weapon",
+		"price": 15,
+		"mods": {
+			"dmg": 1
+		},
+		"weapon": {
+			"damage": "1d8",
+			"type": "slashing"
+		},
+		"desc": "close, +1 damage, 2 weight"
+	},
+	"pb_short_sword": {
+		"name": "Short sword",
+		"slot": "weapon",
+		"price": 8,
+		"weapon": {
+			"damage": "1d6",
+			"type": "slashing"
+		},
+		"desc": "close, 1 weight"
+	},
+	"pb_dagger": {
+		"name": "Dagger",
+		"slot": "weapon",
+		"price": 2,
+		"weapon": {
+			"damage": "1d4",
+			"type": "piercing"
+		},
+		"desc": "hand, 1 weight"
+	},
+	"pb_mace": {
+		"name": "Mace",
+		"slot": "weapon",
+		"price": 8,
+		"weapon": {
+			"damage": "1d6",
+			"type": "bludgeoning"
+		},
+		"desc": "close, 1 weight"
+	},
+	"pb_staff": {
+		"name": "Staff",
+		"slot": "weapon",
+		"price": 1,
+		"weapon": {
+			"damage": "1d6",
+			"type": "bludgeoning"
+		},
+		"desc": "close, two-handed, 1 weight"
+	},
+	"pb_hunters_bow": {
+		"name": "Hunter's bow",
+		"slot": "ranged",
+		"price": 100,
+		"weapon": {
+			"damage": "1d6",
+			"type": "piercing",
+			"ranged": true,
+			"range": 14
+		},
+		"desc": "near, far, 1 weight"
+	},
+	"pb_throwing_daggers": {
+		"name": "Throwing daggers",
+		"slot": "ranged",
+		"price": 1,
+		"weapon": {
+			"damage": "1d4",
+			"type": "piercing",
+			"ranged": true,
+			"range": 8
+		},
+		"desc": "thrown, near, 0 weight"
+	},
+	"pb_leather_armor": {
+		"name": "Leather armor",
+		"slot": "armor",
+		"price": 10,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "1 armor, worn, 1 weight"
+	},
+	"pb_chainmail": {
+		"name": "Chainmail",
+		"slot": "armor",
+		"price": 10,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "1 armor, worn, 1 weight"
+	},
+	"pb_scale_armor": {
+		"name": "Scale armor",
+		"slot": "armor",
+		"price": 50,
+		"mods": {
+			"ac": 2
+		},
+		"desc": "2 armor, worn, clumsy, 3 weight"
+	},
+	"pb_shield": {
+		"name": "Shield",
+		"slot": "shield",
+		"price": 15,
+		"mods": {
+			"ac": 1
+		},
+		"desc": "+1 armor, 2 weight"
+	},
+	"pb_holy_symbol": {
+		"name": "Holy symbol",
+		"slot": "accessory",
+		"price": 5,
+		"desc": "Turn Undead needs it. 0 weight"
+	},
+	"pb_bandages": {
+		"name": "Bandages",
+		"slot": "consumable",
+		"price": 5,
+		"use": {
+			"heal": "4"
+		},
+		"desc": "3 uses, slow: heal 4 HP"
+	},
+	"pb_poultices": {
+		"name": "Poultices and herbs",
+		"slot": "consumable",
+		"price": 10,
+		"use": {
+			"heal": "7"
+		},
+		"desc": "2 uses, slow: heal 7 HP"
+	},
+	"pb_healing_potion": {
+		"name": "Healing potion",
+		"slot": "consumable",
+		"price": 50,
+		"use": {
+			"heal": "10"
+		},
+		"desc": "Heal 10 HP. 0 weight"
+	}
+}

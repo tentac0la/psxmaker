@@ -260,7 +260,7 @@ func set_player(def: Dictionary) -> void:
 func default_player(cls := "fighter") -> Dictionary:
 	var c: Dictionary = units_db.get(cls, {}).duplicate(true)
 	if c.is_empty():   # a class with no companion: build one from the class data
-		var cd: Dictionary = classes_db.get(cls, {})
+		var cd: Dictionary = Rules.ruleset.class_table().get(cls, {})
 		c = {"class": cls, "level": 1, "ac": 10, "speed": 9, "color": "#e8d27a", "stats": cd.get("preset", {}).duplicate(),
 			"equipment": cd.get("equipment", {}).duplicate(), "background": "soldier", "feats": ["savage_attacker"]}
 	c.erase("sprite")

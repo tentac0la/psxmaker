@@ -12,6 +12,23 @@ static func table(file: String) -> Dictionary:
 	return d if d is Dictionary else {}
 
 
+## A content table plus every ruleset's pack of it (data/rulesets/<id>/<file>.json, e.g. PbtA monsters
+## in data/rulesets/pbta/units.json). Read-only: edit the files themselves; ids must not clash.
+static func content(file: String) -> Dictionary:
+	var out := table(file)
+	var da := DirAccess.open("res://data/rulesets")
+	if da:
+		for sub in da.get_directories():
+			var path := "res://data/rulesets/%s/%s.json" % [sub, file]
+			if FileAccess.file_exists(path):
+				var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+				if d is Dictionary:
+					for k in d:
+						if not str(k).begins_with("_"):
+							out[k] = d[k]
+	return out
+
+
 static func keys(file: String, sub := "") -> PackedStringArray:
 	var t := table(file)
 	if sub != "":
