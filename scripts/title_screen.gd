@@ -13,6 +13,9 @@ var _adv_ids: Array = []   # option index -> adventures.json id ("" = main story
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
+	if PackCli.wants(args):   # headless pack export/import/test (scripts/pack_cli.gd)
+		_pack_cli.call_deferred(args)
+		return
 	var title_shot := "--shot" in args and "title" in args   # -- --shot title: screenshot this screen
 	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--fitd-test" in args or "--adventure" in args):
 		get_tree().change_scene_to_file.call_deferred(GAME)
@@ -71,6 +74,11 @@ func _ready() -> void:
 		cont.grab_focus.call_deferred()
 	if title_shot:
 		_shot()
+
+
+func _pack_cli(args: PackedStringArray) -> void:
+	await get_tree().process_frame
+	get_tree().quit(PackCli.run(args))
 
 
 func _shot() -> void:

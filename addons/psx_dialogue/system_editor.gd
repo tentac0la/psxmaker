@@ -59,6 +59,10 @@ func _ready() -> void:
 	nr.add_child(_new_name)
 	_btn(nr, "New", func(): new_system(_new_name.text, false))
 	_btn(nr, "Copy", func(): new_system(_new_name.text, true)).tooltip_text = "Duplicate the selected system under the new name"
+	var pr := HBoxContainer.new()
+	left.add_child(pr)
+	_btn(pr, "Export pack…", open_export).tooltip_text = "Write the selected system (and optionally its adventures) as a pack folder + .zip"
+	_btn(pr, "Import pack…", open_import).tooltip_text = "Read a pack folder or .zip into this project"
 	_hint(left, "A system is the rules of a tabletop RPG as data. Adventures pick one: \"ruleset\": \"custom\", \"system\": \"<id>\".")
 	_heading(left, "Problems")
 	_problems = RichTextLabel.new()
@@ -151,11 +155,19 @@ func new_system(name: String, copy: bool) -> String:
 	if FileAccess.file_exists(_path(id)):
 		_status.text = "%s already exists." % id
 		return ""
-	var d: Dictionary = data.duplicate(true) if copy and not data.is_empty() else blank(id)
-	if copy:
-		d["meta"]["name"] = str(d["meta"].get("name", "")) + " (copy)"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR + id))
-	write_json(_path(id), tidy(d))
+	if copy and sid != "" and not data.is_empty():
+		# the whole folder (units, items... too), with every "<old>_" id prefix renamed to "<new>_"
+		_flush()
+		var err := SystemPack.copy_system(sid, id)
+		if err != "":
+			_status.text = err
+			return ""
+		var d2 := read_json(_path(id))
+		d2["meta"]["name"] = str(d2.get("meta", {}).get("name", "")) + " (copy)"
+		write_json(_path(id), tidy(d2))
+	else:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR + id))
+		write_json(_path(id), tidy(blank(id)))
 	_new_name.text = ""
 	sid = id
 	_relist()
@@ -1298,6 +1310,160 @@ func preview_creator() -> void:
 	ProjectSettings.set_setting(key, old)
 
 
+# --- Packs (docs/system_format.md "Packs"; scripts/system_pack.gd) ----------------------------------------
+
+const PACK_OPTS := [["adventures", "Adventures that use this system"], ["rooms", "Their rooms"], ["dialogue", "Their dialogue"],
+	["story", "Quests and cutscenes they reference"], ["assets", "Pack-specific assets the rooms load"]]
+
+
+## Save only pending edits (a save rewrites the file in tidy key order).
+func _flush() -> void:
+	if _save_timer and not _save_timer.is_stopped():
+		save()
+
+
+func open_export() -> void:
+	if sid == "":
+		_status.text = "Pick a system to export."
+		return
+	_flush()
+	var dlg := ConfirmationDialog.new()
+	dlg.title = "Export pack: " + sid
+	dlg.ok_button_text = "Choose folder…"
+	var box := VBoxContainer.new()
+	dlg.add_child(box)
+	var meta: Dictionary = data.get("meta", {})
+	var fields := {}
+	for k in ["version", "licence", "credit", "author", "source_url"]:
+		var r := _row(box, k)
+		var le := LineEdit.new()
+		le.text = str(meta.get(k, ""))
+		le.custom_minimum_size.x = 360
+		r.add_child(le)
+		fields[k] = le
+	var opts := {}
+	for o in PACK_OPTS:
+		var cb := CheckBox.new()
+		cb.text = o[1]
+		cb.button_pressed = true
+		box.add_child(cb)
+		opts[o[0]] = cb
+	var adv := adventures_for(sid).filter(func(a): return str(GameData.table("adventures")[a].get("system", "")) == sid)
+	_hint(box, "Adventures: " + (", ".join(adv) if not adv.is_empty() else "(none use this system)"))
+	add_child(dlg)
+	dlg.confirmed.connect(func():
+		var m := {}
+		for k in fields:
+			m[k] = (fields[k] as LineEdit).text.strip_edges()
+		if m["licence"] == "" or m["credit"] == "":
+			_status.text = "Export refused: licence and credit are required."
+			dlg.queue_free()
+			return
+		var o2 := {}
+		for k in opts:
+			o2[k] = (opts[k] as CheckBox).button_pressed
+		var fd := FileDialog.new()
+		fd.access = FileDialog.ACCESS_FILESYSTEM
+		fd.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+		fd.title = "Export %s to folder" % sid
+		add_child(fd)
+		fd.dir_selected.connect(func(dir): _do_export(dir, o2, m); fd.queue_free())
+		fd.canceled.connect(fd.queue_free)
+		fd.popup_centered_ratio(0.6)
+		dlg.queue_free())
+	dlg.canceled.connect(dlg.queue_free)
+	dlg.popup_centered()
+
+
+func _do_export(dir: String, opts: Dictionary, meta: Dictionary) -> void:
+	var r := SystemPack.export_pack(sid, dir, opts, meta)
+	var msg := ("Exported %d file(s):\n%s\n%s" % [r["manifest"]["files"].size(), r["folder"], r["zip"]]) if r["ok"] else "Export failed: " + str(r["error"])
+	if r["ok"] and not r["warnings"].is_empty():
+		msg += "\n\nWarnings:\n• " + "\n• ".join(r["warnings"])
+	_status.text = "Exported." if r["ok"] else "Export failed."
+	_info("Export pack", msg)
+
+
+func open_import() -> void:
+	var fd := FileDialog.new()
+	fd.access = FileDialog.ACCESS_FILESYSTEM
+	fd.file_mode = FileDialog.FILE_MODE_OPEN_ANY
+	fd.filters = PackedStringArray(["*.zip ; Pack zip", "pack.json ; Pack folder manifest"])
+	fd.title = "Import pack (a .zip, a pack folder or its pack.json)"
+	add_child(fd)
+	fd.file_selected.connect(func(p): _review_import(p); fd.queue_free())
+	fd.dir_selected.connect(func(p): _review_import(p); fd.queue_free())
+	fd.canceled.connect(fd.queue_free)
+	fd.popup_centered_ratio(0.6)
+
+
+## The summary: manifest, every file that would be written, conflicts and the policy for them.
+func _review_import(path: String, policy := "skip", new_id := "") -> void:
+	var pack := SystemPack.read_pack(path)
+	var errs: Array = pack["errors"] if not pack["ok"] else SystemPack.check_pack(pack)
+	if not errs.is_empty():
+		_info("Import rejected", "• " + "\n• ".join(errs))
+		return
+	var pl := SystemPack.plan(pack, policy, new_id)
+	if not pl["ok"]:
+		_info("Import rejected", "• " + "\n• ".join(pl["errors"]))
+		return
+	var m: Dictionary = pack["manifest"]
+	var dlg := ConfirmationDialog.new()
+	dlg.title = "Import pack: " + str(m["id"])
+	dlg.ok_button_text = "Import"
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(640, 420)
+	dlg.add_child(box)
+	_label(box, "%s %s by %s\nLicence: %s\nCredit: %s\nNeeds: format %s, engine %s%s" % [m["name"], m["version"], m["author"], m["licence"],
+		m["credit"], m["format_min"], m["engine_min"], (", " + ", ".join(m.get("depends", []).map(func(d): return str(d.get("id", d)) if d is Dictionary else str(d)))) if not m.get("depends", []).is_empty() else ""])
+	var r := _row(box, "On conflict")
+	var pick := [policy]
+	var idle := LineEdit.new()
+	idle.placeholder_text = "%s_2" % m["id"]
+	idle.text = new_id
+	_option(r, SystemPack.POLICIES, policy, func(v): pick[0] = str(v))
+	r.add_child(idle)
+	_btn(r, "Re-check", func(): dlg.queue_free(); _review_import(path, pick[0], idle.text.strip_edges()))
+	_hint(box, "%d conflict(s). skip: keep yours; overwrite: take the pack's; rename: import the system as a new id (its \"<id>_\" prefixes and references are rewritten) and give clashing items that id as a prefix. Press Re-check after changing." % pl["conflicts"])
+	var list := RichTextLabel.new()
+	list.bbcode_enabled = true
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list.text = "\n".join(Array(SystemPack.describe(pl)).map(func(l): return ("[color=#ff9a6a]%s[/color]" % l) if l.contains("(conflict)") else l))
+	box.add_child(list)
+	add_child(dlg)
+	dlg.confirmed.connect(func():
+		var applied := SystemPack.apply(pl)
+		dlg.queue_free()
+		var probs := run_validator()
+		refresh_files()
+		_info("Import pack", "%s: %d file(s) written.\n\nValidator: %s" % [pl["id"], applied["written"].size(),
+			"0 problems." if probs.is_empty() else "%d problem(s):\n• %s" % [probs.size(), "\n• ".join(probs)]]))
+	dlg.canceled.connect(dlg.queue_free)
+	dlg.popup_centered()
+
+
+## The game's DataValidator needs the autoloads, so run a headless boot and read its "[data]" lines.
+static func run_validator() -> Array:
+	var out: Array = []
+	OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--quit-after", "300"], out, true)
+	var probs: Array = []
+	for line in "\n".join(out).split("\n"):
+		var i := line.find("[data] ")
+		if i >= 0 and not line.contains("problem(s)"):
+			probs.append(line.substr(i + 7).strip_edges())
+	return probs
+
+
+func _info(title: String, text: String) -> void:
+	var a := AcceptDialog.new()
+	a.title = title
+	a.dialog_text = text
+	add_child(a)
+	a.confirmed.connect(a.queue_free)
+	a.popup_centered()
+
+
 # --- Test in game, problems ---------------------------------------------------------------------------
 
 func adventures_for(id: String) -> Array:
@@ -1451,4 +1617,20 @@ func selftest() -> Array:
 	expect.call(f1["classes"].has("a") and f1["backgrounds"]["b"]["skill"] == "x", "normalized")
 	delete_system(id)
 	expect.call(not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIR + id)), "temp system not deleted")
+	# Copy: the whole folder, with "<old>_" prefixes renamed
+	open_system("fu_classic")
+	var cid := new_system("selftest_copy", true)
+	expect.call(cid == "selftest_copy", "copy not made")
+	if cid != "":
+		var cu := read_json(DIR + cid + "/units.json")
+		var cs := read_json(_path(cid))
+		expect.call(cu.has("selftest_copy_hero") and str(cu["selftest_copy_hero"].get("system", "")) == cid and str(cu["selftest_copy_hero"].get("class", "")) == "selftest_copy_hero", "copy: units.json ids not renamed: %s" % str(cu.keys()))
+		expect.call(cs.get("classes", []).any(func(c): return str(c.get("id", "")) == "selftest_copy_hero"), "copy: class id not renamed")
+		expect.call(str(cs.get("meta", {}).get("name", "")).ends_with("(copy)"), "copy: name")
+		for f in DirAccess.get_files_at(ProjectSettings.globalize_path(DIR + cid)):
+			expect.call(not FileAccess.get_file_as_string(DIR + cid + "/" + f).contains("fu_classic"), "copy: fu_classic left in " + f)
+		var cp := problem_list.filter(func(m): return not m.contains("has no sample unit"))
+		expect.call(cp.is_empty(), "copy: problems %s" % str(cp))
+		delete_system(cid)
+		expect.call(not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIR + cid)), "copy not deleted")
 	return fails

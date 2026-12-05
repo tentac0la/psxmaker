@@ -233,6 +233,59 @@ Example (FU Classic, abridged):
 
 ---
 
+## Packs (sharing a system)
+A **pack** is a system plus, optionally, the adventures that use it, as a folder and a `.zip` with a manifest
+`pack.json` at its root. Story > Systems has **Export pack…** and **Import pack…**; the code is
+`scripts/system_pack.gd` (`SystemPack`), the headless flags are in `scripts/pack_cli.gd`:
+```
+godot --headless --path . -- --pack-export <system_id> <out_dir>          # writes <out_dir>/<id>/ and <out_dir>/<id>.zip
+godot --headless --path . -- --pack-import <folder|zip|pack.json> [--pack-on-conflict skip|overwrite|rename] [--pack-new-id <id>]
+godot --headless --path . --quit-after 400000 -- --pack-test              # scripts/tests/pack_test.gd
+```
+
+### pack.json
+| Field | Type | Notes |
+|---|---|---|
+| `pack_format` | int | 1 (this section) |
+| `id` | string | the system id; every content id in the pack starts `<id>_` |
+| `name`, `version` | string | from `meta`; `version` is compared numerically (`1.10` > `1.9`) |
+| `format_min` | int | the system file format it needs (the system's `format`); rejected if above what the build reads (3) |
+| `engine_min` | string | Godot version, `"4.6"`; rejected if the running engine is older |
+| `author`, `licence`, `credit`, `source_url` | string | **`licence` and `credit` are required** on export and on import |
+| `depends` | array `{"id", "version"?}` | other systems (`data/systems/<id>`, `meta.version` >= `version`) or rulesets (`data/rulesets/<id>`) whose ids the pack uses; export fills it from the `"<other>_..."` ids it finds |
+| `adventures` | array of ids | the adventures the pack carries |
+| `files` | array `{"path", "sha256", "size"}` | every file in the pack except pack.json, relative to the pack root |
+
+Pack layout mirrors the project: `data/systems/<id>/*.json`, `data/adventures.json` and `data/quests.json`
+(**fragments**: only the pack's keys, merged key by key into the project's table on import), `data/dialogue/*.json`,
+`data/cutscenes/*.json`, `rooms/*.tscn`, `art/...`, `audio/...`.
+
+### Export
+The system folder always; then, by checkbox: the adventures whose `"system"` is this id, the rooms they list (`room` +
+`rooms`), the dialogue and cutscenes those rooms and files name (followed to a fixed point), the quests whose id or
+`flag` they name, and the assets the rooms load whose path names the system, an adventure or a room. Other assets the
+rooms load are taken as core and listed in a warning (not guessed at). Export refuses an empty licence or credit.
+
+### Import
+1. Read the folder or zip. Every path must be relative with no `..`/`.`/empty segment, no `\`, no drive (zip-slip): one
+   bad entry rejects the whole pack.
+2. Check pack.json: required fields, `pack_format`, `format_min`, `engine_min`, `depends`, that every listed file is
+   present with a matching sha256, that nothing unlisted is in the pack, and that each path is allowed:
+   `data/systems/<id>/*.json` (its own id only), `data/dialogue/*.json`, `data/cutscenes/*.json`, the two merge
+   tables, `rooms/*.tscn` (no embedded GDScript), `art/` and `audio/` media files. Nothing else is ever written.
+3. Plan: each file / table key is `write` (new), `same` (identical: not written) or a **conflict**. Policy:
+   `skip` (keep yours), `overwrite` (take the pack's) or `rename`: if the system exists it is imported as a new id
+   (`--pack-new-id`, default `<id>_2`) and every `<id>` / `<id>_...` token in the pack's text files and paths is
+   rewritten to it; any other item that still clashes (an adventure, room, dialogue, cutscene or quest with a
+   different body) gets `<new id>_` in front of its id, with its references rewritten the same way. Renamed rooms
+   lose their scene uid (Godot assigns a new one).
+4. Write, then run the data validator (the editor runs a headless boot and shows its `[data]` problems).
+
+Story > Systems > **Copy** uses the same rewrite: the whole system folder is duplicated and `<old>_` prefixes become
+`<new>_`.
+
+---
+
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers (5e nat 20 crit / nat 1 fumble independent of total), exploding dice, dice that
   change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves with
