@@ -1163,8 +1163,9 @@ func _classes_section() -> void:
 
 func _backgrounds_section() -> void:
 	_heading(_form, "Backgrounds (optional; each grants one skill)")
-	_records(_form, _arr("backgrounds"), [{"k": "id"}, {"k": "name"}, {"k": "skill", "t": "enum", "o": check_ids()}, {"k": "desc"}],
-		{"id": "", "name": "", "skill": "", "desc": ""})
+	_records(_form, _arr("backgrounds"), [{"k": "id"}, {"k": "name"}, {"k": "skill", "t": "enum", "o": [""] + check_ids()},
+		{"k": "items", "t": "ids", "o": _content_ids("items"), "h": "starting gear"}, {"k": "desc"}],
+		{"id": "", "name": "", "skill": "", "items": [], "desc": ""})
 
 
 func _misc_section() -> void:
