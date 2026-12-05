@@ -52,7 +52,7 @@ func _validate_property(property: Dictionary) -> void:
 static func info(id: String) -> Dictionary:
 	if _cache.is_empty() or Engine.is_editor_hint():   # editor: always fresh after an import
 		_cache = GameData.table("props")
-	var d = _cache.get(id, {})
+	var d = _cache.get(id, _cache.get(id.to_lower(), {}))   # builders wrote Kenney ids with capitals ("nature_rock_tallA"); props.json is lower case
 	return d if d is Dictionary else {}
 
 

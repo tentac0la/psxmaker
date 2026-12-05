@@ -331,6 +331,7 @@ func _build_visual() -> void:
 		mi.mesh = cyl
 		mi.material_override = Placeholder.psx_material(Color("#8a3a22"), Color("#5a2414"))
 		_visual.position.y = 0.45
-		_area = Placeholder.ground_ring(radius(), Color("#ff6a3f"), 0.25)
-		add_child(_area)
+		if data.has("area_radius") or data.has("damage"):   # only things that blow up / spill show what they'd hit
+			_area = Placeholder.ground_ring(radius(), Color("#ff6a3f"), 0.25)
+			add_child(_area)
 	_visual.add_child(mi)
