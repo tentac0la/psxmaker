@@ -427,9 +427,12 @@ func can_use(ability_id: String) -> bool:
 		return false   # a monster's per-day spell, used up
 	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0 and free_slot(int(ab["slot"])) == 0:
 		return false
+	if not Rules.ruleset.can_use_ability(self, ability_id, ab):
+		return false
 	match str(ab.get("cost", "action")):
 		"bonus": return has_bonus
 		"free": return true
+		"full": return has_action and has_bonus   # both quick actions (Lancer Barrage); no 5e ability uses it
 	return has_action
 
 
@@ -438,6 +441,9 @@ func spend(ability_id: String) -> void:
 	match str(ab.get("cost", "action")):
 		"bonus": has_bonus = false
 		"free": pass
+		"full":
+			has_action = false
+			has_bonus = false
 		_: has_action = false
 	if int(ab.get("uses", 0)) > 0:
 		uses[ability_id] = max(int(uses.get(ability_id, 0)) - 1, 0)
@@ -485,7 +491,7 @@ func status_value(key: String):
 # --- Progression -----------------------------------------------------------------------
 
 func can_level_up() -> bool:
-	return cls != "" and level < Rules.level_cap() and GameState.party_xp >= Rules.xp_for_level(level + 1)
+	return Rules.ruleset.can_level_up(self)
 
 
 ## What the next level gives: {"abilities", "passives", "choose", "asi", "hp_gain"}.
@@ -816,6 +822,7 @@ func take_damage(amount: int, element := "") -> int:
 		var soak: int = min(temp_hp, amount)
 		temp_hp -= soak
 		amount -= soak
+	var hp_before := hp
 	hp = max(hp - amount, 0)
 	if amount > 0:
 		hit_flash()
@@ -823,7 +830,9 @@ func take_damage(amount: int, element := "") -> int:
 			if GameState.statuses_db.get(st["id"], {}).get("break_on_damage", false):
 				remove_status(st["id"])
 	update_label()
-	if hp <= 0:
+	if hp <= 0 and Rules.ruleset.on_zero_hp(self, maxi(amount - hp_before, 0)):
+		update_label()   # the ruleset kept it standing (Lancer structure damage refills hp)
+	elif hp <= 0:
 		alive = false
 		stop()
 		if faction == "party" and _anim:
@@ -858,7 +867,7 @@ func revive(new_hp: int) -> void:
 
 ## Text the HUD draws above this unit (at full resolution, not in the 320x240 view).
 func label_text() -> String:
-	return "%s %d/%d" % [display_name, hp, max_hp] if alive else "%s DOWN" % display_name
+	return Rules.ruleset.unit_label(self)
 
 
 func update_label() -> void:

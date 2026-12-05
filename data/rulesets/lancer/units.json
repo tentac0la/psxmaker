@@ -1,0 +1,258 @@
+{
+	"_doc": "Lancer units (merged into units.json by GameData.content). Pilots: class = pilot class (scripts/rulesets/lancer/ruleset.gd class_table), stats = HASE on STR/DEX/INT/CON. Enemies: lancer.npc names an rules.json npc_classes entry; weapons are listed in abilities.",
+	"ln_pilot_everest": {
+		"name": "Anvil",
+		"class": "ln_pilot_everest",
+		"level": 2,
+		"color": "#c0a060",
+		"stats": {
+			"str": 2,
+			"dex": 0,
+			"con": 1,
+			"int": 1,
+			"wis": 0,
+			"cha": 0
+		},
+		"abilities": [
+			"ln_w_assault_rifle",
+			"ln_w_tactical_blade",
+			"ln_w_missile_rack",
+			"ln_s_repair_drone",
+			"ln_s_projected_shield",
+			"ln_core_overdrive"
+		],
+		"passives": [
+			"ln_t_juggernaut",
+			"ln_t_engineer",
+			"ln_t_crack_shot"
+		],
+		"lancer": {
+			"triggers": {
+				"hold_your_ground": 1,
+				"assault": 1,
+				"lead_or_inspire": 1,
+				"survive": 1
+			}
+		},
+		"model": "kenney_space_astronauta",
+		"scale": 1.4,
+		"speed": 6.0,
+		"sight": 10,
+		"ruleset": "lancer"
+	},
+	"ln_pilot_nelson": {
+		"name": "Cutter",
+		"class": "ln_pilot_nelson",
+		"level": 2,
+		"color": "#d06040",
+		"stats": {
+			"str": 1,
+			"dex": 2,
+			"con": 1,
+			"int": 0,
+			"wis": 0,
+			"cha": 0
+		},
+		"abilities": [
+			"ln_w_war_pike",
+			"ln_w_assault_rifle",
+			"ln_s_projected_shield",
+			"ln_s_repair_drone",
+			"ln_core_momentum"
+		],
+		"passives": [
+			"ln_t_brawler",
+			"ln_t_ace",
+			"ln_t_crack_shot"
+		],
+		"lancer": {
+			"triggers": {
+				"apply_fists": 1,
+				"get_somewhere_quickly": 1,
+				"show_off": 1,
+				"assault": 1
+			}
+		},
+		"model": "kenney_space_astronautb",
+		"scale": 1.4,
+		"speed": 7.5,
+		"sight": 10,
+		"ruleset": "lancer"
+	},
+	"ln_pilot_swallowtail": {
+		"name": "Kite",
+		"class": "ln_pilot_swallowtail",
+		"level": 2,
+		"color": "#60a0d0",
+		"stats": {
+			"str": 0,
+			"dex": 2,
+			"con": 0,
+			"int": 2,
+			"wis": 0,
+			"cha": 0
+		},
+		"abilities": [
+			"ln_w_marker_rifle",
+			"ln_w_assault_rifle",
+			"ln_s_scrambler",
+			"ln_s_repair_drone",
+			"ln_core_veil"
+		],
+		"passives": [
+			"ln_t_ace",
+			"ln_t_hacker",
+			"ln_t_crack_shot"
+		],
+		"lancer": {
+			"triggers": {
+				"spot": 1,
+				"act_unseen": 1,
+				"read_a_situation": 1,
+				"stay_cool": 1
+			}
+		},
+		"model": "kenney_space_astronauta",
+		"scale": 1.4,
+		"speed": 9.0,
+		"sight": 10,
+		"ruleset": "lancer"
+	},
+	"ln_pilot_goblin": {
+		"name": "Hex",
+		"class": "ln_pilot_goblin",
+		"level": 2,
+		"color": "#a070d0",
+		"stats": {
+			"str": 0,
+			"dex": 1,
+			"con": 1,
+			"int": 2,
+			"wis": 0,
+			"cha": 0
+		},
+		"abilities": [
+			"ln_w_pistol",
+			"ln_w_assault_rifle",
+			"ln_s_scrambler",
+			"ln_s_puppet_hack",
+			"ln_core_uplink"
+		],
+		"passives": [
+			"ln_t_hacker",
+			"ln_t_engineer",
+			"ln_t_ace"
+		],
+		"lancer": {
+			"triggers": {
+				"hack_or_fix": 1,
+				"invent_or_create": 1,
+				"take_control": 1,
+				"read_a_situation": 1
+			}
+		},
+		"model": "kenney_space_astronautb",
+		"scale": 1.4,
+		"speed": 7.5,
+		"sight": 10,
+		"ruleset": "lancer"
+	},
+	"ln_grunt": {
+		"name": "Grunt drone",
+		"lancer": {
+			"npc": "ln_npc_grunt"
+		},
+		"abilities": [
+			"ln_w_npc_smg"
+		],
+		"model": "kenney_tower_defense_enemy_ufo_a",
+		"scale": 1.2,
+		"role": "aggressive",
+		"sight": 10,
+		"xp": 10,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	},
+	"ln_assault": {
+		"name": "Assault unit",
+		"lancer": {
+			"npc": "ln_npc_assault"
+		},
+		"abilities": [
+			"ln_w_npc_rifle"
+		],
+		"model": "kenney_space_alien",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 10,
+		"xp": 25,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	},
+	"ln_berserker": {
+		"name": "Berserker",
+		"lancer": {
+			"npc": "ln_npc_berserker"
+		},
+		"abilities": [
+			"ln_w_npc_claws"
+		],
+		"model": "kenney_space_alien",
+		"scale": 2.0,
+		"role": "aggressive",
+		"sight": 10,
+		"xp": 30,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	},
+	"ln_sniper": {
+		"name": "Sniper turret",
+		"lancer": {
+			"npc": "ln_npc_sniper"
+		},
+		"abilities": [
+			"ln_w_npc_longrifle"
+		],
+		"model": "kenney_space_turret_single",
+		"scale": 0.6,
+		"role": "ranged",
+		"sight": 10,
+		"xp": 30,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	},
+	"ln_scout": {
+		"name": "Scout rover",
+		"lancer": {
+			"npc": "ln_npc_scout"
+		},
+		"abilities": [
+			"ln_w_npc_smg",
+			"ln_lock_on"
+		],
+		"model": "kenney_space_rover",
+		"scale": 0.35,
+		"role": "aggressive",
+		"sight": 10,
+		"xp": 25,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	},
+	"ln_demolisher": {
+		"name": "Demolisher",
+		"lancer": {
+			"npc": "ln_npc_demolisher"
+		},
+		"abilities": [
+			"ln_w_npc_breaker",
+			"ln_w_npc_rifle"
+		],
+		"model": "kenney_space_turret_double",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 10,
+		"xp": 60,
+		"color": "#c04040",
+		"ruleset": "lancer"
+	}
+}
