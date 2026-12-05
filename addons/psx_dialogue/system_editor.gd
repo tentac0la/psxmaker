@@ -598,6 +598,12 @@ func _resolution_section() -> void:
 		_label(row, "min dice")
 		_int(row, r, "min_dice", 1, 0, 20)
 	_enum(_row(_form, "advantage"), r, "advantage", ["modifier", "keep"] if fam == "sum" else ["modifier"], "modifier")
+	if fam == "sum":
+		_label(_form, "Natural results: a single die showing this face gives this result whatever the total (Cairn: 1 passes, 20 fails)")
+		if not r.get("natural", []) is Array or not r.has("natural"):
+			r["natural"] = []
+		_records(_form, r["natural"], [{"k": "face", "t": "int", "d": 1}, {"k": "result", "t": "enum", "o": ["critical", "success", "partial", "fail", "fumble"]}],
+			{"face": 1, "result": "success"})
 	_hint(_form, "Modifiers: where a roll's modifier comes from (steps for pool_keep, extra dice for count, a flat add otherwise).")
 	var mc := _sub(r, "modifiers")
 	row = _row(_form, "trained adds")
@@ -886,6 +892,14 @@ func _harm_section() -> void:
 		h["thresholds"] = []
 	_records(_form, h["thresholds"], [{"k": "at", "t": "int"}, {"k": "status", "t": "enum", "o": _content_ids("statuses")}, {"k": "rounds", "t": "int", "d": 1}],
 		{"at": 0, "status": "", "rounds": 1})
+	_hint(_form, "Overflow: harm past 0 hp comes off this stat, then a save on it; failing (or the stat reaching 0) adds the status (Cairn: STR, critical damage).")
+	var ov := _sub(h, "overflow")
+	r = _row(_form, "overflow stat")
+	_enum(r, ov, "stat", [""] + _ids("stats"), "")
+	_label(r, "fail status")
+	_enum(r, ov, "fail_status", [""] + _content_ids("statuses"), "")
+	_label(r, "save dc")
+	_int(r, ov, "save_dc", 0, 0, 100)
 
 
 func _combat_section() -> void:

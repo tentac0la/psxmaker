@@ -70,6 +70,7 @@ tag to every roll (rarely right).
 | `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` | the dice model |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
+| `natural` | array `{"face", "result"}` | `sum` with one die: that face gives that result whatever the total (Cairn: 1 = success, 20 = fail) |
 | `direction` | enum `over` \| `under` | `sum`/`fate`: roll over a target, or roll under it (BRP-style) |
 | `max_steps` | int | `pool_keep`: modifiers are **steps**, capped at +-this; each step adds a die, keep highest (>=0) or lowest (<0) |
 | `success_on` | int | `count`: a die at or above this is one success |
@@ -134,6 +135,7 @@ How a dialogue's `"dc"` number enters the model.
 | `wounded_mod` | int | |
 | `absorb` | string | a meter that soaks harm before hp (fills toward its max) |
 | `thresholds` | array `{"at", "status", "rounds"}` | when hp falls to `at` or below, add a status |
+| `overflow` | `{"stat", "fail_status", "save_dc", "rounds"}` | harm past 0 hp comes off `stat` (in `Unit.rs["stats"]`); then a check on that stat at `save_dc`, and on a fail (or the stat reaching 0) the unit gets `fail_status` (Cairn: STR loss and critical damage). The unit still drops at 0 hp, as the engine does. |
 | `risk_partial` | float | a dialogue check's `"risk": n` harm on fail; this fraction of it on a partial (24XX: 0.5) |
 
 ## combat
@@ -294,7 +296,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 ---
 
 ## Not expressible yet (use a code ruleset)
-- Natural-die triggers (5e nat 20 crit / nat 1 fumble independent of total), exploding dice, dice that
+- Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
   change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves with
   move-specific outcome lists, FitD position/effect, Fate invokes/compels, Lancer heat/structure.
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
@@ -303,6 +305,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
   boxes of different sizes, consequences.
 - Skill improvement by use; level-up grants other than stat points, skill ranks and list picks; statuses from level-up picks.
+- Inventory slot limits (Cairn's 10 slots, bulky items), swapping two rolled stats in the creator, scar tables on exactly 0 hp.
 - Free-text gear has no rules effect (it is descriptive); creator steps that depend on another step's choice.
 
 ## 24XX as data: differences from the coded `24xx` ruleset

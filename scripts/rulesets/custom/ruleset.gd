@@ -277,7 +277,19 @@ func roll_model(mod: int, target := 0, keep_adv := 0) -> Dictionary:
 	var under := str(_res().get("direction", "over")) == "under"
 	var margin := (target + mod - raw) if under else (total - target)
 	var value := margin if str(sys().get("band_on", "value")) == "margin" else (raw if under else total)
-	return {"value": value, "rolls": rolls, "total": total, "raw": raw, "margin": margin, "mod": mod, "target": target}
+	var out := {"value": value, "rolls": rolls, "total": total, "raw": raw, "margin": margin, "mod": mod, "target": target}
+	# Natural results (Cairn: a 1 always passes, a 20 always fails): single-die sum rolls only.
+	if family() == "sum" and maxi(n, 1) == 1 and keep_adv == 0 and rolls.size() == 1:
+		for nat in _res().get("natural", []):
+			if nat is Dictionary and int(nat.get("face", -1)) == int(rolls[0]):
+				out["forced"] = str(nat.get("result", ""))
+	return out
+
+
+## The result of a roll, honouring a natural-die override.
+func result_of_roll(r: Dictionary) -> String:
+	var f := str(r.get("forced", ""))
+	return f if f != "" else result_of(int(r["value"]))
 
 
 func band_for(v: int) -> Dictionary:
@@ -320,7 +332,7 @@ func p_result(mod: int, results: Array, target := 0, keep_adv := 0) -> float:
 	if not _mc.has(key):
 		var hits := 0
 		for i in 600:
-			if result_of(int(roll_model(mod, target, keep_adv)["value"])) in results:
+			if result_of_roll(roll_model(mod, target, keep_adv)) in results:
 				hits += 1
 		_mc[key] = hits / 600.0
 	return float(_mc[key])
@@ -487,7 +499,7 @@ func _better(a: Dictionary, b: Dictionary) -> Dictionary:
 func roll_for(u, mod: int, target := 0, keep_adv := 0) -> Dictionary:
 	var r := roll_model(mod, target, keep_adv)
 	r["spent"] = ""
-	if RANK.get(result_of(int(r["value"])), 1) > 1:
+	if RANK.get(result_of_roll(r), 1) > 1:
 		return r
 	for res in meters():
 		if not _holds(u, res):
@@ -515,6 +527,13 @@ func roll_for(u, mod: int, target := 0, keep_adv := 0) -> Dictionary:
 func _result_dict(r: Dictionary, dc: int) -> Dictionary:
 	var b := band_for(int(r["value"]))
 	var res := str(b.get("result", "fail"))
+	var forced := str(r.get("forced", ""))
+	if forced != "":
+		res = forced
+		for b2 in _list("bands"):
+			if b2 is Dictionary and str(b2.get("result", "")) == forced:
+				b = b2
+				break
 	var branch := ""
 	if res == "partial" or res == "critical":
 		branch = res
@@ -734,6 +753,18 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 		var soak := mini(room, dmg)
 		set_meter(target, ab, meter(target, ab) + soak)
 		dmg -= soak
+	# Overflow (Cairn): harm past 0 hp comes off a stat instead, then a save on that stat or a status.
+	var ov = _sec("harm").get("overflow", {})
+	if ov is Dictionary and str(ov.get("stat", "")) != "" and target and dmg > int(target.hp):
+		var sid := str(ov["stat"])
+		var extra := dmg - int(target.hp)
+		dmg = int(target.hp)
+		var own: Dictionary = target.rs.get("stats", {})
+		own[sid] = maxi(stat_value(target, sid) - extra, 0)
+		target.rs["stats"] = own
+		var st := str(ov.get("fail_status", ""))
+		if st != "" and (int(own[sid]) <= 0 or not bool(check(target, sid, int(ov.get("save_dc", 0)))["success"])):
+			target.add_status(st, int(ov.get("rounds", 99)))
 	return dmg
 
 
@@ -1334,6 +1365,19 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 	for th in h.get("thresholds", []):
 		if not st.has(str(th.get("status", ""))):
 			p.append("%s: harm.thresholds status '%s' is not a status" % [w, th.get("status", "")])
+	var ov = h.get("overflow", {})
+	if ov is Dictionary and str(ov.get("stat", "")) != "":
+		if _find("stats", str(ov["stat"]), sid).is_empty():
+			p.append("%s: harm.overflow.stat '%s' is not a stat" % [w, ov["stat"]])
+		if str(ov.get("fail_status", "")) != "" and not st.has(str(ov["fail_status"])):
+			p.append("%s: harm.overflow.fail_status '%s' is not a status" % [w, ov["fail_status"]])
+	var rz = s.get("resolution", {})
+	if rz is Dictionary:
+		for nat in rz.get("natural", []):
+			if not nat is Dictionary:
+				p.append("%s: resolution.natural entries must be {face, result}" % w)
+				continue
+			_enum(p, w, "resolution.natural.result", nat.get("result", ""), ["critical", "success", "partial", "fail", "fumble"])
 	var c = s.get("combat", {})
 	if not c is Dictionary:
 		c = {}
