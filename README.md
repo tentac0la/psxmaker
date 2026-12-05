@@ -144,6 +144,20 @@ A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/
 GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
 `Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
 
+### 24XX (`24xx`, Jason Tocci, CC BY 4.0)
+A tiny universal d6 system as a generic core plus genre **packs** (`data/rulesets/24xx/packs/<pack>/`). A roll is one d6; each
+step up (career/background skill, gear, help, an easy task) adds a d6 and keeps the highest, each step down (injury, a
+hindrance, a hard task) keeps the lowest (capped at +-2). 1-2 fails, 3-4 is a partial (dialogue `"partial"`: success with a
+cost), 5-6 is a full success. Edge is a per-character reroll (`Unit.rs["edge"]`, refilled by a long rest); a check may carry
+`"risk": n` (harm on a failure, half on a partial); below half HP a character is Bloodied (one step down). Dialogue `"dc"`
+is a difficulty word (6 easy, 10 standard, 14 hard, 18 daunting). **Tactical layer:** the party acts first; a party attack is
+the ability's skill roll (the target's armor is steps against it; a partial hits but leaves you Exposed), a threat's turn is the
+target's defense roll (full = avoided, partial = half harm). Careers, backgrounds, skills, gear, threats and trackers are pack
+data; the creator uses the shared hooks. Pack `derelict` and adventure `24xx_derelict` ("Dead Air": dock, hold, engine room,
+bridge; `tools/build_24xx_rooms.tscn` writes only `rooms/24xx_derelict_*.tscn`). Test: `-- --adventure 24xx_derelict --24xx-test`
+("[24xx] RESULT ... done=true"). Pack format: `docs/ruleset_layer.md`. 24XX rules are CC BY Jason Tocci
+(`data/rulesets/24xx/LICENSE.md`).
+
 ### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)
 Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's `"partial"`).
 Momentum is burned automatically when it improves the result. Moves, assets and oracles are Datasworn data

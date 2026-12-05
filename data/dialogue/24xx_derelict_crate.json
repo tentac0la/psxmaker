@@ -1,0 +1,64 @@
+{
+	"_doc": "Derelict: the supply crate (Fix, risk 1). Full: a medkit. Partial: a stim. Failure: harm, and it stays shut.",
+	"ruleset": "24xx",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A sealed supply crate.",
+			"if": "!crate_open",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Pry it open.",
+					"check": {
+						"skill": "fix",
+						"dc": 10,
+						"who": "best",
+						"risk": 1
+					},
+					"success": "full",
+					"partial": "mixed",
+					"failure": "miss"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"full": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Full success: the lid pops. A medkit.",
+			"set": {
+				"crate_open": true
+			},
+			"give": {
+				"24xx_medkit": 1
+			}
+		},
+		"mixed": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Partial: it opens, and most of it is spoiled. A stim.",
+			"set": {
+				"crate_open": true
+			},
+			"give": {
+				"24xx_stim": 1
+			}
+		},
+		"miss": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Failure: the lid bites your fingers. It stays shut."
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The crate is empty."
+		}
+	}
+}

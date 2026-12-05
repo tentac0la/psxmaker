@@ -1,0 +1,240 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_ktc81"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_k46rw"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_cement/001.png" id="3_lnd1c"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_xlmjn"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="5_xjdg6"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="6_2g5dt"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="7_fcko3"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="8_auny7"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="9_hb2uw"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bfou2"]
+vertices = PackedVector3Array(-7.747711, 0.5, -6.5636883, -6.747711, 0.5, -6.3136883, -6.997711, 0.75, -7.5636883, -7.747711, 0.5, -7.5636883, -6.997711, 0.5, -2.0636883, -7.747711, 0.5, -2.0636883, -7.747711, 0.5, -0.8136883, -6.747711, 0.5, -0.8136883, -2.9977112, 0.5, -6.8136883, -5.247711, 0.5, -5.8136883, -6.247711, 0.5, -2.8136883, -1.7477112, 0.5, -0.8136883, 2.0022888, 0.5, -0.8136883, 2.0022888, 0.5, -6.3136883, -5.997711, 0.5, 0.18631172, -3.7477112, 0.5, 0.18631172, -3.4977112, 0.5, -0.5636883, -4.247711, 0.5, -6.8136883, 1.2522888, 0.5, -6.5636883, 1.2522888, 0.5, -7.5636883, -2.7477112, 0.5, -7.5636883, -6.247711, 0.5, -5.8136883, -1.2477112, 0.5, 0.43631172, 1.2522888, 0.5, 0.43631172, 6.252289, 0.5, 0.6863117, 7.252289, 0.5, -0.5636883, 6.502289, 0.5, -1.0636883, 6.502289, 0.5, -3.3136883, 6.752289, 0.5, -4.8136883, 6.252289, 0.5, -5.3136883, 7.002289, 0.5, -2.8136883, 6.252289, 0.5, -6.5636883, 3.5022888, 0.5, -6.8136883, 3.2522888, 0.5, -6.3136883, 3.5022888, 0.5, -0.5636883, 3.7522888, 0.5, 0.6863117, -6.997711, 0.5, 5.6863117, -7.747711, 0.5, 5.6863117, -7.747711, 0.5, 6.6863117, -6.997711, 0.5, 6.6863117, -3.2477112, 0.5, 1.6863117, -6.247711, 0.5, 2.9363117, -6.247711, 0.5, 4.6863117, -6.747711, 0.5, 1.1863117, -6.247711, 0.5, 1.6863117, -6.747711, 0.5, 3.1863117, -6.247711, 0.5, 7.6863117, -1.9977112, 0.5, 7.6863117, -1.9977112, 0.5, 1.6863117, 5.002289, 0.5, 6.6863117, 5.252289, 0.5, 7.1863117, 6.002289, 0.5, 6.6863117, 7.502289, 0.5, 7.1863117, 7.502289, 0.5, 5.6863117, 6.252289, 0.5, 5.6863117, 5.752289, 0.5, 3.4363117, 2.2522888, 0.5, 6.1863117, 5.752289, 0.5, 2.4363117, 3.2522888, 0.5, 1.6863117, 1.7522888, 0.5, 1.6863117, 6.502289, 0.5, 1.6863117, -1.2477112, 0.5, 1.1863117, 1.5022888, 0.5, 7.6863117, 1.5022888, 0.5, 6.9363117)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 8, 12), PackedInt32Array(12, 8, 13), PackedInt32Array(4, 10, 7), PackedInt32Array(7, 10, 14), PackedInt32Array(14, 10, 15), PackedInt32Array(15, 10, 16), PackedInt32Array(9, 17, 8), PackedInt32Array(20, 19, 18), PackedInt32Array(20, 18, 8), PackedInt32Array(8, 18, 13), PackedInt32Array(10, 21, 9), PackedInt32Array(22, 11, 23), PackedInt32Array(23, 11, 12), PackedInt32Array(11, 16, 10), PackedInt32Array(26, 25, 24), PackedInt32Array(29, 28, 27), PackedInt32Array(26, 27, 30), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 29), PackedInt32Array(35, 34, 24), PackedInt32Array(24, 34, 26), PackedInt32Array(26, 34, 27), PackedInt32Array(33, 29, 13), PackedInt32Array(13, 29, 27), PackedInt32Array(13, 27, 34), PackedInt32Array(13, 34, 12), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(15, 40, 14), PackedInt32Array(14, 40, 41), PackedInt32Array(41, 40, 42), PackedInt32Array(44, 43, 14), PackedInt32Array(42, 45, 41), PackedInt32Array(39, 36, 42), PackedInt32Array(41, 44, 14), PackedInt32Array(39, 42, 46), PackedInt32Array(46, 42, 47), PackedInt32Array(47, 42, 40), PackedInt32Array(47, 40, 48), PackedInt32Array(51, 50, 49), PackedInt32Array(54, 53, 51), PackedInt32Array(51, 53, 52), PackedInt32Array(51, 49, 54), PackedInt32Array(54, 49, 55), PackedInt32Array(55, 49, 56), PackedInt32Array(57, 55, 58), PackedInt32Array(58, 55, 59), PackedInt32Array(60, 57, 24), PackedInt32Array(24, 57, 35), PackedInt32Array(35, 57, 58), PackedInt32Array(22, 23, 61), PackedInt32Array(61, 23, 59), PackedInt32Array(63, 62, 47), PackedInt32Array(56, 63, 47), PackedInt32Array(61, 59, 48), PackedInt32Array(48, 59, 55), PackedInt32Array(48, 55, 56), PackedInt32Array(48, 56, 47)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tikx"]
+render_priority = 0
+shader = ExtResource("2_k46rw")
+shader_parameter/albedo_tex = ExtResource("3_lnd1c")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[node name="24xx_derelict_hold" type="Node3D" unique_id=1766019314]
+script = ExtResource("1_ktc81")
+music = "explore"
+ambient_color = Color(0.4392157, 0.40784314, 0.40784314, 1)
+ambient_energy = 0.4
+sun_energy = 0.4
+sun_color = Color(0.84705883, 0.78431374, 0.72156864, 1)
+background = Color(0.0627451, 0.0627451, 0.0627451, 1)
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=261904878]
+navigation_mesh = SubResource("NavigationMesh_bfou2")
+
+[node name="Hold" type="CSGBox3D" parent="Geometry" unique_id=1394574442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(16, 0.5, 16)
+material = SubResource("ShaderMaterial_6tikx")
+script = ExtResource("4_xlmjn")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_lnd1c")
+
+[node name="Wall1" type="Node3D" parent="Geometry" unique_id=1060301557]
+transform = Transform3D(0.6792902, 0, 0.7338698, 0, 1, 0, -0.7338698, 0, 0.6792902, -7.1695824, 0, -7.6207643)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrel"
+
+[node name="Wall2" type="Node3D" parent="Geometry" unique_id=275515771]
+transform = Transform3D(0.6892371, 0, -0.7245358, 0, 1, 0, 0.7245358, 0, 0.6892371, -7.5128875, 0, 7.8044767)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall3" type="Node3D" parent="Geometry" unique_id=808466541]
+transform = Transform3D(0.81280226, 0, 0.5825397, 0, 1, 0, -0.5825397, 0, 0.81280226, -5.716989, 0, -7.137549)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Wall4" type="Node3D" parent="Geometry" unique_id=1252840832]
+transform = Transform3D(-0.93928045, 0, -0.3431504, 0, 1, 0, 0.3431504, 0, -0.93928045, -5.788045, 0, 7.4855065)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrel"
+
+[node name="Wall5" type="Node3D" parent="Geometry" unique_id=462845866]
+transform = Transform3D(0.99797744, 0, 0.06356891, 0, 1, 0, -0.06356891, 0, 0.99797744, -3.7294986, 0, -7.7678576)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall6" type="Node3D" parent="Geometry" unique_id=535043810]
+transform = Transform3D(-0.9322092, 0, -0.3619199, 0, 1, 0, 0.3619199, 0, -0.9322092, -3.6946323, 0, 7.548616)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrel"
+
+[node name="Wall7" type="Node3D" parent="Geometry" unique_id=480372246]
+transform = Transform3D(-0.9690437, 0, 0.24688938, 0, 1, 0, -0.24688938, 0, -0.9690437, 2.3905244, 0, -7.444904)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall8" type="Node3D" parent="Geometry" unique_id=1945757715]
+transform = Transform3D(0.71460956, 0, -0.6995235, 0, 1, 0, 0.6995235, 0, 0.71460956, 2.709408, 0, 7.4555717)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall9" type="Node3D" parent="Geometry" unique_id=932508846]
+transform = Transform3D(-0.122127056, 0, -0.9925145, 0, 1, 0, 0.9925145, 0, -0.122127056, 4.6542273, 0, -7.7563677)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall10" type="Node3D" parent="Geometry" unique_id=1407245677]
+transform = Transform3D(-0.53289896, 0, 0.8461789, 0, 1, 0, -0.8461789, 0, -0.53289896, 4.36439, 0, 7.8993673)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall11" type="Node3D" parent="Geometry" unique_id=1454772564]
+transform = Transform3D(-0.68877345, 0, 0.72497666, 0, 1, 0, -0.72497666, 0, -0.68877345, 6.849792, 0, -7.5417657)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Wall12" type="Node3D" parent="Geometry" unique_id=864587112]
+transform = Transform3D(-0.6327972, 0, 0.7743176, 0, 1, 0, -0.7743176, 0, -0.6327972, 6.5494795, 0, 7.8757195)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall13" type="Node3D" parent="Geometry" unique_id=711560950]
+transform = Transform3D(-0.17104599, 0, -0.98526305, 0, 1, 0, 0.98526305, 0, -0.17104599, -7.3580303, 0, -5.275998)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall14" type="Node3D" parent="Geometry" unique_id=1335827310]
+transform = Transform3D(0.4639425, 0, -0.88586533, 0, 1, 0, 0.88586533, 0, 0.4639425, 7.489724, 0, -5.677798)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall15" type="Node3D" parent="Geometry" unique_id=1473782105]
+transform = Transform3D(0.8551301, 0, 0.5184135, 0, 1, 0, -0.5184135, 0, 0.8551301, -7.4702535, 0, -3.389235)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall16" type="Node3D" parent="Geometry" unique_id=1358053130]
+transform = Transform3D(0.36841464, 0, -0.9296616, 0, 1, 0, 0.9296616, 0, 0.36841464, 7.6957684, 0, -3.6470897)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall17" type="Node3D" parent="Geometry" unique_id=416391766]
+transform = Transform3D(0.9804964, 0, -0.196537, 0, 1, 0, 0.196537, 0, 0.9804964, -7.2083735, 0, -1.3921525)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrels"
+
+[node name="Wall18" type="Node3D" parent="Geometry" unique_id=29474200]
+transform = Transform3D(-0.66148156, 0, 0.74996144, 0, 1, 0, -0.74996144, 0, -0.66148156, 7.8657575, 0, -1.5877416)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall19" type="Node3D" parent="Geometry" unique_id=1582796078]
+transform = Transform3D(0.7780316, 0, 0.62822515, 0, 1, 0, -0.62822515, 0, 0.7780316, -7.295019, 0, 0.29708132)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall20" type="Node3D" parent="Geometry" unique_id=1064694800]
+transform = Transform3D(0.8309752, 0, -0.5563095, 0, 1, 0, 0.5563095, 0, 0.8309752, 7.3685617, 0, 0.7590513)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall21" type="Node3D" parent="Geometry" unique_id=177000617]
+transform = Transform3D(0.10793167, 0, 0.9941583, 0, 1, 0, -0.9941583, 0, 0.10793167, -7.392124, 0, 2.3506699)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_supports_high"
+
+[node name="Wall22" type="Node3D" parent="Geometry" unique_id=1690962092]
+transform = Transform3D(-0.55893666, 0, -0.82921034, 0, 1, 0, 0.82921034, 0, -0.55893666, 7.1281123, 0, 2.7785192)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Wall23" type="Node3D" parent="Geometry" unique_id=1309636024]
+transform = Transform3D(0.8699599, 0, -0.49312252, 0, 1, 0, 0.49312252, 0, 0.8699599, -7.56617, 0, 4.3500805)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_structure"
+
+[node name="Wall24" type="Node3D" parent="Geometry" unique_id=364051564]
+transform = Transform3D(0.16635539, 0, -0.98606586, 0, 1, 0, 0.98606586, 0, 0.16635539, 7.2986836, 0, 4.5655613)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Wall25" type="Node3D" parent="Geometry" unique_id=456481874]
+transform = Transform3D(0.9958538, 0, 0.09096852, 0, 1, 0, -0.09096852, 0, 0.9958538, -7.291843, 0, 6.201367)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrel"
+
+[node name="Wall26" type="Node3D" parent="Geometry" unique_id=1425016267]
+transform = Transform3D(0.7145732, 0, -0.69956064, 0, 1, 0, 0.69956064, 0, 0.7145732, 7.205608, 0, 6.256135)
+script = ExtResource("5_xjdg6")
+prop = "kenney_space_barrel"
+
+[node name="Cover1" type="Node3D" parent="Geometry" unique_id=1872122069]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -2.5, 0, 0.5)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Cover2" type="Node3D" parent="Geometry" unique_id=1044810963]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 2.5, 0, 0.5)
+script = ExtResource("5_xjdg6")
+prop = "kenney_factory_box_large"
+
+[node name="Start" type="Marker3D" parent="." unique_id=688671601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+script = ExtResource("6_2g5dt")
+
+[node name="FromDock" type="Marker3D" parent="." unique_id=1078202879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+script = ExtResource("6_2g5dt")
+spawn_name = "from_dock"
+
+[node name="FromEngine" type="Marker3D" parent="." unique_id=367912294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+script = ExtResource("6_2g5dt")
+spawn_name = "from_engine"
+
+[node name="ToDock" type="Marker3D" parent="." unique_id=817995142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.4)
+script = ExtResource("7_fcko3")
+to_room = "24xx_derelict_dock"
+to_spawn = "from_hold"
+label = "Dock"
+radius = 1.2
+
+[node name="ToEngine" type="Marker3D" parent="." unique_id=555846597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.4)
+script = ExtResource("7_fcko3")
+to_room = "24xx_derelict_engine"
+to_spawn = "from_hold"
+label = "Engine room"
+radius = 1.2
+
+[node name="Locker" type="Marker3D" parent="." unique_id=1340058749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 4.5)
+script = ExtResource("8_auny7")
+kind = "sign"
+dialogue = "24xx_derelict_locker"
+prop = "kenney_space_barrels"
+
+[node name="Drone1" type="Marker3D" parent="." unique_id=14318865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+script = ExtResource("9_hb2uw")
+unit_id = "24xx_derelict_drone"
+faction = "neutral"
+group = "drones"
+dialogue = "24xx_derelict_drones"
+
+[node name="Drone2" type="Marker3D" parent="." unique_id=2100389761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3.5)
+script = ExtResource("9_hb2uw")
+unit_id = "24xx_derelict_drone"
+faction = "neutral"
+group = "drones"
+dialogue = "24xx_derelict_drones"

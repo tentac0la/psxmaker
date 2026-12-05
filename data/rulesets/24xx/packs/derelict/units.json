@@ -1,0 +1,215 @@
+{
+	"_doc": "Derelict pack: one sample character per career, the threats, and the survivors' voices.",
+	"24xx_derelict_pilot": {
+		"name": "[PLACEHOLDER] Nova",
+		"class": "24xx_derelict_pilot",
+		"ruleset": "24xx",
+		"kind": "character",
+		"pack": "derelict",
+		"level": 1,
+		"speed": 9,
+		"color": "#c94a4a",
+		"skills": [
+			"sneak"
+		],
+		"equipment": {
+			"weapon": "24xx_knife",
+			"ranged": "24xx_sidearm"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#e8d070",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"background": "belt_born",
+			"gear": "g1"
+		}
+	},
+	"24xx_derelict_tech": {
+		"name": "[PLACEHOLDER] Pell",
+		"class": "24xx_derelict_tech",
+		"ruleset": "24xx",
+		"kind": "character",
+		"pack": "derelict",
+		"level": 1,
+		"speed": 9,
+		"color": "#4ac96a",
+		"skills": [
+			"fix"
+		],
+		"equipment": {
+			"weapon": "24xx_wrench",
+			"ranged": "24xx_sidearm",
+			"accessory": "24xx_toolkit"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#2a1a10",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#c8a060",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"picks": {
+			"background": "yard_kid",
+			"gear": "g1"
+		}
+	},
+	"24xx_derelict_medic": {
+		"name": "[PLACEHOLDER] Ines",
+		"class": "24xx_derelict_medic",
+		"ruleset": "24xx",
+		"kind": "character",
+		"pack": "derelict",
+		"level": 1,
+		"speed": 9,
+		"color": "#4a8ac9",
+		"skills": [
+			"talk"
+		],
+		"equipment": {
+			"weapon": "24xx_knife",
+			"ranged": "24xx_sidearm",
+			"armor": "24xx_vest"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#ffffff",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "gnome",
+			"head": "human_small",
+			"ears": "big",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.68
+		},
+		"picks": {
+			"background": "dock_rat",
+			"gear": "g1"
+		}
+	},
+	"24xx_derelict_hauler": {
+		"name": "[PLACEHOLDER] Brogan",
+		"class": "24xx_derelict_hauler",
+		"ruleset": "24xx",
+		"kind": "character",
+		"pack": "derelict",
+		"level": 1,
+		"speed": 9,
+		"color": "#c9a64a",
+		"skills": [
+			"sneak"
+		],
+		"equipment": {
+			"weapon": "24xx_wrench",
+			"ranged": "24xx_scattergun",
+			"armor": "24xx_vest"
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "dwarf",
+			"head": "human_plump",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.85
+		},
+		"picks": {
+			"background": "belt_born",
+			"gear": "g1"
+		}
+	},
+	"24xx_derelict_drone": {
+		"name": "Scrap drone",
+		"hp": 3,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"24xx_derelict_zap"
+		],
+		"sprite": "lpc_bat",
+		"role": "aggressive",
+		"sight": 7
+	},
+	"24xx_derelict_crawler": {
+		"name": "Rust crawler",
+		"hp": 4,
+		"armor": 1,
+		"speed": 8,
+		"abilities": [
+			"24xx_derelict_pinch"
+		],
+		"sprite": "lpc_spider",
+		"role": "aggressive",
+		"sight": 6
+	},
+	"24xx_derelict_warden": {
+		"name": "Deck warden",
+		"hp": 9,
+		"armor": 1,
+		"speed": 7,
+		"abilities": [
+			"24xx_derelict_slam"
+		],
+		"sprite": "m_knight",
+		"role": "aggressive",
+		"sight": 7,
+		"scale": 1.1
+	}
+}

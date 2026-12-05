@@ -1,0 +1,37 @@
+{
+	"_doc": "Derelict pack abilities. Threat abilities have no skill: the target rolls to defend.",
+	"24xx_derelict_zap": {
+		"name": "Zap",
+		"anim": "shoot",
+		"type": "attack",
+		"range": 8.0,
+		"damage": "1d4"
+	},
+	"24xx_derelict_pinch": {
+		"name": "Pinch",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d4",
+		"apply_status": "24xx_rattled",
+		"status_rounds": 1
+	},
+	"24xx_derelict_slam": {
+		"name": "Slam",
+		"anim": "slash",
+		"type": "attack",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"24xx_derelict_overload": {
+		"name": "Overload",
+		"skill": "fix",
+		"anim": "spellcast",
+		"type": "attack",
+		"range": 8.0,
+		"damage": "1d6",
+		"uses": 2,
+		"apply_status": "24xx_rattled",
+		"status_rounds": 2
+	}
+}

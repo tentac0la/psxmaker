@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -119,6 +119,9 @@ func _ready() -> void:
 		_pbta_test.run(self)
 	elif "--lancer-test" in OS.get_cmdline_user_args():   # -- --adventure lancer --lancer-test
 		_pbta_test = LancerTest.new()
+		_pbta_test.run(self)
+	elif "--24xx-test" in OS.get_cmdline_user_args():   # -- --adventure 24xx_derelict --24xx-test
+		_pbta_test = Test24xx.new()
 		_pbta_test.run(self)
 	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
 		_brp_adv_test = BrpAdventureTest.new()

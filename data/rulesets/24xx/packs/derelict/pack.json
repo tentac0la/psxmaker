@@ -1,0 +1,278 @@
+{
+	"_doc": "24XX pack: everything genre-specific. skills: extra or renamed skills over the core list in ../../rules.json (id -> {name, text}). careers: like classes.json (base_hp, skills = career proficiencies, equipment, levels.1.abilities, picks for the creator's Career tab). backgrounds: id -> {name, desc, skill}: the creator's Background pick adds that skill. threats: unit ids this genre's enemies come from. trackers: clocks a dialogue event {\"type\": \"ruleset\", \"clock\": id, \"add\": n} moves (flag x24_track_<id>; at max, x24_track_<id>_full). Mechanics adapted from the 24XX SRD (Jason Tocci, CC BY 4.0); names and text are original.",
+	"name": "Derelict",
+	"desc": "[PLACEHOLDER] A salvage crew boards a dead hauler. Small crew, small guns, big silence.",
+	"skills": {
+		"fix": {
+			"name": "Jury-rig",
+			"text": "Repair, bypass, pick a lock, restart a dead system."
+		},
+		"know": {
+			"name": "Know the ship",
+			"text": "Read manifests, logs and schematics; recall how ships are built."
+		},
+		"talk": {
+			"name": "Talk",
+			"text": "Persuade, bluff, calm a frightened machine or a frightened person."
+		}
+	},
+	"backgrounds": {
+		"belt_born": {
+			"name": "Belt-born",
+			"desc": "[PLACEHOLDER] Grew up in the rocks.",
+			"skill": "sneak"
+		},
+		"dock_rat": {
+			"name": "Dock rat",
+			"desc": "[PLACEHOLDER] Knows everyone on the pier.",
+			"skill": "talk"
+		},
+		"yard_kid": {
+			"name": "Yard kid",
+			"desc": "[PLACEHOLDER] Raised among half-built ships.",
+			"skill": "fix"
+		},
+		"ex_cadet": {
+			"name": "Ex-cadet",
+			"desc": "[PLACEHOLDER] Dropped out of a good school.",
+			"skill": "know"
+		}
+	},
+	"careers": {
+		"24xx_derelict_pilot": {
+			"name": "Pilot",
+			"base_hp": 6,
+			"desc": "[PLACEHOLDER] Flies anything, shoots first.",
+			"skills": [
+				"shoot",
+				"notice"
+			],
+			"equipment": {
+				"weapon": "24xx_knife",
+				"ranged": "24xx_sidearm"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_help"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_tech": {
+			"name": "Tech",
+			"base_hp": 5,
+			"desc": "[PLACEHOLDER] Talks to machines.",
+			"skills": [
+				"fix",
+				"know"
+			],
+			"equipment": {
+				"weapon": "24xx_wrench",
+				"ranged": "24xx_sidearm",
+				"accessory": "24xx_toolkit"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_derelict_overload"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_medic": {
+			"name": "Medic",
+			"base_hp": 6,
+			"desc": "[PLACEHOLDER] Keeps the crew breathing.",
+			"skills": [
+				"know",
+				"endure"
+			],
+			"equipment": {
+				"weapon": "24xx_knife",
+				"ranged": "24xx_sidearm",
+				"armor": "24xx_vest"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_patch"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		},
+		"24xx_derelict_hauler": {
+			"name": "Hauler",
+			"base_hp": 8,
+			"desc": "[PLACEHOLDER] Lifts, shoves, outlasts.",
+			"skills": [
+				"scrap",
+				"endure"
+			],
+			"equipment": {
+				"weapon": "24xx_wrench",
+				"ranged": "24xx_scattergun",
+				"armor": "24xx_vest"
+			},
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"24xx_scrap",
+						"24xx_shoot",
+						"24xx_brace"
+					]
+				}
+			},
+			"picks": [
+				{
+					"id": "gear",
+					"label": "Gear",
+					"options": [
+						{
+							"id": "g1",
+							"name": "Field kit",
+							"desc": "[PLACEHOLDER] Two medkits.",
+							"items": {
+								"24xx_medkit": 2
+							}
+						},
+						{
+							"id": "g2",
+							"name": "Spare parts",
+							"desc": "[PLACEHOLDER] A medkit and a stim.",
+							"items": {
+								"24xx_medkit": 1,
+								"24xx_stim": 1
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"threats": [
+		"24xx_derelict_drone",
+		"24xx_derelict_crawler",
+		"24xx_derelict_warden"
+	],
+	"trackers": {
+		"alarm": {
+			"name": "Ship alarm",
+			"max": 4,
+			"start": 0
+		}
+	}
+}

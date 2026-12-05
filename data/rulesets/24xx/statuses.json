@@ -1,0 +1,31 @@
+{
+	"_doc": "24XX statuses shared by every pack. 'hit' rides on every roll as steps (+1 helped, -1 hindered).",
+	"24xx_helped": {
+		"name": "Helped",
+		"mods": {
+			"hit": 1
+		},
+		"desc": "One step up on your rolls."
+	},
+	"24xx_exposed": {
+		"name": "Exposed",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "A partial result left you open: one step down."
+	},
+	"24xx_rattled": {
+		"name": "Rattled",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "Hindered: one step down."
+	},
+	"24xx_covered": {
+		"name": "Covered",
+		"mods": {
+			"ac": 1
+		},
+		"desc": "One step up when defending."
+	}
+}

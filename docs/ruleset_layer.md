@@ -183,6 +183,33 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
 
+## 24XX (data/rulesets/24xx)
+A generic 24XX core (Jason Tocci's 24XX SRD, CC BY 4.0, `data/rulesets/24xx/LICENSE.md`: credit line "24XX rules are CC BY Jason Tocci")
+with genres as **packs**; no new shared hooks. The id starts with a digit: that is fine for folders, ids and the class name
+`Ruleset24xx`, but flags used in conditions (`if`) can't start with a digit (the condition language's identifiers), so flags
+are named without the prefix (`power_on`, `x24_track_alarm`). Content ids are prefixed `24xx_` (the validator checks it).
+- Rolls: `check()` = a d6 pool at `steps` (`steps_for`: career/background skill in `Unit.proficient_skills` +1, equipped gear
+  `steps`, status `hit` mods, Bloodied -1, capped at `max_steps`) + the dialogue `dc` word (`dc_step`); keep best/worst; the
+  kept die falls in the `band_partial`/`band_full` bands of `rules.json`. Result: `tier` full|mixed|fail, `"branch": "partial"`
+  on mixed. `check_def` also applies a choice's `"risk"` harm. Edge (`Unit.rs["edge"]`) rerolls a failed party roll.
+- Tactical: `defense_against` encodes the situation for `hit_chance`: 20 + armor (a party attack; armor = steps against it) or
+  10 + the target's defend steps (a threat's attack; the target rolls in `attack_roll`). `final_damage` halves a partial defense.
+  The `attack_resolved` hook leaves a party partial Exposed (`24xx_exposed`).
+- Events: `{"type": "ruleset", "clock": "alarm", "add": 1}` (pack tracker, flag `x24_track_<id>`, `x24_track_<id>_full`),
+  `{"harm": 1, "who": "leader"|"all"}`, `{"edge": 1}`.
+
+### Pack format: `data/rulesets/24xx/packs/<pack>/`
+| File | Contents |
+|---|---|
+| `pack.json` | `name`, `desc`, `skills` (extra or renamed over the core list in `rules.json`: id -> `{name, text}`), `careers` (class table: `base_hp`, `skills`, `equipment`, `preset` all 10s (the creator's score array), `levels.1.abilities`, `picks`), `backgrounds` (id -> `{name, desc, skill}`; the creator's first pick), `threats` (unit ids), `trackers` (id -> `{name, max, start}`) |
+| `units.json` | one sample character per career (id = the career id) and the threats (`hp`, `armor`, `abilities`, `sprite`) |
+| `abilities.json`, `items.json`, `statuses.json` | optional pack content, merged by `GameData.content`; ids start `24xx_` |
+An adventure names its pack: `"ruleset": "24xx", "pack": "derelict"`. Dialogue files carry `"ruleset": "24xx"`; checks name skill ids.
+Core gear/abilities/statuses live in `data/rulesets/24xx/{items,abilities,statuses}.json` (`24xx_scrap`, `24xx_shoot`, ...).
+Shipped: pack `derelict`, adventure `24xx_derelict` (rooms `24xx_derelict_{dock,hold,engine,bridge}`, `tools/build_24xx_rooms.tscn`).
+Test: `-- --adventure 24xx_derelict --24xx-test` ("[24xx] CHECK ..." lines, then "[24xx] RESULT ... done=true").
+Stubbed: advancement (`level_cap` 1). The shared creator still shows its Abilities tab (all 10s; leave it).
+
 ## Ironsworn (data/rulesets/ironsworn)
 Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the consolidated interface, no new hooks.
 - `check()` returns `tier` strong/weak/miss and `"branch": "partial"` for a weak hit; `has_partial_results()` is true.
