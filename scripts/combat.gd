@@ -28,7 +28,7 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 	for u in order:
 		u.has_reaction = true
 		rolls[u] = Rules.ruleset.initiative(u)
-	order.sort_custom(func(a, b): return rolls[a] > rolls[b])
+	order = Rules.ruleset.order_turns(order, rolls)   # 5e: highest roll first; Lancer alternates sides
 	Audio.music("combat")
 	main.hud.post("-- Combat! Initiative: " + ", ".join(order.map(func(u): return "%s %d" % [u.display_name, rolls[u]])))
 	turn_index = -1
@@ -154,6 +154,7 @@ func _check_end() -> bool:
 	if current:
 		current.set_highlight("")
 	current = null
+	Rules.emit_sync("combat_end", {"combat": self, "party_alive": party_alive})
 	main.on_combat_ended(party_alive)
 	return true
 
@@ -336,6 +337,7 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 		user.has_action = true
 	if ab.has("consumes"):
 		user.consume(str(ab["consumes"]))
+	Rules.emit_sync("ability_used", {"user": user, "ability_id": ability_id, "ability": ab, "target": target, "combat": self})
 	var tpos := user.global_position if (ab.get("aoe_center", "") == "self" or float(ab.get("range", 1)) == 0.0) else target_position(target)
 	user.act(str(ab.get("anim", "slash")), tpos if tpos != user.global_position else user.global_position + user.facing)
 	await get_tree().create_timer(0.3, false).timeout   # let the wind-up play before the hit

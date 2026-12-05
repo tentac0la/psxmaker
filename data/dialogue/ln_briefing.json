@@ -1,0 +1,52 @@
+{
+	"_doc": "Lancer adventure 'Relay Station' (placeholder text).",
+	"ruleset": "lancer",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "Dispatch",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Dispatch: a relay station beyond the yard has gone dark. Clear it and bring the signal back.",
+			"choices": [
+				{
+					"text": "Read the situation.",
+					"check": {
+						"skill": "read_a_situation",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "read_ok",
+					"failure": "read_bad",
+					"xp": 0
+				},
+				{
+					"text": "Understood.",
+					"next": "",
+					"set": {
+						"ln_briefed": true,
+						"quest_ln_relay": 1
+					}
+				}
+			]
+		},
+		"read_ok": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Scans show drones in the yard and a sniper nest at the relay.",
+			"set": {
+				"ln_briefed": true,
+				"ln_scouted": true,
+				"quest_ln_relay": 1
+			}
+		},
+		"read_bad": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The feed is noise. Go in blind.",
+			"set": {
+				"ln_briefed": true,
+				"quest_ln_relay": 1
+			}
+		}
+	}
+}

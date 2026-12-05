@@ -16,6 +16,20 @@ func _check(name: String, ok: bool) -> void:
 	say("rule %s: %s" % [name, "PASS" if ok else "FAIL"])
 
 
+## Between areas the crew patches up (a short-downtime stand-in): the downed stand with their harm cleared, and the
+## rest ease one level, so one bad fight doesn't leave a PC one scratch from death for the rest of the run.
+func go(room: String, spawn: String) -> void:
+	var rs: RulesetFitdCore = Rules.ruleset
+	for u in main.party:
+		var was_down: bool = not u.alive
+		if was_down:
+			u.revive(1)
+		if was_down or rs.worst_harm(u) >= 2:
+			u.rs["harm"] = {"1": [], "2": [], "3": []}
+		rs.sync_hp(u)
+	await super.go(room, spawn)
+
+
 func rule_checks() -> void:
 	var rs: RulesetFitdCore = Rules.ruleset
 	var tiers := {}

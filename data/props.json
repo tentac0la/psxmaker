@@ -1699,5 +1699,243 @@
 		"name": "tree thin",
 		"scale": 2.5,
 		"solid": true
+	},
+	"kenney_space_alien": {
+		"model": "res://art/models/kenney_space/alien.glb",
+		"style": "model",
+		"name": "alien",
+		"scale": 1.0,
+		"solid": true
+	},
+	"kenney_space_astronauta": {
+		"model": "res://art/models/kenney_space/astronautA.glb",
+		"style": "model",
+		"name": "astronautA",
+		"scale": 1.0,
+		"solid": true
+	},
+	"kenney_space_astronautb": {
+		"model": "res://art/models/kenney_space/astronautB.glb",
+		"style": "model",
+		"name": "astronautB",
+		"scale": 1.0,
+		"solid": true
+	},
+	"kenney_space_barrel": {
+		"model": "res://art/models/kenney_space/barrel.glb",
+		"style": "model",
+		"name": "barrel",
+		"scale": 4.0,
+		"solid": true
+	},
+	"kenney_space_barrels": {
+		"model": "res://art/models/kenney_space/barrels.glb",
+		"style": "model",
+		"name": "barrels",
+		"scale": 3.5,
+		"solid": true
+	},
+	"kenney_space_craft_cargoa": {
+		"model": "res://art/models/kenney_space/craft_cargoA.glb",
+		"style": "model",
+		"name": "craft cargoA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_crater": {
+		"model": "res://art/models/kenney_space/crater.glb",
+		"style": "model",
+		"name": "crater",
+		"scale": 2.5,
+		"solid": false
+	},
+	"kenney_space_craterlarge": {
+		"model": "res://art/models/kenney_space/craterLarge.glb",
+		"style": "model",
+		"name": "craterLarge",
+		"scale": 2.5,
+		"solid": false
+	},
+	"kenney_space_desk_computer": {
+		"model": "res://art/models/kenney_space/desk_computer.glb",
+		"style": "model",
+		"name": "desk computer",
+		"scale": 3.0,
+		"solid": true
+	},
+	"kenney_space_gate_complex": {
+		"model": "res://art/models/kenney_space/gate_complex.glb",
+		"style": "model",
+		"name": "gate complex",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_hangar_largea": {
+		"model": "res://art/models/kenney_space/hangar_largeA.glb",
+		"style": "model",
+		"name": "hangar largeA",
+		"scale": 3.0,
+		"solid": true
+	},
+	"kenney_space_hangar_smalla": {
+		"model": "res://art/models/kenney_space/hangar_smallA.glb",
+		"style": "model",
+		"name": "hangar smallA",
+		"scale": 3.0,
+		"solid": true
+	},
+	"kenney_space_machine_generator": {
+		"model": "res://art/models/kenney_space/machine_generator.glb",
+		"style": "model",
+		"name": "machine generator",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_machine_generatorlarge": {
+		"model": "res://art/models/kenney_space/machine_generatorLarge.glb",
+		"style": "model",
+		"name": "machine generatorLarge",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_rock": {
+		"model": "res://art/models/kenney_space/rock.glb",
+		"style": "model",
+		"name": "rock",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_rock_crystals": {
+		"model": "res://art/models/kenney_space/rock_crystals.glb",
+		"style": "model",
+		"name": "rock crystals",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_rock_largea": {
+		"model": "res://art/models/kenney_space/rock_largeA.glb",
+		"style": "model",
+		"name": "rock largeA",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_rock_largeb": {
+		"model": "res://art/models/kenney_space/rock_largeB.glb",
+		"style": "model",
+		"name": "rock largeB",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_rocks_smalla": {
+		"model": "res://art/models/kenney_space/rocks_smallA.glb",
+		"style": "model",
+		"name": "rocks smallA",
+		"scale": 2.5,
+		"solid": false
+	},
+	"kenney_space_rover": {
+		"model": "res://art/models/kenney_space/rover.glb",
+		"style": "model",
+		"name": "rover",
+		"scale": 4.0,
+		"solid": true
+	},
+	"kenney_space_satellitedish_large": {
+		"model": "res://art/models/kenney_space/satelliteDish_large.glb",
+		"style": "model",
+		"name": "satelliteDish large",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_structure": {
+		"model": "res://art/models/kenney_space/structure.glb",
+		"style": "model",
+		"name": "structure",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_structure_detailed": {
+		"model": "res://art/models/kenney_space/structure_detailed.glb",
+		"style": "model",
+		"name": "structure detailed",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_supports_high": {
+		"model": "res://art/models/kenney_space/supports_high.glb",
+		"style": "model",
+		"name": "supports high",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_turret_double": {
+		"model": "res://art/models/kenney_space/turret_double.glb",
+		"style": "model",
+		"name": "turret double",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_space_turret_single": {
+		"model": "res://art/models/kenney_space/turret_single.glb",
+		"style": "model",
+		"name": "turret single",
+		"scale": 2.5,
+		"solid": true
+	},
+	"kenney_factory_box_large": {
+		"model": "res://art/models/kenney_factory/box-large.glb",
+		"style": "model",
+		"name": "box large",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_crane": {
+		"model": "res://art/models/kenney_factory/crane.glb",
+		"style": "model",
+		"name": "crane",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_machine": {
+		"model": "res://art/models/kenney_factory/machine.glb",
+		"style": "model",
+		"name": "machine",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_robot_arm_a": {
+		"model": "res://art/models/kenney_factory/robot-arm-a.glb",
+		"style": "model",
+		"name": "robot arm a",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_screen_wide": {
+		"model": "res://art/models/kenney_factory/screen-wide.glb",
+		"style": "model",
+		"name": "screen wide",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_structure_yellow_tall": {
+		"model": "res://art/models/kenney_factory/structure-yellow-tall.glb",
+		"style": "model",
+		"name": "structure yellow tall",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_factory_warning_orange": {
+		"model": "res://art/models/kenney_factory/warning-orange.glb",
+		"style": "model",
+		"name": "warning orange",
+		"scale": 1.6,
+		"solid": true
+	},
+	"kenney_tower_defense_enemy_ufo_a": {
+		"model": "res://art/models/kenney_tower_defense/enemy-ufo-a.glb",
+		"style": "model",
+		"name": "enemy ufo a",
+		"scale": 1.0,
+		"solid": true
 	}
 }

@@ -1,0 +1,50 @@
+{
+	"_doc": "Lancer adventure 'Relay Station' (placeholder text).",
+	"ruleset": "lancer",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The relay terminal is live but locked.",
+			"if": "!ln_relay_online",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Restore the uplink.",
+					"check": {
+						"skill": "hack_or_fix",
+						"dc": 16,
+						"who": "best"
+					},
+					"success": "ok",
+					"failure": "fail",
+					"xp": 100
+				},
+				{
+					"text": "Leave",
+					"next": ""
+				}
+			]
+		},
+		"ok": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The uplink comes back. Dispatch reports a hostile signal below.",
+			"set": {
+				"ln_relay_online": true,
+				"quest_ln_relay": 2
+			}
+		},
+		"fail": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Access denied. Try again."
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The uplink holds."
+		}
+	}
+}
