@@ -34,6 +34,9 @@ func take_turn(unit: Unit, combat: Combat) -> void:
 	await _openers(unit, combat)
 	if not combat.active or not unit.alive:
 		return
+	await Rules.emit("ai_turn", {"unit": unit, "combat": combat})   # ruleset upkeep (Lancer: vent heat)
+	if not combat.active or not unit.alive:
+		return
 
 	# 2b. Summons ("type": "summon", e.g. Animate Trees): call them up first, while the fight is young.
 	for ab_id in unit.abilities:
@@ -76,7 +79,7 @@ func _best_plan(unit: Unit, combat: Combat, role: String) -> Dictionary:
 		var pos_score := _position_score(unit, combat, c, role, foes)
 		for ab_id in unit.abilities:
 			var ab: Dictionary = unit.ability(ab_id)
-			if str(ab.get("cost", "action")) != "action" or not unit.can_use(ab_id):
+			if str(ab.get("cost", "action")) not in ["action", "full"] or not unit.can_use(ab_id):   # "full" = both quick actions
 				continue
 			if ab.get("type") == "special":
 				for t in foes:
@@ -243,7 +246,7 @@ func _openers(unit: Unit, combat: Combat) -> void:
 			continue
 		if hint == "opener" and nearest > unit.speed + 12.0:
 			continue
-		if str(ab.get("cost", "action")) == "action":
+		if str(ab.get("cost", "action")) in ["action", "full"]:
 			continue   # openers spend bonus or free actions, never the turn's action
 		await combat.perform_ability(unit, ab_id, unit)
 		if not combat.active or not unit.alive:

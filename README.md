@@ -158,6 +158,18 @@ asset picks. Adventure `ironsworn` (hollow, trail, ford, barrow; `tools/build_ir
 `rooms/ironsworn_*.tscn`). Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
 Attribution: `data/rulesets/ironsworn/LICENSE.md`.
 
+### Lancer (`lancer`, unofficial)
+A small tactical mech ruleset: d20 + bonus vs Evasion (E-Defense for tech), accuracy and difficulty as the highest of N d6,
+HP with structure and stress tables, heat, armor, Overcharge, Barrage and Stabilize. Pilot and mech are one unit (frame +
+HASE + grit; the four HASE values ride on STR/DEX/INT/CON). Dialogue checks name pilot triggers (+2 per rank) or HASE stats and
+every check targets 10 (DC 13/16/19 = 1/2/3 difficulty dice). Rule data: `data/rulesets/lancer/` (ids `ln_*`); code:
+`scripts/rulesets/lancer/ruleset.gd`. It added the shared hooks `order_turns`, `can_use_ability`, `on_zero_hp`, `can_level_up`,
+`hud_line`, `unit_label`, the `"full"` action cost and the `ability_used` / `combat_end` / `ai_turn` events (see
+`docs/ruleset_layer.md`). Adventure `lancer` ("Relay Station": dock, yard, relay, core; `tools/build_lancer_rooms.tscn` writes only
+`rooms/ln_*.tscn`). Test: `-- --adventure lancer --lancer-test` ("[lancer] RESULT"). All rule text is our own wording and the
+numbers are our reading of the game (see `docs/wip_lancer.md` for what is uncertain).
+This is unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. No Massif Press text, art or logos are used.
+
 ### Do Anything (`shoes`, inspired by "I roll to see if I have shoes on!")
 Skills from play. A check rolls d6s equal to the matching skill level; the higher total beats an opposing roll
 (a DC becomes opposing dice: DC 10 = 2d6; ties lose). Everyone starts with "Do Anything 1". A dialogue check or an

@@ -1,0 +1,40 @@
+{
+	"_doc": "Lancer adventure 'Relay Station' (placeholder text).",
+	"ruleset": "lancer",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A locked supply crate.",
+			"if": "!ln_crate_taken",
+			"else": "empty",
+			"choices": [
+				{
+					"text": "Take the repair packs.",
+					"next": "take"
+				},
+				{
+					"text": "Leave",
+					"next": ""
+				}
+			]
+		},
+		"take": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Two repair packs.",
+			"give": {
+				"ln_repair_pack": 2
+			},
+			"set": {
+				"ln_crate_taken": true
+			}
+		},
+		"empty": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Empty."
+		}
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"_doc": "Lancer adventure 'Relay Station' (placeholder text).",
+	"ruleset": "lancer",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The core console waits behind the guards.",
+			"if": "killed_ln_demolisher > 0",
+			"else": "blocked",
+			"choices": [
+				{
+					"text": "Send the all-clear.",
+					"next": "end"
+				},
+				{
+					"text": "Not yet",
+					"next": ""
+				}
+			]
+		},
+		"blocked": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The demolisher still guards it."
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The signal is back.",
+			"set": {
+				"quest_ln_relay": 99
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "Relay Station",
+				"text": "[PLACEHOLDER] The relay is back online.",
+				"set": {
+					"ln_done": true
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"_doc": "Lancer consumables (ids ln_*).",
+	"ln_repair_pack": {
+		"name": "Repair Pack",
+		"slot": "consumable",
+		"use": {
+			"heal": "1d6+3"
+		},
+		"price": 0,
+		"desc": "Field patch: restores 1d6+3 HP."
+	}
+}

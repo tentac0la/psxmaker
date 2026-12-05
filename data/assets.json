@@ -686,6 +686,72 @@
 				"res://art/models/kenney_nature/tree_tall.glb": "tree_tall.glb",
 				"res://art/models/kenney_nature/tree_thin.glb": "tree_thin.glb"
 			}
+		},
+		"kenney_space": {
+			"source": "https://kenney.nl/assets/space-kit (via github.com/shorepine/kenney mirror)",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-04",
+			"files": {
+				"res://art/models/kenney_space/alien.glb": "alien.glb",
+				"res://art/models/kenney_space/astronautA.glb": "astronautA.glb",
+				"res://art/models/kenney_space/astronautB.glb": "astronautB.glb",
+				"res://art/models/kenney_space/barrel.glb": "barrel.glb",
+				"res://art/models/kenney_space/barrels.glb": "barrels.glb",
+				"res://art/models/kenney_space/craft_cargoA.glb": "craft_cargoA.glb",
+				"res://art/models/kenney_space/crater.glb": "crater.glb",
+				"res://art/models/kenney_space/craterLarge.glb": "craterLarge.glb",
+				"res://art/models/kenney_space/desk_computer.glb": "desk_computer.glb",
+				"res://art/models/kenney_space/gate_complex.glb": "gate_complex.glb",
+				"res://art/models/kenney_space/hangar_largeA.glb": "hangar_largeA.glb",
+				"res://art/models/kenney_space/hangar_smallA.glb": "hangar_smallA.glb",
+				"res://art/models/kenney_space/machine_generator.glb": "machine_generator.glb",
+				"res://art/models/kenney_space/machine_generatorLarge.glb": "machine_generatorLarge.glb",
+				"res://art/models/kenney_space/rock.glb": "rock.glb",
+				"res://art/models/kenney_space/rock_crystals.glb": "rock_crystals.glb",
+				"res://art/models/kenney_space/rock_largeA.glb": "rock_largeA.glb",
+				"res://art/models/kenney_space/rock_largeB.glb": "rock_largeB.glb",
+				"res://art/models/kenney_space/rocks_smallA.glb": "rocks_smallA.glb",
+				"res://art/models/kenney_space/rover.glb": "rover.glb",
+				"res://art/models/kenney_space/satelliteDish_large.glb": "satelliteDish_large.glb",
+				"res://art/models/kenney_space/structure.glb": "structure.glb",
+				"res://art/models/kenney_space/structure_detailed.glb": "structure_detailed.glb",
+				"res://art/models/kenney_space/supports_high.glb": "supports_high.glb",
+				"res://art/models/kenney_space/turret_double.glb": "turret_double.glb",
+				"res://art/models/kenney_space/turret_single.glb": "turret_single.glb"
+			}
+		},
+		"kenney_factory": {
+			"source": "https://kenney.nl/assets/factory-kit (via github.com/shorepine/kenney mirror)",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-04",
+			"files": {
+				"res://art/models/kenney_factory/box-large.glb": "box-large.glb",
+				"res://art/models/kenney_factory/Textures/colormap.png": "warning-orange.glb",
+				"res://art/models/kenney_factory/crane.glb": "crane.glb",
+				"res://art/models/kenney_factory/machine.glb": "machine.glb",
+				"res://art/models/kenney_factory/robot-arm-a.glb": "robot-arm-a.glb",
+				"res://art/models/kenney_factory/screen-wide.glb": "screen-wide.glb",
+				"res://art/models/kenney_factory/structure-yellow-tall.glb": "structure-yellow-tall.glb",
+				"res://art/models/kenney_factory/warning-orange.glb": "warning-orange.glb"
+			}
+		},
+		"kenney_tower_defense": {
+			"source": "https://kenney.nl/assets/tower-defense-kit (via github.com/shorepine/kenney mirror)",
+			"authors": [
+				"Kenney (www.kenney.nl)"
+			],
+			"license": "CC0 1.0",
+			"imported": "2026-12-04",
+			"files": {
+				"res://art/models/kenney_tower_defense/enemy-ufo-a.glb": "enemy-ufo-a.glb",
+				"res://art/models/kenney_tower_defense/Textures/colormap.png": "enemy-ufo-a.glb"
+			}
 		}
 	}
 }

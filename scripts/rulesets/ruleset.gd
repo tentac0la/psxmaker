@@ -319,6 +319,46 @@ func effect_dc(_u) -> int:
 	return 10
 
 
+# --- Turn order, ability limits, downed units (Lancer; the defaults are 5e) -------------
+
+## The turn order for a fight. `order` = the fighters, `rolls` = unit -> initiative(u). 5e: highest roll first.
+## Lancer alternates sides. Return the new Array (it becomes Combat.order).
+func order_turns(order: Array, rolls: Dictionary) -> Array:
+	var out := order.duplicate()
+	out.sort_custom(func(a, b): return rolls[a] > rolls[b])
+	return out
+
+
+## Extra conditions on an ability beyond Unit.can_use's cost/uses/slots checks (heat limits, systems knocked
+## offline, once-per-turn actions). `ab` = the abilities.json entry. Called from Unit.can_use. 5e: always true.
+func can_use_ability(_u, _ability_id: String, _ab: Dictionary) -> bool:
+	return true
+
+
+## A unit's HP just reached 0 (`overflow` = damage past 0). Return true to keep it standing: the ruleset has
+## set u.hp itself (Lancer: structure damage refills it). Return false = the unit goes down. Called by
+## Unit.take_damage. 5e: false.
+func on_zero_hp(_u, _overflow: int) -> bool:
+	return false
+
+
+## Whether `u` can take a level now (the party menu's button, the HUD hint, "▲" marks). Default: XP reached
+## the next level and the cap is not hit; an own ruleset may add conditions.
+func can_level_up(u) -> bool:
+	var gs = Engine.get_main_loop().root.get_node_or_null("GameState") if Engine.get_main_loop() is SceneTree else null
+	return u.cls != "" and gs != null and u.level < level_cap() and int(gs.party_xp) >= xp_for_level(u.level + 1)
+
+
+## An extra line under the turn status in the HUD (Lancer: heat / structure / stress). "" = none.
+func hud_line(_u) -> String:
+	return ""
+
+
+## The text drawn over a unit in the world (name and health). Override to add meters.
+func unit_label(u) -> String:
+	return "%s %d/%d" % [u.display_name, u.hp, u.max_hp] if u.alive else "%s DOWN" % u.display_name
+
+
 # --- Units ---------------------------------------------------------------------------
 ## Unit is still built 5e-shaped by Unit.recalc_stats; a ruleset finishes it here
 ## (derived health, defense, its own stats). `mods` = summed item/status "mods".
