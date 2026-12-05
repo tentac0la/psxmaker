@@ -915,7 +915,7 @@ func _combat_section() -> void:
 	_label(r, "default skill")
 	_enum(r, c, "default_skill", checks)
 	r = _row(_form, "enemy attack")
-	_enum(r, c, "enemy_attack", ["target_defends", "roll"], "target_defends")
+	_enum(r, c, "enemy_attack", ["target_defends", "roll", "auto"], "target_defends")
 	_label(r, "defend skill")
 	_enum(r, c, "defend_skill", checks)
 	r = _row(_form, "damage")

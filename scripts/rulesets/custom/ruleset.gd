@@ -10,6 +10,7 @@ extends Ruleset
 
 const SYS_DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
+const AUTO_HIT := 3000   # defense_against: the attack hits without a roll
 const RANK := {"fumble": 0, "fail": 1, "partial": 2, "success": 3, "critical": 4}
 const DEFEND_BASE := 2000   # defense_against encoding: the target rolls to defend with (value - 2000) modifier
 const STEPS_BASE := 500     # the attacker rolls with (value - 500) armor against it; below 400 = a target number
@@ -668,6 +669,8 @@ func defend_mod(u) -> int:
 ## >= 1500: the target rolls to defend with (value - 2000); 400..1499: the attacker rolls with (value - 500)
 ## armor against it; below 400: a target number to beat.
 func defense_against(attacker, target) -> int:
+	if str(_combat().get("party_attack" if attacker.party_side() else "enemy_attack", "")) == "auto":
+		return AUTO_HIT   # Cairn: attacks always hit; only damage is rolled
 	if attacker.party_side() or str(_combat().get("enemy_attack", "target_defends")) == "roll":
 		match armor_mode():
 			"steps": return STEPS_BASE + int(target.ac)
@@ -679,6 +682,8 @@ func defense_against(attacker, target) -> int:
 func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
 	var a := (1 if adv else 0) - (1 if dis else 0)
 	var km := _adv_mode() == "keep"
+	if target_defense >= AUTO_HIT:
+		return {"roll": 0, "total": 0, "hit": true, "crit": false, "tier": "success", "rolls": [], "note": "hits automatically"}
 	if target_defense >= 1500:   # the target defends
 		var dm := target_defense - DEFEND_BASE - (0 if km else a)
 		var d := roll_for(target, dm, 0, -a if km else 0)
@@ -703,6 +708,8 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
 	var a := (1 if adv else 0) - (1 if dis else 0)
 	var km := _adv_mode() == "keep"
+	if target_defense >= AUTO_HIT:
+		return 1.0
 	if target_defense >= 1500:
 		return 1.0 - p_result(target_defense - DEFEND_BASE - (0 if km else a), ["success", "critical"], 0, -a if km else 0)
 	var mod := bonus + (0 if km else a)
@@ -1383,7 +1390,7 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		c = {}
 	_enum(p, w, "combat.turn_order", c.get("turn_order", "party_first"), ["party_first", "roll"])
 	_enum(p, w, "combat.party_attack", c.get("party_attack", "roll"), ["roll", "auto"])
-	_enum(p, w, "combat.enemy_attack", c.get("enemy_attack", "target_defends"), ["target_defends", "roll"])
+	_enum(p, w, "combat.enemy_attack", c.get("enemy_attack", "target_defends"), ["target_defends", "roll", "auto"])
 	_enum(p, w, "combat.damage", c.get("damage", "weapon"), ["weapon", "by_band"])
 	_enum(p, w, "combat.critical_damage", c.get("critical_damage", "none"), ["none", "double", "max"])
 	for k in ["default_skill", "defend_skill", "initiative_skill"]:
