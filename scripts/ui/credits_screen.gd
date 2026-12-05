@@ -8,6 +8,8 @@ signal closed
 const CREDITS_HEAD := "[b]PSX TACTICS[/b] (working title)\n\n[PLACEHOLDER] Design, writing, code: you.\n\n"
 const SRD_NOTE := "[b]Rules[/b]\nIncludes material from the System Reference Document (SRD), licensed under Creative Commons Attribution 4.0. [PLACEHOLDER] Paste the SRD's exact attribution statement here before release.\n\n"
 
+const BRP_NOTE := "[b]Basic Roleplaying[/b]\nThis product is licensed under the ORC License held in the Library of Congress at TX 9-307-067 and available online at various locations including www.chaosium.com/orclicense, www.azoralaw.com/orclicense, www.gencon.com/orclicense and others. All warranties are disclaimed as set forth therein. Based on \"Basic Roleplaying: Universal Game Engine,\" copyright (c) 2024 Chaosium Inc., by Jason Durall and Steve Perrin. Full notice: docs/licenses_brp.md.\n\n"
+
 
 func _ready() -> void:
 	layer = 27
@@ -30,7 +32,7 @@ func _ready() -> void:
 			advs += "%s: %s\n" % [ad[k].get("name", k), ad[k]["credit"]]
 	if advs != "":
 		advs = "[b]Adventures[/b]\n" + advs + "\n"
-	r.text = CREDITS_HEAD + SRD_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
+	r.text = CREDITS_HEAD + SRD_NOTE + BRP_NOTE + advs + "[b]Character art[/b]\n" + sprites.replace("# ", "").replace("`", "") + _packs() \
 		+ "\n\n[b]Engine[/b]\nMade with Godot Engine.\n" + Engine.get_license_text()
 	col.add_child(r)
 	UIKit.button(col, "Back", func(): visible = false; closed.emit())

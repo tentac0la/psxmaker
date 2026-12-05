@@ -148,6 +148,41 @@ func check(u, what: String, dc: int, advantage := false, disadvantage := false) 
 	return {"total": total, "roll": r["roll"], "rolls": r["rolls"], "bonus": bonus, "dc": dc, "success": total >= dc}
 
 
+## One raw stat roll against a difficulty, no proficiency (traps: interactables.json "save_dc").
+func stat_save(u, stat: String, dc: int) -> bool:
+	return Dice.d20() + int(u.mod_for(stat)) >= dc
+
+
+## Faces of the check die (the spinning die in the dialogue box).
+func die_faces() -> int:
+	return 20
+
+
+## How a check's difficulty reads on a dialogue choice ("DC 12").
+func dc_text(dc: int) -> String:
+	return "DC %d" % dc
+
+
+## Editor tooltip for a check's difficulty number.
+func dc_hint() -> String:
+	return "5 very easy · 10 easy · 15 medium · 20 hard · 25 very hard"
+
+
+## How a unit's chance at a check reads next to a choice ("+5").
+func bonus_text(bonus: int) -> String:
+	return "%+d" % bonus
+
+
+## A check result for the dialogue box: "[ 14 ] +3 = 17".
+func roll_text(r: Dictionary) -> String:
+	return "[ %d ] %+d = %d" % [r["roll"], r["bonus"], r["total"]]
+
+
+## Short result for group-check lines: "[14]+3 = 17".
+func roll_text_short(r: Dictionary) -> String:
+	return "[%d]%+d = %d" % [r["roll"], r["bonus"], r["total"]]
+
+
 ## Opposed side of a contested check from a raw stat block (dialogue "vs").
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 	return Dice.d20()
@@ -191,6 +226,17 @@ func save_fail_chance(u, stat: String, dc: int) -> float:
 	return clampf((dc - check_bonus(u, stat) - 1) / 20.0, 0.0, 1.0)
 
 
+## The number a damage expression's "MOD" stands for (5e: the ability modifier).
+func damage_mod(u, stat: String) -> int:
+	return int(u.mod_for(stat))
+
+
+## Last word on one hit's damage, after dice, crits and riders (before resistances/halving).
+## `roll` is attack_roll()'s result ({} for saves and auto hits). 5e: unchanged.
+func final_damage(_user, _ability: Dictionary, _target, dmg: int, _dmg_expr: String, _roll: Dictionary) -> int:
+	return dmg
+
+
 ## Extra damage on a critical hit for a damage expression.
 func crit_extra(_dmg_expr: String) -> int:
 	return 0
@@ -199,6 +245,33 @@ func crit_extra(_dmg_expr: String) -> int:
 ## Difficulty of a unit's own effects (spell save DC in 5e).
 func effect_dc(_u) -> int:
 	return 10
+
+
+# --- Units ---------------------------------------------------------------------------
+## Unit is still built 5e-shaped by Unit.recalc_stats; a ruleset finishes it here
+## (derived health, defense, its own stats). `mods` = summed item/status "mods".
+func recalc(_u, _mods: Dictionary) -> void:
+	pass
+
+
+## A long rest / camp for one unit (after Unit.long_rest restored it).
+func on_long_rest(_u) -> void:
+	pass
+
+
+## Party unit ids a new game starts with instead of start.json/adventure companions ([] = those).
+func start_party() -> Array:
+	return []
+
+
+## A consumable's "use": {"ruleset": {...}} block. Returns effect texts. 5e: none.
+func item_use(_spec: Dictionary, _target) -> Array:
+	return []
+
+
+## A dialogue event {"type": "ruleset", ...} for the party. Returns log lines. 5e: none.
+func dialogue_event(_ev: Dictionary, _party: Array) -> Array:
+	return []
 
 
 # --- Advancement -------------------------------------------------------------------

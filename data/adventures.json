@@ -31,5 +31,39 @@
 			"isle_mountain",
 			"isle_summit"
 		]
+	},
+	"brp_horror": {
+		"name": "Hollow Chapel (BRP)",
+		"desc": "[PLACEHOLDER] A short horror one-shot under Basic Roleplaying: churchyard, crypt, altar.",
+		"ruleset": "brp",
+		"room": "brp_churchyard",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_brp_horror": true
+		},
+		"gold": 10,
+		"inventory": {
+			"brp_first_aid_kit": 2,
+			"brp_tonic": 1
+		},
+		"companions": [
+			"brp_soldier",
+			"brp_priest",
+			"brp_physician"
+		],
+		"roster": [
+			"brp_soldier",
+			"brp_priest",
+			"brp_physician",
+			"brp_thief",
+			"brp_hunter"
+		],
+		"credit": "Original minimal adventure (story text is placeholder). Rules: Basic Roleplaying Universal Game Engine (Chaosium, ORC License). Art: Kenney Graveyard Kit and Nature Kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"rooms": [
+			"brp_churchyard",
+			"brp_crypt",
+			"brp_sanctum"
+		]
 	}
 }

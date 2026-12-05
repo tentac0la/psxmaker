@@ -58,6 +58,7 @@ var cantrips: Array = []     # chosen from data/spell_lists.json (classes with "
 var prepared: Array = []     # leveled spells ready to cast; [] = never chosen -> auto_prepare()
 var statuses: Array = []     # timed statuses: [{"id": String, "rounds": int}]
 var loot: Dictionary = {}
+var rs: Dictionary = {}      # ruleset-owned state, saved as-is (BRP: skill gains, experience checks, sanity)
 var bag: Dictionary = {}     # non-party units carry their own consumables (party uses GameState.inventory)
 
 # combat runtime
@@ -289,7 +290,7 @@ func recalc_stats() -> void:
 	str_mod = mod("str")
 	dex_mod = mod("dex")
 	var cd := class_def()
-	proficient_skills = cd.get("skills", []).duplicate() + base.get("skills", [])
+	proficient_skills = cd.get("skills", []).duplicate() + (base["skills"] if base.get("skills") is Array else [])   # BRP stat blocks: a {skill: %} Dictionary
 	proficient_saves = cd.get("saves", []).duplicate()
 	if cd.is_empty():
 		max_hp = int(base.get("hp", 10)) + int(m["hp"])
@@ -315,6 +316,7 @@ func recalc_stats() -> void:
 	heal_bonus = int(m["heal_bonus"])
 	attacks = 1 + int(m["attacks"])
 	crit_min = 20 - int(m["crit"])
+	Rules.ruleset.recalc(self, m)   # non-5e rulesets derive their own health/defense/stats here
 	abilities = abil
 	resists = res
 	hp = min(hp, max_hp)
@@ -468,6 +470,7 @@ func long_rest() -> void:
 	if not alive:
 		revive(max_hp)
 	heal(max_hp)
+	Rules.ruleset.on_long_rest(self)
 
 
 ## Any active status with this key set (prone, asleep...).
@@ -560,7 +563,7 @@ func hotbar() -> Array:
 
 func to_save() -> Dictionary:
 	return {"level": level, "choices": choices, "asi": asi, "uses": uses, "slots_used": slots_used, "loadout": loadout,
-		"cantrips": cantrips, "prepared": prepared}
+		"cantrips": cantrips, "prepared": prepared, "rs": rs}
 
 
 func from_save(d: Dictionary) -> void:
@@ -576,6 +579,7 @@ func from_save(d: Dictionary) -> void:
 	loadout = d.get("loadout", []).duplicate()   # older saves: [] = default hotbar
 	cantrips = d.get("cantrips", []).duplicate()   # older saves: [] = auto_prepare() picks
 	prepared = d.get("prepared", []).duplicate()
+	rs = d.get("rs", {}).duplicate(true)   # older saves: {} (no ruleset state)
 
 
 func _add_mods(total: Dictionary, mods: Dictionary) -> void:

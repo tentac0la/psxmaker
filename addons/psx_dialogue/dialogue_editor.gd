@@ -436,6 +436,10 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 			sk.set_item_metadata(sk.item_count - 1, o)
 			if o == ck.get("skill", ""):
 				sk.select(sk.item_count - 1)
+		if sk.selected < 0 and str(ck.get("skill", "")) != "":   # another ruleset's id (a BRP adventure's): keep it, don't silently change it
+			sk.add_item("%s (other ruleset)" % ck["skill"])
+			sk.set_item_metadata(sk.item_count - 1, str(ck["skill"]))
+			sk.select(sk.item_count - 1)
 		sk.item_selected.connect(func(i): ck["skill"] = sk.get_item_metadata(i); _changed())
 		r1.add_child(sk)
 		_label(r1, "Difficulty")
@@ -443,7 +447,7 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		dc.min_value = 5
 		dc.max_value = 30
 		dc.value = int(ck.get("dc", 12))
-		dc.tooltip_text = "5 very easy · 10 easy · 15 medium · 20 hard · 25 very hard"
+		dc.tooltip_text = rs.dc_hint()
 		dc.value_changed.connect(func(x): ck["dc"] = int(x); _changed())
 		r1.add_child(dc)
 		_label(r1, "Who rolls")

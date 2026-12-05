@@ -1,0 +1,36 @@
+{
+	"_doc": "BRP items, merged into items_db. use.ruleset: handled by Ruleset.item_use (BRP: sanity restore). [PLACEHOLDER] descriptions.",
+	"brp_first_aid_kit": {
+		"name": "First Aid Kit",
+		"price": 10,
+		"slot": "consumable",
+		"use": {
+			"heal": "1d3"
+		},
+		"desc": "First Aid: restores 1d3 HP."
+	},
+	"brp_tonic": {
+		"name": "Calming Tonic",
+		"price": 20,
+		"slot": "consumable",
+		"use": {
+			"ruleset": {
+				"sanity": "1d3"
+			}
+		},
+		"desc": "Restores 1d3 Sanity."
+	},
+	"brp_holy_water": {
+		"name": "Holy Water",
+		"price": 15,
+		"slot": "consumable",
+		"ability": "brp_throw_holy_water",
+		"desc": "Throw (Throw skill): 1d6, no armour."
+	},
+	"brp_chapel_key": {
+		"name": "Iron Key",
+		"price": 0,
+		"slot": "key",
+		"desc": "[PLACEHOLDER]"
+	}
+}

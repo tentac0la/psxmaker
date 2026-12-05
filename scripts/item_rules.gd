@@ -29,6 +29,8 @@ static func use_consumable(item_id: String, target: Unit, user: Unit = null) -> 
 		if target.statuses.any(func(s): return s["id"] == st):
 			target.remove_status(st)
 			parts.append("cures %s" % status_name(st))
+	if use.has("ruleset"):   # ruleset-specific effects (BRP: {"sanity": "1d3"})
+		parts.append_array(Rules.ruleset.item_use(use["ruleset"], target))
 	if use.has("status"):
 		target.add_status(str(use["status"]), int(use.get("rounds", 3)))
 		parts.append("%s for %d rounds" % [status_name(str(use["status"])), int(use.get("rounds", 3))])

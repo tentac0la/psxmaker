@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -105,6 +105,12 @@ func _ready() -> void:
 	if "--isle-test" in OS.get_cmdline_user_args():
 		_isle_test = IsleTest.new()   # keep a reference, or the coroutine dies with the object
 		_isle_test.run(self)
+	elif "--brp-test" in OS.get_cmdline_user_args():   # -- --adventure brp_horror --brp-test
+		_brp_adv_test = BrpAdventureTest.new()
+		_brp_adv_test.run(self)
+	elif smoke_test and Rules.ruleset is RulesetBrp:   # -- --smoke --ruleset brp
+		_brp_test = BrpTest.new()
+		_brp_test.run(self)
 	elif smoke_test:
 		_run_smoke_test()
 	elif "--shot" in OS.get_cmdline_user_args():
@@ -254,8 +260,19 @@ func _build_viewport() -> void:
 	world.add_child(path_preview)
 
 
+var _party_ruleset := ""
+var _brp_test: BrpTest
+var _brp_adv_test: BrpAdventureTest   # the ruleset the party units were built under
+
+
 func _create_party() -> void:
-	if GameState.player_def.is_empty() and GameState.pending_load == "":
+	_party_ruleset = Rules.ruleset.id
+	var rs_party: Array = Rules.ruleset.start_party()   # rulesets without a creator (BRP): a fixed party
+	if not rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "" \
+			and not GameState.active.all(func(c): return c in rs_party):
+		GameState.active = rs_party.duplicate()
+		GameState.roster = rs_party.duplicate()
+	if rs_party.is_empty() and GameState.player_def.is_empty() and GameState.pending_load == "":
 		var pc_at := OS.get_cmdline_user_args().find("--player-class")   # test any class: -- --smoke --player-class monk
 		var pc := OS.get_cmdline_user_args()[pc_at + 1] if pc_at >= 0 else "fighter"
 		GameState.set_player(GameState.default_player(pc))   # test runs / F6 on a room skip the creator
@@ -703,6 +720,9 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			mode = Mode.EXPLORE
 		"camp":
 			start_camp()
+		"ruleset":   # ruleset-specific event (BRP: {"type": "ruleset", "sanity": ["0", "1d4"]})
+			for line in Rules.ruleset.dialogue_event(ev, party.filter(func(u): return u.alive)):
+				hud.post(str(line))
 		"cutscene":
 			await get_tree().process_frame
 			cutscenes.play(str(ev.get("id", "")))
@@ -1303,7 +1323,7 @@ func load_saved_game(slot := "quick") -> void:
 	if not GameState.load_game(slot):
 		hud.post("No save found.")
 		return
-	if party.map(func(u): return u.unit_id) != GameState.party_ids():
+	if party.map(func(u): return u.unit_id) != GameState.party_ids() or _party_ruleset != Rules.ruleset.id:
 		_create_party()   # a save made with a different protagonist
 	combat.abort()
 	selected_ability = ""

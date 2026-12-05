@@ -1,0 +1,89 @@
+{
+	"_doc": "BRP horror finale: Knowledge (occult) or a POW resistance roll to break the altar's hold; either way the adventure ends.",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The altar.",
+			"event": {
+				"type": "ruleset",
+				"sanity": [
+					"1",
+					"1d4"
+				]
+			},
+			"next": "act"
+		},
+		"act": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] What do you do?",
+			"choices": [
+				{
+					"text": "Read the carvings (Knowledge).",
+					"check": {
+						"skill": "knowledge",
+						"dc": 12
+					},
+					"success": "banished",
+					"failure": "resist"
+				},
+				{
+					"text": "Will it to stop (POW).",
+					"next": "resist"
+				}
+			]
+		},
+		"resist": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] It pushes back.",
+			"choices": [
+				{
+					"text": "Hold firm (POW vs 12).",
+					"check": {
+						"skill": "save_pow",
+						"dc": 12,
+						"who": "leader"
+					},
+					"success": "banished",
+					"failure": "fled"
+				}
+			]
+		},
+		"banished": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Silence.",
+			"set": {
+				"chapel_cleansed": true,
+				"quest_chapel": 99
+			},
+			"next": "end"
+		},
+		"fled": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You run.",
+			"set": {
+				"chapel_fled": true,
+				"quest_chapel": -1
+			},
+			"next": "end"
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Dawn.",
+			"event": {
+				"type": "end_adventure",
+				"title": "Hollow Chapel",
+				"text": "[PLACEHOLDER] The end.",
+				"set": {
+					"brp_horror_done": true
+				}
+			}
+		}
+	}
+}

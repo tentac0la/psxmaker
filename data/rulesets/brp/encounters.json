@@ -1,0 +1,12 @@
+{
+	"_doc": "BRP test encounters: an existing room (built in the editor, never edited here), its own units cleared, these creatures placed at offsets [x, z] from the party's spawn. Used by -- --smoke --ruleset brp.",
+	"brp_test": {
+		"room": "room_a",
+		"spawn": "start",
+		"enemies": [
+			{"unit": "brp_wolf", "at": [5, 0]},
+			{"unit": "brp_skeleton", "at": [6, 2]},
+			{"unit": "brp_zombie", "at": [6, -2]}
+		]
+	}
+}

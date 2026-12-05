@@ -1,0 +1,122 @@
+{
+	"_doc": "BRP weapon attacks (merged into abilities_db). \"skill\": the BRP skill rolled; \"db\": add the wielder's damage bonus (melee, thrown). [PLACEHOLDER] names only.",
+	"brp_broadsword": {
+		"name": "Broadsword",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d8+1",
+		"skill": "melee_weapon",
+		"db": true,
+		"weapon": true,
+		"element": "slashing"
+	},
+	"brp_short_sword": {
+		"name": "Short Sword",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d6+1",
+		"skill": "melee_weapon",
+		"db": true,
+		"weapon": true,
+		"element": "piercing"
+	},
+	"brp_quarterstaff": {
+		"name": "Quarterstaff",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d8",
+		"skill": "melee_weapon",
+		"db": true,
+		"weapon": true,
+		"element": "bludgeoning"
+	},
+	"brp_dagger": {
+		"name": "Dagger",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d4+2",
+		"skill": "melee_weapon",
+		"db": true,
+		"weapon": true,
+		"element": "piercing"
+	},
+	"brp_bow": {
+		"name": "Self Bow",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 12.0,
+		"damage": "1d6+1",
+		"skill": "missile_weapon",
+		"db": false,
+		"weapon": true,
+		"element": "piercing"
+	},
+	"brp_fist": {
+		"name": "Fist",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d3",
+		"skill": "brawl",
+		"db": true,
+		"weapon": true,
+		"element": "bludgeoning"
+	},
+	"brp_bite": {
+		"name": "Bite",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.7,
+		"damage": "1d8",
+		"skill": "bite",
+		"db": true,
+		"weapon": true,
+		"element": "piercing"
+	},
+	"brp_first_aid": {
+		"name": "First Aid",
+		"type": "heal",
+		"anim": "spellcast",
+		"range": 1.7,
+		"amount": "1d3",
+		"skill": "first_aid",
+		"uses": 3
+	},
+	"brp_spell_heal": {
+		"name": "Heal (spell)",
+		"type": "heal",
+		"anim": "spellcast",
+		"range": 1.7,
+		"amount": "1d6",
+		"uses": 2,
+		"power": true,
+		"_doc": "BRP magic: Heal. Per-rest uses stand in for power points."
+	},
+	"brp_spell_ward": {
+		"name": "Protection (spell)",
+		"type": "buff",
+		"anim": "spellcast",
+		"range": 6.0,
+		"uses": 2,
+		"power": true,
+		"effects": {
+			"status": "brp_warded",
+			"rounds": 3
+		}
+	},
+	"brp_throw_holy_water": {
+		"name": "Holy Water",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 6.0,
+		"damage": "1d6",
+		"skill": "throw",
+		"db": false,
+		"element": "radiant",
+		"consumes": "brp_holy_water"
+	}
+}
