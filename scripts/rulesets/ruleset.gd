@@ -163,6 +163,11 @@ func dc_text(dc: int) -> String:
 	return "DC %d" % dc
 
 
+## Editor tooltip for a check's difficulty number.
+func dc_hint() -> String:
+	return "5 very easy · 10 easy · 15 medium · 20 hard · 25 very hard"
+
+
 ## How a unit's chance at a check reads next to a choice ("+5").
 func bonus_text(bonus: int) -> String:
 	return "%+d" % bonus

@@ -317,6 +317,11 @@ func dc_text(dc: int) -> String:
 	return difficulty(dc).capitalize()
 
 
+func dc_hint() -> String:
+	return "BRP reads the number as a difficulty: <= %d Easy (skill x2) · %d-%d Normal · >= %d Difficult (skill / 2)" % [
+		int(_num("easy_max", 9)), int(_num("easy_max", 9)) + 1, int(_num("difficult_min", 15)) - 1, int(_num("difficult_min", 15))]
+
+
 func bonus_text(bonus: int) -> String:
 	return "%d%%" % bonus
 
