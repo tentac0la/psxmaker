@@ -50,6 +50,9 @@ var _deity_pick: OptionButton
 var _deity_info: Label
 var _species_info: Label
 var _skin_row: HBoxContainer
+var _comp_id: LineEdit
+var _comp_camp: CheckBox
+var _comp_status: Label
 
 
 func _ready() -> void:
@@ -114,7 +117,105 @@ func build_def() -> Dictionary:
 		"species": str(look.get("species", "human")),
 		"speed": float(Appearance.species(str(look.get("species", ""))).get("speed", 9.0)),
 		"resists": Appearance.species(str(look.get("species", ""))).get("resists", []).duplicate(),
+		# the creator's own inputs, so "Load" can bring this character back for editing
+		"_creator": {"stats": stats.duplicate(), "bonus_two": bonus_two, "bonus_one": bonus_one, "spread": bonus_spread,
+			"extra_skills": extra_skills.duplicate()},
 	}
+
+
+# --- Companions (editor runs only) ---------------------------------------------------------
+## Build a character here and save it into data/units.json as a recruitable companion: it shows up in
+## the party lists, Story > Adventures, the camp roster and the "Companion joins" dialogue event.
+
+func _companion_tools(parent: Control) -> void:
+	UIKit.label(parent, "Companion (editor only)", 11)
+	var r := HBoxContainer.new()
+	parent.add_child(r)
+	_comp_id = LineEdit.new()
+	_comp_id.placeholder_text = "companion id"
+	_comp_id.tooltip_text = "Short id, e.g. sister_maren. Saving over an existing id replaces it."
+	_comp_id.custom_minimum_size.x = 120
+	r.add_child(_comp_id)
+	UIKit.button(r, "Save", save_companion, 60)
+	var r2 := HBoxContainer.new()
+	parent.add_child(r2)
+	var load_pick := OptionButton.new()
+	load_pick.add_item("Load companion...")
+	load_pick.set_item_metadata(0, "")
+	for uid in GameState.units_db:
+		var u = GameState.units_db[uid]
+		if u is Dictionary and u.has("class") and uid != "player":
+			load_pick.add_item(str(u.get("name", uid)))
+			load_pick.set_item_metadata(load_pick.item_count - 1, uid)
+	load_pick.item_selected.connect(func(i):
+		if str(load_pick.get_item_metadata(i)) != "":
+			load_companion(str(load_pick.get_item_metadata(i)))
+		load_pick.select(0))
+	r2.add_child(load_pick)
+	_comp_camp = CheckBox.new()
+	_comp_camp.text = "At camp (main story)"
+	_comp_camp.tooltip_text = "Also add them to start.json's roster: already recruited, waiting at camp."
+	parent.add_child(_comp_camp)
+	_comp_status = UIKit.label(parent, "", 10)
+
+
+func save_companion() -> void:
+	var id := AssetImporter.slug(_comp_id.text if _comp_id.text.strip_edges() != "" else _name.text)
+	if id == "" or id == "player":
+		_comp_status.text = "Give them an id."
+		return
+	var def := build_def()
+	if deity == "none":
+		def.erase("deity")
+	var all: Dictionary = GameState.load_json("res://data/units.json")
+	var existed: bool = all.has(id)
+	all[id] = def
+	StoryBase.write_json("res://data/units.json", all)
+	GameState.units_db[id] = def
+	if _comp_camp.button_pressed:
+		var st: Dictionary = GameState.load_json("res://data/start.json")
+		var roster: Array = st.get("roster", [])
+		if id not in roster:
+			roster.append(id)
+			st["roster"] = roster
+			StoryBase.write_json("res://data/start.json", st)
+	_comp_id.text = id
+	_comp_status.text = "%s %s as '%s'. Their portrait is made from this look." % [def["name"], "updated" if existed else "saved", id]
+
+
+## Bring a companion back into the creator: everything for ones saved here; class, origin, name and
+## look (stats from their sheet) for older ones.
+func load_companion(id: String) -> void:
+	var d: Dictionary = GameState.units_db.get(id, {})
+	if d.is_empty():
+		return
+	cls = str(d.get("class", cls))
+	background = str(d.get("background", background))
+	deity = str(d.get("deity", "none"))
+	_name.text = str(d.get("name", ""))
+	_comp_id.text = id
+	if d.has("appearance"):
+		look = d["appearance"].duplicate(true)
+	var cr: Dictionary = d.get("_creator", {})
+	if not cr.is_empty():
+		stats = cr["stats"].duplicate()
+		bonus_two = str(cr.get("bonus_two", bonus_two))
+		bonus_one = str(cr.get("bonus_one", bonus_one))
+		bonus_spread = bool(cr.get("spread", false))
+		extra_skills = cr.get("extra_skills", []).duplicate()
+	else:
+		stats = preset(cls)
+	first_choice = str(d.get("choices", [""])[0]) if not d.get("choices", []).is_empty() else ""
+	for i in _class_pick.item_count:
+		if _class_pick.get_item_metadata(i) == cls:
+			_class_pick.select(i)
+	for i in _bg_pick.item_count:
+		if _bg_pick.get_item_metadata(i) == background:
+			_bg_pick.select(i)
+	_spread.button_pressed = bonus_spread
+	_refresh_all()
+	_refresh_origin()
+	_comp_status.text = "Loaded '%s'." % id + ("" if not cr.is_empty() else " Ability scores reset to the class preset (made before the creator could save them).")
 
 
 func begin() -> void:
@@ -188,6 +289,10 @@ func _refresh_all() -> void:
 
 func _refresh_class() -> void:
 	var c: Dictionary = GameState.classes_db.get(cls, {})
+	if _class_pick:   # keep the dropdown on the actual class (it showed the first entry at start)
+		for i in _class_pick.item_count:
+			if _class_pick.get_item_metadata(i) == cls and _class_pick.selected != i:
+				_class_pick.select(i)
 	if _choice_pick:
 		var opts: Array = c.get("levels", {}).get("1", {}).get("choose", [])
 		_choice_pick.clear()
@@ -302,6 +407,8 @@ func _build() -> void:
 	left.add_child(brow)
 	UIKit.button(brow, "Back", func(): get_tree().change_scene_to_file(TITLE), 80)
 	_begin = UIKit.button(brow, "Begin", begin, 110)
+	if OS.has_feature("editor"):   # authoring: run from the editor, the creator can make companions too
+		_companion_tools(left)
 
 	# right: tabs
 	var tabs := TabContainer.new()

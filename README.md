@@ -459,3 +459,10 @@ waits at camp, starting gold/items/flags, the adventure's rooms (F6 on one of th
 and level), description and credit. "▶ Play it" runs the adventure. End an adventure from dialogue with the
 "End the adventure" event: ending card, autosave (its flags, e.g. `island_boon`, stay in the save), credits,
 title screen.
+
+## Making companions in the creator
+Run the character creator from the editor (open `scenes/character_creator.tscn`, F6) and a "Companion"
+box appears under Begin: give an id and Save, and the character goes into `data/units.json` as a
+recruitable companion (party lists, Story > Adventures, camp, the "Companion joins" event). "At camp
+(main story)" also adds them to start.json's roster. "Load companion..." brings any companion back to
+edit; ones saved this way come back exactly, older ones keep class, origin, name and look.

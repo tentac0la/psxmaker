@@ -9,7 +9,7 @@
 			"shield": "shield",
 			"ranged": "light_crossbow"
 		},
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#4a7ac9",
 		"stats": {
 			"str": 16,
@@ -62,7 +62,7 @@
 			"armor": "studded_leather_armor",
 			"ranged": "longbow"
 		},
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#4fa05a",
 		"stats": {
 			"str": 10,
@@ -94,14 +94,14 @@
 			"ears": "elven",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"species": "elf"
 	},
 	"wizard": {
 		"name": "Wizard",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#8a5ac9",
 		"stats": {
 			"str": 8,
@@ -149,7 +149,7 @@
 			"armor": "chain_shirt",
 			"shield": "shield"
 		},
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#d9c25a",
 		"stats": {
 			"str": 14,
@@ -184,7 +184,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"species": "human"
 	},
@@ -298,7 +298,7 @@
 		"name": "Goblin Warrior",
 		"hp": 10,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 8,
 			"dex": 15,
@@ -323,7 +323,7 @@
 		"name": "Goblin Boss",
 		"hp": 21,
 		"ac": 15,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 10,
 			"dex": 15,
@@ -351,7 +351,7 @@
 		"name": "Hobgoblin Warrior",
 		"hp": 11,
 		"ac": 17,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 13,
 			"dex": 12,
@@ -367,7 +367,7 @@
 			"hobgoblin_longbow"
 		],
 		"sprite": "m_hobgoblin",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -379,7 +379,7 @@
 		"name": "Orc",
 		"hp": 15,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 12,
@@ -405,7 +405,7 @@
 		"name": "Bugbear Warrior",
 		"hp": 33,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 14,
@@ -430,7 +430,7 @@
 		"name": "Gnoll Warrior",
 		"hp": 27,
 		"ac": 14,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 14,
 			"dex": 12,
@@ -455,7 +455,7 @@
 		"name": "Kobold",
 		"hp": 5,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 7,
 			"dex": 15,
@@ -483,7 +483,7 @@
 		"name": "Lizardfolk",
 		"hp": 22,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 10,
@@ -501,7 +501,7 @@
 			"lizardfolk_spiked_shield"
 		],
 		"sprite": "m_lizardfolk",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -513,7 +513,7 @@
 		"name": "Skeleton",
 		"hp": 13,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 10,
 			"dex": 16,
@@ -529,7 +529,7 @@
 			"skeleton_shortbow"
 		],
 		"sprite": "m_skeleton",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "ranged",
 		"sight": 7,
 		"immune": [
@@ -544,7 +544,7 @@
 		"name": "Zombie",
 		"hp": 15,
 		"ac": 10,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 13,
 			"dex": 6,
@@ -559,7 +559,7 @@
 			"zombie_slam"
 		],
 		"sprite": "m_zombie",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"immune": [
@@ -571,7 +571,7 @@
 		"name": "Ghoul",
 		"hp": 22,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 13,
 			"dex": 15,
@@ -587,7 +587,7 @@
 			"ghoul_claw"
 		],
 		"sprite": "m_ghoul",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"immune": [
@@ -599,7 +599,7 @@
 		"name": "Ghast",
 		"hp": 36,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 17,
@@ -630,7 +630,7 @@
 		"name": "Wight",
 		"hp": 82,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 14,
@@ -665,7 +665,7 @@
 		"name": "Vampire Spawn",
 		"hp": 90,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 16,
@@ -681,7 +681,7 @@
 			"vampire_spawn_bite"
 		],
 		"sprite": "m_vampire",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -696,7 +696,7 @@
 		"name": "Specter",
 		"hp": 22,
 		"ac": 10,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 1,
 			"dex": 14,
@@ -711,7 +711,7 @@
 			"specter_life_drain"
 		],
 		"sprite": "lpc_ghost",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -732,7 +732,7 @@
 		"name": "Ghost",
 		"hp": 45,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 7,
 			"dex": 13,
@@ -769,7 +769,7 @@
 		"name": "Minotaur",
 		"hp": 76,
 		"ac": 14,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 18,
 			"dex": 11,
@@ -794,7 +794,7 @@
 		"name": "Troll",
 		"hp": 94,
 		"ac": 14,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 18,
 			"dex": 13,
@@ -821,7 +821,7 @@
 		"name": "Ogre",
 		"hp": 68,
 		"ac": 12,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 19,
 			"dex": 8,
@@ -846,7 +846,7 @@
 		"name": "Werewolf, Hybrid Form",
 		"hp": 71,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 14,
@@ -876,7 +876,7 @@
 		"name": "Cultist",
 		"hp": 9,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 11,
 			"dex": 12,
@@ -891,7 +891,7 @@
 			"cultist_ritual_sickle"
 		],
 		"sprite": "m_cultist",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Cultist), CR 0.125"
@@ -900,7 +900,7 @@
 		"name": "Cultist Fanatic",
 		"hp": 44,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 11,
 			"dex": 14,
@@ -916,7 +916,7 @@
 			"hold_person"
 		],
 		"sprite": "m_fanatic",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "ranged",
 		"sight": 7,
 		"spell_uses": {
@@ -928,7 +928,7 @@
 		"name": "Guard",
 		"hp": 11,
 		"ac": 15,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 13,
 			"dex": 12,
@@ -943,7 +943,7 @@
 			"guard_spear"
 		],
 		"sprite": "m_guard",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "hold",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Guard), CR 0.125"
@@ -952,7 +952,7 @@
 		"name": "Guard Captain",
 		"hp": 75,
 		"ac": 16,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 18,
 			"dex": 14,
@@ -968,7 +968,7 @@
 			"guard_captain_longsword"
 		],
 		"sprite": "m_knight",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -980,7 +980,7 @@
 		"name": "Knight",
 		"hp": 52,
 		"ac": 18,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 11,
@@ -996,7 +996,7 @@
 			"knight_heavy_crossbow"
 		],
 		"sprite": "m_knight",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -1008,7 +1008,7 @@
 		"name": "Tough",
 		"hp": 32,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 12,
@@ -1036,7 +1036,7 @@
 		"name": "Tough Boss",
 		"hp": 82,
 		"ac": 14,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 17,
 			"dex": 14,
@@ -1065,7 +1065,7 @@
 		"name": "Scout",
 		"hp": 16,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 11,
 			"dex": 14,
@@ -1081,7 +1081,7 @@
 			"scout_longbow"
 		],
 		"sprite": "m_scout",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "ranged",
 		"sight": 7,
 		"passives": [
@@ -1093,7 +1093,7 @@
 		"name": "Spy",
 		"hp": 27,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 10,
 			"dex": 15,
@@ -1109,7 +1109,7 @@
 			"spy_hand_crossbow"
 		],
 		"sprite": "m_spy",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "trickster",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Spy), CR 1"
@@ -1118,7 +1118,7 @@
 		"name": "Warrior Veteran",
 		"hp": 65,
 		"ac": 16,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 13,
@@ -1134,7 +1134,7 @@
 			"veteran_heavy_crossbow"
 		],
 		"sprite": "m_veteran",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -1146,7 +1146,7 @@
 		"name": "Berserker",
 		"hp": 67,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 12,
@@ -1170,7 +1170,7 @@
 		"name": "Priest",
 		"hp": 38,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 10,
@@ -1187,7 +1187,7 @@
 			"radiant_burst"
 		],
 		"sprite": "m_priest",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "cautious",
 		"sight": 7,
 		"passives": [
@@ -1202,7 +1202,7 @@
 		"name": "Priest Acolyte",
 		"hp": 11,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 14,
 			"dex": 10,
@@ -1218,7 +1218,7 @@
 			"acolyte_radiant_flame"
 		],
 		"sprite": "m_priest",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "cautious",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25"
@@ -1227,7 +1227,7 @@
 		"name": "Wolf",
 		"hp": 11,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 14,
 			"dex": 15,
@@ -1254,7 +1254,7 @@
 		"name": "Dire Wolf",
 		"hp": 22,
 		"ac": 12,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 17,
 			"dex": 15,
@@ -1269,7 +1269,7 @@
 			"dire_wolf_bite"
 		],
 		"sprite": "lpc_wolf_dark",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -1281,7 +1281,7 @@
 		"name": "Giant Spider",
 		"hp": 26,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 14,
 			"dex": 16,
@@ -1297,7 +1297,7 @@
 			"giant_spider_web"
 		],
 		"sprite": "lpc_spider",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.2.1 (Giant Spider), CR 1; not simulated: Spider Climb, Web Walker"
@@ -1306,7 +1306,7 @@
 		"name": "Giant Wolf Spider",
 		"hp": 11,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 12,
 			"dex": 16,
@@ -1330,7 +1330,7 @@
 		"name": "Giant Bat",
 		"hp": 22,
 		"ac": 10,
-		"speed": 18.0,
+		"speed": 18,
 		"stats": {
 			"str": 15,
 			"dex": 16,
@@ -1399,7 +1399,7 @@
 	"bard": {
 		"name": "Bard",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#c95ab0",
 		"stats": {
 			"str": 8,
@@ -1440,7 +1440,7 @@
 			"ears": "elven",
 			"horns": "upward",
 			"tail": "cat",
-			"scale": 1.0
+			"scale": 1
 		},
 		"species": "tiefling",
 		"resists": [
@@ -1450,7 +1450,7 @@
 	"druid": {
 		"name": "Druid",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#5a8a3a",
 		"stats": {
 			"str": 8,
@@ -1501,7 +1501,7 @@
 	"monk": {
 		"name": "Monk",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#d0a040",
 		"stats": {
 			"str": 10,
@@ -1540,14 +1540,14 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"species": "human"
 	},
 	"paladin": {
 		"name": "Paladin",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#d0d0e0",
 		"stats": {
 			"str": 15,
@@ -1598,7 +1598,7 @@
 	"rogue": {
 		"name": "Rogue",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#4a4a5a",
 		"stats": {
 			"str": 8,
@@ -1646,7 +1646,7 @@
 	"sorcerer": {
 		"name": "Sorcerer",
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"color": "#c93a3a",
 		"stats": {
 			"str": 8,
@@ -1736,7 +1736,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "wolf",
-			"scale": 1.0
+			"scale": 1
 		},
 		"species": "wolfkin"
 	},
@@ -1744,7 +1744,7 @@
 		"name": "Awakened Tree",
 		"hp": 59,
 		"ac": 15,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 19,
 			"dex": 6,
@@ -1758,7 +1758,7 @@
 		"abilities": [
 			"awakened_tree_slam"
 		],
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -1776,7 +1776,7 @@
 		"name": "Dryad",
 		"hp": 22,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 10,
 			"dex": 12,
@@ -1792,7 +1792,7 @@
 			"dryad_fey_charm",
 			"entangle"
 		],
-		"scale": 1.0,
+		"scale": 1,
 		"role": "cautious",
 		"sight": 7,
 		"passives": [
@@ -1820,7 +1820,7 @@
 			"ears": "elven",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"spell_uses": {
 			"entangle": 3
@@ -1830,7 +1830,7 @@
 		"name": "Stone Giant",
 		"hp": 126,
 		"ac": 15,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 23,
 			"dex": 15,
@@ -1857,7 +1857,7 @@
 		"name": "Treant",
 		"hp": 138,
 		"ac": 17,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 23,
 			"dex": 8,
@@ -1890,7 +1890,7 @@
 		"name": "Lizardfolk Chief",
 		"hp": 30,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 10,
@@ -1908,7 +1908,7 @@
 			"lizardfolk_spiked_shield"
 		],
 		"sprite": "m_lizardfolk",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -1920,7 +1920,7 @@
 		"name": "Wounded Lizardfolk",
 		"hp": 22,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 10,
@@ -1938,7 +1938,7 @@
 			"lizardfolk_spiked_shield"
 		],
 		"sprite": "m_lizardfolk",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
