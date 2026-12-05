@@ -33,11 +33,21 @@ var _tester := {"check": "", "trained": true, "rank": 0, "stat": 10, "extra": 0,
 var _content := {}   # abilities/items/statuses/units, read once per refresh
 var problem_list: Array = []
 var _id_snap: Array = []   # [[kind, record Dictionary, id when opened/saved]]: renames are recorded on save
+## Edits stay in memory until Save (writing res:// on every keystroke made Godot rescan the project and lag).
+## A draft goes to user://system_drafts/<id>.json while idle, outside the project, so nothing is lost.
+const DRAFT_DIR := "user://system_drafts/"
+var dirty := false
+var _idle: Timer
+var _save_btn: Button
 
 
 func _ready() -> void:
 	split_offset = 240
-	_make_saver(save)
+	_idle = Timer.new()
+	_idle.one_shot = true
+	_idle.wait_time = 0.5
+	_idle.timeout.connect(_on_idle)
+	add_child(_idle)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 230
 	add_child(left)
@@ -60,6 +70,9 @@ func _ready() -> void:
 	nr.add_child(_new_name)
 	_btn(nr, "New", func(): new_system(_new_name.text, false))
 	_btn(nr, "Copy", func(): new_system(_new_name.text, true)).tooltip_text = "Duplicate the selected system under the new name"
+	_save_btn = _btn(left, "Save (Ctrl+S)", save)
+	_save_btn.tooltip_text = "Write data/systems/<id>/ to disk. Until then edits live here and in a draft."
+	_btn(left, "Discard draft", discard_draft).tooltip_text = "Throw away unsaved edits and reload the saved file"
 	var pr := HBoxContainer.new()
 	left.add_child(pr)
 	_btn(pr, "Export pack…", open_export).tooltip_text = "Write the selected system (and optionally its adventures) as a pack folder + .zip"
@@ -102,14 +115,32 @@ static func _path(id: String) -> String:
 
 
 func open_system(id: String) -> void:
+	if dirty and sid != "" and sid != id:
+		_write_draft()   # switching away keeps the unsaved edits as a draft
 	sid = id
+	dirty = false
 	data = read_json(_path(id)) if id != "" else {}
+	var restored := false
+	if id != "" and FileAccess.file_exists(_draft_path(id)):
+		var dr := read_json(_draft_path(id))
+		if dr.has("system") and dr["system"] is Dictionary:
+			data = dr["system"]
+			restored = true
 	if not data.is_empty():
 		_upgrade(data)
 	load_content()
+	if restored:
+		var dr2 := read_json(_draft_path(id))
+		for kind in CONTENT_KINDS:
+			if dr2.get("content", {}).get(kind, null) is Array:
+				pack_content[kind] = dr2["content"][kind]
+		dirty = true
 	snap_ids()
 	_refresh_problems()
 	_show()
+	_mark()
+	if restored and _status:
+		_status.text = "Restored your unsaved draft. Save to keep it, or Discard draft."
 
 
 ## Remember each stat/resource record's id, so a later save can tell a rename from a delete + add.
@@ -229,12 +260,18 @@ func delete_system(id: String) -> void:
 
 
 func save() -> void:
-	_save_timer.stop()
+	_idle.stop()
 	if sid == "" or data.is_empty():
 		return
 	record_renames()
 	write_json(_path(sid), tidy(data))
 	save_content()
+	dirty = false
+	if FileAccess.file_exists(_draft_path(sid)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_draft_path(sid)))
+	_refresh_odds()
+	if _save_btn:
+		_save_btn.text = "Save (Ctrl+S)"
 	_status.text = "Saved." if problem_list.is_empty() else "Saved (with %d problem(s))." % problem_list.size()
 
 
@@ -261,12 +298,49 @@ static func tidy(v: Variant, top := true) -> Variant:
 
 
 func _changed(rebuild := false) -> void:
-	_changed_soon()
+	dirty = true
 	_refresh_problems()
-	if _odds and is_instance_valid(_odds):
-		_refresh_odds()
+	_mark()
+	_idle.start()   # odds and the draft wait until typing pauses
 	if rebuild:
 		_show.call_deferred()
+
+
+func _on_idle() -> void:
+	_refresh_odds()
+	_write_draft()
+
+
+static func _draft_path(id: String) -> String:
+	return DRAFT_DIR + id + ".json"
+
+
+func _write_draft() -> void:
+	if sid == "" or data.is_empty() or not dirty:
+		return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DRAFT_DIR))
+	write_json(_draft_path(sid), {"system": data, "content": pack_content})
+
+
+func discard_draft() -> void:
+	if sid != "" and FileAccess.file_exists(_draft_path(sid)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_draft_path(sid)))
+	dirty = false
+	open_system(sid)
+
+
+func _mark() -> void:
+	if _save_btn:
+		_save_btn.text = "Save (Ctrl+S) *" if dirty else "Save (Ctrl+S)"
+	if _status:
+		_status.text = ("Unsaved changes (draft kept). " if dirty else "") + \
+			("%d problem(s)." % problem_list.size() if not problem_list.is_empty() else "")
+
+
+func _shortcut_input(e: InputEvent) -> void:
+	if is_visible_in_tree() and e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_S and e.is_command_or_control_pressed():
+		save()
+		get_viewport().set_input_as_handled()
 
 
 ## Set a field by path ("meta.name", "bands.0.label", "resolution.modifiers.trained"); "" or null erases.
@@ -1509,7 +1583,7 @@ const PACK_OPTS := [["adventures", "Adventures that use this system"], ["rooms",
 
 ## Save only pending edits (a save rewrites the file in tidy key order).
 func _flush() -> void:
-	if _save_timer and not _save_timer.is_stopped():
+	if dirty:
 		save()
 
 
