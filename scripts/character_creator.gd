@@ -435,9 +435,13 @@ func _build() -> void:
 	add_child(root)
 
 	# left: preview
+	var lscroll := ScrollContainer.new()   # the preview column scrolls instead of running off the 480 px frame
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.custom_minimum_size.x = 210
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 200
-	root.add_child(left)
+	lscroll.add_child(left)
 	UIKit.title(left, "New character")
 	var frame := PanelContainer.new()
 	var st := StyleBoxFlat.new()

@@ -36,9 +36,13 @@ func _ready() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 16)
 	add_child(root)
+	var lscroll := ScrollContainer.new()   # fits the 640x480 frame: the column scrolls, the approach grid is 2 wide
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.custom_minimum_size = Vector2(230, 0)
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(300, 0)
-	root.add_child(left)
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lscroll.add_child(left)
 	UIKit.title(left, "New hero (%s)" % str(pk.get("name", "Fate")))
 	UIKit.label(left, "Name")
 	_name = LineEdit.new()
@@ -47,6 +51,8 @@ func _ready() -> void:
 	left.add_child(_name)
 	UIKit.label(left, "Archetype")
 	_arch_pick = OptionButton.new()
+	_arch_pick.clip_text = true
+	_arch_pick.fit_to_longest_item = false
 	for a in pk.get("archetypes", {}):
 		_arch_pick.add_item(str(pk["archetypes"][a].get("name", a)))
 		_arch_pick.set_item_metadata(_arch_pick.item_count - 1, a)
@@ -59,12 +65,16 @@ func _ready() -> void:
 	UIKit.button(brow, "Back", func(): get_tree().change_scene_to_file(TITLE), 80)
 	UIKit.button(brow, "Begin", begin, 110)
 
+	var rscroll := ScrollContainer.new()
+	rscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.add_child(rscroll)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root.add_child(right)
+	rscroll.add_child(right)
 	UIKit.label(right, "Approaches (click two to swap ratings)")
 	var g := GridContainer.new()
-	g.columns = 3
+	g.columns = 2
 	right.add_child(g)
 	for ap in rs.approaches():
 		_ap_buttons[ap] = UIKit.button(g, "", _swap.bind(ap), 140)

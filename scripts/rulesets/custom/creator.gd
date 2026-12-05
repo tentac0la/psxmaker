@@ -107,9 +107,13 @@ func _build() -> void:
 	root.offset_bottom = -10
 	root.add_theme_constant_override("separation", 12)
 	add_child(root)
+	var lscroll := ScrollContainer.new()   # the preview column scrolls instead of running off the 480 px frame
+	lscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lscroll.custom_minimum_size.x = 210
+	root.add_child(lscroll)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size.x = 200
-	root.add_child(left)
+	lscroll.add_child(left)
 	UIKit.title(left, "New character")
 	UIKit.label(left, str(model.rs.sys().get("meta", {}).get("name", "")), 11).modulate = Color(1, 1, 1, 0.6)
 	var frame := PanelContainer.new()

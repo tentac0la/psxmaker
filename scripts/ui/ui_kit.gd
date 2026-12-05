@@ -18,10 +18,40 @@ static func panel(parent: Node, size: Vector2, border := Color("#5a5a72")) -> VB
 	st.set_content_margin_all(12)
 	p.add_theme_stylebox_override("panel", st)
 	center.add_child(p)
+	# the content scrolls inside a box that is at least `size`, grows with its content, and never outgrows the
+	# screen (640x480 base): a tall dialog used to run off the bottom with its buttons out of reach
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	p.add_child(scroll)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
-	p.add_child(col)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(col)
+	var fit := func() -> void:
+		if not scroll.is_inside_tree():
+			return
+		var room: Vector2 = scroll.get_viewport_rect().size - Vector2(48, 48)
+		var want: Vector2 = col.get_combined_minimum_size().max(size)
+		scroll.custom_minimum_size = Vector2(minf(want.x, room.x), minf(want.y, room.y))
+	col.minimum_size_changed.connect(fit)
+	scroll.ready.connect(fit)
+	scroll.custom_minimum_size = size
 	return col
+
+
+## Keeps a hand-built popup (anchored or positioned Control) inside the visible 640x480 frame: caps its size to
+## the viewport minus a margin and moves it back on screen. Call after its content is built (and on resize).
+static func clamp_to_view(c: Control, margin := 8.0) -> void:
+	if not c.is_inside_tree():
+		return
+	var vp: Vector2 = c.get_viewport_rect().size
+	var sz: Vector2 = c.size.min(vp - Vector2(margin, margin) * 2.0)
+	if sz != c.size:
+		c.size = sz
+	var gp: Vector2 = c.global_position
+	gp.x = clampf(gp.x, margin, maxf(margin, vp.x - c.size.x - margin))
+	gp.y = clampf(gp.y, margin, maxf(margin, vp.y - c.size.y - margin))
+	c.global_position = gp
 
 
 static func title(parent: Control, text: String, size := 18) -> Label:
@@ -37,7 +67,8 @@ static func label(parent: Control, text: String, size := 12) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# wrap in columns; in a row (HBox) a wrapping label has no minimum width and gets squeezed to one letter per line
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF if parent is HBoxContainer else TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(l)
 	return l
 

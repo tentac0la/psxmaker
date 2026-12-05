@@ -320,9 +320,13 @@ func _build() -> void:
 	_party_list = VBoxContainer.new()
 	_party_list.custom_minimum_size.x = 150
 	party.add_child(_party_list)
+	var rscroll := ScrollContainer.new()   # sheet + hotbar + equipment is taller than the screen: scroll it
+	rscroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rscroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	party.add_child(rscroll)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	party.add_child(right)
+	rscroll.add_child(right)
 	_sheet = _rich(right, 150)
 	_level_btn = Button.new()
 	_level_btn.text = "Level up!"
