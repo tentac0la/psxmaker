@@ -1,5 +1,6 @@
 {
 	"_doc": "Hunters: the coffin. With 2+ clues the hunters know the weakness and sanctify it (flag vampire_weakness), which swaps the crypt's immune vampire for the exposed one.",
+	"folder": "Hunters (PbtA)",
 	"ruleset": "pbta",
 	"start": "look",
 	"nodes": {

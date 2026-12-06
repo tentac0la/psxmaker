@@ -1,6 +1,7 @@
 {
 	"start": "open",
 	"_doc": "One talk per companion; a choice only shows while they're in the party (with_<id>) and until you've had that talk (talked_<id>_at_camp). Reactions use \"from\": the first listed companion who's along says it. A second talk (X_trust) unlocks at approval 4+ (friendly) after the first.",
+	"folder": "5e demo",
 	"nodes": {
 		"open": {
 			"speaker": "",

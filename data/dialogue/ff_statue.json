@@ -1,5 +1,6 @@
 {
 	"_doc": "Feast for Flies, room 4: the statue of Orcus (WIL save or melancholia). Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"folder": "A Feast for Flies (Cairn)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {

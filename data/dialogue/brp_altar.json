@@ -1,5 +1,6 @@
 {
 	"_doc": "BRP horror finale: Knowledge (occult) or a POW resistance roll to break the altar's hold; either way the adventure ends.",
+	"folder": "BRP horror",
 	"start": "look",
 	"nodes": {
 		"look": {

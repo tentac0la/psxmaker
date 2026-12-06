@@ -1,5 +1,6 @@
 {
 	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Compel (+heart) or fight.",
+	"folder": "Ironsworn",
 	"ruleset": "ironsworn",
 	"start": "face",
 	"nodes": {

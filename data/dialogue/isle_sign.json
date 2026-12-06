@@ -1,5 +1,6 @@
 {
 	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module.",
+	"folder": "Island of Trials (5e)",
 	"start": "read",
 	"nodes": {
 		"read": {

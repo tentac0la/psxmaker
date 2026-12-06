@@ -1,5 +1,6 @@
 {
 	"_doc": "Hunters: the crypt's end. Destroying the exposed vampire ends the adventure.",
+	"folder": "Hunters (PbtA)",
 	"ruleset": "pbta",
 	"start": "look",
 	"nodes": {

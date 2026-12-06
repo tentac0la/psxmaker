@@ -1,5 +1,6 @@
 {
 	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Swear an Iron Vow (dangerous).",
+	"folder": "Ironsworn",
 	"ruleset": "ironsworn",
 	"start": "greet",
 	"nodes": {

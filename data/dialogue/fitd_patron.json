@@ -1,5 +1,6 @@
 {
 	"_doc": "fitd haven: the patron gives the job. Consort for better terms; the engagement roll sets the starting position of the score.",
+	"folder": "Vampires (FitD)",
 	"ruleset": "fitd",
 	"start": "intro",
 	"nodes": {

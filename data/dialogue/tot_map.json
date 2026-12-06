@@ -1,5 +1,6 @@
 {
 	"_doc": "Temple of Tot, the cafe: translate the map (Mind). A miss smudges it; the old scholar can still help.",
+	"folder": "Temple of Tot (FU)",
 	"ruleset": "custom",
 	"start": "look",
 	"nodes": {

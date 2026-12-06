@@ -1,5 +1,6 @@
 {
 	"_doc": "Feast for Flies, room 2: Robin's corpse and the spear trap (DEX save). Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"folder": "A Feast for Flies (Cairn)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {

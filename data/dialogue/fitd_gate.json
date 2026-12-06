@@ -1,5 +1,6 @@
 {
 	"_doc": "fitd streets: the checkpoint (the hunters confront you on sight, or use the Gate sign). A group Prowl check (the best roller carries the crew) or Sway gets you past: the watch is gone for good. A miss or Rush starts the fight.",
+	"folder": "Vampires (FitD)",
 	"ruleset": "fitd",
 	"start": "look",
 	"nodes": {

@@ -1,5 +1,6 @@
 {
 	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Undertake a Journey; marks vow progress.",
+	"folder": "Ironsworn",
 	"ruleset": "ironsworn",
 	"start": "look",
 	"nodes": {

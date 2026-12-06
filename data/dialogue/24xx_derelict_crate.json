@@ -1,5 +1,6 @@
 {
 	"_doc": "Derelict: the supply crate (Fix, risk 1). Full: a medkit. Partial: a stim. Failure: harm, and it stays shut.",
+	"folder": "Derelict (24XX)",
 	"ruleset": "custom",
 	"start": "look",
 	"nodes": {

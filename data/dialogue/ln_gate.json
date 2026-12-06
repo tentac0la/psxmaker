@@ -1,5 +1,6 @@
 {
 	"_doc": "Lancer adventure 'Relay Station' (placeholder text).",
+	"folder": "Lancer",
 	"ruleset": "lancer",
 	"start": "look",
 	"nodes": {

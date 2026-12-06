@@ -1,5 +1,6 @@
 {
 	"_doc": "fitd chapel: the sexton's notes name the vault key (Study). Ticks the Reliquary Lock clock.",
+	"folder": "Vampires (FitD)",
 	"ruleset": "fitd",
 	"start": "look",
 	"nodes": {

@@ -1,5 +1,6 @@
 {
 	"_doc": "Noir: any generated resident. Built by NoirStory.resident_talk from the unit talked to.",
+	"folder": "The Building (noir)",
 	"generated": "noir_resident",
 	"ruleset": "custom",
 	"start": "a",

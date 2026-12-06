@@ -1,5 +1,6 @@
 {
 	"_doc": "Noir: the ashtray. Fills Smokes if you have a pack.",
+	"folder": "The Building (noir)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {

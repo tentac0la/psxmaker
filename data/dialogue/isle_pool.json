@@ -1,5 +1,6 @@
 {
 	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Arcana DC 10 to know what it does; each character heals once (potion of greater healing).",
+	"folder": "Island of Trials (5e)",
 	"start": "look",
 	"nodes": {
 		"look": {

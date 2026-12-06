@@ -1,5 +1,6 @@
 {
 	"_doc": "Ironsworn adventure 'The Iron Vow': the river crossing at the ford. The river can't be waded; Face Danger (+edge) gets you over the stones. Once you've found the way, crossing is free.",
+	"folder": "Ironsworn",
 	"ruleset": "ironsworn",
 	"start": "face",
 	"nodes": {

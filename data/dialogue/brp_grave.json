@@ -1,5 +1,6 @@
 {
 	"_doc": "BRP horror: an open grave. Sanity roll (0/1d3), then a Spot-style Perception check finds the key.",
+	"folder": "BRP horror",
 	"start": "look",
 	"nodes": {
 		"look": {

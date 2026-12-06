@@ -1,5 +1,6 @@
 {
 	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
+	"folder": "Mouse heist (Shoes)",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {

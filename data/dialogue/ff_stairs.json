@@ -1,5 +1,6 @@
 {
 	"_doc": "Feast for Flies: the upside-down stairs. With every brazier lit, gravity turns (DEX save or d4) and you climb to the Sepulcher. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"folder": "A Feast for Flies (Cairn)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {
