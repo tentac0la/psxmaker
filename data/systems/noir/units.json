@@ -15,6 +15,12 @@
 		"rs": {
 			"text": {
 				"vice": "Black coffee"
+			},
+			"stats": {
+				"head": 3,
+				"heart": 3,
+				"hide": 3,
+				"hands": 3
 			}
 		}
 	},
@@ -31,6 +37,14 @@
 		],
 		"role": "hold",
 		"sight": 6,
-		"wander": 1.5
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"head": 2,
+				"heart": 2,
+				"hide": 2,
+				"hands": 2
+			}
+		}
 	}
 }

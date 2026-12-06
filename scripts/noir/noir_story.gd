@@ -59,7 +59,11 @@ static func resident_talk(rid: String) -> Dictionary:
 	var met := "noir_met_" + rid
 	nodes["start"] = _say(r, "%s. %s" % [r["name"], _greeting(r)], {"set": {met: true}, "choices": choices})
 	# about themselves
-	nodes["self"] = _say(r, "I'm a %s. Been in %s a while. %s" % [job, _apt(str(r["home"])), _flaw_tell(r)], {"next": "start"})
+	nodes["self"] = _say(r, "I'm a %s. Been in %s a while." % [job, _apt(str(r["home"]))], {"next": "self_read"})
+	# passive checks: a skill speaks up on its own, no roll (skill + 6 against the difficulty)
+	var tell := _flaw_tell(r)
+	nodes["self_read"] = {"text": "", "check": {"skill": "read", "dc": 10, "passive": 6}, "success": "tell", "failure": "start"}
+	nodes["tell"] = {"speaker": "READ PEOPLE", "portrait": "#6a4a8a", "text": tell if tell != "" else "Nothing there. Either they're straight, or they're good.", "next": "start"}
 	choices.append({"text": "What do you do?", "next": "self"})
 	# about the victim: relationship first
 	var rel := ""
@@ -158,6 +162,10 @@ static func scene(room: String) -> Dictionary:
 	var v := NoirCase.by_id(str(c["victim"]))
 	return {"start": "a", "nodes": {
 		"a": _node("%s's place. The police were here a day and called it an accident. The rug's been moved." % v["name"],
+			{"next": "gut"}),
+		"gut": {"text": "", "check": {"skill": "gut", "dc": 9, "passive": 6}, "success": "hunch", "failure": "look"},
+		"hunch": {"speaker": "GUT", "portrait": "#8a6a2a", "text": "Nobody trips over a rug and lands like that.", "next": "look"},
+		"look": _node("Where do you start?",
 			{"choices": [{"text": "Go over the room properly.", "if": "!noir_fact_scene", "check": {"skill": "search", "dc": 6},
 				"success": "found", "partial": "found", "failure": "missed"}, _leave()]}),
 		"found": _node(NoirCase.facts()["scene"], {"set": {"noir_fact_scene": true}}),
