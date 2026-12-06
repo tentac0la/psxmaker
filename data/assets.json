@@ -752,6 +752,41 @@
 				"res://art/models/kenney_tower_defense/enemy-ufo-a.glb": "enemy-ufo-a.glb",
 				"res://art/models/kenney_tower_defense/Textures/colormap.png": "enemy-ufo-a.glb"
 			}
+		},
+		"lim_rivener_loops": {
+			"source": "https://soundcloud.com/joshjameslim/sets/rivener-scifi-loops (www.joshjameslim.com)",
+			"authors": [
+				"Josh Lim"
+			],
+			"license": "CC BY 4.0",
+			"note": "Music by Josh Lim. Converted to Ogg Vorbis.",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/lim_arrival.ogg": "01 Arrival 136 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_fathom.ogg": "02 Fathom 78 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_reckoning.ogg": "03 Reckoning 130 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_depths.ogg": "04 Depths 93 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_hold_your_ground.ogg": "05 Hold Your Ground 158 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_logical_consequence.ogg": "06 Logical Consequence 73 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_remembrance.ogg": "07 Rememberance 86 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_wander.ogg": "08 Wander 121 BPM Loop (CC BY 4).wav",
+				"res://audio/music/lim_rivener.ogg": "09 Rivener 155 BPM Loop (CC BY 4).wav"
+			}
+		},
+		"vaporglows_menu_sfx": {
+			"source": "Dope Menu Sound FX (vaporglows)",
+			"authors": [
+				"vaporglows"
+			],
+			"license": "[PLACEHOLDER] unconfirmed",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/sfx/ui_vg_confirm.wav": "Confrim/confirm_15.wav",
+				"res://audio/sfx/ui_vg_open.wav": "Open Close Menu/7_open.wav",
+				"res://audio/sfx/ui_vg_close.wav": "Open Close Menu/7_close.wav",
+				"res://audio/sfx/ui_vg_error.wav": "Errors/Error_14.wav",
+				"res://audio/sfx/ui_vg_move.wav": "Movement/movement_25.wav"
+			}
 		}
 	}
 }

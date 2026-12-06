@@ -30,7 +30,8 @@
 			"isle_grove",
 			"isle_mountain",
 			"isle_summit"
-		]
+		],
+		"music": "rivener"
 	},
 	"brp_horror": {
 		"name": "Hollow Chapel (BRP)",
@@ -64,7 +65,8 @@
 			"brp_churchyard",
 			"brp_crypt",
 			"brp_sanctum"
-		]
+		],
+		"music": "depths"
 	},
 	"pbta_hunters": {
 		"name": "The Thing in the Crypt (PbtA hunters)",
@@ -243,7 +245,8 @@
 		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/rulesets/shoes/LICENSE.md). Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
 		"rooms": [
 			"shoes_demo"
-		]
+		],
+		"music": "wander"
 	},
 	"mouse_heist": {
 		"name": "The Cheese Caper (mouse heist)",
@@ -278,7 +281,8 @@
 				"label": "Alarm",
 				"note": "7 or more at the getaway hole and you're caught; 4 to 6 makes a messy escape."
 			}
-		}
+		},
+		"music": "fathom"
 	},
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",
@@ -309,7 +313,8 @@
 			"ironsworn_trail",
 			"ironsworn_ford",
 			"ironsworn_barrow"
-		]
+		],
+		"music": "remembrance"
 	},
 	"fitd_vampires": {
 		"name": "The Relic Under the Chapel (Forged in the Dark)",
@@ -343,7 +348,8 @@
 			"fitd_streets",
 			"fitd_chapel",
 			"fitd_vault"
-		]
+		],
+		"music": "remembrance"
 	},
 	"majestic": {
 		"name": "Majestic: Night Shift",
@@ -373,7 +379,8 @@
 			"msr_lab",
 			"msr_rooftop"
 		],
-		"pack": "majestic"
+		"pack": "majestic",
+		"music": "fathom"
 	},
 	"lancer": {
 		"name": "Relay Station (Lancer)",
@@ -406,7 +413,8 @@
 			"ln_yard",
 			"ln_relay",
 			"ln_core"
-		]
+		],
+		"music": "hold_your_ground"
 	},
 	"24xx_derelict": {
 		"name": "Dead Air (24XX derelict)",
@@ -441,7 +449,8 @@
 			"24xx_derelict_engine",
 			"24xx_derelict_bridge"
 		],
-		"system": "24xx"
+		"system": "24xx",
+		"music": "arrival"
 	},
 	"noir_case": {
 		"name": "The Building (noir slice)",
@@ -471,7 +480,8 @@
 			"noir_apt_1b",
 			"noir_apt_2a",
 			"noir_roof"
-		]
+		],
+		"music": "fathom"
 	},
 	"fu_tot": {
 		"name": "Race to the Temple of Tot (FU)",
@@ -506,7 +516,11 @@
 			"fu_tot_gorge",
 			"fu_tot_temple",
 			"fu_tot_idol"
-		]
+		],
+		"music": "wander",
+		"room_music": {
+			"fu_tot_gorge": "rivener"
+		}
 	},
 	"cairn_feast": {
 		"name": "A Feast for Flies (Cairn)",
@@ -538,6 +552,11 @@
 			"ff_nave",
 			"ff_crypt",
 			"ff_sepulcher"
-		]
+		],
+		"music": "logical_consequence",
+		"room_music": {
+			"ff_crypt": "reckoning"
+		},
+		"credits_music": "remembrance"
 	}
 }

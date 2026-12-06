@@ -94,7 +94,7 @@ func play(main) -> void:
 	env.background_color = saved_bg
 	main.sun.light_energy = saved_sun
 	main.sun.light_color = saved_sun_col
-	Audio.music(main.room.music if main.room.music != "" else "explore")
+	Audio.music(GameState.explore_music(main.room.room_id, main.room.music))
 	_rig.target = saved_target
 	_rig.snap_to_target()
 	_rig.camera.size = saved_zoom

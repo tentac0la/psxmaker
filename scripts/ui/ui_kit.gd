@@ -98,6 +98,7 @@ static func button(parent: Control, text: String, cb: Callable, width := 0.0) ->
 	if width > 0:
 		b.custom_minimum_size.x = width
 	b.pressed.connect(func(): Audio.sfx("blip"); cb.call())
+	b.focus_entered.connect(func(): Audio.sfx("ui_move"))   # keyboard / pad moves between buttons
 	parent.add_child(b)
 	return b
 
