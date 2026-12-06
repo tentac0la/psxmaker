@@ -107,8 +107,13 @@ func spawn_contents(main) -> void:
 			continue
 		if str(d.get("when", "")) != "" and not Rules.eval(str(d["when"])):
 			continue
+		var udef: Dictionary = GameState.units_db.get(d["id"], {})
+		if str(udef.get("generated", "")) == "noir_resident":   # filled by the noir case generator, or left empty
+			udef = NoirCase.def_for_slot(str(d["uid"]), udef)
+			if udef.is_empty():
+				continue
 		var u := Unit.new()
-		u.setup(d["id"], GameState.units_db.get(d["id"], {}))
+		u.setup(d["id"], udef)
 		u.uid = d["uid"]
 		u.faction = d.get("faction", "enemy")
 		u.ai_role = str(d.get("role", GameState.units_db.get(d["id"], {}).get("role", "aggressive")))
