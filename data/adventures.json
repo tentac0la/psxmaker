@@ -31,7 +31,8 @@
 			"isle_mountain",
 			"isle_summit"
 		],
-		"music": "rivener"
+		"music": "rivener",
+		"combat_music": "battle_dnb_jungle_jargon"
 	},
 	"brp_horror": {
 		"name": "Hollow Chapel (BRP)",
@@ -66,7 +67,8 @@
 			"brp_crypt",
 			"brp_sanctum"
 		],
-		"music": "depths"
+		"music": "depths",
+		"combat_music": "battle_spookmix"
 	},
 	"pbta_hunters": {
 		"name": "The Thing in the Crypt (PbtA hunters)",
@@ -246,7 +248,8 @@
 		"rooms": [
 			"shoes_demo"
 		],
-		"music": "wander"
+		"music": "wander",
+		"combat_music": "battle_dnb_activez_les_plaisir"
 	},
 	"mouse_heist": {
 		"name": "The Cheese Caper (mouse heist)",
@@ -282,7 +285,8 @@
 				"note": "7 or more at the getaway hole and you're caught; 4 to 6 makes a messy escape."
 			}
 		},
-		"music": "fathom"
+		"music": "fathom",
+		"combat_music": "battle_dnb_activez_les_plaisir"
 	},
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",
@@ -314,7 +318,8 @@
 			"ironsworn_ford",
 			"ironsworn_barrow"
 		],
-		"music": "remembrance"
+		"music": "remembrance",
+		"combat_music": "battle_hallow_quest"
 	},
 	"fitd_vampires": {
 		"name": "The Relic Under the Chapel (Forged in the Dark)",
@@ -349,7 +354,8 @@
 			"fitd_chapel",
 			"fitd_vault"
 		],
-		"music": "remembrance"
+		"music": "remembrance",
+		"combat_music": "battle_spookmix"
 	},
 	"majestic": {
 		"name": "Majestic: Night Shift",
@@ -380,7 +386,8 @@
 			"msr_rooftop"
 		],
 		"pack": "majestic",
-		"music": "fathom"
+		"music": "fathom",
+		"combat_music": "battle_dnb_short_circuit"
 	},
 	"lancer": {
 		"name": "Relay Station (Lancer)",
@@ -414,7 +421,8 @@
 			"ln_relay",
 			"ln_core"
 		],
-		"music": "hold_your_ground"
+		"music": "hold_your_ground",
+		"combat_music": "battle_robotic_battlefield"
 	},
 	"24xx_derelict": {
 		"name": "Dead Air (24XX derelict)",
@@ -450,7 +458,8 @@
 			"24xx_derelict_bridge"
 		],
 		"system": "24xx",
-		"music": "arrival"
+		"music": "arrival",
+		"combat_music": "battle_space_battle"
 	},
 	"noir_case": {
 		"name": "The Building (noir slice)",
@@ -481,7 +490,8 @@
 			"noir_apt_2a",
 			"noir_roof"
 		],
-		"music": "fathom"
+		"music": "fathom",
+		"combat_music": "battle_dnb_midnight_trial"
 	},
 	"fu_tot": {
 		"name": "Race to the Temple of Tot (FU)",
@@ -520,7 +530,8 @@
 		"music": "wander",
 		"room_music": {
 			"fu_tot_gorge": "rivener"
-		}
+		},
+		"combat_music": "battle_dnb_sunset_relay"
 	},
 	"cairn_feast": {
 		"name": "A Feast for Flies (Cairn)",
@@ -557,6 +568,7 @@
 		"room_music": {
 			"ff_crypt": "reckoning"
 		},
-		"credits_music": "remembrance"
+		"credits_music": "remembrance",
+		"combat_music": "battle_hallow_quest"
 	}
 }
