@@ -1,0 +1,121 @@
+{
+	"_doc": "Do Anything demo: the brute guarding the yard. Every approach is a check that can teach a skill; only picking a fight (or botching the shove) starts combat.",
+	"ruleset": "shoes",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "A big lump of a man leans on the fence, cracking his knuckles. \"Yard's closed.\"",
+			"if": "!brute_passed and !brute_hostile",
+			"else": "passed",
+			"choices": [
+				{
+					"text": "Talk him into a break",
+					"check": {
+						"skill": "persuasion",
+						"dc": 10,
+						"learn": "Break-Time Diplomacy"
+					},
+					"success": "talked",
+					"failure": "nope"
+				},
+				{
+					"text": "Point and shout 'Is that a wasp?'",
+					"check": {
+						"skill": "deception",
+						"dc": 10,
+						"learn": "Wasp Alarm"
+					},
+					"success": "wasp",
+					"failure": "nope"
+				},
+				{
+					"text": "Arm-wrestle for passage",
+					"check": {
+						"skill": "athletics",
+						"dc": 10,
+						"learn": "Arm-Wrestling"
+					},
+					"success": "won",
+					"failure": "lost"
+				},
+				{
+					"text": "Shove past him",
+					"check": {
+						"skill": "athletics",
+						"dc": 12,
+						"learn": "Shoulder Barge"
+					},
+					"success": "won",
+					"failure": "angry"
+				},
+				{
+					"text": "Pick a fight",
+					"next": "angry"
+				},
+				{
+					"text": "Leave him be",
+					"next": ""
+				}
+			]
+		},
+		"talked": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "\"...Yeah. Yeah, I could use a sandwich.\" He wanders off toward the gate.",
+			"set": {
+				"brute_passed": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "brute"
+			}
+		},
+		"wasp": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "He flails at nothing and runs for the water trough.",
+			"set": {
+				"brute_passed": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "brute"
+			}
+		},
+		"won": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "\"Huh. Fair's fair.\" He steps aside.",
+			"set": {
+				"brute_passed": true
+			}
+		},
+		"lost": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "Your arm nearly comes off. He laughs, but he's not mad. \"Try again when you've eaten.\""
+		},
+		"nope": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "\"Nice try.\" He doesn't budge. Maybe another approach."
+		},
+		"angry": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "\"Right. That's it.\"",
+			"event": {
+				"type": "start_combat",
+				"group": "brute",
+				"flag": "brute_hostile"
+			}
+		},
+		"passed": {
+			"speaker": "Brute",
+			"portrait": "#7a5a4a",
+			"text": "\"Go on, then.\""
+		}
+	}
+}

@@ -73,6 +73,8 @@ func run(m) -> void:
 	for t in 3:
 		await use_talk("Talk", [])
 	say("dialogue: skills %s xp %d" % [rs.skill_list(u).map(func(s): return "%s %d" % [s["name"], s["level"]]), rs.xp_of(u)])
+	ok("the brute doesn't start a fight", main.mode != main.Mode.COMBAT)
+	await talk_unit("shoes_brute", ["Pick a fight"])
 	await fight("brute")
 	for t in 8:
 		var door: Interactable = null
