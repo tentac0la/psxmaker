@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A locker with a stubborn lock.",
 			"if": "!locker_open",
 			"else": "done",
@@ -30,7 +29,6 @@
 		},
 		"full": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Full success: click. A padded vest.",
 			"set": {
 				"locker_open": true
@@ -41,7 +39,6 @@
 		},
 		"mixed": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Partial: it opens, loudly. A padded vest.",
 			"set": {
 				"locker_open": true
@@ -57,12 +54,10 @@
 		},
 		"miss": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Failure: a spark bites. Still locked."
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Empty."
 		}
 	}

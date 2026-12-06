@@ -110,7 +110,7 @@
 		"duel_on": {
 			"speaker": "Bandit Lieutenant",
 			"portrait": "bandit_lieutenant",
-			"text": "[PLACEHOLDER] Accepts the challenge. (Clash armed: get the Fighter next to him.)",
+			"text": "[PLACEHOLDER] Accepts the challenge and draws.",
 			"set": {
 				"lt_duel_accepted": true
 			},
@@ -136,5 +136,5 @@
 			}
 		}
 	},
-	"_doc": "Placeholder dialogue. Shows: flag-gated intro, a paid option, a persuasion check, a fighter intimidation check that arms a clash (see data/clashes.json), and a refusal."
+	"_doc": "Placeholder dialogue. Shows: flag-gated intro, a paid option, a persuasion check, a fighter intimidation check that starts the fight, and a refusal."
 }

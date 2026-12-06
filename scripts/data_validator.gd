@@ -288,6 +288,17 @@ static func validate() -> Array:
 	if not FileAccess.file_exists("res://rooms/%s.tscn" % start.get("room", "room_a")):
 		p.append("start.json: room '%s' has no rooms/%s.tscn" % [start.get("room", ""), start.get("room", "")])
 	var pids := Portraits.known_ids()
+	# Any unit of any ruleset or system is a valid portrait (its sprite face; no picture = text only).
+	var unit_files: Array = ["res://data/units.json"]
+	for dir in ["res://data/rulesets/", "res://data/systems/"]:
+		for sub in DirAccess.get_directories_at(dir):
+			unit_files.append(dir + sub + "/units.json")
+			if DirAccess.dir_exists_absolute(dir + sub + "/packs"):
+				for pk in DirAccess.get_directories_at(dir + sub + "/packs"):
+					unit_files.append(dir + sub + "/packs/" + pk + "/units.json")
+	for uf in unit_files:
+		if FileAccess.file_exists(uf):
+			pids += GameState.load_json(uf).keys()
 	var room_ids: Array = Array(GameData.file_ids("res://rooms", "tscn"))
 	for f in GameData.file_ids("res://data/dialogue/", "json"):
 		var dd: Dictionary = GameState.load_json("res://data/dialogue/%s.json" % f)

@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Pickle barrel",
-			"portrait": "#5a8a4a",
 			"text": "[PLACEHOLDER] A barrel of pickles, brine at the brim.",
 			"choices": [
 				{
@@ -36,12 +35,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Pickle barrel",
-			"portrait": "#5a8a4a",
 			"text": "[PLACEHOLDER] (beat: emerge pickled and proud)"
 		},
 		"o0_no": {
 			"speaker": "Pickle barrel",
-			"portrait": "#5a8a4a",
 			"text": "[PLACEHOLDER] (beat: emerge pickled and sorry)",
 			"add": {
 				"heist_alarm": 1
@@ -49,7 +46,6 @@
 		},
 		"o1_ok": {
 			"speaker": "Pickle barrel",
-			"portrait": "#5a8a4a",
 			"text": "[PLACEHOLDER] (beat: one perfect pickle)",
 			"set": {
 				"heist_pickle": true
@@ -57,7 +53,6 @@
 		},
 		"o1_no": {
 			"speaker": "Pickle barrel",
-			"portrait": "#5a8a4a",
 			"text": "[PLACEHOLDER] (beat: one slippery fish)",
 			"add": {
 				"heist_alarm": 1

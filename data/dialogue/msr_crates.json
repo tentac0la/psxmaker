@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"choices": [
 				{
@@ -37,7 +36,6 @@
 		},
 		"found": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"set": {
 				"msr_crates_found": true
@@ -49,7 +47,6 @@
 		},
 		"nothing": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]"
 		}
 	}

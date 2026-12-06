@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A hunters' checkpoint blocks the lane.",
 			"choices": [
 				{
@@ -50,7 +49,6 @@
 		},
 		"slipped": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You are through unseen.",
 			"set": {
 				"fitd_gate_open": true
@@ -64,7 +62,6 @@
 		},
 		"slipped_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Through, but they will remember a shape in the dark.",
 			"set": {
 				"fitd_gate_open": true
@@ -78,7 +75,6 @@
 		},
 		"seen": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A shout goes up. The watch comes.",
 			"event": {
 				"type": "ruleset",
@@ -90,7 +86,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Behind you the watch changes over, none the wiser.",
 			"event": {
 				"type": "leave",
@@ -99,7 +94,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Steel comes out.",
 			"event": {
 				"type": "start_combat",

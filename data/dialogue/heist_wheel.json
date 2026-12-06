@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] The prize wheel of cheese sits on a pillow, glowing with destiny.",
 			"choices": [
 				{
@@ -40,7 +39,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] (beat: the wheel rolls obediently)",
 			"set": {
 				"heist_cheese": true
@@ -51,7 +49,6 @@
 		},
 		"o0_no": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] (beat: the wheel rolls over a mouse)",
 			"add": {
 				"heist_alarm": 1
@@ -59,7 +56,6 @@
 		},
 		"o1_ok": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] (beat: the decoy fools everyone)",
 			"set": {
 				"heist_cheese": true,
@@ -68,7 +64,6 @@
 		},
 		"o1_no": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] (beat: the decoy is a turnip)",
 			"add": {
 				"heist_alarm": 1
@@ -76,7 +71,6 @@
 		},
 		"o2_ok": {
 			"speaker": "Grand cheese",
-			"portrait": "#e0c040",
 			"text": "[PLACEHOLDER] (beat: a smaller haul, a louder exit)",
 			"set": {
 				"heist_cheese": true,

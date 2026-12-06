@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "[PLACEHOLDER]",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Someone needs convincing.",
 			"choices": [
 				{
@@ -22,7 +21,6 @@
 		},
 		"second": {
 			"speaker": "[PLACEHOLDER]",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Now they need a bargain.",
 			"choices": [
 				{
@@ -39,7 +37,6 @@
 		},
 		"third": {
 			"speaker": "[PLACEHOLDER]",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A knot to untie.",
 			"choices": [
 				{
@@ -55,7 +52,6 @@
 		},
 		"done": {
 			"speaker": "[PLACEHOLDER]",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] That will do."
 		}
 	}

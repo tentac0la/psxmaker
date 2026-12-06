@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A locked supply crate.",
 			"if": "!ln_crate_taken",
 			"else": "empty",
@@ -22,7 +21,6 @@
 		},
 		"take": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Two repair packs.",
 			"give": {
 				"ln_repair_pack": 2
@@ -33,7 +31,6 @@
 		},
 		"empty": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Empty."
 		}
 	}

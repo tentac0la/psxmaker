@@ -4,7 +4,6 @@
 	"nodes": {
 		"read": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A notice nailed to the gate.",
 			"set": {
 				"quest_chapel": 1

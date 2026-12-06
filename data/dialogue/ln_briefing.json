@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "Dispatch",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Dispatch: a relay station beyond the yard has gone dark. Clear it and bring the signal back.",
 			"choices": [
 				{
@@ -31,7 +30,6 @@
 		},
 		"read_ok": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Scans show drones in the yard and a sniper nest at the relay.",
 			"set": {
 				"ln_briefed": true,
@@ -41,7 +39,6 @@
 		},
 		"read_bad": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The feed is noise. Go in blind.",
 			"set": {
 				"ln_briefed": true,

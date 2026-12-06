@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] Hats, a trench coat and a suspicious moustache.",
 			"choices": [
 				{
@@ -46,7 +45,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: three mice pass for one tall stranger)",
 			"set": {
 				"heist_costume": true
@@ -54,27 +52,22 @@
 		},
 		"o0_no": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the coat has too many tails)"
 		},
 		"o1_ok": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the hat commands respect)"
 		},
 		"o1_no": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the hat commands a nap)"
 		},
 		"o2_ok": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: a moustache fit for a mayor)"
 		},
 		"o2_no": {
 			"speaker": "Costume rack",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: stitched to own nose)"
 		}
 	}

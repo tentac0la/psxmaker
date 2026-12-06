@@ -4,7 +4,6 @@
 	"nodes": {
 		"open": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Camp opening line.",
 			"next": "check"
 		},
@@ -50,7 +49,6 @@
 		},
 		"choose": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Who do you sit with?",
 			"choices": [
 				{
@@ -189,7 +187,8 @@
 			"set": {
 				"talked_fighter_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "fighter"
 		},
 		"ranger": {
 			"speaker": "Ranger",
@@ -197,7 +196,8 @@
 			"set": {
 				"talked_ranger_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "ranger"
 		},
 		"wizard": {
 			"speaker": "Wizard",
@@ -205,7 +205,8 @@
 			"set": {
 				"talked_wizard_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "wizard"
 		},
 		"cleric": {
 			"speaker": "Cleric",
@@ -213,7 +214,8 @@
 			"set": {
 				"talked_cleric_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "cleric"
 		},
 		"barbarian": {
 			"speaker": "Barbarian",
@@ -221,7 +223,8 @@
 			"set": {
 				"talked_barbarian_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "barbarian"
 		},
 		"bard": {
 			"speaker": "Bard",
@@ -229,7 +232,8 @@
 			"set": {
 				"talked_bard_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "bard"
 		},
 		"druid": {
 			"speaker": "Druid",
@@ -237,7 +241,8 @@
 			"set": {
 				"talked_druid_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "druid"
 		},
 		"monk": {
 			"speaker": "Monk",
@@ -245,7 +250,8 @@
 			"set": {
 				"talked_monk_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "monk"
 		},
 		"paladin": {
 			"speaker": "Paladin",
@@ -253,7 +259,8 @@
 			"set": {
 				"talked_paladin_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "paladin"
 		},
 		"rogue": {
 			"speaker": "Rogue",
@@ -261,7 +268,8 @@
 			"set": {
 				"talked_rogue_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "rogue"
 		},
 		"sorcerer": {
 			"speaker": "Sorcerer",
@@ -269,7 +277,8 @@
 			"set": {
 				"talked_sorcerer_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "sorcerer"
 		},
 		"warlock": {
 			"speaker": "Warlock",
@@ -277,11 +286,11 @@
 			"set": {
 				"talked_warlock_at_camp": true
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "warlock"
 		},
 		"party": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You look over who's at the fire.",
 			"event": {
 				"type": "party_select"
@@ -289,7 +298,6 @@
 		},
 		"sleep": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The party sleeps. (Long rest: full HP, timed statuses cleared.)"
 		},
 		"fighter_trust": {
@@ -301,7 +309,8 @@
 			"approve": {
 				"fighter": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "fighter"
 		},
 		"ranger_trust": {
 			"speaker": "Ranger",
@@ -312,7 +321,8 @@
 			"approve": {
 				"ranger": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "ranger"
 		},
 		"wizard_trust": {
 			"speaker": "Wizard",
@@ -323,7 +333,8 @@
 			"approve": {
 				"wizard": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "wizard"
 		},
 		"cleric_trust": {
 			"speaker": "Cleric",
@@ -334,7 +345,8 @@
 			"approve": {
 				"cleric": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "cleric"
 		},
 		"barbarian_trust": {
 			"speaker": "Barbarian",
@@ -345,7 +357,8 @@
 			"approve": {
 				"barbarian": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "barbarian"
 		},
 		"bard_trust": {
 			"speaker": "Bard",
@@ -356,7 +369,8 @@
 			"approve": {
 				"bard": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "bard"
 		},
 		"druid_trust": {
 			"speaker": "Druid",
@@ -367,7 +381,8 @@
 			"approve": {
 				"druid": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "druid"
 		},
 		"monk_trust": {
 			"speaker": "Monk",
@@ -378,7 +393,8 @@
 			"approve": {
 				"monk": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "monk"
 		},
 		"paladin_trust": {
 			"speaker": "Paladin",
@@ -389,7 +405,8 @@
 			"approve": {
 				"paladin": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "paladin"
 		},
 		"rogue_trust": {
 			"speaker": "Rogue",
@@ -400,7 +417,8 @@
 			"approve": {
 				"rogue": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "rogue"
 		},
 		"sorcerer_trust": {
 			"speaker": "Sorcerer",
@@ -411,7 +429,8 @@
 			"approve": {
 				"sorcerer": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "sorcerer"
 		},
 		"warlock_trust": {
 			"speaker": "Warlock",
@@ -422,7 +441,8 @@
 			"approve": {
 				"warlock": 1
 			},
-			"next": "sleep"
+			"next": "sleep",
+			"portrait": "warlock"
 		}
 	}
 }

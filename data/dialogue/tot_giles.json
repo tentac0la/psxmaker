@@ -5,7 +5,7 @@
 	"nodes": {
 		"face": {
 			"speaker": "Giles Fishburne",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_giles",
 			"text": "\"Smith! Always a step behind.\" Giles Fishburne lifts his polished sabre. His goons spread out.",
 			"if": "!tot_giles_dealt",
 			"else": "gone",
@@ -38,7 +38,7 @@
 		},
 		"deal": {
 			"speaker": "Giles Fishburne",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_giles",
 			"text": "\"...Half the reward and I was never here.\" He snaps his fingers and his goons back off. Giles never could resist a better offer.",
 			"set": {
 				"tot_giles_dealt": true
@@ -50,7 +50,7 @@
 		},
 		"duel": {
 			"speaker": "Giles Fishburne",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_giles",
 			"text": "Steel on steel. The sabre spins out of his hand and over the edge. Giles bows, sour, and slips away with his men.",
 			"set": {
 				"tot_giles_dealt": true
@@ -62,7 +62,7 @@
 		},
 		"fight": {
 			"speaker": "Giles Fishburne",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_giles",
 			"text": "\"Very well. Take them!\"",
 			"set": {
 				"tot_giles_dealt": true
@@ -75,7 +75,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Giles is gone. The idol is still here."
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] A narrow vent that opens beside the vault.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] (beat: popped out inside the vault)",
 			"event": {
 				"type": "open_door",
@@ -45,7 +43,6 @@
 		},
 		"o0_no": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] (beat: stuck halfway)",
 			"add": {
 				"heist_alarm": 1
@@ -59,12 +56,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] (beat: the vault is empty of guards)"
 		},
 		"o1_no": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] (beat: the echo answers rudely)",
 			"add": {
 				"heist_alarm": 1
@@ -72,7 +67,6 @@
 		},
 		"wiggle": {
 			"speaker": "Air vent",
-			"portrait": "#6a6a70",
 			"text": "[PLACEHOLDER] (beat: popped free, noisily, and unlatched the vault from inside)",
 			"add": {
 				"heist_alarm": 1

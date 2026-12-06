@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] A gardener's cart, parked beside the cellar grate.",
 			"choices": [
 				{
@@ -40,7 +39,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: the gardener props the grate open)",
 			"event": {
 				"type": "open_door",
@@ -49,12 +47,10 @@
 		},
 		"o0_no": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: the gardener asks you to wait)"
 		},
 		"o1_ok": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: eventually the grate is opened, with some noise)",
 			"event": {
 				"type": "open_door",
@@ -63,12 +59,10 @@
 		},
 		"o2_ok": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: a good seat)"
 		},
 		"o2_no": {
 			"speaker": "Garden cart",
-			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: the cart goes without you)",
 			"add": {
 				"heist_alarm": 1

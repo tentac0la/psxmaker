@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] A frayed rope dangling from the burrow ceiling.",
 			"choices": [
 				{
@@ -46,7 +45,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: a graceful arc)",
 			"set": {
 				"heist_swing": true
@@ -54,27 +52,22 @@
 		},
 		"o0_no": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: a graceful splat)"
 		},
 		"o1_ok": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: up and up)"
 		},
 		"o1_no": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the rope climbs you)"
 		},
 		"o2_ok": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: an unbreakable bowline)"
 		},
 		"o2_no": {
 			"speaker": "Training rope",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: a knot named after a mistake)"
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The relic rests on a stone.",
 			"if": "raiders_left or killed_ironsworn_raider_chief > 0",
 			"else": "blocked",
@@ -22,12 +21,10 @@
 		},
 		"blocked": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The raiders stand between you and the relic."
 		},
 		"claim": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You take the relic.",
 			"give": {
 				"ironsworn_relic": 1
@@ -45,7 +42,6 @@
 		},
 		"end": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You return.",
 			"event": {
 				"type": "end_adventure",

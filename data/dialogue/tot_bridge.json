@@ -5,7 +5,6 @@
 	"nodes": {
 		"a": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "A single iron girder bridge, half a mile above the river. Far off, a train whistle. Overhead, the dirigible Der Vogel.",
 			"if": "!tot_bridge_crossed",
 			"else": "done",
@@ -39,7 +38,6 @@
 		},
 		"made": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "You hit the far side as the train thunders past behind you.",
 			"set": {
 				"tot_bridge_crossed": true
@@ -47,7 +45,6 @@
 		},
 		"clipped": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The train catches the last of you with a hot blast of steam and a flying sleeper. You make it, bruised.",
 			"set": {
 				"tot_bridge_crossed": true
@@ -60,7 +57,6 @@
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The bridge is behind you."
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"if": "killed_msr_overlord > 0",
 			"else": "blocked",
@@ -18,12 +17,10 @@
 		},
 		"blocked": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]"
 		},
 		"end": {
 			"speaker": "",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"set": {
 				"quest_msr": 99,

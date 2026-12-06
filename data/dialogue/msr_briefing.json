@@ -5,7 +5,6 @@
 	"nodes": {
 		"hi": {
 			"speaker": "Contact",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"set": {
 				"quest_msr": 1
@@ -28,7 +27,6 @@
 		},
 		"intel": {
 			"speaker": "Contact",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER]",
 			"set": {
 				"msr_intel": true
@@ -39,7 +37,6 @@
 		},
 		"no_intel": {
 			"speaker": "Contact",
-			"portrait": "#222244",
 			"text": "[PLACEHOLDER] (Compel: your Trouble complicates things; you accept and gain a fate point.)",
 			"event": {
 				"type": "ruleset",

@@ -5,7 +5,7 @@
 	"nodes": {
 		"a": {
 			"speaker": "Martin Dorr",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_ealdorman",
 			"text": "Flies crawl over every sill in Tiefenwalde. The ealdorman swats at them without noticing anymore. \"They come from the old barrow on the hill. My son Robin went up there three days ago. He has not come back.\"",
 			"choices": [
 				{
@@ -31,7 +31,7 @@
 		},
 		"go": {
 			"speaker": "Martin Dorr",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_ealdorman",
 			"text": "\"Bring him home, whatever state he's in. And if you can end this plague, the village will pay what it can.\"",
 			"set": {
 				"ff_quest": true
@@ -39,7 +39,7 @@
 		},
 		"told": {
 			"speaker": "Martin Dorr",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_ealdorman",
 			"text": "He is quiet a long time. \"Antonia Markgraf was seen on the hill the same day. Ask her what she knows.\"",
 			"set": {
 				"ff_told_dorr": true
@@ -47,7 +47,7 @@
 		},
 		"thanks": {
 			"speaker": "Martin Dorr",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_ealdorman",
 			"text": "\"The flies are thinning already. Thank you.\""
 		}
 	}

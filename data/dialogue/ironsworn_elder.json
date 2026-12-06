@@ -5,7 +5,7 @@
 	"nodes": {
 		"greet": {
 			"speaker": "Elder",
-			"portrait": "#222222",
+			"portrait": "ironsworn_elder",
 			"text": "[PLACEHOLDER] The elder asks for help.",
 			"if": "!vow_sworn",
 			"else": "again",
@@ -24,7 +24,6 @@
 		},
 		"sworn_strong": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Your resolve is clear.",
 			"set": {
 				"vow_sworn": true,
@@ -41,7 +40,6 @@
 		},
 		"momentum2": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Strong hit: +2 momentum.",
 			"event": {
 				"type": "ruleset",
@@ -53,7 +51,6 @@
 		},
 		"sworn": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You swear, with a question left open.",
 			"set": {
 				"vow_sworn": true,
@@ -70,7 +67,6 @@
 		},
 		"sworn_miss": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A complication: the oracle names it.",
 			"set": {
 				"vow_sworn": true,
@@ -87,7 +83,6 @@
 		},
 		"oracle": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (Ask the Oracle)",
 			"event": {
 				"type": "ruleset",
@@ -101,7 +96,7 @@
 		},
 		"again": {
 			"speaker": "Elder",
-			"portrait": "#222222",
+			"portrait": "ironsworn_elder",
 			"text": "[PLACEHOLDER] The elder points the way."
 		}
 	}

@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] An owl perches on the roof and blinks, slowly, twice.",
 			"choices": [
 				{
@@ -70,7 +70,7 @@
 		},
 		"o0_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl nods respectfully)",
 			"set": {
 				"heist_owl_calm": true
@@ -78,7 +78,7 @@
 		},
 		"o0_no": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl is offended)",
 			"add": {
 				"heist_alarm": 1
@@ -86,7 +86,7 @@
 		},
 		"o1_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: a cheese with legs, unnoticed... probably)",
 			"set": {
 				"heist_owl_skipped": true
@@ -94,7 +94,7 @@
 		},
 		"o1_no": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: a cheese with eyes, noticed)",
 			"add": {
 				"heist_alarm": 1
@@ -102,7 +102,7 @@
 		},
 		"o2_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl drops from the roof)",
 			"event": {
 				"type": "start_combat",
@@ -115,7 +115,7 @@
 		},
 		"bribe_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl admires the button)",
 			"set": {
 				"heist_owl_calm": true
@@ -123,7 +123,7 @@
 		},
 		"bribe_no": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl takes the button and the hat)",
 			"add": {
 				"heist_alarm": 1
@@ -131,7 +131,7 @@
 		},
 		"dist_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl is still thinking)",
 			"set": {
 				"heist_owl_calm": true
@@ -139,7 +139,7 @@
 		},
 		"dist_no": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: the owl knows the answer, and says it loudly)",
 			"add": {
 				"heist_alarm": 1
@@ -147,7 +147,7 @@
 		},
 		"calm_ok": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: a contented hoo)",
 			"set": {
 				"heist_owl_calm": true
@@ -155,7 +155,7 @@
 		},
 		"calm_no": {
 			"speaker": "Owl",
-			"portrait": "#907050",
+			"portrait": "shoes_owl",
 			"text": "[PLACEHOLDER] (beat: ruffled, in every sense)",
 			"add": {
 				"heist_alarm": 1

@@ -5,7 +5,6 @@
 	"nodes": {
 		"face": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Goons in grey coats shoulder through the crowd, waving the photograph of your map. One of them spots you and points.",
 			"if": "!tot_market_escaped",
 			"else": "gone",
@@ -39,7 +38,6 @@
 		},
 		"lost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "You slip between carpet sellers and spice carts. By the time they look up, you're three streets away.",
 			"set": {
 				"tot_market_escaped": true
@@ -51,7 +49,6 @@
 		},
 		"lost_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "You lose them, but not before a bullet clips you on the way out.",
 			"set": {
 				"tot_market_escaped": true
@@ -63,7 +60,6 @@
 		},
 		"toppled": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Melons everywhere. Goons everywhere, on the ground. You run.",
 			"set": {
 				"tot_market_escaped": true
@@ -75,7 +71,6 @@
 		},
 		"seen": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "\"There they are!\" No getting out of this one quietly.",
 			"event": {
 				"type": "start_combat",
@@ -85,7 +80,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "You square up.",
 			"event": {
 				"type": "start_combat",
@@ -95,7 +89,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The market noise closes over where the goons were."
 		}
 	}

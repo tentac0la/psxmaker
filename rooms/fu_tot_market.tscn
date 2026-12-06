@@ -11,8 +11,8 @@
 [ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="9_it1ui"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_xckw8"]
-vertices = PackedVector3Array(-7.3999996, 0.5, 4.1000004, -5.8999996, 0.5, 4.1000004, -5.6499996, 0.5, 3.6000004, -7.3999996, 0.5, -6.3999996, -4.3999996, 0.5, 3.6000004, -4.1499996, 0.5, 4.8500004, -1.8999996, 0.5, 3.8500004, -1.6499996, 0.5, 5.3500004, -3.8999996, 0.5, 6.3500004, 0.10000038, 0.5, 5.1000004, 7.3500004, 0.5, 6.3500004, -0.14999962, 0.5, 3.6000004, 7.3500004, 0.5, -6.3999996, -4.3999996, 0.5, 5.3500004, -5.6499996, 0.5, 5.3500004, -7.3999996, 0.5, 6.3500004)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(8, 5, 7), PackedInt32Array(7, 5, 6), PackedInt32Array(4, 2, 3), PackedInt32Array(7, 9, 8), PackedInt32Array(8, 9, 10), PackedInt32Array(6, 4, 11), PackedInt32Array(11, 4, 3), PackedInt32Array(10, 11, 12), PackedInt32Array(12, 11, 3), PackedInt32Array(10, 9, 11), PackedInt32Array(5, 8, 13), PackedInt32Array(13, 8, 14), PackedInt32Array(14, 8, 15), PackedInt32Array(1, 14, 0), PackedInt32Array(0, 14, 15)]
+vertices = PackedVector3Array(-7.3999996, 0.5, -6.3999996, -7.3999996, 0.5, 6.3500004, 7.3500004, 0.5, 6.3500004, 7.3500004, 0.5, -6.3999996)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 geometry_parsed_geometry_type = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k3l0w"]
@@ -33,17 +33,17 @@ shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[node name="fu_tot_market" type="Node3D" unique_id=841369646]
+[node name="fu_tot_market" type="Node3D" unique_id=78944540]
 script = ExtResource("1_sooqb")
 music = "explore"
 ambient_color = Color(0.8156863, 0.6901961, 0.5019608, 1)
 sun_color = Color(1, 0.9411765, 0.78431374, 1)
 background = Color(0.78431374, 0.6901961, 0.5647059, 1)
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=169551640]
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1055238528]
 navigation_mesh = SubResource("NavigationMesh_xckw8")
 
-[node name="Street" type="CSGBox3D" parent="Geometry" unique_id=1761928182]
+[node name="Street" type="CSGBox3D" parent="Geometry" unique_id=248075304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(16, 0.5, 14)
@@ -53,7 +53,7 @@ color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("3_0psph")
 
-[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=947990229]
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=1126808633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 14)
@@ -63,7 +63,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_l3aaw")
 
-[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=775979724]
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=1114593993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 14)
@@ -73,7 +73,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_l3aaw")
 
-[node name="WallN1" type="CSGBox3D" parent="Geometry" unique_id=1379127979]
+[node name="WallN1" type="CSGBox3D" parent="Geometry" unique_id=1397050039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.5, -7.2)
 use_collision = true
 size = Vector3(6.5, 3, 0.4)
@@ -83,7 +83,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_l3aaw")
 
-[node name="WallN2" type="CSGBox3D" parent="Geometry" unique_id=1977822990]
+[node name="WallN2" type="CSGBox3D" parent="Geometry" unique_id=568931169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.5, -7.2)
 use_collision = true
 size = Vector3(6.5, 3, 0.4)
@@ -93,7 +93,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_l3aaw")
 
-[node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=1530920244]
+[node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=1606853108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 7.2)
 use_collision = true
 size = Vector3(16, 3, 0.4)
@@ -103,51 +103,51 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_l3aaw")
 
-[node name="Stall0" type="Node3D" parent="Geometry" unique_id=238765413]
+[node name="Stall0" type="Node3D" parent="Geometry" unique_id=1869651282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2.5)
 script = ExtResource("6_eikfc")
 prop = "dungeon_table"
 
-[node name="Barrel0" type="Node3D" parent="Geometry" unique_id=1371851683]
+[node name="Barrel0" type="Node3D" parent="Geometry" unique_id=2122034835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 4.5)
 script = ExtResource("6_eikfc")
-prop = "lpc_objects_barrel_00"
+prop = "dungeon_barrel"
 
-[node name="Stall1" type="Node3D" parent="Geometry" unique_id=960088378]
+[node name="Stall1" type="Node3D" parent="Geometry" unique_id=46819925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.5)
 script = ExtResource("6_eikfc")
 prop = "dungeon_table"
 
-[node name="Barrel1" type="Node3D" parent="Geometry" unique_id=523083905]
+[node name="Barrel1" type="Node3D" parent="Geometry" unique_id=1189623452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 4.5)
 script = ExtResource("6_eikfc")
-prop = "lpc_objects_barrel_01"
+prop = "survival_barrel"
 
-[node name="Stall2" type="Node3D" parent="Geometry" unique_id=764853383]
+[node name="Stall2" type="Node3D" parent="Geometry" unique_id=250020598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2.5)
 script = ExtResource("6_eikfc")
 prop = "dungeon_table"
 
-[node name="Barrel2" type="Node3D" parent="Geometry" unique_id=1798285723]
+[node name="Barrel2" type="Node3D" parent="Geometry" unique_id=1010609376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4.5)
 script = ExtResource("6_eikfc")
-prop = "lpc_objects_barrel_02"
+prop = "dungeon_barrel"
 
-[node name="Stall3" type="Node3D" parent="Geometry" unique_id=2096273863]
+[node name="Stall3" type="Node3D" parent="Geometry" unique_id=2000317730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -1.5)
 script = ExtResource("6_eikfc")
 prop = "dungeon_table"
 
-[node name="Barrel3" type="Node3D" parent="Geometry" unique_id=1159835323]
+[node name="Barrel3" type="Node3D" parent="Geometry" unique_id=951953813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 4.5)
 script = ExtResource("6_eikfc")
-prop = "lpc_objects_barrel_03"
+prop = "survival_barrel"
 
-[node name="Start" type="Marker3D" parent="." unique_id=1571261734]
+[node name="Start" type="Marker3D" parent="." unique_id=1368299092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 script = ExtResource("7_rukis")
 
-[node name="ToCafe" type="Marker3D" parent="." unique_id=274318953]
+[node name="ToCafe" type="Marker3D" parent="." unique_id=753360296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.6)
 script = ExtResource("8_4wsdt")
 to_room = "fu_tot_cafe"
@@ -155,21 +155,21 @@ to_spawn = "from_market"
 label = "Cafe"
 radius = 1.2
 
-[node name="Goon1" type="Marker3D" parent="." unique_id=1796372796]
+[node name="Goon1" type="Marker3D" parent="." unique_id=594255529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
 script = ExtResource("9_it1ui")
 unit_id = "fu_classic_goon"
 group = "goons"
 dialogue = "tot_goons"
 
-[node name="Goon2" type="Marker3D" parent="." unique_id=1038139905]
+[node name="Goon2" type="Marker3D" parent="." unique_id=180904406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 script = ExtResource("9_it1ui")
 unit_id = "fu_classic_goon"
 group = "goons"
 dialogue = "tot_goons"
 
-[node name="Goon3" type="Marker3D" parent="." unique_id=626103329]
+[node name="Goon3" type="Marker3D" parent="." unique_id=1499095208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 script = ExtResource("9_it1ui")
 unit_id = "fu_classic_goon"

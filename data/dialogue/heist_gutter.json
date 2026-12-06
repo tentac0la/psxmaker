@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Drainpipe",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] A drainpipe from the roof to the lane.",
 			"choices": [
 				{
@@ -36,12 +35,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Drainpipe",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: a smooth ride)"
 		},
 		"o0_no": {
 			"speaker": "Drainpipe",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: a loud ride)",
 			"add": {
 				"heist_alarm": 1
@@ -49,12 +46,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Drainpipe",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: a view of the whole village)"
 		},
 		"o1_no": {
 			"speaker": "Drainpipe",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: a view of the whole puddle)",
 			"add": {
 				"heist_alarm": 1

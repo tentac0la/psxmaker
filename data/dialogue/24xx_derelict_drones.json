@@ -5,7 +5,6 @@
 	"nodes": {
 		"face": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Scrap drones drift between the crates.",
 			"if": "!drones_passed",
 			"else": "gone",
@@ -32,12 +31,10 @@
 		},
 		"past": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Full success: you pass unseen."
 		},
 		"past_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Partial: you pass, but something rattles loose and the ship hears.",
 			"event": {
 				"type": "ruleset",
@@ -47,7 +44,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] They notice you!",
 			"set": {
 				"drones_passed": true
@@ -59,7 +55,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Quiet now."
 		}
 	}

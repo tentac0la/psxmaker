@@ -4,7 +4,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] An open grave.",
 			"event": {
 				"type": "ruleset",
@@ -17,7 +16,6 @@
 		},
 		"search": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Search the grave?",
 			"choices": [
 				{
@@ -37,7 +35,6 @@
 		},
 		"found": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Something iron in the dirt.",
 			"give": {
 				"brp_chapel_key": 1
@@ -48,7 +45,6 @@
 		},
 		"nothing": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Only earth."
 		}
 	}

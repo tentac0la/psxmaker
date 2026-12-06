@@ -5,7 +5,6 @@
 	"nodes": {
 		"a": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "A low hall of packed earth. A young man lies face-down by a toppled chest, three rusted spears through him.",
 			"if": "!ff_robin_found",
 			"else": "done",
@@ -28,7 +27,6 @@
 		},
 		"safe": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "You spot the loose flagstone and step around it. It is Robin Dorr. In the chest by him: a tinderbox.",
 			"give": {
 				"cairn_ff_tinderbox": 1
@@ -39,7 +37,6 @@
 		},
 		"spears": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Click. Spears lunge from the wall. It's Robin Dorr, and now you know how he died. In the chest: a tinderbox.",
 			"give": {
 				"cairn_ff_tinderbox": 1
@@ -55,7 +52,6 @@
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Robin lies where you found him. Someone should carry him home."
 		}
 	}

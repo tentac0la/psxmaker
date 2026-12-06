@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] A vendor shouts about pies, tarts and things shaped like pies.",
 			"choices": [
 				{
@@ -57,7 +57,7 @@
 		},
 		"o0_ok": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: a free pie for the crew)",
 			"set": {
 				"heist_pie": true
@@ -65,12 +65,12 @@
 		},
 		"o0_no": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: the pie is only for paying customers)"
 		},
 		"o1_ok": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: crumb acquired)",
 			"set": {
 				"heist_pie": true
@@ -78,7 +78,7 @@
 		},
 		"o1_no": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: caught with a whole tart)",
 			"add": {
 				"heist_alarm": 1
@@ -86,12 +86,12 @@
 		},
 		"o2_ok": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: served like a real customer)"
 		},
 		"o2_no": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: asked where the coat ends)",
 			"add": {
 				"heist_alarm": 1
@@ -99,12 +99,12 @@
 		},
 		"o3_ok": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: the prize is in the pantry cellar)"
 		},
 		"o3_no": {
 			"speaker": "Pie vendor",
-			"portrait": "#d0a060",
+			"portrait": "shoes_vendor",
 			"text": "[PLACEHOLDER] (beat: recipes, mostly)"
 		}
 	}

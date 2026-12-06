@@ -4,7 +4,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Bones, piled and moving.",
 			"event": {
 				"type": "ruleset",

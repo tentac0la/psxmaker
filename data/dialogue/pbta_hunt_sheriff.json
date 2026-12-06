@@ -5,7 +5,7 @@
 	"nodes": {
 		"intro": {
 			"speaker": "Sheriff",
-			"portrait": "#222222",
+			"portrait": "pbta_hunters_sheriff",
 			"text": "[PLACEHOLDER] The case.",
 			"choices": [
 				{
@@ -27,7 +27,7 @@
 		},
 		"told": {
 			"speaker": "Sheriff",
-			"portrait": "#222222",
+			"portrait": "pbta_hunters_sheriff",
 			"text": "[PLACEHOLDER] A clue.",
 			"set": {
 				"clue_sheriff": true
@@ -38,7 +38,7 @@
 		},
 		"told_cost": {
 			"speaker": "Sheriff",
-			"portrait": "#222222",
+			"portrait": "pbta_hunters_sheriff",
 			"text": "[PLACEHOLDER] A clue, if you promise something.",
 			"set": {
 				"clue_sheriff": true,
@@ -50,7 +50,7 @@
 		},
 		"shut": {
 			"speaker": "Sheriff",
-			"portrait": "#222222",
+			"portrait": "pbta_hunters_sheriff",
 			"text": "[PLACEHOLDER] Nothing more."
 		}
 	}

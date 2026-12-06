@@ -5,7 +5,7 @@
 	"nodes": {
 		"a": {
 			"speaker": "Old scholar",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_scholar",
 			"text": "An old man with ink-stained fingers. \"Glyphs of Tot? I have not seen those since I was young.\"",
 			"choices": [
 				{
@@ -31,7 +31,7 @@
 		},
 		"read": {
 			"speaker": "Old scholar",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_scholar",
 			"text": "\"East, to the gorge. Over the bridge. And beware the guardians: they do not sleep.\" He pockets a coin for his trouble.",
 			"set": {
 				"tot_translated": true
@@ -39,7 +39,7 @@
 		},
 		"lore": {
 			"speaker": "Old scholar",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_scholar",
 			"text": "\"Stone men guard the passage. They are slow, very slow. Speed is your friend there.\"",
 			"set": {
 				"tot_statue_lore": true
@@ -47,7 +47,7 @@
 		},
 		"shrug": {
 			"speaker": "Old scholar",
-			"portrait": "#7a5a3a",
+			"portrait": "fu_classic_scholar",
 			"text": "\"Old stories, old stories.\" He goes back to his coffee."
 		}
 	}

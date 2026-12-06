@@ -67,7 +67,7 @@ func _fu_tot_market() -> void:
 	_box(16, 14, true, false, CEMENT)
 	for i in 4:
 		_prop("Stall%d" % i, "dungeon_table", Vector3(-6 + i * 4, 0, 2.5 if i % 2 == 0 else -1.5))
-		_prop("Barrel%d" % i, "lpc_objects_barrel_0%d" % i, Vector3(-5 + i * 4, 0, 4.5))
+		_prop("Barrel%d" % i, "dungeon_barrel" if i % 2 == 0 else "survival_barrel", Vector3(-5 + i * 4, 0, 4.5))
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_pexit("ToCafe", "fu_tot_cafe", "from_market", Vector3(0, 0, -6.6))
 	for p in [["Goon1", Vector3(-3, 0, -4)], ["Goon2", Vector3(3, 0, -4)], ["Goon3", Vector3(0, 0, -5)]]:

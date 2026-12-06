@@ -11,11 +11,11 @@
 				"know_thief": true,
 				"quest_isle": 3
 			},
-			"next": "insight"
+			"next": "insight",
+			"portrait": "lizardfolk_wounded"
 		},
 		"insight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Look closer at the wound?",
 			"choices": [
 				{
@@ -35,7 +35,6 @@
 		},
 		"bark": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Splinters, not claws: something of the forest did this.",
 			"set": {
 				"thief_is_fey": true
@@ -43,12 +42,12 @@
 		},
 		"nothing": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Just a wound."
 		},
 		"shy": {
 			"speaker": "Wounded Lizardfolk",
-			"text": "[PLACEHOLDER] He turns away. The chief speaks for the clan."
+			"text": "[PLACEHOLDER] He turns away. The chief speaks for the clan.",
+			"portrait": "lizardfolk_wounded"
 		}
 	}
 }

@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Ribbon pole",
-			"portrait": "#c06080",
 			"text": "[PLACEHOLDER] The festival pole, hung with ribbons.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Ribbon pole",
-			"portrait": "#c06080",
 			"text": "[PLACEHOLDER] (beat: a view of the cellar window)",
 			"set": {
 				"heist_scouted": true
@@ -44,7 +42,6 @@
 		},
 		"o0_no": {
 			"speaker": "Ribbon pole",
-			"portrait": "#c06080",
 			"text": "[PLACEHOLDER] (beat: tangled in pink)",
 			"add": {
 				"heist_alarm": 1
@@ -52,12 +49,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Ribbon pole",
-			"portrait": "#c06080",
 			"text": "[PLACEHOLDER] (beat: a fine dance)"
 		},
 		"o1_no": {
 			"speaker": "Ribbon pole",
-			"portrait": "#c06080",
 			"text": "[PLACEHOLDER] (beat: a fine dizzy)"
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] A crude map of the village spring festival, held down by acorns.",
 			"choices": [
 				{
@@ -46,7 +45,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the map finally makes sense)",
 			"set": {
 				"heist_mapped": true
@@ -54,12 +52,10 @@
 		},
 		"o0_no": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the map is upside down)"
 		},
 		"o1_ok": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: arrows everywhere, all correct)",
 			"set": {
 				"heist_arrows": true
@@ -67,17 +63,14 @@
 		},
 		"o1_no": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the arrows point at each other)"
 		},
 		"o2_ok": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the dog sleeps at noon)"
 		},
 		"o2_no": {
 			"speaker": "Plan table",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the rota is a recipe)"
 		}
 	}
