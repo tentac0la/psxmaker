@@ -1,113 +1,182 @@
 {
-	"_doc": "Noir: a light, mostly non-combat system for the apartment-complex mystery slice. Original rules for psxmaker.",
+	"_doc": "Noir: four attributes, twelve skills, 2d6 + skill against a difficulty, Health and Morale, passive checks in dialogue. Original rules for psxmaker, in the shape of a detective RPG.",
 	"format": 3,
 	"meta": {
 		"name": "Noir",
-		"version": "0.1",
+		"version": "0.2",
 		"author": "psxmaker",
 		"licence": "CC BY 4.0",
 		"credit": "Noir rules for psxmaker",
 		"source_url": "https://github.com/tentac0la/psxmaker",
-		"desc": "A detective's rules: skills, nerve, and the habits that keep you going."
+		"desc": "A detective's rules: four attributes, twelve skills, 2d6 against a difficulty, Health and Morale, and the habits that keep you going."
 	},
-	"stats": [],
+	"stats": [
+		{
+			"id": "head",
+			"name": "Head",
+			"min": 1,
+			"max": 6,
+			"default": 2,
+			"desc": "Thinking: memory, paperwork, how the city works."
+		},
+		{
+			"id": "heart",
+			"name": "Heart",
+			"min": 1,
+			"max": 6,
+			"default": 2,
+			"desc": "People: talking, reading them, gut feelings."
+		},
+		{
+			"id": "hide",
+			"name": "Hide",
+			"min": 1,
+			"max": 6,
+			"default": 2,
+			"desc": "Toughness: nerve, stamina, a fight."
+		},
+		{
+			"id": "hands",
+			"name": "Hands",
+			"min": 1,
+			"max": 6,
+			"default": 2,
+			"desc": "Precision: noticing, fingers, reflexes."
+		}
+	],
 	"skills": [
 		{
-			"id": "notice",
-			"name": "Notice",
-			"text": "Spot what's out of place: a scuff, a smell, a lie in someone's eyes."
-		},
-		{
-			"id": "talk",
-			"name": "Talk",
-			"text": "Get people to open up, charm, lean, or bluff."
-		},
-		{
-			"id": "nerve",
-			"name": "Nerve",
-			"text": "Keep your head: threats, bodies, bad nights."
+			"id": "search",
+			"name": "Search",
+			"stat": "head",
+			"text": "Toss a room properly, read papers, find what's hidden."
 		},
 		{
 			"id": "streetwise",
 			"name": "Streetwise",
+			"stat": "head",
 			"text": "Know how the city works: who owes whom, where things go."
 		},
 		{
-			"id": "search",
-			"name": "Search",
-			"text": "Toss a room properly, read papers, find what's hidden."
+			"id": "recall",
+			"name": "Recall",
+			"stat": "head",
+			"text": "Remember a face, a name, a detail from an old case."
+		},
+		{
+			"id": "talk",
+			"name": "Talk",
+			"stat": "heart",
+			"text": "Get people to open up, charm, lean, or bluff."
+		},
+		{
+			"id": "read",
+			"name": "Read People",
+			"stat": "heart",
+			"text": "See the lie, the fear, the thing they don't say."
+		},
+		{
+			"id": "gut",
+			"name": "Gut",
+			"stat": "heart",
+			"text": "Hunches. Sometimes right."
+		},
+		{
+			"id": "nerve",
+			"name": "Nerve",
+			"stat": "hide",
+			"text": "Keep your head: threats, bodies, bad nights."
+		},
+		{
+			"id": "endure",
+			"name": "Endure",
+			"stat": "hide",
+			"text": "Pain, cold, a long night on your feet."
 		},
 		{
 			"id": "scrap",
 			"name": "Scrap",
+			"stat": "hide",
 			"text": "Fight when talking has failed."
+		},
+		{
+			"id": "notice",
+			"name": "Notice",
+			"stat": "hands",
+			"text": "Spot what's out of place: a scuff, a smell, a lie in someone's eyes."
+		},
+		{
+			"id": "sleight",
+			"name": "Sleight",
+			"stat": "hands",
+			"text": "Locks, pockets, a card up a sleeve."
+		},
+		{
+			"id": "reflex",
+			"name": "Reflex",
+			"stat": "hands",
+			"text": "Duck, catch, react before you think."
 		}
 	],
 	"resolution": {
-		"family": "pool_keep",
+		"family": "sum",
 		"die": 6,
-		"dice": 1,
-		"max_steps": 2,
+		"dice": 2,
+		"direction": "over",
 		"advantage": "modifier",
 		"modifiers": {
 			"trained": 1,
-			"rank": "none",
-			"stat": "none",
+			"rank": "add",
+			"stat": "value",
 			"gear_field": "steps",
 			"statuses": true
-		}
+		},
+		"natural": [
+			{
+				"face": 2,
+				"result": "fail"
+			},
+			{
+				"face": 12,
+				"result": "success"
+			}
+		]
 	},
-	"band_on": "value",
+	"band_on": "margin",
 	"bands": [
 		{
-			"min": 5,
+			"min": 0,
 			"result": "success",
-			"label": "CLEAN"
+			"label": "SUCCESS"
 		},
 		{
-			"min": 3,
-			"max": 4,
-			"result": "partial",
-			"label": "AT A COST"
-		},
-		{
-			"max": 2,
+			"max": -1,
 			"result": "fail",
-			"label": "NO DICE"
+			"label": "FAILURE"
 		}
 	],
 	"difficulty": {
-		"mode": "ladder",
-		"ladder": [
-			{
-				"max_dc": 7,
-				"mod": 1,
-				"label": "Easy"
-			},
-			{
-				"max_dc": 12,
-				"mod": 0,
-				"label": "Standard"
-			},
-			{
-				"max_dc": 16,
-				"mod": -1,
-				"label": "Hard"
-			},
-			{
-				"max_dc": 99,
-				"mod": -2,
-				"label": "Long shot"
-			}
-		],
-		"hint": "6 easy, 10 standard, 14 hard, 18 long shot.",
+		"mode": "target",
+		"hint": "2d6 + skill against: 6 trivial, 8 easy, 10 medium, 12 challenging, 14 formidable, 16 legendary. A 2 always fails, a 12 always succeeds.",
 		"opposed": 10
 	},
 	"resources": [
 		{
 			"id": "hp",
-			"name": "Grit",
+			"name": "Health",
 			"role": "hp"
+		},
+		{
+			"id": "noir_morale",
+			"name": "Morale",
+			"role": "meter",
+			"min": 0,
+			"max": 4,
+			"start": 4,
+			"refresh": "long_rest",
+			"who": "party",
+			"hud": true,
+			"at_zero": "down"
 		},
 		{
 			"id": "noir_hunger",
@@ -168,11 +237,11 @@
 	},
 	"combat": {
 		"turn_order": "party_first",
-		"initiative_skill": "notice",
+		"initiative_skill": "reflex",
 		"party_attack": "roll",
-		"enemy_attack": "target_defends",
+		"enemy_attack": "roll",
 		"default_skill": "scrap",
-		"defend_skill": "nerve",
+		"defend_skill": "",
 		"damage": "weapon",
 		"critical_damage": "none",
 		"on_partial_attack": {},
@@ -182,22 +251,22 @@
 	"trackers": {},
 	"tracker_flag_prefix": "noir_track_",
 	"advancement": {
-		"mode": "none",
-		"level_cap": 1,
+		"mode": "milestone",
+		"level_cap": 10,
 		"xp": [],
-		"per_level": {}
+		"per_level": {
+			"skill_ranks": 1
+		},
+		"max_rank": 6,
+		"rank_cap": "stat"
 	},
 	"classes": [
 		{
 			"id": "noir_detective",
 			"name": "Detective",
-			"base_hp": 5,
+			"base_hp": 4,
 			"desc": "A private investigator living in the building.",
-			"skills": [
-				"notice",
-				"talk",
-				"search"
-			],
+			"skills": [],
 			"equipment": {
 				"weapon": "noir_knuckles"
 			},
@@ -222,7 +291,7 @@
 		{
 			"id": "insurance",
 			"name": "Insurance man",
-			"skill": "streetwise",
+			"skill": "search",
 			"items": [],
 			"desc": "You chased fraud for an underwriter."
 		},
@@ -252,10 +321,31 @@
 				"required": true
 			},
 			{
+				"id": "attributes",
+				"type": "stats",
+				"title": "Attributes",
+				"mode": "point_buy",
+				"points": 8,
+				"min": 1,
+				"max": 5,
+				"spend_all": true,
+				"help": "Head, Heart, Hide, Hands. Each starts at 1; spend 8 points. A skill is its attribute plus ranks, and an attribute also caps how far its skills can grow.",
+				"required": true
+			},
+			{
+				"id": "signature",
+				"type": "skills",
+				"title": "Signature skill",
+				"mode": "pick",
+				"help": "The one thing you're known for: +1, and it's trained.",
+				"required": true,
+				"count": 1
+			},
+			{
 				"id": "past",
 				"type": "background",
 				"title": "Before this",
-				"help": "What you did before. It gives one more trained skill.",
+				"help": "What you did before. It trains one more skill.",
 				"required": true
 			},
 			{
@@ -279,5 +369,5 @@
 		"bonus_word": "step",
 		"keep_text": true
 	},
-	"help": "Roll a d6. A trained skill or good help rolls an extra die and keeps the best; trouble rolls extra and keeps the worst. 5-6 is clean, 3-4 works at a cost, 1-2 is no dice.\n\nKeep your habits up: hunger, coffee and smokes run down as the day goes; let them run out and your rolls suffer. Brood at the window to steady yourself."
+	"help": "Roll 2d6 and add the skill: its attribute, plus ranks, plus 1 if trained. Meet the difficulty and you succeed; a 2 always fails and a 12 always succeeds. Some checks are passive: no roll, your skill + 6 against the difficulty, and a skill may speak up on its own.\n\nYou have Health and Morale; run either out and you're done. Hunger, coffee and smokes run down as the day goes and cost you on your rolls. Brood at the window to steady yourself. Each case you close is a milestone: one more skill rank, up to the skill's attribute."
 }

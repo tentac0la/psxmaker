@@ -77,6 +77,20 @@ func run(m) -> void:
 	ok("the note opens the case", GameState.get_flag("noir_case_open"))
 	ok("journal shows the case", NoirStory.journal().contains("found dead"))
 	var lead: Unit = main.leader()
+	var rs = Rules.ruleset
+	ok("skill = attribute + trained", rs.unit_mod(lead, "search") == rs.stat_value(lead, "head") + (1 if "search" in lead.proficient_skills else 0),
+		"%d vs head %d" % [rs.unit_mod(lead, "search"), rs.stat_value(lead, "head")])
+	var nat_ok := true
+	for i in 300:
+		var r: Dictionary = rs.roll_model(-20, 10)
+		if int(r["raw"]) == 12 and rs.result_of_roll(r) != "success":
+			nat_ok = false
+	var r2: Dictionary = rs.roll_model(40, 10)
+	ok("2d6: 12 always succeeds, 2 always fails", nat_ok and (int(r2["raw"]) != 2 or rs.result_of_roll(r2) == "fail"))
+	rs.set_meter(lead, "noir_morale", 1)
+	ok("morale readable by conditions", Rules.eval("meter_noir_morale_pct < 0.5"), str(GameState.flags.get("meter_noir_morale_pct")))
+	rs.set_meter(lead, "noir_morale", 4)
+	ok("skill cap is the attribute", rs.rank_cap(lead, "talk") == rs.stat_value(lead, "heart"))
 	NoirStory.advance(main, 3)
 	ok("time moved to night", NoirCase.time_slot() == 3, NoirCase.time_name())
 	ok("coffee ran low", Rules.ruleset.meter(lead, "noir_caffeine") <= 0, str(Rules.ruleset.meter(lead, "noir_caffeine")))
