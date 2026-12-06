@@ -1,5 +1,5 @@
 {
-	"_doc": "24XX gear shared by every pack. steps: {skill: n, '*': n} adds steps to those rolls while the item is equipped. Armor adds mods.ac (steps on defense rolls). Weapon dice are the harm dealt.",
+	"_doc": "24XX content (moved from data/rulesets/24xx when the coded ruleset was retired).",
 	"24xx_wrench": {
 		"name": "Wrench",
 		"slot": "weapon",

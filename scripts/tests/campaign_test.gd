@@ -48,25 +48,25 @@ func run(m) -> void:
 	GameState.gold = 7
 	GameState.inventory["shoes_snack"] = 1
 	await end_chapter()
-	# --- chapter 2: Dead Air (custom ruleset, system 24xx_data)
+	# --- chapter 2: Dead Air (custom ruleset, system 24xx)
 	say("after ch1: adventure %s key %s party %s gold %d flags %s" % [GameState.adventure, GameState.system_key(), ids(), GameState.gold, GameState.flags.keys()])
-	ok("branch_cheese_to_24xx", GameState.adventure == "24xx_derelict_data", GameState.adventure)
-	ok("system_switched", Rules.ruleset is RulesetCustom and GameState.system_key() == "custom/24xx_data", GameState.system_key())
+	ok("branch_cheese_to_24xx", GameState.adventure == "24xx_derelict", GameState.adventure)
+	ok("system_switched", Rules.ruleset is RulesetCustom and GameState.system_key() == "custom/24xx", GameState.system_key())
 	ok("party_rebuilt", "24xx_derelict_pilot" in ids() or "24xx_derelict_tech" in ids(), str(ids()))
-	ok("gold_carried", GameState.gold == 7 + int(GameData.table("adventures")["24xx_derelict_data"].get("gold", 0)), str(GameState.gold))
+	ok("gold_carried", GameState.gold == 7 + int(GameData.table("adventures")["24xx_derelict"].get("gold", 0)), str(GameState.gold))
 	ok("items_none", not GameState.inventory.has("shoes_snack"), str(GameState.inventory))
 	ok("flags_prefix", GameState.get_flag("heist_cheese") and int(GameState.flags.get("heist_alarm", 0)) == 3 and not GameState.get_flag("not_carried_flag"), str(GameState.flags))
 	ok("completion_flag", GameState.get_flag("adventure_complete_mouse_heist"))
-	ok("chapter_card", main.last_card == "Chapter 2: Dead Air" or GameState.campaign_path == ["mouse_heist", "24xx_derelict_data"], main.last_card)
+	ok("chapter_card", main.last_card == "Chapter 2: Dead Air" or GameState.campaign_path == ["mouse_heist", "24xx_derelict"], main.last_card)
 	ok("autosaved", GameState.has_save("auto") and str(_read_save("auto").get("campaign", {}).get("id", "")) == "sampler")
 	# --- save / load mid-campaign
 	GameState.save_game(main.party, "camp_test")
 	var saved := _read_save("camp_test")
-	ok("save_has_campaign", int(saved.get("version", 0)) == GameState.SAVE_VERSION and saved.get("campaign", {}).get("path", []) == ["mouse_heist", "24xx_derelict_data"]
-		and str(saved.get("system", "")) == "custom/24xx_data", str(saved.get("campaign", {})))
+	ok("save_has_campaign", int(saved.get("version", 0)) == GameState.SAVE_VERSION and saved.get("campaign", {}).get("path", []) == ["mouse_heist", "24xx_derelict"]
+		and str(saved.get("system", "")) == "custom/24xx", str(saved.get("campaign", {})))
 	GameState.clear_campaign()
 	await main.load_saved_game("camp_test")
-	ok("load_resumes", GameState.campaign == "sampler" and GameState.adventure == "24xx_derelict_data" and GameState.system_key() == "custom/24xx_data", "%s %s" % [GameState.campaign, GameState.system_key()])
+	ok("load_resumes", GameState.campaign == "sampler" and GameState.adventure == "24xx_derelict" and GameState.system_key() == "custom/24xx", "%s %s" % [GameState.campaign, GameState.system_key()])
 	# --- rename migration on load (Story > Systems wrote "renames" after edge was renamed from old_edge)
 	await _rename_check(saved)
 	# --- old v4 save (made on main before campaigns): a lone adventure
@@ -101,10 +101,10 @@ func _read_save(slot: String) -> Dictionary:
 
 func _rename_check(saved: Dictionary) -> void:
 	var rs: RulesetCustom = Rules.ruleset
-	var raw: Dictionary = GameState.load_json("res://data/systems/24xx_data/system.json")
+	var raw: Dictionary = GameState.load_json("res://data/systems/24xx/system.json")
 	var patched: Dictionary = raw.duplicate(true)
 	patched["renames"] = [{"kind": "resource", "from": "old_edge", "to": "edge"}]
-	rs.set_system_data("24xx_data", patched)
+	rs.set_system_data("24xx", patched)
 	var d: Dictionary = saved.duplicate(true)
 	for e in d["party"]:
 		var prs: Dictionary = e["progress"]["rs"]
@@ -117,7 +117,7 @@ func _rename_check(saved: Dictionary) -> void:
 	var vals: Array = main.party.map(func(u): return rs.meter(u, "edge"))
 	var stale: bool = main.party.any(func(u): return u.rs.has("old_edge"))
 	ok("rename_migration", not vals.is_empty() and vals.all(func(v): return int(v) == 2) and not stale, "edge=%s stale=%s" % [vals, stale])
-	rs.set_system_data("24xx_data", raw)
+	rs.set_system_data("24xx", raw)
 
 
 func _old_save_check() -> void:
@@ -162,6 +162,6 @@ func _pure_checks() -> void:
 	ok("none_true_ends", Campaign.choose([{"to": "p", "if": "false"}], func(cond): return cond != "false")["picked"]["to"] == Campaign.END)
 	main.campaign_pick = 1
 	ok("condition_check", Campaign.condition_error("heist_cheese and (") != "" and Campaign.condition_error("gold >= 5 and not x") == "")
-	var pk := SystemPack.campaigns_for(["mouse_heist", "24xx_derelict_data", "brp_horror"], GameData.table("campaigns"))
-	var pk2 := SystemPack.campaigns_for(["24xx_derelict_data"], GameData.table("campaigns"))
+	var pk := SystemPack.campaigns_for(["mouse_heist", "24xx_derelict", "brp_horror"], GameData.table("campaigns"))
+	var pk2 := SystemPack.campaigns_for(["24xx_derelict"], GameData.table("campaigns"))
 	ok("pack_campaigns", pk.has("sampler") and not pk2.has("sampler"))

@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the warden on the bridge (Talk, hard; advantage once the power is on; or fight). Partial: it stands down, but clips you.",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "face",
 	"nodes": {
 		"face": {

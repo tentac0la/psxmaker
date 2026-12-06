@@ -26,7 +26,7 @@ character creator's `creator.steps`. Edit a system in the editor:
 advancement, classes/backgrounds and their picks, lists, creator steps with a **Preview creator** button, trackers,
 a dice tester, and the validator's problems).
 
-Shipped examples: `data/systems/24xx_data/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
+Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
 `data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation).
 
 ---
@@ -315,7 +315,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 - Free-text gear has no rules effect (it is descriptive); creator steps that depend on another step's choice.
 
 ## 24XX as data: differences from the coded `24xx` ruleset
-`data/systems/24xx_data/system.json` runs the `24xx_derelict` rooms, dialogue and content unchanged. Known differences:
+`data/systems/24xx/system.json` runs the `24xx_derelict` rooms, dialogue and content unchanged. Known differences:
 - **Content is shared, not copied**: the system reuses the `24xx_*` items, abilities, statuses and units of
   `data/rulesets/24xx` (the classes/backgrounds/trackers are copied from the derelict pack). A system brought by a user
   would ship its own `<system>_*` content.

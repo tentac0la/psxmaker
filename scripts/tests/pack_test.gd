@@ -1,6 +1,6 @@
 class_name PackTest
 ## godot --headless --path . --quit-after 400000 -- --pack-test
-## Exports fu_classic and 24xx_data (+ its adventure), imports them into a temp area and under new ids
+## Exports fu_classic and 24xx (+ its adventure), imports them into a temp area and under new ids
 ## (rename), checks files, prefixes and references, the full validator, and the rejections; then removes
 ## everything it wrote. Prints "[pack-test] PASS" or "[pack-test] FAIL: ...".
 
@@ -20,8 +20,8 @@ static func run() -> int:
 	# --- export
 	var fu := SystemPack.export_pack("fu_classic", out, ALL)
 	expect.call(fu["ok"], "export fu_classic")
-	var x24 := SystemPack.export_pack("24xx_data", out, ALL)
-	expect.call(x24["ok"], "export 24xx_data")
+	var x24 := SystemPack.export_pack("24xx", out, ALL)
+	expect.call(x24["ok"], "export 24xx")
 	if not fu["ok"] or not x24["ok"]:
 		return _end(fails, undo)
 	var fum: Dictionary = fu["manifest"]
@@ -31,13 +31,13 @@ static func run() -> int:
 	expect.call(FileAccess.file_exists(str(fu["zip"])) and FileAccess.file_exists(out + "/fu_classic/pack.json"), "fu folder and zip written")
 	var xm: Dictionary = x24["manifest"]
 	var xp: Array = xm["files"].map(func(f): return str(f["path"]))
-	expect.call("data/adventures.json" in xp and xm["adventures"] == ["24xx_derelict_data"], "24xx pack carries its adventure")
+	expect.call("data/adventures.json" in xp and xm["adventures"] == ["24xx_derelict"], "24xx pack carries its adventure")
 	for r in ["dock", "hold", "engine", "bridge"]:
 		expect.call(("rooms/24xx_derelict_%s.tscn" % r) in xp, "24xx pack has room " + r)
 	expect.call(xp.any(func(p): return str(p).begins_with("data/dialogue/24xx_derelict_")), "24xx pack has dialogue")
-	expect.call(xm["depends"].any(func(d): return str(d["id"]) == "24xx"), "24xx pack depends on the 24xx ruleset: %s" % str(xm["depends"]))
+	expect.call(xm["depends"].is_empty(), "24xx pack is self-contained now: %s" % str(xm["depends"]))
 	for f in xm["files"]:   # hashes match the files on disk
-		expect.call(SystemPack.sha256(FileAccess.get_file_as_bytes(out + "/24xx_data/" + str(f["path"]))) == str(f["sha256"]), "hash " + str(f["path"]))
+		expect.call(SystemPack.sha256(FileAccess.get_file_as_bytes(out + "/24xx/" + str(f["path"]))) == str(f["sha256"]), "hash " + str(f["path"]))
 	var bad := SystemPack.export_pack("fu_classic", TMP + "/nolic", ALL, {"licence": " "})
 	expect.call(not bad["ok"] and str(bad["error"]).contains("licence"), "export refuses an empty licence")
 	# --- import into a temp area: every file lands byte-equal
@@ -58,17 +58,18 @@ static func run() -> int:
 		for p in SystemPack.walk("res://data/systems/pkfu"):
 			expect.call(not SystemPack._has_token(FileAccess.get_file_as_string(p), "fu_classic") and not FileAccess.get_file_as_string(p).contains("fu_classic_"), "no fu_classic left in " + p)
 		expect.call(r2["problems"].is_empty(), "validator after pkfu import: %s" % str(r2["problems"]))
-	# --- 24xx_data + adventure under a new id: the adventure clashes and is renamed too
+	# --- 24xx + adventure under a new id: the adventure clashes and is renamed too
 	var r3 := PackCli.import_path(str(x24["zip"]), "rename", "pk24", "res://", true)
 	expect.call(r3["ok"], "import 24xx zip with rename: %s" % str(r3.get("errors", [])))
 	if r3["ok"]:
 		undo.append(r3["applied"])
 		var advs := GameData.table("adventures")
-		var na := "pk24_24xx_derelict_data"
-		expect.call(advs.has(na) and str(advs[na]["system"]) == "pk24" and str(advs["24xx_derelict_data"]["system"]) == "24xx_data", "adventure copied as %s with system pk24" % na)
+		var na := "pk24_derelict"
+		expect.call(advs.has(na) and str(advs[na]["system"]) == "pk24" and str(advs["24xx_derelict"]["system"]) == "24xx", "adventure copied as %s with system pk24" % na)
 		expect.call(FileAccess.file_exists("res://data/systems/pk24/system.json"), "pk24 system written")
-		var same: Array = r3["plan"]["entries"].filter(func(e): return str(e["path"]).begins_with("rooms/"))
-		expect.call(not same.is_empty() and same.all(func(e): return e["action"] == "same"), "identical rooms are not rewritten")
+		var rooms_e: Array = r3["plan"]["entries"].filter(func(e): return str(e["path"]).begins_with("rooms/"))
+		expect.call(not rooms_e.is_empty() and rooms_e.all(func(e): return str(e["path"]).begins_with("rooms/pk24_")),
+			"rooms renamed with the system (24xx_ -> pk24_): %s" % str(rooms_e.map(func(e): return e["path"])))
 		expect.call(r3["problems"].is_empty(), "validator after pk24 import: %s" % str(r3["problems"]))
 	# --- skip policy: nothing conflicting is written
 	var r4 := PackCli.import_path(out + "/fu_classic", "skip", "", "res://", true)

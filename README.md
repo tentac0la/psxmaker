@@ -150,19 +150,13 @@ A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/
 GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
 `Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
 
-### 24XX (`24xx`, Jason Tocci, CC BY 4.0)
-A tiny universal d6 system as a generic core plus genre **packs** (`data/rulesets/24xx/packs/<pack>/`). A roll is one d6; each
-step up (career/background skill, gear, help, an easy task) adds a d6 and keeps the highest, each step down (injury, a
-hindrance, a hard task) keeps the lowest (capped at +-2). 1-2 fails, 3-4 is a partial (dialogue `"partial"`: success with a
-cost), 5-6 is a full success. Edge is a per-character reroll (`Unit.rs["edge"]`, refilled by a long rest); a check may carry
-`"risk": n` (harm on a failure, half on a partial); below half HP a character is Bloodied (one step down). Dialogue `"dc"`
-is a difficulty word (6 easy, 10 standard, 14 hard, 18 daunting). **Tactical layer:** the party acts first; a party attack is
-the ability's skill roll (the target's armor is steps against it; a partial hits but leaves you Exposed), a threat's turn is the
-target's defense roll (full = avoided, partial = half harm). Careers, backgrounds, skills, gear, threats and trackers are pack
-data; the creator uses the shared hooks. Pack `derelict` and adventure `24xx_derelict` ("Dead Air": dock, hold, engine room,
-bridge; `tools/build_24xx_rooms.tscn` writes only `rooms/24xx_derelict_*.tscn`). Test: `-- --adventure 24xx_derelict --24xx-test`
-("[24xx] RESULT ... done=true"). Pack format: `docs/ruleset_layer.md`. 24XX rules are CC BY Jason Tocci
-(`data/rulesets/24xx/LICENSE.md`).
+### 24XX (custom system `24xx`, Jason Tocci, CC BY 4.0)
+24XX runs on the data-driven custom ruleset: `data/systems/24xx/` holds the rules (`system.json`, editable in Story >
+Systems) and its content (items, abilities, statuses, units) with the Derelict careers, threats and alarm tracker. One d6,
+steps up/down keep the best/worst of extra dice (capped at +-2); 5-6 full, 3-4 partial, 1-2 fail; Edge rerolls a failure.
+Adventure `24xx_derelict` ("Dead Air": dock, hold, engine room, bridge; `tools/build_24xx_rooms.tscn` writes only
+`rooms/24xx_derelict_*.tscn`). Test: `-- --adventure 24xx_derelict --custom-test`. 24XX rules are CC BY Jason Tocci
+(`data/systems/24xx/LICENSE.md`). The old coded ruleset (`scripts/rulesets/24xx`) was retired.
 
 ### Custom systems (`custom`): bring your own rules as data
 `scripts/rulesets/custom/ruleset.gd` implements the whole interface from a **system file**,
@@ -173,9 +167,9 @@ in the same folder (merged like packs; ids start `<system>_`). An adventure pick
 automatic spends), harm, combat style, trackers, advancement with a level-up screen for its grants, named pick lists, and a character creator built from
 ordered steps (name/look, class, background, stats by array/point buy/fixed/roll, skills, descriptor tags, gear, picks,
 starting resources, free text). The validator checks every system file by
-field. Shipped: `24xx_data` (24XX re-expressed; adventure `24xx_derelict_data` reuses the 24XX rooms and dialogue) and
+field. Shipped: `24xx_data` (24XX re-expressed; adventure `24xx_derelict` reuses the 24XX rooms and dialogue) and
 `fu_classic` (FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0; dice, descriptors and its creator).
-Test: `-- --adventure 24xx_derelict_data --custom-test` ("[custom] RESULT ... done=true").
+Test: `-- --adventure 24xx_derelict --custom-test` ("[custom] RESULT ... done=true").
 
 ### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)
 Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's `"partial"`).
@@ -669,7 +663,7 @@ chains adventures of any length, across rulesets and systems. One entry:
   "carry": {"party": true, "companions": true, "level": "reset", "xp": false, "gold": true, "items": "none", "flags": ["heist_*"]},
   "chapters": [{"adventure": "mouse_heist", "title": "Chapter 1: ...", "intro": "one or two sentences of context",
                 "carry": {...overrides when entering this chapter...},
-                "next": [{"to": "24xx_derelict_data", "if": "heist_cheese", "label": "..."}, {"to": "brp_horror"}]}, ...]}
+                "next": [{"to": "24xx_derelict", "if": "heist_cheese", "label": "..."}, {"to": "brp_horror"}]}, ...]}
 ```
 - A chapter is named by its adventure (each adventure once per campaign). `next` options are tried in order with the
   normal condition language; the first true one wins. If the first true one has `"choice": true` and other true

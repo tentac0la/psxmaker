@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the generator (Fix, hard, risk 2; advantage once the deck plan is mapped). Powers the bridge console.",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {
