@@ -109,6 +109,29 @@ func _show(node_id: String) -> void:
 			GameState.remove_item(k)
 	if n.has("event"):
 		_pending_events.append(n["event"])
+	if n.has("check"):   # a check on the line itself, no choice: a passive one (no roll) or a rolled one
+		var c: Dictionary = n["check"]
+		if c.has("passive"):
+			var pu := _roller(c)
+			var passed := passive_check(pu, c)
+			var to := str(n.get("success" if passed else "failure", n.get("next", "")))
+			if not passed and not n.has("failure") and str(n.get("text", "")) == "":
+				to = str(n.get("next", ""))
+			if str(n.get("text", "")) == "":   # a pure gate: go straight on
+				_show(to)
+				return
+			n = n.duplicate()
+			n.erase("choices")
+			n["next"] = to
+			if not passed:
+				n["text"] = ""
+				_show(to)
+				return
+		else:
+			_speaker.text = str(n.get("speaker", ""))
+			_text.text = str(n.get("text", ""))
+			await _roll_check(n)
+			return
 
 	Audio.sfx("blip")
 	_speaker.text = str(n.get("speaker", ""))
@@ -158,6 +181,14 @@ func _on_choice(choice: Dictionary) -> void:
 		await _roll_check(choice)
 		return
 	_show(str(choice.get("next", "")))
+
+
+## A passive check: no roll. The roller's check bonus + the check's "passive" base against its dc
+## (Disco Elysium: skill + 6; 5e passive Perception: 10 + modifier). Usable from dialogue and cutscenes.
+func passive_check(u: Unit, c: Dictionary) -> bool:
+	if u == null:
+		return false
+	return int(c.get("passive", 0)) + u.check_bonus(str(c.get("skill", "str"))) >= int(c.get("dc", 10))
 
 
 func _vs_name(c: Dictionary) -> String:

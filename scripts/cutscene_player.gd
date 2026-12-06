@@ -100,6 +100,27 @@ func _step(s: Dictionary) -> void:
 			ln["from"] = l["from"]
 		Dialogue.start_data({"start": "l", "nodes": {"l": ln}})
 		await Dialogue.finished
+	if s.has("check"):   # {"check": {...skill, dc, "passive": 6}, "success": {"say", "set"}, "failure": {...}}
+		var c: Dictionary = s["check"]
+		var who: Unit = main.leader()
+		if str(c.get("who", "")) == "best":
+			for pu in main.party.filter(func(x): return x.alive):
+				if pu.check_bonus(str(c.get("skill", ""))) > who.check_bonus(str(c.get("skill", ""))):
+					who = pu
+		var passed := false
+		if c.has("passive"):
+			passed = Dialogue.passive_check(who, c)
+		else:
+			var r: Dictionary = Rules.check(who, str(c.get("skill", "")), int(c.get("dc", 10)))
+			passed = bool(r.get("success", false))
+			main.hud.post("%s %s check: %s" % [who.display_name, Rules.pretty(str(c.get("skill", ""))), "success" if passed else "failure"])
+		var br: Dictionary = s.get("success" if passed else "failure", {})
+		for k in br.get("set", {}):
+			GameState.set_flag(k, br["set"][k])
+		if br.has("say"):
+			Dialogue.start(str(br["say"]))
+			if Dialogue.active:
+				await Dialogue.finished
 	if s.has("say"):
 		Dialogue.start(str(s["say"]))
 		if Dialogue.active:

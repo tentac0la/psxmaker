@@ -675,7 +675,7 @@ func _resolution_section() -> void:
 		_int(row, r, "min_dice", 1, 0, 20)
 	_enum(_row(_form, "advantage"), r, "advantage", ["modifier", "keep"] if fam == "sum" else ["modifier"], "modifier")
 	if fam == "sum":
-		_label(_form, "Natural results: a single die showing this face gives this result whatever the total (Cairn: 1 passes, 20 fails)")
+		_label(_form, "Natural results: this raw roll (one die's face, or the dice total) gives this result whatever the modifiers (Cairn d20: 1 passes, 20 fails; 2d6: 2 fails, 12 succeeds)")
 		if not r.get("natural", []) is Array or not r.has("natural"):
 			r["natural"] = []
 		_records(_form, r["natural"], [{"k": "face", "t": "int", "d": 1}, {"k": "result", "t": "enum", "o": ["critical", "success", "partial", "fail", "fumble"]}],
@@ -928,7 +928,9 @@ func _resources_section() -> void:
 	_records(_form, res, [{"k": "id"}, {"k": "name"}, {"k": "role", "t": "enum", "o": ["hp", "meter"], "d": "meter"},
 		{"k": "min", "t": "int"}, {"k": "max", "t": "int"}, {"k": "start", "t": "int"},
 		{"k": "refresh", "t": "enum", "o": ["long_rest", "never"], "d": "never"}, {"k": "who", "t": "enum", "o": ["party", "all"], "d": "party"},
-		{"k": "hud", "t": "bool"}], {"id": "", "name": "", "role": "meter", "min": 0, "max": 3, "start": 1, "refresh": "long_rest", "who": "party", "hud": true}, ["role"])
+		{"k": "hud", "t": "bool"}, {"k": "at_zero", "t": "enum", "o": ["", "down"], "h": "at 0"}],
+		{"id": "", "name": "", "role": "meter", "min": 0, "max": 3, "start": 1, "refresh": "long_rest", "who": "party", "hud": true, "at_zero": ""}, ["role"])
+	_hint(_form, "at 0 \"down\": emptying this meter takes the unit out (Morale). Conditions can read the lead character's meters as meter_<id> and meter_<id>_pct (0 to 1).")
 	for r in res:
 		if not r is Dictionary or str(r.get("role", "meter")) == "hp":
 			continue
@@ -1202,6 +1204,8 @@ func _advancement_section() -> void:
 	_enum(r, a, "pick_list", [""] + _ids("lists"), "")
 	_label(r, "max skill rank")
 	_int(r, a, "max_rank", 99, 1, 99)
+	_label(r, "skill cap")
+	_enum(r, a, "rank_cap", ["fixed", "stat"], "fixed")
 	_hint(_form, "Grants are spent on the level-up screen (party menu). A milestone dialogue event {\"type\": \"ruleset\", \"advance\": true} gives everyone a level.")
 
 
