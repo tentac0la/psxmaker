@@ -83,7 +83,7 @@ func _ready() -> void:
 	add_child(_settings)
 	_credits = CreditsScreen.new()
 	add_child(_credits)
-	Audio.music("explore")
+	Audio.music(GameState.credits_music if GameState.show_credits_next and GameState.credits_music != "" else "explore")
 	if GameState.show_credits_next:
 		GameState.show_credits_next = false
 		_credits.open.call_deferred()

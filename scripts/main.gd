@@ -395,7 +395,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	hud.post("Entered %s." % id)
 	if not smoke_test and positions.is_empty():
 		GameState.save_game(party, "auto")   # autosave on entering a room
-	Audio.music(room.music if room.music != "" else "explore")
+	Audio.music(GameState.explore_music(id, room.music))
 	await hud.fade(false)
 	mode = Mode.EXPLORE
 
@@ -687,7 +687,7 @@ func on_combat_ended(victory: bool) -> void:
 	hud.set_hover("")
 	for o in all_units():
 		o.set_highlight("")
-	Audio.music(str(room.get("music")) if room.get("music") else "explore")
+	Audio.music(GameState.explore_music(room.room_id, str(room.get("music")) if room.get("music") else ""))
 	if victory:
 		Audio.sfx("level_up")
 		hud.post("-- Victory.")
@@ -889,6 +889,10 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 				return
 			if not smoke_test:
 				GameState.save_game(party, "auto")   # flags like island_boon stay in the save
+			var cm := str(ev.get("music", load_json_adv().get("credits_music", "")))
+			if cm != "":
+				Audio.music(cm)   # adventures.json "credits_music" (or the event's "music") carries into the credits
+			GameState.credits_music = cm
 			await chapter_card(str(ev.get("title", "The End")), str(ev.get("text", "")), 4.0)
 			if not smoke_test:
 				GameState.show_credits_next = true
@@ -2157,3 +2161,7 @@ func _smoke_phase1() -> void:
 		and "warlock" in GameState.roster and hidden_before,
 		"swap %s -> %s, %s hp %d, recruit=%s" % [before, pick, out_id, out_hp, rec])
 	pause_menu.close()
+
+
+func load_json_adv() -> Dictionary:
+	return GameState.load_json("res://data/adventures.json").get(GameState.adventure, {}) if GameState.adventure != "" else {}

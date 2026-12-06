@@ -1,5 +1,5 @@
 {
-	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory).",
+	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}).",
 	"sfx": {
 		"step": {
 			"synth": {
@@ -85,15 +85,15 @@
 		},
 		"blip": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_blipui1.wav"
+			"file": "res://audio/sfx/ui_vg_confirm.wav"
 		},
 		"ui_open": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_blipui3.wav"
+			"file": "res://audio/sfx/ui_vg_open.wav"
 		},
 		"ui_close": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_blipui4.wav"
+			"file": "res://audio/sfx/ui_vg_close.wav"
 		},
 		"spotted": {
 			"synth": {
@@ -104,6 +104,14 @@
 				"decay": 6,
 				"vol": 0.3
 			},
+			"bus": "UI"
+		},
+		"ui_move": {
+			"file": "res://audio/sfx/ui_vg_move.wav",
+			"bus": "UI"
+		},
+		"ui_error": {
+			"file": "res://audio/sfx/ui_vg_error.wav",
 			"bus": "UI"
 		}
 	},
@@ -123,6 +131,42 @@
 		"victory": {
 			"loop": false,
 			"file": "res://audio/music/music_action_ending_sting.ogg"
+		},
+		"arrival": {
+			"loop": true,
+			"file": "res://audio/music/lim_arrival.ogg"
+		},
+		"depths": {
+			"loop": true,
+			"file": "res://audio/music/lim_depths.ogg"
+		},
+		"fathom": {
+			"loop": true,
+			"file": "res://audio/music/lim_fathom.ogg"
+		},
+		"hold_your_ground": {
+			"loop": true,
+			"file": "res://audio/music/lim_hold_your_ground.ogg"
+		},
+		"logical_consequence": {
+			"loop": true,
+			"file": "res://audio/music/lim_logical_consequence.ogg"
+		},
+		"reckoning": {
+			"loop": true,
+			"file": "res://audio/music/lim_reckoning.ogg"
+		},
+		"remembrance": {
+			"loop": true,
+			"file": "res://audio/music/lim_remembrance.ogg"
+		},
+		"rivener": {
+			"loop": true,
+			"file": "res://audio/music/lim_rivener.ogg"
+		},
+		"wander": {
+			"loop": true,
+			"file": "res://audio/music/lim_wander.ogg"
 		}
 	}
 }

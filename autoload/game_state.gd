@@ -24,6 +24,7 @@ var campaign := ""              # campaigns.json id while a campaign runs ("" = 
 var campaign_path: Array = []   # adventure ids of the chapters played so far, in order
 var campaign_done := false      # the campaign reached "end"
 var credits_campaign := ""      # set at a campaign's end: the Credits screen lists its chapters first
+var credits_music := ""         # music for the credits after an adventure ends ("" = title music)
 var show_credits_next := false   # an adventure just ended: the title screen opens the credits        # picked on the title screen, used by the next reset()
 var ruleset := ""               # ruleset id this game runs on (adventure "ruleset" or rules.json; --ruleset overrides)
 var start_level := 1            # new-game party level (adventures.json "level")
@@ -85,6 +86,17 @@ func _ready() -> void:
 
 
 ## New game: clear flags/rooms and load the starting inventory.
+## Explore music for a room: the room's own "music", else the adventure's "room_music"[room] or "music", else "explore".
+func explore_music(room_id: String, room_music: String) -> String:
+	if room_music != "":
+		return room_music
+	var adv: Dictionary = load_json("res://data/adventures.json").get(adventure, {}) if adventure != "" else {}
+	var per_room: Dictionary = adv.get("room_music", {})
+	if per_room.has(room_id):
+		return str(per_room[room_id])
+	return str(adv.get("music", "explore"))
+
+
 ## New game from start.json, with an adventures.json entry's fields laid over it.
 func reset(adv := "") -> void:
 	var start := load_json("res://data/start.json")
