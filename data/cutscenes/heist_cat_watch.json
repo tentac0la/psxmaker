@@ -1,0 +1,32 @@
+{
+	"_doc": "Mouse heist: walking near the cat. Sneak is rolled without asking; a miss means the cat notices you (its dialogue opens).",
+	"when": "!heist_cat_calm and !heist_cat_skipped and !cat_hostile",
+	"once_flag": "heist_cat_watched",
+	"steps": [
+		{
+			"camera": "shoes_cat",
+			"zoom": 10,
+			"time": 0.5
+		},
+		{
+			"check": {
+				"skill": "stealth",
+				"dc": 10,
+				"who": "best"
+			},
+			"success": {
+				"set": {
+					"heist_cat_unnoticed": true
+				}
+			},
+			"failure": {
+				"say": "heist_cat"
+			}
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.4
+		}
+	]
+}

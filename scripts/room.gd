@@ -216,7 +216,8 @@ func detect_traps(main) -> void:
 			continue
 		for p in main.party:
 			if p.alive and MoveRules.flat_dist(t.global_position, p.global_position) <= 3.5 and t.try_detect(p):
-				main.hud.post("%s spots a %s!" % [p.display_name, t.display_name()])
+				main.hud.post("%s spots a %s! (passive %s %d vs %d)" % [p.display_name, t.display_name(), Rules.pretty("perception"),
+					10 + p.check_bonus("perception"), int(t.data.get("detect_dc", 10))])
 
 
 func get_interactables() -> Array:

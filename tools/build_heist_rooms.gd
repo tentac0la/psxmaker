@@ -99,6 +99,7 @@ func _shoes_heist_festival() -> void:
 	var ven := _unit("Vendor", "shoes_vendor", Vector3(3.4, 0, 3.6), "neutral", "hold")
 	ven.dialogue = "heist_vendor"
 	var dog := _unit("Dog", "shoes_dog", Vector3(5.2, 0, -2.8), "neutral", "hold")
+	_watch("DogWatch", "heist_dog_watch", Vector3(5.2, 0, -2.8))
 	dog.dialogue = "heist_dog"
 	dog.group = "dog"
 	dog.hostile_flag = "dog_hostile"
@@ -129,6 +130,7 @@ func _shoes_heist_pantry() -> void:
 	_door("ToFestival", "shoes_heist_festival", "from_pantry", Vector3(0, 0, 5.4))
 	_door("ToRooftops", "shoes_heist_escape", "from_pantry", Vector3(0, 0, -5.3))
 	var cat := _unit("Cat", "shoes_cat", Vector3(-3.6, 0, 1.4), "neutral", "hold")
+	_watch("CatWatch", "heist_cat_watch", Vector3(-3.6, 0, 1.4))
 	cat.dialogue = "heist_cat"
 	cat.group = "cat"
 	cat.hostile_flag = "cat_hostile"
@@ -151,6 +153,7 @@ func _shoes_heist_escape() -> void:
 	_spawn("FromPantry", "from_pantry", Vector3(-5.6, 0, 0))
 	_door("ToPantry", "shoes_heist_pantry", "from_escape", Vector3(-7.2, 0, 0))
 	var owl := _unit("Owl", "shoes_owl", Vector3(0.5, 0, -2.4), "neutral", "hold")
+	_watch("OwlWatch", "heist_owl_watch", Vector3(0.5, 0, -2.4))
 	owl.dialogue = "heist_owl"
 	owl.group = "owl"
 	owl.hostile_flag = "owl_hostile"
@@ -158,3 +161,11 @@ func _shoes_heist_escape() -> void:
 	_obj("Clothesline", "heist_line", Vector3(3.2, 0, 3.0), "survival_signpost")
 	_obj("HayCart", "heist_hay", Vector3(4.6, 0, -3.0), "survival_resource_wood")
 	_obj("Getaway", "heist_finish", Vector3(6.6, 0, 0.4), "nature_stump_round")
+
+
+## A circle around a guard: walking into it rolls Sneak without asking (heist_<guard>_watch cutscene).
+func _watch(n: String, cutscene: String, pos: Vector3) -> void:
+	var cut := CutsceneTrigger.new()
+	cut.cutscene = cutscene
+	cut.radius = 3.0
+	_marker(n, cut, pos)

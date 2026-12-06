@@ -815,6 +815,26 @@
 			"speed": 9,
 			"resists": [],
 			"traits": "[PLACEHOLDER]"
+		},
+		"mouse": {
+			"name": "Mouse",
+			"set": {
+				"head": "mouse",
+				"ears": "none",
+				"horns": "none",
+				"tail": "cat"
+			},
+			"skin": [
+				"#d0d0d0",
+				"#a08060",
+				"#8a8a8a",
+				"#e8dcc0",
+				"#5a4a3a"
+			],
+			"scale": 0.6,
+			"speed": 7,
+			"resists": [],
+			"traits": "Small, quick and easy to miss."
 		}
 	}
 }

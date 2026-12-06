@@ -1,42 +1,43 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/room.gd" id="1_l6fk5"]
-[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_qnm5v"]
-[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="3_q3as2"]
-[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="4_ae3jr"]
-[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="5_lfrx4"]
-[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="6_e3an2"]
-[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="7_y4imo"]
-[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="8_7x7lk"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_qnm5v"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_q3as2"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="3_ae3jr"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="4_lfrx4"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="5_e3an2"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="6_y4imo"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="7_7x7lk"]
+[ext_resource type="Script" path="res://scripts/room_nodes/cutscene_trigger.gd" id="8_7rsh7"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="9_p3tmd"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_7rsh7"]
+[sub_resource type="NavigationMesh" id="NavigationMesh_v2dbv"]
 vertices = PackedVector3Array(-7.8944044, 0.75, 2.342733, -7.6444044, 0.75, 4.592733, -6.6444044, 0.5, 3.342733, -5.3944044, 0.5, 3.592733, -5.1444044, 0.5, 4.342733, -3.1444044, 0.5, 4.342733, -2.6444044, 0.5, 3.592733, -1.6444044, 0.5, 3.592733, 1.6055956, 0.5, 4.342733, 1.6055956, 0.5, -3.657267, 0.8555956, 0.75, -4.657267, -7.1444044, 0.75, -4.657267, -6.6444044, 0.5, -1.9072671, -1.3944044, 0.5, 4.342733, -7.6444044, 0.5, -1.6572671, 3.3555956, 0.5, 4.592733, 3.8555956, 0.75, 5.342733, 3.8555956, 0.75, 4.842733, 5.6055956, 0.5, -3.907267, 4.6055956, 0.5, -4.657267, 4.3555956, 0.5, -3.907267, 7.1055956, 0.5, -1.6572671, 4.8555956, 0.5, 4.592733, 7.6055956, 0.75, -4.907267, 6.8555956, 0.5, -3.907267, 5.6055956, 0.5, 3.592733, 6.8555956, 0.5, 0.8427329, 7.6055956, 0.5, 0.3427329, 7.6055956, 0.5, 4.092733, 8.105596, 0.75, 2.842733, 6.8555956, 0.5, 1.5927329)
 polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 6), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 12), PackedInt32Array(12, 9, 7), PackedInt32Array(7, 9, 8), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 6), PackedInt32Array(8, 13, 7), PackedInt32Array(14, 12, 0), PackedInt32Array(0, 12, 6), PackedInt32Array(6, 12, 7), PackedInt32Array(17, 16, 15), PackedInt32Array(19, 18, 20), PackedInt32Array(20, 18, 21), PackedInt32Array(15, 22, 17), PackedInt32Array(24, 23, 21), PackedInt32Array(22, 15, 25), PackedInt32Array(25, 15, 8), PackedInt32Array(21, 27, 26), PackedInt32Array(29, 28, 30), PackedInt32Array(30, 28, 25), PackedInt32Array(26, 25, 21), PackedInt32Array(21, 25, 20), PackedInt32Array(20, 25, 9), PackedInt32Array(9, 25, 8), PackedInt32Array(18, 24, 21), PackedInt32Array(26, 30, 25)]
 geometry_parsed_geometry_type = 1
 
-[sub_resource type="Image" id="Image_dro3p"]
+[sub_resource type="Image" id="Image_weicd"]
 data = {
-"data": PackedByteArray(120, 104, 81, 255, 110, 96, 74, 255, 117, 102, 79, 255, 112, 98, 75, 255, 103, 88, 66, 255, 99, 84, 63, 255, 105, 89, 67, 255, 99, 84, 63, 255, 113, 98, 76, 255, 120, 104, 80, 255, 109, 94, 73, 255, 115, 100, 77, 255, 104, 88, 67, 255, 94, 80, 60, 255, 95, 81, 61, 255, 103, 88, 66, 255, 114, 99, 77, 255, 121, 105, 81, 255, 120, 105, 81, 255, 112, 97, 75, 255, 97, 83, 62, 255, 105, 89, 67, 255, 97, 82, 62, 255, 104, 88, 66, 255, 121, 105, 81, 255, 119, 103, 80, 255, 112, 97, 75, 255, 107, 93, 72, 255, 98, 83, 63, 255, 101, 86, 65, 255, 101, 86, 65, 255, 98, 83, 63, 255, 112, 97, 75, 255, 120, 104, 81, 255, 118, 103, 79, 255, 113, 99, 76, 255, 104, 89, 67, 255, 96, 82, 62, 255, 97, 82, 62, 255, 103, 87, 66, 255, 107, 93, 72, 255, 110, 95, 74, 255, 119, 103, 80, 255, 116, 101, 78, 255, 96, 81, 61, 255, 103, 88, 66, 255, 101, 86, 65, 255, 94, 80, 60, 255, 110, 95, 74, 255, 118, 102, 79, 255, 116, 101, 78, 255, 119, 103, 80, 255, 103, 87, 66, 255, 103, 88, 66, 255, 105, 89, 67, 255, 105, 89, 67, 255, 111, 97, 75, 255, 111, 96, 74, 255, 119, 104, 80, 255, 117, 101, 78, 255, 102, 86, 65, 255, 94, 80, 60, 255, 102, 86, 65, 255, 98, 83, 63, 255, 98, 83, 63, 255, 99, 84, 63, 255, 103, 88, 66, 255, 102, 87, 65, 255, 121, 105, 81, 255, 114, 99, 77, 255, 119, 103, 80, 255, 109, 95, 73, 255, 94, 79, 60, 255, 97, 83, 62, 255, 93, 79, 60, 255, 93, 79, 60, 255, 115, 100, 77, 255, 114, 99, 76, 255, 108, 94, 73, 255, 119, 104, 80, 255, 98, 83, 63, 255, 105, 89, 67, 255, 102, 87, 65, 255, 100, 85, 64, 255, 109, 95, 73, 255, 110, 95, 74, 255, 111, 97, 75, 255, 110, 96, 74, 255, 97, 83, 62, 255, 101, 86, 65, 255, 98, 83, 63, 255, 93, 79, 60, 255, 114, 99, 77, 255, 110, 96, 74, 255, 114, 99, 76, 255, 111, 96, 74, 255, 95, 80, 61, 255, 97, 82, 62, 255, 100, 85, 64, 255, 101, 86, 65, 255, 120, 104, 80, 255, 121, 105, 81, 255, 111, 97, 75, 255, 117, 102, 78, 255, 99, 84, 64, 255, 95, 80, 61, 255, 100, 85, 64, 255, 95, 80, 61, 255, 108, 94, 72, 255, 113, 98, 75, 255, 107, 93, 72, 255, 111, 96, 75, 255, 99, 84, 63, 255, 98, 83, 63, 255, 104, 89, 67, 255, 95, 81, 61, 255, 120, 104, 80, 255, 115, 100, 77, 255, 117, 102, 78, 255, 111, 96, 74, 255, 94, 80, 60, 255, 101, 86, 65, 255, 95, 81, 61, 255, 105, 89, 67, 255, 109, 95, 73, 255, 121, 105, 81, 255, 111, 96, 74, 255, 119, 103, 80, 255, 115, 100, 77, 255, 112, 97, 75, 255, 117, 102, 79, 255, 120, 105, 81, 255, 97, 82, 62, 255, 99, 84, 63, 255, 103, 87, 66, 255, 102, 86, 65, 255, 118, 102, 79, 255, 120, 104, 81, 255, 111, 96, 74, 255, 111, 97, 75, 255, 94, 80, 60, 255, 97, 83, 62, 255, 95, 80, 61, 255, 100, 85, 64, 255, 121, 105, 81, 255, 111, 97, 75, 255, 110, 95, 74, 255, 107, 93, 72, 255, 98, 83, 63, 255, 96, 81, 61, 255, 93, 79, 60, 255, 96, 81, 61, 255, 112, 97, 75, 255, 114, 99, 76, 255, 112, 97, 75, 255, 108, 94, 72, 255, 102, 87, 65, 255, 100, 85, 64, 255, 96, 82, 61, 255, 94, 80, 60, 255, 118, 102, 79, 255, 110, 95, 74, 255, 115, 100, 77, 255, 110, 95, 74, 255, 96, 82, 62, 255, 104, 89, 67, 255, 99, 84, 64, 255, 97, 82, 62, 255, 109, 94, 73, 255, 108, 94, 73, 255, 121, 105, 81, 255, 107, 93, 72, 255, 98, 83, 63, 255, 102, 87, 66, 255, 97, 82, 62, 255, 94, 79, 60, 255, 120, 104, 81, 255, 114, 99, 77, 255, 113, 98, 76, 255, 114, 99, 76, 255, 96, 82, 62, 255, 105, 89, 67, 255, 97, 82, 62, 255, 94, 80, 60, 255, 115, 100, 77, 255, 119, 103, 80, 255, 115, 100, 77, 255, 116, 101, 78, 255, 93, 79, 60, 255, 95, 80, 61, 255, 97, 83, 62, 255, 93, 79, 59, 255, 99, 84, 63, 255, 97, 83, 62, 255, 96, 81, 61, 255, 105, 89, 67, 255, 121, 105, 81, 255, 112, 97, 75, 255, 117, 101, 78, 255, 112, 97, 75, 255, 99, 84, 64, 255, 96, 81, 61, 255, 93, 79, 59, 255, 99, 84, 63, 255, 113, 98, 76, 255, 109, 94, 73, 255, 108, 94, 73, 255, 112, 97, 75, 255, 95, 81, 61, 255, 93, 79, 60, 255, 94, 80, 60, 255, 97, 82, 62, 255, 113, 98, 76, 255, 107, 93, 72, 255, 114, 99, 76, 255, 118, 102, 79, 255, 97, 83, 62, 255, 100, 85, 64, 255, 100, 85, 64, 255, 95, 80, 61, 255, 112, 97, 75, 255, 121, 105, 81, 255, 108, 94, 72, 255, 116, 101, 78, 255, 105, 89, 67, 255, 97, 83, 62, 255, 94, 80, 60, 255, 102, 86, 65, 255, 121, 105, 81, 255, 107, 93, 72, 255, 109, 94, 73, 255, 108, 93, 72, 255, 101, 85, 64, 255, 105, 89, 67, 255, 97, 82, 62, 255, 97, 82, 62, 255, 115, 100, 77, 255, 118, 103, 79, 255, 114, 99, 76, 255, 119, 104, 80, 255, 104, 88, 66, 255, 99, 84, 64, 255, 98, 83, 62, 255, 98, 83, 63, 255, 118, 103, 79, 255, 112, 97, 75, 255, 115, 100, 77, 255, 119, 103, 80, 255, 102, 87, 65, 255, 99, 84, 63, 255, 99, 84, 63, 255, 98, 83, 63, 255, 108, 94, 73, 255, 115, 100, 77, 255, 110, 96, 74, 255, 117, 101, 78, 255),
+"data": PackedByteArray(116, 101, 78, 255, 117, 102, 79, 255, 118, 102, 79, 255, 111, 97, 75, 255, 105, 89, 67, 255, 105, 89, 67, 255, 93, 79, 59, 255, 97, 82, 62, 255, 117, 101, 78, 255, 116, 101, 78, 255, 107, 93, 72, 255, 118, 103, 79, 255, 103, 87, 66, 255, 100, 85, 64, 255, 105, 89, 67, 255, 105, 89, 67, 255, 118, 102, 79, 255, 108, 94, 73, 255, 108, 94, 72, 255, 117, 102, 79, 255, 101, 86, 65, 255, 97, 82, 62, 255, 95, 80, 61, 255, 97, 82, 62, 255, 120, 104, 80, 255, 108, 94, 73, 255, 108, 94, 73, 255, 109, 95, 73, 255, 96, 81, 61, 255, 105, 89, 67, 255, 99, 84, 63, 255, 93, 79, 60, 255, 113, 98, 75, 255, 118, 102, 79, 255, 113, 98, 75, 255, 110, 95, 74, 255, 95, 80, 61, 255, 104, 88, 66, 255, 96, 82, 62, 255, 93, 79, 60, 255, 108, 93, 72, 255, 118, 102, 79, 255, 116, 101, 78, 255, 119, 103, 80, 255, 96, 81, 61, 255, 103, 88, 66, 255, 96, 81, 61, 255, 99, 84, 63, 255, 115, 100, 77, 255, 120, 105, 81, 255, 120, 104, 80, 255, 117, 101, 78, 255, 104, 89, 67, 255, 95, 81, 61, 255, 103, 87, 66, 255, 97, 82, 62, 255, 108, 94, 73, 255, 114, 99, 76, 255, 121, 105, 81, 255, 108, 94, 72, 255, 101, 86, 65, 255, 101, 86, 65, 255, 94, 80, 60, 255, 102, 86, 65, 255, 95, 81, 61, 255, 104, 88, 66, 255, 94, 80, 60, 255, 105, 89, 67, 255, 119, 103, 80, 255, 113, 98, 76, 255, 120, 105, 81, 255, 119, 103, 80, 255, 94, 80, 60, 255, 98, 83, 63, 255, 103, 88, 66, 255, 97, 83, 62, 255, 116, 101, 78, 255, 118, 102, 79, 255, 109, 94, 73, 255, 119, 104, 80, 255, 94, 79, 60, 255, 103, 87, 66, 255, 96, 82, 61, 255, 105, 89, 67, 255, 111, 97, 75, 255, 116, 100, 77, 255, 110, 95, 74, 255, 111, 97, 75, 255, 104, 88, 67, 255, 101, 86, 65, 255, 97, 82, 62, 255, 97, 82, 62, 255, 112, 98, 75, 255, 107, 93, 72, 255, 108, 94, 72, 255, 113, 98, 76, 255, 103, 87, 66, 255, 105, 89, 67, 255, 97, 82, 62, 255, 100, 85, 64, 255, 113, 98, 76, 255, 115, 100, 77, 255, 118, 102, 79, 255, 120, 104, 80, 255, 98, 83, 62, 255, 103, 87, 66, 255, 105, 89, 67, 255, 95, 80, 61, 255, 109, 95, 73, 255, 116, 100, 78, 255, 117, 101, 78, 255, 112, 97, 75, 255, 93, 79, 60, 255, 98, 83, 63, 255, 103, 87, 66, 255, 96, 82, 62, 255, 120, 104, 81, 255, 109, 95, 73, 255, 119, 103, 80, 255, 108, 94, 73, 255, 102, 86, 65, 255, 103, 87, 66, 255, 94, 79, 60, 255, 99, 84, 63, 255, 121, 105, 81, 255, 120, 105, 81, 255, 121, 105, 81, 255, 117, 102, 79, 255, 114, 99, 77, 255, 109, 94, 73, 255, 119, 103, 80, 255, 116, 101, 78, 255, 95, 81, 61, 255, 103, 88, 66, 255, 95, 80, 61, 255, 100, 85, 64, 255, 110, 95, 74, 255, 112, 97, 75, 255, 108, 94, 73, 255, 113, 98, 76, 255, 98, 83, 63, 255, 95, 80, 61, 255, 100, 85, 64, 255, 102, 87, 65, 255, 117, 102, 78, 255, 119, 104, 80, 255, 117, 102, 79, 255, 115, 100, 77, 255, 98, 83, 63, 255, 101, 86, 65, 255, 105, 89, 67, 255, 103, 88, 66, 255, 121, 105, 81, 255, 115, 100, 77, 255, 108, 94, 72, 255, 111, 96, 74, 255, 103, 87, 66, 255, 93, 79, 59, 255, 105, 89, 67, 255, 98, 83, 62, 255, 107, 93, 72, 255, 119, 104, 80, 255, 114, 99, 77, 255, 116, 101, 78, 255, 96, 81, 61, 255, 103, 88, 66, 255, 104, 88, 67, 255, 102, 86, 65, 255, 114, 99, 76, 255, 118, 102, 79, 255, 108, 94, 73, 255, 116, 101, 78, 255, 99, 84, 64, 255, 102, 86, 65, 255, 105, 89, 67, 255, 98, 83, 62, 255, 110, 95, 74, 255, 109, 94, 73, 255, 110, 96, 74, 255, 117, 102, 78, 255, 105, 89, 67, 255, 100, 84, 64, 255, 102, 86, 65, 255, 97, 83, 62, 255, 111, 97, 75, 255, 114, 99, 76, 255, 119, 103, 80, 255, 111, 97, 75, 255, 105, 89, 67, 255, 100, 85, 64, 255, 96, 82, 62, 255, 102, 87, 65, 255, 101, 86, 65, 255, 95, 81, 61, 255, 102, 87, 65, 255, 102, 86, 65, 255, 118, 103, 79, 255, 116, 101, 78, 255, 120, 104, 81, 255, 121, 105, 81, 255, 101, 86, 65, 255, 99, 84, 63, 255, 103, 87, 66, 255, 94, 80, 60, 255, 113, 98, 76, 255, 118, 103, 79, 255, 119, 103, 80, 255, 109, 95, 73, 255, 100, 84, 64, 255, 104, 88, 66, 255, 97, 82, 62, 255, 104, 88, 67, 255, 112, 97, 75, 255, 112, 97, 75, 255, 117, 102, 79, 255, 121, 105, 81, 255, 98, 83, 62, 255, 104, 89, 67, 255, 95, 80, 61, 255, 96, 81, 61, 255, 120, 105, 81, 255, 116, 101, 78, 255, 110, 95, 74, 255, 118, 103, 79, 255, 98, 83, 63, 255, 97, 83, 62, 255, 97, 82, 62, 255, 100, 85, 64, 255, 112, 97, 75, 255, 120, 104, 80, 255, 114, 99, 77, 255, 107, 93, 72, 255, 97, 82, 62, 255, 100, 85, 64, 255, 103, 88, 66, 255, 96, 82, 62, 255, 118, 103, 79, 255, 118, 102, 79, 255, 118, 103, 79, 255, 120, 104, 81, 255, 95, 80, 60, 255, 103, 87, 66, 255, 98, 83, 63, 255, 94, 80, 60, 255, 115, 99, 77, 255, 113, 98, 76, 255, 113, 98, 76, 255, 121, 105, 81, 255, 102, 86, 65, 255, 101, 86, 65, 255, 100, 85, 64, 255, 101, 86, 65, 255, 120, 105, 81, 255, 118, 102, 79, 255, 115, 100, 77, 255, 114, 99, 77, 255),
 "format": "RGBA8",
 "height": 16,
 "mipmaps": false,
 "width": 16
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_ltrki"]
-image = SubResource("Image_dro3p")
+[sub_resource type="ImageTexture" id="ImageTexture_o8cbb"]
+image = SubResource("Image_weicd")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_weicd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o3yd7"]
 render_priority = 0
-shader = ExtResource("2_qnm5v")
-shader_parameter/albedo_tex = SubResource("ImageTexture_ltrki")
+shader = ExtResource("2_q3as2")
+shader_parameter/albedo_tex = SubResource("ImageTexture_o8cbb")
 shader_parameter/tint = null
 shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = null
 shader_parameter/color_depth = null
 
-[node name="shoes_heist_escape" type="Node3D" unique_id=99318966]
-script = ExtResource("1_l6fk5")
+[node name="shoes_heist_escape" type="Node3D" unique_id=1985132602]
+script = ExtResource("1_qnm5v")
 music = "explore"
 ambient_color = Color(0.627451, 0.65882355, 0.8156863, 1)
 ambient_energy = 0.5
@@ -44,158 +45,158 @@ sun_energy = 0.35
 sun_color = Color(0.7529412, 0.78431374, 1, 1)
 background = Color(0.0627451, 0.078431375, 0.17254902, 1)
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1301985323]
-navigation_mesh = SubResource("NavigationMesh_7rsh7")
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1455209089]
+navigation_mesh = SubResource("NavigationMesh_v2dbv")
 
-[node name="Roof" type="CSGBox3D" parent="Geometry" unique_id=1108618133]
+[node name="Roof" type="CSGBox3D" parent="Geometry" unique_id=119688640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(16, 0.5, 10)
-material = SubResource("ShaderMaterial_weicd")
-script = ExtResource("3_q3as2")
+material = SubResource("ShaderMaterial_o3yd7")
+script = ExtResource("3_ae3jr")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 
-[node name="Chimney1" type="Node3D" parent="Geometry" unique_id=984367649]
+[node name="Chimney1" type="Node3D" parent="Geometry" unique_id=273254548]
 transform = Transform3D(-0.26136324, 0, 0.96524054, 0, 1, 0, -0.96524054, 0, -0.26136324, -8.193607, 0, -4.6625133)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_talla"
 
-[node name="Chimney2" type="Node3D" parent="Geometry" unique_id=1413942228]
+[node name="Chimney2" type="Node3D" parent="Geometry" unique_id=991733846]
 transform = Transform3D(-0.26208347, 0, 0.9650452, 0, 1, 0, -0.9650452, 0, -0.26208347, -8.301566, 0, 5.1315937)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney3" type="Node3D" parent="Geometry" unique_id=1154164581]
+[node name="Chimney3" type="Node3D" parent="Geometry" unique_id=314505106]
 transform = Transform3D(0.631177, 0, -0.7756388, 0, 1, 0, 0.7756388, 0, 0.631177, -6.3896956, 0, -4.910514)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney4" type="Node3D" parent="Geometry" unique_id=451116509]
+[node name="Chimney4" type="Node3D" parent="Geometry" unique_id=564256956]
 transform = Transform3D(0.5562754, 0, 0.830998, 0, 1, 0, -0.830998, 0, 0.5562754, -6.27355, 0, 4.616292)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney5" type="Node3D" parent="Geometry" unique_id=71493555]
+[node name="Chimney5" type="Node3D" parent="Geometry" unique_id=878023497]
 transform = Transform3D(-0.596998, 0, -0.80224276, 0, 1, 0, 0.80224276, 0, -0.596998, -3.6264887, 0, -4.6425395)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney6" type="Node3D" parent="Geometry" unique_id=124481998]
+[node name="Chimney6" type="Node3D" parent="Geometry" unique_id=402074364]
 transform = Transform3D(0.026024101, 0, 0.9996613, 0, 1, 0, -0.9996613, 0, 0.026024101, -4.058724, 0, 5.1772537)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_tallb"
 
-[node name="Chimney7" type="Node3D" parent="Geometry" unique_id=363826998]
+[node name="Chimney7" type="Node3D" parent="Geometry" unique_id=1347365021]
 transform = Transform3D(-0.9917277, 0, -0.12835953, 0, 1, 0, 0.12835953, 0, -0.9917277, -1.8033128, 0, -4.754769)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney8" type="Node3D" parent="Geometry" unique_id=1299235753]
+[node name="Chimney8" type="Node3D" parent="Geometry" unique_id=2057743883]
 transform = Transform3D(-0.5537619, 0, 0.83267504, 0, 1, 0, -0.83267504, 0, -0.5537619, -2.159328, 0, 4.927476)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney9" type="Node3D" parent="Geometry" unique_id=1549668576]
+[node name="Chimney9" type="Node3D" parent="Geometry" unique_id=834247955]
 transform = Transform3D(-0.9795401, 0, 0.20124897, 0, 1, 0, -0.20124897, 0, -0.9795401, 0.17692861, 0, -4.6515145)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney10" type="Node3D" parent="Geometry" unique_id=996078883]
+[node name="Chimney10" type="Node3D" parent="Geometry" unique_id=320065935]
 transform = Transform3D(0.42296135, 0, 0.9061477, 0, 1, 0, -0.9061477, 0, 0.42296135, -0.3229604, 0, 5.234121)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney11" type="Node3D" parent="Geometry" unique_id=1856131481]
+[node name="Chimney11" type="Node3D" parent="Geometry" unique_id=1457442691]
 transform = Transform3D(-0.99430996, 0, -0.10652542, 0, 1, 0, 0.10652542, 0, -0.99430996, 2.098902, 0, -4.792841)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_talla"
 
-[node name="Chimney12" type="Node3D" parent="Geometry" unique_id=1212522719]
+[node name="Chimney12" type="Node3D" parent="Geometry" unique_id=853627730]
 transform = Transform3D(-0.9366918, 0, -0.35015488, 0, 1, 0, 0.35015488, 0, -0.9366918, 1.6751983, 0, 5.3387146)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney13" type="Node3D" parent="Geometry" unique_id=1376161444]
+[node name="Chimney13" type="Node3D" parent="Geometry" unique_id=44583140]
 transform = Transform3D(0.55739695, 0, 0.83024615, 0, 1, 0, -0.83024615, 0, 0.55739695, 3.739402, 0, -5.0367403)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney14" type="Node3D" parent="Geometry" unique_id=1111596266]
+[node name="Chimney14" type="Node3D" parent="Geometry" unique_id=1742994352]
 transform = Transform3D(0.49532425, 0, -0.8687082, 0, 1, 0, 0.8687082, 0, 0.49532425, 3.7459931, 0, 5.389502)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney15" type="Node3D" parent="Geometry" unique_id=2056668477]
+[node name="Chimney15" type="Node3D" parent="Geometry" unique_id=329159665]
 transform = Transform3D(0.69135267, 0, -0.72251743, 0, 1, 0, 0.72251743, 0, 0.69135267, 6.1137395, 0, -5.0376534)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney16" type="Node3D" parent="Geometry" unique_id=1557326127]
+[node name="Chimney16" type="Node3D" parent="Geometry" unique_id=86820026]
 transform = Transform3D(-0.43826506, 0, 0.8988458, 0, 1, 0, -0.8988458, 0, -0.43826506, 6.0406466, 0, 4.7248983)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_tallb"
 
-[node name="Chimney17" type="Node3D" parent="Geometry" unique_id=2133153529]
+[node name="Chimney17" type="Node3D" parent="Geometry" unique_id=1071873646]
 transform = Transform3D(0.7094962, 0, 0.7047093, 0, 1, 0, -0.7047093, 0, 0.7094962, 7.8633566, 0, -5.2704687)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney18" type="Node3D" parent="Geometry" unique_id=1019820437]
+[node name="Chimney18" type="Node3D" parent="Geometry" unique_id=924686539]
 transform = Transform3D(-0.8908011, 0, 0.45439354, 0, 1, 0, -0.45439354, 0, -0.8908011, 7.8519745, 0, 5.363321)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_talla"
 
-[node name="Chimney19" type="Node3D" parent="Geometry" unique_id=886271718]
+[node name="Chimney19" type="Node3D" parent="Geometry" unique_id=1724147575]
 transform = Transform3D(0.18040568, 0, -0.9835923, 0, 1, 0, 0.9835923, 0, 0.18040568, -7.7266607, 0, -2.7267137)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_talla"
 
-[node name="Chimney20" type="Node3D" parent="Geometry" unique_id=319072900]
+[node name="Chimney20" type="Node3D" parent="Geometry" unique_id=2146191612]
 transform = Transform3D(0.33901486, 0, -0.940781, 0, 1, 0, 0.940781, 0, 0.33901486, 8.38433, 0, -2.842295)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_tallb"
 
-[node name="Chimney21" type="Node3D" parent="Geometry" unique_id=1510710334]
+[node name="Chimney21" type="Node3D" parent="Geometry" unique_id=1947432260]
 transform = Transform3D(-0.892893, 0, 0.45026886, 0, 1, 0, -0.45026886, 0, -0.892893, 8.254533, 0, -1.3248097)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_tallb"
 
-[node name="Chimney22" type="Node3D" parent="Geometry" unique_id=754660153]
+[node name="Chimney22" type="Node3D" parent="Geometry" unique_id=1607951780]
 transform = Transform3D(-0.7300153, 0, -0.6834308, 0, 1, 0, 0.6834308, 0, -0.7300153, 8.190043, 0, 1.2403986)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_stone_talla"
 
-[node name="Chimney23" type="Node3D" parent="Geometry" unique_id=1122846627]
+[node name="Chimney23" type="Node3D" parent="Geometry" unique_id=1531632008]
 transform = Transform3D(-0.047621276, 0, 0.9988655, 0, 1, 0, -0.9988655, 0, -0.047621276, -7.8322, 0, 2.6428623)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Chimney24" type="Node3D" parent="Geometry" unique_id=904836077]
+[node name="Chimney24" type="Node3D" parent="Geometry" unique_id=187653900]
 transform = Transform3D(0.9999838, 0, -0.0056975214, 0, 1, 0, 0.0056975214, 0, 0.9999838, 8.162725, 0, 2.9745784)
-script = ExtResource("4_ae3jr")
+script = ExtResource("4_lfrx4")
 prop = "nature_rock_largea"
 
-[node name="Start" type="Marker3D" parent="." unique_id=2122398755]
+[node name="Start" type="Marker3D" parent="." unique_id=2012816514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 0)
-script = ExtResource("5_lfrx4")
+script = ExtResource("5_e3an2")
 
-[node name="FromPantry" type="Marker3D" parent="." unique_id=928729876]
+[node name="FromPantry" type="Marker3D" parent="." unique_id=1445353850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 0)
-script = ExtResource("5_lfrx4")
+script = ExtResource("5_e3an2")
 spawn_name = "from_pantry"
 
-[node name="ToPantry" type="Marker3D" parent="." unique_id=1906869661]
+[node name="ToPantry" type="Marker3D" parent="." unique_id=130207133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 0)
-script = ExtResource("6_e3an2")
+script = ExtResource("6_y4imo")
 to_room = "shoes_heist_pantry"
 to_spawn = "from_escape"
 label = "Pantry cellar"
 radius = 1.1
 
-[node name="Owl" type="Marker3D" parent="." unique_id=806040036]
+[node name="Owl" type="Marker3D" parent="." unique_id=509795168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.4)
-script = ExtResource("7_y4imo")
+script = ExtResource("7_7x7lk")
 unit_id = "shoes_owl"
 faction = "neutral"
 role = "hold"
@@ -203,26 +204,32 @@ group = "owl"
 hostile_flag = "owl_hostile"
 dialogue = "heist_owl"
 
-[node name="Drainpipe" type="Marker3D" parent="." unique_id=1150533171]
+[node name="OwlWatch" type="Marker3D" parent="." unique_id=883223341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.4)
+script = ExtResource("8_7rsh7")
+cutscene = "heist_owl_watch"
+radius = 3.0
+
+[node name="Drainpipe" type="Marker3D" parent="." unique_id=78431733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 3)
-script = ExtResource("8_7x7lk")
+script = ExtResource("9_p3tmd")
 kind = "heist_gutter"
 prop = "survival_signpost_single"
 
-[node name="Clothesline" type="Marker3D" parent="." unique_id=553104359]
+[node name="Clothesline" type="Marker3D" parent="." unique_id=717409242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 3)
-script = ExtResource("8_7x7lk")
+script = ExtResource("9_p3tmd")
 kind = "heist_line"
 prop = "survival_signpost"
 
-[node name="HayCart" type="Marker3D" parent="." unique_id=1797145238]
+[node name="HayCart" type="Marker3D" parent="." unique_id=829634624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -3)
-script = ExtResource("8_7x7lk")
+script = ExtResource("9_p3tmd")
 kind = "heist_hay"
 prop = "survival_resource_wood"
 
-[node name="Getaway" type="Marker3D" parent="." unique_id=548445532]
+[node name="Getaway" type="Marker3D" parent="." unique_id=2019443195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 0.4)
-script = ExtResource("8_7x7lk")
+script = ExtResource("9_p3tmd")
 kind = "heist_finish"
 prop = "nature_stump_round"

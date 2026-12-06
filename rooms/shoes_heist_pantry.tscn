@@ -1,63 +1,64 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/room.gd" id="1_thc7i"]
-[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_iernc"]
-[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="3_ou438"]
-[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="4_iqfuh"]
-[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="5_ooulg"]
-[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="6_ijox1"]
-[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="7_n0sx8"]
-[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="8_jic0h"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_iernc"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_ou438"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="3_iqfuh"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="4_ooulg"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="5_ijox1"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="6_n0sx8"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="7_jic0h"]
+[ext_resource type="Script" path="res://scripts/room_nodes/cutscene_trigger.gd" id="8_ek5w0"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="9_dro3p"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_ek5w0"]
+[sub_resource type="NavigationMesh" id="NavigationMesh_ltrki"]
 vertices = PackedVector3Array(-0.4000001, 0.5, -1.3999996, 0.3499999, 0.5, -1.3999996, 0.5999999, 0.5, -2.3999996, -0.6500001, 0.5, -2.3999996, 6.35, 0.5, -5.3999996, -6.4, 0.5, -5.3999996, 6.35, 0.5, -2.3999996, -6.4, 0.5, -2.3999996, -0.6500001, 0.5, -0.6499996, 0.5999999, 0.5, -0.6499996, -6.4, 0.75, 5.3500004, 6.35, 0.75, 5.3500004, -6.4, 0.5, -0.6499996, 6.35, 0.5, -0.6499996)
 polygons = [PackedInt32Array(0, 3, 1), PackedInt32Array(1, 3, 2), PackedInt32Array(3, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(4, 6, 2), PackedInt32Array(3, 7, 5), PackedInt32Array(1, 9, 0), PackedInt32Array(0, 9, 8), PackedInt32Array(9, 11, 8), PackedInt32Array(8, 11, 10), PackedInt32Array(10, 12, 8), PackedInt32Array(9, 13, 11)]
 geometry_parsed_geometry_type = 1
 
-[sub_resource type="Image" id="Image_dro3p"]
+[sub_resource type="Image" id="Image_weicd"]
 data = {
-"data": PackedByteArray(120, 104, 81, 255, 110, 96, 74, 255, 117, 102, 79, 255, 112, 98, 75, 255, 103, 88, 66, 255, 99, 84, 63, 255, 105, 89, 67, 255, 99, 84, 63, 255, 113, 98, 76, 255, 120, 104, 80, 255, 109, 94, 73, 255, 115, 100, 77, 255, 104, 88, 67, 255, 94, 80, 60, 255, 95, 81, 61, 255, 103, 88, 66, 255, 114, 99, 77, 255, 121, 105, 81, 255, 120, 105, 81, 255, 112, 97, 75, 255, 97, 83, 62, 255, 105, 89, 67, 255, 97, 82, 62, 255, 104, 88, 66, 255, 121, 105, 81, 255, 119, 103, 80, 255, 112, 97, 75, 255, 107, 93, 72, 255, 98, 83, 63, 255, 101, 86, 65, 255, 101, 86, 65, 255, 98, 83, 63, 255, 112, 97, 75, 255, 120, 104, 81, 255, 118, 103, 79, 255, 113, 99, 76, 255, 104, 89, 67, 255, 96, 82, 62, 255, 97, 82, 62, 255, 103, 87, 66, 255, 107, 93, 72, 255, 110, 95, 74, 255, 119, 103, 80, 255, 116, 101, 78, 255, 96, 81, 61, 255, 103, 88, 66, 255, 101, 86, 65, 255, 94, 80, 60, 255, 110, 95, 74, 255, 118, 102, 79, 255, 116, 101, 78, 255, 119, 103, 80, 255, 103, 87, 66, 255, 103, 88, 66, 255, 105, 89, 67, 255, 105, 89, 67, 255, 111, 97, 75, 255, 111, 96, 74, 255, 119, 104, 80, 255, 117, 101, 78, 255, 102, 86, 65, 255, 94, 80, 60, 255, 102, 86, 65, 255, 98, 83, 63, 255, 98, 83, 63, 255, 99, 84, 63, 255, 103, 88, 66, 255, 102, 87, 65, 255, 121, 105, 81, 255, 114, 99, 77, 255, 119, 103, 80, 255, 109, 95, 73, 255, 94, 79, 60, 255, 97, 83, 62, 255, 93, 79, 60, 255, 93, 79, 60, 255, 115, 100, 77, 255, 114, 99, 76, 255, 108, 94, 73, 255, 119, 104, 80, 255, 98, 83, 63, 255, 105, 89, 67, 255, 102, 87, 65, 255, 100, 85, 64, 255, 109, 95, 73, 255, 110, 95, 74, 255, 111, 97, 75, 255, 110, 96, 74, 255, 97, 83, 62, 255, 101, 86, 65, 255, 98, 83, 63, 255, 93, 79, 60, 255, 114, 99, 77, 255, 110, 96, 74, 255, 114, 99, 76, 255, 111, 96, 74, 255, 95, 80, 61, 255, 97, 82, 62, 255, 100, 85, 64, 255, 101, 86, 65, 255, 120, 104, 80, 255, 121, 105, 81, 255, 111, 97, 75, 255, 117, 102, 78, 255, 99, 84, 64, 255, 95, 80, 61, 255, 100, 85, 64, 255, 95, 80, 61, 255, 108, 94, 72, 255, 113, 98, 75, 255, 107, 93, 72, 255, 111, 96, 75, 255, 99, 84, 63, 255, 98, 83, 63, 255, 104, 89, 67, 255, 95, 81, 61, 255, 120, 104, 80, 255, 115, 100, 77, 255, 117, 102, 78, 255, 111, 96, 74, 255, 94, 80, 60, 255, 101, 86, 65, 255, 95, 81, 61, 255, 105, 89, 67, 255, 109, 95, 73, 255, 121, 105, 81, 255, 111, 96, 74, 255, 119, 103, 80, 255, 115, 100, 77, 255, 112, 97, 75, 255, 117, 102, 79, 255, 120, 105, 81, 255, 97, 82, 62, 255, 99, 84, 63, 255, 103, 87, 66, 255, 102, 86, 65, 255, 118, 102, 79, 255, 120, 104, 81, 255, 111, 96, 74, 255, 111, 97, 75, 255, 94, 80, 60, 255, 97, 83, 62, 255, 95, 80, 61, 255, 100, 85, 64, 255, 121, 105, 81, 255, 111, 97, 75, 255, 110, 95, 74, 255, 107, 93, 72, 255, 98, 83, 63, 255, 96, 81, 61, 255, 93, 79, 60, 255, 96, 81, 61, 255, 112, 97, 75, 255, 114, 99, 76, 255, 112, 97, 75, 255, 108, 94, 72, 255, 102, 87, 65, 255, 100, 85, 64, 255, 96, 82, 61, 255, 94, 80, 60, 255, 118, 102, 79, 255, 110, 95, 74, 255, 115, 100, 77, 255, 110, 95, 74, 255, 96, 82, 62, 255, 104, 89, 67, 255, 99, 84, 64, 255, 97, 82, 62, 255, 109, 94, 73, 255, 108, 94, 73, 255, 121, 105, 81, 255, 107, 93, 72, 255, 98, 83, 63, 255, 102, 87, 66, 255, 97, 82, 62, 255, 94, 79, 60, 255, 120, 104, 81, 255, 114, 99, 77, 255, 113, 98, 76, 255, 114, 99, 76, 255, 96, 82, 62, 255, 105, 89, 67, 255, 97, 82, 62, 255, 94, 80, 60, 255, 115, 100, 77, 255, 119, 103, 80, 255, 115, 100, 77, 255, 116, 101, 78, 255, 93, 79, 60, 255, 95, 80, 61, 255, 97, 83, 62, 255, 93, 79, 59, 255, 99, 84, 63, 255, 97, 83, 62, 255, 96, 81, 61, 255, 105, 89, 67, 255, 121, 105, 81, 255, 112, 97, 75, 255, 117, 101, 78, 255, 112, 97, 75, 255, 99, 84, 64, 255, 96, 81, 61, 255, 93, 79, 59, 255, 99, 84, 63, 255, 113, 98, 76, 255, 109, 94, 73, 255, 108, 94, 73, 255, 112, 97, 75, 255, 95, 81, 61, 255, 93, 79, 60, 255, 94, 80, 60, 255, 97, 82, 62, 255, 113, 98, 76, 255, 107, 93, 72, 255, 114, 99, 76, 255, 118, 102, 79, 255, 97, 83, 62, 255, 100, 85, 64, 255, 100, 85, 64, 255, 95, 80, 61, 255, 112, 97, 75, 255, 121, 105, 81, 255, 108, 94, 72, 255, 116, 101, 78, 255, 105, 89, 67, 255, 97, 83, 62, 255, 94, 80, 60, 255, 102, 86, 65, 255, 121, 105, 81, 255, 107, 93, 72, 255, 109, 94, 73, 255, 108, 93, 72, 255, 101, 85, 64, 255, 105, 89, 67, 255, 97, 82, 62, 255, 97, 82, 62, 255, 115, 100, 77, 255, 118, 103, 79, 255, 114, 99, 76, 255, 119, 104, 80, 255, 104, 88, 66, 255, 99, 84, 64, 255, 98, 83, 62, 255, 98, 83, 63, 255, 118, 103, 79, 255, 112, 97, 75, 255, 115, 100, 77, 255, 119, 103, 80, 255, 102, 87, 65, 255, 99, 84, 63, 255, 99, 84, 63, 255, 98, 83, 63, 255, 108, 94, 73, 255, 115, 100, 77, 255, 110, 96, 74, 255, 117, 101, 78, 255),
+"data": PackedByteArray(116, 101, 78, 255, 117, 102, 79, 255, 118, 102, 79, 255, 111, 97, 75, 255, 105, 89, 67, 255, 105, 89, 67, 255, 93, 79, 59, 255, 97, 82, 62, 255, 117, 101, 78, 255, 116, 101, 78, 255, 107, 93, 72, 255, 118, 103, 79, 255, 103, 87, 66, 255, 100, 85, 64, 255, 105, 89, 67, 255, 105, 89, 67, 255, 118, 102, 79, 255, 108, 94, 73, 255, 108, 94, 72, 255, 117, 102, 79, 255, 101, 86, 65, 255, 97, 82, 62, 255, 95, 80, 61, 255, 97, 82, 62, 255, 120, 104, 80, 255, 108, 94, 73, 255, 108, 94, 73, 255, 109, 95, 73, 255, 96, 81, 61, 255, 105, 89, 67, 255, 99, 84, 63, 255, 93, 79, 60, 255, 113, 98, 75, 255, 118, 102, 79, 255, 113, 98, 75, 255, 110, 95, 74, 255, 95, 80, 61, 255, 104, 88, 66, 255, 96, 82, 62, 255, 93, 79, 60, 255, 108, 93, 72, 255, 118, 102, 79, 255, 116, 101, 78, 255, 119, 103, 80, 255, 96, 81, 61, 255, 103, 88, 66, 255, 96, 81, 61, 255, 99, 84, 63, 255, 115, 100, 77, 255, 120, 105, 81, 255, 120, 104, 80, 255, 117, 101, 78, 255, 104, 89, 67, 255, 95, 81, 61, 255, 103, 87, 66, 255, 97, 82, 62, 255, 108, 94, 73, 255, 114, 99, 76, 255, 121, 105, 81, 255, 108, 94, 72, 255, 101, 86, 65, 255, 101, 86, 65, 255, 94, 80, 60, 255, 102, 86, 65, 255, 95, 81, 61, 255, 104, 88, 66, 255, 94, 80, 60, 255, 105, 89, 67, 255, 119, 103, 80, 255, 113, 98, 76, 255, 120, 105, 81, 255, 119, 103, 80, 255, 94, 80, 60, 255, 98, 83, 63, 255, 103, 88, 66, 255, 97, 83, 62, 255, 116, 101, 78, 255, 118, 102, 79, 255, 109, 94, 73, 255, 119, 104, 80, 255, 94, 79, 60, 255, 103, 87, 66, 255, 96, 82, 61, 255, 105, 89, 67, 255, 111, 97, 75, 255, 116, 100, 77, 255, 110, 95, 74, 255, 111, 97, 75, 255, 104, 88, 67, 255, 101, 86, 65, 255, 97, 82, 62, 255, 97, 82, 62, 255, 112, 98, 75, 255, 107, 93, 72, 255, 108, 94, 72, 255, 113, 98, 76, 255, 103, 87, 66, 255, 105, 89, 67, 255, 97, 82, 62, 255, 100, 85, 64, 255, 113, 98, 76, 255, 115, 100, 77, 255, 118, 102, 79, 255, 120, 104, 80, 255, 98, 83, 62, 255, 103, 87, 66, 255, 105, 89, 67, 255, 95, 80, 61, 255, 109, 95, 73, 255, 116, 100, 78, 255, 117, 101, 78, 255, 112, 97, 75, 255, 93, 79, 60, 255, 98, 83, 63, 255, 103, 87, 66, 255, 96, 82, 62, 255, 120, 104, 81, 255, 109, 95, 73, 255, 119, 103, 80, 255, 108, 94, 73, 255, 102, 86, 65, 255, 103, 87, 66, 255, 94, 79, 60, 255, 99, 84, 63, 255, 121, 105, 81, 255, 120, 105, 81, 255, 121, 105, 81, 255, 117, 102, 79, 255, 114, 99, 77, 255, 109, 94, 73, 255, 119, 103, 80, 255, 116, 101, 78, 255, 95, 81, 61, 255, 103, 88, 66, 255, 95, 80, 61, 255, 100, 85, 64, 255, 110, 95, 74, 255, 112, 97, 75, 255, 108, 94, 73, 255, 113, 98, 76, 255, 98, 83, 63, 255, 95, 80, 61, 255, 100, 85, 64, 255, 102, 87, 65, 255, 117, 102, 78, 255, 119, 104, 80, 255, 117, 102, 79, 255, 115, 100, 77, 255, 98, 83, 63, 255, 101, 86, 65, 255, 105, 89, 67, 255, 103, 88, 66, 255, 121, 105, 81, 255, 115, 100, 77, 255, 108, 94, 72, 255, 111, 96, 74, 255, 103, 87, 66, 255, 93, 79, 59, 255, 105, 89, 67, 255, 98, 83, 62, 255, 107, 93, 72, 255, 119, 104, 80, 255, 114, 99, 77, 255, 116, 101, 78, 255, 96, 81, 61, 255, 103, 88, 66, 255, 104, 88, 67, 255, 102, 86, 65, 255, 114, 99, 76, 255, 118, 102, 79, 255, 108, 94, 73, 255, 116, 101, 78, 255, 99, 84, 64, 255, 102, 86, 65, 255, 105, 89, 67, 255, 98, 83, 62, 255, 110, 95, 74, 255, 109, 94, 73, 255, 110, 96, 74, 255, 117, 102, 78, 255, 105, 89, 67, 255, 100, 84, 64, 255, 102, 86, 65, 255, 97, 83, 62, 255, 111, 97, 75, 255, 114, 99, 76, 255, 119, 103, 80, 255, 111, 97, 75, 255, 105, 89, 67, 255, 100, 85, 64, 255, 96, 82, 62, 255, 102, 87, 65, 255, 101, 86, 65, 255, 95, 81, 61, 255, 102, 87, 65, 255, 102, 86, 65, 255, 118, 103, 79, 255, 116, 101, 78, 255, 120, 104, 81, 255, 121, 105, 81, 255, 101, 86, 65, 255, 99, 84, 63, 255, 103, 87, 66, 255, 94, 80, 60, 255, 113, 98, 76, 255, 118, 103, 79, 255, 119, 103, 80, 255, 109, 95, 73, 255, 100, 84, 64, 255, 104, 88, 66, 255, 97, 82, 62, 255, 104, 88, 67, 255, 112, 97, 75, 255, 112, 97, 75, 255, 117, 102, 79, 255, 121, 105, 81, 255, 98, 83, 62, 255, 104, 89, 67, 255, 95, 80, 61, 255, 96, 81, 61, 255, 120, 105, 81, 255, 116, 101, 78, 255, 110, 95, 74, 255, 118, 103, 79, 255, 98, 83, 63, 255, 97, 83, 62, 255, 97, 82, 62, 255, 100, 85, 64, 255, 112, 97, 75, 255, 120, 104, 80, 255, 114, 99, 77, 255, 107, 93, 72, 255, 97, 82, 62, 255, 100, 85, 64, 255, 103, 88, 66, 255, 96, 82, 62, 255, 118, 103, 79, 255, 118, 102, 79, 255, 118, 103, 79, 255, 120, 104, 81, 255, 95, 80, 60, 255, 103, 87, 66, 255, 98, 83, 63, 255, 94, 80, 60, 255, 115, 99, 77, 255, 113, 98, 76, 255, 113, 98, 76, 255, 121, 105, 81, 255, 102, 86, 65, 255, 101, 86, 65, 255, 100, 85, 64, 255, 101, 86, 65, 255, 120, 105, 81, 255, 118, 102, 79, 255, 115, 100, 77, 255, 114, 99, 77, 255),
 "format": "RGBA8",
 "height": 16,
 "mipmaps": false,
 "width": 16
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_ltrki"]
-image = SubResource("Image_dro3p")
+[sub_resource type="ImageTexture" id="ImageTexture_o8cbb"]
+image = SubResource("Image_weicd")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_weicd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o3yd7"]
 render_priority = 0
-shader = ExtResource("2_iernc")
-shader_parameter/albedo_tex = SubResource("ImageTexture_ltrki")
+shader = ExtResource("2_ou438")
+shader_parameter/albedo_tex = SubResource("ImageTexture_o8cbb")
 shader_parameter/tint = null
 shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = null
 shader_parameter/color_depth = null
 
-[sub_resource type="Image" id="Image_e733e"]
+[sub_resource type="Image" id="Image_0u0p2"]
 data = {
-"data": PackedByteArray(84, 84, 95, 255, 88, 88, 99, 255, 89, 89, 101, 255, 88, 88, 100, 255, 68, 68, 78, 255, 73, 73, 83, 255, 73, 73, 84, 255, 72, 72, 82, 255, 79, 79, 89, 255, 88, 88, 100, 255, 86, 86, 97, 255, 85, 85, 97, 255, 73, 73, 84, 255, 73, 73, 84, 255, 70, 70, 81, 255, 69, 69, 79, 255, 80, 80, 91, 255, 79, 79, 90, 255, 87, 87, 99, 255, 81, 81, 92, 255, 73, 73, 84, 255, 69, 69, 79, 255, 72, 72, 83, 255, 68, 68, 78, 255, 81, 81, 92, 255, 87, 87, 99, 255, 84, 84, 96, 255, 81, 81, 91, 255, 70, 70, 80, 255, 70, 70, 80, 255, 70, 70, 80, 255, 70, 70, 81, 255, 82, 82, 93, 255, 88, 88, 99, 255, 85, 85, 96, 255, 86, 86, 97, 255, 65, 65, 75, 255, 70, 70, 80, 255, 66, 66, 76, 255, 67, 67, 77, 255, 84, 84, 95, 255, 81, 81, 92, 255, 85, 85, 96, 255, 87, 87, 99, 255, 72, 72, 83, 255, 66, 66, 76, 255, 73, 73, 84, 255, 71, 71, 82, 255, 82, 82, 93, 255, 87, 87, 99, 255, 81, 81, 92, 255, 85, 85, 97, 255, 71, 71, 82, 255, 71, 71, 82, 255, 71, 71, 82, 255, 71, 71, 82, 255, 88, 88, 99, 255, 84, 84, 95, 255, 88, 88, 100, 255, 80, 80, 90, 255, 72, 72, 83, 255, 67, 67, 77, 255, 72, 72, 83, 255, 66, 66, 76, 255, 73, 73, 84, 255, 73, 73, 84, 255, 72, 72, 83, 255, 66, 66, 76, 255, 89, 89, 101, 255, 82, 82, 93, 255, 82, 82, 93, 255, 86, 86, 97, 255, 73, 73, 84, 255, 65, 65, 75, 255, 65, 65, 75, 255, 68, 68, 78, 255, 85, 85, 97, 255, 87, 87, 98, 255, 79, 79, 90, 255, 83, 83, 95, 255, 70, 70, 80, 255, 66, 66, 75, 255, 73, 73, 83, 255, 70, 70, 80, 255, 86, 86, 97, 255, 86, 86, 98, 255, 83, 83, 94, 255, 87, 87, 98, 255, 71, 71, 82, 255, 68, 68, 79, 255, 66, 66, 76, 255, 68, 68, 78, 255, 83, 83, 94, 255, 85, 85, 97, 255, 82, 82, 93, 255, 80, 80, 90, 255, 68, 68, 78, 255, 71, 71, 81, 255, 72, 72, 83, 255, 73, 73, 84, 255, 85, 85, 97, 255, 85, 85, 96, 255, 89, 89, 101, 255, 87, 87, 99, 255, 70, 70, 81, 255, 66, 66, 76, 255, 66, 66, 76, 255, 72, 72, 83, 255, 87, 87, 99, 255, 83, 83, 95, 255, 89, 89, 101, 255, 87, 87, 99, 255, 73, 73, 84, 255, 70, 70, 80, 255, 70, 70, 80, 255, 66, 66, 76, 255, 83, 83, 94, 255, 84, 84, 95, 255, 80, 80, 90, 255, 87, 87, 98, 255, 67, 67, 77, 255, 73, 73, 84, 255, 70, 70, 81, 255, 66, 66, 76, 255, 86, 86, 98, 255, 83, 83, 94, 255, 84, 84, 95, 255, 81, 81, 92, 255, 88, 88, 99, 255, 81, 81, 92, 255, 88, 88, 100, 255, 89, 89, 101, 255, 73, 73, 84, 255, 70, 70, 80, 255, 66, 66, 76, 255, 69, 69, 80, 255, 87, 87, 98, 255, 79, 79, 90, 255, 83, 83, 94, 255, 82, 82, 93, 255, 68, 68, 78, 255, 72, 72, 83, 255, 69, 69, 80, 255, 67, 67, 77, 255, 89, 89, 101, 255, 87, 87, 98, 255, 83, 83, 94, 255, 89, 89, 101, 255, 73, 73, 84, 255, 69, 69, 79, 255, 65, 65, 74, 255, 67, 67, 77, 255, 84, 84, 95, 255, 80, 80, 91, 255, 86, 86, 98, 255, 80, 80, 91, 255, 71, 71, 81, 255, 71, 71, 82, 255, 71, 71, 81, 255, 67, 67, 77, 255, 88, 88, 100, 255, 89, 89, 101, 255, 87, 87, 99, 255, 88, 88, 99, 255, 72, 72, 83, 255, 72, 72, 83, 255, 68, 68, 78, 255, 65, 65, 74, 255, 81, 81, 91, 255, 85, 85, 97, 255, 88, 88, 100, 255, 83, 83, 94, 255, 65, 65, 74, 255, 65, 65, 75, 255, 71, 71, 81, 255, 65, 65, 75, 255, 81, 81, 91, 255, 87, 87, 98, 255, 86, 86, 98, 255, 89, 89, 101, 255, 69, 69, 79, 255, 66, 66, 75, 255, 69, 69, 79, 255, 71, 71, 82, 255, 89, 89, 101, 255, 82, 82, 93, 255, 88, 88, 100, 255, 88, 88, 99, 255, 65, 65, 75, 255, 65, 65, 75, 255, 70, 70, 80, 255, 72, 72, 83, 255, 71, 71, 82, 255, 66, 66, 76, 255, 70, 70, 80, 255, 68, 68, 78, 255, 81, 81, 92, 255, 81, 81, 92, 255, 88, 88, 100, 255, 80, 80, 91, 255, 72, 72, 83, 255, 72, 72, 82, 255, 73, 73, 83, 255, 67, 67, 78, 255, 83, 83, 95, 255, 79, 79, 90, 255, 83, 83, 95, 255, 82, 82, 93, 255, 71, 71, 82, 255, 69, 69, 79, 255, 73, 73, 83, 255, 71, 71, 82, 255, 89, 89, 101, 255, 88, 88, 100, 255, 82, 82, 93, 255, 87, 87, 99, 255, 72, 72, 83, 255, 73, 73, 84, 255, 65, 65, 74, 255, 73, 73, 84, 255, 79, 79, 90, 255, 86, 86, 97, 255, 82, 82, 93, 255, 89, 89, 101, 255, 66, 66, 76, 255, 73, 73, 84, 255, 65, 65, 75, 255, 69, 69, 80, 255, 87, 87, 98, 255, 84, 84, 95, 255, 83, 83, 94, 255, 79, 79, 90, 255, 65, 65, 75, 255, 68, 68, 78, 255, 67, 67, 78, 255, 69, 69, 80, 255, 86, 86, 97, 255, 88, 88, 100, 255, 88, 88, 100, 255, 88, 88, 100, 255, 68, 68, 79, 255, 67, 67, 77, 255, 70, 70, 80, 255, 70, 70, 80, 255, 87, 87, 98, 255, 79, 79, 89, 255, 82, 82, 93, 255, 87, 87, 98, 255, 67, 67, 77, 255, 69, 69, 80, 255, 71, 71, 82, 255, 65, 65, 75, 255, 81, 81, 92, 255, 88, 88, 100, 255, 85, 85, 97, 255, 83, 83, 94, 255),
+"data": PackedByteArray(80, 80, 91, 255, 82, 82, 92, 255, 84, 84, 95, 255, 86, 86, 98, 255, 73, 73, 84, 255, 72, 72, 82, 255, 70, 70, 80, 255, 72, 72, 83, 255, 80, 80, 91, 255, 89, 89, 101, 255, 81, 81, 92, 255, 84, 84, 95, 255, 69, 69, 80, 255, 66, 66, 76, 255, 68, 68, 78, 255, 69, 69, 79, 255, 88, 88, 99, 255, 86, 86, 98, 255, 85, 85, 96, 255, 88, 88, 99, 255, 65, 65, 75, 255, 66, 66, 75, 255, 71, 71, 82, 255, 70, 70, 81, 255, 87, 87, 99, 255, 84, 84, 95, 255, 79, 79, 89, 255, 79, 79, 90, 255, 67, 67, 77, 255, 69, 69, 80, 255, 72, 72, 82, 255, 70, 70, 81, 255, 87, 87, 99, 255, 89, 89, 101, 255, 87, 87, 98, 255, 80, 80, 91, 255, 66, 66, 76, 255, 69, 69, 80, 255, 67, 67, 77, 255, 65, 65, 75, 255, 88, 88, 100, 255, 84, 84, 95, 255, 85, 85, 97, 255, 79, 79, 90, 255, 70, 70, 81, 255, 69, 69, 80, 255, 67, 67, 77, 255, 65, 65, 75, 255, 79, 79, 90, 255, 88, 88, 99, 255, 82, 82, 92, 255, 88, 88, 99, 255, 66, 66, 76, 255, 72, 72, 83, 255, 65, 65, 75, 255, 68, 68, 78, 255, 79, 79, 89, 255, 83, 83, 95, 255, 82, 82, 93, 255, 82, 82, 93, 255, 72, 72, 83, 255, 70, 70, 80, 255, 70, 70, 81, 255, 72, 72, 82, 255, 70, 70, 81, 255, 67, 67, 78, 255, 72, 72, 82, 255, 67, 67, 78, 255, 86, 86, 97, 255, 83, 83, 95, 255, 83, 83, 94, 255, 88, 88, 100, 255, 72, 72, 83, 255, 67, 67, 77, 255, 66, 66, 76, 255, 71, 71, 82, 255, 79, 79, 89, 255, 84, 84, 96, 255, 85, 85, 97, 255, 87, 87, 98, 255, 67, 67, 77, 255, 65, 65, 75, 255, 70, 70, 81, 255, 67, 67, 77, 255, 81, 81, 91, 255, 89, 89, 101, 255, 83, 83, 94, 255, 87, 87, 98, 255, 65, 65, 74, 255, 72, 72, 83, 255, 70, 70, 80, 255, 65, 65, 74, 255, 80, 80, 91, 255, 89, 89, 101, 255, 82, 82, 94, 255, 87, 87, 99, 255, 71, 71, 81, 255, 65, 65, 75, 255, 72, 72, 83, 255, 70, 70, 81, 255, 81, 81, 92, 255, 80, 80, 91, 255, 80, 80, 91, 255, 89, 89, 101, 255, 70, 70, 80, 255, 65, 65, 75, 255, 65, 65, 75, 255, 69, 69, 79, 255, 83, 83, 94, 255, 89, 89, 101, 255, 79, 79, 90, 255, 84, 84, 96, 255, 65, 65, 75, 255, 71, 71, 82, 255, 70, 70, 80, 255, 66, 66, 75, 255, 81, 81, 92, 255, 88, 88, 100, 255, 83, 83, 94, 255, 88, 88, 100, 255, 71, 71, 82, 255, 67, 67, 77, 255, 69, 69, 79, 255, 71, 71, 81, 255, 87, 87, 98, 255, 82, 82, 94, 255, 79, 79, 89, 255, 88, 88, 99, 255, 82, 82, 93, 255, 80, 80, 91, 255, 88, 88, 100, 255, 83, 83, 94, 255, 69, 69, 80, 255, 72, 72, 83, 255, 67, 67, 77, 255, 69, 69, 79, 255, 80, 80, 91, 255, 89, 89, 101, 255, 83, 83, 95, 255, 80, 80, 91, 255, 68, 68, 78, 255, 69, 69, 79, 255, 73, 73, 84, 255, 68, 68, 79, 255, 89, 89, 101, 255, 81, 81, 92, 255, 82, 82, 94, 255, 86, 86, 98, 255, 68, 68, 79, 255, 69, 69, 80, 255, 65, 65, 75, 255, 70, 70, 81, 255, 84, 84, 95, 255, 81, 81, 92, 255, 80, 80, 90, 255, 87, 87, 99, 255, 69, 69, 80, 255, 68, 68, 78, 255, 73, 73, 83, 255, 68, 68, 78, 255, 88, 88, 100, 255, 88, 88, 100, 255, 88, 88, 100, 255, 84, 84, 95, 255, 65, 65, 74, 255, 71, 71, 82, 255, 65, 65, 75, 255, 65, 65, 74, 255, 84, 84, 96, 255, 85, 85, 96, 255, 87, 87, 99, 255, 81, 81, 92, 255, 66, 66, 76, 255, 66, 66, 76, 255, 66, 66, 76, 255, 66, 66, 76, 255, 80, 80, 91, 255, 89, 89, 101, 255, 80, 80, 91, 255, 81, 81, 92, 255, 68, 68, 78, 255, 68, 68, 78, 255, 69, 69, 79, 255, 70, 70, 80, 255, 87, 87, 98, 255, 81, 81, 92, 255, 88, 88, 100, 255, 86, 86, 97, 255, 66, 66, 76, 255, 69, 69, 80, 255, 73, 73, 84, 255, 66, 66, 75, 255, 67, 67, 77, 255, 71, 71, 82, 255, 69, 69, 79, 255, 67, 67, 77, 255, 80, 80, 90, 255, 89, 89, 101, 255, 85, 85, 97, 255, 83, 83, 94, 255, 66, 66, 76, 255, 70, 70, 80, 255, 65, 65, 75, 255, 73, 73, 84, 255, 79, 79, 90, 255, 82, 82, 93, 255, 83, 83, 94, 255, 81, 81, 92, 255, 65, 65, 75, 255, 72, 72, 83, 255, 65, 65, 74, 255, 68, 68, 78, 255, 86, 86, 97, 255, 85, 85, 97, 255, 89, 89, 101, 255, 86, 86, 98, 255, 65, 65, 75, 255, 72, 72, 83, 255, 67, 67, 78, 255, 67, 67, 77, 255, 82, 82, 93, 255, 83, 83, 94, 255, 89, 89, 101, 255, 79, 79, 89, 255, 68, 68, 78, 255, 67, 67, 77, 255, 65, 65, 75, 255, 68, 68, 78, 255, 85, 85, 96, 255, 79, 79, 89, 255, 81, 81, 92, 255, 79, 79, 90, 255, 68, 68, 78, 255, 69, 69, 79, 255, 70, 70, 80, 255, 65, 65, 75, 255, 86, 86, 97, 255, 83, 83, 94, 255, 87, 87, 99, 255, 86, 86, 97, 255, 71, 71, 82, 255, 70, 70, 81, 255, 65, 65, 75, 255, 67, 67, 78, 255, 81, 81, 92, 255, 88, 88, 100, 255, 86, 86, 97, 255, 85, 85, 97, 255, 72, 72, 83, 255, 70, 70, 81, 255, 73, 73, 83, 255, 70, 70, 81, 255, 87, 87, 99, 255, 86, 86, 97, 255, 85, 85, 96, 255, 86, 86, 97, 255),
 "format": "RGBA8",
 "height": 16,
 "mipmaps": false,
 "width": 16
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_5epeh"]
-image = SubResource("Image_e733e")
+[sub_resource type="ImageTexture" id="ImageTexture_sycj3"]
+image = SubResource("Image_0u0p2")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ldhnn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eu0xn"]
 render_priority = 0
-shader = ExtResource("2_iernc")
-shader_parameter/albedo_tex = SubResource("ImageTexture_5epeh")
+shader = ExtResource("2_ou438")
+shader_parameter/albedo_tex = SubResource("ImageTexture_sycj3")
 shader_parameter/tint = null
 shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = null
 shader_parameter/color_depth = null
 
-[node name="shoes_heist_pantry" type="Node3D" unique_id=1371723172]
-script = ExtResource("1_thc7i")
+[node name="shoes_heist_pantry" type="Node3D" unique_id=1886785031]
+script = ExtResource("1_iernc")
 music = "explore"
 ambient_color = Color(0.5411765, 0.5411765, 0.6039216, 1)
 ambient_energy = 0.4
@@ -65,125 +66,125 @@ sun_energy = 0.3
 sun_color = Color(1, 0.8784314, 0.6901961, 1)
 background = Color(0.047058824, 0.047058824, 0.078431375, 1)
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1751513902]
-navigation_mesh = SubResource("NavigationMesh_ek5w0")
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1497377311]
+navigation_mesh = SubResource("NavigationMesh_ltrki")
 
-[node name="Flags" type="CSGBox3D" parent="Geometry" unique_id=531688830]
+[node name="Flags" type="CSGBox3D" parent="Geometry" unique_id=1631591691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(14, 0.5, 12)
-material = SubResource("ShaderMaterial_weicd")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_o3yd7")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 
-[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=187632019]
+[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=2053635885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -6.2)
 use_collision = true
 size = Vector3(14.8, 1.2, 0.4)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=874495426]
+[node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=2069877895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 6.2)
 use_collision = true
 size = Vector3(14.8, 1.2, 0.4)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=615582144]
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=830987953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.6, 0)
 use_collision = true
 size = Vector3(0.4, 1.2, 12)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=126338743]
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=223760055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.6, 0)
 use_collision = true
 size = Vector3(0.4, 1.2, 12)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="VaultWallL" type="CSGBox3D" parent="Geometry" unique_id=1737658928]
+[node name="VaultWallL" type="CSGBox3D" parent="Geometry" unique_id=1679520362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.6, -1.5)
 use_collision = true
 size = Vector3(6, 1.2, 0.4)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="VaultWallR" type="CSGBox3D" parent="Geometry" unique_id=437820522]
+[node name="VaultWallR" type="CSGBox3D" parent="Geometry" unique_id=2012446892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.6, -1.5)
 use_collision = true
 size = Vector3(6, 1.2, 0.4)
-material = SubResource("ShaderMaterial_ldhnn")
-script = ExtResource("3_ou438")
+material = SubResource("ShaderMaterial_eu0xn")
+script = ExtResource("3_iqfuh")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 
-[node name="Sacks" type="Node3D" parent="Geometry" unique_id=1796503309]
+[node name="Sacks" type="Node3D" parent="Geometry" unique_id=2105892772]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -6.2, 0, 5.2)
-script = ExtResource("4_iqfuh")
+script = ExtResource("4_ooulg")
 prop = "survival_box"
 
-[node name="Crates" type="Node3D" parent="Geometry" unique_id=782807112]
+[node name="Crates" type="Node3D" parent="Geometry" unique_id=485393104]
 transform = Transform3D(0.9848077, 0, -0.17364845, 0, 1, 0, 0.17364845, 0, 0.9848077, 6.2, 0, 5.2)
-script = ExtResource("4_iqfuh")
+script = ExtResource("4_ooulg")
 prop = "survival_box_large"
 
-[node name="Cask" type="Node3D" parent="Geometry" unique_id=725051423]
+[node name="Cask" type="Node3D" parent="Geometry" unique_id=55164498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -3.2)
-script = ExtResource("4_iqfuh")
+script = ExtResource("4_ooulg")
 prop = "dungeon_barrel"
 
-[node name="Torch" type="Node3D" parent="Geometry" unique_id=1331711721]
+[node name="Torch" type="Node3D" parent="Geometry" unique_id=1338016779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -3.2)
-script = ExtResource("4_iqfuh")
+script = ExtResource("4_ooulg")
 prop = "survival_campfire_stand"
 
-[node name="Start" type="Marker3D" parent="." unique_id=1082584876]
+[node name="Start" type="Marker3D" parent="." unique_id=548513337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
-script = ExtResource("5_ooulg")
+script = ExtResource("5_ijox1")
 
-[node name="FromFestival" type="Marker3D" parent="." unique_id=1694434017]
+[node name="FromFestival" type="Marker3D" parent="." unique_id=1301675584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
-script = ExtResource("5_ooulg")
+script = ExtResource("5_ijox1")
 spawn_name = "from_festival"
 
-[node name="FromEscape" type="Marker3D" parent="." unique_id=1260092665]
+[node name="FromEscape" type="Marker3D" parent="." unique_id=850593512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.2)
-script = ExtResource("5_ooulg")
+script = ExtResource("5_ijox1")
 spawn_name = "from_escape"
 
-[node name="ToFestival" type="Marker3D" parent="." unique_id=1008404042]
+[node name="ToFestival" type="Marker3D" parent="." unique_id=234130185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.4)
-script = ExtResource("6_ijox1")
+script = ExtResource("6_n0sx8")
 to_room = "shoes_heist_festival"
 to_spawn = "from_pantry"
 label = "Festival"
 radius = 1.1
 
-[node name="ToRooftops" type="Marker3D" parent="." unique_id=445887723]
+[node name="ToRooftops" type="Marker3D" parent="." unique_id=729429953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.3)
-script = ExtResource("6_ijox1")
+script = ExtResource("6_n0sx8")
 to_room = "shoes_heist_escape"
 to_spawn = "from_pantry"
 label = "Rooftops"
 radius = 1.1
 
-[node name="Cat" type="Marker3D" parent="." unique_id=874531644]
+[node name="Cat" type="Marker3D" parent="." unique_id=899510181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 1.4)
-script = ExtResource("7_n0sx8")
+script = ExtResource("7_jic0h")
 unit_id = "shoes_cat"
 faction = "neutral"
 role = "hold"
@@ -191,43 +192,49 @@ group = "cat"
 hostile_flag = "cat_hostile"
 dialogue = "heist_cat"
 
-[node name="Trap" type="Marker3D" parent="." unique_id=237481478]
+[node name="CatWatch" type="Marker3D" parent="." unique_id=1359846210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 1.4)
+script = ExtResource("8_ek5w0")
+cutscene = "heist_cat_watch"
+radius = 3.0
+
+[node name="Trap" type="Marker3D" parent="." unique_id=827468598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 1)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_trap"
 
-[node name="SpiceShelf" type="Marker3D" parent="." unique_id=28305703]
+[node name="SpiceShelf" type="Marker3D" parent="." unique_id=1288750036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 3.6)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_shelf"
 prop = "dungeon_wood_structure"
 
-[node name="Pulley" type="Marker3D" parent="." unique_id=841234467]
+[node name="Pulley" type="Marker3D" parent="." unique_id=546885670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 3)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_pulley"
 prop = "survival_workbench_anvil"
 
-[node name="PickleBarrel" type="Marker3D" parent="." unique_id=209870451]
+[node name="PickleBarrel" type="Marker3D" parent="." unique_id=1424709599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -0.6)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_pickles"
 prop = "survival_barrel_open"
 
-[node name="Vent" type="Marker3D" parent="." unique_id=125286456]
+[node name="Vent" type="Marker3D" parent="." unique_id=351553774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -0.5)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_vent"
 prop = "dungeon_rocks"
 
-[node name="VaultDoor" type="Marker3D" parent="." unique_id=1927874212]
+[node name="VaultDoor" type="Marker3D" parent="." unique_id=160042764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_vault"
 prop = "dungeon_chest"
 
-[node name="GrandWheel" type="Marker3D" parent="." unique_id=1430069000]
+[node name="GrandWheel" type="Marker3D" parent="." unique_id=1339256411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.3)
-script = ExtResource("8_jic0h")
+script = ExtResource("9_dro3p")
 kind = "heist_wheel"
 prop = "lpc_objects_kitchen_01"
