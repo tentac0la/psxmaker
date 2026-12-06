@@ -216,8 +216,7 @@
 				"dex": 6,
 				"wil": 15
 			}
-		},
-		"confront": "!ff_hthlux_met"
+		}
 	},
 	"cairn_ff_ealdorman": {
 		"name": "Martin Dorr",
