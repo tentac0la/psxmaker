@@ -1,0 +1,28 @@
+{
+	"_doc": "Cairn gear for A Feast for Flies.",
+	"cairn_ff_shard": {
+		"name": "Shard of Orcus",
+		"slot": "weapon",
+		"damage": "1d8",
+		"price": 0,
+		"desc": "A black blade of the demon prince's bone. d8 damage."
+	},
+	"cairn_ff_tinderbox": {
+		"name": "Tinderbox",
+		"slot": "accessory",
+		"price": 2,
+		"desc": "Flint, steel and dry tinder. For the braziers."
+	},
+	"cairn_ff_necklace": {
+		"name": "Silver necklace",
+		"slot": "accessory",
+		"price": 40,
+		"desc": "Robin Dorr's, taken from the barrow."
+	},
+	"cairn_ff_tome": {
+		"name": "Tome of Gravity Shift",
+		"slot": "accessory",
+		"price": 0,
+		"desc": "Light every brazier and the world turns over."
+	}
+}

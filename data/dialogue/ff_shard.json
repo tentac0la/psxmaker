@@ -1,0 +1,45 @@
+{
+	"_doc": "Feast for Flies: the Shard of Orcus on the altar ends the adventure once H'thlux falls. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A black blade lies on the altar, humming like a hive.",
+			"if": "ff_hthlux_met",
+			"else": "wait",
+			"choices": [
+				{
+					"text": "Take the Shard and leave.",
+					"next": "end"
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"wait": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "H'thlux's flies swarm over the altar."
+		},
+		"end": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "As you lift it, the flies drop from the air like black snow.",
+			"give": {
+				"cairn_ff_shard": 1
+			},
+			"set": {
+				"ff_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "A Feast for Flies",
+				"text": "The barrow is silent and Tiefenwalde can breathe again. Robin Dorr goes home to be buried."
+			}
+		}
+	}
+}

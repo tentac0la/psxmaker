@@ -1,0 +1,31 @@
+{
+	"_doc": "Feast for Flies, room 8: H'thlux, first disciple of Orcus. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "H'thlux",
+			"portrait": "#6a5a3a",
+			"text": "A thing in a coat of living flies rises from a bone throne. \"The Prince's feast is not yet over. You will be the next course.\"",
+			"choices": [
+				{
+					"text": "Fight.",
+					"next": "fight"
+				}
+			]
+		},
+		"fight": {
+			"speaker": "H'thlux",
+			"portrait": "#6a5a3a",
+			"text": "The flies roar.",
+			"set": {
+				"ff_hthlux_met": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "hthlux",
+				"flag": "hthlux_hostile"
+			}
+		}
+	}
+}

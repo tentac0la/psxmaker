@@ -1,0 +1,73 @@
+{
+	"_doc": "Feast for Flies: the upside-down stairs. With every brazier lit, gravity turns (DEX save or d4) and you climb to the Sepulcher. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A staircase hangs from the ceiling, steps facing down at you.",
+			"if": "ff_brazier_1 and ff_brazier_2 and ff_brazier_3 and ff_brazier_4",
+			"else": "stuck",
+			"choices": [
+				{
+					"text": "Brace for the turn.",
+					"check": {
+						"skill": "dex",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "land",
+					"failure": "fall"
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"stuck": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Out of reach. The tome spoke of four braziers."
+		},
+		"land": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The world flips. You land on your feet on the ceiling, now the floor, and climb.",
+			"event": {
+				"type": "travel",
+				"room": "ff_sepulcher",
+				"spawn": "start",
+				"text": "The world turns over."
+			}
+		},
+		"fall": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The world flips and you fall upward, hard.",
+			"event": {
+				"type": "ruleset",
+				"harm": 2,
+				"who": "all"
+			},
+			"choices": [
+				{
+					"text": "Climb on.",
+					"next": "climb"
+				}
+			]
+		},
+		"climb": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Bruised, you climb the stairs.",
+			"event": {
+				"type": "travel",
+				"room": "ff_sepulcher",
+				"spawn": "start",
+				"text": "The world turns over."
+			}
+		}
+	}
+}

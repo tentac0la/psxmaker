@@ -1,0 +1,45 @@
+{
+	"_doc": "Feast for Flies: Antonia Markgraf has Robin's necklace. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Antonia Markgraf",
+			"portrait": "#6a5a3a",
+			"text": "Antonia Markgraf keeps her hand at her collar. \"I've nothing to say about that barrow.\"",
+			"choices": [
+				{
+					"text": "Press her about Robin's necklace.",
+					"check": {
+						"skill": "wil",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "confess",
+					"failure": "deny",
+					"if": "ff_told_dorr and !ff_necklace"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"confess": {
+			"speaker": "Antonia Markgraf",
+			"portrait": "#6a5a3a",
+			"text": "She breaks. \"He dared me to go in with him. The spears... I ran. I took the necklace off him first.\" She presses it into your hand.",
+			"give": {
+				"cairn_ff_necklace": 1
+			},
+			"set": {
+				"ff_necklace": true
+			}
+		},
+		"deny": {
+			"speaker": "Antonia Markgraf",
+			"portrait": "#6a5a3a",
+			"text": "\"Get out of my house.\""
+		}
+	}
+}

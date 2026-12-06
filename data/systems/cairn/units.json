@@ -19,5 +19,233 @@
 				"wil": 10
 			}
 		}
+	},
+	"cairn_ff_sellsword": {
+		"name": "Sellsword",
+		"class": "cairn_adventurer",
+		"ruleset": "custom",
+		"system": "cairn",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#7a6a5a",
+		"hp": 5,
+		"equipment": {
+			"weapon": "longsword"
+		},
+		"rs": {
+			"stats": {
+				"str": 14,
+				"dex": 10,
+				"wil": 8
+			}
+		}
+	},
+	"cairn_ff_poacher": {
+		"name": "Poacher",
+		"class": "cairn_adventurer",
+		"ruleset": "custom",
+		"system": "cairn",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#4a6a3a",
+		"hp": 4,
+		"equipment": {
+			"weapon": "dagger",
+			"ranged": "shortbow"
+		},
+		"rs": {
+			"stats": {
+				"str": 9,
+				"dex": 15,
+				"wil": 10
+			}
+		}
+	},
+	"cairn_ff_hedge_witch": {
+		"name": "Hedge witch",
+		"class": "cairn_adventurer",
+		"ruleset": "custom",
+		"system": "cairn",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#5a4a7a",
+		"hp": 3,
+		"equipment": {
+			"weapon": "dagger"
+		},
+		"rs": {
+			"stats": {
+				"str": 8,
+				"dex": 10,
+				"wil": 15
+			}
+		}
+	},
+	"cairn_ff_flies": {
+		"name": "Cloud of black flies",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 6,
+		"armor": 0,
+		"speed": 10,
+		"abilities": [
+			"cairn_ff_bite"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 5,
+				"dex": 15,
+				"wil": 3
+			}
+		},
+		"sprite": "lpc_bat"
+	},
+	"cairn_ff_goblin": {
+		"name": "Transforming goblin",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 4,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"cairn_ff_dagger"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 8,
+				"dex": 12,
+				"wil": 8
+			}
+		},
+		"confront": "!ff_goblins_met"
+	},
+	"cairn_ff_centipede": {
+		"name": "Giant centipede",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 1,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"cairn_ff_sting"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 6,
+				"dex": 14,
+				"wil": 4
+			}
+		},
+		"sprite": "lpc_bat"
+	},
+	"cairn_ff_cultist": {
+		"name": "Insectoid cultist",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 4,
+		"armor": 1,
+		"speed": 7,
+		"abilities": [
+			"cairn_ff_sword"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 10,
+				"dex": 8,
+				"wil": 6
+			}
+		}
+	},
+	"cairn_ff_spider": {
+		"name": "Abyssal spider",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 4,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"cairn_ff_bite"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 8,
+				"dex": 14,
+				"wil": 6
+			}
+		},
+		"sprite": "lpc_bat"
+	},
+	"cairn_ff_hthlux": {
+		"name": "H'thlux",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 10,
+		"armor": 0,
+		"speed": 7,
+		"abilities": [
+			"cairn_ff_wand",
+			"cairn_ff_fire_bolt"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"rs": {
+			"stats": {
+				"str": 12,
+				"dex": 6,
+				"wil": 15
+			}
+		},
+		"confront": "!ff_hthlux_met"
+	},
+	"cairn_ff_ealdorman": {
+		"name": "Martin Dorr",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 4,
+		"speed": 7,
+		"abilities": [
+			"cairn_ff_dagger"
+		],
+		"role": "hold",
+		"sight": 4,
+		"rs": {
+			"stats": {
+				"str": 10,
+				"dex": 10,
+				"wil": 10
+			}
+		}
+	},
+	"cairn_ff_antonia": {
+		"name": "Antonia Markgraf",
+		"ruleset": "custom",
+		"system": "cairn",
+		"hp": 3,
+		"speed": 7,
+		"abilities": [
+			"cairn_ff_dagger"
+		],
+		"role": "hold",
+		"sight": 4,
+		"rs": {
+			"stats": {
+				"str": 8,
+				"dex": 12,
+				"wil": 12
+			}
+		}
 	}
 }

@@ -1,0 +1,54 @@
+{
+	"_doc": "Feast for Flies: Martin Dorr, ealdorman of Tiefenwalde. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Martin Dorr",
+			"portrait": "#6a5a3a",
+			"text": "Flies crawl over every sill in Tiefenwalde. The ealdorman swats at them without noticing anymore. \"They come from the old barrow on the hill. My son Robin went up there three days ago. He has not come back.\"",
+			"choices": [
+				{
+					"text": "We'll find him.",
+					"next": "go",
+					"if": "!ff_quest"
+				},
+				{
+					"text": "Robin is dead. We found him in the barrow.",
+					"if": "ff_robin_found and !ff_told_dorr",
+					"next": "told"
+				},
+				{
+					"text": "The barrow is cleansed.",
+					"if": "ff_done",
+					"next": "thanks"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"go": {
+			"speaker": "Martin Dorr",
+			"portrait": "#6a5a3a",
+			"text": "\"Bring him home, whatever state he's in. And if you can end this plague, the village will pay what it can.\"",
+			"set": {
+				"ff_quest": true
+			}
+		},
+		"told": {
+			"speaker": "Martin Dorr",
+			"portrait": "#6a5a3a",
+			"text": "He is quiet a long time. \"Antonia Markgraf was seen on the hill the same day. Ask her what she knows.\"",
+			"set": {
+				"ff_told_dorr": true
+			}
+		},
+		"thanks": {
+			"speaker": "Martin Dorr",
+			"portrait": "#6a5a3a",
+			"text": "\"The flies are thinning already. Thank you.\""
+		}
+	}
+}

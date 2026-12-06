@@ -504,5 +504,34 @@
 			"fu_tot_temple",
 			"fu_tot_idol"
 		]
+	},
+	"cairn_feast": {
+		"name": "A Feast for Flies (Cairn)",
+		"desc": "A plague of flies has come over the village of Tiefenwalde from the old barrow on the hill, and the ealdorman's son went in and never came out. Find him, and find what is breeding in the dark.",
+		"ruleset": "custom",
+		"system": "cairn",
+		"room": "ff_village",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_cairn_feast": true
+		},
+		"gold": 10,
+		"inventory": {},
+		"companions": [
+			"cairn_ff_sellsword",
+			"cairn_ff_poacher"
+		],
+		"roster": [
+			"cairn_ff_hedge_witch"
+		],
+		"credit": "Adapted from \"A Feast for Flies\" (v1.6) by Fritz-Julius Grafe, licensed under CC BY-SA 4.0; this adaptation's text is likewise CC BY-SA 4.0. Rooms are original, not the published map. Cairn by Yochai Gal (CC BY-SA 4.0). Art: LPC terrain and objects (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
+		"rooms": [
+			"ff_village",
+			"ff_barrow",
+			"ff_nave",
+			"ff_crypt",
+			"ff_sepulcher"
+		]
 	}
 }

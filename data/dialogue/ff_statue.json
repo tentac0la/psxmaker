@@ -1,0 +1,56 @@
+{
+	"_doc": "Feast for Flies, room 4: the statue of Orcus (WIL save or melancholia). Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A statue of a bloated, goat-headed figure, its belly crawling with carved flies. You feel its gaze settle on you.",
+			"if": "!ff_statue_faced",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Hold its stare.",
+					"check": {
+						"skill": "wil",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "hold",
+					"failure": "melancholy"
+				},
+				{
+					"text": "Look away.",
+					"next": ""
+				}
+			]
+		},
+		"hold": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You stare it down. Behind the statue, a carved line marks a gutter leading off into the dark.",
+			"set": {
+				"ff_statue_faced": true
+			}
+		},
+		"melancholy": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A grey weight settles on you. Why go on? It passes, slowly, and leaves you weaker.",
+			"set": {
+				"ff_statue_faced": true
+			},
+			"event": {
+				"type": "ruleset",
+				"harm": 2,
+				"who": "leader"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The statue's eyes are only stone now."
+		}
+	}
+}
