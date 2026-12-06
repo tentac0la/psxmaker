@@ -280,7 +280,8 @@
 			"fu_classic_stone_club"
 		],
 		"role": "aggressive",
-		"sight": 7
+		"sight": 7,
+		"sprite": "lpc_golem"
 	},
 	"fu_classic_giles": {
 		"name": "Giles Fishburne",

@@ -2639,5 +2639,87 @@
 				"first": 0
 			}
 		}
+	},
+	"lpc_golem": {
+		"texture": "res://art/sprites/lpc_golem.png",
+		"frame": [
+			64,
+			96
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 8,
+				"loop": true,
+				"first": 0
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 4,
+				"fps": 8,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 12,
+				"dirs": 1,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
+	},
+	"lpc_golem_fly": {
+		"texture": "res://art/sprites/lpc_golem_fly.png",
+		"frame": [
+			64,
+			96
+		],
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 4,
+				"frames": 2,
+				"fps": 2,
+				"loop": true,
+				"first": 0
+			},
+			"walk": {
+				"row": 4,
+				"dirs": 4,
+				"frames": 7,
+				"fps": 8,
+				"loop": true,
+				"first": 0
+			},
+			"slash": {
+				"row": 8,
+				"dirs": 4,
+				"frames": 4,
+				"fps": 8,
+				"loop": false,
+				"first": 0
+			},
+			"hurt": {
+				"row": 12,
+				"dirs": 1,
+				"frames": 7,
+				"fps": 10,
+				"loop": false,
+				"first": 0
+			}
+		}
 	}
 }
