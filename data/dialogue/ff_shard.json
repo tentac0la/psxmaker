@@ -7,7 +7,7 @@
 			"speaker": "",
 			"portrait": "#222222",
 			"text": "A black blade lies on the altar, humming like a hive.",
-			"if": "ff_hthlux_met",
+			"if": "ff_sepulcher_cleared",
 			"else": "wait",
 			"choices": [
 				{
