@@ -7,7 +7,7 @@
 			"speaker": "",
 			"portrait": "#222222",
 			"text": "The Idol of Tot: a golden statue of a seven-headed monkey on a stone plinth, lit by bronze mirrors.",
-			"if": "tot_giles_dealt",
+			"if": "tot_giles_dealt or fu_tot_idol_cleared",
 			"else": "wait",
 			"choices": [
 				{

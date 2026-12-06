@@ -1,0 +1,25 @@
+{
+	"_doc": "Feast for Flies: arriving in the sepulcher, H'thlux speaks before the fight.",
+	"once_flag": "ff_hthlux_seen",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"camera": "Hthlux",
+			"zoom": 10,
+			"time": 0.8
+		},
+		{
+			"say": "ff_hthlux"
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.5
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

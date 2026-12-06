@@ -143,3 +143,7 @@ func _ff_sepulcher() -> void:
 	_foe("Flies1", "cairn_ff_flies", Vector3(-2.5, 0, -2), "hthlux")
 	_foe("Spider", "cairn_ff_spider", Vector3(2.5, 0, -2), "hthlux")
 	_spawn("Start", "start", Vector3(0, 0, 4))
+	var cut := CutsceneTrigger.new()
+	cut.cutscene = "ff_hthlux_entry"
+	cut.radius = 3.0
+	_marker("EntryCutscene", cut, Vector3(0, 0, 4))

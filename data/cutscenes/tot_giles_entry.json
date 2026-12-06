@@ -1,0 +1,25 @@
+{
+	"_doc": "Temple of Tot: entering the idol chamber, Giles Fishburne makes his offer (deal, duel or fight).",
+	"once_flag": "tot_giles_seen",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"camera": "Giles",
+			"zoom": 10,
+			"time": 0.8
+		},
+		{
+			"say": "tot_giles"
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.5
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

@@ -146,4 +146,8 @@ func _fu_tot_idol() -> void:
 	for p in [["Goon1", Vector3(-3, 0, -2)], ["Goon2", Vector3(3, 0, -2)]]:
 		_foe(p[0], "fu_classic_idol_goon", p[1], "giles")
 	_spawn("FromTemple", "from_temple", Vector3(0, 0, 4.8))
+	var cut := CutsceneTrigger.new()
+	cut.cutscene = "tot_giles_entry"
+	cut.radius = 3.0
+	_marker("EntryCutscene", cut, Vector3(0, 0, 4.8))
 	_pexit("ToTemple", "fu_tot_temple", "from_idol", Vector3(0, 0, 7.1))
