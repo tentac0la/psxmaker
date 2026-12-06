@@ -86,14 +86,16 @@ func _ready() -> void:
 
 
 ## New game: clear flags/rooms and load the starting inventory.
-## Explore music for a room: the room's own "music", else the adventure's "room_music"[room] or "music", else "explore".
+## Explore music for a room, first match wins: the adventure's "room_music"[room]; the room's own
+## "music" if it names a real track other than the generic "explore"; the adventure's "music"; "explore".
 func explore_music(room_id: String, room_music: String) -> String:
-	if room_music != "":
-		return room_music
 	var adv: Dictionary = load_json("res://data/adventures.json").get(adventure, {}) if adventure != "" else {}
 	var per_room: Dictionary = adv.get("room_music", {})
 	if per_room.has(room_id):
 		return str(per_room[room_id])
+	var tracks: Dictionary = load_json("res://data/audio.json").get("music", {})
+	if room_music != "" and room_music != "explore" and tracks.has(room_music):
+		return room_music
 	return str(adv.get("music", "explore"))
 
 
