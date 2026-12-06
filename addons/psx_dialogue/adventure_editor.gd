@@ -211,6 +211,8 @@ func _show() -> void:
 			_put(a, "rooms", lst))
 		rg.add_child(cb)
 
+	_music_section(a)
+
 	_heading(_form, "Description and credit")
 	var ds := LineEdit.new()
 	ds.text = str(a.get("desc", ""))
@@ -231,6 +233,58 @@ func _show() -> void:
 		sel = ""
 		_changed(true)
 		_show())
+
+
+## Music: explore / battle / credits tracks, per-room overrides, each with a preview button.
+func _music_section(a: Dictionary) -> void:
+	_heading(_form, "Music")
+	_hint(_form, "Tracks from data/audio.json \"music\". Blank = the game's default (explore / combat theme / title music).")
+	var tracks: Array = GameData.table("audio").get("music", {}).keys()
+	tracks.sort()
+	var opts: Array = [""] + tracks
+	var labels: Array = ["(default)"] + tracks
+	for row in [["Explore", "music"], ["Battle", "combat_music"], ["Credits", "credits_music"]]:
+		var h := HBoxContainer.new()
+		_form.add_child(h)
+		_label(h, row[0])
+		var key: String = row[1]
+		var ob := _option(h, opts, str(a.get(key, "")), func(v): _put(a, key, str(v)), labels)
+		_btn(h, "▶", func(): _preview(str(ob.get_item_metadata(ob.selected))))
+	var rooms: Array = a.get("rooms", [])
+	if rooms.is_empty():
+		return
+	_hint(_form, "Per room (overrides Explore):")
+	for room in rooms:
+		var h := HBoxContainer.new()
+		_form.add_child(h)
+		_label(h, str(room))
+		var rid := str(room)
+		var per: Dictionary = a.get("room_music", {})
+		var ob := _option(h, opts, str(per.get(rid, "")), func(v):
+			var pm: Dictionary = a.get("room_music", {}).duplicate()
+			if str(v) == "":
+				pm.erase(rid)
+			else:
+				pm[rid] = str(v)
+			_put(a, "room_music", pm if not pm.is_empty() else ""), labels)
+		_btn(h, "▶", func(): _preview(str(ob.get_item_metadata(ob.selected))))
+	_btn(_form, "■ Stop preview", func(): _preview(""))
+
+
+var _player: AudioStreamPlayer
+
+
+func _preview(track: String) -> void:
+	if _player == null:
+		_player = AudioStreamPlayer.new()
+		add_child(_player)
+	_player.stop()
+	if track == "" :
+		return
+	var path := str(GameData.table("audio").get("music", {}).get(track, {}).get("file", ""))
+	if path != "" and ResourceLoader.exists(path):
+		_player.stream = load(path)
+		_player.play()
 
 
 func _where(a: Dictionary, c: String) -> String:
