@@ -41,6 +41,9 @@ signal finished
 signal event_triggered(event: Dictionary)
 
 var active := false
+## Who/what the conversation is with, set by whoever starts it: {"unit": Unit, "room": id, "object": name}.
+## Generated dialogues (a stub file with "generated": "<kind>") are built from it.
+var context: Dictionary = {}
 var last_check: Dictionary = {}
 var _nodes: Dictionary = {}
 var _pending_events: Array = []
@@ -67,6 +70,8 @@ func start(dialogue_id: String) -> void:
 		push_error("Dialogue not found: " + dialogue_id)
 		finished.emit()
 		return
+	if str(data.get("generated", "")).begins_with("noir_"):
+		data = NoirStory.build(str(data["generated"]), data, context)
 	start_data(data)
 
 

@@ -107,55 +107,107 @@
 			"name": "building superintendent",
 			"roles": [
 				"super"
-			]
+			],
+			"out": [],
+			"trace": "a ring of keys with one tag missing"
 		},
 		{
 			"id": "night_nurse",
-			"name": "night-shift nurse"
+			"name": "night-shift nurse",
+			"out": [
+				3
+			],
+			"trace": "a hospital wristband, cut off"
 		},
 		{
 			"id": "bookkeeper",
-			"name": "bookkeeper at a trucking firm"
+			"name": "bookkeeper at a trucking firm",
+			"out": [
+				1
+			],
+			"trace": "a page torn from a ledger, columns in tidy pencil"
 		},
 		{
 			"id": "cab_driver",
-			"name": "cab driver"
+			"name": "cab driver",
+			"out": [
+				2,
+				3
+			],
+			"trace": "a cab company's trip ticket"
 		},
 		{
 			"id": "lounge_singer",
-			"name": "lounge singer"
+			"name": "lounge singer",
+			"out": [
+				2
+			],
+			"trace": "a matchbook from the Blue Lantern lounge"
 		},
 		{
 			"id": "pawnbroker",
-			"name": "pawnbroker"
+			"name": "pawnbroker",
+			"out": [
+				1
+			],
+			"trace": "a pawn ticket with the number scratched out"
 		},
 		{
 			"id": "schoolteacher",
-			"name": "schoolteacher"
+			"name": "schoolteacher",
+			"out": [
+				0,
+				1
+			],
+			"trace": "a stub of red chalk"
 		},
 		{
 			"id": "dock_clerk",
-			"name": "clerk at the docks"
+			"name": "clerk at the docks",
+			"out": [
+				0
+			],
+			"trace": "a shipping tag from Pier 9"
 		},
 		{
 			"id": "salesman",
-			"name": "door-to-door salesman"
+			"name": "door-to-door salesman",
+			"out": [
+				0,
+				1
+			],
+			"trace": "a sample case clasp"
 		},
 		{
 			"id": "retired_cop",
-			"name": "retired beat cop"
+			"name": "retired beat cop",
+			"out": [],
+			"trace": "a brass button off an old uniform coat"
 		},
 		{
 			"id": "student",
-			"name": "night-school student"
+			"name": "night-school student",
+			"out": [
+				2
+			],
+			"trace": "a library slip for a law textbook"
 		},
 		{
 			"id": "bartender",
-			"name": "bartender"
+			"name": "bartender",
+			"out": [
+				2,
+				3
+			],
+			"trace": "a bar towel smelling of rye"
 		},
 		{
 			"id": "seamstress",
-			"name": "tailor's assistant"
+			"name": "tailor's assistant",
+			"out": [
+				1
+			],
+			"trace": "a tailor's chalk mark on the carpet"
 		}
 	],
 	"motives": [
@@ -334,5 +386,45 @@
 			"shoes",
 			"boots"
 		]
+	},
+	"times": [
+		"morning",
+		"afternoon",
+		"evening",
+		"night"
+	],
+	"means": [
+		{
+			"id": "ashtray",
+			"name": "a heavy glass ashtray"
+		},
+		{
+			"id": "cord",
+			"name": "a length of curtain cord"
+		},
+		{
+			"id": "bottle",
+			"name": "an empty rye bottle"
+		},
+		{
+			"id": "iron",
+			"name": "a clothes iron"
+		},
+		{
+			"id": "pills",
+			"name": "a bottle of sleeping pills, half gone"
+		},
+		{
+			"id": "poker",
+			"name": "a fireplace poker"
+		}
+	],
+	"motive_records": {
+		"money": "a past-due IOU from {culprit} to {victim}, for more than a month's rent",
+		"love": "a letter from {culprit} to {victim}, unsigned, but you know the handwriting from the mailbox labels",
+		"revenge": "an old newspaper clipping about {victim}, with {culprit}'s name underlined in the second paragraph",
+		"fear": "a note to {culprit}: 'I know what you did. Same time next week.' The hand matches {victim}'s",
+		"ambition": "a letter offering {victim} the job {culprit} applied for",
+		"loyalty": "a note asking {culprit} to keep quiet about {victim}'s business, 'for old times' sake'"
 	}
 }

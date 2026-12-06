@@ -48,7 +48,7 @@ var _explore_round_timer := 0.0
 
 
 func _ready() -> void:
-	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args() or "--campaign-test" in OS.get_cmdline_user_args() or "--reach-test" in OS.get_cmdline_user_args()
+	smoke_test = "--smoke" in OS.get_cmdline_user_args() or "--isle-test" in OS.get_cmdline_user_args() or "--brp-test" in OS.get_cmdline_user_args() or "--hunt-test" in OS.get_cmdline_user_args() or "--pbta-pack-smoke" in OS.get_cmdline_user_args() or "--shoes-test" in OS.get_cmdline_user_args() or "--ironsworn-test" in OS.get_cmdline_user_args() or "--lancer-test" in OS.get_cmdline_user_args() or "--majestic-test" in OS.get_cmdline_user_args() or "--fitd-test" in OS.get_cmdline_user_args() or "--heist-test" in OS.get_cmdline_user_args() or "--24xx-test" in OS.get_cmdline_user_args() or "--custom-test" in OS.get_cmdline_user_args() or "--campaign-test" in OS.get_cmdline_user_args() or "--reach-test" in OS.get_cmdline_user_args() or "--noir-test" in OS.get_cmdline_user_args()
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
@@ -123,6 +123,9 @@ func _ready() -> void:
 		_pbta_test.run(self)
 	elif "--shoes-test" in OS.get_cmdline_user_args():   # -- --adventure shoes_demo --shoes-test
 		_pbta_test = ShoesTest.new()
+		_pbta_test.run(self)
+	elif "--noir-test" in OS.get_cmdline_user_args():   # -- --adventure noir_case --noir-test
+		_pbta_test = NoirTest.new()
 		_pbta_test.run(self)
 	elif "--heist-test" in OS.get_cmdline_user_args():   # -- --adventure mouse_heist --heist-test
 		_pbta_test = HeistTest.new()
@@ -777,6 +780,7 @@ func interact(it: Interactable) -> void:
 	elif it.is_talk():
 		var dlg := str(it.get_meta("dialogue", "")) if it.has_meta("dialogue") and str(it.get_meta("dialogue")) != "" else str(it.data.get("dialogue", ""))
 		if dlg != "":
+			Dialogue.context = {"room": room.room_id if room else "", "object": str(it.name)}
 			Dialogue.start(dlg)
 	elif it.is_door():
 		_door_interact(it)
@@ -836,6 +840,7 @@ func _talk(npc: Unit) -> void:
 	mode = Mode.DIALOGUE
 	for u in party:
 		u.stop()
+	Dialogue.context = {"unit": npc, "room": room.room_id if room else ""}
 	Dialogue.start(npc.dialogue_id)
 
 
@@ -853,6 +858,8 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 			mode = Mode.EXPLORE
 		"camp":
 			start_camp()
+		"noir":   # the noir slice: time, needs, brooding (scripts/noir/noir_story.gd)
+			NoirStory.on_event(ev, self)
 		"ruleset":   # ruleset-specific event (BRP: {"type": "ruleset", "sanity": ["0", "1d4"]})
 			for line in Rules.ruleset.dialogue_event(ev, party.filter(func(u): return u.alive)):
 				hud.post(str(line))

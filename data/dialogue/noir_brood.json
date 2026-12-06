@@ -1,12 +1,13 @@
 {
-	"_doc": "Noir: brood at the window (cutscene + small buff or clue comes in the routine step).",
+	"_doc": "Noir: brood at the window (cutscene, Sharp, a hint, time passes).",
+	"generated": "noir_brood",
 	"ruleset": "custom",
-	"start": "look",
+	"start": "a",
 	"nodes": {
-		"look": {
+		"a": {
 			"speaker": "",
 			"portrait": "#222222",
-			"text": "[PLACEHOLDER] Rain on the glass. The city goes on without you."
+			"text": "[generated at runtime]"
 		}
 	}
 }

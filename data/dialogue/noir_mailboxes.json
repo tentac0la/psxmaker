@@ -1,12 +1,13 @@
 {
-	"_doc": "Noir lobby: the residents' mailboxes. The mystery generator will plant a record here.",
+	"_doc": "Noir lobby mailboxes: the record clue (NoirStory.mailboxes).",
+	"generated": "noir_mailboxes",
 	"ruleset": "custom",
-	"start": "look",
+	"start": "a",
 	"nodes": {
-		"look": {
+		"a": {
 			"speaker": "",
 			"portrait": "#222222",
-			"text": "[PLACEHOLDER] A wall of brass mailboxes, names on strips of tape."
+			"text": "[generated at runtime]"
 		}
 	}
 }

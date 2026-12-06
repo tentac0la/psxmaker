@@ -8,6 +8,8 @@ const TABLES := "res://data/noir/residents.json"
 
 static var _cache_seed := -1
 static var _cache: Array = []
+static var _case_seed := -1
+static var _case: Dictionary = {}
 
 
 static func _read(path: String) -> Dictionary:
@@ -108,7 +110,7 @@ static func for_slot(uid: String) -> Dictionary:
 ## The unit def for a generated slot: the base unit with the resident's name and look. {} = slot is empty.
 static func def_for_slot(uid: String, base: Dictionary) -> Dictionary:
 	var r := for_slot(uid)
-	if r.is_empty() or GameState.get_flag("noir_gone_" + str(r["id"])):
+	if r.is_empty() or not is_home(r):
 		return {}
 	var d := base.duplicate(true)
 	d["name"] = r["name"]
@@ -156,3 +158,85 @@ static func _shuffle(arr: Array, rng: RandomNumberGenerator) -> void:
 		var tmp = arr[i]
 		arr[i] = arr[j]
 		arr[j] = tmp
+
+
+# --- Time of day ----------------------------------------------------------------------------------------
+
+static func time_slot() -> int:
+	return int(GameState.flags.get("noir_time", 0))
+
+
+static func time_name(t := -1) -> String:
+	var names: Array = _read(TABLES).get("times", ["morning", "afternoon", "evening", "night"])
+	return str(names[(time_slot() if t < 0 else t) % names.size()])
+
+
+static func day() -> int:
+	return int(GameState.flags.get("noir_day", 1))
+
+
+## Home now: not the victim, and not out at work in this time slot (the job's "out" slots).
+static func is_home(r: Dictionary) -> bool:
+	if str(r.get("id", "")) == str(the_case().get("victim", "")):
+		return false
+	return not (time_slot() in r.get("job", {}).get("out", []))
+
+
+# --- The case --------------------------------------------------------------------------------------------
+## One template: a tenant is dead, it looked like an accident, it wasn't. Picked from the same seed:
+## victim (a tenant), culprit (anyone else), witness (saw the culprit near the scene; must be someone else),
+## red herring (had words with the victim; has an alibi), means, time, and the three clue facts.
+
+static func the_case() -> Dictionary:
+	var s := case_seed()
+	if s == _case_seed:
+		return _case
+	_case_seed = s
+	_case = make_case(residents(), s)
+	return _case
+
+
+static func make_case(people: Array, seed_n: int) -> Dictionary:
+	var t := _read(TABLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n * 31 + 7
+	var tenants: Array = people.filter(func(r): return str(r["job"].get("id", "")) != "super")
+	var victim: Dictionary = tenants[rng.randi_range(0, tenants.size() - 1)]
+	var rest: Array = people.filter(func(r): return r["id"] != victim["id"])
+	_shuffle(rest, rng)
+	var culprit: Dictionary = rest[0]
+	# the witness must be someone who is home some of the day, so they can be found
+	var witness: Dictionary = rest[1]
+	var herring: Dictionary = rest[2] if rest.size() > 2 else rest[1]
+	var means: Dictionary = _pick(t.get("means", []), rng)
+	var when := rng.randi_range(2, 3)   # evening or night
+	var rec := str(t.get("motive_records", {}).get(str(culprit["motive"].get("id", "money")), "a letter"))
+	rec = rec.replace("{culprit}", str(culprit["name"])).replace("{victim}", str(victim["name"]))
+	return {"victim": victim["id"], "culprit": culprit["id"], "witness": witness["id"], "herring": herring["id"],
+		"means": str(means.get("name", "something heavy")), "when": when, "scene": victim["home"],
+		"trace": str(culprit["job"].get("trace", "something out of place")), "record": rec}
+
+
+## The clue facts: id -> journal line. Learned when the flag noir_fact_<id> is set.
+static func facts() -> Dictionary:
+	var c := the_case()
+	var v := by_id(str(c["victim"]))
+	var cu := by_id(str(c["culprit"]))
+	var w := by_id(str(c["witness"]))
+	var h := by_id(str(c["herring"]))
+	return {
+		"scene": "In %s's apartment: %s, wiped but not well enough, and %s under the radiator." % [v["first"], c["means"], c["trace"]],
+		"seen": "%s saw %s at %s's door the %s it happened." % [w["name"], cu["name"], v["first"], time_name(int(c["when"]))],
+		"record": "In the mailboxes: %s." % c["record"],
+		"herring": "%s had a shouting match with %s two days before." % [h["name"], v["name"]],
+		"alibi": "%s was at work all that %s. The super checked the sign-in book." % [h["name"], time_name(int(c["when"]))],
+	}
+
+
+static func known(fact: String) -> bool:
+	return GameState.get_flag("noir_fact_" + fact)
+
+
+## How many of the three real clues (scene, seen, record) the detective holds.
+static func clue_count() -> int:
+	return ["scene", "seen", "record"].filter(func(f): return known(f)).size()

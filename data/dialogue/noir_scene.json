@@ -1,0 +1,13 @@
+{
+	"_doc": "Noir: the search spot in each tenant apartment. Only the victim's has anything (NoirStory.scene).",
+	"generated": "noir_scene",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[generated at runtime]"
+		}
+	}
+}
