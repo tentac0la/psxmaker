@@ -77,6 +77,14 @@ func _apartment(id: String, door_x: float, to_hall: String, hall_spawn: String, 
 	_prop("Kitchen", "lpc_objects_kitchen_0%d" % (seed_n % 3), Vector3(-4.2, 0, 1.8), 90)
 	_prop("Cabinet", "lpc_objects_cabinets_%02d" % (seed_n % 23), Vector3(4.3, 0, 0.8), -90)
 	_prop("Chair", "dungeon_chair", Vector3(1.0, 0, 0.4), 180)
+	if id != "noir_apt_2b":   # resident slots: the noir case generator decides who lives here (or nobody)
+		_resident("Resident1", Vector3(-1.5, 0, -1.0))
+		_resident("Resident2", Vector3(2.0, 0, 0.8))
+
+
+func _resident(n: String, pos: Vector3) -> void:
+	var u := _unit(n, "noir_resident", pos, "neutral", "hold")
+	u.wander = -1.0
 
 
 func _noir_lobby() -> void:
@@ -89,6 +97,7 @@ func _noir_lobby() -> void:
 	_nexit("ToHall", "noir_hall_1", "from_lobby", Vector3(4.0, 0, -4.8))
 	_furn("Desk", Vector3(-3.0, 0, -2.5), Vector3(2.4, 0.9, 0.8))
 	_furn("Bench", Vector3(3.5, 0, 3.6), Vector3(2.2, 0.45, 0.6))
+	_resident("Super", Vector3(-3.0, 0, -1.4))
 	_talk("Mailboxes", "sign", "noir_mailboxes", "lpc_objects_cabinets_05", Vector3(-5.6, 0, 1.0))
 
 

@@ -17,5 +17,20 @@
 				"vice": "Black coffee"
 			}
 		}
+	},
+	"noir_resident": {
+		"name": "Resident",
+		"generated": "noir_resident",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 4,
+		"speed": 7,
+		"abilities": [
+			"noir_punch"
+		],
+		"role": "hold",
+		"sight": 6,
+		"wander": 1.5
 	}
 }

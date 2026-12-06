@@ -1,0 +1,338 @@
+{
+	"_doc": "Noir slice: tables the resident generator (scripts/noir/noir_case.gd) draws from. Names supplied by the owner; first names and surnames are mixed and matched. Jobs, motives, secrets and flaws are original, shaped like D&D's ideals/bonds/flaws.",
+	"first_names": [
+		{
+			"name": "Curtis",
+			"gender": "m"
+		},
+		{
+			"name": "Kiara",
+			"gender": "f"
+		},
+		{
+			"name": "Desiree",
+			"gender": "f"
+		},
+		{
+			"name": "Omar",
+			"gender": "m"
+		},
+		{
+			"name": "Diana",
+			"gender": "f"
+		},
+		{
+			"name": "Robert",
+			"gender": "m"
+		},
+		{
+			"name": "Steven",
+			"gender": "m"
+		},
+		{
+			"name": "Stephen",
+			"gender": "m"
+		},
+		{
+			"name": "Stephanie",
+			"gender": "f"
+		},
+		{
+			"name": "Flora",
+			"gender": "f"
+		},
+		{
+			"name": "Tim",
+			"gender": "m"
+		},
+		{
+			"name": "Oliver",
+			"gender": "m"
+		},
+		{
+			"name": "Michael",
+			"gender": "m"
+		}
+	],
+	"surnames": [
+		"Jackson",
+		"Amal-Smith",
+		"Aboutti",
+		"Trujillo",
+		"Roberts",
+		"Ditka",
+		"Carr",
+		"LaGuardia",
+		"Miller",
+		"Hopper",
+		"Mesny",
+		"Caine",
+		"LaBelle"
+	],
+	"slots": [
+		{
+			"uid": "noir_lobby_Super",
+			"room": "noir_lobby",
+			"role": "super"
+		},
+		{
+			"uid": "noir_apt_1a_Resident1",
+			"room": "noir_apt_1a",
+			"role": "tenant"
+		},
+		{
+			"uid": "noir_apt_1a_Resident2",
+			"room": "noir_apt_1a",
+			"role": "tenant"
+		},
+		{
+			"uid": "noir_apt_1b_Resident1",
+			"room": "noir_apt_1b",
+			"role": "tenant"
+		},
+		{
+			"uid": "noir_apt_2a_Resident1",
+			"room": "noir_apt_2a",
+			"role": "tenant"
+		},
+		{
+			"uid": "noir_apt_2a_Resident2",
+			"room": "noir_apt_2a",
+			"role": "tenant"
+		}
+	],
+	"jobs": [
+		{
+			"id": "super",
+			"name": "building superintendent",
+			"roles": [
+				"super"
+			]
+		},
+		{
+			"id": "night_nurse",
+			"name": "night-shift nurse"
+		},
+		{
+			"id": "bookkeeper",
+			"name": "bookkeeper at a trucking firm"
+		},
+		{
+			"id": "cab_driver",
+			"name": "cab driver"
+		},
+		{
+			"id": "lounge_singer",
+			"name": "lounge singer"
+		},
+		{
+			"id": "pawnbroker",
+			"name": "pawnbroker"
+		},
+		{
+			"id": "schoolteacher",
+			"name": "schoolteacher"
+		},
+		{
+			"id": "dock_clerk",
+			"name": "clerk at the docks"
+		},
+		{
+			"id": "salesman",
+			"name": "door-to-door salesman"
+		},
+		{
+			"id": "retired_cop",
+			"name": "retired beat cop"
+		},
+		{
+			"id": "student",
+			"name": "night-school student"
+		},
+		{
+			"id": "bartender",
+			"name": "bartender"
+		},
+		{
+			"id": "seamstress",
+			"name": "tailor's assistant"
+		}
+	],
+	"motives": [
+		{
+			"id": "money",
+			"name": "Money",
+			"text": "is behind on everything and would do a lot for a fat envelope"
+		},
+		{
+			"id": "love",
+			"name": "Love",
+			"text": "would do anything to keep the person they love"
+		},
+		{
+			"id": "revenge",
+			"name": "Revenge",
+			"text": "has never forgiven an old wrong"
+		},
+		{
+			"id": "fear",
+			"name": "Fear",
+			"text": "is terrified of something coming out"
+		},
+		{
+			"id": "ambition",
+			"name": "Ambition",
+			"text": "wants out of this building and up in the world"
+		},
+		{
+			"id": "loyalty",
+			"name": "Loyalty",
+			"text": "covers for the people they owe"
+		}
+	],
+	"secrets": [
+		{
+			"id": "debt",
+			"text": "owes money to the wrong people"
+		},
+		{
+			"id": "affair",
+			"text": "is seeing someone in the building on the quiet"
+		},
+		{
+			"id": "past_name",
+			"text": "is living under a name that isn't theirs"
+		},
+		{
+			"id": "stolen_goods",
+			"text": "keeps stolen goods under the floorboards"
+		},
+		{
+			"id": "gambling",
+			"text": "loses their rent at the card table every month"
+		},
+		{
+			"id": "informant",
+			"text": "passes tips to a police detective"
+		},
+		{
+			"id": "forged_papers",
+			"text": "forged their references to get the lease"
+		},
+		{
+			"id": "sick_relative",
+			"text": "is paying for a sick relative's treatment, and it's bleeding them dry"
+		}
+	],
+	"flaws": [
+		{
+			"id": "liar",
+			"text": "lies even when the truth would do"
+		},
+		{
+			"id": "temper",
+			"text": "has a temper that goes off like a pistol"
+		},
+		{
+			"id": "drinker",
+			"text": "drinks more than they admit"
+		},
+		{
+			"id": "nosy",
+			"text": "can't keep their nose out of other people's business"
+		},
+		{
+			"id": "proud",
+			"text": "would rather sink than ask for help"
+		},
+		{
+			"id": "coward",
+			"text": "folds the moment things get dangerous"
+		},
+		{
+			"id": "greedy",
+			"text": "counts everything twice and shares nothing"
+		}
+	],
+	"relations": [
+		{
+			"id": "roommates",
+			"text": "shares the apartment with"
+		},
+		{
+			"id": "couple",
+			"text": "is married to",
+			"same_home": true
+		},
+		{
+			"id": "siblings",
+			"text": "is the sibling of",
+			"same_home": true
+		},
+		{
+			"id": "owes",
+			"text": "owes money to"
+		},
+		{
+			"id": "feud",
+			"text": "can't stand"
+		},
+		{
+			"id": "crush",
+			"text": "is sweet on"
+		},
+		{
+			"id": "old_friends",
+			"text": "goes way back with"
+		}
+	],
+	"look": {
+		"skin": [
+			"#f6d6bd",
+			"#e8b48c",
+			"#c98e62",
+			"#a26a44",
+			"#7a4a2e",
+			"#5a3420"
+		],
+		"hair": [
+			"#2a1a10",
+			"#5a3420",
+			"#8a5a30",
+			"#c08a40",
+			"#e8d070",
+			"#f0f0f0",
+			"#4a4a4a"
+		],
+		"cloth": [
+			"#e8e0d0",
+			"#a02a2a",
+			"#3f7a3a",
+			"#3a5ab0",
+			"#4a4a55",
+			"#2a2420",
+			"#6a5a4a",
+			"#8a7a60"
+		],
+		"hair_styles": [
+			"none",
+			"plain",
+			"buzzcut"
+		],
+		"shirts": [
+			"longsleeve",
+			"shortsleeve",
+			"vneck"
+		],
+		"legs": [
+			"pants",
+			"pants",
+			"leggings"
+		],
+		"feet": [
+			"shoes",
+			"shoes",
+			"boots"
+		]
+	}
+}
