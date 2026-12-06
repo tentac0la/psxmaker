@@ -27,5 +27,298 @@
 				"Lucky Coin"
 			]
 		}
+	},
+	"fu_classic_tennessee": {
+		"name": "Tennessee Smith",
+		"class": "fu_classic_hero",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#8a6a3a",
+		"tags": {
+			"body": "Nimble",
+			"mind": "Level-headed",
+			"edge": "Bull whip",
+			"flaw": "Afraid of heights"
+		},
+		"equipment": {},
+		"abilities": [
+			"fu_classic_whip",
+			"fu_classic_fight"
+		],
+		"rs": {
+			"text": {
+				"concept": "Tennessee Smith",
+				"drive": "Find the Idol of Tot"
+			},
+			"gear": [
+				"Bull whip",
+				"Worn leather jacket"
+			]
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#5a3420",
+				"cloth1": "#8a6a3a",
+				"cloth2": "#6a5a4a",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
+	},
+	"fu_classic_harvey": {
+		"name": "Harvey Reed",
+		"class": "fu_classic_hero",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#4a4a55",
+		"tags": {
+			"body": "Strong",
+			"mind": "Thinks on his feet",
+			"edge": "Boxer",
+			"flaw": "Ugly as sin"
+		},
+		"equipment": {},
+		"abilities": [
+			"fu_classic_fight"
+		],
+		"rs": {
+			"text": {
+				"concept": "Harvey Reed",
+				"drive": "Look out for Tennessee Smith"
+			},
+			"gear": [
+				"Roll of quarters",
+				"Poorly fitting suit"
+			]
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#2a1a10",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
+	},
+	"fu_classic_october": {
+		"name": "October Jones",
+		"class": "fu_classic_hero",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#a02a2a",
+		"tags": {
+			"body": "Beautiful",
+			"mind": "Good memory",
+			"edge": "Witty",
+			"flaw": "Curious"
+		},
+		"equipment": {},
+		"abilities": [
+			"fu_classic_throw",
+			"fu_classic_fight"
+		],
+		"rs": {
+			"text": {
+				"concept": "October Jones",
+				"drive": "Get the scoop on the real Tennessee Smith"
+			},
+			"gear": [
+				"Trusty camera",
+				"Thick notebook"
+			]
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#c08a40",
+				"cloth1": "#a02a2a",
+				"cloth2": "#e8e0d0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
+	},
+	"fu_classic_jimmy": {
+		"name": "Jimmy Sweet",
+		"class": "fu_classic_hero",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#3a5ab0",
+		"tags": {
+			"body": "Quick",
+			"mind": "Smart-aleck",
+			"edge": "Underestimated",
+			"flaw": "Young"
+		},
+		"equipment": {},
+		"abilities": [
+			"fu_classic_throw",
+			"fu_classic_fight"
+		],
+		"rs": {
+			"text": {
+				"concept": "Jimmy Sweet",
+				"drive": "See the seven wonders of the world"
+			},
+			"gear": [
+				"Noisy firecrackers",
+				"Dirty baseball cap"
+			]
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#8a5a30",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
+	},
+	"fu_classic_goon": {
+		"name": "Goon",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 3,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"fu_classic_goon_punch",
+			"fu_classic_goon_smg"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"confront": "!tot_market_escaped"
+	},
+	"fu_classic_bird": {
+		"name": "Bird trooper",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 2,
+		"armor": 0,
+		"speed": 10,
+		"abilities": [
+			"fu_classic_grenade"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"confront": "!tot_birds_passed",
+		"sprite": "lpc_bat"
+	},
+	"fu_classic_statue": {
+		"name": "Stone guardian",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 6,
+		"armor": 1,
+		"speed": 5,
+		"abilities": [
+			"fu_classic_stone_club"
+		],
+		"role": "aggressive",
+		"sight": 7
+	},
+	"fu_classic_giles": {
+		"name": "Giles Fishburne",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 6,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"fu_classic_sabre"
+		],
+		"role": "aggressive",
+		"sight": 7,
+		"confront": "!tot_giles_dealt"
+	},
+	"fu_classic_idol_goon": {
+		"name": "Goon",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 3,
+		"armor": 0,
+		"speed": 8,
+		"abilities": [
+			"fu_classic_goon_punch"
+		],
+		"role": "aggressive",
+		"sight": 7
+	},
+	"fu_classic_scholar": {
+		"name": "Old scholar",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"hp": 3,
+		"speed": 7,
+		"abilities": [
+			"fu_classic_fight"
+		],
+		"role": "hold",
+		"sight": 4
 	}
 }

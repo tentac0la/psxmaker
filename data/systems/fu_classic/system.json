@@ -185,7 +185,10 @@
 			"equipment": {},
 			"levels": {
 				"1": {
-					"abilities": []
+					"abilities": [
+						"fu_classic_fight",
+						"fu_classic_throw"
+					]
 				}
 			},
 			"picks": []

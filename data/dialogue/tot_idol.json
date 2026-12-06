@@ -1,0 +1,45 @@
+{
+	"_doc": "Temple of Tot, the idol on its plinth: take it and end the adventure.",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The Idol of Tot: a golden statue of a seven-headed monkey on a stone plinth, lit by bronze mirrors.",
+			"if": "tot_giles_dealt",
+			"else": "wait",
+			"choices": [
+				{
+					"text": "Take the idol.",
+					"next": "take"
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"wait": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Giles Fishburne stands between you and the idol, sabre drawn."
+		},
+		"take": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "It's heavier than it looks. Somewhere, a stone grinds. Time to leave.",
+			"give": {
+				"fu_classic_idol": 1
+			},
+			"set": {
+				"tot_done": true
+			},
+			"event": {
+				"type": "end_adventure",
+				"title": "Race to the Temple of Tot",
+				"text": "The Idol of Tot is yours, and Giles Fishburne is left with nothing but excuses. The pulp never stops."
+			}
+		}
+	}
+}

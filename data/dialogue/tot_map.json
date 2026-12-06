@@ -1,0 +1,61 @@
+{
+	"_doc": "Temple of Tot, the cafe: translate the map (Mind). A miss smudges it; the old scholar can still help.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The map, spread between coffee cups: ancient glyphs on brittle paper.",
+			"if": "!tot_translated",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Puzzle out the glyphs.",
+					"check": {
+						"skill": "mind",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "read",
+					"failure": "smudge",
+					"partial": "read_part"
+				},
+				{
+					"text": "Leave it for now.",
+					"next": ""
+				}
+			]
+		},
+		"read": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The glyphs fall into place: east to the Gou Zou Gorge, over the railway bridge, into the mountain.",
+			"set": {
+				"tot_translated": true
+			}
+		},
+		"read_part": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You get the route, but your thumb smears a corner. Whatever it warned about inside the temple, it's gone now.",
+			"set": {
+				"tot_translated": true,
+				"tot_map_smudged": true
+			}
+		},
+		"smudge": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Coffee. On the map. The glyphs blur. You'll need someone who knows them by heart, like the old scholar in the corner.",
+			"set": {
+				"tot_need_scholar": true
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The route is clear: the gorge, the bridge, the mountain."
+		}
+	}
+}

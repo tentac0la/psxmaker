@@ -1,0 +1,15 @@
+{
+	"_doc": "FU Classic gear for Race to the Temple of Tot.",
+	"fu_classic_idol": {
+		"name": "Idol of Tot",
+		"slot": "accessory",
+		"price": 0,
+		"desc": "A golden seven-headed monkey. Heavier than it looks."
+	},
+	"fu_classic_map": {
+		"name": "Map to the Temple of Tot",
+		"slot": "accessory",
+		"price": 0,
+		"desc": "Brittle paper, ancient glyphs."
+	}
+}

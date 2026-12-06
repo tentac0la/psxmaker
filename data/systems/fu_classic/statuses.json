@@ -1,0 +1,17 @@
+{
+	"_doc": "FU Classic statuses (conditions).",
+	"fu_classic_off_balance": {
+		"name": "Off balance",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "A penalty die on the next roll."
+	},
+	"fu_classic_dazed": {
+		"name": "Dazed",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "A penalty die until it clears."
+	}
+}
