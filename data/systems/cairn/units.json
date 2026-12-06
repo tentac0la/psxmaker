@@ -22,7 +22,6 @@
 	},
 	"cairn_ff_sellsword": {
 		"name": "Sellsword",
-		"class": "cairn_adventurer",
 		"ruleset": "custom",
 		"system": "cairn",
 		"kind": "character",
@@ -39,11 +38,14 @@
 				"dex": 10,
 				"wil": 8
 			}
-		}
+		},
+		"abilities": [
+			"melee",
+			"unarmed_strike"
+		]
 	},
 	"cairn_ff_poacher": {
 		"name": "Poacher",
-		"class": "cairn_adventurer",
 		"ruleset": "custom",
 		"system": "cairn",
 		"kind": "character",
@@ -61,11 +63,14 @@
 				"dex": 15,
 				"wil": 10
 			}
-		}
+		},
+		"abilities": [
+			"melee",
+			"unarmed_strike"
+		]
 	},
 	"cairn_ff_hedge_witch": {
 		"name": "Hedge witch",
-		"class": "cairn_adventurer",
 		"ruleset": "custom",
 		"system": "cairn",
 		"kind": "character",
@@ -82,7 +87,11 @@
 				"dex": 10,
 				"wil": 15
 			}
-		}
+		},
+		"abilities": [
+			"melee",
+			"unarmed_strike"
+		]
 	},
 	"cairn_ff_flies": {
 		"name": "Cloud of black flies",

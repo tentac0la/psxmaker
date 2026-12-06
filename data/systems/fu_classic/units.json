@@ -30,7 +30,6 @@
 	},
 	"fu_classic_tennessee": {
 		"name": "Tennessee Smith",
-		"class": "fu_classic_hero",
 		"ruleset": "custom",
 		"system": "fu_classic",
 		"kind": "character",
@@ -79,11 +78,11 @@
 			"horns": "none",
 			"tail": "none",
 			"scale": 1.0
-		}
+		},
+		"hp": 4
 	},
 	"fu_classic_harvey": {
 		"name": "Harvey Reed",
-		"class": "fu_classic_hero",
 		"ruleset": "custom",
 		"system": "fu_classic",
 		"kind": "character",
@@ -131,11 +130,11 @@
 			"horns": "none",
 			"tail": "none",
 			"scale": 1.0
-		}
+		},
+		"hp": 4
 	},
 	"fu_classic_october": {
 		"name": "October Jones",
-		"class": "fu_classic_hero",
 		"ruleset": "custom",
 		"system": "fu_classic",
 		"kind": "character",
@@ -184,11 +183,11 @@
 			"horns": "none",
 			"tail": "none",
 			"scale": 1.0
-		}
+		},
+		"hp": 4
 	},
 	"fu_classic_jimmy": {
 		"name": "Jimmy Sweet",
-		"class": "fu_classic_hero",
 		"ruleset": "custom",
 		"system": "fu_classic",
 		"kind": "character",
@@ -237,7 +236,8 @@
 			"horns": "none",
 			"tail": "none",
 			"scale": 1.0
-		}
+		},
+		"hp": 4
 	},
 	"fu_classic_goon": {
 		"name": "Goon",

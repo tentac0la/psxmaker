@@ -494,6 +494,9 @@
 			"fu_classic_october"
 		],
 		"roster": [
+			"fu_classic_tennessee",
+			"fu_classic_harvey",
+			"fu_classic_october",
 			"fu_classic_jimmy"
 		],
 		"credit": "Adapted from \"Race to the Temple of Tot\" in FU: The Freeform Universal RPG (Classic) by Nathan Russell, licensed under CC BY 4.0. Art: LPC terrain and objects (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
@@ -520,9 +523,12 @@
 		"inventory": {},
 		"companions": [
 			"cairn_ff_sellsword",
-			"cairn_ff_poacher"
+			"cairn_ff_poacher",
+			"cairn_ff_hedge_witch"
 		],
 		"roster": [
+			"cairn_ff_sellsword",
+			"cairn_ff_poacher",
 			"cairn_ff_hedge_witch"
 		],
 		"credit": "Adapted from \"A Feast for Flies\" (v1.6) by Fritz-Julius Grafe, licensed under CC BY-SA 4.0; this adaptation's text is likewise CC BY-SA 4.0. Rooms are original, not the published map. Cairn by Yochai Gal (CC BY-SA 4.0). Art: LPC terrain and objects (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
