@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir lobby: the residents' mailboxes. The mystery generator will plant a record here.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] A wall of brass mailboxes, names on strips of tape."
+		}
+	}
+}

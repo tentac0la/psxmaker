@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir: the fridge.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Half a sandwich and a bottle of milk you don't trust."
+		}
+	}
+}

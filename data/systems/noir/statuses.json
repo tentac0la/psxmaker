@@ -1,0 +1,30 @@
+{
+	"noir_sharp": {
+		"name": "Sharp",
+		"mods": {
+			"hit": 1
+		},
+		"desc": "Clear-headed after brooding: one step up."
+	},
+	"noir_jittery": {
+		"name": "Jittery",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "Out of coffee or smokes: one step down."
+	},
+	"noir_hungry": {
+		"name": "Hungry",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "Hungry: one step down."
+	},
+	"noir_worn": {
+		"name": "Worn out",
+		"mods": {
+			"hit": -1
+		},
+		"desc": "Too tired: one step down."
+	}
+}

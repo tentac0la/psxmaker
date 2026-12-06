@@ -1,0 +1,12 @@
+{
+	"_doc": "Noir: the coffee pot.",
+	"ruleset": "custom",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The pot is half full and an hour old."
+		}
+	}
+}
