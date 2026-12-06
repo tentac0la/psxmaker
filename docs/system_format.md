@@ -70,7 +70,7 @@ tag to every roll (rarely right).
 | `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` | the dice model |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
-| `natural` | array `{"face", "result"}` | `sum` with one die: that face gives that result whatever the total (Cairn: 1 = success, 20 = fail) |
+| `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
 | `direction` | enum `over` \| `under` | `sum`/`fate`: roll over a target, or roll under it (BRP-style) |
 | `max_steps` | int | `pool_keep`: modifiers are **steps**, capped at +-this; each step adds a die, keep highest (>=0) or lowest (<0) |
 | `success_on` | int | `count`: a die at or above this is one success |
@@ -118,6 +118,8 @@ How a dialogue's `"dc"` number enters the model.
 - `role`: `hp` (the unit's health: `u.hp`; `max` is ignored, see `harm`) \| `meter` (stored in `Unit.rs[id]`).
 - `refresh`: `long_rest` \| `never`; refill to `start`.
 - `who`: `party` \| `all` (who holds it; default party).
+- `at_zero`: `""` \| `down`: emptying the meter takes the unit out (a second health track, like Morale).
+- Conditions can read the first party member's meters: `meter_<id>` (value) and `meter_<id>_pct` (0 to 1 of max), e.g. `meter_morale_pct < 0.5`.
 - `spend`: array `{"on": "fail", "effect": "reroll", "cost": 1}`. The only automatic spend for now:
   `on: fail` + `effect: reroll` (a failed party roll is rolled again once, the better result kept) or
   `effect: bump` (`amount` added to the band value). Dialogue events can add to a meter:
@@ -159,6 +161,8 @@ How a dialogue's `"dc"` number enters the model.
 `{"type": "ruleset", "clock": id, "add": n}`. Also `{"harm": n, "who": "leader"|"all"}`.
 
 ## advancement
+`rank_cap`: `fixed` (default: `max_rank` for every skill) \| `stat` (a skill's ranks are capped by its stat's value, and by `max_rank`).
+
 | Field | Type | Meaning |
 |---|---|---|
 | `mode` | enum `none` \| `xp` \| `milestone` | `xp`: the shared party XP reaching `xp[level-2]` lets a unit gain a level (party menu > Level up); `milestone`: a dialogue event `{"type": "ruleset", "advance": true}` gives every party member a level |

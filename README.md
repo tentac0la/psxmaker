@@ -73,6 +73,12 @@ Used by dialogue `if`, clash `when`, and anything else that takes a condition:
 Unknown flags are false/0. Dialogue can `set` flags, `add` to numeric ones (approval), give `xp`, and `give` items/gold.
 
 ### Skill checks in dialogue
+A line (node) can carry its own check, with no choice: `"check": {"skill", "dc", "passive": 6}` is a passive check
+(no roll: check bonus + passive against dc; Disco-style skill interjections and 5e passive Perception), and without
+`passive` the check rolls as soon as the line shows. Either way it goes to `success` / `failure` (or `next`). A
+passive line with no text is a silent gate. Cutscenes take the same: `{"check": {...}, "success": {"say": id, "set": {}},
+"failure": {...}}`.
+
 ```json
 {"text": "Talk your way past.", "check": {"skill": "persuasion", "dc": 14, "who": "best"},
  "success": "node_a", "failure": "node_b", "xp": 50}

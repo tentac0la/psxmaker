@@ -55,6 +55,18 @@ func run(m) -> void:
 				or ppl.map(func(r): return r["name"]).filter(func(n): return n.contains("{")).size() > 0:
 			bad += 1
 	ok("40 seeds make sound cases", bad == 0, "bad=%d" % bad)
+	# --- checks on a line, no choice: passive (no roll) both ways, and a rolled one that always branches
+	Dialogue.start_data({"start": "g", "nodes": {"g": {"text": "", "check": {"skill": "notice", "dc": 0, "passive": 6}, "success": "y", "failure": "n"},
+		"y": {"text": "y", "set": {"t_pass": true}}, "n": {"text": "n", "set": {"t_fail": true}}}})
+	await talk_through([])
+	Dialogue.start_data({"start": "g", "nodes": {"g": {"text": "", "check": {"skill": "notice", "dc": 99, "passive": 6}, "success": "y", "next": "n"},
+		"y": {"text": "y", "set": {"t_pass2": true}}, "n": {"text": "n", "set": {"t_fail2": true}}}})
+	await talk_through([])
+	ok("passive line checks", GameState.get_flag("t_pass") and GameState.get_flag("t_fail2") and not GameState.get_flag("t_pass2"))
+	Dialogue.start_data({"start": "g", "nodes": {"g": {"text": "You notice...", "check": {"skill": "notice", "dc": 10}, "success": "y", "failure": "n"},
+		"y": {"text": "y", "set": {"t_roll": true}}, "n": {"text": "n", "set": {"t_roll": true}}}})
+	await talk_through([])
+	ok("a rolled line check branches", GameState.get_flag("t_roll"))
 	ok("noir rules active", Rules.ruleset.has_method("set_meter") and str(Rules.ruleset.system_id()) == "noir", str(Rules.ruleset.system_id()))
 	var c := NoirCase.the_case()
 	var cu := NoirCase.by_id(str(c["culprit"]))

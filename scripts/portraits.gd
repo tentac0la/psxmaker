@@ -108,8 +108,8 @@ static func _sprite_face(id: String, info: Dictionary, full := false) -> Texture
 		if def.has("texture") and ResourceLoader.exists(str(def["texture"])):
 			var sheet: Image = load(str(def["texture"])).get_image()
 			img = _face_from(sheet, def, full)
-	if img == null and id != "player" and GameData.content("units").get(id, {}) is Dictionary \
-			and GameData.content("units")[id].has("class") and GameData.content("units")[id].has("model"):
+	var model_def = GameData.content("units").get(id, null)
+	if img == null and id != "player" and model_def is Dictionary and model_def.has("class") and model_def.has("model"):
 		img = _look_face(Appearance.default_look(), full)   # party members drawn as 3D models (Lancer pilots): a face from the default look
 	if img == null:
 		return null

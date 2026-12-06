@@ -279,10 +279,10 @@ func roll_model(mod: int, target := 0, keep_adv := 0) -> Dictionary:
 	var margin := (target + mod - raw) if under else (total - target)
 	var value := margin if str(sys().get("band_on", "value")) == "margin" else (raw if under else total)
 	var out := {"value": value, "rolls": rolls, "total": total, "raw": raw, "margin": margin, "mod": mod, "target": target}
-	# Natural results (Cairn: a 1 always passes, a 20 always fails): single-die sum rolls only.
-	if family() == "sum" and maxi(n, 1) == 1 and keep_adv == 0 and rolls.size() == 1:
+	# Natural results: a raw roll (die face, or dice total) that forces a result whatever the modifiers.
+	if family() == "sum" and keep_adv == 0:   # one die: its face; several dice: their total (2d6: 2 fails, 12 succeeds)
 		for nat in _res().get("natural", []):
-			if nat is Dictionary and int(nat.get("face", -1)) == int(rolls[0]):
+			if nat is Dictionary and int(nat.get("face", -1)) == raw:
 				out["forced"] = str(nat.get("result", ""))
 	return out
 
@@ -479,7 +479,17 @@ func meter(u, rid: String) -> int:
 
 func set_meter(u, rid: String, v: int) -> void:
 	var r := _find("resources", rid)
+	var before := int(u.rs.get(rid, int(r.get("start", 0))))
 	u.rs[rid] = clampi(v, int(r.get("min", 0)), int(r.get("max", 99)))
+	# the party leader's meters can be read by conditions: meter_<id> (value) and meter_<id>_pct (0..1 of max)
+	var gs = Engine.get_main_loop().root.get_node_or_null("GameState") if Engine.get_main_loop() is SceneTree else null
+	if gs and u.faction == "party" and gs.party_ref.size() > 0 and gs.party_ref[0] == u:
+		gs.set_flag("meter_" + rid, int(u.rs[rid]))
+		gs.set_flag("meter_%s_pct" % rid, float(u.rs[rid]) / maxf(float(r.get("max", 1)), 1.0))
+	# at_zero "down": emptying this meter takes the unit out (Disco Elysium's Morale)
+	if str(r.get("at_zero", "")) == "down" and int(u.rs[rid]) <= int(r.get("min", 0)) and before > int(r.get("min", 0)) and u.alive:
+		u.hp = 0
+		u.take_damage(1, "")
 
 
 func on_long_rest(u) -> void:
@@ -1145,6 +1155,17 @@ func advance(u) -> bool:
 	return true
 
 
+## The most ranks a skill may have: advancement.max_rank, or (rank_cap "stat") the value of the skill's stat
+## (Disco Elysium: a skill's learning cap is its attribute).
+func rank_cap(u, skill_id: String) -> int:
+	var cap := int(_adv().get("max_rank", 99))
+	if str(_adv().get("rank_cap", "fixed")) == "stat":
+		var st := str(_find("skills", skill_id).get("stat", ""))
+		if st != "":
+			cap = mini(cap, stat_value(u, st))
+	return cap
+
+
 ## Spend one grant: kind stat_points (what = stat id), skill_ranks (skill id), picks (entry id of advancement.pick_list).
 func spend_grant(u, kind: String, what: String) -> bool:
 	var g := unspent(u)
@@ -1164,7 +1185,7 @@ func spend_grant(u, kind: String, what: String) -> bool:
 			var ranks: Dictionary = u.rs.get("skill_ranks", {})
 			var br = u.base.get("skill_ranks", {})
 			var cur := int(ranks.get(what, br.get(what, 0) if br is Dictionary else 0))
-			if cur >= int(_adv().get("max_rank", 99)):
+			if cur >= rank_cap(u, what):
 				return false
 			ranks[what] = cur + 1
 			u.rs["skill_ranks"] = ranks
@@ -1442,6 +1463,7 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 			continue
 		_enum(p, w, "resources.%s.refresh" % rid, r.get("refresh", "never"), ["long_rest", "never"])
 		_enum(p, w, "resources.%s.who" % rid, r.get("who", "party"), ["party", "all"])
+		_enum(p, w, "resources.%s.at_zero" % rid, r.get("at_zero", ""), ["", "down"])
 		if not (int(r.get("min", 0)) <= int(r.get("start", 0)) and int(r.get("start", 0)) <= int(r.get("max", 0))):
 			p.append("%s: resources.%s: min <= start <= max" % [w, rid])
 		for sp in r.get("spend", []):
@@ -1519,6 +1541,8 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 	_validate_steps(w, s, p, ids)
 	if adv is Dictionary and str(adv.get("pick_list", "")) != "" and _find_in(s, "lists", str(adv["pick_list"])).is_empty():
 		p.append("%s: advancement.pick_list '%s' is not a list" % [w, adv["pick_list"]])
+	if adv is Dictionary:
+		_enum(p, w, "advancement.rank_cap", adv.get("rank_cap", "fixed"), ["fixed", "stat"])
 	if adv is Dictionary and adv.get("per_level", {}) is Dictionary and int(adv.get("per_level", {}).get("picks", 0)) > 0 \
 			and str(adv.get("pick_list", "")) == "":
 		p.append("%s: advancement.per_level.picks needs advancement.pick_list" % w)
