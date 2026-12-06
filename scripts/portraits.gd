@@ -124,7 +124,13 @@ static func _face_from(sheet: Image, def: Dictionary, full := false) -> Image:
 	var idle: Dictionary = def.get("anims", {}).get("idle", {})
 	var row := int(idle.get("row", 0)) + (2 if int(idle.get("dirs", 4)) == 4 else 0)   # 2 = facing down
 	var fs: Array = def.get("frame", [64, 64])
-	var r := Rect2i(FACE.position + Vector2i(0, row * int(fs[1])), FACE.size)
+	# Taller frames (e.g. 64x96 golem) stand on the frame's bottom like a 64x64 one; sprites.json "face": [x, y, w, h] overrides.
+	var face := FACE
+	face.position.y += maxi(0, int(fs[1]) - 64)
+	if def.get("face") is Array and (def["face"] as Array).size() == 4:
+		var fa: Array = def["face"]
+		face = Rect2i(int(fa[0]), int(fa[1]), int(fa[2]), int(fa[3]))
+	var r := Rect2i(face.position + Vector2i(0, row * int(fs[1])), face.size)
 	if full:
 		r = Rect2i(0, row * int(fs[1]), int(fs[0]), int(fs[1]))
 	if sheet.is_compressed():

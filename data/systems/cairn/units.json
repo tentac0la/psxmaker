@@ -282,7 +282,8 @@
 				"dex": 6,
 				"wil": 15
 			}
-		}
+		},
+		"sprite": "lpc_golem_fly"
 	},
 	"cairn_ff_ealdorman": {
 		"name": "Martin Dorr",
