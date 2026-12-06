@@ -92,6 +92,10 @@ func _ironsworn_ford() -> void:
 		var w := _unit("Wolf%d" % (i + 1), "ironsworn_wolf", Vector3(-2.5 + i * 5.0, 0, -3.5), "neutral", "aggressive")
 		w.group = "wolves"
 		w.dialogue = "ironsworn_wolves"
+	var watch := CutsceneTrigger.new()   # coming up the north bank by the wolves rolls Face Danger without asking
+	watch.cutscene = "ironsworn_wolves_watch"
+	watch.radius = 2.2
+	_marker("WolvesWatch", watch, Vector3(0, 0, -3.0))
 
 
 ## The barrow: a raider chief and two raiders (Compel or fight), and the relic on its altar.

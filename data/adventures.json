@@ -271,7 +271,8 @@
 			"shoes_heist_festival",
 			"shoes_heist_pantry",
 			"shoes_heist_escape"
-		]
+		],
+		"species": "mouse"
 	},
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",

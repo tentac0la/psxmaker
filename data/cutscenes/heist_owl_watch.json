@@ -1,0 +1,32 @@
+{
+	"_doc": "Mouse heist: walking near the owl. Sneak is rolled without asking; a miss means the owl notices you (its dialogue opens).",
+	"when": "!heist_owl_calm and !heist_owl_skipped and !owl_hostile",
+	"once_flag": "heist_owl_watched",
+	"steps": [
+		{
+			"camera": "shoes_owl",
+			"zoom": 10,
+			"time": 0.5
+		},
+		{
+			"check": {
+				"skill": "stealth",
+				"dc": 10,
+				"who": "best"
+			},
+			"success": {
+				"set": {
+					"heist_owl_unnoticed": true
+				}
+			},
+			"failure": {
+				"say": "heist_owl"
+			}
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.4
+		}
+	]
+}

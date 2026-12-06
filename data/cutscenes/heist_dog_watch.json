@@ -1,0 +1,32 @@
+{
+	"_doc": "Mouse heist: walking near the dog. Sneak is rolled without asking; a miss means the dog notices you (its dialogue opens).",
+	"when": "!heist_dog_calm and !heist_dog_skipped and !dog_hostile",
+	"once_flag": "heist_dog_watched",
+	"steps": [
+		{
+			"camera": "shoes_dog",
+			"zoom": 10,
+			"time": 0.5
+		},
+		{
+			"check": {
+				"skill": "stealth",
+				"dc": 10,
+				"who": "best"
+			},
+			"success": {
+				"set": {
+					"heist_dog_unnoticed": true
+				}
+			},
+			"failure": {
+				"say": "heist_dog"
+			}
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.4
+		}
+	]
+}
