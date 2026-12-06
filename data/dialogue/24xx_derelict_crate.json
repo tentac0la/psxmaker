@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the supply crate (Fix, risk 1). Full: a medkit. Partial: a stim. Failure: harm, and it stays shut.",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

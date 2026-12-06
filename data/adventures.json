@@ -411,7 +411,7 @@
 	"24xx_derelict": {
 		"name": "Dead Air (24XX derelict)",
 		"desc": "Your salvage crew docks with a dead cargo hauler that went silent weeks ago. Search the hold and engine room, get the power back on and reach the bridge to send the beacon, while whatever is still aboard tries to stop you.",
-		"ruleset": "24xx",
+		"ruleset": "custom",
 		"pack": "derelict",
 		"room": "24xx_derelict_dock",
 		"spawn": "start",
@@ -440,41 +440,8 @@
 			"24xx_derelict_hold",
 			"24xx_derelict_engine",
 			"24xx_derelict_bridge"
-		]
-	},
-	"24xx_derelict_data": {
-		"name": "Dead Air (24XX as data)",
-		"desc": "The same Dead Air salvage job, run by the data-driven custom ruleset: board the silent hauler, restore power and send the beacon from the bridge.",
-		"ruleset": "custom",
-		"room": "24xx_derelict_dock",
-		"spawn": "start",
-		"flags": {
-			"chapter": 1,
-			"adventure_24xx_derelict_data": true
-		},
-		"gold": 0,
-		"inventory": {
-			"24xx_medkit": 1
-		},
-		"companions": [
-			"24xx_derelict_pilot",
-			"24xx_derelict_tech",
-			"24xx_derelict_medic"
 		],
-		"roster": [
-			"24xx_derelict_pilot",
-			"24xx_derelict_tech",
-			"24xx_derelict_medic",
-			"24xx_derelict_hauler"
-		],
-		"credit": "Rules: 24XX by Jason Tocci, CC BY 4.0 (24XX rules are CC BY Jason Tocci; data/rulesets/24xx/LICENSE.md). Original minimal adventure, story text is placeholder. Art: Kenney Space, Factory and Tower Defense kits (CC0), LPC terrain (CC-BY-SA / GPL, see CREDITS).",
-		"rooms": [
-			"24xx_derelict_dock",
-			"24xx_derelict_hold",
-			"24xx_derelict_engine",
-			"24xx_derelict_bridge"
-		],
-		"system": "24xx_data"
+		"system": "24xx"
 	},
 	"noir_case": {
 		"name": "The Building (noir slice)",

@@ -27,7 +27,7 @@
 				"intro": "A crew of village mice plans to lift the prize cheese from the spring festival. You lead them through the crowd, past the cat, and out again.",
 				"next": [
 					{
-						"to": "24xx_derelict_data",
+						"to": "24xx_derelict",
 						"if": "heist_cheese",
 						"label": "The cheese glows like a beacon..."
 					},
@@ -38,7 +38,7 @@
 				]
 			},
 			{
-				"adventure": "24xx_derelict_data",
+				"adventure": "24xx_derelict",
 				"title": "Chapter 2: Dead Air",
 				"intro": "The stolen cheese hums with a distress signal. Your salvage crew docks with a silent freighter to find out who sent it and switch the beacon back on.",
 				"next": [

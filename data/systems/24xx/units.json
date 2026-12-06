@@ -1,9 +1,8 @@
 {
-	"_doc": "Derelict pack: one sample character per career, the threats, and the survivors' voices.",
+	"_doc": "24XX content (moved from data/rulesets/24xx when the coded ruleset was retired).",
 	"24xx_derelict_pilot": {
 		"name": "[PLACEHOLDER] Nova",
 		"class": "24xx_derelict_pilot",
-		"ruleset": "24xx",
 		"kind": "character",
 		"pack": "derelict",
 		"level": 1,
@@ -41,12 +40,13 @@
 		"picks": {
 			"background": "belt_born",
 			"gear": "g1"
-		}
+		},
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_tech": {
 		"name": "[PLACEHOLDER] Pell",
 		"class": "24xx_derelict_tech",
-		"ruleset": "24xx",
 		"kind": "character",
 		"pack": "derelict",
 		"level": 1,
@@ -85,12 +85,13 @@
 		"picks": {
 			"background": "yard_kid",
 			"gear": "g1"
-		}
+		},
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_medic": {
 		"name": "[PLACEHOLDER] Ines",
 		"class": "24xx_derelict_medic",
-		"ruleset": "24xx",
 		"kind": "character",
 		"pack": "derelict",
 		"level": 1,
@@ -129,12 +130,13 @@
 		"picks": {
 			"background": "dock_rat",
 			"gear": "g1"
-		}
+		},
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_hauler": {
 		"name": "[PLACEHOLDER] Brogan",
 		"class": "24xx_derelict_hauler",
-		"ruleset": "24xx",
 		"kind": "character",
 		"pack": "derelict",
 		"level": 1,
@@ -173,7 +175,9 @@
 		"picks": {
 			"background": "belt_born",
 			"gear": "g1"
-		}
+		},
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_drone": {
 		"name": "Scrap drone",
@@ -186,7 +190,9 @@
 		"sprite": "lpc_bat",
 		"role": "aggressive",
 		"sight": 7,
-		"confront": "!drones_passed"
+		"confront": "!drones_passed",
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_crawler": {
 		"name": "Rust crawler",
@@ -199,7 +205,9 @@
 		"sprite": "lpc_spider",
 		"role": "aggressive",
 		"sight": 6,
-		"confront": "!crawlers_passed"
+		"confront": "!crawlers_passed",
+		"ruleset": "custom",
+		"system": "24xx"
 	},
 	"24xx_derelict_warden": {
 		"name": "Deck warden",
@@ -213,6 +221,8 @@
 		"role": "aggressive",
 		"sight": 7,
 		"scale": 1.1,
-		"confront": "!warden_handled"
+		"confront": "!warden_handled",
+		"ruleset": "custom",
+		"system": "24xx"
 	}
 }

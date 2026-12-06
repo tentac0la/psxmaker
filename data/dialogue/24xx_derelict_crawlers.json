@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: crawlers in the engine room (Sneak, hard, or fight).",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "face",
 	"nodes": {
 		"face": {

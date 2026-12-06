@@ -1,8 +1,8 @@
 {
-	"_doc": "24XX (derelict pack) re-expressed as a system file (docs/system_format.md). Reuses the 24xx_* content of data/rulesets/24xx (items, abilities, statuses, units).",
+	"_doc": "24XX (Jason Tocci, CC BY 4.0) with the Derelict pack, as a custom system. Content (items, abilities, statuses, units) lives beside this file.",
 	"format": 3,
 	"meta": {
-		"name": "24XX (data port)",
+		"name": "24XX",
 		"version": "1.0",
 		"author": "Jason Tocci",
 		"licence": "CC BY 4.0",

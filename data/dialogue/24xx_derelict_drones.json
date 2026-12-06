@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: drones in the hold (Sneak or fight).",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "face",
 	"nodes": {
 		"face": {

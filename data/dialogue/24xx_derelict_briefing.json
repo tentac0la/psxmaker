@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the dock console (Know). Full: mapped. Partial: mapped, but the log pings the ship (alarm +1).",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

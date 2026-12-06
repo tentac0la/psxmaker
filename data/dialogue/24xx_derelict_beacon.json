@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the bridge console. Needs the power on and the warden dealt with. Ends the adventure.",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

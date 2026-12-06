@@ -1,6 +1,6 @@
 {
 	"_doc": "Derelict: the armory locker (Fix, hard, risk 1). Full: a vest. Partial: a vest and the ship's alarm +1.",
-	"ruleset": "24xx",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

@@ -1,5 +1,5 @@
 {
-	"_doc": "24XX statuses shared by every pack. 'hit' rides on every roll as steps (+1 helped, -1 hindered).",
+	"_doc": "24XX content (moved from data/rulesets/24xx when the coded ruleset was retired).",
 	"24xx_helped": {
 		"name": "Helped",
 		"mods": {

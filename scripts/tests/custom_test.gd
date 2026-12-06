@@ -1,8 +1,8 @@
 class_name CustomTest
 extends IsleTest
 ## The data-driven "custom" ruleset: direct checks of the system format (24XX as data, FU Classic dice),
-## then the adventure "Dead Air" on 24xx_data (the AI fights for the party):
-##     godot --headless --path . --quit-after 400000 -- --adventure 24xx_derelict_data --custom-test
+## then the adventure "Dead Air" on 24xx (the AI fights for the party):
+##     godot --headless --path . --quit-after 400000 -- --adventure 24xx_derelict --custom-test
 ## Prints "[custom] CHECK name PASS/FAIL" lines and "[custom] RESULT ... done=true|false". Dice are real.
 
 var passed := 0
@@ -56,7 +56,7 @@ func run(m) -> void:
 	_steps_checks(rs)
 	rs.use_system("")
 	await _adventure(rs)
-	var done: bool = GameState.get_flag("adventure_complete_24xx_derelict_data")
+	var done: bool = GameState.get_flag("adventure_complete_24xx_derelict")
 	say("RESULT checks=%d/%d briefed=%s crate=%s drones=%s locker=%s crawlers=%s power_on=%s warden_calmed=%s warden_killed=%s alarm=%d done=%s party alive %d" % [
 		passed, passed + failed, GameState.get_flag("briefed"), GameState.get_flag("crate_open"), GameState.get_flag("drones_passed"),
 		GameState.get_flag("locker_open"), GameState.get_flag("crawlers_passed"), GameState.get_flag("power_on"),
@@ -65,9 +65,17 @@ func run(m) -> void:
 	main.get_tree().quit()
 
 
-## The 24XX core as data: same bands, pools, ladder and odds as Ruleset24xx.
+## 24XX's pool: the best (or worst) of 1 + |steps| d6 reaching t (the published odds).
+static func _p_at_least(steps: int, t: int) -> float:
+	var n := 1 + absi(steps)
+	if steps >= 0:
+		return 1.0 - pow(float(t - 1) / 6.0, n)
+	return pow(float(7 - t) / 6.0, n)
+
+
+## The 24XX core as data: same bands, pools, ladder and odds as the published 24XX rules.
 func _core_checks(rs: RulesetCustom) -> void:
-	ok("system_selected", rs.system_id() == "24xx_data" and rs.family() == "pool_keep")
+	ok("system_selected", rs.system_id() == "24xx" and rs.family() == "pool_keep")
 	ok("bands", rs.result_of(2) == "fail" and rs.result_of(3) == "partial" and rs.result_of(4) == "partial" and rs.result_of(5) == "success" and rs.result_of(6) == "success")
 	ok("pool_sizes", rs.roll_model(0)["rolls"].size() == 1 and rs.roll_model(1)["rolls"].size() == 2 and rs.roll_model(-2)["rolls"].size() == 3
 		and rs.roll_model(9)["rolls"].size() == 3)
@@ -83,8 +91,8 @@ func _core_checks(rs: RulesetCustom) -> void:
 	ok("steps_shift_odds", lo < mid and mid < hi, "full-success rate at -2/0/+2: %.2f %.2f %.2f" % [lo, mid, hi])
 	var same := true
 	for st in range(-2, 3):
-		same = same and is_equal_approx(rs.p_result(st, ["success"]), Ruleset24xx.p_at_least(st, 5)) \
-			and is_equal_approx(rs.p_result(st, ["partial", "success"]), Ruleset24xx.p_at_least(st, 3))
+		same = same and is_equal_approx(rs.p_result(st, ["success"]), _p_at_least(st, 5)) \
+			and is_equal_approx(rs.p_result(st, ["partial", "success"]), _p_at_least(st, 3))
 	ok("odds_match_24xx", same and is_equal_approx(rs.p_result(0, ["success"]), 2.0 / 6.0))
 	ok("dc_ladder", rs.dc_mod(6) == 1 and rs.dc_mod(10) == 0 and rs.dc_mod(14) == -1 and rs.dc_mod(18) == -2 and rs.dc_text(14) == "Hard")
 	ok("check_ids", rs.is_check_id("fix") and rs.is_check_id("sneak") and not rs.is_check_id("persuasion") and rs.has_partial_results())
@@ -148,8 +156,8 @@ func _unit_checks(rs: RulesetCustom) -> void:
 	var ar := rs.attack_roll(u, shoot, drone, false, false, rs.attack_bonus(u, shoot), rs.defense_against(u, drone))
 	ok("party_attack_tiers", ar.has("tier") and ar.has("note") and ar["hit"] == (ar["tier"] != "fail"))
 	ok("armor_makes_party_harder", rs.hit_chance(1, rs.defense_against(u, drone), false, false) > rs.hit_chance(1, rs.defense_against(u, crawler), false, false))
-	var r24 := Ruleset24xx.new()
-	ok("hit_chance_matches_24xx", is_equal_approx(rs.hit_chance(1, rs.defense_against(u, crawler), false, false), r24.hit_chance(1, 21, false, false)))
+	ok("hit_chance_matches_24xx", is_equal_approx(rs.hit_chance(1, rs.defense_against(u, crawler), false, false),
+		_p_at_least(clampi(1 - int(crawler.ac), -2, 2), 3)))
 	var zap: Dictionary = drone.ability("24xx_derelict_zap")
 	var scales := {}
 	var avoid_ok := true
@@ -195,7 +203,7 @@ func _creator_checks(rs: RulesetCustom) -> void:
 		var def := {"class": cid, "skills": [], "equipment": rs.creator_classes()[cid].get("equipment", {}).duplicate()}
 		rs.creator_finish(def, chosen)
 		var bg_skill := str(rs.backgrounds()[chosen["background"]]["skill"])
-		var pass_: bool = picks.size() >= 2 and def["ruleset"] == "custom" and def["system"] == "24xx_data" and bg_skill in def["skills"] and def.has("start_items")
+		var pass_: bool = picks.size() >= 2 and def["ruleset"] == "custom" and def["system"] == "24xx" and bg_skill in def["skills"] and def.has("start_items")
 		var built := Unit.new()
 		built.setup("built_" + cid, def)
 		main.world.add_child(built)
@@ -218,7 +226,7 @@ func _creator_checks(rs: RulesetCustom) -> void:
 			var def := cc.build_def()
 			var bsk := str(rs.backgrounds()[bid]["skill"])
 			steps_ok = steps_ok and cc.can_begin() and def["class"] == cid and bsk in def["skills"] and def.has("start_items") \
-				and def["system"] == "24xx_data" and def["background"] == bid
+				and def["system"] == "24xx" and def["background"] == bid
 	ok("steps_24xx_build", steps_ok)
 
 
