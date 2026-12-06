@@ -1,0 +1,62 @@
+{
+	"_doc": "Feast for Flies, room 2: Robin's corpse and the spear trap (DEX save). Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A low hall of packed earth. A young man lies face-down by a toppled chest, three rusted spears through him.",
+			"if": "!ff_robin_found",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Step carefully to the body.",
+					"check": {
+						"skill": "dex",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "safe",
+					"failure": "spears"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"safe": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You spot the loose flagstone and step around it. It is Robin Dorr. In the chest by him: a tinderbox.",
+			"give": {
+				"cairn_ff_tinderbox": 1
+			},
+			"set": {
+				"ff_robin_found": true
+			}
+		},
+		"spears": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Click. Spears lunge from the wall. It's Robin Dorr, and now you know how he died. In the chest: a tinderbox.",
+			"give": {
+				"cairn_ff_tinderbox": 1
+			},
+			"set": {
+				"ff_robin_found": true
+			},
+			"event": {
+				"type": "ruleset",
+				"harm": 3,
+				"who": "leader"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Robin lies where you found him. Someone should carry him home."
+		}
+	}
+}

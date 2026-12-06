@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_lv8ml"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_2kq5q"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_dirt/010.png" id="3_hd28h"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_gk4ao"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="5_ph7yf"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="6_cwseo"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="7_yatty"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="8_id3eu"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_grq0a"]
+vertices = PackedVector3Array(-3.3999996, 0.5, -7.3999996, -3.3999996, 0.5, 7.3500004, 3.3500004, 0.5, 7.3500004, 3.3500004, 0.5, -7.3999996)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1mra"]
+render_priority = 0
+shader = ExtResource("2_2kq5q")
+shader_parameter/albedo_tex = ExtResource("3_hd28h")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = null
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[sub_resource type="Image" id="Image_vw6x2"]
+data = {
+"data": PackedByteArray(86, 86, 98, 255, 87, 87, 99, 255, 82, 82, 93, 255, 89, 89, 101, 255, 66, 66, 75, 255, 73, 73, 84, 255, 71, 71, 81, 255, 67, 67, 77, 255, 85, 85, 96, 255, 88, 88, 100, 255, 80, 80, 91, 255, 85, 85, 96, 255, 72, 72, 83, 255, 68, 68, 78, 255, 67, 67, 77, 255, 67, 67, 77, 255, 86, 86, 98, 255, 81, 81, 92, 255, 86, 86, 97, 255, 87, 87, 98, 255, 66, 66, 76, 255, 73, 73, 84, 255, 71, 71, 81, 255, 72, 72, 83, 255, 88, 88, 99, 255, 87, 87, 99, 255, 86, 86, 98, 255, 86, 86, 98, 255, 72, 72, 83, 255, 72, 72, 83, 255, 73, 73, 83, 255, 72, 72, 83, 255, 83, 83, 94, 255, 85, 85, 97, 255, 86, 86, 97, 255, 84, 84, 95, 255, 71, 71, 81, 255, 71, 71, 82, 255, 70, 70, 81, 255, 70, 70, 80, 255, 80, 80, 91, 255, 85, 85, 96, 255, 85, 85, 96, 255, 83, 83, 94, 255, 65, 65, 75, 255, 71, 71, 82, 255, 67, 67, 77, 255, 66, 66, 76, 255, 86, 86, 97, 255, 86, 86, 97, 255, 87, 87, 98, 255, 89, 89, 100, 255, 70, 70, 81, 255, 70, 70, 81, 255, 71, 71, 82, 255, 65, 65, 75, 255, 82, 82, 93, 255, 80, 80, 90, 255, 80, 80, 91, 255, 83, 83, 94, 255, 72, 72, 83, 255, 69, 69, 80, 255, 68, 68, 78, 255, 68, 68, 78, 255, 66, 66, 76, 255, 68, 68, 79, 255, 71, 71, 82, 255, 73, 73, 84, 255, 81, 81, 91, 255, 81, 81, 92, 255, 89, 89, 101, 255, 88, 88, 100, 255, 67, 67, 77, 255, 71, 71, 81, 255, 68, 68, 79, 255, 70, 70, 80, 255, 83, 83, 94, 255, 82, 82, 93, 255, 81, 81, 91, 255, 88, 88, 99, 255, 71, 71, 82, 255, 68, 68, 79, 255, 69, 69, 79, 255, 67, 67, 77, 255, 88, 88, 100, 255, 84, 84, 96, 255, 84, 84, 96, 255, 89, 89, 101, 255, 69, 69, 80, 255, 66, 66, 76, 255, 72, 72, 82, 255, 67, 67, 77, 255, 89, 89, 101, 255, 85, 85, 97, 255, 87, 87, 98, 255, 83, 83, 94, 255, 71, 71, 82, 255, 65, 65, 75, 255, 73, 73, 84, 255, 66, 66, 75, 255, 88, 88, 100, 255, 88, 88, 100, 255, 88, 88, 100, 255, 85, 85, 96, 255, 71, 71, 82, 255, 71, 71, 82, 255, 66, 66, 76, 255, 70, 70, 80, 255, 87, 87, 99, 255, 83, 83, 94, 255, 85, 85, 96, 255, 85, 85, 97, 255, 71, 71, 81, 255, 66, 66, 76, 255, 69, 69, 80, 255, 72, 72, 83, 255, 83, 83, 94, 255, 87, 87, 99, 255, 85, 85, 96, 255, 82, 82, 93, 255, 73, 73, 84, 255, 67, 67, 77, 255, 71, 71, 81, 255, 69, 69, 80, 255, 85, 85, 96, 255, 85, 85, 96, 255, 81, 81, 92, 255, 88, 88, 100, 255, 86, 86, 98, 255, 85, 85, 96, 255, 89, 89, 101, 255, 83, 83, 94, 255, 66, 66, 76, 255, 72, 72, 82, 255, 71, 71, 82, 255, 68, 68, 78, 255, 85, 85, 96, 255, 83, 83, 94, 255, 89, 89, 101, 255, 83, 83, 94, 255, 68, 68, 78, 255, 66, 66, 76, 255, 66, 66, 76, 255, 69, 69, 79, 255, 88, 88, 100, 255, 80, 80, 91, 255, 82, 82, 93, 255, 84, 84, 96, 255, 68, 68, 78, 255, 72, 72, 83, 255, 70, 70, 80, 255, 68, 68, 78, 255, 82, 82, 93, 255, 83, 83, 94, 255, 88, 88, 100, 255, 87, 87, 99, 255, 69, 69, 79, 255, 65, 65, 74, 255, 67, 67, 78, 255, 70, 70, 81, 255, 84, 84, 95, 255, 84, 84, 95, 255, 85, 85, 97, 255, 86, 86, 98, 255, 68, 68, 78, 255, 73, 73, 83, 255, 68, 68, 78, 255, 71, 71, 81, 255, 81, 81, 92, 255, 86, 86, 97, 255, 84, 84, 95, 255, 89, 89, 101, 255, 70, 70, 80, 255, 65, 65, 75, 255, 70, 70, 81, 255, 68, 68, 78, 255, 81, 81, 92, 255, 88, 88, 99, 255, 81, 81, 92, 255, 85, 85, 96, 255, 67, 67, 77, 255, 67, 67, 77, 255, 72, 72, 83, 255, 70, 70, 81, 255, 79, 79, 90, 255, 89, 89, 101, 255, 81, 81, 92, 255, 86, 86, 98, 255, 69, 69, 80, 255, 66, 66, 76, 255, 67, 67, 77, 255, 69, 69, 80, 255, 68, 68, 78, 255, 72, 72, 83, 255, 69, 69, 79, 255, 72, 72, 83, 255, 86, 86, 98, 255, 88, 88, 100, 255, 83, 83, 95, 255, 81, 81, 92, 255, 65, 65, 75, 255, 68, 68, 79, 255, 69, 69, 79, 255, 71, 71, 82, 255, 87, 87, 98, 255, 88, 88, 100, 255, 81, 81, 92, 255, 85, 85, 96, 255, 68, 68, 78, 255, 70, 70, 80, 255, 67, 67, 77, 255, 68, 68, 78, 255, 82, 82, 93, 255, 80, 80, 90, 255, 82, 82, 92, 255, 81, 81, 92, 255, 68, 68, 78, 255, 70, 70, 81, 255, 71, 71, 82, 255, 66, 66, 76, 255, 88, 88, 100, 255, 83, 83, 94, 255, 86, 86, 97, 255, 80, 80, 91, 255, 67, 67, 77, 255, 68, 68, 79, 255, 68, 68, 78, 255, 68, 68, 78, 255, 88, 88, 100, 255, 83, 83, 95, 255, 81, 81, 92, 255, 80, 80, 91, 255, 72, 72, 83, 255, 69, 69, 79, 255, 65, 65, 75, 255, 70, 70, 80, 255, 89, 89, 101, 255, 89, 89, 100, 255, 84, 84, 95, 255, 89, 89, 101, 255, 72, 72, 83, 255, 67, 67, 77, 255, 66, 66, 76, 255, 66, 66, 76, 255, 81, 81, 91, 255, 83, 83, 94, 255, 83, 83, 94, 255, 84, 84, 95, 255, 66, 66, 76, 255, 70, 70, 81, 255, 66, 66, 76, 255, 65, 65, 75, 255, 81, 81, 92, 255, 79, 79, 89, 255, 86, 86, 98, 255, 81, 81, 92, 255),
+"format": "RGBA8",
+"height": 16,
+"mipmaps": false,
+"width": 16
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_tp7dk"]
+image = SubResource("Image_vw6x2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n657y"]
+render_priority = 0
+shader = ExtResource("2_2kq5q")
+shader_parameter/albedo_tex = SubResource("ImageTexture_tp7dk")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = null
+shader_parameter/tiles_per_meter = null
+shader_parameter/color_depth = null
+
+[node name="ff_barrow" type="Node3D" unique_id=186286189]
+script = ExtResource("1_lv8ml")
+music = "dungeon"
+ambient_color = Color(0.3764706, 0.34509805, 0.28235295, 1)
+ambient_energy = 0.35
+sun_energy = 0.2
+sun_color = Color(0.8156863, 0.7529412, 0.627451, 1)
+background = Color(0.047058824, 0.039215688, 0.03137255, 1)
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=224055630]
+navigation_mesh = SubResource("NavigationMesh_grq0a")
+
+[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=373920453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(8, 0.5, 16)
+material = SubResource("ShaderMaterial_t1mra")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_hd28h")
+
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=246428304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.5, 0)
+use_collision = true
+size = Vector3(0.4, 3, 16)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=2109850332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.5, 0)
+use_collision = true
+size = Vector3(0.4, 3, 16)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="WallN1" type="CSGBox3D" parent="Geometry" unique_id=320141853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.5, -8.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="WallN2" type="CSGBox3D" parent="Geometry" unique_id=252787014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.5, -8.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=2013639923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.5, 8.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=1540323731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.5, 8.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_n657y")
+script = ExtResource("4_gk4ao")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+
+[node name="Robin" type="Marker3D" parent="." unique_id=1186705706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
+script = ExtResource("5_ph7yf")
+kind = "sign"
+dialogue = "ff_vestibule"
+prop = "dungeon_barrel"
+
+[node name="Flies" type="Marker3D" parent="." unique_id=1763082514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -4)
+script = ExtResource("6_cwseo")
+unit_id = "cairn_ff_flies"
+
+[node name="FromVillage" type="Marker3D" parent="." unique_id=173416099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.2)
+script = ExtResource("7_yatty")
+spawn_name = "from_village"
+
+[node name="Start" type="Marker3D" parent="." unique_id=1704900442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.2)
+script = ExtResource("7_yatty")
+
+[node name="FromNave" type="Marker3D" parent="." unique_id=407151664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.2)
+script = ExtResource("7_yatty")
+spawn_name = "from_nave"
+
+[node name="ToVillage" type="Marker3D" parent="." unique_id=750616065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.1)
+script = ExtResource("8_id3eu")
+to_room = "ff_village"
+to_spawn = "from_barrow"
+label = "Tiefenwalde"
+radius = 1.2
+
+[node name="ToNave" type="Marker3D" parent="." unique_id=865355588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.1)
+script = ExtResource("8_id3eu")
+to_room = "ff_nave"
+to_spawn = "from_barrow"
+label = "Nave"
+radius = 1.2

@@ -1,0 +1,45 @@
+{
+	"_doc": "Cairn abilities for A Feast for Flies.",
+	"cairn_ff_bite": {
+		"name": "Bite",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"cairn_ff_dagger": {
+		"name": "Dagger",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"cairn_ff_sting": {
+		"name": "Sting",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"cairn_ff_sword": {
+		"name": "Rusted sword",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d6"
+	},
+	"cairn_ff_wand": {
+		"name": "Wand of the Fly",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 8.0,
+		"damage": "1d8"
+	},
+	"cairn_ff_fire_bolt": {
+		"name": "Fire bolt",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 10.0,
+		"damage": "1d6"
+	}
+}

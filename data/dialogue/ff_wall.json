@@ -1,0 +1,40 @@
+{
+	"_doc": "Feast for Flies, room 5: the crying wall restores the party once. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Water weeps from the cracks of this wall, cold and clean, the only clean thing here.",
+			"if": "!ff_wall_used",
+			"else": "dry",
+			"choices": [
+				{
+					"text": "Drink and wash.",
+					"next": "drink"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"drink": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "It tastes of snowmelt. Your strength comes back.",
+			"set": {
+				"ff_wall_used": true
+			},
+			"event": {
+				"type": "heal_party"
+			}
+		},
+		"dry": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The wall has stopped weeping."
+		}
+	}
+}

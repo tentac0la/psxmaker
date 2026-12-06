@@ -1,0 +1,40 @@
+{
+	"_doc": "Feast for Flies, room 7: the tome explains the braziers. Adapted from A Feast for Flies by Fritz-Julius Grafe (CC BY-SA 4.0).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A lectern, a black tome. The pages describe a rite: light the four braziers and the barrow turns over, so the faithful may climb to their master.",
+			"if": "!ff_tome",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Take the tome.",
+					"next": "take"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"take": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You take it. On the ceiling above, a staircase hangs upside-down.",
+			"set": {
+				"ff_tome": true
+			},
+			"give": {
+				"cairn_ff_tome": 1
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The lectern is bare."
+		}
+	}
+}
