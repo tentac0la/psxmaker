@@ -85,9 +85,9 @@ func _fitd_chapel() -> void:
 	_mood("explore", Color("#706060"), 0.35, 0.15, Color("#c0a0a0"), Color("#000000"))
 	_ground("Floor", Vector3(0, -0.25, 0), Vector3(12, 0.5, 14), DUNGEON)
 	_walls(12, 14)
-	_block("Dais", Vector3(0, 0.25, -4.5), Vector3(4, 0.5, 2.5), "platform")
+	_block("Dais", Vector3(-3.2, 0.25, -3.5), Vector3(3.6, 0.5, 2.5), "platform")   # off to the side: the aisle to the back exit stays clear
 	_tex("Dais", CEMENT)
-	_block("DaisStep", Vector3(0, 0.125, -2.85), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
+	_block("DaisStep", Vector3(-3.2, 0.125, -1.85), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
 	_tex("DaisStep", CEMENT)
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_spawn("FromStreets", "from_streets", Vector3(0, 0, 5))
@@ -96,7 +96,7 @@ func _fitd_chapel() -> void:
 	_fexit("ToVault", "fitd_vault", "from_chapel", Vector3(0, 0, -6.9))
 	_talk("Notes", "sign", "fitd_notes", "graveyard_bench", Vector3(3.5, 0, 1))
 	_unit("Marksman", "fitd_crossbow", Vector3(2.5, 0, -2.5), "enemy", "aggressive")
-	_unit("SunPriest", "fitd_sun_priest", Vector3(-2.5, 0, -3), "enemy", "aggressive")
+	_unit("SunPriest", "fitd_sun_priest", Vector3(0.8, 0, -4.0), "enemy", "aggressive")
 	_unit("Ghoul", "fitd_ghoul", Vector3(0, 0, -1), "enemy", "aggressive")
 
 

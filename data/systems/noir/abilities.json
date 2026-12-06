@@ -5,6 +5,7 @@
 		"skill": "scrap",
 		"weapon": true,
 		"range": 1.6,
-		"anim": "slash"
+		"anim": "slash",
+		"uses": "melee"
 	}
 }

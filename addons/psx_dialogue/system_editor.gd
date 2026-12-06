@@ -96,8 +96,7 @@ func refresh_files() -> void:
 	_relist()
 	if sid != "" and not FileAccess.file_exists(_path(sid)):
 		sid = ""
-	if sid == "" and _list.item_count > 0:
-		sid = str(_list.get_item_metadata(0))
+	# no automatic pick: edits must go to a system you chose (the first in the list got edited by mistake once)
 	open_system(sid)
 
 
@@ -434,7 +433,7 @@ func _show() -> void:
 		c.queue_free()
 	_odds = null
 	if sid == "" or data.is_empty():
-		_hint(_form, "Pick a system on the left, or make one (New = blank template, Copy = duplicate the selected one).")
+		_hint(_form, "Pick a system on the left, or make one: type a name under the list, then New (blank) or Copy (duplicate the selected one). Nothing is opened until you choose, so edits never land in the wrong system.")
 		return
 	var top := HBoxContainer.new()
 	_form.add_child(top)
