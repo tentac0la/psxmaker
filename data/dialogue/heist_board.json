@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Notice board",
-			"portrait": "#8a7a5a",
 			"text": "[PLACEHOLDER] The festival schedule, with a hand-drawn cheese.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Notice board",
-			"portrait": "#8a7a5a",
 			"text": "[PLACEHOLDER] (beat: the judging is at dusk)",
 			"set": {
 				"heist_schedule": true
@@ -44,17 +42,14 @@
 		},
 		"o0_no": {
 			"speaker": "Notice board",
-			"portrait": "#8a7a5a",
 			"text": "[PLACEHOLDER] (beat: everything is a pie contest)"
 		},
 		"o1_ok": {
 			"speaker": "Notice board",
-			"portrait": "#8a7a5a",
 			"text": "[PLACEHOLDER] (beat: the village follows your schedule)"
 		},
 		"o1_no": {
 			"speaker": "Notice board",
-			"portrait": "#8a7a5a",
 			"text": "[PLACEHOLDER] (beat: everyone follows the schedule, to your door)",
 			"add": {
 				"heist_alarm": 1

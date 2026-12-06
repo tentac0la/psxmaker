@@ -4,7 +4,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Halfway up, a boulder shifts: a stone giant. He hasn't decided about you yet.",
 			"choices": [
 				{
@@ -44,7 +43,6 @@
 		},
 		"past": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You slip past while he scans the rocks.",
 			"set": {
 				"giant_bypassed": true
@@ -58,7 +56,6 @@
 		},
 		"seen": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A pebble skitters. He turns.",
 			"event": {
 				"type": "start_combat",
@@ -68,7 +65,6 @@
 		},
 		"ambush": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You strike first.",
 			"event": {
 				"type": "start_combat",
@@ -79,7 +75,6 @@
 		},
 		"back": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You back away down the path.",
 			"event": {
 				"type": "travel",
@@ -98,7 +93,8 @@
 				"type": "travel",
 				"room": "isle_summit",
 				"spawn": "from_mountain"
-			}
+			},
+			"portrait": "stone_giant"
 		}
 	}
 }

@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] The pantry cat sprawls over a sack of flour, one eye very slightly open.",
 			"choices": [
 				{
@@ -70,7 +70,7 @@
 		},
 		"o0_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: one eye follows the crew out)",
 			"set": {
 				"heist_cat_skipped": true
@@ -78,7 +78,7 @@
 		},
 		"o0_no": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: a tiny squeak)",
 			"add": {
 				"heist_alarm": 1
@@ -86,7 +86,7 @@
 		},
 		"o1_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat is terrified)",
 			"set": {
 				"heist_cat_calm": true
@@ -97,7 +97,7 @@
 		},
 		"o1_no": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat is delighted)",
 			"add": {
 				"heist_alarm": 1
@@ -105,7 +105,7 @@
 		},
 		"o2_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat is hypnotised)",
 			"set": {
 				"heist_cat_calm": true
@@ -113,7 +113,7 @@
 		},
 		"o2_no": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the yarn rolls away)",
 			"add": {
 				"heist_alarm": 1
@@ -121,7 +121,7 @@
 		},
 		"o3_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat stretches, claws out)",
 			"event": {
 				"type": "start_combat",
@@ -134,7 +134,7 @@
 		},
 		"bribe_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat laps and looks away)",
 			"set": {
 				"heist_cat_calm": true
@@ -142,7 +142,7 @@
 		},
 		"bribe_no": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: cream on the floor, cat on the cream)",
 			"add": {
 				"heist_alarm": 1
@@ -150,7 +150,7 @@
 		},
 		"calm_ok": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat is asleep, properly this time)",
 			"set": {
 				"heist_cat_calm": true
@@ -158,7 +158,7 @@
 		},
 		"calm_no": {
 			"speaker": "Cat",
-			"portrait": "#c09050",
+			"portrait": "shoes_cat",
 			"text": "[PLACEHOLDER] (beat: the cat joins in, loudly)",
 			"add": {
 				"heist_alarm": 1

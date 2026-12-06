@@ -10,16 +10,17 @@
 			"set": {
 				"met_chief": true
 			},
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"again": {
 			"speaker": "Lizardfolk Chief",
 			"text": "[PLACEHOLDER] The chief waits.",
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"choices": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] How do you deal with them?",
 			"choices": [
 				{
@@ -84,12 +85,14 @@
 				"clan_trusts": true,
 				"quest_isle": 2
 			},
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"wary": {
 			"speaker": "Lizardfolk Chief",
 			"text": "[PLACEHOLDER] Confusion. The chief hisses and turns away. Try another approach.",
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"provoked": {
 			"speaker": "Lizardfolk Chief",
@@ -98,7 +101,8 @@
 				"type": "start_combat",
 				"group": "clan",
 				"flag": "clan_hostile"
-			}
+			},
+			"portrait": "lizardfolk_chief"
 		},
 		"mountain": {
 			"speaker": "Lizardfolk Chief",
@@ -106,7 +110,8 @@
 			"set": {
 				"heard_mountain": true
 			},
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"tools": {
 			"speaker": "Lizardfolk Chief",
@@ -118,7 +123,8 @@
 			"set": {
 				"tools_returned": true
 			},
-			"next": "choices"
+			"next": "choices",
+			"portrait": "lizardfolk_chief"
 		},
 		"heroes": {
 			"speaker": "Lizardfolk Chief",
@@ -135,11 +141,11 @@
 				"type": "allies",
 				"unit": "lizardfolk",
 				"count": 3
-			}
+			},
+			"portrait": "lizardfolk_chief"
 		},
 		"attack": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weapons out.",
 			"event": {
 				"type": "start_combat",

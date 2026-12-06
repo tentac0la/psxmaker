@@ -5,7 +5,6 @@
 	"nodes": {
 		"resume": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Back home, the crew catches its breath.",
 			"if": "heist_escape_clean or heist_escape_messy",
 			"else": "start",
@@ -13,7 +12,6 @@
 		},
 		"start": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] The getaway hole, across the rooftops.",
 			"if": "heist_cheese",
 			"else": "empty",
@@ -21,22 +19,18 @@
 		},
 		"empty": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] (beat: no cheese, no heist)"
 		},
 		"counted": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] (beat: the numbers add up)"
 		},
 		"miscounted": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] (beat: the numbers do not add up)"
 		},
 		"end_hide": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (ending: the cheese is hidden)",
 			"set": {
 				"heist_ending_hide": true
@@ -45,7 +39,6 @@
 		},
 		"end_return": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (ending: the cheese is returned)",
 			"set": {
 				"heist_ending_return": true
@@ -54,7 +47,6 @@
 		},
 		"end_eat": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (ending: the cheese is eaten)",
 			"set": {
 				"heist_ending_eat": true
@@ -63,7 +55,6 @@
 		},
 		"tally": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The whole village heard.",
 			"if": "heist_alarm >= 4",
 			"else": "quiet",
@@ -71,13 +62,11 @@
 		},
 		"quiet": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Nobody noticed a thing.",
 			"next": "finale"
 		},
 		"finale": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The end.",
 			"set": {
 				"heist_done": true
@@ -90,7 +79,6 @@
 		},
 		"look_dog": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: the guard dog you tiptoed past wakes up and barks)",
 			"if": "heist_dog_skipped",
 			"else": "look_cat",
@@ -101,7 +89,6 @@
 		},
 		"look_cat": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: the cat you skipped watches from the window, and yowls)",
 			"if": "heist_cat_skipped",
 			"else": "look_owl",
@@ -112,7 +99,6 @@
 		},
 		"look_owl": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: the owl you hid from spots the walking cheese)",
 			"if": "heist_owl_skipped",
 			"else": "dash",
@@ -123,7 +109,6 @@
 		},
 		"dash": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Lights come on all over the village. Nets, lanterns, a broom.",
 			"if": "heist_alarm >= 7",
 			"else": "dash_mid",
@@ -131,7 +116,6 @@
 		},
 		"dash_mid": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Somebody is coming up the ladder. No time for finesse.",
 			"if": "heist_alarm >= 4",
 			"else": "dash_run",
@@ -139,7 +123,6 @@
 		},
 		"dash_run": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] The rooftops are quiet. One last dash.",
 			"choices": [
 				{
@@ -156,7 +139,6 @@
 		},
 		"clean": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: a clean escape, cheese and all)",
 			"set": {
 				"heist_escape_clean": true
@@ -165,7 +147,6 @@
 		},
 		"messy": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The cheese is heavy and the pursuers are close. Something has to go.",
 			"choices": [
 				{
@@ -189,19 +170,16 @@
 		},
 		"dropped": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: the cheese rolls off the roof, majestically)",
 			"next": "home"
 		},
 		"lost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (beat: Nib salutes and dives into the hay, they'll be home by Tuesday)",
 			"next": "home"
 		},
 		"home": {
 			"speaker": "Getaway hole",
-			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Home, at last.",
 			"choices": [
 				{
@@ -242,7 +220,6 @@
 		},
 		"end_empty": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (ending: no cheese, but everyone got home)",
 			"set": {
 				"heist_ending_empty": true
@@ -251,7 +228,6 @@
 		},
 		"caught": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] (ending: the crew is caught in a butterfly net)",
 			"set": {
 				"heist_ending_caught": true,

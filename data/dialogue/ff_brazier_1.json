@@ -5,7 +5,6 @@
 	"nodes": {
 		"a": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "A cold iron brazier, choked with old ash and dead flies.",
 			"if": "!ff_brazier_1",
 			"else": "lit",
@@ -23,7 +22,6 @@
 		},
 		"light": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The ash catches with a green flame.",
 			"set": {
 				"ff_brazier_1": true
@@ -31,7 +29,6 @@
 		},
 		"lit": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Green fire crackles in the brazier."
 		}
 	}

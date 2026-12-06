@@ -65,8 +65,8 @@ func _ff_village() -> void:
 	_mood("explore", Color("#8a8a70"), 0.45, 0.5, Color("#e0e0c0"), Color("#505848"))
 	_ground("Green", Vector3(0, -0.25, 0), Vector3(18, 0.5, 16), GRASS)
 	_edge("Tree", ["nature_tree_default_dark", "nature_tree_oak_dark"], Vector2(8.5, 7.5), 1.6, [{"side": "n", "from": -1.5, "to": 1.5}], 401)
-	_prop("Barrel1", "lpc_objects_barrel_01", Vector3(-5, 0, 3))
-	_prop("Barrel2", "lpc_objects_barrel_02", Vector3(-5.6, 0, 3.8))
+	_prop("Barrel1", "dungeon_barrel", Vector3(-5, 0, 3))
+	_prop("Barrel2", "survival_barrel", Vector3(-5.6, 0, 3.8))
 	var d := _unit("Dorr", "cairn_ff_ealdorman", Vector3(-2.5, 0, 0), "neutral", "hold")
 	d.dialogue = "ff_dorr"
 	var a := _unit("Antonia", "cairn_ff_antonia", Vector3(4, 0, 2), "neutral", "hold")

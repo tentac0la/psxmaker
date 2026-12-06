@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Pulley",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] A rope and pulley that lifts cheese baskets to the rafters.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Pulley",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: the basket rises smoothly)",
 			"set": {
 				"heist_pulley": true
@@ -44,7 +42,6 @@
 		},
 		"o0_no": {
 			"speaker": "Pulley",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: the basket falls quickly)",
 			"add": {
 				"heist_alarm": 1
@@ -52,12 +49,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Pulley",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: a heroic descent)"
 		},
 		"o1_no": {
 			"speaker": "Pulley",
-			"portrait": "#7a7a80",
 			"text": "[PLACEHOLDER] (beat: an ungainly ascent)",
 			"add": {
 				"heist_alarm": 1

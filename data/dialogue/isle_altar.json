@@ -6,7 +6,6 @@
 			"if": "treant_allows or killed_treant > 0",
 			"else": "blocked",
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The altar's inscription asks you to place your hands and read.",
 			"choices": [
 				{
@@ -21,14 +20,12 @@
 		},
 		"blocked": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The treant stands between you and the altar."
 		},
 		"verdict": {
 			"if": "killed_dryad > 0 or killed_treant > 0",
 			"else": "boon",
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Light, and a voice: unworthy. (Bane)",
 			"set": {
 				"island_bane": true,
@@ -38,7 +35,6 @@
 		},
 		"boon": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Light, and a voice: worthy. (Boon)",
 			"set": {
 				"island_boon": true,
@@ -48,7 +44,6 @@
 		},
 		"end": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You wake where you were before the storm.",
 			"event": {
 				"type": "end_adventure",

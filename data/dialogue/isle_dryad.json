@@ -21,12 +21,14 @@
 					"success": "resisted",
 					"failure": "charmed"
 				}
-			]
+			],
+			"portrait": "dryad"
 		},
 		"resisted": {
 			"speaker": "Dryad",
 			"text": "[PLACEHOLDER] Her charm slides off. She is wary now.",
-			"next": "hub"
+			"next": "hub",
+			"portrait": "dryad"
 		},
 		"charmed": {
 			"speaker": "Dryad",
@@ -34,7 +36,8 @@
 			"set": {
 				"leader_charmed": true
 			},
-			"next": "hub"
+			"next": "hub",
+			"portrait": "dryad"
 		},
 		"hub": {
 			"speaker": "Dryad",
@@ -77,7 +80,8 @@
 					"text": "[Leave]",
 					"next": ""
 				}
-			]
+			],
+			"portrait": "dryad"
 		},
 		"believes": {
 			"speaker": "Dryad",
@@ -112,12 +116,14 @@
 					"text": "[Not yet]",
 					"next": ""
 				}
-			]
+			],
+			"portrait": "dryad"
 		},
 		"doubts": {
 			"speaker": "Dryad",
 			"text": "[PLACEHOLDER] She doesn't believe you.",
-			"next": "hub"
+			"next": "hub",
+			"portrait": "dryad"
 		},
 		"accused": {
 			"speaker": "Dryad",
@@ -125,7 +131,8 @@
 			"set": {
 				"dryad_confessed": true
 			},
-			"next": "believes"
+			"next": "believes",
+			"portrait": "dryad"
 		},
 		"ally": {
 			"speaker": "Dryad",
@@ -134,7 +141,8 @@
 				"dryad_ally": true,
 				"quest_isle": 4,
 				"clan_hostile": true
-			}
+			},
+			"portrait": "dryad"
 		},
 		"truce": {
 			"speaker": "Dryad",
@@ -143,16 +151,17 @@
 				"dryad_truce": true,
 				"quest_isle": 4
 			},
-			"xp": 200
+			"xp": 200,
+			"portrait": "dryad"
 		},
 		"refuses": {
 			"speaker": "Dryad",
 			"text": "[PLACEHOLDER] She won't stop while the axes swing.",
-			"next": "believes"
+			"next": "believes",
+			"portrait": "dryad"
 		},
 		"attack": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weapons out.",
 			"event": {
 				"type": "start_combat",

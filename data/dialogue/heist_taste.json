@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] A crate of practice cheese, in decreasing order of legality.",
 			"choices": [
 				{
@@ -46,7 +45,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the nose knows the prize wheel)",
 			"set": {
 				"heist_nose": true
@@ -54,17 +52,14 @@
 		},
 		"o0_no": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: sneezes echo through the burrow)"
 		},
 		"o1_ok": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: tummy of steel)"
 		},
 		"o1_no": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: tummy of cheese)",
 			"add": {
 				"heist_alarm": 1
@@ -72,12 +67,10 @@
 		},
 		"o2_ok": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: a beautiful chart emerges)"
 		},
 		"o2_no": {
 			"speaker": "Cheese crate",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: everything is labelled 'cheese')"
 		}
 	}

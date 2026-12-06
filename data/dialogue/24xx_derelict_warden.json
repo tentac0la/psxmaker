@@ -5,7 +5,6 @@
 	"nodes": {
 		"face": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The deck warden blocks the console.",
 			"if": "!warden_handled",
 			"else": "gone",
@@ -33,7 +32,6 @@
 		},
 		"calm": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Full success: it steps aside.",
 			"set": {
 				"warden_calmed": true
@@ -41,7 +39,6 @@
 		},
 		"calm_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Partial: it steps aside, and swats you as it goes.",
 			"set": {
 				"warden_calmed": true
@@ -54,7 +51,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] It lunges!",
 			"set": {
 				"warden_handled": true
@@ -66,7 +62,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The warden stands aside."
 		}
 	}

@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "A big lump of a man leans on the fence, cracking his knuckles. \"Yard's closed.\"",
 			"if": "!brute_passed and !brute_hostile",
 			"else": "passed",
@@ -62,7 +62,7 @@
 		},
 		"talked": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "\"...Yeah. Yeah, I could use a sandwich.\" He wanders off toward the gate.",
 			"set": {
 				"brute_passed": true
@@ -74,7 +74,7 @@
 		},
 		"wasp": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "He flails at nothing and runs for the water trough.",
 			"set": {
 				"brute_passed": true
@@ -86,7 +86,7 @@
 		},
 		"won": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "\"Huh. Fair's fair.\" He steps aside.",
 			"set": {
 				"brute_passed": true
@@ -94,17 +94,17 @@
 		},
 		"lost": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "Your arm nearly comes off. He laughs, but he's not mad. \"Try again when you've eaten.\""
 		},
 		"nope": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "\"Nice try.\" He doesn't budge. Maybe another approach."
 		},
 		"angry": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "\"Right. That's it.\"",
 			"event": {
 				"type": "start_combat",
@@ -114,7 +114,7 @@
 		},
 		"passed": {
 			"speaker": "Brute",
-			"portrait": "#7a5a4a",
+			"portrait": "shoes_brute",
 			"text": "\"Go on, then.\""
 		}
 	}

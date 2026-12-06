@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The relay terminal is live but locked.",
 			"if": "!ln_relay_online",
 			"else": "done",
@@ -29,7 +28,6 @@
 		},
 		"ok": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The uplink comes back. Dispatch reports a hostile signal below.",
 			"set": {
 				"ln_relay_online": true,
@@ -38,12 +36,10 @@
 		},
 		"fail": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Access denied. Try again."
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The uplink holds."
 		}
 	}

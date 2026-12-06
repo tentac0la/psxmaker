@@ -4,7 +4,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The altar.",
 			"event": {
 				"type": "ruleset",
@@ -17,7 +16,6 @@
 		},
 		"act": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] What do you do?",
 			"choices": [
 				{
@@ -37,7 +35,6 @@
 		},
 		"resist": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] It pushes back.",
 			"choices": [
 				{
@@ -54,7 +51,6 @@
 		},
 		"banished": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Silence.",
 			"set": {
 				"chapel_cleansed": true,
@@ -64,7 +60,6 @@
 		},
 		"fled": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You run.",
 			"set": {
 				"chapel_fled": true,
@@ -74,7 +69,6 @@
 		},
 		"end": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Dawn.",
 			"event": {
 				"type": "end_adventure",

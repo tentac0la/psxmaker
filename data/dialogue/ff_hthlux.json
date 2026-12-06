@@ -5,7 +5,7 @@
 	"nodes": {
 		"a": {
 			"speaker": "H'thlux",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_hthlux",
 			"text": "A thing in a coat of living flies rises from a bone throne. \"The Prince's feast is not yet over. You will be the next course.\"",
 			"choices": [
 				{
@@ -16,7 +16,7 @@
 		},
 		"fight": {
 			"speaker": "H'thlux",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_hthlux",
 			"text": "The flies roar.",
 			"set": {
 				"ff_hthlux_met": true

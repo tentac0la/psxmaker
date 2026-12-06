@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] A very large puddle, to a mouse.",
 			"choices": [
 				{
@@ -46,12 +45,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: a clean landing)"
 		},
 		"o0_no": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: a messy landing)",
 			"add": {
 				"heist_alarm": 1
@@ -59,7 +56,6 @@
 		},
 		"o1_ok": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: mud is a lifestyle)",
 			"add": {
 				"heist_alarm": 1
@@ -67,7 +63,6 @@
 		},
 		"o1_no": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: mud wins)",
 			"add": {
 				"heist_alarm": 1
@@ -75,12 +70,10 @@
 		},
 		"o2_ok": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: smooth sailing)"
 		},
 		"o2_no": {
 			"speaker": "Mud puddle",
-			"portrait": "#6a5030",
 			"text": "[PLACEHOLDER] (beat: the leaf is a suggestion)",
 			"add": {
 				"heist_alarm": 1

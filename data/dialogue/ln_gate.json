@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The yard gate's lock is a simple control panel.",
 			"if": "!ln_gate_done",
 			"else": "done",
@@ -29,7 +28,6 @@
 		},
 		"ok": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The panel unlocks quietly. Lights go out in the yard.",
 			"set": {
 				"ln_gate_done": true,
@@ -38,7 +36,6 @@
 		},
 		"fail": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Sparks. The panel locks itself.",
 			"set": {
 				"ln_gate_done": true
@@ -46,7 +43,6 @@
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The panel is dead."
 		}
 	}

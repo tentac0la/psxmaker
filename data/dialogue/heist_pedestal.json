@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Pedestal",
-			"portrait": "#b0a090",
 			"text": "[PLACEHOLDER] An empty pedestal with a velvet cushion shaped like a cheese.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Pedestal",
-			"portrait": "#b0a090",
 			"text": "[PLACEHOLDER] (beat: crumbs lead to the cellar)",
 			"set": {
 				"heist_pedestal": true
@@ -44,17 +42,14 @@
 		},
 		"o0_no": {
 			"speaker": "Pedestal",
-			"portrait": "#b0a090",
 			"text": "[PLACEHOLDER] (beat: just crumbs)"
 		},
 		"o1_ok": {
 			"speaker": "Pedestal",
-			"portrait": "#b0a090",
 			"text": "[PLACEHOLDER] (beat: a crown of crumbs)"
 		},
 		"o1_no": {
 			"speaker": "Pedestal",
-			"portrait": "#b0a090",
 			"text": "[PLACEHOLDER] (beat: politely asked to leave)",
 			"add": {
 				"heist_alarm": 1

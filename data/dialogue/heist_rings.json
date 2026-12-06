@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Ring toss",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] Hoop the bottle, win a ribbon.",
 			"choices": [
 				{
@@ -36,22 +35,18 @@
 		},
 		"o0_ok": {
 			"speaker": "Ring toss",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: a ringer)"
 		},
 		"o0_no": {
 			"speaker": "Ring toss",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: the ring hits the booth owner)"
 		},
 		"o1_ok": {
 			"speaker": "Ring toss",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: a perfect score nobody questions)"
 		},
 		"o1_no": {
 			"speaker": "Ring toss",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: the hook wins a prize for being a hook)",
 			"add": {
 				"heist_alarm": 1

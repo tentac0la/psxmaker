@@ -147,6 +147,9 @@ func _show(node_id: String) -> void:
 	var pr := Portraits.resolve(str(n.get("portrait", "")), str(n.get("speaker", "")))
 	_portrait.color = pr["color"]
 	_portrait_img.texture = pr["texture"]
+	# One rule for every game: a portrait only when there's a picture (drawn art or the speaker's sprite face).
+	# Narration and talking objects show the text alone.
+	_portrait.visible = pr["texture"] != null
 	_light_stage(str(pr["id"]))
 
 	for c in _choices.get_children():

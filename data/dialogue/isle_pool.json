@@ -4,7 +4,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The pool under the waterfall glows blue.",
 			"choices": [
 				{
@@ -29,7 +28,6 @@
 		},
 		"known": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] It heals wounds.",
 			"set": {
 				"pool_known": true
@@ -38,13 +36,11 @@
 		},
 		"unsure": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] You can't tell what it does.",
 			"next": "look"
 		},
 		"bathe": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Warmth closes your wounds. (Each character heals 4d4+4, once.)",
 			"event": {
 				"type": "heal_party",

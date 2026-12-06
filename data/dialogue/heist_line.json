@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Clothesline",
-			"portrait": "#c0c0b0",
 			"text": "[PLACEHOLDER] A clothesline strung over the lane, hung with socks.",
 			"choices": [
 				{
@@ -36,12 +35,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Clothesline",
-			"portrait": "#c0c0b0",
 			"text": "[PLACEHOLDER] (beat: a perfect balance)"
 		},
 		"o0_no": {
 			"speaker": "Clothesline",
-			"portrait": "#c0c0b0",
 			"text": "[PLACEHOLDER] (beat: a perfect plunge into laundry)",
 			"add": {
 				"heist_alarm": 1
@@ -49,12 +46,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Clothesline",
-			"portrait": "#c0c0b0",
 			"text": "[PLACEHOLDER] (beat: the world's best hiding place)"
 		},
 		"o1_no": {
 			"speaker": "Clothesline",
-			"portrait": "#c0c0b0",
 			"text": "[PLACEHOLDER] (beat: the sock smells)"
 		}
 	}

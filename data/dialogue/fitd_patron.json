@@ -5,7 +5,7 @@
 	"nodes": {
 		"intro": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] The job: a relic in the vault under the sun-chapel. Dawn is coming.",
 			"choices": [
 				{
@@ -32,7 +32,7 @@
 		},
 		"paid_well": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] Generous terms.",
 			"set": {
 				"fitd_paid": true
@@ -46,7 +46,7 @@
 		},
 		"paid_cost": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] Fair coin, but the patron wants a favor later.",
 			"set": {
 				"fitd_paid": true,
@@ -61,7 +61,7 @@
 		},
 		"paid_poor": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] Barely enough to buy the knives.",
 			"set": {
 				"fitd_paid": true
@@ -75,7 +75,7 @@
 		},
 		"plan": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] The plan: slip through the streets, find the key in the chapel, take the relic from the vault.",
 			"set": {
 				"fitd_briefed": true
@@ -89,7 +89,7 @@
 		},
 		"clock": {
 			"speaker": "Patron",
-			"portrait": "#222222",
+			"portrait": "fitd_patron",
 			"text": "[PLACEHOLDER] The night is short.",
 			"event": {
 				"type": "ruleset",

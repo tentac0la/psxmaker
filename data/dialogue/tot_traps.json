@@ -5,7 +5,6 @@
 	"nodes": {
 		"a": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "A long, dusty passage between statues of sinister gods. The map warned of traps here.",
 			"if": "!tot_traps_passed",
 			"else": "done",
@@ -39,7 +38,6 @@
 		},
 		"spotted": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Pressure plates, poorly hidden. You step around every one.",
 			"set": {
 				"tot_traps_passed": true
@@ -47,7 +45,6 @@
 		},
 		"dodged": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Darts hiss past and spears rust out of the walls behind you. Close.",
 			"set": {
 				"tot_traps_passed": true
@@ -55,7 +52,6 @@
 		},
 		"darts": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "Something clicks. Poison darts find their mark. You stagger through.",
 			"set": {
 				"tot_traps_passed": true
@@ -68,7 +64,6 @@
 		},
 		"done": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The passage is quiet now."
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"look": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The victim.",
 			"choices": [
 				{
@@ -27,7 +26,6 @@
 		},
 		"strong": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A clue.",
 			"set": {
 				"clue_body": true
@@ -38,7 +36,6 @@
 		},
 		"weak": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] A clue, but it costs you.",
 			"set": {
 				"clue_body": true,
@@ -50,7 +47,6 @@
 		},
 		"miss": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Nothing, and the night gets colder."
 		}
 	}

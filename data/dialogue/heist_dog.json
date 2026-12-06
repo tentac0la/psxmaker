@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] The guard dog snoozes beside the cellar path, one ear flicking.",
 			"choices": [
 				{
@@ -71,7 +71,7 @@
 		},
 		"o0_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the dog snores on, for now)",
 			"set": {
 				"heist_dog_skipped": true
@@ -79,7 +79,7 @@
 		},
 		"o0_no": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: a squeaky floorboard in a field)",
 			"add": {
 				"heist_alarm": 1
@@ -87,7 +87,7 @@
 		},
 		"o1_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: best friends forever)",
 			"set": {
 				"heist_dog_calm": true
@@ -95,7 +95,7 @@
 		},
 		"o1_no": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the pie is eaten, the paw is also eaten)",
 			"add": {
 				"heist_alarm": 1
@@ -103,7 +103,7 @@
 		},
 		"o2_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the dog wakes up cranky)",
 			"event": {
 				"type": "start_combat",
@@ -116,7 +116,7 @@
 		},
 		"calm_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: a thumping tail; the dog rolls over)",
 			"set": {
 				"heist_dog_calm": true
@@ -124,7 +124,7 @@
 		},
 		"calm_no": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: a sneeze directly onto the crew)",
 			"add": {
 				"heist_alarm": 1
@@ -132,7 +132,7 @@
 		},
 		"dist_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the dog is gone, the stick is the mission now)",
 			"set": {
 				"heist_dog_calm": true
@@ -143,7 +143,7 @@
 		},
 		"dist_no": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the stick lands on the dog)",
 			"add": {
 				"heist_alarm": 1
@@ -151,7 +151,7 @@
 		},
 		"trick_ok": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: the dog waits politely for a parcel)",
 			"set": {
 				"heist_dog_calm": true
@@ -159,7 +159,7 @@
 		},
 		"trick_no": {
 			"speaker": "Guard dog",
-			"portrait": "#706050",
+			"portrait": "shoes_dog",
 			"text": "[PLACEHOLDER] (beat: dogs hate the postman)",
 			"add": {
 				"heist_alarm": 1

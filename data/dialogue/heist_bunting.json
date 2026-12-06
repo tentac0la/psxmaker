@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Bunting",
-			"portrait": "#c0a040",
 			"text": "[PLACEHOLDER] Bunting strung from a pole toward the cellar roof.",
 			"choices": [
 				{
@@ -36,7 +35,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Bunting",
-			"portrait": "#c0a040",
 			"text": "[PLACEHOLDER] (beat: a quick shortcut)",
 			"set": {
 				"heist_zip": true
@@ -44,7 +42,6 @@
 		},
 		"o0_no": {
 			"speaker": "Bunting",
-			"portrait": "#c0a040",
 			"text": "[PLACEHOLDER] (beat: a long drop)",
 			"add": {
 				"heist_alarm": 1
@@ -52,12 +49,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Bunting",
-			"portrait": "#c0a040",
 			"text": "[PLACEHOLDER] (beat: pennants for everyone)"
 		},
 		"o1_no": {
 			"speaker": "Bunting",
-			"portrait": "#c0a040",
 			"text": "[PLACEHOLDER] (beat: a pennant tornado)"
 		}
 	}

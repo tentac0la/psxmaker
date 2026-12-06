@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Hay cart",
-			"portrait": "#c0a060",
 			"text": "[PLACEHOLDER] A hay cart rolling toward the burrow road.",
 			"choices": [
 				{
@@ -36,12 +35,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Hay cart",
-			"portrait": "#c0a060",
 			"text": "[PLACEHOLDER] (beat: a smooth getaway)"
 		},
 		"o0_no": {
 			"speaker": "Hay cart",
-			"portrait": "#c0a060",
 			"text": "[PLACEHOLDER] (beat: the cart steers you)",
 			"add": {
 				"heist_alarm": 1
@@ -49,12 +46,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Hay cart",
-			"portrait": "#c0a060",
 			"text": "[PLACEHOLDER] (beat: invisible in hay)"
 		},
 		"o1_no": {
 			"speaker": "Hay cart",
-			"portrait": "#c0a060",
 			"text": "[PLACEHOLDER] (beat: a mouse-shaped lump of hay)"
 		}
 	}

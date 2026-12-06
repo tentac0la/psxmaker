@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] A tall shelf of jars, labelled in a hand too small to read.",
 			"choices": [
 				{
@@ -46,12 +45,10 @@
 		},
 		"o0_ok": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: a summit of paprika)"
 		},
 		"o0_no": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: a landslide of paprika)",
 			"add": {
 				"heist_alarm": 1
@@ -59,12 +56,10 @@
 		},
 		"o1_ok": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: all jars airborne)"
 		},
 		"o1_no": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: all jars floor-borne)",
 			"add": {
 				"heist_alarm": 1
@@ -72,12 +67,10 @@
 		},
 		"o2_ok": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: the vault key is not here but the code is)"
 		},
 		"o2_no": {
 			"speaker": "Spice shelf",
-			"portrait": "#8a6a4a",
 			"text": "[PLACEHOLDER] (beat: everything says 'pepper')"
 		}
 	}

@@ -5,7 +5,6 @@
 	"nodes": {
 		"face": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Wolves watch the ford.",
 			"if": "!wolves_passed",
 			"else": "gone",
@@ -31,7 +30,6 @@
 		},
 		"past": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Strong hit: you pass unseen.",
 			"event": {
 				"type": "ruleset",
@@ -41,7 +39,6 @@
 		},
 		"past_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weak hit: you pass, shaken (-1 spirit).",
 			"event": {
 				"type": "ruleset",
@@ -52,7 +49,6 @@
 		},
 		"shaken": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] ",
 			"event": {
 				"type": "ruleset",
@@ -63,7 +59,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The wolves attack!",
 			"set": {
 				"wolves_passed": true
@@ -75,7 +70,6 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The ford is quiet."
 		}
 	}

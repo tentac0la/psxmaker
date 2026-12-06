@@ -5,7 +5,7 @@
 	"nodes": {
 		"a": {
 			"speaker": "Antonia Markgraf",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_antonia",
 			"text": "Antonia Markgraf keeps her hand at her collar. \"I've nothing to say about that barrow.\"",
 			"choices": [
 				{
@@ -27,7 +27,7 @@
 		},
 		"confess": {
 			"speaker": "Antonia Markgraf",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_antonia",
 			"text": "She breaks. \"He dared me to go in with him. The spears... I ran. I took the necklace off him first.\" She presses it into your hand.",
 			"give": {
 				"cairn_ff_necklace": 1
@@ -38,7 +38,7 @@
 		},
 		"deny": {
 			"speaker": "Antonia Markgraf",
-			"portrait": "#6a5a3a",
+			"portrait": "cairn_ff_antonia",
 			"text": "\"Get out of my house.\""
 		}
 	}

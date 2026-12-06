@@ -5,7 +5,7 @@
 	"nodes": {
 		"face": {
 			"speaker": "Raider chief",
-			"portrait": "#222222",
+			"portrait": "ironsworn_raider_chief",
 			"text": "[PLACEHOLDER] The raider chief holds the barrow.",
 			"if": "!raiders_settled",
 			"else": "gone",
@@ -31,7 +31,6 @@
 		},
 		"leave": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Strong hit: they leave.",
 			"set": {
 				"raiders_left": true
@@ -45,7 +44,6 @@
 		},
 		"leave_cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weak hit: they leave, for a price (-1 supply).",
 			"set": {
 				"raiders_left": true
@@ -59,7 +57,6 @@
 		},
 		"cost": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] ",
 			"event": {
 				"type": "ruleset",
@@ -71,7 +68,6 @@
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weapons are drawn.",
 			"set": {
 				"raiders_settled": true
@@ -83,12 +79,10 @@
 		},
 		"gone": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] The raiders are gone."
 		},
 		"go": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "The raiders gather their gear and file out of the barrow.",
 			"event": {
 				"type": "leave",

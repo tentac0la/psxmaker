@@ -5,7 +5,6 @@
 	"nodes": {
 		"start": {
 			"speaker": "Oath jar",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] Drop a crumb into the jar to swear the crew oath.",
 			"choices": [
 				{
@@ -30,7 +29,6 @@
 		},
 		"o0_ok": {
 			"speaker": "Oath jar",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the crew squeaks in unison)",
 			"set": {
 				"heist_oath": true
@@ -38,12 +36,10 @@
 		},
 		"o0_no": {
 			"speaker": "Oath jar",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the oath comes out as a sneeze)"
 		},
 		"o1_ok": {
 			"speaker": "Oath jar",
-			"portrait": "#6a5a4a",
 			"text": "[PLACEHOLDER] (beat: the plan is set; the festival awaits)",
 			"set": {
 				"heist_briefed": true

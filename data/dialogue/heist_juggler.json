@@ -5,7 +5,7 @@
 	"nodes": {
 		"start": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] A juggler keeps the crowd's eyes on three flaming turnips.",
 			"choices": [
 				{
@@ -50,7 +50,7 @@
 		},
 		"o0_ok": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: the crowd is thrilled, nobody watches the cellar)",
 			"set": {
 				"heist_distracted": true
@@ -58,7 +58,7 @@
 		},
 		"o0_no": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: the juggler is not thrilled)",
 			"add": {
 				"heist_alarm": 1
@@ -66,7 +66,7 @@
 		},
 		"o1_ok": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: everyone turns to see who is shouting)",
 			"set": {
 				"heist_distracted": true
@@ -77,7 +77,7 @@
 		},
 		"o1_no": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: the heckle is a squeak)",
 			"add": {
 				"heist_alarm": 1
@@ -85,7 +85,7 @@
 		},
 		"o2_ok": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: it works, loudly)",
 			"set": {
 				"heist_distracted": true
@@ -96,12 +96,12 @@
 		},
 		"o3_ok": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: the judges leave at three)"
 		},
 		"o3_no": {
 			"speaker": "Juggler",
-			"portrait": "#c08040",
+			"portrait": "shoes_juggler",
 			"text": "[PLACEHOLDER] (beat: wrong tips, mostly about juggling)"
 		}
 	}

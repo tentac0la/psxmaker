@@ -54,9 +54,7 @@
 			"mode": "bg3",
 			"_modes": "bg3 = bonus action, push scales with STR. 5e = costs the action, flat 1.5 m push."
 		},
-		"clash": {
-			"enabled": true
-		},
+		"clash": {"enabled": false, "_doc": "Off: the 5e demo no longer uses clash scenes. The module (scripts/modules/clash) stays for other content."},
 		"terrain": {
 			"enabled": true,
 			"high_ground_bonus": 2,

@@ -4,7 +4,7 @@
 	"nodes": {
 		"wake": {
 			"speaker": "Treant",
-			"portrait": "#3f5a2a",
+			"portrait": "treant",
 			"text": "[PLACEHOLDER] One of the trees stands up and bars the altar.",
 			"next": "judge"
 		},
@@ -13,19 +13,20 @@
 			"else": "judge2",
 			"speaker": "Dryad",
 			"text": "[PLACEHOLDER] The dryad appears and speaks for you.",
-			"next": "pass"
+			"next": "pass",
+			"portrait": "dryad"
 		},
 		"judge2": {
 			"if": "not killed_awakened_tree and not killed_dryad",
 			"else": "unworthy",
 			"speaker": "Treant",
-			"portrait": "#3f5a2a",
+			"portrait": "treant",
 			"text": "[PLACEHOLDER] You have done the island no harm.",
 			"next": "pass"
 		},
 		"pass": {
 			"speaker": "Treant",
-			"portrait": "#3f5a2a",
+			"portrait": "treant",
 			"text": "[PLACEHOLDER] Go to the altar.",
 			"set": {
 				"treant_allows": true,
@@ -48,13 +49,12 @@
 		},
 		"unworthy": {
 			"speaker": "Treant",
-			"portrait": "#3f5a2a",
+			"portrait": "treant",
 			"text": "[PLACEHOLDER] Unworthy. The trees around it wake.",
 			"next": "fight"
 		},
 		"fight": {
 			"speaker": "",
-			"portrait": "#222222",
 			"text": "[PLACEHOLDER] Weapons out.",
 			"set": {
 				"quest_isle": 5
