@@ -2,112 +2,103 @@
 	"_doc": "24XX (derelict pack) re-expressed as a system file (docs/system_format.md). Reuses the 24xx_* content of data/rulesets/24xx (items, abilities, statuses, units).",
 	"format": 3,
 	"meta": {
-		"name": "24XX (data port)",
+		"name": "Cairn",
+		"desc": "dapted for psxmaker",
 		"version": "1.0",
-		"author": "Jason Tocci",
-		"licence": "CC BY 4.0",
-		"credit": "24XX rules are CC BY Jason Tocci",
-		"source_url": "https://jasontocci.itch.io/24xx",
-		"desc": "24XX SRD core with the Derelict pack, as data."
+		"author": "Yochai Gal",
+		"licence": "CC BY-SA 4.0",
+		"credit": "Cairn by Yochai Gal",
+		"source_url": "cairnrpg.com"
 	},
-	"stats": [],
-	"skills": [
+	"stats": [
 		{
-			"id": "scrap",
-			"name": "Scrap",
-			"text": "Fight up close."
+			"id": "str",
+			"name": "STR",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Strength"
 		},
 		{
-			"id": "shoot",
-			"name": "Shoot",
-			"text": "Fight at range."
+			"id": "dex",
+			"name": "DEX",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Dex"
 		},
 		{
-			"id": "sneak",
-			"name": "Sneak",
-			"text": "Move unseen, slip past, take what is not offered."
-		},
-		{
-			"id": "talk",
-			"name": "Talk",
-			"text": "Persuade, bluff, calm a frightened machine or a frightened person."
-		},
-		{
-			"id": "know",
-			"name": "Know the ship",
-			"text": "Read manifests, logs and schematics; recall how ships are built."
-		},
-		{
-			"id": "fix",
-			"name": "Jury-rig",
-			"text": "Repair, bypass, pick a lock, restart a dead system."
-		},
-		{
-			"id": "endure",
-			"name": "Endure",
-			"text": "Take a hit, a long night, a bad smell."
-		},
-		{
-			"id": "notice",
-			"name": "Notice",
-			"text": "Spot, search, sense that something is wrong."
+			"id": "wil",
+			"name": "WIL",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Will"
 		}
 	],
+	"skills": [],
+	"tags": [],
 	"resolution": {
-		"family": "pool_keep",
-		"die": 6,
+		"family": "sum",
+		"die": 20,
 		"dice": 1,
+		"direction": "under",
 		"max_steps": 2,
 		"advantage": "modifier",
+		"base_target": "stat",
 		"modifiers": {
-			"trained": 1,
-			"rank": "none",
 			"stat": "none",
+			"trained": 0,
+			"rank": "none",
 			"gear_field": "steps",
 			"statuses": true
-		}
+		},
+		"natural": [
+			{
+				"result": "success",
+				"face": 1
+			},
+			{
+				"result": "fail",
+				"face": 20
+			}
+		]
 	},
-	"band_on": "value",
+	"band_on": "margin",
 	"bands": [
 		{
-			"min": 5,
+			"label": "FULL SUCCESS",
 			"result": "success",
-			"label": "FULL SUCCESS"
+			"min": 0
 		},
 		{
-			"min": 3,
-			"max": 4,
-			"result": "partial",
-			"label": "PARTIAL: SUCCESS WITH A COST"
-		},
-		{
-			"max": 2,
+			"label": "FAILURE",
 			"result": "fail",
-			"label": "FAILURE"
+			"max": -1
 		}
 	],
 	"difficulty": {
-		"mode": "ladder",
+		"mode": "target",
 		"ladder": [
 			{
+				"label": "Easy",
 				"max_dc": 7,
-				"mod": 1,
-				"label": "Easy"
+				"mod": 1
 			},
 			{
+				"label": "Standard",
 				"max_dc": 12,
-				"mod": 0,
-				"label": "Standard"
+				"mod": 0
 			},
 			{
+				"label": "Hard",
 				"max_dc": 16,
-				"mod": -1,
-				"label": "Hard"
+				"mod": -1
 			},
 			{
+				"label": "Daunting",
 				"max_dc": 99,
-				"mod": -2,
-				"label": "Daunting"
+				"mod": -2
 			}
 		],
 		"hint": "Difficulty word. 6 easy (+1 step) · 10 standard · 14 hard (-1 step) · 18 daunting (-2 steps).",
@@ -116,347 +107,262 @@
 	"resources": [
 		{
 			"id": "hp",
-			"name": "HP",
-			"role": "hp"
-		},
-		{
-			"id": "edge",
-			"name": "Edge",
-			"role": "meter",
-			"min": 0,
-			"max": 3,
-			"start": 1,
+			"name": "Hit Protection",
+			"max": 6,
+			"start": 6,
+			"role": "hp",
 			"refresh": "long_rest",
-			"who": "party",
-			"hud": true,
-			"spend": [
-				{
-					"on": "fail",
-					"effect": "reroll",
-					"cost": 1
-				}
-			]
+			"who": "all",
+			"hud": true
 		}
 	],
 	"harm": {
-		"hp_field": "base_hp",
-		"armor_field": "armor",
-		"armor_max": 2,
-		"armor_mode": "steps",
-		"wounded_at": 0.5,
-		"wounded_mod": -1,
 		"absorb": "",
+		"armor_field": "armor",
+		"armor_max": 3,
+		"armor_mode": "reduce",
+		"hp_field": "hp",
+		"overflow": {
+			"stat": "str",
+			"fail_status": "stunned"
+		},
+		"risk_partial": 0.5,
 		"thresholds": [],
-		"risk_partial": 0.5
+		"wounded_at": 0.5,
+		"wounded_mod": -1
 	},
 	"combat": {
-		"turn_order": "party_first",
-		"initiative_skill": "notice",
-		"party_attack": "roll",
-		"enemy_attack": "target_defends",
-		"default_skill": "scrap",
-		"defend_skill": "",
-		"damage": "weapon",
 		"critical_damage": "none",
+		"damage": "weapon",
+		"default_skill": "scrap",
+		"defend_partial_damage": 0.5,
+		"defend_skill": "",
+		"enemy_attack": "auto",
+		"initiative_skill": "notice",
 		"on_partial_attack": {
-			"status": "24xx_exposed",
+			"status": "",
 			"rounds": 2
 		},
-		"defend_partial_damage": 0.5
+		"party_attack": "auto",
+		"turn_order": "party_first"
 	},
 	"trackers": {
-		"alarm": {
-			"name": "Ship alarm",
-			"max": 4,
-			"start": 0
-		}
+
 	},
 	"tracker_flag_prefix": "x24_track_",
 	"advancement": {
 		"mode": "none",
 		"level_cap": 1,
-		"xp": [],
-		"per_level": {}
+		"per_level": {
+
+		},
+		"xp": []
 	},
 	"classes": [
 		{
-			"id": "24xx_derelict_pilot",
-			"name": "Pilot",
-			"base_hp": 6,
-			"desc": "[PLACEHOLDER] Flies anything, shoots first.",
+			"id": "adventurer",
+			"name": "Adventurer",
+			"desc": "",
 			"skills": [
-				"shoot",
-				"notice"
+				"melee",
+				"unarmed_strike"
 			],
 			"equipment": {
-				"weapon": "24xx_knife",
-				"ranged": "24xx_sidearm"
-			},
-			"preset": {
-				"str": 10,
-				"dex": 10,
-				"con": 10,
-				"int": 10,
-				"wis": 10,
-				"cha": 10
+				"weapon": "dagger"
 			},
 			"levels": {
 				"1": {
-					"abilities": [
-						"24xx_scrap",
-						"24xx_shoot",
-						"24xx_help"
-					]
+					"abilities": []
 				}
 			},
-			"picks": [
-				{
-					"id": "gear",
-					"label": "Gear",
-					"options": [
-						{
-							"id": "g1",
-							"name": "Field kit",
-							"desc": "[PLACEHOLDER] Two medkits.",
-							"items": {
-								"24xx_medkit": 2
-							}
-						},
-						{
-							"id": "g2",
-							"name": "Spare parts",
-							"desc": "[PLACEHOLDER] A medkit and a stim.",
-							"items": {
-								"24xx_medkit": 1,
-								"24xx_stim": 1
-							}
-						}
-					]
-				}
-			]
-		},
-		{
-			"id": "24xx_derelict_tech",
-			"name": "Tech",
-			"base_hp": 5,
-			"desc": "[PLACEHOLDER] Talks to machines.",
-			"skills": [
-				"fix",
-				"know"
-			],
-			"equipment": {
-				"weapon": "24xx_wrench",
-				"ranged": "24xx_sidearm",
-				"accessory": "24xx_toolkit"
-			},
-			"preset": {
-				"str": 10,
-				"dex": 10,
-				"con": 10,
-				"int": 10,
-				"wis": 10,
-				"cha": 10
-			},
-			"levels": {
-				"1": {
-					"abilities": [
-						"24xx_scrap",
-						"24xx_shoot",
-						"24xx_derelict_overload"
-					]
-				}
-			},
-			"picks": [
-				{
-					"id": "gear",
-					"label": "Gear",
-					"options": [
-						{
-							"id": "g1",
-							"name": "Field kit",
-							"desc": "[PLACEHOLDER] Two medkits.",
-							"items": {
-								"24xx_medkit": 2
-							}
-						},
-						{
-							"id": "g2",
-							"name": "Spare parts",
-							"desc": "[PLACEHOLDER] A medkit and a stim.",
-							"items": {
-								"24xx_medkit": 1,
-								"24xx_stim": 1
-							}
-						}
-					]
-				}
-			]
-		},
-		{
-			"id": "24xx_derelict_medic",
-			"name": "Medic",
-			"base_hp": 6,
-			"desc": "[PLACEHOLDER] Keeps the crew breathing.",
-			"skills": [
-				"know",
-				"endure"
-			],
-			"equipment": {
-				"weapon": "24xx_knife",
-				"ranged": "24xx_sidearm",
-				"armor": "24xx_vest"
-			},
-			"preset": {
-				"str": 10,
-				"dex": 10,
-				"con": 10,
-				"int": 10,
-				"wis": 10,
-				"cha": 10
-			},
-			"levels": {
-				"1": {
-					"abilities": [
-						"24xx_scrap",
-						"24xx_shoot",
-						"24xx_patch"
-					]
-				}
-			},
-			"picks": [
-				{
-					"id": "gear",
-					"label": "Gear",
-					"options": [
-						{
-							"id": "g1",
-							"name": "Field kit",
-							"desc": "[PLACEHOLDER] Two medkits.",
-							"items": {
-								"24xx_medkit": 2
-							}
-						},
-						{
-							"id": "g2",
-							"name": "Spare parts",
-							"desc": "[PLACEHOLDER] A medkit and a stim.",
-							"items": {
-								"24xx_medkit": 1,
-								"24xx_stim": 1
-							}
-						}
-					]
-				}
-			]
-		},
-		{
-			"id": "24xx_derelict_hauler",
-			"name": "Hauler",
-			"base_hp": 8,
-			"desc": "[PLACEHOLDER] Lifts, shoves, outlasts.",
-			"skills": [
-				"scrap",
-				"endure"
-			],
-			"equipment": {
-				"weapon": "24xx_wrench",
-				"ranged": "24xx_scattergun",
-				"armor": "24xx_vest"
-			},
-			"preset": {
-				"str": 10,
-				"dex": 10,
-				"con": 10,
-				"int": 10,
-				"wis": 10,
-				"cha": 10
-			},
-			"levels": {
-				"1": {
-					"abilities": [
-						"24xx_scrap",
-						"24xx_shoot",
-						"24xx_brace"
-					]
-				}
-			},
-			"picks": [
-				{
-					"id": "gear",
-					"label": "Gear",
-					"options": [
-						{
-							"id": "g1",
-							"name": "Field kit",
-							"desc": "[PLACEHOLDER] Two medkits.",
-							"items": {
-								"24xx_medkit": 2
-							}
-						},
-						{
-							"id": "g2",
-							"name": "Spare parts",
-							"desc": "[PLACEHOLDER] A medkit and a stim.",
-							"items": {
-								"24xx_medkit": 1,
-								"24xx_stim": 1
-							}
-						}
-					]
-				}
-			]
+			"picks": [],
+			"armor": 4
 		}
 	],
 	"backgrounds": [
 		{
-			"id": "belt_born",
-			"name": "Belt-born",
-			"desc": "[PLACEHOLDER] Grew up in the rocks.",
-			"skill": "sneak"
+			"id": "alchemist",
+			"name": "Alchemist",
+			"desc": "",
+			"skill": ""
 		},
 		{
-			"id": "dock_rat",
-			"name": "Dock rat",
-			"desc": "[PLACEHOLDER] Knows everyone on the pier.",
-			"skill": "talk"
+			"id": "blacksmith",
+			"name": "Blacksmith",
+			"desc": "",
+			"skill": ""
 		},
 		{
-			"id": "yard_kid",
-			"name": "Yard kid",
-			"desc": "[PLACEHOLDER] Raised among half-built ships.",
-			"skill": "fix"
+			"id": "burglar",
+			"name": "Burglar",
+			"desc": "",
+			"skill": ""
 		},
 		{
-			"id": "ex_cadet",
-			"name": "Ex-cadet",
-			"desc": "[PLACEHOLDER] Dropped out of a good school.",
-			"skill": "know"
+			"id": "butcher",
+			"name": "Butcher",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "carpenter",
+			"name": "Carpenter",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "cleric",
+			"name": "Cleric",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "gambler",
+			"name": "Gambler",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "gravedigger",
+			"name": "Gravedigger",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "herbalist",
+			"name": "Herbalist",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "hunter",
+			"name": "Hunter",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "magician",
+			"name": "Magician",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "mercenary",
+			"name": "Mercenary",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "merchant",
+			"name": "Merchant",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "miner",
+			"name": "Miner",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "outlaw",
+			"name": "Outlaw",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "performer",
+			"name": "Performer",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "pickpocket",
+			"name": "Pickpocket",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "smuggler",
+			"name": "Smuggler",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "servant",
+			"name": "Servant",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "ranger",
+			"name": "Ranger",
+			"desc": "",
+			"skill": ""
 		}
 	],
+	"lists": [],
 	"creator": {
 		"steps": [
 			{
 				"id": "identity",
 				"type": "name_look",
 				"title": "Identity",
+				"tab": "Identity",
 				"help": "Your name and look.",
 				"required": true
 			},
 			{
-				"id": "career",
+				"id": "class",
 				"type": "class",
-				"title": "Career",
-				"tab": "Career",
+				"title": "Class",
+				"tab": "Class",
 				"help": "Your career sets your hit points, trained skills, gear and actions.",
 				"required": true
+			},
+			{
+				"id": "stats",
+				"min": 1,
+				"max": 5,
+				"dice": "3d6",
+				"mode": "roll",
+				"type": "stats",
+				"title": "Stats",
+				"tab": "Stats",
+				"help": "Where you come from: one more trained skill.",
+				"required": true,
+				"points": 10
 			},
 			{
 				"id": "background",
 				"type": "background",
 				"title": "Background",
-				"tab": "Career",
-				"help": "Where you come from: one more trained skill.",
-				"required": true
+				"tab": "Background",
+				"help": "",
+				"required": false
+			},
+			{
+				"id": "text",
+				"type": "text",
+				"title": "Traits",
+				"tab": "Traits",
+				"help": "",
+				"required": false,
+				"fields": [
+					{
+						"id": "traits",
+						"label": "Traits",
+						"multiline": true,
+						"optional": true
+					},
+					{
+						"id": "bond",
+						"label": "Bond",
+						"multiline": true,
+						"optional": true,
+						"placeholder": ""
+					}
+				]
 			}
 		]
 	},
@@ -464,5 +370,12 @@
 		"bonus_word": "step",
 		"keep_text": true
 	},
-	"help": "Core roll: roll a d6, or a bigger die (d8, d10, d12) when one of your skills fits; help steps it up, danger steps it down. 1-2 fails, 3-4 is a success with a cost, 5+ succeeds cleanly.\n\nThere are no stats: skills are everything. Pick a role (hauler, tech, medic, pilot); it brings its skills, then pick an extra that covers a gap in the crew."
+	"renames": [
+		{
+			"kind": "stat",
+			"from": "STR",
+			"to": "str"
+		}
+	],
+	"help": ""
 }

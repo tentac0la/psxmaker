@@ -3,12 +3,12 @@
 	"format": 3,
 	"meta": {
 		"name": "Noir",
+		"desc": "A detective's rules: four attributes, twelve skills, 2d6 against a difficulty, Health and Morale, and the habits that keep you going.",
 		"version": "0.2",
 		"author": "psxmaker",
 		"licence": "CC BY 4.0",
 		"credit": "Noir rules for psxmaker",
-		"source_url": "https://github.com/tentac0la/psxmaker",
-		"desc": "A detective's rules: four attributes, twelve skills, 2d6 against a difficulty, Health and Morale, and the habits that keep you going."
+		"source_url": "https://github.com/tentac0la/psxmaker"
 	},
 	"stats": [
 		{
@@ -118,6 +118,7 @@
 			"text": "Duck, catch, react before you think."
 		}
 	],
+	"tags": [],
 	"resolution": {
 		"family": "sum",
 		"die": 6,
@@ -125,34 +126,34 @@
 		"direction": "over",
 		"advantage": "modifier",
 		"modifiers": {
+			"stat": "value",
 			"trained": 1,
 			"rank": "add",
-			"stat": "value",
 			"gear_field": "steps",
 			"statuses": true
 		},
 		"natural": [
 			{
-				"face": 2,
-				"result": "fail"
+				"result": "fail",
+				"face": 2
 			},
 			{
-				"face": 12,
-				"result": "success"
+				"result": "success",
+				"face": 12
 			}
 		]
 	},
 	"band_on": "margin",
 	"bands": [
 		{
-			"min": 0,
+			"label": "SUCCESS",
 			"result": "success",
-			"label": "SUCCESS"
+			"min": 0
 		},
 		{
-			"max": -1,
+			"label": "FAILURE",
 			"result": "fail",
-			"label": "FAILURE"
+			"max": -1
 		}
 	],
 	"difficulty": {
@@ -169,103 +170,118 @@
 		{
 			"id": "noir_morale",
 			"name": "Morale",
-			"role": "meter",
 			"min": 0,
 			"max": 4,
 			"start": 4,
+			"role": "meter",
 			"refresh": "long_rest",
 			"who": "party",
 			"hud": true,
+			"spend": [],
 			"at_zero": "down"
 		},
 		{
 			"id": "noir_hunger",
 			"name": "Hunger",
-			"role": "meter",
 			"min": 0,
 			"max": 4,
 			"start": 1,
+			"role": "meter",
 			"refresh": "never",
 			"who": "party",
-			"hud": true
+			"hud": true,
+			"spend": []
 		},
 		{
 			"id": "noir_caffeine",
 			"name": "Coffee",
-			"role": "meter",
 			"min": 0,
 			"max": 4,
 			"start": 2,
+			"role": "meter",
 			"refresh": "never",
 			"who": "party",
-			"hud": true
+			"hud": true,
+			"spend": []
 		},
 		{
 			"id": "noir_nicotine",
 			"name": "Smokes",
-			"role": "meter",
 			"min": 0,
 			"max": 4,
 			"start": 2,
+			"role": "meter",
 			"refresh": "never",
 			"who": "party",
-			"hud": true
+			"hud": true,
+			"spend": []
 		},
 		{
 			"id": "noir_fatigue",
 			"name": "Fatigue",
-			"role": "meter",
 			"min": 0,
 			"max": 4,
 			"start": 0,
+			"role": "meter",
 			"refresh": "long_rest",
 			"who": "party",
-			"hud": true
+			"hud": true,
+			"spend": []
 		}
 	],
 	"harm": {
-		"hp_field": "base_hp",
+		"absorb": "",
 		"armor_field": "armor",
 		"armor_max": 2,
 		"armor_mode": "steps",
+		"hp_field": "base_hp",
+		"overflow": {
+
+		},
+		"risk_partial": 0.5,
+		"thresholds": [],
 		"wounded_at": 0.5,
 		"wounded_mod": -1,
-		"absorb": "",
-		"thresholds": [],
-		"risk_partial": 0.5,
-		"zero_hp": "down"
+		"zero_hp": "down",
+		"zero_table": {
+			"rows": []
+		}
 	},
 	"combat": {
-		"turn_order": "party_first",
-		"initiative_skill": "reflex",
-		"party_attack": "roll",
-		"enemy_attack": "roll",
-		"default_skill": "scrap",
-		"defend_skill": "",
-		"damage": "weapon",
 		"critical_damage": "none",
-		"on_partial_attack": {},
+		"damage": "weapon",
+		"default_skill": "scrap",
 		"defend_partial_damage": 0.5,
-		"help_action": false
+		"defend_skill": "",
+		"enemy_attack": "roll",
+		"help_action": false,
+		"initiative_skill": "reflex",
+		"on_partial_attack": {
+
+		},
+		"party_attack": "roll",
+		"turn_order": "party_first"
 	},
-	"trackers": {},
+	"trackers": {
+
+	},
 	"tracker_flag_prefix": "noir_track_",
 	"advancement": {
 		"mode": "milestone",
 		"level_cap": 10,
-		"xp": [],
+		"max_rank": 6,
 		"per_level": {
 			"skill_ranks": 1
 		},
-		"max_rank": 6,
-		"rank_cap": "stat"
+		"rank_cap": "stat",
+		"xp": []
 	},
 	"classes": [
 		{
 			"id": "noir_detective",
 			"name": "Detective",
-			"base_hp": 4,
 			"desc": "A private investigator living in the building.",
+			"base_hp": 4,
 			"skills": [],
 			"equipment": {
 				"weapon": "noir_knuckles"
@@ -284,25 +300,26 @@
 		{
 			"id": "ex_cop",
 			"name": "Ex-cop",
+			"desc": "You carried a badge once.",
 			"skill": "nerve",
-			"items": [],
-			"desc": "You carried a badge once."
+			"items": []
 		},
 		{
 			"id": "insurance",
 			"name": "Insurance man",
+			"desc": "You chased fraud for an underwriter.",
 			"skill": "search",
-			"items": [],
-			"desc": "You chased fraud for an underwriter."
+			"items": []
 		},
 		{
 			"id": "reporter",
 			"name": "Ex-reporter",
+			"desc": "You worked the crime desk until the paper folded.",
 			"skill": "talk",
-			"items": [],
-			"desc": "You worked the crime desk until the paper folded."
+			"items": []
 		}
 	],
+	"lists": [],
 	"creator": {
 		"steps": [
 			{
@@ -322,21 +339,21 @@
 			},
 			{
 				"id": "attributes",
-				"type": "stats",
-				"title": "Attributes",
-				"mode": "point_buy",
-				"points": 8,
 				"min": 1,
 				"max": 5,
-				"spend_all": true,
+				"mode": "point_buy",
+				"type": "stats",
+				"title": "Attributes",
 				"help": "Head, Heart, Hide, Hands. Each starts at 1; spend 8 points. A skill is its attribute plus ranks, and an attribute also caps how far its skills can grow.",
-				"required": true
+				"required": true,
+				"points": 8,
+				"spend_all": true
 			},
 			{
 				"id": "signature",
+				"mode": "pick",
 				"type": "skills",
 				"title": "Signature skill",
-				"mode": "pick",
 				"help": "The one thing you're known for: +1, and it's trained.",
 				"required": true,
 				"count": 1
@@ -354,14 +371,14 @@
 				"title": "Habits",
 				"help": "A line about your habits.",
 				"required": false,
-				"max_length": 60,
 				"fields": [
 					{
 						"id": "vice",
 						"label": "Vice",
 						"placeholder": "e.g. black coffee, too much of it"
 					}
-				]
+				],
+				"max_length": 60
 			}
 		]
 	},
