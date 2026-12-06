@@ -1,5 +1,6 @@
 {
 	"_doc": "Temple of Tot, the gorge: bird troopers drop from the dirigible. Duck and run (Body), shoot the harnesses (Edge) or fight.",
+	"folder": "Temple of Tot (FU)",
 	"ruleset": "custom",
 	"start": "face",
 	"nodes": {

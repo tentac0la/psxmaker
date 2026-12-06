@@ -1,5 +1,6 @@
 {
 	"_doc": "Island of Trials (adapted from the one-shot by Kreig Durham). Lines are placeholders; the structure follows the module. Fey Charm on meeting (the leader's Wisdom save, DC 14). Killing awakened trees makes her harder to convince. Side with her, talk her down, or fight.",
+	"folder": "Island of Trials (5e)",
 	"start": "charm",
 	"nodes": {
 		"charm": {

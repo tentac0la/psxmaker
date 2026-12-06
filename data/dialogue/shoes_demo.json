@@ -1,5 +1,6 @@
 {
 	"_doc": "Demo for the shoes ruleset: checks that can teach skills (learn), then a check on a plain id.",
+	"folder": "Shoes demo",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {

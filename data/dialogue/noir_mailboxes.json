@@ -1,5 +1,6 @@
 {
 	"_doc": "Noir lobby mailboxes: the record clue (NoirStory.mailboxes).",
+	"folder": "The Building (noir)",
 	"generated": "noir_mailboxes",
 	"ruleset": "custom",
 	"start": "a",

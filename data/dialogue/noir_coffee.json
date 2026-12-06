@@ -1,5 +1,6 @@
 {
 	"_doc": "Noir: the coffee pot. Fills Coffee.",
+	"folder": "The Building (noir)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {

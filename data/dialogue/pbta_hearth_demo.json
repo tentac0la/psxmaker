@@ -1,5 +1,6 @@
 {
 	"_doc": "Demo for the hearth pack: two checks (with a partial branch), then the ending.",
+	"folder": "PbtA pack demos",
 	"ruleset": "pbta",
 	"start": "start",
 	"nodes": {

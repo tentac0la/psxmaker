@@ -1,5 +1,6 @@
 {
 	"_doc": "Island of Trials: the stone giant on the mountain path. Sneak past together (Stealth DC 15 each), talk your way by (Persuasion DC 14), or fight; a party with passive Perception 15+ can strike first.",
+	"folder": "Island of Trials (5e)",
 	"start": "look",
 	"nodes": {
 		"look": {

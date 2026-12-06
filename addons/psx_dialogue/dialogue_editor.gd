@@ -20,7 +20,8 @@ var file_id := ""
 var data: Dictionary = {}
 var sel := ""
 
-var _files: ItemList
+var _files: Tree   # conversations grouped by their "folder" field (editor-only; the game ignores it)
+var _folder_edit: LineEdit
 var _new_name: LineEdit
 var _problems: RichTextLabel
 var _lines: ItemList
@@ -50,9 +51,13 @@ func _ready() -> void:
 	scroll.add_child(_form)
 
 	_heading(left, "Conversations")
-	_files = ItemList.new()
+	_files = Tree.new()
+	_files.hide_root = true
 	_files.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_files.item_selected.connect(func(i): open_file(_files.get_item_metadata(i)))
+	_files.item_selected.connect(func():
+		var it := _files.get_selected()
+		if it and it.get_metadata(0) != null and str(it.get_metadata(0)) != file_id:
+			open_file(str(it.get_metadata(0))))
 	left.add_child(_files)
 	var nr := HBoxContainer.new()
 	left.add_child(nr)
@@ -70,6 +75,15 @@ func _ready() -> void:
 	left.add_child(_problems)
 
 	_title = _heading(mid, "Lines")
+	var fr := HBoxContainer.new()
+	mid.add_child(fr)
+	_label(fr, "Folder")
+	_folder_edit = LineEdit.new()
+	_folder_edit.placeholder_text = "(none) e.g. Feast for Flies"
+	_folder_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_folder_edit.text_submitted.connect(func(_t): _set_folder())
+	_folder_edit.focus_exited.connect(_set_folder)
+	fr.add_child(_folder_edit)
 	_lines = ItemList.new()
 	_lines.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_lines.item_selected.connect(func(i): select_line(_lines.get_item_metadata(i)))
@@ -97,13 +111,50 @@ func refresh_files() -> void:
 	if _files == null:
 		return
 	_files.clear()
+	var root := _files.create_item()
 	var ids: Array = Array(GameData.file_ids(DIR, "json"))
 	ids.sort()
+	var by_folder := {}
 	for id in ids:
-		var i := _files.add_item(id)
-		_files.set_item_metadata(i, id)
-		if id == file_id:
-			_files.select(i)
+		var f := folder_of(id)
+		if not by_folder.has(f):
+			by_folder[f] = []
+		by_folder[f].append(id)
+	var names: Array = by_folder.keys()
+	names.sort_custom(func(a, b): return a != "" and (b == "" or a.naturalnocasecmp_to(b) < 0))   # loose files last
+	for f in names:
+		var parent := root
+		if f != "":
+			parent = _files.create_item(root)
+			parent.set_text(0, "%s (%d)" % [f, by_folder[f].size()])
+			parent.set_selectable(0, false)
+			parent.collapsed = file_id == "" or folder_of(file_id) != f
+		for id in by_folder[f]:
+			var it := _files.create_item(parent)
+			it.set_text(0, id)
+			it.set_metadata(0, id)
+			if id == file_id:
+				it.select(0)
+
+
+## A conversation's folder: its "folder" field ("" = loose, listed at the bottom).
+func folder_of(id: String) -> String:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DIR + id + ".json"))
+	return str(d.get("folder", "")) if d is Dictionary else ""
+
+
+func _set_folder() -> void:
+	if file_id == "" or _folder_edit == null:
+		return
+	var f := _folder_edit.text.strip_edges()
+	if f == str(data.get("folder", "")):
+		return
+	if f == "":
+		data.erase("folder")
+	else:
+		data["folder"] = f
+	save()
+	refresh_files()
 
 
 func open_file(id: String) -> void:
@@ -118,6 +169,8 @@ func open_file(id: String) -> void:
 	if not data["nodes"].has(sel):
 		sel = data["nodes"].keys()[0] if not data["nodes"].is_empty() else ""
 	_title.text = "Lines in \"%s\"" % id
+	if _folder_edit:
+		_folder_edit.text = str(data.get("folder", ""))
 	_refresh_lines()
 	_show_line()
 
@@ -128,6 +181,8 @@ func _new_file() -> void:
 		open_file(id)
 		return
 	data = {"start": "start", "nodes": {"start": {"speaker": "", "text": "[PLACEHOLDER]"}}}
+	if file_id != "" and str(data.get("folder", "")) == "" and folder_of(file_id) != "":
+		data["folder"] = folder_of(file_id)   # new conversations go in the folder you're working in
 	file_id = id
 	save()
 	_new_name.text = ""
@@ -970,7 +1025,7 @@ func _btn(parent: Control, text: String, cb: Callable) -> Button:
 func selftest_steps() -> void:
 	await get_tree().create_timer(2.0).timeout
 	refresh_files()
-	print("[dlg-selftest] files: ", _files.item_count)
+	print("[dlg-selftest] files: ", GameData.file_ids(DIR, "json").size(), " folders: ", _files.get_root().get_child_count())
 	for id in GameData.file_ids(DIR, "json"):   # open + save must not change existing files
 		var before = JSON.parse_string(FileAccess.get_file_as_string(DIR + id + ".json"))
 		open_file(id)

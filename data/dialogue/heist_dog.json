@@ -1,5 +1,6 @@
 {
 	"_doc": "Mouse heist guard. Calm/distract/bribe/trick checks teach skills and calm the guard; sneaking past only skips it (heist_dog_skipped: it can notice the crew at the rooftop escape); fighting is noisy (heist_alarm +2). Alarm only rises where someone could notice.",
+	"folder": "Mouse heist (Shoes)",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {

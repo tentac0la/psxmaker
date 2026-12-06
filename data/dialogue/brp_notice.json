@@ -1,5 +1,6 @@
 {
 	"_doc": "BRP horror adventure (brp_horror). Story text is [PLACEHOLDER].",
+	"folder": "BRP horror",
 	"start": "read",
 	"nodes": {
 		"read": {

@@ -1,5 +1,6 @@
 {
 	"_doc": "BRP horror: the crypt's dead stir. Sanity roll (1/1d6).",
+	"folder": "BRP horror",
 	"start": "look",
 	"nodes": {
 		"look": {

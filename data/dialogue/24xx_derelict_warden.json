@@ -1,5 +1,6 @@
 {
 	"_doc": "Derelict: the warden on the bridge (Talk, hard; advantage once the power is on; or fight). Partial: it stands down, but clips you.",
+	"folder": "Derelict (24XX)",
 	"ruleset": "custom",
 	"start": "face",
 	"nodes": {

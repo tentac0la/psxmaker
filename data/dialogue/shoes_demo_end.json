@@ -1,5 +1,6 @@
 {
 	"_doc": "The ending of the shoes demo.",
+	"folder": "Shoes demo",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {

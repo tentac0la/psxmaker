@@ -1,5 +1,6 @@
 {
 	"_doc": "Temple of Tot, the idol on its plinth: take it and end the adventure.",
+	"folder": "Temple of Tot (FU)",
 	"ruleset": "custom",
 	"start": "a",
 	"nodes": {
