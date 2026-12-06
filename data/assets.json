@@ -787,6 +787,65 @@
 				"res://audio/sfx/ui_vg_error.wav": "Errors/Error_14.wav",
 				"res://audio/sfx/ui_vg_move.wav": "Movement/movement_25.wav"
 			}
+		},
+		"elevchyt_ps1_dnb": {
+			"source": "https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free",
+			"authors": [
+				"elevchyt"
+			],
+			"license": "CC BY 4.0",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/battle_dnb_midnight_trial.ogg": "seamless_loop/midnight trial - loop.ogg",
+				"res://audio/music/battle_dnb_sunset_relay.ogg": "seamless_loop/sunset relay - loop.ogg",
+				"res://audio/music/battle_dnb_activez_les_plaisir.ogg": "seamless_loop/activez les plaisir - loop.ogg",
+				"res://audio/music/battle_dnb_jungle_jargon.ogg": "seamless_loop/jungle jargon - loop.ogg",
+				"res://audio/music/battle_dnb_short_circuit.ogg": "seamless_loop/short circuit - loop.ogg"
+			}
+		},
+		"oga_space_battle": {
+			"source": "https://opengameart.org/content/space-battle",
+			"authors": [
+				"MintoDog"
+			],
+			"license": "CC0",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/battle_space_battle.ogg": "space_battle_bpm130.mp3"
+			}
+		},
+		"oga_robotic_battlefield": {
+			"source": "https://opengameart.org/content/friendly-talk-on-a-robotic-battlefield-looped",
+			"authors": [
+				"illin"
+			],
+			"license": "CC0",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/battle_robotic_battlefield.ogg": "Friendly Talk On a Robotic Battlefield.wav"
+			}
+		},
+		"oga_spookmix": {
+			"source": "https://opengameart.org/content/spooky-loop-bomba32-wipicks-vs-stumpystrust",
+			"authors": [
+				"glitchart (mix of Spooky loop by wipics and bomba32 by StumpyStrust)"
+			],
+			"license": "CC0",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/battle_spookmix.ogg": "spookmix.mp3"
+			}
+		},
+		"oga_hallow_quest": {
+			"source": "https://opengameart.org/content/spooky-action-loop-hallow-quest",
+			"authors": [
+				"Zane Little Music"
+			],
+			"license": "CC0",
+			"imported": "2026-12-06",
+			"files": {
+				"res://audio/music/battle_hallow_quest.ogg": "Hallow Quest_2.ogg"
+			}
 		}
 	}
 }

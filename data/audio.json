@@ -1,5 +1,5 @@
 {
-	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}).",
+	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}). Battle music per adventure: adventures.json \"combat_music\".",
 	"sfx": {
 		"step": {
 			"synth": {
@@ -167,6 +167,42 @@
 		"wander": {
 			"loop": true,
 			"file": "res://audio/music/lim_wander.ogg"
+		},
+		"battle_dnb_midnight_trial": {
+			"loop": true,
+			"file": "res://audio/music/battle_dnb_midnight_trial.ogg"
+		},
+		"battle_dnb_sunset_relay": {
+			"loop": true,
+			"file": "res://audio/music/battle_dnb_sunset_relay.ogg"
+		},
+		"battle_dnb_activez_les_plaisir": {
+			"loop": true,
+			"file": "res://audio/music/battle_dnb_activez_les_plaisir.ogg"
+		},
+		"battle_dnb_jungle_jargon": {
+			"loop": true,
+			"file": "res://audio/music/battle_dnb_jungle_jargon.ogg"
+		},
+		"battle_dnb_short_circuit": {
+			"loop": true,
+			"file": "res://audio/music/battle_dnb_short_circuit.ogg"
+		},
+		"battle_hallow_quest": {
+			"loop": true,
+			"file": "res://audio/music/battle_hallow_quest.ogg"
+		},
+		"battle_space_battle": {
+			"loop": true,
+			"file": "res://audio/music/battle_space_battle.ogg"
+		},
+		"battle_spookmix": {
+			"loop": true,
+			"file": "res://audio/music/battle_spookmix.ogg"
+		},
+		"battle_robotic_battlefield": {
+			"loop": true,
+			"file": "res://audio/music/battle_robotic_battlefield.ogg"
 		}
 	}
 }

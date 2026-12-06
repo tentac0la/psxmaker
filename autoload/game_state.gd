@@ -99,6 +99,12 @@ func explore_music(room_id: String, room_music: String) -> String:
 	return str(adv.get("music", "explore"))
 
 
+## Battle music: the adventure's "combat_music", else the shared "combat" theme.
+func combat_music() -> String:
+	var adv: Dictionary = load_json("res://data/adventures.json").get(adventure, {}) if adventure != "" else {}
+	return str(adv.get("combat_music", "combat"))
+
+
 ## New game from start.json, with an adventures.json entry's fields laid over it.
 func reset(adv := "") -> void:
 	var start := load_json("res://data/start.json")

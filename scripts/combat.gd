@@ -29,7 +29,7 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 		u.has_reaction = true
 		rolls[u] = Rules.ruleset.initiative(u)
 	order = Rules.ruleset.order_turns(order, rolls)   # 5e: highest roll first; Lancer alternates sides
-	Audio.music("combat")
+	Audio.music(GameState.combat_music())
 	main.hud.post("-- Combat! Initiative: " + ", ".join(order.map(func(u): return "%s %d" % [u.display_name, rolls[u]])))
 	turn_index = -1
 	_next_turn()
