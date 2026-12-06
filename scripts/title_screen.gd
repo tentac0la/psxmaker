@@ -165,6 +165,7 @@ func _new_campaign(cid: String) -> void:
 func _new_game(adv: String) -> void:
 	GameState.clear_campaign()
 	GameState.next_adventure = adv
+	GameState.adventure = ""   # else the creator reads the last-played adventure's system (Cairn after a Cairn run)
 	var advs := GameState.load_json("res://data/adventures.json")
 	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
 	var creator := Rules.ruleset.ui_path("creator")
