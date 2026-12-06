@@ -42,7 +42,29 @@
 		"abilities": [
 			"melee",
 			"unarmed_strike"
-		]
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#3a2a1a",
+				"cloth1": "#6a5a4a",
+				"cloth2": "#4a3a2a",
+				"armor": "#8a8a90",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
 	},
 	"cairn_ff_poacher": {
 		"name": "Poacher",
@@ -67,7 +89,29 @@
 		"abilities": [
 			"melee",
 			"unarmed_strike"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#5a3420",
+				"cloth1": "#4a6a3a",
+				"cloth2": "#3a3a2a",
+				"armor": "#8a8a90",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
 	},
 	"cairn_ff_hedge_witch": {
 		"name": "Hedge witch",
@@ -91,7 +135,29 @@
 		"abilities": [
 			"melee",
 			"unarmed_strike"
-		]
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a87a5a",
+				"hair": "#202020",
+				"cloth1": "#5a4a7a",
+				"cloth2": "#3a2a4a",
+				"armor": "#8a8a90",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
+		}
 	},
 	"cairn_ff_flies": {
 		"name": "Cloud of black flies",
@@ -235,6 +301,28 @@
 				"dex": 10,
 				"wil": 10
 			}
+		},
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#8a8a8a",
+				"cloth1": "#6a4a2a",
+				"cloth2": "#3a3a3a",
+				"armor": "#8a8a90",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
 		}
 	},
 	"cairn_ff_antonia": {
@@ -254,6 +342,28 @@
 				"dex": 12,
 				"wil": 12
 			}
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#c08a40",
+				"cloth1": "#7a2a2a",
+				"cloth2": "#e8e0d0",
+				"armor": "#8a8a90",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1.0
 		}
 	}
 }
