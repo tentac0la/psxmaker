@@ -1,0 +1,23 @@
+{
+	"_doc": "Cairn sample adventurer (the class's sample unit).",
+	"cairn_adventurer": {
+		"name": "Adventurer",
+		"class": "cairn_adventurer",
+		"ruleset": "custom",
+		"system": "cairn",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#a89a7a",
+		"equipment": {
+			"weapon": "dagger"
+		},
+		"rs": {
+			"stats": {
+				"str": 10,
+				"dex": 10,
+				"wil": 10
+			}
+		}
+	}
+}

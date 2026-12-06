@@ -1,0 +1,377 @@
+{
+	"_doc": "Cairn (first edition) as a custom system, built by the owner in the Systems form following the Cairn tutorial. Moved here from data/systems/24xx_data, where it was saved by mistake.",
+	"format": 3,
+	"meta": {
+		"name": "Cairn",
+		"desc": "dapted for psxmaker",
+		"version": "1.0",
+		"author": "Yochai Gal",
+		"licence": "CC BY-SA 4.0",
+		"credit": "Cairn by Yochai Gal",
+		"source_url": "cairnrpg.com"
+	},
+	"stats": [
+		{
+			"id": "str",
+			"name": "STR",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Strength"
+		},
+		{
+			"id": "dex",
+			"name": "DEX",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Dex"
+		},
+		{
+			"id": "wil",
+			"name": "WIL",
+			"min": 3,
+			"max": 18,
+			"default": 10,
+			"desc": "Will"
+		}
+	],
+	"skills": [],
+	"tags": [],
+	"resolution": {
+		"family": "sum",
+		"die": 20,
+		"dice": 1,
+		"direction": "under",
+		"max_steps": 2,
+		"advantage": "modifier",
+		"base_target": "stat",
+		"modifiers": {
+			"stat": "none",
+			"trained": 0,
+			"rank": "none",
+			"gear_field": "steps",
+			"statuses": true
+		},
+		"natural": [
+			{
+				"result": "success",
+				"face": 1
+			},
+			{
+				"result": "fail",
+				"face": 20
+			}
+		]
+	},
+	"band_on": "margin",
+	"bands": [
+		{
+			"label": "FULL SUCCESS",
+			"result": "success",
+			"min": 0
+		},
+		{
+			"label": "FAILURE",
+			"result": "fail",
+			"max": -1
+		}
+	],
+	"difficulty": {
+		"mode": "target",
+		"ladder": [
+			{
+				"label": "Easy",
+				"max_dc": 7,
+				"mod": 1
+			},
+			{
+				"label": "Standard",
+				"max_dc": 12,
+				"mod": 0
+			},
+			{
+				"label": "Hard",
+				"max_dc": 16,
+				"mod": -1
+			},
+			{
+				"label": "Daunting",
+				"max_dc": 99,
+				"mod": -2
+			}
+		],
+		"hint": "Difficulty word. 6 easy (+1 step) · 10 standard · 14 hard (-1 step) · 18 daunting (-2 steps).",
+		"opposed": 10
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "Hit Protection",
+			"max": 6,
+			"start": 6,
+			"role": "hp",
+			"refresh": "long_rest",
+			"who": "all",
+			"hud": true
+		}
+	],
+	"harm": {
+		"absorb": "",
+		"armor_field": "armor",
+		"armor_max": 3,
+		"armor_mode": "reduce",
+		"hp_field": "hp",
+		"overflow": {
+			"stat": "str",
+			"fail_status": "stunned"
+		},
+		"risk_partial": 0.5,
+		"thresholds": [],
+		"wounded_at": 0,
+		"wounded_mod": 0
+	},
+	"combat": {
+		"critical_damage": "none",
+		"damage": "weapon",
+		"default_skill": "str",
+		"defend_partial_damage": 0.5,
+		"defend_skill": "",
+		"enemy_attack": "auto",
+		"initiative_skill": "dex",
+		"on_partial_attack": {
+			"status": "",
+			"rounds": 2
+		},
+		"party_attack": "auto",
+		"turn_order": "party_first"
+	},
+	"trackers": {},
+	"tracker_flag_prefix": "cairn_track_",
+	"advancement": {
+		"mode": "none",
+		"level_cap": 1,
+		"per_level": {},
+		"xp": []
+	},
+	"classes": [
+		{
+			"id": "cairn_adventurer",
+			"name": "Adventurer",
+			"desc": "",
+			"skills": [],
+			"equipment": {
+				"weapon": "dagger"
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"melee",
+						"unarmed_strike"
+					]
+				}
+			},
+			"picks": [],
+			"hp": 4
+		}
+	],
+	"backgrounds": [
+		{
+			"id": "alchemist",
+			"name": "Alchemist",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "blacksmith",
+			"name": "Blacksmith",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "burglar",
+			"name": "Burglar",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "butcher",
+			"name": "Butcher",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "carpenter",
+			"name": "Carpenter",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "cleric",
+			"name": "Cleric",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "gambler",
+			"name": "Gambler",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "gravedigger",
+			"name": "Gravedigger",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "herbalist",
+			"name": "Herbalist",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "hunter",
+			"name": "Hunter",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "magician",
+			"name": "Magician",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "mercenary",
+			"name": "Mercenary",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "merchant",
+			"name": "Merchant",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "miner",
+			"name": "Miner",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "outlaw",
+			"name": "Outlaw",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "performer",
+			"name": "Performer",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "pickpocket",
+			"name": "Pickpocket",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "smuggler",
+			"name": "Smuggler",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "servant",
+			"name": "Servant",
+			"desc": "",
+			"skill": ""
+		},
+		{
+			"id": "ranger",
+			"name": "Ranger",
+			"desc": "",
+			"skill": ""
+		}
+	],
+	"lists": [],
+	"creator": {
+		"steps": [
+			{
+				"id": "identity",
+				"type": "name_look",
+				"title": "Identity",
+				"tab": "Identity",
+				"help": "Your name and look.",
+				"required": true
+			},
+			{
+				"id": "class",
+				"type": "class",
+				"title": "Class",
+				"tab": "Class",
+				"help": "Your career sets your hit points, trained skills, gear and actions.",
+				"required": true
+			},
+			{
+				"id": "stats",
+				"min": 1,
+				"max": 5,
+				"dice": "3d6",
+				"mode": "roll",
+				"type": "stats",
+				"title": "Stats",
+				"tab": "Stats",
+				"help": "Where you come from: one more trained skill.",
+				"required": true,
+				"points": 10
+			},
+			{
+				"id": "background",
+				"type": "background",
+				"title": "Background",
+				"tab": "Background",
+				"help": "",
+				"required": false
+			},
+			{
+				"id": "text",
+				"type": "text",
+				"title": "Traits",
+				"tab": "Traits",
+				"help": "",
+				"required": false,
+				"fields": [
+					{
+						"id": "traits",
+						"label": "Traits",
+						"multiline": true,
+						"optional": true
+					},
+					{
+						"id": "bond",
+						"label": "Bond",
+						"multiline": true,
+						"optional": true,
+						"placeholder": ""
+					}
+				]
+			}
+		]
+	},
+	"text": {
+		"bonus_word": "step",
+		"keep_text": true
+	},
+	"renames": [
+		{
+			"kind": "stat",
+			"from": "STR",
+			"to": "str"
+		}
+	],
+	"help": ""
+}

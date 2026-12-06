@@ -643,7 +643,8 @@ func remove_status(id: String) -> void:
 ## Without one they keep their own numbers (unarmed / innate attacks).
 func ability(id: String) -> Dictionary:
 	var ab: Dictionary = GameState.abilities_db.get(id, {})
-	var slot := str(ab.get("uses", ""))
+	# a "weapon" attack with no damage of its own swings the equipped weapon (custom systems' form tables)
+	var slot := str(ab.get("uses", "melee" if ab.get("weapon", false) and str(ab.get("damage", "")) == "" else ""))
 	if slot == "":
 		return ab
 	var item_id := str(equipment.get("weapon" if slot == "melee" else slot, ""))

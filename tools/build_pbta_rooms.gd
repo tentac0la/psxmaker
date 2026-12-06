@@ -86,16 +86,16 @@ func _pbta_hunt_chapel() -> void:
 	_mood("explore", Color("#706070"), 0.35, 0.15, Color("#c0a0a0"), Color("#000000"))
 	_ground("Floor", Vector3(0, -0.25, 0), Vector3(12, 0.5, 14), DUNGEON)
 	_walls(12, 14)
-	_block("Dais", Vector3(0, 0.25, -4.5), Vector3(4, 0.5, 2.5), "platform")
+	_block("Dais", Vector3(-3.2, 0.25, -3.5), Vector3(3.6, 0.5, 2.5), "platform")   # off to the side: the aisle to the back exit stays clear
 	_tex("Dais", CEMENT)
-	_block("DaisStep", Vector3(0, 0.125, -2.85), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
+	_block("DaisStep", Vector3(-3.2, 0.125, -1.85), Vector3(2.4, 0.25, 0.8), "platform")   # one navmesh climb (0.25) per step
 	_tex("DaisStep", CEMENT)
 	_spawn("Start", "start", Vector3(0, 0, 5))
 	_spawn("FromGraveyard", "from_graveyard", Vector3(0, 0, 5))
 	_spawn("FromCrypt", "from_crypt", Vector3(0, 0, -5.8))
 	_pexit("ToGraveyard", "pbta_hunt_graveyard", "from_chapel", Vector3(0, 0, 6.8))
 	_pexit("ToCrypt", "pbta_hunt_crypt", "from_chapel", Vector3(0, 0, -6.9))
-	_talk("Coffin", "sign", "pbta_hunt_coffin", "graveyard_coffin", Vector3(0, 0.5, -4.5))
+	_talk("Coffin", "sign", "pbta_hunt_coffin", "graveyard_coffin", Vector3(-3.2, 0.5, -3.5))
 	_unit("Zombie1", "pbta_hunters_zombie", Vector3(-2.5, 0, -1), "enemy", "aggressive")
 	_unit("Zombie2", "pbta_hunters_zombie", Vector3(2.5, 0, -1), "enemy", "aggressive")
 
