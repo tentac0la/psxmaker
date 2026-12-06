@@ -262,6 +262,10 @@ func _refresh_journal() -> void:
 		else:
 			active.append(line)
 	var t := NoirStory.journal() if GameState.adventure == "noir_case" else ""
+	var watch = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {}).get("watch_flags", {})
+	if watch is Dictionary:
+		for wf in watch:
+			t += "[color=#e8d27a]%s[/color]: %d\n  %s\n\n" % [str(watch[wf].get("label", wf)), int(GameState.flags.get(wf, 0)), str(watch[wf].get("note", ""))]
 	t += "[color=#e8d27a]Active[/color]\n" + ("\n".join(active) if active else "  none")
 	t += "\n\n[color=#e8d27a]Completed[/color]\n" + ("\n".join(done) if done else "  none")
 	t += "\n\n[color=#e8d27a]Approval[/color]\n"

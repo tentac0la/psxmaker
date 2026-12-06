@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -45,10 +45,7 @@
 		"o0_no": {
 			"speaker": "Notice board",
 			"portrait": "#8a7a5a",
-			"text": "[PLACEHOLDER] (beat: everything is a pie contest)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: everything is a pie contest)"
 		},
 		"o1_ok": {
 			"speaker": "Notice board",

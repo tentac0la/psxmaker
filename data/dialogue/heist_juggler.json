@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -70,6 +70,9 @@
 			"text": "[PLACEHOLDER] (beat: everyone turns to see who is shouting)",
 			"set": {
 				"heist_distracted": true
+			},
+			"add": {
+				"heist_alarm": 1
 			}
 		},
 		"o1_no": {
@@ -99,10 +102,7 @@
 		"o3_no": {
 			"speaker": "Juggler",
 			"portrait": "#c08040",
-			"text": "[PLACEHOLDER] (beat: wrong tips, mostly about juggling)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: wrong tips, mostly about juggling)"
 		}
 	}
 }

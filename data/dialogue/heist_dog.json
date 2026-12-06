@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist guard. Calm/distract/bribe/trick checks teach skills and calm the guard; sneaking past only skips it (heist_dog_skipped: it can notice the crew at the rooftop escape); fighting is noisy (heist_alarm +2).",
+	"_doc": "Mouse heist guard. Calm/distract/bribe/trick checks teach skills and calm the guard; sneaking past only skips it (heist_dog_skipped: it can notice the crew at the rooftop escape); fighting is noisy (heist_alarm +2). Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -136,6 +136,9 @@
 			"text": "[PLACEHOLDER] (beat: the dog is gone, the stick is the mission now)",
 			"set": {
 				"heist_dog_calm": true
+			},
+			"add": {
+				"heist_alarm": 1
 			}
 		},
 		"dist_no": {

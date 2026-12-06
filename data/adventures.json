@@ -272,7 +272,13 @@
 			"shoes_heist_pantry",
 			"shoes_heist_escape"
 		],
-		"species": "mouse"
+		"species": "mouse",
+		"watch_flags": {
+			"heist_alarm": {
+				"label": "Alarm",
+				"note": "7 or more at the getaway hole and you're caught; 4 to 6 makes a messy escape."
+			}
+		}
 	},
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",

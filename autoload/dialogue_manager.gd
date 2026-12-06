@@ -272,6 +272,18 @@ func _roll_check(choice: Dictionary) -> void:
 func _apply_add(values: Dictionary) -> void:
 	for k in values:
 		GameState.add_flag(k, int(values[k]))
+		_announce_watched(str(k), int(values[k]))
+
+
+## adventures.json "watch_flags": {"heist_alarm": {"label": "Alarm"}}: changes are posted to the HUD
+## and the value is listed in the journal (pause menu).
+func _announce_watched(flag: String, delta: int) -> void:
+	var w = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {}).get("watch_flags", {})
+	if not w is Dictionary or not w.has(flag) or delta == 0:
+		return
+	var scene = get_tree().current_scene
+	if scene and "hud" in scene and scene.hud:
+		scene.hud.post("%s %s: %d" % [str(w[flag].get("label", flag)), "rises" if delta > 0 else "falls", int(GameState.flags.get(flag, 0))])
 
 
 func _apply_set(values: Dictionary) -> void:
