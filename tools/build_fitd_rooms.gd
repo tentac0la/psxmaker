@@ -94,6 +94,7 @@ func _fitd_chapel() -> void:
 	_spawn("FromVault", "from_vault", Vector3(0, 0, -5.8))
 	_fexit("ToStreets", "fitd_streets", "from_chapel", Vector3(0, 0, 6.8))
 	_fexit("ToVault", "fitd_vault", "from_chapel", Vector3(0, 0, -6.9))
+	_talk("Alcove", "sign", "fitd_alcove", "survival_bedroll", Vector3(3.6, 0, -5.6))   # one rest before the vault
 	_talk("Notes", "sign", "fitd_notes", "graveyard_bench", Vector3(3.5, 0, 1))
 	_unit("Marksman", "fitd_crossbow", Vector3(2.5, 0, -2.5), "enemy", "aggressive")
 	_unit("SunPriest", "fitd_sun_priest", Vector3(0.8, 0, -4.0), "enemy", "aggressive")

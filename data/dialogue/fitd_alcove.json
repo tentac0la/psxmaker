@@ -1,0 +1,41 @@
+{
+	"_doc": "fitd chapel: a hidden alcove by the vault stairs. Once per run the crew can catch their breath before the vault: a downtime step (harm eases one level, stress clears by a roll, armor back).",
+	"ruleset": "fitd",
+	"start": "look",
+	"nodes": {
+		"look": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] Behind a tapestry, a dry alcove at the top of the vault stairs. Somebody's old bedroll, a candle stub.",
+			"if": "!fitd_alcove_used",
+			"else": "used",
+			"choices": [
+				{
+					"text": "Catch your breath before going down.",
+					"next": "rest"
+				},
+				{
+					"text": "Not now.",
+					"next": ""
+				}
+			]
+		},
+		"rest": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] You bind what's torn, let the shaking stop, and listen to the dark below.",
+			"set": {
+				"fitd_alcove_used": true
+			},
+			"event": {
+				"type": "ruleset",
+				"do": "downtime"
+			}
+		},
+		"used": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "[PLACEHOLDER] The candle's burned down. Whatever rest there was here, you've had it."
+		}
+	}
+}
