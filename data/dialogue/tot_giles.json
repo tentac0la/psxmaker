@@ -1,0 +1,82 @@
+{
+	"_doc": "Temple of Tot, the idol chamber: Giles Fishburne got here too. Deal (Mind), duel (Edge) or fight. Giles is greedy and not loyal.",
+	"ruleset": "custom",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "Giles Fishburne",
+			"portrait": "#7a5a3a",
+			"text": "\"Smith! Always a step behind.\" Giles Fishburne lifts his polished sabre. His goons spread out.",
+			"if": "!tot_giles_dealt",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Offer him a better deal than his employers.",
+					"check": {
+						"skill": "mind",
+						"dc": 12,
+						"who": "best"
+					},
+					"success": "deal",
+					"failure": "fight"
+				},
+				{
+					"text": "Challenge him to a duel, just you and him.",
+					"check": {
+						"skill": "edge",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "duel",
+					"failure": "fight"
+				},
+				{
+					"text": "Fight.",
+					"next": "fight"
+				}
+			]
+		},
+		"deal": {
+			"speaker": "Giles Fishburne",
+			"portrait": "#7a5a3a",
+			"text": "\"...Half the reward and I was never here.\" He snaps his fingers and his goons back off. Giles never could resist a better offer.",
+			"set": {
+				"tot_giles_dealt": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "giles"
+			}
+		},
+		"duel": {
+			"speaker": "Giles Fishburne",
+			"portrait": "#7a5a3a",
+			"text": "Steel on steel. The sabre spins out of his hand and over the edge. Giles bows, sour, and slips away with his men.",
+			"set": {
+				"tot_giles_dealt": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "giles"
+			}
+		},
+		"fight": {
+			"speaker": "Giles Fishburne",
+			"portrait": "#7a5a3a",
+			"text": "\"Very well. Take them!\"",
+			"set": {
+				"tot_giles_dealt": true
+			},
+			"event": {
+				"type": "start_combat",
+				"group": "giles",
+				"flag": "giles_hostile"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Giles is gone. The idol is still here."
+		}
+	}
+}

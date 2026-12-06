@@ -1,0 +1,102 @@
+{
+	"_doc": "Temple of Tot, Bulak market: the goons want the map. Escape (Mind or Body) or fight.",
+	"ruleset": "custom",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Goons in grey coats shoulder through the crowd, waving the photograph of your map. One of them spots you and points.",
+			"if": "!tot_market_escaped",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Duck into the crowd and lose them.",
+					"check": {
+						"skill": "mind",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "lost",
+					"failure": "seen",
+					"partial": "lost_cost"
+				},
+				{
+					"text": "Topple a fruit stall into their path.",
+					"check": {
+						"skill": "body",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "toppled",
+					"failure": "seen"
+				},
+				{
+					"text": "Stand and fight.",
+					"next": "fight"
+				}
+			]
+		},
+		"lost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You slip between carpet sellers and spice carts. By the time they look up, you're three streets away.",
+			"set": {
+				"tot_market_escaped": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "goons"
+			}
+		},
+		"lost_cost": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You lose them, but not before a bullet clips you on the way out.",
+			"set": {
+				"tot_market_escaped": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "goons"
+			}
+		},
+		"toppled": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Melons everywhere. Goons everywhere, on the ground. You run.",
+			"set": {
+				"tot_market_escaped": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "goons"
+			}
+		},
+		"seen": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "\"There they are!\" No getting out of this one quietly.",
+			"event": {
+				"type": "start_combat",
+				"group": "goons",
+				"flag": "goons_hostile"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You square up.",
+			"event": {
+				"type": "start_combat",
+				"group": "goons",
+				"flag": "goons_hostile"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The market noise closes over where the goons were."
+		}
+	}
+}

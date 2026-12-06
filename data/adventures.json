@@ -472,5 +472,37 @@
 			"noir_apt_2a",
 			"noir_roof"
 		]
+	},
+	"fu_tot": {
+		"name": "Race to the Temple of Tot (FU)",
+		"desc": "1930s pulp. The map to the lost Temple of Tot is in your hands, the Nazis want it, and the rival archaeologist Giles Fishburne is already on his way. Get to the Idol first.",
+		"ruleset": "custom",
+		"system": "fu_classic",
+		"room": "fu_tot_market",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_fu_tot": true
+		},
+		"gold": 10,
+		"inventory": {
+			"fu_classic_map": 1
+		},
+		"companions": [
+			"fu_classic_tennessee",
+			"fu_classic_harvey",
+			"fu_classic_october"
+		],
+		"roster": [
+			"fu_classic_jimmy"
+		],
+		"credit": "Adapted from \"Race to the Temple of Tot\" in FU: The Freeform Universal RPG (Classic) by Nathan Russell, licensed under CC BY 4.0. Art: LPC terrain and objects (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
+		"rooms": [
+			"fu_tot_market",
+			"fu_tot_cafe",
+			"fu_tot_gorge",
+			"fu_tot_temple",
+			"fu_tot_idol"
+		]
 	}
 }

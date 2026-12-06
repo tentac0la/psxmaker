@@ -1,0 +1,54 @@
+{
+	"_doc": "Temple of Tot, the cafe: the old scholar reads the glyphs for you (always works, but it costs).",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Old scholar",
+			"portrait": "#7a5a3a",
+			"text": "An old man with ink-stained fingers. \"Glyphs of Tot? I have not seen those since I was young.\"",
+			"choices": [
+				{
+					"text": "Ask him to read the map.",
+					"if": "!tot_translated",
+					"next": "read"
+				},
+				{
+					"text": "Ask what he knows of the temple.",
+					"check": {
+						"skill": "mind",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "lore",
+					"failure": "shrug"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			]
+		},
+		"read": {
+			"speaker": "Old scholar",
+			"portrait": "#7a5a3a",
+			"text": "\"East, to the gorge. Over the bridge. And beware the guardians: they do not sleep.\" He pockets a coin for his trouble.",
+			"set": {
+				"tot_translated": true
+			}
+		},
+		"lore": {
+			"speaker": "Old scholar",
+			"portrait": "#7a5a3a",
+			"text": "\"Stone men guard the passage. They are slow, very slow. Speed is your friend there.\"",
+			"set": {
+				"tot_statue_lore": true
+			}
+		},
+		"shrug": {
+			"speaker": "Old scholar",
+			"portrait": "#7a5a3a",
+			"text": "\"Old stories, old stories.\" He goes back to his coffee."
+		}
+	}
+}

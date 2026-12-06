@@ -1,0 +1,79 @@
+{
+	"_doc": "Temple of Tot, the gorge: bird troopers drop from the dirigible. Duck and run (Body), shoot the harnesses (Edge) or fight.",
+	"ruleset": "custom",
+	"start": "face",
+	"nodes": {
+		"face": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Men in flying harnesses drop from the dirigible, stick grenades in hand.",
+			"if": "!tot_birds_passed",
+			"else": "gone",
+			"choices": [
+				{
+					"text": "Duck and run for the far side.",
+					"check": {
+						"skill": "body",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "past",
+					"failure": "fight"
+				},
+				{
+					"text": "Aim for the delicate harnesses.",
+					"check": {
+						"skill": "edge",
+						"dc": 12,
+						"who": "best"
+					},
+					"success": "grounded",
+					"failure": "fight"
+				},
+				{
+					"text": "Fight them.",
+					"next": "fight"
+				}
+			]
+		},
+		"past": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Grenades burst where you were a second ago. You're under the girders and gone.",
+			"set": {
+				"tot_birds_passed": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "birds"
+			}
+		},
+		"grounded": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Harness straps snap. The troopers flap, spin and drop out of the fight.",
+			"set": {
+				"tot_birds_passed": true
+			},
+			"event": {
+				"type": "leave",
+				"group": "birds"
+			}
+		},
+		"fight": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "They swoop in.",
+			"event": {
+				"type": "start_combat",
+				"group": "birds",
+				"flag": "birds_hostile"
+			}
+		},
+		"gone": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The sky is clear, for now."
+		}
+	}
+}

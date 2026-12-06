@@ -1,0 +1,75 @@
+{
+	"_doc": "Temple of Tot, the passage: nefarious traps. Spot them (Mind) or dodge them (Body); a miss costs harm. A smudged map makes it harder.",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A long, dusty passage between statues of sinister gods. The map warned of traps here.",
+			"if": "!tot_traps_passed",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Study the floor and walls for the triggers.",
+					"check": {
+						"skill": "mind",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "spotted",
+					"failure": "darts",
+					"partial": "spotted"
+				},
+				{
+					"text": "Sprint through and trust your reflexes.",
+					"check": {
+						"skill": "body",
+						"dc": 12,
+						"who": "best"
+					},
+					"success": "dodged",
+					"failure": "darts"
+				},
+				{
+					"text": "Wait.",
+					"next": ""
+				}
+			]
+		},
+		"spotted": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Pressure plates, poorly hidden. You step around every one.",
+			"set": {
+				"tot_traps_passed": true
+			}
+		},
+		"dodged": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Darts hiss past and spears rust out of the walls behind you. Close.",
+			"set": {
+				"tot_traps_passed": true
+			}
+		},
+		"darts": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Something clicks. Poison darts find their mark. You stagger through.",
+			"set": {
+				"tot_traps_passed": true
+			},
+			"event": {
+				"type": "ruleset",
+				"harm": 1,
+				"who": "all"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The passage is quiet now."
+		}
+	}
+}

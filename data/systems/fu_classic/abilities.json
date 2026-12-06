@@ -1,0 +1,64 @@
+{
+	"_doc": "FU Classic abilities.",
+	"fu_classic_fight": {
+		"name": "Fight",
+		"type": "attack",
+		"skill": "body",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d4"
+	},
+	"fu_classic_throw": {
+		"name": "Throw",
+		"type": "attack",
+		"skill": "edge",
+		"anim": "shoot",
+		"range": 8.0,
+		"damage": "1d3"
+	},
+	"fu_classic_whip": {
+		"name": "Whip crack",
+		"type": "attack",
+		"skill": "edge",
+		"anim": "slash",
+		"range": 3.0,
+		"damage": "1d4",
+		"apply_status": "fu_classic_off_balance",
+		"status_rounds": 1
+	},
+	"fu_classic_goon_punch": {
+		"name": "Haymaker",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d3"
+	},
+	"fu_classic_goon_smg": {
+		"name": "Spray of bullets",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 9.0,
+		"damage": "1d4"
+	},
+	"fu_classic_grenade": {
+		"name": "Stick grenade",
+		"type": "attack",
+		"anim": "shoot",
+		"range": 8.0,
+		"damage": "1d6"
+	},
+	"fu_classic_stone_club": {
+		"name": "Stone club",
+		"type": "attack",
+		"anim": "slash",
+		"range": 2.0,
+		"damage": "1d6"
+	},
+	"fu_classic_sabre": {
+		"name": "Polished sabre",
+		"type": "attack",
+		"anim": "slash",
+		"range": 1.6,
+		"damage": "1d6"
+	}
+}

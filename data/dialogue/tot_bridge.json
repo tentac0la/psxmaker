@@ -1,0 +1,67 @@
+{
+	"_doc": "Temple of Tot, Gou Zou Gorge: cross the railway bridge before the train (Body). A miss costs harm but you still cross.",
+	"ruleset": "custom",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "A single iron girder bridge, half a mile above the river. Far off, a train whistle. Overhead, the dirigible Der Vogel.",
+			"if": "!tot_bridge_crossed",
+			"else": "done",
+			"choices": [
+				{
+					"text": "Run for it along the sleepers.",
+					"check": {
+						"skill": "body",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "made",
+					"failure": "clipped",
+					"partial": "clipped"
+				},
+				{
+					"text": "Ride the girder under the tracks.",
+					"check": {
+						"skill": "edge",
+						"dc": 10,
+						"who": "best"
+					},
+					"success": "made",
+					"failure": "clipped"
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"made": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You hit the far side as the train thunders past behind you.",
+			"set": {
+				"tot_bridge_crossed": true
+			}
+		},
+		"clipped": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The train catches the last of you with a hot blast of steam and a flying sleeper. You make it, bruised.",
+			"set": {
+				"tot_bridge_crossed": true
+			},
+			"event": {
+				"type": "ruleset",
+				"harm": 1,
+				"who": "leader"
+			}
+		},
+		"done": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "The bridge is behind you."
+		}
+	}
+}
