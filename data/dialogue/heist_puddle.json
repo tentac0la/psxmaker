@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -60,7 +60,10 @@
 		"o1_ok": {
 			"speaker": "Mud puddle",
 			"portrait": "#6a5030",
-			"text": "[PLACEHOLDER] (beat: mud is a lifestyle)"
+			"text": "[PLACEHOLDER] (beat: mud is a lifestyle)",
+			"add": {
+				"heist_alarm": 1
+			}
 		},
 		"o1_no": {
 			"speaker": "Mud puddle",

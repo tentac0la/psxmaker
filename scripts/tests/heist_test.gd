@@ -209,7 +209,7 @@ func run(m) -> void:
 		and not GameState.get_flag("heist_ending_hide") and GameState.get_flag("heist_ending_empty"))
 	await ending(4, ["Leave a crew mouse", "Eat the cheese"])
 	ok("messy escape: crew mouse lost, cheese kept", GameState.get_flag("heist_crew_lost") and GameState.get_flag("heist_ending_eat"))
-	await ending(6, ["Hide the cheese"])
+	await ending(7, ["Hide the cheese"])
 	ok("caught: try again next year", GameState.get_flag("heist_ending_caught") and not GameState.get_flag("heist_escape_clean")
 		and not GameState.get_flag("heist_ending_hide") and GameState.get_flag("heist_done"))
 	await _wait(6.0)

@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -58,10 +58,7 @@
 		"o1_no": {
 			"speaker": "Bunting",
 			"portrait": "#c0a040",
-			"text": "[PLACEHOLDER] (beat: a pennant tornado)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: a pennant tornado)"
 		}
 	}
 }

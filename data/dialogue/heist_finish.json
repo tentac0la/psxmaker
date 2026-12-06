@@ -125,7 +125,7 @@
 			"speaker": "Getaway hole",
 			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Lights come on all over the village. Nets, lanterns, a broom.",
-			"if": "heist_alarm >= 6",
+			"if": "heist_alarm >= 7",
 			"else": "dash_mid",
 			"next": "caught"
 		},
@@ -133,7 +133,7 @@
 			"speaker": "Getaway hole",
 			"portrait": "#5a4a3a",
 			"text": "[PLACEHOLDER] Somebody is coming up the ladder. No time for finesse.",
-			"if": "heist_alarm >= 3",
+			"if": "heist_alarm >= 4",
 			"else": "dash_run",
 			"next": "messy"
 		},

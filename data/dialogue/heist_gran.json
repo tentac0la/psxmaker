@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -69,10 +69,7 @@
 		"o0_no": {
 			"speaker": "Gran",
 			"portrait": "#a09090",
-			"text": "[PLACEHOLDER] (beat: a long story about a different cat)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: a long story about a different cat)"
 		},
 		"o1_ok": {
 			"speaker": "Gran",
@@ -85,10 +82,7 @@
 		"o1_no": {
 			"speaker": "Gran",
 			"portrait": "#a09090",
-			"text": "[PLACEHOLDER] (beat: dog facts, all wrong)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: dog facts, all wrong)"
 		},
 		"o2_ok": {
 			"speaker": "Gran",
@@ -98,10 +92,7 @@
 		"o2_no": {
 			"speaker": "Gran",
 			"portrait": "#a09090",
-			"text": "[PLACEHOLDER] (beat: she changes the subject to knitting)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: she changes the subject to knitting)"
 		},
 		"o3_ok": {
 			"speaker": "Gran",
@@ -111,10 +102,7 @@
 		"o3_no": {
 			"speaker": "Gran",
 			"portrait": "#a09090",
-			"text": "[PLACEHOLDER] (beat: she wheedles you instead)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: she wheedles you instead)"
 		},
 		"o4_ok": {
 			"speaker": "Gran",

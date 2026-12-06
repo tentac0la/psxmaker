@@ -651,6 +651,9 @@ fighter, paladin, ranger and rogue master the weapons they carry (weapon + range
 Topple, Vex. New rule hooks it uses: `attack_advantage` and `attack_resolved` (see autoload/rules.gd).
 
 ## Story > Adventures
+An adventure can list `"watch_flags": {"heist_alarm": {"label": "Alarm", "note": "..."}}`: each change is posted on the HUD
+("Alarm rises: 3") and the value and note are shown in the journal. `"species": "mouse"` preselects the creator's species.
+
 Edit `data/adventures.json` without typing JSON: name, start room and spawn, party level, who travels and who
 waits at camp, starting gold/items/flags, the adventure's rooms (F6 on one of them plays it with this party
 and level), description and credit. "▶ Play it" runs the adventure. End an adventure from dialogue with the

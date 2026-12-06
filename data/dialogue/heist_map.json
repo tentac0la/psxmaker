@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -55,10 +55,7 @@
 		"o0_no": {
 			"speaker": "Plan table",
 			"portrait": "#6a5a4a",
-			"text": "[PLACEHOLDER] (beat: the map is upside down)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: the map is upside down)"
 		},
 		"o1_ok": {
 			"speaker": "Plan table",
@@ -71,10 +68,7 @@
 		"o1_no": {
 			"speaker": "Plan table",
 			"portrait": "#6a5a4a",
-			"text": "[PLACEHOLDER] (beat: the arrows point at each other)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: the arrows point at each other)"
 		},
 		"o2_ok": {
 			"speaker": "Plan table",
@@ -84,10 +78,7 @@
 		"o2_no": {
 			"speaker": "Plan table",
 			"portrait": "#6a5a4a",
-			"text": "[PLACEHOLDER] (beat: the rota is a recipe)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: the rota is a recipe)"
 		}
 	}
 }

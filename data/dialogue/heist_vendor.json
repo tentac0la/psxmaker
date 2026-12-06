@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -66,10 +66,7 @@
 		"o0_no": {
 			"speaker": "Pie vendor",
 			"portrait": "#d0a060",
-			"text": "[PLACEHOLDER] (beat: the pie is only for paying customers)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: the pie is only for paying customers)"
 		},
 		"o1_ok": {
 			"speaker": "Pie vendor",
@@ -108,10 +105,7 @@
 		"o3_no": {
 			"speaker": "Pie vendor",
 			"portrait": "#d0a060",
-			"text": "[PLACEHOLDER] (beat: recipes, mostly)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: recipes, mostly)"
 		}
 	}
 }

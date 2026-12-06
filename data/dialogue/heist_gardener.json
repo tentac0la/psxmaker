@@ -1,5 +1,5 @@
 {
-	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again.",
+	"_doc": "Mouse heist. Every check can teach a skill (learn); results end the talk, so the object can be tried again. Alarm only rises where someone could notice.",
 	"ruleset": "shoes",
 	"start": "start",
 	"nodes": {
@@ -50,18 +50,12 @@
 		"o0_no": {
 			"speaker": "Garden cart",
 			"portrait": "#6a8a5a",
-			"text": "[PLACEHOLDER] (beat: the gardener asks you to wait)",
-			"add": {
-				"heist_alarm": 1
-			}
+			"text": "[PLACEHOLDER] (beat: the gardener asks you to wait)"
 		},
 		"o1_ok": {
 			"speaker": "Garden cart",
 			"portrait": "#6a8a5a",
 			"text": "[PLACEHOLDER] (beat: eventually the grate is opened, with some noise)",
-			"add": {
-				"heist_alarm": 1
-			},
 			"event": {
 				"type": "open_door",
 				"uid": "shoes_heist_festival_Grate"
