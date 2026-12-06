@@ -1,12 +1,31 @@
 {
-	"_doc": "Noir: the ashtray by the chair.",
+	"_doc": "Noir: the ashtray. Fills Smokes if you have a pack.",
 	"ruleset": "custom",
-	"start": "look",
+	"start": "a",
 	"nodes": {
-		"look": {
+		"a": {
 			"speaker": "",
 			"portrait": "#222222",
-			"text": "[PLACEHOLDER] An ashtray, nearly full."
+			"text": "An ashtray, nearly full.",
+			"choices": [
+				{
+					"text": "Light one.",
+					"next": "b"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"b": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "Smoke curls toward the ceiling.",
+			"event": {
+				"type": "noir",
+				"need": "smoke"
+			}
 		}
 	}
 }

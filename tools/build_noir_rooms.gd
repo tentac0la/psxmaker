@@ -80,6 +80,7 @@ func _apartment(id: String, door_x: float, to_hall: String, hall_spawn: String, 
 	if id != "noir_apt_2b":   # resident slots: the noir case generator decides who lives here (or nobody)
 		_resident("Resident1", Vector3(-1.5, 0, -1.0))
 		_resident("Resident2", Vector3(2.0, 0, 0.8))
+		_talk("Search", "sign", "noir_scene", "survival_box_open", Vector3(-2.6, 0, 0.4))   # only the victim's has clues
 
 
 func _resident(n: String, pos: Vector3) -> void:
@@ -145,6 +146,7 @@ func _noir_apt_2b() -> void:
 	_talk("Fridge", "sign", "noir_fridge", "lpc_objects_cabinets_03", Vector3(-4.2, 0, -0.9))
 	_talk("Ashtray", "sign", "noir_smokes", "dungeon_table", Vector3(2.4, 0, 2.6))
 	_talk("BedRest", "sign", "noir_sleep", "survival_bedroll", Vector3(-3.6, 0, -1.4))
+	_talk("Note", "sign", "noir_note", "survival_box", Vector3(-1.6, 0, 2.6))
 
 
 func _noir_roof() -> void:

@@ -1,0 +1,40 @@
+{
+	"_doc": "Noir: brooding at the window. A slow look around the room, then back.",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"camera": "leader",
+			"zoom": 22,
+			"time": 1.2
+		},
+		{
+			"wait": 0.6
+		},
+		{
+			"camera": "leader",
+			"rotate": 1,
+			"time": 1.0
+		},
+		{
+			"wait": 0.8
+		},
+		{
+			"camera": "leader",
+			"rotate": 1,
+			"time": 1.0
+		},
+		{
+			"wait": 0.6
+		},
+		{
+			"camera": "leader",
+			"zoom": 14,
+			"time": 0.8
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

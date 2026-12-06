@@ -261,7 +261,8 @@ func _refresh_journal() -> void:
 			done.append(line + ("  [color=#7aff8a](done)[/color]" if st == 99 else "  [color=#ff7a7a](failed)[/color]"))
 		else:
 			active.append(line)
-	var t := "[color=#e8d27a]Active[/color]\n" + ("\n".join(active) if active else "  none")
+	var t := NoirStory.journal() if GameState.adventure == "noir_case" else ""
+	t += "[color=#e8d27a]Active[/color]\n" + ("\n".join(active) if active else "  none")
 	t += "\n\n[color=#e8d27a]Completed[/color]\n" + ("\n".join(done) if done else "  none")
 	t += "\n\n[color=#e8d27a]Approval[/color]\n"
 	for u in main.party:

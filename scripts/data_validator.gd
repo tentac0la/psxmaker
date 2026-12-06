@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 
 

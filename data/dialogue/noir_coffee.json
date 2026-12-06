@@ -1,12 +1,31 @@
 {
-	"_doc": "Noir: the coffee pot.",
+	"_doc": "Noir: the coffee pot. Fills Coffee.",
 	"ruleset": "custom",
-	"start": "look",
+	"start": "a",
 	"nodes": {
-		"look": {
+		"a": {
 			"speaker": "",
 			"portrait": "#222222",
-			"text": "[PLACEHOLDER] The pot is half full and an hour old."
+			"text": "The pot is half full and an hour old.",
+			"choices": [
+				{
+					"text": "Pour a cup.",
+					"next": "b"
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"b": {
+			"speaker": "",
+			"portrait": "#222222",
+			"text": "You drink it black, standing at the window.",
+			"event": {
+				"type": "noir",
+				"need": "coffee"
+			}
 		}
 	}
 }

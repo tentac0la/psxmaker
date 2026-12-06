@@ -119,6 +119,8 @@ func spawn_contents(main) -> void:
 		u.ai_role = str(d.get("role", GameState.units_db.get(d["id"], {}).get("role", "aggressive")))
 		u.group_tag = d.get("group", "")
 		u.dialogue_id = d.get("dialogue", "")
+		if udef.has("noir_resident"):
+			u.dialogue_id = "noir_resident"
 		u.hostile_flag = d.get("hostile_flag", "")
 		if u.hostile_flag != "" and GameState.get_flag(u.hostile_flag):
 			u.faction = "enemy"
