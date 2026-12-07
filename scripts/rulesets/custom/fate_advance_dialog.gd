@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func open(u) -> void:
 	unit = u
-	var rs := Rules.ruleset as RulesetFate
+	var rs := CustomFateCore.find()
 	_title.text = "%s - growth %d" % [u.display_name, rs.growth(u)]
 	_body.text = "\n".join(rs.sheet_lines(u))
 	_ap.clear()
@@ -48,7 +48,7 @@ func open(u) -> void:
 
 
 func _apply(kind: String) -> void:
-	var rs := Rules.ruleset as RulesetFate
+	var rs := CustomFateCore.find()
 	var opt: OptionButton = _ap if kind == "approach" else _stunt
 	var what := str(opt.get_item_metadata(opt.selected)) if opt.selected >= 0 else ""
 	if rs.advance(unit, kind, what):

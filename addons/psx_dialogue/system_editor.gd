@@ -9,7 +9,7 @@ const DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
-const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "modules", "band_on", "bands", "difficulty",
+const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "modules", "band_on", "bands", "difficulty",
 	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
@@ -657,12 +657,16 @@ func _resolution_section() -> void:
 	var r := _sub(data, "resolution")
 	var fam := str(r.get("family", "pool_keep"))
 	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile"], "pool_keep", true)
+	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core"], "pool_keep", true)
 	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
 		"count": "count dice at or above a number", "fate": "4dF + modifier",
 		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play",
 		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss",
-		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use"}.get(fam, ""))
+		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use",
+		"fate_core": "4dF + approach on the ladder (Fate Core): aspects and fate points, stunts, stress and consequences"}.get(fam, ""))
+	if fam == "fate_core":
+		_fate_core_section()
+		return
 	if fam == "percentile":
 		_percentile_section()
 		return
@@ -755,6 +759,46 @@ func _opposed_section(r: Dictionary) -> void:
 func _family() -> String:
 	var r = data.get("resolution", {})
 	return str(r.get("family", "pool_keep")) if r is Dictionary else "pool_keep"
+
+
+## family fate_core: the "fate_core" section (docs/system_format.md, "Fate Core"). The approaches are the stats.
+func _fate_core_section() -> void:
+	_heading(_form, "Fate Core (approaches are the stats above)")
+	var c := _sub(data, "fate_core")
+	var row := _row(_form, "approach array")
+	_ints(row, c, "approach_array", "e.g. 3, 2, 2, 1, 1, 0")
+	_label(row, "defend with")
+	_id_list(row, c, "defend_with", _ids("stats"))
+	row = _row(_form, "refresh")
+	_int(row, c, "refresh", 3, 0, 20)
+	_label(row, "threat default")
+	_int(row, c, "default_refresh", 3, 0, 20)
+	_label(row, "approach cap")
+	_int(row, c, "approach_cap", 4, 0, 10)
+	row = _row(_form, "invoke bonus")
+	_int(row, c, "invoke_bonus", 2, 0, 10)
+	_label(row, "style shifts")
+	_int(row, c, "style_shifts", 3, 1, 10)
+	_label(row, "XP per growth")
+	_int(row, c, "growth_xp", 100, 1, 9999)
+	for key in ["consequences", "ladder", "stunts", "archetypes", "stat_map"]:
+		if not c.get(key, []) is Array or not c.has(key):
+			c[key] = []
+	_hint(_form, "Consequences: a slot absorbs this much harm when stress can't take a hit (threats list theirs in units.json fate.consequences).")
+	_records(_form, c["consequences"], [{"k": "id"}, {"k": "absorb", "t": "int", "d": 2}], {"id": "", "absorb": 2})
+	_hint(_form, "The ladder: a number's name.")
+	_records(_form, c["ladder"], [{"k": "value", "t": "int"}, {"k": "label"}], {"value": 0, "label": ""})
+	_hint(_form, "Stunts: +bonus to an ability naming the stunt, or (checks) to any roll of these approaches.")
+	_records(_form, c["stunts"], [{"k": "id"}, {"k": "name"}, {"k": "approaches", "t": "ids", "o": _ids("stats")}, {"k": "bonus", "t": "int", "d": 2},
+		{"k": "checks", "t": "bool"}, {"k": "desc"}], {"id": "", "name": "", "approaches": [], "bonus": 2, "checks": false})
+	_hint(_form, "Archetypes (the creator): sample unit, stress, stunts, aspects, abilities, and the order the approach array fills.")
+	var st_ids: Array = c["stunts"].map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
+	_records(_form, c["archetypes"], [{"k": "id"}, {"k": "name"}, {"k": "unit", "t": "enum", "o": [""] + _content_ids("units")},
+		{"k": "stress", "t": "int", "d": 6}, {"k": "stunts", "t": "ids", "o": st_ids}, {"k": "aspects", "t": "ids", "o": []},
+		{"k": "abilities", "t": "ids", "o": _content_ids("abilities")}, {"k": "approach_order", "t": "ids", "o": _ids("stats")}, {"k": "desc"}],
+		{"id": "", "name": "", "unit": "", "stress": 6})
+	_hint(_form, "5e stat ids (trap saves, effects) -> approach.")
+	_records(_form, c["stat_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("stats")}], {"from": "", "to": ""})
 
 
 ## family percentile: the "percentile" section (docs/system_format.md, "Percentile skills").
@@ -2194,6 +2238,9 @@ func selftest() -> Array:
 		expect.call(cp.is_empty(), "copy: problems %s" % str(cp))
 		delete_system(cid)
 		expect.call(not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIR + cid)), "copy not deleted")
+	open_system("msr")   # the fate_core family's form
+	expect.call(_form != null and _form.get_child_count() > 0, "msr: form not built")
+	expect.call(problem_list.is_empty(), "msr: problems %s" % str(problem_list))
 	open_system("brp")   # the percentile family's form
 	expect.call(_form != null and _form.get_child_count() > 0, "brp: form not built")
 	expect.call(problem_list.is_empty(), "brp: problems %s" % str(problem_list))

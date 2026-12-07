@@ -31,7 +31,8 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 `data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`),
 `data/systems/pbta_hearth/` (the PbtA "hearth" pack: 2d6 + stat moves, GM moves; runs `pbta_hearth`),
 `data/systems/ironsworn/` (Ironsworn: action and challenge dice, momentum, progress tracks, assets, oracles; runs `ironsworn`),
-`data/systems/brp/` (Basic Roleplaying: d100 percentile skills, special/critical/fumble, skill improvement, Sanity; runs `brp_horror`).
+`data/systems/brp/` (Basic Roleplaying: d100 percentile skills, special/critical/fumble, skill improvement, Sanity; runs `brp_horror`),
+`data/systems/msr/` (Fate Core with the Majestic superhero genre: aspects, fate points, stress and consequences; runs `majestic`).
 
 ---
 
@@ -79,7 +80,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills" below) |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` \| `fate_core` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills"; `fate_core`: "Fate Core" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -384,6 +385,43 @@ always succeed, `auto_fail`..00 always fail. A dialogue dc reads as Easy (<= `ea
 - `party`: unit ids a new game starts with when the adventure names none (`start_party`).
 - `encounters.json` beside system.json: test encounters (`-- --smoke --ruleset custom --system brp`).
 
+## Fate Core (`resolution.family: "fate_core"`)
+The Fate Core SRD engine (code: `scripts/rulesets/custom/fate_core.gd`; roll screen `fate_roll_picker.gd`, milestone dialog
+`fate_advance_dialog.gd`, creator `scenes/fate_creator.tscn`). The family takes over every rule; `bands` only name results.
+**Approaches are the `stats`** (dialogue checks name them; 5e stat ids map through `stat_map`).
+
+- **Rolls**: 4dF + approach rating (+ stunt) against the dc on the ladder; shifts >= 0 succeed (0 = a tie, the `partial`
+  branch), `style_shifts`+ is success with style. Dialogue checks open the roll screen (invoke an aspect: +`invoke_bonus` or a
+  reroll, one fate point each); other rolls invoke automatically only when it turns a miss into a hit.
+- **Combat**: initiative = 4dF + the first `defend_with` approach; an attack (ability `"approach"`, optional `"stunt"`,
+  `"harm"`) is opposed by 4dF + the defender's best `defend_with` approach; harm = shifts + `harm` (+1 with style).
+- **Stress and consequences**: stress is hp (classes' `stress`, units' `hp`); a hit stress can't take fills the smallest
+  free consequence that keeps the unit up (`consequences` `[{"id", "absorb"}]`; threats list theirs). A long rest clears
+  stress, steps consequences down (severe > moderate > mild > gone; each recovered = one growth) and refreshes fate points.
+- **Milestones**: growth (recovered consequences + one per `growth_xp` party XP) buys +1 to an approach (up to
+  `approach_cap`) or a stunt (the party menu's level-up button).
+- Units: `"fate": {"archetype", "approaches": {id: rating}, "aspects": [...], "stunts": [ids], "refresh"}` (heroes) or
+  `{"rating", "consequences": [ids], "fp"}` (threats); state in `Unit.rs` (`fp`, `cons`, `growth`, `spent`, `up`, `stunts`).
+- Dialogue events: `{"type": "ruleset", "do": "compel", "aspect": i}` (the leader gains a fate point),
+  `{"do": "fate", "add": n}`.
+
+`fate_core` (object):
+| Field | Type | Meaning |
+|---|---|---|
+| `approach_array` | array of ints | the ratings the creator deals out, one per approach |
+| `refresh`, `default_refresh` | int | heroes' starting fate points; threats without `fp` |
+| `approach_cap` | int | highest rating a milestone can reach |
+| `defend_with` | array of stat ids | approaches a defender may roll (best used) |
+| `consequences` | array `{"id", "absorb"}` | consequence slots, smallest first |
+| `growth_xp` | int | party XP per growth point |
+| `invoke_bonus`, `style_shifts` | int | 2, 3 |
+| `ladder` | array `{"value", "label"}` | names of the numbers (Mediocre 0 ... Legendary 8) |
+| `stunts` | array `{"id", "name", "desc", "approaches", "bonus", "checks"}` | `checks`: also adds to checks of those approaches |
+| `archetypes` | array `{"id", "name", "unit", "stress", "stunts", "aspects", "abilities", "approach_order", "desc"}` | the creator's choices; `unit` = sample hero = the hero's class |
+| `stat_map` | array `{"from", "to"}` | 5e stat ids (saves, effects) to approaches |
+
+Each archetype also needs a `classes` entry with the sample unit's id (the shared class checks; `stress` is the hp field).
+
 ---
 
 ## Packs (sharing a system)
@@ -443,12 +481,12 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
   change size (step dice d4..d12), wild dice, PbtA moves' outcome lists
-  outside combat (dialogue branches carry them; `on_<result>` covers attacks), FitD position/effect, Fate invokes/compels, Lancer heat/structure.
+  outside combat (dialogue branches carry them; `on_<result>` covers attacks), FitD position/effect, Lancer heat/structure.
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
 - Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
 - Per-ability custom outcomes beyond the skill's `on_<result>` (only global bands).
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
-  boxes of different sizes, consequences.
+  boxes of different sizes (consequences: the `fate_core` family).
 - Skill improvement by use outside the `opposed_pool` family; level-up grants other than stat points, skill ranks and list
   picks; statuses from level-up picks.
 - Inventory slot limits (Cairn's 10 slots, bulky items), swapping two rolled stats in the creator, healing that waits on time (a scar's "after you recover").
@@ -487,6 +525,11 @@ ruleset `ironsworn` migrate to custom/ironsworn (meters keep their `ironsworn_*`
 - Professions are classes with ids `brp_<profession>` (the sample units' `profession` follows); `rules.json` maps became
   `{from, to}` record lists; units no longer carry `"ruleset": "brp"` (a BRP stat block is one with SIZ).
 - The content is merged like every system's (always), and validated by the custom ruleset's validator.
+
+## Fate as data: differences from the coded `fate` ruleset
+`data/systems/msr/` replaces `scripts/rulesets/fate` and its pack `majestic` (removed); saves with ruleset `fate` migrate to
+custom/msr. The genre packs became systems: a new genre is a new system folder using family `fate_core` (its ids must start
+with the system id, so Majestic's system id is `msr`, the prefix its rooms already use). The adventure's `"pack"` is gone.
 
 ## PbtA as data: differences from the coded `pbta` ruleset
 `data/systems/pbta_hearth/` is the first PbtA pack moved to data (the other packs still run on `scripts/rulesets/pbta`).

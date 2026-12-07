@@ -138,7 +138,7 @@ func _unit_checks(rs: RulesetCustom) -> void:
 	for i in 300:
 		u.hp = u.max_hp
 		u.rs["edge"] = 0
-		var r := rs.check_def(u, {"skill": "__none__", "risk": 2}, 10)
+		var r := rs.check_def_sync(u, {"skill": "__none__", "risk": 2}, 10)
 		if r["tier"] == "fail":
 			hurt = u.hp == u.max_hp - 2 and r.has("note")
 			break

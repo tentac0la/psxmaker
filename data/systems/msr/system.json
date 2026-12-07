@@ -1,0 +1,495 @@
+{
+	"_doc": "Fate (Fate Core System SRD, Evil Hat Productions, CC BY 3.0) with the Majestic superhero genre, as data on the custom ruleset's 'fate_core' family (docs/system_format.md, 'Fate Core: aspects, stress and consequences'). Approaches are stats; the genre (stunts, archetypes, consequence sizes, the approach array) is the fate_core section. Units carry a 'fate' block (heroes: archetype, approaches, aspects, stunts, refresh; threats: rating, consequences, fp).",
+	"format": 3,
+	"meta": {
+		"name": "Fate: Majestic (superheroes)",
+		"version": "1.0",
+		"author": "Evil Hat Productions (Fate Core SRD); psxmaker (Majestic pack)",
+		"licence": "CC BY 3.0",
+		"credit": "This work is based on Fate Core System, a product of Evil Hat Productions, LLC, developed, authored, and edited by Leonard Balsera, Brian Engard, Jeremy Keller, Ryan Macklin, Mike Olson, Clark Valentine, Amanda Valentine, Fred Hicks, and Rob Donoghue, and licensed for our use under the Creative Commons Attribution 3.0 Unported license.",
+		"source_url": "https://fate-srd.com",
+		"desc": "4dF + approach on the ladder; aspects, invokes and fate points; stress and consequences; milestones."
+	},
+	"help": [
+		"Core roll: roll four Fate dice (each is minus, blank or plus, so the total is -4 to +4) and add an approach rating. Compare the result to the difficulty: equal ties, higher succeeds, and three or more over succeeds with style.",
+		"Approaches describe how you act: Careful, Clever, Flashy, Forceful, Quick and Sneaky. Your ratings are fixed numbers (one +3, two +2, two +1, one +0); click two to swap them.",
+		"Aspects are short phrases that are true about you. Spend a fate point to invoke one for +2 or a reroll; when one causes you trouble you earn a fate point.",
+		"Pick an archetype for your powers and stunts, then put your +3 in the approach that matches how your hero solves problems, and write a high concept and a trouble."
+	],
+	"stats": [
+		{
+			"id": "careful",
+			"name": "Careful",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		},
+		{
+			"id": "clever",
+			"name": "Clever",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		},
+		{
+			"id": "flashy",
+			"name": "Flashy",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		},
+		{
+			"id": "forceful",
+			"name": "Forceful",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		},
+		{
+			"id": "quick",
+			"name": "Quick",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		},
+		{
+			"id": "sneaky",
+			"name": "Sneaky",
+			"min": -2,
+			"max": 8,
+			"default": 0
+		}
+	],
+	"skills": [],
+	"resolution": {
+		"family": "fate_core",
+		"die": 3,
+		"dice": 4,
+		"direction": "over",
+		"advantage": "modifier",
+		"modifiers": {
+			"stat": "value"
+		}
+	},
+	"band_on": "margin",
+	"bands": [
+		{
+			"result": "critical",
+			"label": "SUCCESS WITH STYLE",
+			"min": 3
+		},
+		{
+			"result": "success",
+			"label": "SUCCESS",
+			"min": 1
+		},
+		{
+			"result": "partial",
+			"label": "TIE (success at a cost)",
+			"values": [
+				0
+			]
+		},
+		{
+			"result": "fail",
+			"label": "FAILURE",
+			"max": -1
+		}
+	],
+	"difficulty": {
+		"mode": "target",
+		"hint": "Ladder: 0 Mediocre · 1 Average · 2 Fair · 3 Good · 4 Great · 5 Superb · 6 Fantastic",
+		"opposed": 2
+	},
+	"resources": [
+		{
+			"id": "stress",
+			"name": "Stress",
+			"role": "hp"
+		}
+	],
+	"harm": {
+		"hp_field": "stress"
+	},
+	"combat": {
+		"turn_order": "roll",
+		"party_attack": "roll",
+		"enemy_attack": "roll",
+		"default_skill": "forceful",
+		"damage": "by_band"
+	},
+	"fate_core": {
+		"approach_array": [
+			3,
+			2,
+			2,
+			1,
+			1,
+			0
+		],
+		"refresh": 3,
+		"approach_cap": 4,
+		"defend_with": [
+			"quick",
+			"careful"
+		],
+		"consequences": [
+			{
+				"id": "mild",
+				"absorb": 2
+			},
+			{
+				"id": "moderate",
+				"absorb": 4
+			},
+			{
+				"id": "severe",
+				"absorb": 6
+			}
+		],
+		"growth_xp": 100,
+		"stunts": [
+			{
+				"id": "super_strength",
+				"name": "Super Strength",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"forceful"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "invulnerability",
+				"name": "Invulnerability",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"careful",
+					"forceful"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "energy_blast",
+				"name": "Energy Blast",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"flashy",
+					"forceful"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "flight",
+				"name": "Flight",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"quick",
+					"flashy"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "super_speed",
+				"name": "Super Speed",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"quick"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "enhanced_reflexes",
+				"name": "Enhanced Reflexes",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"quick",
+					"careful",
+					"sneaky"
+				],
+				"bonus": 2,
+				"checks": false
+			},
+			{
+				"id": "telepathy",
+				"name": "Telepathy",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"clever",
+					"sneaky",
+					"careful"
+				],
+				"bonus": 2,
+				"checks": true
+			},
+			{
+				"id": "telekinesis",
+				"name": "Telekinesis",
+				"desc": "[PLACEHOLDER]",
+				"approaches": [
+					"clever",
+					"forceful"
+				],
+				"bonus": 2,
+				"checks": false
+			}
+		],
+		"archetypes": [
+			{
+				"id": "brick",
+				"name": "Brick",
+				"unit": "msr_bulwark",
+				"stress": 8,
+				"stunts": [
+					"super_strength",
+					"invulnerability"
+				],
+				"aspects": [
+					"Super Strength",
+					"Invulnerability"
+				],
+				"abilities": [
+					"msr_haymaker",
+					"msr_shockwave"
+				],
+				"approach_order": [
+					"forceful",
+					"careful",
+					"flashy",
+					"quick",
+					"clever",
+					"sneaky"
+				],
+				"desc": "[PLACEHOLDER]"
+			},
+			{
+				"id": "blaster",
+				"name": "Blaster",
+				"unit": "msr_voltage",
+				"stress": 6,
+				"stunts": [
+					"energy_blast",
+					"flight"
+				],
+				"aspects": [
+					"Energy Blast",
+					"Flight"
+				],
+				"abilities": [
+					"msr_arc_bolt",
+					"msr_overload"
+				],
+				"approach_order": [
+					"flashy",
+					"forceful",
+					"quick",
+					"careful",
+					"clever",
+					"sneaky"
+				],
+				"desc": "[PLACEHOLDER]"
+			},
+			{
+				"id": "speedster",
+				"name": "Speedster",
+				"unit": "msr_blur",
+				"stress": 6,
+				"stunts": [
+					"super_speed",
+					"enhanced_reflexes"
+				],
+				"aspects": [
+					"Super Speed",
+					"Enhanced Reflexes"
+				],
+				"abilities": [
+					"msr_hundred_fists",
+					"msr_slipstream"
+				],
+				"approach_order": [
+					"quick",
+					"sneaky",
+					"flashy",
+					"careful",
+					"forceful",
+					"clever"
+				],
+				"desc": "[PLACEHOLDER]"
+			},
+			{
+				"id": "mentalist",
+				"name": "Mentalist",
+				"unit": "msr_oracle",
+				"stress": 6,
+				"stunts": [
+					"telepathy",
+					"telekinesis"
+				],
+				"aspects": [
+					"Telepathy",
+					"Telekinesis"
+				],
+				"abilities": [
+					"msr_mind_spike",
+					"msr_rally",
+					"msr_tk_shove"
+				],
+				"approach_order": [
+					"clever",
+					"careful",
+					"sneaky",
+					"flashy",
+					"quick",
+					"forceful"
+				],
+				"desc": "[PLACEHOLDER]"
+			}
+		],
+		"ladder": [
+			{
+				"value": -2,
+				"label": "Terrible"
+			},
+			{
+				"value": -1,
+				"label": "Poor"
+			},
+			{
+				"value": 0,
+				"label": "Mediocre"
+			},
+			{
+				"value": 1,
+				"label": "Average"
+			},
+			{
+				"value": 2,
+				"label": "Fair"
+			},
+			{
+				"value": 3,
+				"label": "Good"
+			},
+			{
+				"value": 4,
+				"label": "Great"
+			},
+			{
+				"value": 5,
+				"label": "Superb"
+			},
+			{
+				"value": 6,
+				"label": "Fantastic"
+			},
+			{
+				"value": 7,
+				"label": "Epic"
+			},
+			{
+				"value": 8,
+				"label": "Legendary"
+			}
+		],
+		"invoke_bonus": 2,
+		"default_refresh": 3,
+		"style_shifts": 3,
+		"stat_map": [
+			{
+				"from": "str",
+				"to": "forceful"
+			},
+			{
+				"from": "con",
+				"to": "forceful"
+			},
+			{
+				"from": "dex",
+				"to": "quick"
+			},
+			{
+				"from": "int",
+				"to": "clever"
+			},
+			{
+				"from": "wis",
+				"to": "careful"
+			},
+			{
+				"from": "cha",
+				"to": "flashy"
+			}
+		]
+	},
+	"trackers": {},
+	"advancement": {
+		"mode": "none"
+	},
+	"classes": [
+		{
+			"id": "msr_bulwark",
+			"name": "Brick",
+			"desc": "[PLACEHOLDER]",
+			"stress": 8,
+			"levels": {
+				"1": {
+					"abilities": [
+						"msr_haymaker",
+						"msr_shockwave"
+					]
+				}
+			},
+			"_doc": "the brick archetype's sample hero (fate_core.archetypes)"
+		},
+		{
+			"id": "msr_voltage",
+			"name": "Blaster",
+			"desc": "[PLACEHOLDER]",
+			"stress": 6,
+			"levels": {
+				"1": {
+					"abilities": [
+						"msr_arc_bolt",
+						"msr_overload"
+					]
+				}
+			},
+			"_doc": "the blaster archetype's sample hero (fate_core.archetypes)"
+		},
+		{
+			"id": "msr_blur",
+			"name": "Speedster",
+			"desc": "[PLACEHOLDER]",
+			"stress": 6,
+			"levels": {
+				"1": {
+					"abilities": [
+						"msr_hundred_fists",
+						"msr_slipstream"
+					]
+				}
+			},
+			"_doc": "the speedster archetype's sample hero (fate_core.archetypes)"
+		},
+		{
+			"id": "msr_oracle",
+			"name": "Mentalist",
+			"desc": "[PLACEHOLDER]",
+			"stress": 6,
+			"levels": {
+				"1": {
+					"abilities": [
+						"msr_mind_spike",
+						"msr_rally",
+						"msr_tk_shove"
+					]
+				}
+			},
+			"_doc": "the mentalist archetype's sample hero (fate_core.archetypes)"
+		}
+	]
+}

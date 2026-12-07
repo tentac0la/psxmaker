@@ -1,6 +1,6 @@
 class_name MajesticTest
 extends IsleTest
-## Scripted playthrough of the Majestic pack of the Fate engine "Night Shift" (the AI fights for the party):
+## Scripted playthrough of the Majestic Fate system (data/systems/msr, custom ruleset family fate_core) "Night Shift" (the AI fights for the party):
 ##     godot --headless --path . --quit-after 400000 -- --adventure majestic --majestic-test
 ## Makes a hero in the Majestic creator, then street -> warehouse -> lab -> rooftop, with the Fate roll picker
 ## invoking aspects only when it matters (FateRollPicker.auto). Finally spends growth on a relationship.
@@ -17,7 +17,7 @@ func run(m) -> void:
 	Engine.time_scale = 6.0
 	FateRollPicker.auto = true
 	await _wait(1.0)
-	var rs := Rules.ruleset as RulesetFate
+	var rs := CustomFateCore.find()
 	say("ruleset %s, adventure %s" % [Rules.ruleset.id, GameState.adventure])
 	# character creation: the creator scene's logic, driven directly
 	var cr: FateCreator = load("res://scenes/fate_creator.tscn").instantiate()

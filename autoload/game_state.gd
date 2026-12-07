@@ -10,7 +10,7 @@ signal quest_changed(quest_id: String, stage: int)
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
 const SAVE_VERSION := 5   # v5: campaign context + the active system/pack
-const RULESET_TO_SYSTEM := {"shoes": "shoes", "ironsworn": "ironsworn", "brp": "brp"}   # old ruleset id -> data/systems/<id> (migrate)
+const RULESET_TO_SYSTEM := {"shoes": "shoes", "ironsworn": "ironsworn", "brp": "brp", "fate": "msr"}   # old ruleset id -> data/systems/<id> (migrate)
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
 var playtime := 0.0          # seconds, saved

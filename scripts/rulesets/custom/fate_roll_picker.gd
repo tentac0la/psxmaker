@@ -1,6 +1,6 @@
 class_name FateRollPicker
 extends CanvasLayer
-## Fate roll screen for dialogue checks (RulesetFate.check_def). Roll 4dF + approach (+ stunt); then invoke
+## Fate roll screen for dialogue checks (CustomFateCore.check_def). Roll 4dF + approach (+ stunt); then invoke
 ## aspects (1 fate point each: +2, or reroll the dice) and confirm. Test runs (auto) invoke only what turns a
 ## miss into a success and confirm at once.
 
@@ -8,7 +8,7 @@ signal picked(result: Dictionary)
 
 static var auto := false
 
-var rs: RulesetFate
+var rs: CustomFateCore
 var unit
 var what := ""
 var dc := 10
@@ -20,7 +20,7 @@ var _ok_btn: Button
 
 
 func pick(u, check_id: String, difficulty: int, advantage: bool) -> Dictionary:
-	rs = Rules.ruleset as RulesetFate
+	rs = CustomFateCore.find()
 	unit = u
 	what = rs.approach_for(check_id)
 	dc = difficulty

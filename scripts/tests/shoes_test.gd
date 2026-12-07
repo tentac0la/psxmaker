@@ -28,7 +28,7 @@ func run(m) -> void:
 	var u: Unit = main.leader()
 	ok("starts with Do Anything 1", rs.skill_list(u).size() == 1 and rs.check_bonus(u, "persuasion") == 1, str(u.rs))
 	rs.force_sixes = true
-	var r: Dictionary = rs.check_def(u, {"skill": "persuasion", "dc": 10, "learn": "Silver Tongue"}, 10)
+	var r: Dictionary = rs.check_def_sync(u, {"skill": "persuasion", "dc": 10, "learn": "Silver Tongue"}, 10)
 	ok("all sixes learns", str(r.get("learned", "")) == "Silver Tongue" and rs.check_bonus(u, "persuasion") == 2, str(r.get("note", "")))
 	ok("success unaffected by learning", r["success"] == (r["total"] > r["opp_total"]))
 	# save and reload through the real save path
@@ -51,7 +51,7 @@ func run(m) -> void:
 	u.rs["xp"] = 5
 	var spent := false
 	for i in 40:
-		var r2: Dictionary = rs.check_def(u, {"skill": "deception", "dc": 25, "learn": "Haggling"}, 25)
+		var r2: Dictionary = rs.check_def_sync(u, {"skill": "deception", "dc": 25, "learn": "Haggling"}, 25)
 		if r2.has("learned"):
 			spent = true
 			ok("XP spend learns, success unchanged", r2["total"] <= r2["opp_total"] or r2["success"], str(r2["note"]))
@@ -67,7 +67,7 @@ func run(m) -> void:
 	say("party after creator: %d (%s)" % [GameState.party_ref.size(), main.party.size()])
 	# the demo itself
 	rs.force_sixes = true   # an athletics check that teaches Brawling (combat alias) so the party can win
-	say("brawling: %s" % rs.check_def(u, {"skill": "athletics", "dc": 5, "learn": "Brawling"}, 5).get("note", ""))
+	say("brawling: %s" % rs.check_def_sync(u, {"skill": "athletics", "dc": 5, "learn": "Brawling"}, 5).get("note", ""))
 	ok("combat skill used in combat", rs.combat_dice(u) == 2, "combat dice %d" % rs.combat_dice(u))
 	await talk_through([])
 	for t in 3:
