@@ -28,7 +28,7 @@ func _ready() -> void:
 	if FileAccess.file_exists("res://art/sprites/CREDITS_creatures.md"):
 		sprites += "\n" + FileAccess.get_file_as_string("res://art/sprites/CREDITS_creatures.md")
 	var advs := ""
-	var ad: Dictionary = GameState.load_json("res://data/adventures.json")
+	var ad: Dictionary = GameState.adventures()
 	for k in ad:
 		if not str(k).begins_with("_") and ad[k] is Dictionary and ad[k].has("credit"):
 			advs += "%s: %s\n" % [ad[k].get("name", k), ad[k]["credit"]]
