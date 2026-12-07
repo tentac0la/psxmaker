@@ -151,16 +151,16 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 |---|---|---|
 | fitd | `register(rules)` | `attach(rules)` |
 | fitd | `content_dir()`, `table(name)` | `data_dir()`, `rule_table(name)` |
-| fitd, ironsworn | `resolve_hit(combat, user, ab, name, target) -> bool` | `attack_roll` (+ `note`), `final_damage`, `attack_resolved` hook |
+| fitd | `resolve_hit(combat, user, ab, name, target) -> bool` | `attack_roll` (+ `note`), `final_damage`, `attack_resolved` hook |
 | fitd, majestic, lancer | `on_long_rest` / `on_rest` / `rest` | `on_long_rest(u)` |
-| fitd, ironsworn | `dialogue_events()` | `{"type": "ruleset", ...}` + `dialogue_event(ev, party)` |
-| fitd, ironsworn | `check_choice_label`, `check_tag`, `check_spin_text`, `check_result_text`, `check_member_text` | `dc_text`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` |
+| fitd | `dialogue_events()` | `{"type": "ruleset", ...}` + `dialogue_event(ev, party)` |
+| fitd | `check_choice_label`, `check_tag`, `check_spin_text`, `check_result_text`, `check_member_text` | `dc_text`, `bonus_text`, `roll_text`, `roll_text_short`, `result_text` |
 | fitd | `check_branch(r)` | `check()` result `"branch"` + `has_partial_results()` |
 | fitd | `group_success`, `after_check` | now on `Ruleset` (see the table above); defaults keep 5e |
-| fitd, ironsworn, majestic, lancer | `creator_build`, `creator_def`, `creator_summary`, `creator_begin`, `creator_spec`, `creator_defaults`, `creator_valid`, `creator_tabs(creator, tabs)` | `creator_*` set above, or an own scene via `ui_path("creator")` |
-| ironsworn | `validate_files`, `overlays` | `validate(p)`, `GameData.content` packs |
-| ironsworn | `activate(rules)` | `attach(rules)` |
-| ironsworn, majestic | `default_player_class()` | `default_class()` |
+| fitd, majestic, lancer | `creator_build`, `creator_def`, `creator_summary`, `creator_begin`, `creator_spec`, `creator_defaults`, `creator_valid`, `creator_tabs(creator, tabs)` | `creator_*` set above, or an own scene via `ui_path("creator")` |
+| (old) | `validate_files`, `overlays` | `validate(p)`, `GameData.content` packs |
+| (old) | `activate(rules)` | `attach(rules)` |
+| majestic | `default_player_class()` | `default_class()` |
 | lancer | `register_hooks(rules)` | `attach(rules)` |
 | lancer | `recalc(u)` | `recalc(u, mods)` |
 | lancer, majestic | `damage_taken`, `absorb_harm` | `final_damage(...)` |
@@ -202,16 +202,9 @@ Full mapping: `docs/ruleset_fitd.md`.
 ## 24XX
 Retired as a coded ruleset: 24XX is now the custom system `data/systems/24xx` (see docs/system_format.md).
 
-## Ironsworn (data/rulesets/ironsworn)
-Ironsworn (Shawn Tomkin, CC BY 4.0; `data/rulesets/ironsworn/LICENSE.md`) on the consolidated interface, no new hooks.
-- `check()` returns `tier` strong/weak/miss and `"branch": "partial"` for a weak hit; `has_partial_results()` is true.
-- Combat: `attack_roll` is the Strike action roll (or End the Fight progress roll; for a threat, the target's Clash);
-  `final_damage` turns a hit into progress ticks (party) or harm (threat); `defense_against` is 0; the `attack_resolved`
-  hook (`roll`) charges momentum for a weak/missed End the Fight. `recalc` sets health 0-5.
-- `GameData.content` ids are `ironsworn_*`; dialogue files carry `"ruleset": "ironsworn"`; events are
-  `{"type": "ruleset", "do": ...}` through `dialogue_event`. The creator uses the shared hooks (`creator_scores` array with
-  a spare CON slot, `creator_picks` = three assets, `creator_finish`).
-- Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
+## Ironsworn
+Retired as a coded ruleset: Ironsworn is now the custom system `data/systems/ironsworn` (family `challenge`, see
+docs/system_format.md).
 
 ## Fate (data/rulesets/fate)
 A generic Fate engine on the Fate Core System SRD (CC-BY 3.0, Evil Hat Productions; `data/rulesets/fate/LICENSE.md`).

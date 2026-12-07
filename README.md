@@ -174,19 +174,18 @@ field. Shipped: `24xx_data` (24XX re-expressed; adventure `24xx_derelict` reuses
 `fu_classic` (FU: The Freeform, Universal Roleplaying Game by Nathan Russell, CC BY 4.0; dice, descriptors and its creator).
 Test: `-- --adventure 24xx_derelict --custom-test` ("[custom] RESULT ... done=true").
 
-### Ironsworn (`ironsworn`, Shawn Tomkin, CC BY 4.0)
-Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's `"partial"`).
-Momentum is burned automatically when it improves the result. Moves, assets and oracles are Datasworn data
-(`data/rulesets/ironsworn/datasworn.json`, CC-BY-4.0 entries only; `tools/datasworn_import.py`). Dialogue checks name a
-move (`face_danger`, `compel`...); events are `{"type": "ruleset", "do": "swear_vow" | "mark_progress" | "progress_roll" |
-"oracle" | "meter", "vow": ...}`. **Tactical layer** (the game has no turn order): Enter the Fray sets the order; a party
-turn is one move: Strike marks progress on the threat's track (its HP = 40 ticks; harm x rank ticks, +1 harm on a strong
-hit), End the Fight is a progress roll that ends it; a threat's turn is a GM move: the target Clashes (strong = no harm,
-weak = harm - 1, miss = full harm, harm set by rank). Health is 0-5; spirit, supply and momentum are flags.
-Creator: the shared one in array mode (STR/DEX/INT/WIS/CHA carry Iron/Edge/Wits/Shadow/Heart, CON unused) with three
-asset picks. Adventure `ironsworn` (hollow, trail, ford, barrow; `tools/build_ironsworn_rooms.tscn` writes only
-`rooms/ironsworn_*.tscn`). Test: `-- --adventure ironsworn --ironsworn-test` ("[ironsworn] RESULT").
-Attribution: `data/rulesets/ironsworn/LICENSE.md`.
+### Ironsworn (custom system `ironsworn`, Shawn Tomkin, CC BY 4.0)
+Runs on the custom ruleset as `data/systems/ironsworn` (`resolution.family: "challenge"`, docs/system_format.md "Action and
+challenge dice"). Action roll: d6 + stat + adds vs two d10 (strong / weak / miss; a weak hit goes to a dialogue choice's
+`"partial"`). Momentum is burned automatically when it improves the result. Moves are `skills`, assets a `lists` entry set,
+oracles `oracles` (from Datasworn, CC-BY-4.0 entries only). Dialogue checks name a move (`face_danger`, `compel`...); events
+are `{"type": "ruleset", "do": "swear_vow" | "mark_progress" | "progress_roll" | "oracle" | "meter", "vow": ...}`.
+Combat: Strike marks progress on the threat's track (its HP = 40 ticks; harm x rank ticks, +1 harm on a strong hit), End
+the Fight is a progress roll that ends it; a threat's turn is the target's Clash. Health is the hp resource; spirit, supply
+and momentum are flag meters. Creator: the custom one (archetype, 3/2/2/1/1, three assets). Adventure `ironsworn` (hollow,
+trail, ford, barrow; `tools/build_ironsworn_rooms.tscn` writes only `rooms/ironsworn_*.tscn`). Test:
+`-- --adventure ironsworn --ironsworn-test` ("[ironsworn] rules: ... PASS", "[ironsworn] RESULT").
+Attribution: `data/systems/ironsworn/LICENSE.md`.
 
 ### Lancer (`lancer`, unofficial)
 A small tactical mech ruleset: d20 + bonus vs Evasion (E-Defense for tech), accuracy and difficulty as the highest of N d6,

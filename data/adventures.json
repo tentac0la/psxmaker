@@ -237,7 +237,9 @@
 			"chapter": 1
 		},
 		"gold": 0,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"shoes_friend"
 		],
@@ -264,7 +266,9 @@
 			"adventure_mouse_heist": true
 		},
 		"gold": 0,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"shoes_mouse_brie",
 			"shoes_mouse_nib"
@@ -293,7 +297,8 @@
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",
 		"desc": "Raiders have taken an old relic from your village and fled to a barrow in the hills. Swear an iron vow to the elder, cross the wild trail and the river ford, and win the relic back by word or by blade.",
-		"ruleset": "ironsworn",
+		"ruleset": "custom",
+		"system": "ironsworn",
 		"room": "ironsworn_hollow",
 		"spawn": "start",
 		"flags": {
@@ -313,7 +318,7 @@
 			"ironsworn_mystic",
 			"ironsworn_warden"
 		],
-		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/rulesets/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/systems/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
 		"rooms": [
 			"ironsworn_hollow",
 			"ironsworn_trail",
@@ -547,7 +552,9 @@
 			"adventure_cairn_feast": true
 		},
 		"gold": 10,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"cairn_ff_sellsword",
 			"cairn_ff_poacher",
@@ -572,5 +579,45 @@
 		},
 		"credits_music": "remembrance",
 		"combat_music": "battle_hallow_quest"
+	},
+	"pkfu_fu_tot": {
+		"name": "Race to the Temple of Tot (FU)",
+		"desc": "1930s pulp. The map to the lost Temple of Tot is in your hands, the Nazis want it, and the rival archaeologist Giles Fishburne is already on his way. Get to the Idol first.",
+		"ruleset": "custom",
+		"system": "pkfu",
+		"room": "pkfu_fu_tot_market",
+		"spawn": "start",
+		"flags": {
+			"chapter": 1,
+			"adventure_fu_tot": true
+		},
+		"gold": 10,
+		"inventory": {
+			"pkfu_map": 1
+		},
+		"companions": [
+			"pkfu_tennessee",
+			"pkfu_harvey",
+			"pkfu_october"
+		],
+		"roster": [
+			"pkfu_tennessee",
+			"pkfu_harvey",
+			"pkfu_october",
+			"pkfu_jimmy"
+		],
+		"credit": "Adapted from \"Race to the Temple of Tot\" in FU: The Freeform Universal RPG (Classic) by Nathan Russell, licensed under CC BY 4.0. Art: LPC terrain and objects (CC-BY-SA / GPL, see CREDITS), Kenney kits (CC0).",
+		"rooms": [
+			"pkfu_fu_tot_market",
+			"pkfu_fu_tot_cafe",
+			"pkfu_fu_tot_gorge",
+			"pkfu_fu_tot_temple",
+			"pkfu_fu_tot_idol"
+		],
+		"music": "wander",
+		"room_music": {
+			"pkfu_fu_tot_gorge": "rivener"
+		},
+		"combat_music": "battle_dnb_sunset_relay"
 	}
 }
