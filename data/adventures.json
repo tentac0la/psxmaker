@@ -293,7 +293,8 @@
 	"ironsworn": {
 		"name": "The Iron Vow (Ironsworn)",
 		"desc": "Raiders have taken an old relic from your village and fled to a barrow in the hills. Swear an iron vow to the elder, cross the wild trail and the river ford, and win the relic back by word or by blade.",
-		"ruleset": "ironsworn",
+		"ruleset": "custom",
+		"system": "ironsworn",
 		"room": "ironsworn_hollow",
 		"spawn": "start",
 		"flags": {
@@ -313,7 +314,7 @@
 			"ironsworn_mystic",
 			"ironsworn_warden"
 		],
-		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/rulesets/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"credit": "Rules: Ironsworn by Shawn Tomkin, CC BY 4.0 (https://www.ironswornrpg.com); moves and assets via Datasworn (tooling MIT). Only CC-BY-4.0 entries are used; see data/systems/ironsworn/LICENSE.md. Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
 		"rooms": [
 			"ironsworn_hollow",
 			"ironsworn_trail",

@@ -1,7 +1,7 @@
 {
 	"_doc": "Ironsworn adventure 'The Iron Vow' (minimal, placeholder text). Fulfill Your Vow (progress roll) and the ending.",
 	"folder": "Ironsworn",
-	"ruleset": "ironsworn",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

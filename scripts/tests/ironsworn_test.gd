@@ -16,11 +16,16 @@ func run(m) -> void:
 	Engine.time_scale = 6.0
 	await _wait(1.0)
 	await talk_through([])
-	var rs: RulesetIronsworn = Rules.ruleset
-	var made := {"class": "ironsworn_wayfarer", "stats": {"str": 2, "dex": 3, "con": 0, "int": 1, "wis": 1, "cha": 2}, "ac": 10}
-	rs.creator_finish(made, {"asset1": "wayfinder", "asset2": "archer", "asset3": "hawk"})   # the creator hooks
-	say("creator: stats %s assets %s abilities %s hp %s" % [made["stats"], made["assets"], made["abilities"], made["hp"]])
+	var rs: RulesetCustom = Rules.ruleset
+	say("system: %s family %s" % [rs.system_id(), rs.family()])
+	var cc := CustomCreator.new(rs)   # the creator: archetype, the 3/2/2/1/1 array, three assets
+	cc.name = "Test"
+	cc.set_class("ironsworn_wayfarer")
+	cc.set_value("assets", ["wayfinder", "archer", "hawk"])
+	var made := cc.build_def()
+	say("creator: problems %s stats %s picks %s abilities %s" % [cc.problems(), made.get("stats", {}), made["rs"].get("picks", []), made["rs"].get("abilities", [])])
 	say("start: ruleset %s room %s party %s hp %s" % [Rules.ruleset.id, GameState.current_room, GameState.party_ids(), main.party.map(func(u): return "%d/%d" % [u.hp, u.max_hp])])
+	_rules_check(rs)
 	for i in 4:
 		if GameState.get_flag("vow_sworn"):
 			break
@@ -61,3 +66,44 @@ func run(m) -> void:
 		GameState.get_flag("adventure_complete_ironsworn"),
 		rs.meter(main.party[0], "momentum"), main.party.filter(func(u): return u.alive).size()])
 	main.get_tree().quit()
+
+
+## The challenge family's rules without walking into a fight: tiers, momentum, odds, Strike / End the Fight / Clash.
+func _rules_check(rs: RulesetCustom) -> void:
+	var hero = main.party[0]
+	var wolf := Unit.new()
+	wolf.setup("ironsworn_wolf", GameState.units_db["ironsworn_wolf"])
+	wolf.faction = "enemy"
+	main.world.add_child(wolf)
+	var tiers := {}
+	var mom_ok := true
+	for i in 60:
+		var before: int = rs.meter(hero, "momentum")
+		var r := rs.check(hero, "face_danger", 0)
+		tiers[r["tier"]] = true
+		if not r["burned"]:
+			var want := before + (1 if r["tier"] == "success" else (-1 if r["tier"] == "fail" else 0))
+			mom_ok = mom_ok and rs.meter(hero, "momentum") == clampi(want, -6, 10)
+	say("rules: tiers %s %s, momentum %s" % [tiers.keys(), "PASS" if tiers.size() == 3 else "FAIL", "PASS" if mom_ok else "FAIL"])
+	var p := rs.hit_chance(2, 0, false, false)
+	say("rules: hit chance +2 = %.3f %s" % [p, "PASS" if absf(p - 4.01 / 6.0) < 0.001 else "FAIL"])
+	var strike: Dictionary = hero.ability("ironsworn_strike")
+	var hits := 0
+	for i in 40:
+		var ar := rs.attack_roll(hero, strike, wolf, false, false, rs.attack_bonus(hero, strike), rs.defense_against(hero, wolf))
+		if ar["hit"]:
+			hits += 1
+			var ticks := rs.final_damage(hero, strike, wolf, 1, "", ar)
+			if ticks != int(ar["harm"]) * 8:
+				say("rules: strike ticks FAIL (%d)" % ticks)
+	say("rules: strike hits %d/40 %s" % [hits, "PASS" if hits > 0 and hits < 40 else "FAIL"])
+	var bite: Dictionary = wolf.ability(wolf.abilities[0])
+	var dmgs := {}
+	for i in 60:
+		var tr := rs.attack_roll(wolf, bite, hero, false, false, 0, 0)
+		dmgs[rs.final_damage(wolf, bite, hero, 0, "", tr)] = true
+	say("rules: clash harm values %s %s" % [dmgs.keys(), "PASS" if dmgs.size() >= 2 else "FAIL"])
+	wolf.hp = 0   # full progress: End the Fight hits unless both challenge dice are 10
+	var eft := rs.attack_roll(hero, hero.ability("ironsworn_end_the_fight"), wolf, false, false, 0, 0)
+	say("rules: end the fight on a full track %s %s" % [eft["tier"], "PASS" if eft.get("end_fight", false) else "FAIL"])
+	wolf.queue_free()

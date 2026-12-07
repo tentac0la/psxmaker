@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Dev-only: builds data/rulesets/ironsworn/datasworn.json from the Datasworn package.
+"""Dev-only: builds an intermediate datasworn.json from the Datasworn package (moves, assets, oracles); its entries were
+merged into data/systems/ironsworn/system.json (skills, lists.assets, oracles, challenge.moves) by hand-run conversion.
 
     npm pack @datasworn/ironsworn-classic && tar xzf datasworn-ironsworn-classic-*.tgz
     python3 -I tools/datasworn_import.py package/json/classic.json data/rulesets/ironsworn/datasworn.json

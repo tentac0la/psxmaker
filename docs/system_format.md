@@ -29,7 +29,8 @@ a dice tester, and the validator's problems).
 Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
 `data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation),
 `data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`),
-`data/systems/pbta_hearth/` (the PbtA "hearth" pack: 2d6 + stat moves, GM moves; runs `pbta_hearth`).
+`data/systems/pbta_hearth/` (the PbtA "hearth" pack: 2d6 + stat moves, GM moves; runs `pbta_hearth`),
+`data/systems/ironsworn/` (Ironsworn: action and challenge dice, momentum, progress tracks, assets, oracles; runs `ironsworn`).
 
 ---
 
@@ -73,7 +74,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` | the dice model (`opposed_pool`: see "Opposed pools and learned skills" below) |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -126,6 +127,9 @@ How a dialogue's `"dc"` number enters the model.
 - `role`: `hp` (the unit's health: `u.hp`; `max` is ignored, see `harm`) \| `meter` (stored in `Unit.rs[id]`).
 - `refresh`: `long_rest` \| `never`; refill to `start`.
 - `who`: `party` \| `all` (who holds it; default party).
+- `flag`: optional. The meter lives in this GameState flag instead of `Unit.rs`; `{unit}` in it is replaced by the unit's id
+  (`ironsworn_spirit_{unit}`), and without `{unit}` the whole party shares one value (`ironsworn_supply`). Adventures can
+  seed such a flag in their `flags`.
 - `at_zero`: `""` \| `down`: emptying the meter takes the unit out (a second health track, like Morale).
 - Conditions can read the first party member's meters: `meter_<id>` (value) and `meter_<id>_pct` (0 to 1 of max), e.g. `meter_morale_pct < 0.5`.
 - `spend`: array `{"on": "fail", "effect": "reroll", "cost": 1}`. The only automatic spend for now:
@@ -296,6 +300,51 @@ highest-level skill sharing a tag with `[slug(learn), check id, aliases]` (ties:
 Classes may set `"hidden": true` (not offered in the creator); the creator is the shared one (name and look), and a new
 character gets its class's level-1 `abilities`.
 
+## Action and challenge dice (`resolution.family: "challenge"`)
+Ironsworn's action roll (code: `scripts/rulesets/custom/challenge_dice.gd`). One action die + the move's stat + adds, capped,
+against challenge dice: beat all of them = `success` (strong hit), some = `partial` (weak hit, the choice's `"partial"`
+node), none = `fail` (miss). Stats, skills, classes, lists, resources and the creator are the ordinary sections; `bands`
+are only used for their labels (give `success` min 2, `partial` min 1, `fail` max 0); `difficulty.text` is shown as the
+difficulty (`vs 2d10`), the dc is unused.
+
+- **Skills are moves.** `skills[].stats` (array) lists every stat the move may roll; the unit's best is used (else `stat`).
+  A stat id may be a resource id (Make Camp rolls +supply). A check may also name a stat directly, or `clash_check`.
+- **Adds**: entries of the `asset_list` list carry `"adds": {move or ability id: n}`; a unit's assets are its units.json
+  `"assets"` plus its creator/level-up picks (`Unit.rs["picks"]`). While `prepared_status` is on, +1 (removed by the roll).
+- **Momentum**: the resource `momentum`. A party roll burns it automatically when it would beat more challenge dice than
+  the score (then it resets to `momentum_reset`); +`momentum_on_strong` on a strong hit, `momentum_on_miss` on a miss.
+
+`challenge` (object):
+| Field | Type | Meaning |
+|---|---|---|
+| `action_die`, `challenge_die`, `challenge_dice`, `score_cap` | int | 6, 10, 2, 10 |
+| `momentum`, `momentum_reset`, `momentum_on_strong`, `momentum_on_miss` | string, int | the momentum resource id ("" = none) and its changes |
+| `track_boxes`, `ticks_per_box` | int | progress tracks: 10 boxes of 4 ticks; a progress roll is the filled boxes vs the challenge dice |
+| `ranks` | array `{"id", "ticks", "harm"}` | ticks one harm marks on a threat of this rank, and the harm the threat deals |
+| `default_rank` | string | rank of a unit or vow that names none |
+| `prepared_status` | string | status id worth +1 on the next roll (Secure an Advantage) |
+| `clash_stats`, `clash_check` | array, string | a threat's attack: the target rolls `clash_check` with its best of these stats |
+| `initiative_stat`, `initiative_add`, `threat_initiative` | string, int, dice | party: action die + stat + add; threats roll the dice |
+| `end_fight_move`, `end_fight_cost` | string, int | the ability `move` that is a progress roll on the threat's track; momentum lost on a weak hit or miss |
+| `asset_list` | string | the `lists` id whose entries are assets |
+| `save_map` | object | trap saves (`str`, `dex`, ...) to stats |
+| `moves` | array `{"id", "name", "text"}` | moves that are not stat rolls (progress moves), for labels and validation |
+
+Combat: a party ability rolls its `"move"` with its `"stat"`; a hit marks harm x the threat's rank ticks (the threat's hp is
+its progress track: units.json `"rank"`, hp = boxes x ticks); +1 harm on a strong hit. A threat's turn is the target's Clash:
+strong = no harm, weak = harm - 1, miss = the rank's harm.
+
+`oracles` (top level, array): `{"id", "name", "dice": "1d100", "rows": [{"min", "max", "text"}]}`.
+
+Dialogue events (`{"type": "ruleset", "do": ...}`):
+| `do` | Fields | Effect |
+|---|---|---|
+| `swear_vow` | `vow`, `rank`, `name` | a new progress track (flag `<tracker_flag_prefix><vow>`, rank in `..._rank`) |
+| `mark_progress` | `vow`, `times` | marks the rank's ticks |
+| `progress_roll` | `vow`, `move` | sets flag `<vow>_result` to `strong` / `weak` / `miss` |
+| `oracle` | `tables`, `flag` | rolls each oracle, logs it and stores the text in `flag` |
+| `meter` | `meter`, `amount`, `who` (`party` \| `leader`) | changes a meter (shared meters once; `health` is hp) |
+
 ---
 
 ## Packs (sharing a system)
@@ -383,6 +432,16 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
   coded ruleset).
 - Initiative, Edge, risk, Bloodied, Exposed, half harm, trackers (`x24_track_` flags) and the creator behave the same; the
   test compares pool odds and hit chances numerically against `Ruleset24xx`.
+
+## Ironsworn as data: differences from the coded `ironsworn` ruleset
+`data/systems/ironsworn/` replaces `scripts/rulesets/ironsworn` (removed) and runs the `ironsworn` adventure; saves with
+ruleset `ironsworn` migrate to custom/ironsworn (meters keep their `ironsworn_*` flags).
+- Datasworn's moves are `skills` (action rolls) and `challenge.moves` (the rest); the assets list keeps only the 15 creator
+  assets (the only ones the rules or units use); oracles are `oracles`. `rules.json` became the `challenge` section and the
+  list entries' `adds`/`abilities`.
+- The creator is the custom one (name and look, archetype, the 3/2/2/1/1 array, three assets) instead of the shared creator
+  with stats on STR..CHA.
+- Health is the `hp` resource; spirit, supply and momentum are flag meters (as before).
 
 ## PbtA as data: differences from the coded `pbta` ruleset
 `data/systems/pbta_hearth/` is the first PbtA pack moved to data (the other packs still run on `scripts/rulesets/pbta`).
