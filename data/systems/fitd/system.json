@@ -1,0 +1,292 @@
+{
+	"_doc": "Forged in the Dark (Blades in the Dark SRD, One Seven Design, CC BY 3.0) with the vampire hack, as data on the custom ruleset's 'fitd' family (docs/system_format.md, 'Forged in the Dark'). The fitd section holds the hack: rules (numbers), playbooks (classes), crews and clocks. Units carry actions/specials (PCs) or a threat block.",
+	"format": 3,
+	"meta": {
+		"name": "Forged in the Dark: Vampires",
+		"version": "1.0",
+		"author": "One Seven Design (Blades in the Dark SRD); psxmaker (vampire hack)",
+		"licence": "CC BY 3.0",
+		"credit": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license.",
+		"source_url": "http://www.bladesinthedark.com/",
+		"desc": "Action rolls keep the highest d6; position and effect; stress and trauma; clocks; downtime; devil's bargains."
+	},
+	"help": [
+		"Core roll: build a pool of six-sided dice (usually your dots in one action) and keep the highest die. 6 is a full success, two 6s a critical, 4 or 5 a success with a cost, 1 to 3 a bad outcome. With no dots you roll two dice and keep the lower.",
+		"Actions are grouped under Insight (Hunt, Study, Survey, Tinker), Prowess (Finesse, Prowl, Skirmish, Wreck) and Resolve (Attune, Command, Consort, Sway). Each dot is one die.",
+		"Stress lets you push for an extra die or resist harm; too much stress gives trauma. Harm hurts your rolls until healed.",
+		"Pick a playbook (it gives starting dots and a special ability), then place the remaining dots. Two dots in the action you'll use most is a good start; spread the rest so you have something in each group."
+	],
+	"resolution": {
+		"family": "fitd",
+		"die": 6
+	},
+	"fitd": {
+		"rules": {
+			"_doc": "Forged in the Dark core numbers for this hack (read by scripts/rulesets/custom/fitd_core.gd). Mechanics from the Blades in the Dark SRD (CC-BY 3.0, see LICENSE.md).",
+			"attributes": {
+				"insight": [
+					"hunt",
+					"study",
+					"survey",
+					"tinker"
+				],
+				"prowess": [
+					"finesse",
+					"prowl",
+					"skirmish",
+					"wreck"
+				],
+				"resolve": [
+					"attune",
+					"command",
+					"consort",
+					"sway"
+				]
+			},
+			"max_creation_dots": 2,
+			"creation_dots": 7,
+			"max_dots": 4,
+			"stress_max": 9,
+			"trauma_max": 4,
+			"traumas": [
+				"cold",
+				"haunted",
+				"obsessed",
+				"paranoid",
+				"reckless",
+				"soft",
+				"unstable",
+				"vicious"
+			],
+			"harm_rows": {
+				"1": 2,
+				"2": 2,
+				"3": 1
+			},
+			"harm_names": {
+				"1": "lesser",
+				"2": "moderate",
+				"3": "severe",
+				"4": "fatal"
+			},
+			"effect_ticks": {
+				"zero": 0,
+				"limited": 1,
+				"standard": 2,
+				"great": 3,
+				"extreme": 4
+			},
+			"positions": [
+				"controlled",
+				"risky",
+				"desperate"
+			],
+			"_consequence": "harm level the threat inflicts on the actor: [position][result]",
+			"consequence": {
+				"controlled": {
+					"partial": 0,
+					"bad": 1
+				},
+				"risky": {
+					"partial": 1,
+					"bad": 2
+				},
+				"desperate": {
+					"partial": 2,
+					"bad": 3
+				}
+			},
+			"_dc_position": "dialogue 'dc' -> position: dc <= controlled_max controlled, <= risky_max risky, else desperate",
+			"dc_position": {
+				"controlled_max": 10,
+				"risky_max": 15
+			},
+			"dialogue_stress": {
+				"partial": 1,
+				"bad": 2
+			},
+			"push_stress": 2,
+			"assist_stress": 1,
+			"attribute_xp": 6,
+			"playbook_xp": 8,
+			"xp_triggers": {
+				"playbook": "You addressed a challenge with your playbook's approach.",
+				"beliefs": "You expressed your beliefs, drives, heritage or background.",
+				"vice": "You struggled with your vice or traumas."
+			},
+			"combat_clock": "alarm",
+			"resist_attribute": "prowess"
+		},
+		"playbooks": {
+			"_doc": "Playbooks: starting action dots (3, the creator adds 4 more), special abilities (pick one at creation; more come from playbook XP), and the playbook's XP trigger text. Special effects: bonus_die [actions], effect_up [actions], armor n, stress_max n, resist_die [attributes], grants ability.",
+			"fitd_reaver": {
+				"name": "Reaver",
+				"desc": "[PLACEHOLDER] A brute of the night.",
+				"dots": {
+					"skirmish": 2,
+					"wreck": 1
+				},
+				"xp": "You addressed a challenge with violence or coercion.",
+				"specials": {
+					"red_frenzy": {
+						"name": "Red Frenzy",
+						"desc": "+1d to Skirmish.",
+						"bonus_die": [
+							"skirmish"
+						]
+					},
+					"iron_hide": {
+						"name": "Iron Hide",
+						"desc": "Special armor: reduce harm once more per fight.",
+						"armor": 1
+					},
+					"terror": {
+						"name": "Terror",
+						"desc": "Command a foe to flee in fear.",
+						"grants": "fitd_terrify"
+					}
+				}
+			},
+			"fitd_stalker": {
+				"name": "Stalker",
+				"desc": "[PLACEHOLDER] A hunter in the dark.",
+				"dots": {
+					"hunt": 2,
+					"prowl": 1
+				},
+				"xp": "You addressed a challenge with stealth or tracking.",
+				"specials": {
+					"night_eyes": {
+						"name": "Night Eyes",
+						"desc": "+1d to Hunt.",
+						"bonus_die": [
+							"hunt"
+						]
+					},
+					"from_shadow": {
+						"name": "From Shadow",
+						"desc": "+1 effect with Prowl and Hunt.",
+						"effect_up": [
+							"prowl",
+							"hunt"
+						]
+					},
+					"mist_step": {
+						"name": "Mist Step",
+						"desc": "Turn to mist and move further.",
+						"grants": "fitd_mist_step"
+					}
+				}
+			},
+			"fitd_courtier": {
+				"name": "Courtier",
+				"desc": "[PLACEHOLDER] A predator in silk.",
+				"dots": {
+					"sway": 2,
+					"consort": 1
+				},
+				"xp": "You addressed a challenge with charm or deception.",
+				"specials": {
+					"silver_tongue": {
+						"name": "Silver Tongue",
+						"desc": "+1d to Sway.",
+						"bonus_die": [
+							"sway"
+						]
+					},
+					"thrall": {
+						"name": "Thrall",
+						"desc": "Mesmerize a foe.",
+						"grants": "fitd_mesmerize"
+					},
+					"poise": {
+						"name": "Poise",
+						"desc": "+1 stress box.",
+						"stress_max": 1
+					}
+				}
+			},
+			"fitd_hemomancer": {
+				"name": "Hemomancer",
+				"desc": "[PLACEHOLDER] A sorcerer of blood.",
+				"dots": {
+					"attune": 2,
+					"study": 1
+				},
+				"xp": "You addressed a challenge with knowledge or blood sorcery.",
+				"specials": {
+					"blood_bolt": {
+						"name": "Blood Bolt",
+						"desc": "Hurl your blood as a weapon.",
+						"grants": "fitd_blood_bolt"
+					},
+					"sanguine_ward": {
+						"name": "Sanguine Ward",
+						"desc": "+1d to Resolve resistance rolls.",
+						"resist_die": [
+							"resolve"
+						]
+					},
+					"crimson_rite": {
+						"name": "Crimson Rite",
+						"desc": "+1 effect with Attune.",
+						"effect_up": [
+							"attune"
+						]
+					}
+				}
+			}
+		},
+		"crews": {
+			"_doc": "Crew types. bonus_die/effect_up apply to every PC in the crew. Crew state lives in flags: fitd_crew (id), fitd_crew_rep, fitd_heat, fitd_coin, fitd_crew_xp.",
+			"court": {
+				"name": "Court",
+				"desc": "[PLACEHOLDER] A crew of schemers.",
+				"ability": "Velvet Grip: +1d to Consort.",
+				"bonus_die": [
+					"consort"
+				]
+			},
+			"brood": {
+				"name": "Brood",
+				"desc": "[PLACEHOLDER] A crew of hunters.",
+				"ability": "Pack Hunt: +1d to Prowl.",
+				"bonus_die": [
+					"prowl"
+				]
+			},
+			"coven": {
+				"name": "Coven",
+				"desc": "[PLACEHOLDER] A crew of blood-witches.",
+				"ability": "Shared Vitae: +1 effect with Attune.",
+				"effect_up": [
+					"attune"
+				]
+			}
+		},
+		"clocks": {
+			"_doc": "Progress clocks. State: flag clock_<id> (ticks). on_full: flags set when it fills. Tick with the dialogue event {\"type\": \"fitd_clock\", \"clock\": id, \"ticks\": n}; the rules.json combat_clock ticks on each bad result in a fight.",
+			"dawn": {
+				"name": "Dawn",
+				"size": 8,
+				"on_full": {
+					"dawn_came": true
+				}
+			},
+			"alarm": {
+				"name": "Alarm",
+				"size": 6,
+				"on_full": {
+					"alarm_raised": true
+				}
+			},
+			"vault": {
+				"name": "Reliquary Lock",
+				"size": 4,
+				"on_full": {
+					"vault_open": true
+				}
+			}
+		}
+	}
+}

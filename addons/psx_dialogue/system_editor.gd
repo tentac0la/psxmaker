@@ -9,7 +9,7 @@ const DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
-const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "modules", "band_on", "bands", "difficulty",
+const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "fitd", "modules", "band_on", "bands", "difficulty",
 	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
@@ -657,13 +657,17 @@ func _resolution_section() -> void:
 	var r := _sub(data, "resolution")
 	var fam := str(r.get("family", "pool_keep"))
 	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core"], "pool_keep", true)
+	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core", "fitd"], "pool_keep", true)
 	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
 		"count": "count dice at or above a number", "fate": "4dF + modifier",
 		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play",
 		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss",
 		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use",
-		"fate_core": "4dF + approach on the ladder (Fate Core): aspects and fate points, stunts, stress and consequences"}.get(fam, ""))
+		"fate_core": "4dF + approach on the ladder (Fate Core): aspects and fate points, stunts, stress and consequences",
+		"fitd": "d6 action pools keep the highest (Forged in the Dark): position/effect, stress/trauma, clocks, downtime"}.get(fam, ""))
+	if fam == "fitd":
+		_fitd_section()
+		return
 	if fam == "fate_core":
 		_fate_core_section()
 		return
@@ -759,6 +763,34 @@ func _opposed_section(r: Dictionary) -> void:
 func _family() -> String:
 	var r = data.get("resolution", {})
 	return str(r.get("family", "pool_keep")) if r is Dictionary else "pool_keep"
+
+
+## family fitd: the "fitd" section (docs/system_format.md, "Forged in the Dark"). Its four tables are nested objects
+## (rules numbers, playbooks with specials, crews, clocks); the form edits the main numbers and the clocks and shows
+## the rest as JSON (edit those in system.json).
+func _fitd_section() -> void:
+	_heading(_form, "Forged in the Dark (playbooks are the classes)")
+	var c := _sub(data, "fitd")
+	var rl := _sub(c, "rules")
+	var row := _row(_form, "stress max")
+	_int(row, rl, "stress_max", 9, 1, 20)
+	_label(row, "creation dots")
+	_int(row, rl, "creation_dots", 7, 0, 20)
+	_label(row, "max dots")
+	_int(row, rl, "max_dots", 4, 1, 6)
+	row = _row(_form, "push stress")
+	_int(row, rl, "push_stress", 2, 0, 9)
+	_label(row, "assist stress")
+	_int(row, rl, "assist_stress", 1, 0, 9)
+	var clocks := _sub(c, "clocks")
+	for cid in clocks.keys():
+		if str(cid).begins_with("_") or not clocks[cid] is Dictionary:
+			continue
+		row = _row(_form, "clock " + str(cid))
+		_int(row, clocks[cid], "size", 4, 4, 12)
+	for k in ["playbooks", "crews"]:
+		row = _row(_form, k)
+		_label(row, ", ".join(_sub(c, k).keys().filter(func(x): return not str(x).begins_with("_"))) + "  (edit in system.json)")
 
 
 ## family fate_core: the "fate_core" section (docs/system_format.md, "Fate Core"). The approaches are the stats.

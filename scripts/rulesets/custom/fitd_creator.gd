@@ -1,12 +1,12 @@
 extends Control
-## Forged in the Dark character creation (RulesetFitdCore.ui_path("creator")): name, playbook, a special ability,
+## Forged in the Dark character creation (CustomFitdCore.ui_path("creator")): name, playbook, a special ability,
 ## a vice, a crew type and the starting action dots. The rules live in the ruleset (build_character,
 ## creation_dots_used); this is only the form. The 5e creator (scripts/character_creator.gd) is untouched.
 
 const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
 
-var rs: RulesetFitdCore
+var rs: CustomFitdCore
 var playbook := ""
 var dots: Dictionary = {}      # action -> dots
 var special := ""
@@ -24,9 +24,7 @@ var _begin: Button
 
 
 func _ready() -> void:
-	rs = Rules.ruleset as RulesetFitdCore
-	if rs == null:
-		rs = RulesetFitdCore.new()
+	rs = CustomFitdCore.find()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color("#0c0c14")

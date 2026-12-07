@@ -1,16 +1,17 @@
 # Forged in the Dark ruleset (fitd)
 
 Rules based on the Blades in the Dark SRD (One Seven Design, John Harper), CC-BY 3.0; see
-`data/rulesets/fitd/LICENSE.md`. Everything below is our own wording of how the rules are cut for a tactical map.
-The engine is `RulesetFitdCore` (`scripts/rulesets/fitd_core/fitd_core.gd`); the vampire game is `RulesetFitd`
-(`scripts/rulesets/fitd/ruleset.gd`, only a display name) plus the data in `data/rulesets/fitd/`.
+`data/systems/fitd/LICENSE.md`. Everything below is our own wording of how the rules are cut for a tactical map.
+The engine is the custom ruleset's `fitd` family, `CustomFitdCore` (`scripts/rulesets/custom/fitd_core.gd`); the vampire
+game is the system `data/systems/fitd/` (format: docs/system_format.md, "Forged in the Dark").
 
 ## Reusing the core (a crime / heist pack)
-1. `data/rulesets/<id>/ruleset.json` pointing at your own `ruleset.gd` that `extends RulesetFitdCore`.
-2. In the folder: `rules.json` (attributes and actions, harm rows, stress and trauma numbers, `consequence`, `dialogue_stress`,
-   `dc_position`, `combat_clock`), `playbooks.json`, `crews.json`, `clocks.json`, and `units/abilities/items/statuses.json`.
+1. A new `data/systems/<id>/system.json` with `"resolution": {"family": "fitd", "die": 6}` and a `fitd` section: `rules`
+   (attributes and actions, harm rows, stress and trauma numbers, `consequence`, `dialogue_stress`, `dc_position`,
+   `combat_clock`), `playbooks`, `crews`, `clocks`; plus `units/abilities/items/statuses.json` in the folder.
    Content ids start with `<id>_`; a unit's `"class"` is its playbook id (which is also a sample character's id).
-3. The validator (`validate`) checks actions, specials, crews, clocks, ids and the dialogue files that name the ruleset.
+2. Adventures: `"ruleset": "custom", "system": "<id>"`; dialogues the same.
+3. The validator (`CustomFitdCore.validate`) checks actions, specials, crews, clocks and the dialogue files of the system.
 
 ## What a roll means
 | Piece | Rule here |

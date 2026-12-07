@@ -19,7 +19,7 @@ func _check(name: String, ok: bool) -> void:
 ## Between areas the crew patches up (a short-downtime stand-in): the downed stand with their harm cleared, and the
 ## rest ease one level, so one bad fight doesn't leave a PC one scratch from death for the rest of the run.
 func go(room: String, spawn: String) -> void:
-	var rs: RulesetFitdCore = Rules.ruleset
+	var rs: CustomFitdCore = CustomFitdCore.find()
 	for u in main.party:
 		var was_down: bool = not u.alive
 		if was_down:
@@ -31,7 +31,7 @@ func go(room: String, spawn: String) -> void:
 
 
 func rule_checks() -> void:
-	var rs: RulesetFitdCore = Rules.ruleset
+	var rs: CustomFitdCore = CustomFitdCore.find()
 	var tiers := {}
 	for i in 300:
 		tiers[rs.roll_pool(2)["tier"]] = true
@@ -60,8 +60,15 @@ func rule_checks() -> void:
 	u.revive(u.max_hp)
 	rs.sync_hp(u)
 	_check("group check: best roll counts", rs.group_success([{"success": false}, {"success": true}]) and not rs.group_success([{"success": false}]))
+	var b0: int = rs.check(u, "skirmish", 15)["bonus"]
+	var alarm0: int = int(GameState.flags.get("clock_alarm", 0))
+	rs.dialogue_event({"type": "ruleset", "do": "bargain", "clock": "alarm", "ticks": 1}, [u])
+	var b1: int = rs.check(u, "skirmish", 15)["bonus"]
+	var b2: int = rs.check(u, "skirmish", 15)["bonus"]
+	_check("devil's bargain: +1d once, clock ticks", b1 == b0 + 1 and b2 == b0 and int(GameState.flags.get("clock_alarm", 0)) == alarm0 + 1)
+	GameState.flags["clock_alarm"] = alarm0
 	for pid in rs.class_table():
-		var cr = load("res://scripts/rulesets/fitd_core/creator.gd").new()
+		var cr = load("res://scripts/rulesets/custom/fitd_creator.gd").new()
 		main.add_child(cr)
 		var d: Dictionary = cr.auto_build(str(pid))
 		var total := 0
@@ -110,7 +117,7 @@ func run(m) -> void:
 	await fight("vault")
 	await use_talk("Relic", ["Take"])
 	await _wait(1.0)
-	var rs: RulesetFitdCore = Rules.ruleset
+	var rs: CustomFitdCore = CustomFitdCore.find()
 	say("RESULT crew=%s key=%s gate=%s alarm=%s dawn=%s inquisitor_killed=%s done=%s complete=%s party alive %d stress %s trauma %s" % [
 		GameState.flags.get("fitd_crew", "-"), GameState.get_flag("fitd_key"), GameState.get_flag("fitd_gate_open"),
 		GameState.flags.get("clock_alarm", 0), GameState.flags.get("clock_dawn", 0), GameState.flags.get("killed_fitd_inquisitor", 0),

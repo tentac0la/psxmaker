@@ -3,7 +3,6 @@
 	"fitd_reaver": {
 		"name": "Varga",
 		"class": "fitd_reaver",
-		"ruleset": "fitd",
 		"kind": "character",
 		"actions": {
 			"skirmish": 2,
@@ -55,7 +54,6 @@
 	"fitd_stalker": {
 		"name": "Nyx",
 		"class": "fitd_stalker",
-		"ruleset": "fitd",
 		"kind": "character",
 		"actions": {
 			"hunt": 2,
@@ -107,7 +105,6 @@
 	"fitd_courtier": {
 		"name": "Lucien",
 		"class": "fitd_courtier",
-		"ruleset": "fitd",
 		"kind": "character",
 		"actions": {
 			"sway": 2,
@@ -160,7 +157,6 @@
 	"fitd_hemomancer": {
 		"name": "Sabine",
 		"class": "fitd_hemomancer",
-		"ruleset": "fitd",
 		"kind": "character",
 		"actions": {
 			"attune": 2,
