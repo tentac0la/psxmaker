@@ -281,7 +281,7 @@ func _apply_add(values: Dictionary) -> void:
 ## adventures.json "watch_flags": {"heist_alarm": {"label": "Alarm"}}: changes are posted to the HUD
 ## and the value is listed in the journal (pause menu).
 func _announce_watched(flag: String, delta: int) -> void:
-	var w = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {}).get("watch_flags", {})
+	var w = GameState.adventures().get(GameState.adventure, {}).get("watch_flags", {})
 	if not w is Dictionary or not w.has(flag) or delta == 0:
 		return
 	var scene = get_tree().current_scene

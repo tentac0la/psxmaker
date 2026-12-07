@@ -138,7 +138,7 @@ static func validate() -> Array:
 	# dialogue files. A dialogue doesn't say which adventure (ruleset) plays it, so a check id must be
 	# known to the active ruleset or to the ruleset of some adventure in adventures.json.
 	var check_rulesets: Array = [Rules.ruleset]
-	var adv_tab := GameState.load_json("res://data/adventures.json")
+	var adv_tab := GameState.adventures()
 	for aid in adv_tab:
 		var arid := str(adv_tab[aid].get("ruleset", "")) if adv_tab[aid] is Dictionary else ""
 		if arid != "" and arid != Rules.ruleset.id and Ruleset.exists(arid):
@@ -263,8 +263,8 @@ static func validate() -> Array:
 	var start: Dictionary = GameState.load_json("res://data/start.json")
 	# campaigns.json: chapters name real adventures, options name chapters, conditions parse, carry rules are sane,
 	# every chapter is reachable and every reachable chapter can reach the end
-	p.append_array(Campaign.validate_all(GameState.load_json("res://data/adventures.json"), it))
-	var advs: Dictionary = GameState.load_json("res://data/adventures.json")
+	p.append_array(Campaign.validate_all(GameState.adventures(), it))
+	var advs: Dictionary = GameState.adventures()
 	for aid in advs:
 		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
 			continue

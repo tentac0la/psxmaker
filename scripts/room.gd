@@ -40,7 +40,7 @@ func _ready() -> void:
 	# Run directly with F6: hand over to the main scene, starting in this room.
 	if get_parent() == get_tree().root:
 		var rid := scene_file_path.get_file().get_basename()
-		var advs: Dictionary = GameState.load_json("res://data/adventures.json")
+		var advs: Dictionary = GameState.adventures()
 		for a in advs:   # a room ticked in an adventure (Story > Adventures) plays with that adventure's party
 			if advs[a] is Dictionary and rid in advs[a].get("rooms", []):
 				GameState.reset(str(a))
