@@ -1,15 +1,11 @@
-extends "res://tools/build_isle_rooms.gd"
+extends "res://tools/room_builder_helpers.gd"
 ## One-off: generates the Cairn "A Feast for Flies" rooms (rooms/ff_*.tscn) ONLY, then quits.
 ##     godot --headless --path . res://tools/build_feast_rooms.tscn          # all (overwrites them)
 ##     ... -- ff_crypt                                                      # just one
 ## Adventure: data/adventures.json "cairn_feast". Adventure by Fritz-Julius Grafe (CC BY-SA 4.0); layout is our own, not the published map.
 ## Art already in the repo: Kenney Nature / Mini Dungeon kits (CC0), LPC terrain and objects (CC-BY-SA / GPL).
 
-const DUNGEON := "res://art/textures/lpc_terrain_dungeon/010.png"
-const CEMENT := "res://art/textures/lpc_terrain_cement/010.png"
-const DIRT := "res://art/textures/lpc_terrain_dirt/010.png"
 const BRACKISH := "res://art/textures/lpc_terrain_brackish/010.png"
-const FLOOR := "res://art/textures/lpc_castle_castlefloors/010.png"
 const ROOMS := ["ff_village", "ff_barrow", "ff_nave", "ff_crypt", "ff_sepulcher"]
 const NAMES := {"ff_village": "Tiefenwalde", "ff_barrow": "Barrow", "ff_nave": "Nave", "ff_crypt": "Crypt", "ff_sepulcher": "Sepulcher"}
 
@@ -23,40 +19,8 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-func _tex(n: String, path: String) -> void:
-	(geo.get_node(n) as PSXBlock).texture = load(path) if ResourceLoader.exists(path) else null
-
-
-func _texb(n: String, c: Vector3, s: Vector3, path: String) -> void:
-	_block(n, c, s, "wall")
-	_tex(n, path)
-
-
-func _pexit(n: String, to_room: String, to_spawn: String, pos: Vector3) -> void:
-	var ex := RoomExit.new()
-	ex.to_room = to_room
-	ex.to_spawn = to_spawn
-	ex.label = str(NAMES.get(to_room, ""))
-	ex.radius = 1.2
-	_marker(n, ex, pos)
-
-
-## Walls on four sides with a 3 m gap north and/or south.
-func _box(w: float, d: float, north: bool, south: bool, tex: String) -> void:
-	_texb("WallW", Vector3(-w / 2 - 0.2, 1.5, 0), Vector3(0.4, 3, d), tex)
-	_texb("WallE", Vector3(w / 2 + 0.2, 1.5, 0), Vector3(0.4, 3, d), tex)
-	for side in [["N", -d / 2 - 0.2, north], ["S", d / 2 + 0.2, south]]:
-		if side[2]:
-			_texb("Wall%s1" % side[0], Vector3(-w / 4 - 0.75, 1.5, side[1]), Vector3(w / 2 - 1.5, 3, 0.4), tex)
-			_texb("Wall%s2" % side[0], Vector3(w / 4 + 0.75, 1.5, side[1]), Vector3(w / 2 - 1.5, 3, 0.4), tex)
-		else:
-			_texb("Wall%s" % side[0], Vector3(0, 1.5, side[1]), Vector3(w, 3, 0.4), tex)
-
-
-func _foe(n: String, id: String, pos: Vector3, group: String, dialogue := "") -> void:
-	var u := _unit(n, id, pos, "enemy", "aggressive")
-	u.group = group
-	u.dialogue = dialogue
+func _names() -> Dictionary:
+	return NAMES
 
 
 ## Tiefenwalde: the ealdorman and Antonia Markgraf; the barrow path north.
