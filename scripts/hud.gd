@@ -133,7 +133,7 @@ var _exit_labels: Array = []
 func _draw_exit_labels(main) -> void:
 	var exits: Array = main.room.exits.filter(func(e): return str(e.get("label", "")) != "") if main.room else []
 	var cam: Camera3D = main.camera_rig.camera
-	var scale := Vector2(get_viewport().get_visible_rect().size) / Vector2(main.subviewport.size)
+	var scale: Vector2 = main.game_rect().size / Vector2(main.subviewport.size)
 	while _exit_labels.size() < exits.size():
 		var l := _label(_name_root, Vector2.ZERO, 12)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -157,7 +157,7 @@ func _draw_unit_labels(main) -> void:
 	_draw_exit_labels(main)
 	var units: Array = main.all_units()
 	var cam: Camera3D = main.camera_rig.camera
-	var scale := Vector2(get_viewport().get_visible_rect().size) / Vector2(main.subviewport.size)
+	var scale: Vector2 = main.game_rect().size / Vector2(main.subviewport.size)
 	while _name_labels.size() < units.size():
 		var l := _label(_name_root, Vector2.ZERO, 9)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
