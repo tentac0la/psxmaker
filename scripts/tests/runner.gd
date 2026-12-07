@@ -3,7 +3,7 @@ extends RefCounted
 ## Headless test entry points: `godot --headless --path . --quit-after 90000 -- <flag>`.
 ## TESTS maps each command-line flag to its script (scripts/tests/*.gd, each with run(main));
 ## the first flag present wins, in this order. `--smoke` runs the 5e smoke test below (or BrpTest
-## under `--ruleset brp`). `--pack-test` is separate: it runs from the title screen (scripts/pack_cli.gd).
+## under `--ruleset custom --system brp`). `--pack-test` is separate: it runs from the title screen (scripts/pack_cli.gd).
 ## To add a test: write scripts/tests/<name>.gd with `func run(m) -> void`, add its flag here.
 
 const Main := preload("res://scripts/main.gd")
@@ -44,7 +44,7 @@ func start(m: Main) -> bool:
 			_test.run(main)
 			return true
 	if "--smoke" in args:
-		if Rules.ruleset is RulesetBrp:   # -- --smoke --ruleset brp
+		if Rules.ruleset is RulesetCustom and (Rules.ruleset as RulesetCustom).family() == "percentile":   # -- --smoke --ruleset custom --system brp
 			_test = BrpTest.new()
 			_test.run(main)
 		else:

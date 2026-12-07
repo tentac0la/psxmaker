@@ -125,25 +125,26 @@ class levels, `recalc_stats`, `catch_up`, save format), damage riders in `combat
 Attacker, Divine Smite...), the status vocabulary, the creator/level-up/spellbook screens (reached through
 `ui_path`), and every rule module: they load only if `supports_module(id)` is true, and all six are 5e modules.
 
-### Basic Roleplaying (BRP) ruleset
-`scripts/rulesets/brp/ruleset.gd` (`RulesetBrp`, ORC License, see `docs/licenses_brp.md`), data in `data/rulesets/brp/`
-(`rules.json` tables, `skills.json`, `professions.json`, and `units`/`abilities`/`items`/`statuses.json`, which GameState merges
-into the shared tables at boot; their ids start with `brp_`). Run it with `-- --ruleset brp` or the `brp_horror` adventure.
+### Basic Roleplaying (BRP), custom system `brp`
+The custom system `data/systems/brp` (ORC License, see `docs/licenses_brp.md`) on the custom ruleset's `percentile` family
+(`scripts/rulesets/custom/percentile.gd`, docs/system_format.md "Percentile skills"): characteristics are `stats`, skills carry
+a base chance, professions are `classes`, the tables are the `percentile` section; `units`/`abilities`/`items`/`statuses.json`
+(ids `brp_*`) and `encounters.json` sit beside it. Run it with `-- --ruleset custom --system brp` or the `brp_horror` adventure.
 - d100 roll-under: critical (1/20 of skill), special (1/5), success, failure, fumble; 01-05 always succeed, 96-00 fail.
 - STR CON SIZ INT POW DEX APP; HP = (CON+SIZ)/2; damage bonus from STR+SIZ; armour points subtract from damage
   (criticals ignore it); specials roll the weapon dice again.
 - Attacks roll the ability's `"skill"`; the target parries (melee, `"parry"` skill) or dodges; it works if its success
   level is at least the attack's; each extra defence before the defender's next turn is at -30%.
-- 5e content runs too: dialogue skills map through `rules.json skill_map` (persuasion -> Persuade), a DC becomes
+- 5e content runs too: dialogue skills map through `percentile.skill_map` (persuasion -> Persuade), a DC becomes
   Easy / Normal / Difficult, saves are resistance rolls (50 + 5 x (stat - DC)), 5e stat blocks borrow their scores.
 - Experience: successful rolls tick skills; at a long rest each ticked skill improves by 1d6 if d100 beats it.
 - Sanity (POW x 5): dialogue event `{"type": "ruleset", "sanity": ["0", "1d4"]}`, items `"use": {"ruleset": {"sanity": "1d3"}}`.
-- Creator: `scenes/brp_creator.tscn` (roll characteristics, profession, 250 profession + INT x 10 personal points).
-- No levels, no spellbook (the menu hides them); spells are per-rest abilities (Heal, Protection). Only the `terrain` module runs.
+- Creator: `scenes/brp_creator.tscn` (`scripts/rulesets/custom/percentile_creator.gd`; roll characteristics, profession, 250 profession + INT x 10 personal points).
+- No levels, no spellbook (the menu hides them); spells are per-rest abilities (Heal, Protection). Only the `terrain` module runs (system.json `"modules"`).
 - New shared hooks (5e keeps its behaviour): `recalc`, `on_long_rest`, `start_party`, `damage_mod`, `final_damage`,
   `stat_save`, `item_use`, `dialogue_event`, `die_faces`/`dc_text`/`dc_hint`/`bonus_text`/`roll_text*`. `Unit.rs` is
   ruleset-owned saved state (`to_save()["rs"]`, `{}` in older saves).
-- Tests: `-- --smoke --ruleset brp` (rule checks + an encounter, ends "[brp] DONE");
+- Tests: `-- --smoke --ruleset custom --system brp` (rule checks + an encounter, ends "[brp] DONE");
   `-- --adventure brp_horror --brp-test` (creator, three rooms, ends "[brp-adv] RESULT").
   Rooms: `tools/build_brp_rooms.tscn` builds only `rooms/brp_*.tscn`.
 

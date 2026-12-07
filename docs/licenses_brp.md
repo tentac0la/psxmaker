@@ -1,6 +1,6 @@
 # Basic Roleplaying (BRP) ORC notice
 
-The BRP ruleset (`scripts/rulesets/brp/`, `data/rulesets/brp/`) and the "Hollow Chapel (BRP)" adventure
+The BRP ruleset (`data/systems/brp/`, run by `scripts/rulesets/custom/percentile.gd`) and the "Hollow Chapel (BRP)" adventure
 use game mechanics from Chaosium's **Basic Roleplaying: Universal Game Engine**, released under the
 **ORC License**.
 
@@ -19,7 +19,7 @@ trade dress; runes and non-Latin symbols; and the trademarks Chaosium, Call of C
 Pendragon, Superworld, Fantasy World and Futureworld. The "Powered by BRP" logo is not included.
 
 **This product's own ORC Content:** the BRP rules implementation (the GDScript and JSON under
-`scripts/rulesets/brp/` and `data/rulesets/brp/`) is offered as Licensed Material under the ORC License.
+`data/systems/brp/` and `scripts/rulesets/custom/percentile.gd`) is offered as Licensed Material under the ORC License.
 Story text, names and art are not (they are placeholders or third-party assets under their own licences).
 
 > TODO before release: compare the notice above word for word with the current notice on

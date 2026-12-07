@@ -2,8 +2,7 @@
 	"_doc": "BRP sample characters (one per professional archetype) and a small creature pool, merged into units_db. \"ruleset\": \"brp\" marks a BRP stat block. stats: STR CON SIZ INT POW DEX APP. skills: full percentages (missing = the skill's base). armor: points subtracted from each hit. parry: the skill used to parry (else Dodge). Story text is [PLACEHOLDER].",
 	"brp_soldier": {
 		"name": "Soldier",
-		"ruleset": "brp",
-		"profession": "soldier",
+		"profession": "brp_soldier",
 		"kind": "character",
 		"stats": {
 			"str": 15,
@@ -38,8 +37,7 @@
 	},
 	"brp_thief": {
 		"name": "Thief",
-		"ruleset": "brp",
-		"profession": "thief",
+		"profession": "brp_thief",
 		"kind": "character",
 		"stats": {
 			"str": 11,
@@ -74,8 +72,7 @@
 	},
 	"brp_hunter": {
 		"name": "Hunter",
-		"ruleset": "brp",
-		"profession": "hunter",
+		"profession": "brp_hunter",
 		"kind": "character",
 		"stats": {
 			"str": 13,
@@ -109,8 +106,7 @@
 	},
 	"brp_priest": {
 		"name": "Priest",
-		"ruleset": "brp",
-		"profession": "priest",
+		"profession": "brp_priest",
 		"kind": "character",
 		"stats": {
 			"str": 11,
@@ -146,8 +142,7 @@
 	},
 	"brp_physician": {
 		"name": "Physician",
-		"ruleset": "brp",
-		"profession": "physician",
+		"profession": "brp_physician",
 		"kind": "character",
 		"stats": {
 			"str": 9,
@@ -181,7 +176,6 @@
 	},
 	"brp_wolf": {
 		"name": "Wolf",
-		"ruleset": "brp",
 		"kind": "creature",
 		"faction": "enemy",
 		"stats": {
@@ -214,7 +208,6 @@
 	},
 	"brp_skeleton": {
 		"name": "Skeleton",
-		"ruleset": "brp",
 		"kind": "creature",
 		"faction": "enemy",
 		"stats": {
@@ -245,7 +238,6 @@
 	},
 	"brp_zombie": {
 		"name": "Zombie",
-		"ruleset": "brp",
 		"kind": "creature",
 		"faction": "enemy",
 		"stats": {

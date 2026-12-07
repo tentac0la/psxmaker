@@ -106,7 +106,7 @@ godot --headless --editor --path . -- --psx-dialogue-selftest   # then git check
 | Spellbook (`scripts/ui/spellbook_dialog.gd`, `ui_path("spellbook")`) | ruleset-owned | Wholly 5e: spell_lists.json, cantrips + prepared counts from classes.json "spellcasting". Return "" from `ui_path` to hide. |
 
 ## Consolidated interface (after BRP + PbtA)
-One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. All in `scripts/rulesets/ruleset.gd`.
+One name per concept. Base defaults reproduce 5e, so 5e and BRP (now the data system `data/systems/brp`) play unchanged. All in `scripts/rulesets/ruleset.gd`.
 
 | Method | Purpose | Base / 5e default |
 |---|---|---|

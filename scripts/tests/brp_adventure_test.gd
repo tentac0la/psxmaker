@@ -15,13 +15,12 @@ func run(m) -> void:
 	main = m
 	Engine.time_scale = 6.0
 	await _wait(1.0)
-	var rs := Rules.ruleset as RulesetBrp
 	say("ruleset %s, adventure %s" % [Rules.ruleset.id, GameState.adventure])
 	# character creation: roll, pick a profession, spend every point
-	var cr = load("res://scripts/rulesets/brp/creator.gd").new()
+	var cr = load("res://scripts/rulesets/custom/percentile_creator.gd").new()
 	main.add_child(cr)
 	cr.reroll()
-	var def: Dictionary = cr.auto_build("hunter")
+	var def: Dictionary = cr.auto_build("brp_hunter")
 	var left: Dictionary = cr.pools()
 	say("creator: %s stats %s, points left %s, skills %s" % [def.get("profession"), def.get("stats"), left, def.get("skills")])
 	cr.queue_free()
