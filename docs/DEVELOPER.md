@@ -96,7 +96,9 @@ func _my_room() -> void:
 	_spawn("Start", "start", Vector3(0, 0, 4))
 ```
 
-Run it with `godot --headless --path . res://tools/build_my_rooms.tscn`. `tools/build_tot_rooms.gd` and
+Run it with `godot --headless --path . res://tools/build_my_rooms.tscn`. For walled boxes, labelled exits
+(`_pexit`), textured walls (`_texb`) and grouped foes (`_foe`), extend `tools/room_builder_helpers.gd` instead
+and override `_names()`. `tools/build_tot_rooms.gd` and
 `tools/build_feast_rooms.gd` are small complete examples (exits, cutscene triggers, groups). Keep spawns
 at least 1.8 m from exits. Do not run `build_demo_rooms` / `build_isle_rooms`: they overwrite hand-tuned rooms.
 
