@@ -74,8 +74,8 @@
 	"pbta_hunters": {
 		"name": "The Thing in the Crypt (PbtA hunters)",
 		"desc": "A monster is killing people in a small town, and your crew of hunters has come to stop it. Dig up clues around town, the graveyard and the chapel to learn its weakness, then go down into the crypt and end it.",
-		"ruleset": "pbta",
-		"pack": "hunters",
+		"ruleset": "custom",
+		"system": "pbta_hunters",
 		"room": "pbta_hunt_town",
 		"spawn": "start",
 		"flags": {
@@ -110,8 +110,8 @@
 	"pbta_capes": {
 		"name": "Teen capes demo (PbtA)",
 		"desc": "A short taste of teen superhero life: your team of young capes faces trouble on one street. Talk, fight and push your luck to see how the capes rules play.",
-		"ruleset": "pbta",
-		"pack": "capes",
+		"ruleset": "custom",
+		"system": "pbta_capes",
 		"room": "pbta_capes_demo",
 		"spawn": "start",
 		"flags": {
@@ -140,8 +140,8 @@
 	"pbta_neon": {
 		"name": "Neon jobs demo (PbtA)",
 		"desc": "A one-room job in a neon-lit city: your crew of runners has to get in, deal with the opposition and get paid. A quick demo of the neon jobs rules.",
-		"ruleset": "pbta",
-		"pack": "neon",
+		"ruleset": "custom",
+		"system": "pbta_neon",
 		"room": "pbta_neon_demo",
 		"spawn": "start",
 		"flags": {
@@ -170,8 +170,8 @@
 	"pbta_ashlands": {
 		"name": "Ashlands demo (PbtA)",
 		"desc": "Out in the burned wastes, your band of scavengers stumbles on raiders guarding something worth having. A quick demo of the ashlands rules: scrape by, patch up, keep moving.",
-		"ruleset": "pbta",
-		"pack": "ashlands",
+		"ruleset": "custom",
+		"system": "pbta_ashlands",
 		"room": "pbta_ashlands_demo",
 		"spawn": "start",
 		"flags": {

@@ -1256,10 +1256,11 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 			"max": dmg = maxi(dmg, dice_max(dmg_expr))
 	var scale := float(roll.get("damage_scale", 1.0))
 	if dmg > 0 and scale < 1.0:
-		dmg = maxi(ceili(dmg * scale), 1)
+		# combat.partial_damage_rounding: "up" (default; at least 1) or "down" (PbtA: half of 1 is 0)
+		dmg = floori(dmg * scale) if str(c.get("partial_damage_rounding", "up")) == "down" else maxi(ceili(dmg * scale), 1)
 	dmg += int(roll.get("damage_mod", 0))   # a skill's on_<result>.damage_minus
 	if armor_mode() == "reduce" and target:
-		dmg -= int(target.ac)
+		dmg -= armor_after_piercing(target, _ability)
 	dmg = maxi(dmg, 0)
 	var ab := str(_sec("harm").get("absorb", ""))
 	if ab != "" and target and _holds(target, _find("resources", ab)) and dmg > 0:
@@ -1423,6 +1424,11 @@ func _on_attack(ctx: Dictionary) -> void:
 				target.add_status(str(th["status"]), int(th.get("rounds", 99)))
 
 
+## Armor that soaks this ability's damage (armor_mode "reduce"): the target's armor less the ability's "piercing".
+func armor_after_piercing(target, ability: Dictionary) -> int:
+	return maxi(int(target.ac) - int(ability.get("piercing", 0)), 0)
+
+
 ## A counter-blow: the target's first plain attack in reach hits back, armor soaking it (skills[].on_<result>.counter).
 func _counter(t, u, combat) -> void:
 	for aid in t.abilities:
@@ -1433,7 +1439,7 @@ func _counter(t, u, combat) -> void:
 			return
 		var dmg := Dice.roll(combat.damage_expr(t, a))
 		if armor_mode() == "reduce":
-			dmg -= int(u.ac)
+			dmg -= armor_after_piercing(u, a)
 		dmg = maxi(dmg, 0)
 		var taken: int = u.take_damage(dmg, str(a.get("element", ""))) if dmg > 0 else 0
 		_post("  %s hits back (%s): %d" % [t.display_name, a.get("name", aid), taken])
@@ -1977,6 +1983,30 @@ func validate(p: Array) -> void:
 	for aid in advs:
 		if advs[aid] is Dictionary and str(advs[aid].get("ruleset", "")) == "custom" and not str(advs[aid].get("system", "")) in system_ids():
 			p.append("adventures.json %s: system '%s' isn't a folder in data/systems/ with a system.json" % [aid, advs[aid].get("system", "")])
+	# shared content of a retired coded ruleset (data/rulesets/<id>/ with no ruleset.json, e.g. pbta): ids "<id>_"
+	for t in ["units", "abilities", "items", "statuses"]:
+		for path in GameData.pack_files(t):
+			if not path.begins_with("res://data/rulesets/"):
+				continue
+			var rid := path.trim_prefix("res://data/rulesets/").get_slice("/", 0)
+			if FileAccess.file_exists("res://data/rulesets/%s/ruleset.json" % rid):
+				continue
+			var d2 := GameData.table(path.trim_prefix("res://data/").trim_suffix(".json"))
+			for k in d2:
+				if not str(k).begins_with("_") and not str(k).begins_with(rid + "_"):
+					p.append("%s: id '%s' must start with %s_" % [path, k, rid])
+	# dialogue tracker events ({"type": "ruleset", "track"|"clock": id}) name a tracker of some system
+	var all_tracks := {}
+	for sid in system_ids():
+		var raw = JSON.parse_string(FileAccess.get_file_as_string(SYS_DIR + sid + "/system.json"))
+		if raw is Dictionary and raw.get("trackers", {}) is Dictionary:
+			all_tracks.merge(raw.get("trackers", {}))
+	for f in GameData.file_ids("res://data/dialogue", "json"):
+		var dd := GameData.table("dialogue/" + f)
+		for n in dd.get("nodes", {}):
+			var ev = dd["nodes"][n].get("event", {}) if dd["nodes"][n] is Dictionary else {}
+			if ev is Dictionary and str(ev.get("type", "")) == "ruleset" and ev.has("track") and not all_tracks.has(str(ev["track"])):
+				p.append("dialogue %s/%s: tracker '%s' isn't in any system's trackers" % [f, n, ev["track"]])
 
 
 func validate_system(sid: String, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, un: Dictionary) -> void:
@@ -2182,6 +2212,7 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 	var c = s.get("combat", {})
 	if not c is Dictionary:
 		c = {}
+	_enum(p, w, "combat.partial_damage_rounding", c.get("partial_damage_rounding", "up"), ["up", "down"])
 	_enum(p, w, "combat.turn_order", c.get("turn_order", "party_first"), ["party_first", "roll"])
 	_enum(p, w, "combat.party_attack", c.get("party_attack", "roll"), ["roll", "auto"])
 	_enum(p, w, "combat.enemy_attack", c.get("enemy_attack", "target_defends"), ["target_defends", "roll", "auto"])

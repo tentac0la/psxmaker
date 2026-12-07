@@ -1,8 +1,7 @@
 class_name PbtaPackSmoke
 extends RefCounted
 ## Light check of every PbtA pack:  godot --headless --path . --quit-after 20000 -- --adventure pbta_hunters --pbta-pack-smoke
-## Covers the coded ruleset's packs (data/rulesets/pbta/packs/*) and the PbtA packs already ported to data
-## (data/systems/pbta_*/, run by the custom ruleset). Per pack: build each playbook's sample character, resolve a
+## Covers every PbtA pack (data/systems/pbta_*/, run by the custom ruleset). Per pack: build each playbook's sample character, resolve a
 ## move (check + an attack), run one GM-move turn (a threat attacks: the hunter acts under pressure), tick a
 ## tracker if the pack has one. Prints "[pbta-pack] <pack> PASS|FAIL ..." and "[pbta-pack] DONE n/m".
 
@@ -11,13 +10,6 @@ func run(main) -> void:
 	await main.get_tree().process_frame
 	var ok := 0
 	var total := 0
-	var coded: RulesetPbta = Ruleset.create(Rules.data, "pbta")
-	for pid in RulesetPbta.pack_ids():
-		coded.pack_override = pid
-		var pk := coded.pack()
-		var good := _one(main, coded, pid, pk.get("playbooks", {}).keys(), pk["moves"].keys(), str(pk["threats"][0]), pk.get("trackers", {}).keys())
-		ok += 1 if good else 0
-		total += 1
 	var custom: RulesetCustom = Ruleset.create(Rules.data, "custom")
 	for sid in RulesetCustom.system_ids():
 		if not sid.begins_with("pbta_"):
@@ -30,7 +22,7 @@ func run(main) -> void:
 				threat = str(uid)
 				break
 		var moves: Array = Array(s.get("skills", [])).map(func(m): return str(m.get("id", "")))
-		var good2 := _one(main, custom, sid + " (data)", s.get("classes", {}).keys(), moves, threat, s.get("trackers", {}).keys())
+		var good2 := _one(main, custom, sid, s.get("classes", {}).keys(), moves, threat, s.get("trackers", {}).keys())
 		ok += 1 if good2 else 0
 		total += 1
 	print("[pbta-pack] DONE %d/%d" % [ok, total])

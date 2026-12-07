@@ -552,6 +552,16 @@ func migrate(d: Dictionary) -> Dictionary:
 			d["system"] = "custom/" + sysid
 		if d.get("player", {}) is Dictionary and RULESET_TO_SYSTEM.has(str(d["player"].get("ruleset", ""))):
 			d["player"]["ruleset"] = "custom"
+	# The coded PbtA ruleset's packs became the systems data/systems/pbta_<pack> (system key "pbta/<pack>").
+	if str(d.get("ruleset", "")) == "pbta":
+		var key := str(d.get("system", ""))
+		var pk := key.get_slice("/", 1) if key.begins_with("pbta/") else ""
+		if pk == "":
+			pk = str(load_json("res://data/adventures.json").get(str(d.get("adventure", "")), {}).get("system", "pbta_hunters")).trim_prefix("pbta_")
+		d["ruleset"] = "custom"
+		d["system"] = "custom/pbta_" + pk
+		if d.get("player", {}) is Dictionary and str(d["player"].get("ruleset", "")) == "pbta":
+			d["player"]["ruleset"] = "custom"
 	d["version"] = v
 	return d
 

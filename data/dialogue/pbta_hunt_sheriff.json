@@ -1,7 +1,7 @@
 {
 	"_doc": "Hunters: the case. Parley for the first clue.",
 	"folder": "Hunters (PbtA)",
-	"ruleset": "pbta",
+	"ruleset": "custom",
 	"start": "intro",
 	"nodes": {
 		"intro": {

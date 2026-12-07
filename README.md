@@ -148,11 +148,13 @@ a base chance, professions are `classes`, the tables are the `percentile` sectio
   `-- --adventure brp_horror --brp-test` (creator, three rooms, ends "[brp-adv] RESULT").
   Rooms: `tools/build_brp_rooms.tscn` builds only `rooms/brp_*.tscn`.
 
-### PbtA (`pbta`, Dungeon World SRD, CC-BY 3.0)
-A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/rulesets/pbta/packs/<pack>/`
-(hunters, capes, neon, ashlands; hearth now runs as the data system `data/systems/pbta_hearth`, see docs/system_format.md). 2d6 + stat, 10+ / 7-9 (dialogue `"partial"`) / 6-; moves are actions,
-GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
-`Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
+### PbtA (custom systems `pbta_<pack>`, Dungeon World SRD, CC-BY 3.0)
+Powered-by-the-Apocalypse runs on the data-driven custom ruleset: every genre is a system in `data/systems/pbta_<pack>/`
+(hunters, capes, neon, ashlands, hearth; see docs/system_format.md "PbtA as data"). 2d6 + stat, 10+ / 7-9 (dialogue
+`"partial"`) / 6-; moves are skills, GM moves are enemy turns, armor soaks damage (less `piercing`), trackers are
+clocks/resources. Shared `pbta_*` abilities, items and statuses stay in `data/rulesets/pbta/`. Saves with ruleset `pbta`
+migrate to custom/pbta_<pack>. Tests: `-- --adventure pbta_hunters --pbta-pack-smoke` ("DONE 5/5"),
+`-- --adventure pbta_hunters --hunt-test`. Attribution: `data/rulesets/pbta/LICENSE.md`.
 
 ### 24XX (custom system `24xx`, Jason Tocci, CC BY 4.0)
 24XX runs on the data-driven custom ruleset: `data/systems/24xx/` holds the rules (`system.json`, editable in Story >

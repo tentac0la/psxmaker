@@ -1,7 +1,7 @@
 {
 	"_doc": "Any hunter companion: a line and a relationship move (approval).",
 	"folder": "Hunters (PbtA)",
-	"ruleset": "pbta",
+	"ruleset": "custom",
 	"start": "hi",
 	"nodes": {
 		"hi": {

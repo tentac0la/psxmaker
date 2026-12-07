@@ -3,7 +3,7 @@
 	"pbta_ashlands_scrapper": {
 		"name": "[PLACEHOLDER] Scrapper",
 		"class": "pbta_ashlands_scrapper",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "ashlands",
 		"level": 1,
@@ -51,7 +51,7 @@
 	"pbta_ashlands_scout": {
 		"name": "[PLACEHOLDER] Scout",
 		"class": "pbta_ashlands_scout",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "ashlands",
 		"level": 1,
@@ -100,7 +100,7 @@
 	"pbta_ashlands_mender": {
 		"name": "[PLACEHOLDER] Mender",
 		"class": "pbta_ashlands_mender",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "ashlands",
 		"level": 1,
@@ -148,7 +148,7 @@
 	"pbta_ashlands_gearhead": {
 		"name": "[PLACEHOLDER] Gearhead",
 		"class": "pbta_ashlands_gearhead",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "ashlands",
 		"level": 1,

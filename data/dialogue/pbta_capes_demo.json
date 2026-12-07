@@ -1,7 +1,7 @@
 {
 	"_doc": "Demo for the capes pack: two checks (with a partial branch), then the ending.",
 	"folder": "PbtA pack demos",
-	"ruleset": "pbta",
+	"ruleset": "custom",
 	"start": "start",
 	"nodes": {
 		"start": {

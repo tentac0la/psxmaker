@@ -3,7 +3,7 @@
 	"pbta_hunters_brawler": {
 		"name": "[PLACEHOLDER] Brawler",
 		"class": "pbta_hunters_brawler",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "hunters",
 		"level": 1,
@@ -51,7 +51,7 @@
 	"pbta_hunters_tracker": {
 		"name": "[PLACEHOLDER] Tracker",
 		"class": "pbta_hunters_tracker",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "hunters",
 		"level": 1,
@@ -100,7 +100,7 @@
 	"pbta_hunters_sneak": {
 		"name": "[PLACEHOLDER] Sneak",
 		"class": "pbta_hunters_sneak",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "hunters",
 		"level": 1,
@@ -149,7 +149,7 @@
 	"pbta_hunters_occultist": {
 		"name": "[PLACEHOLDER] Occultist",
 		"class": "pbta_hunters_occultist",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "hunters",
 		"level": 1,
@@ -196,7 +196,7 @@
 	"pbta_hunters_believer": {
 		"name": "[PLACEHOLDER] Believer",
 		"class": "pbta_hunters_believer",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "hunters",
 		"level": 1,
