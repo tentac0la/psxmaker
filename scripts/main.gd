@@ -230,6 +230,9 @@ func _setup_touch_ui() -> void:
 	touch_bar = TouchBar.new()
 	add_child(touch_bar)
 	get_viewport().size_changed.connect(_layout_touch_ui)
+	get_tree().node_added.connect(func(n: Node):
+		if n is Control and n.get_parent() is CanvasLayer and n.get_parent() != touch_bar:
+			_fit_to_game.call_deferred(n))
 	_layout_touch_ui.call_deferred()
 
 
@@ -238,10 +241,58 @@ func _layout_touch_ui() -> void:
 	var game := Rect2((whole.size - Vector2(640, 480)) / 2.0, Vector2(640, 480))
 	for c in [_game_box, hud.get_child(0) if hud and hud.get_child_count() > 0 else null]:
 		if c is Control:
+			(c as Control).set_meta("touch_placed", true)   # already sized to the game rect
 			(c as Control).set_anchors_preset(Control.PRESET_TOP_LEFT)
 			(c as Control).position = game.position
 			(c as Control).size = game.size
 	touch_bar.layout(game, whole)
+	for layer in _all_canvas_layers(get_tree().root):
+		if layer != touch_bar:
+			for c in layer.get_children():
+				if c is Control:
+					_fit_to_game(c)
+
+
+func _all_canvas_layers(n: Node) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c is CanvasLayer:
+			out.append(c)
+		out += _all_canvas_layers(c)
+	return out
+
+
+## Keep a top-level overlay (dialogue box, shop, menus...) inside the game rect: anything stretched
+## across the screen gets its stretched edges pulled in to the game picture, so no text runs under
+## the touch buttons; edge-pinned ones move in by the margin. Centred controls are left alone.
+func _fit_to_game(c: Control) -> void:
+	if touch_bar == null or not is_instance_valid(c) or c == _game_box or c.has_meta("touch_placed"):
+		return
+	var whole := get_viewport().get_visible_rect()
+	var game := Rect2((whole.size - Vector2(640, 480)) / 2.0, Vector2(640, 480))
+	if not c.has_meta("touch_offsets"):
+		c.set_meta("touch_offsets", [c.offset_left, c.offset_top, c.offset_right, c.offset_bottom])
+	var o: Array = c.get_meta("touch_offsets")
+	var mx := game.position.x
+	var my := game.position.y
+	if c.anchor_left == 0.0 and c.anchor_right == 1.0:
+		c.offset_left = float(o[0]) + mx
+		c.offset_right = float(o[2]) - mx
+	elif c.anchor_left == 0.0 and c.anchor_right == 0.0:   # left-pinned (VN figure on the left)
+		c.offset_left = float(o[0]) + mx
+		c.offset_right = float(o[2]) + mx
+	elif c.anchor_left == 1.0 and c.anchor_right == 1.0:   # right-pinned
+		c.offset_left = float(o[0]) - mx
+		c.offset_right = float(o[2]) - mx
+	if c.anchor_top == 0.0 and c.anchor_bottom == 1.0:
+		c.offset_top = float(o[1]) + my
+		c.offset_bottom = float(o[3]) - my
+	elif c.anchor_top == 1.0 and c.anchor_bottom == 1.0:   # bottom strips (dialogue box)
+		c.offset_top = float(o[1]) - my
+		c.offset_bottom = float(o[3]) - my
+	elif c.anchor_top == 0.0 and c.anchor_bottom == 0.0:   # top strips
+		c.offset_top = float(o[1]) + my
+		c.offset_bottom = float(o[3]) + my
 
 
 ## The rect the game image covers on screen (the whole window unless the touch bars are showing).
