@@ -12,7 +12,7 @@ const TESTS := {
 	"--campaign-test": "res://scripts/tests/campaign_test.gd",        # -- --campaign-test
 	"--isle-test": "res://scripts/tests/isle_test.gd",                # -- --adventure island --isle-test clan
 	"--hunt-test": "res://scripts/tests/pbta_hunt_test.gd",           # -- --adventure pbta_hunters --hunt-test
-	"--pbta-pack-smoke": "res://scripts/tests/pbta_pack_smoke.gd",    # -- --adventure pbta_hearth --pbta-pack-smoke
+	"--pbta-pack-smoke": "res://scripts/tests/pbta_pack_smoke.gd",    # -- --adventure pbta_hunters --pbta-pack-smoke
 	"--shoes-test": "res://scripts/tests/shoes_test.gd",              # -- --adventure shoes_demo --shoes-test
 	"--noir-test": "res://scripts/tests/noir_test.gd",                # -- --adventure noir_case --noir-test
 	"--heist-test": "res://scripts/tests/heist_test.gd",              # -- --adventure mouse_heist --heist-test

@@ -10,7 +10,7 @@ const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
 const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "band_on", "bands", "difficulty",
-	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
+	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
 	"version", "author", "licence", "credit", "source_url", "family", "die", "dice", "direction", "max_steps", "success_on",
@@ -289,6 +289,8 @@ static func tidy(v: Variant, top := true) -> Variant:
 			return str(a) < str(b))
 		var out := {}
 		for k in keys:
+			if str(k).begins_with("on_") and v[k] is Dictionary and v[k].values().all(func(x): return x == "" or x == false):
+				continue   # an unused skill outcome (Skill outcomes form)
 			out[k] = tidy(v[k], false)
 		return out
 	if v is Array:
@@ -449,6 +451,7 @@ func _show() -> void:
 	_harm_section()
 	_combat_section()
 	_statuses_section()
+	_gm_moves_section()
 	_trackers_section()
 	_advancement_section()
 	_classes_section()
@@ -690,7 +693,9 @@ func _resolution_section() -> void:
 	_label(row, "rank")
 	_enum(row, mc, "rank", ["none", "add"], "none")
 	_label(row, "stat")
-	_enum(row, mc, "stat", ["none", "value", "mod"], "none")
+	_enum(row, mc, "stat", ["none", "value", "mod", "table"], "none", true)
+	if str(mc.get("stat", "none")) == "table":
+		_stat_table(_row(_form, "stat table (score:mod)"), r)
 	row = _row(_form, "gear field")
 	_text(row, mc, "gear_field", "item field, e.g. steps")
 	_check(row, mc, "statuses", "status mods.hit", true)
@@ -734,6 +739,24 @@ func _opposed_section(r: Dictionary) -> void:
 	var al := _sub(l, "aliases")
 	for sid in _ids("skills") + al.keys().filter(func(k): return not str(k) in _ids("skills")):
 		_strs(_row(_form, str(sid)), al, str(sid), "tags, e.g. social, talk")
+
+
+## resolution.stat_table as "3:-3, 5:-2, 8:-1, ..." (ascending max score : modifier).
+func _stat_table(parent: Control, r: Dictionary) -> void:
+	var e := LineEdit.new()
+	var rows = r.get("stat_table", [])
+	e.text = ", ".join(rows.map(func(x): return "%d:%d" % [int(x[0]), int(x[1])])) if rows is Array else ""
+	e.placeholder_text = "e.g. 3:-3, 5:-2, 8:-1, 12:0, 15:1, 17:2, 18:3"
+	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	e.text_changed.connect(func(t):
+		var out: Array = []
+		for part in t.split(",", false):
+			var kv: PackedStringArray = str(part).strip_edges().split(":")
+			if kv.size() == 2 and kv[0].strip_edges().is_valid_int() and kv[1].strip_edges().is_valid_int():
+				out.append([int(kv[0]), int(kv[1])])
+		r["stat_table"] = out
+		_changed())
+	parent.add_child(e)
 
 
 func _bands_section() -> void:
@@ -961,6 +984,7 @@ func _difficulty_section() -> void:
 	else:
 		_hint(_form, "The dc is the target number (use band on: margin).")
 	_text(_row(_form, "editor hint"), d, "hint")
+	_text(_row(_form, "fixed check text"), d, "text", "e.g. 2d6: 10+ / 7-9 / 6- (bands fixed, dc unused)")
 	_int(_row(_form, "opposed dc"), d, "opposed", 10)
 
 
@@ -990,6 +1014,8 @@ func _harm_section() -> void:
 	var h := _sub(data, "harm")
 	var r := _row(_form, "class hp field")
 	_text(r, h, "hp_field", "hp")
+	_label(r, "+ stat score")
+	_enum(r, h, "hp_stat", [""] + _ids("stats"), "")
 	_label(r, "unit armor field")
 	_text(r, h, "armor_field", "armor")
 	r = _row(_form, "armor mode")
@@ -1050,6 +1076,8 @@ func _combat_section() -> void:
 	var checks: Array = [""] + check_ids()
 	var r := _row(_form, "turn order")
 	_enum(r, c, "turn_order", ["party_first", "roll"], "party_first")
+	_label(r, "CLASS damage = class field")
+	_text(r, c, "class_damage_field", "e.g. damage")
 	_label(r, "initiative check")
 	_enum(r, c, "initiative_skill", checks)
 	r = _row(_form, "party attack")
@@ -1190,6 +1218,26 @@ func _statuses_section() -> void:
 		{"id": sid + "_", "name": "", "desc": ""})
 
 
+## gm_moves: what a threat ability's "gm_move" means; a hit may move a tracker. Then per-skill outcomes (PbtA moves).
+func _gm_moves_section() -> void:
+	_heading(_form, "GM moves (threat abilities' gm_move)")
+	_records(_form, _arr("gm_moves"), [{"k": "id"}, {"k": "name"}, {"k": "text"}, {"k": "track", "t": "enum", "o": [""] + _sub(data, "trackers").keys()},
+		{"k": "add", "t": "int", "d": 1}], {"id": "", "name": ""})
+	_heading(_form, "Skill outcomes in combat (PbtA moves)")
+	_hint(_form, "When a party attack rolls this skill and gets the result: counter = the target hits back; minus = damage dice taken off; status = on the attacker.")
+	for sk in _arr("skills"):
+		if not sk is Dictionary or str(sk.get("id", "")) == "":
+			continue
+		for res in ["partial", "fail"]:
+			var eff := _sub(sk, "on_" + res)
+			var row := _row(_form, "%s %s" % [sk["id"], res])
+			_check(row, eff, "counter", "counter")
+			_label(row, "minus")
+			_text(row, eff, "damage_minus", "e.g. 1d6")
+			_label(row, "status")
+			_text(row, eff, "status")
+
+
 func _trackers_section() -> void:
 	_heading(_form, "Trackers (clocks)")
 	var tr := _sub(data, "trackers")
@@ -1231,6 +1279,8 @@ func _advancement_section() -> void:
 	var a := _sub(data, "advancement")
 	var r := _row(_form, "mode")
 	_enum(r, a, "mode", ["none", "xp", "milestone"], "none", true)
+	_label(r, "party XP per failed roll")
+	_int(r, a, "xp_on_fail", 0, 0, 99)
 	if str(a.get("mode", "none")) == "none":
 		return
 	_label(r, "level cap")

@@ -1,102 +1,250 @@
 {
-	"_doc": "PbtA pack: everything genre-specific. stat_names relabel the six stat slots. moves: id -> {name, stat, combat (action id or \"\"), text}. playbooks: like classes.json plus base_hp (+CON score = HP), damage die, picks (creator Playbook tab). gm_moves: what monster abilities' gm_move ids mean. threats: the unit ids this genre's enemies come from. trackers: clocks/resources a dialogue event {\"type\": \"ruleset\", \"track\": id, \"add\": n} moves (flag track_<id>; at max, flag track_<id>_full). defy_stat: the stat a hunter rolls against a GM move. Mechanics reskinned from the Dungeon World SRD (CC-BY 3.0); names and text are original. ",
-	"name": "Hearthside",
-	"desc": "Small village, small troubles. Mostly talking, making and helping; rarely a fight.",
-	"stat_names": {
-		"str": "Sturdy",
-		"dex": "Nimble",
-		"con": "Steady",
-		"int": "Clever",
-		"wis": "Kind",
-		"cha": "Warm"
+	"_doc": "Hearthside (PbtA) as data: the coded pbta ruleset's 'hearth' pack re-expressed for the custom ruleset (docs/system_format.md). 2d6 + stat (Dungeon World score table): 10+ strong hit, 7-9 weak hit, 6- miss (marks XP). Moves are skills with per-result outcomes; threats' abilities name gm_moves; the target of a GM move acts under pressure with the defy stat. Mechanics reskinned from the Dungeon World SRD (CC-BY 3.0); names and text are original.",
+	"format": 3,
+	"meta": {
+		"name": "Hearthside (PbtA)",
+		"version": "1.0",
+		"author": "psxmaker, after Sage LaTorra and Adam Koebel (Dungeon World SRD)",
+		"licence": "CC BY 3.0",
+		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); names and text are original.",
+		"source_url": "data/rulesets/pbta/LICENSE.md",
+		"desc": "Small village, small troubles. Mostly talking, making and helping; rarely a fight."
 	},
-	"score_array": [
-		16,
-		15,
-		13,
-		12,
-		9,
-		8
+	"help": [
+		"Core roll: roll two six-sided dice and add one stat. 10 or more is a full success, 7 to 9 is a success with a cost or a hard choice, 6 or less means things go wrong (and you mark experience).",
+		"Stats run from -1 to +3 and are named by the pack you play (for example how tough, how smart or how charming you are). Each move says which stat it rolls.",
+		"Pick a playbook (your character type). It sets your stats and gives you its own moves. Choose the one whose top stat fits how you want to act; a +2 or +3 in the stat you'll use most matters more than anything else."
 	],
-	"defy_stat": "dex",
-	"moves": {
-		"hack_and_slash": {
+	"stats": [
+		{
+			"id": "str",
+			"name": "Sturdy",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		},
+		{
+			"id": "dex",
+			"name": "Nimble",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		},
+		{
+			"id": "con",
+			"name": "Steady",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		},
+		{
+			"id": "int",
+			"name": "Clever",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		},
+		{
+			"id": "wis",
+			"name": "Kind",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		},
+		{
+			"id": "cha",
+			"name": "Warm",
+			"min": 1,
+			"max": 18,
+			"default": 10
+		}
+	],
+	"skills": [
+		{
+			"id": "hack_and_slash",
 			"name": "Shoo",
 			"stat": "str",
-			"combat": "pbta_hack_and_slash",
-			"text": "Attack in melee. 10+: deal damage and avoid the counter. 7-9: deal damage; they hit back."
+			"text": "Attack in melee. 10+: deal damage and avoid the counter. 7-9: deal damage; they hit back.",
+			"on_partial": {
+				"counter": true
+			},
+			"on_fail": {
+				"counter": true
+			}
 		},
-		"volley": {
+		{
+			"id": "volley",
 			"name": "Toss",
 			"stat": "dex",
-			"combat": "pbta_volley",
-			"text": "Attack at range. 10+: deal damage. 7-9: deal damage -1d6."
+			"text": "Attack at range. 10+: deal damage. 7-9: deal damage -1d6.",
+			"on_partial": {
+				"damage_minus": "1d6"
+			}
 		},
-		"defy_danger": {
+		{
+			"id": "defy_danger",
 			"name": "Muddle through",
 			"stat": "dex",
-			"combat": "",
 			"text": "Push through a threat. 10+: you do it. 7-9: you do it at a cost."
 		},
-		"defend": {
+		{
+			"id": "defend",
 			"name": "Protect",
 			"stat": "con",
-			"combat": "pbta_defend",
 			"text": "Stand between someone and harm."
 		},
-		"spout_lore": {
+		{
+			"id": "spout_lore",
 			"name": "Remember a recipe",
 			"stat": "int",
-			"combat": "",
 			"text": "Say what you know. 10+: useful. 7-9: only interesting."
 		},
-		"discern_realities": {
+		{
+			"id": "discern_realities",
 			"name": "Notice",
 			"stat": "wis",
-			"combat": "",
 			"text": "Study a situation. 10+: ask three questions. 7-9: ask one."
 		},
-		"parley": {
+		{
+			"id": "parley",
 			"name": "Ask nicely",
 			"stat": "cha",
-			"combat": "",
 			"text": "Use leverage. 10+: they do it. 7-9: they want assurance first."
 		},
-		"share_moment": {
+		{
+			"id": "share_moment",
 			"name": "Share a moment",
 			"stat": "cha",
-			"combat": "",
 			"text": "Spend time with someone. 10+: you grow closer (approval +2). 7-9: +1, and they share a worry."
 		},
-		"lend_hand": {
+		{
+			"id": "lend_hand",
 			"name": "Lend a hand",
 			"stat": "wis",
-			"combat": "",
 			"text": "Help with a chore. 10+: done well. 7-9: done, with a mess."
 		},
-		"make_something": {
+		{
+			"id": "make_something",
 			"name": "Make something",
 			"stat": "int",
-			"combat": "",
 			"text": "Craft or cook. 10+: it's lovely. 7-9: it works."
 		}
+	],
+	"resolution": {
+		"family": "sum",
+		"die": 6,
+		"dice": 2,
+		"direction": "over",
+		"advantage": "keep",
+		"modifiers": {
+			"stat": "table",
+			"statuses": true
+		},
+		"stat_table": [
+			[
+				3,
+				-3
+			],
+			[
+				5,
+				-2
+			],
+			[
+				8,
+				-1
+			],
+			[
+				12,
+				0
+			],
+			[
+				15,
+				1
+			],
+			[
+				17,
+				2
+			],
+			[
+				18,
+				3
+			]
+		]
 	},
-	"gm_moves": {
-		"harm": {
+	"band_on": "value",
+	"bands": [
+		{
+			"result": "success",
+			"label": "STRONG HIT",
+			"min": 10
+		},
+		{
+			"result": "partial",
+			"label": "WEAK HIT",
+			"min": 7
+		},
+		{
+			"result": "fail",
+			"label": "MISS",
+			"max": 6
+		}
+	],
+	"difficulty": {
+		"mode": "target",
+		"text": "2d6: 10+ / 7-9 / 6-",
+		"hint": "Not used: 10+ strong hit, 7-9 weak hit (Partial), 6- miss.",
+		"opposed": 7
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "HP",
+			"role": "hp"
+		}
+	],
+	"harm": {
+		"hp_field": "base_hp",
+		"hp_stat": "con",
+		"armor_field": "armor",
+		"armor_mode": "reduce"
+	},
+	"combat": {
+		"turn_order": "party_first",
+		"initiative_skill": "dex",
+		"party_attack": "roll",
+		"enemy_attack": "target_defends",
+		"default_skill": "hack_and_slash",
+		"defend_skill": "dex",
+		"damage": "weapon",
+		"critical_damage": "none",
+		"defend_partial_damage": 0.5,
+		"class_damage_field": "damage"
+	},
+	"gm_moves": [
+		{
+			"id": "harm",
 			"name": "Inflict harm",
 			"text": "A threat deals its damage. The target acts under pressure to soften it."
 		},
-		"separate": {
+		{
+			"id": "separate",
 			"name": "Separate them",
 			"text": "Harm, and the target is slowed."
 		},
-		"fluster": {
+		{
+			"id": "fluster",
 			"name": "Fluster them",
 			"text": "A nuisance, not a danger: the target is hindered."
 		}
+	],
+	"trackers": {},
+	"advancement": {
+		"mode": "none",
+		"xp_on_fail": 1
 	},
-	"playbooks": {
-		"pbta_hearth_gardener": {
+	"classes": [
+		{
+			"id": "pbta_hearth_gardener",
 			"name": "Gardener",
 			"srd_class": "Ranger",
 			"base_hp": 8,
@@ -165,7 +313,8 @@
 				}
 			]
 		},
-		"pbta_hearth_tinker": {
+		{
+			"id": "pbta_hearth_tinker",
 			"name": "Tinker",
 			"srd_class": "Wizard",
 			"base_hp": 6,
@@ -234,7 +383,8 @@
 				}
 			]
 		},
-		"pbta_hearth_neighbor": {
+		{
+			"id": "pbta_hearth_neighbor",
 			"name": "Neighbor",
 			"srd_class": "Cleric",
 			"base_hp": 8,
@@ -304,7 +454,8 @@
 				}
 			]
 		},
-		"pbta_hearth_wanderer": {
+		{
+			"id": "pbta_hearth_wanderer",
 			"name": "Wanderer",
 			"srd_class": "Thief",
 			"base_hp": 6,
@@ -371,10 +522,36 @@
 				}
 			]
 		}
-	},
-	"threats": [
-		"pbta_hearth_goose",
-		"pbta_hearth_fox"
 	],
-	"trackers": {}
+	"creator": {
+		"steps": [
+			{
+				"id": "identity",
+				"type": "name_look",
+				"title": "Identity",
+				"required": true
+			},
+			{
+				"id": "playbook",
+				"type": "class",
+				"title": "Playbook",
+				"required": true
+			},
+			{
+				"id": "stats",
+				"type": "stats",
+				"title": "Stats",
+				"mode": "array",
+				"array": [
+					16,
+					15,
+					13,
+					12,
+					9,
+					8
+				],
+				"required": true
+			}
+		]
+	}
 }
