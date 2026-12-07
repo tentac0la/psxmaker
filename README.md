@@ -4,6 +4,9 @@ A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movemen
 billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
 System architecture, TTRPG mechanics, demo adventures, and Creative Commons asset curation by tentac0la. GDScript implementation was written in collaboration with Claude and reviewed for modularity and clean data separation. PRs and idiomatic GDScript improvements from Godot veterans are very welcome!"
 
+**Docs:** `docs/DEVELOPER.md` (working in GDScript / JSON directly), `docs/system_format.md` (data-driven systems).
+The form-based walkthrough is the "Tutorial: building Cairn in the Systems form" doc.
+
 ## Getting the code
 
 Clone and open in Godot 4.6.x. Art is stored directly in git while it's small. When large audio, music or models arrive, switch those file types to **Git LFS**: add rules to `.gitattributes` and run `git lfs migrate import --include="*.ogg,*.glb"`. Anyone cloning will then need `git lfs install`. The data validator reports textures it can't read, which catches a clone made without LFS.
@@ -278,14 +281,13 @@ Slamming into a wall knocks the target prone with 1d4 damage. Landing in fire bu
 The mode can also be toggled live in the F1 dev overlay.
 
 ### Clash (`modules.clash`, data in `data/clashes.json`)
+Off in the 5e demo since Dec 2026 (no clashes ship); the module stays for other content.
 Big forced roll-offs between two champions:
 - A clash is **armed** while its `when` condition is true and hasn't happened yet.
 - It **fires** on `adjacent`, `round_start`, `hp_below`, or a dialogue event `{"type": "clash", "id": ...}`.
 - The fight freezes for the full-screen sequence: letterbox, anime speed lines, portraits slam in, **CLASH!**, best-of-N opposed rolls, then the winner's **ult** (name, color, attack frames, flash and shake).
 - **Outcomes usually end the conflict:** `surrender`, `defeat`, `flee`, `retreat`, or `none`. They can also do damage, apply statuses, set flags, give XP, and play a dialogue afterwards.
 
-Demo: in Room B, challenge the Lieutenant (Intimidation DC 12), then get the Fighter next to him.
-Or let the Lieutenant drop under 35% HP in a normal fight (the "Last Stand" clash).
 
 ## Dev overlay (F1)
 View and set flags, evaluate conditions, add XP or gold, heal, toggle shove mode, fire any clash, jump rooms.
@@ -435,9 +437,10 @@ and forward `Dialogic.signal_event` to `event_triggered`. Point Dialogic's varia
 
 ## Testing
 
-- `godot --headless --path . -- --smoke` ends with the **Phase 1 gate**: 17 `[P1]` checks (validator, audio, controls, settings, save slots, cutscene, quests, door/key, traps, stealth, high ground, cover, reactions, spell slots, quest completion, journal) that must all PASS.
+- `godot --headless --path . -- --smoke` ends with the **Phase 1 gate**: 29 `[P1]` checks (validator, audio, controls, settings, save slots, cutscene, quests, door/key, traps, stealth, high ground, cover, reactions, spell slots, quest completion, journal) that must all PASS.
 - The same command also runs both fights with the AI controlling both sides, including the dialogue-triggered fight and a save/load, then quits. Use it to check nothing broke after a change.
 - `godot --path . -- --shot` renders a frame to `screenshot.png` and quits. Add `party`, `inventory`, `gameover`, `shop`, `camp`, `rotate`, `levelup`, `check`, `clash`, `ult`, `journal` or `settings`, or `room=<id>` (plus `sneak`, `lock`, `tower`) to capture those screens.
+- Adventure tests: `-- --adventure <id> --<name>-test` (see `scripts/tests/`), and `--reach-test room,room` to check every interactable is reachable.
 - `godot --editor --path . -- --psx-plugin-selftest` runs the panel's buttons, then saves `rooms/selftest_room.tscn` (delete it afterwards).
 
 ## Known gaps / next steps
