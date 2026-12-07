@@ -23,8 +23,8 @@ func run(m) -> void:
 	main = m
 	Engine.time_scale = 6.0
 	await _wait(1.0)
-	var rs: RulesetShoes = Rules.ruleset
-	ok("ruleset active", rs is RulesetShoes, rs.id)
+	var rs: RulesetCustom = Rules.ruleset
+	ok("ruleset active", rs is RulesetCustom and rs.system_id() == "shoes" and rs.family() == "opposed_pool", rs.id)
 	var u: Unit = main.leader()
 	ok("starts with Do Anything 1", rs.skill_list(u).size() == 1 and rs.check_bonus(u, "persuasion") == 1, str(u.rs))
 	rs.force_sixes = true
@@ -62,7 +62,7 @@ func run(m) -> void:
 	main.add_child(creator)
 	await _wait(0.2)
 	var def: Dictionary = creator.build_def()
-	ok("creator: name, look, shoes class", str(def.get("ruleset")) == "shoes" and def.has("appearance") and str(def["class"]) == "shoes_hero")
+	ok("creator: name, look, shoes class", str(def.get("ruleset")) == "custom" and def.has("appearance") and str(def["class"]) == "shoes_hero")
 	creator.queue_free()
 	say("party after creator: %d (%s)" % [GameState.party_ref.size(), main.party.size()])
 	# the demo itself
@@ -97,5 +97,5 @@ func run(m) -> void:
 	main.get_tree().quit()
 
 
-func force_next(rs: RulesetShoes, yes: bool) -> void:
+func force_next(rs: RulesetCustom, yes: bool) -> void:
 	rs.force_sixes = yes   # the first door attempt teaches Lockwork

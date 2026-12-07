@@ -1,9 +1,109 @@
 {
-	"_doc": "Mouse heist crew and townsfolk (adventure mouse_heist). Characters start with Do Anything 1; threats carry 'threat' dice and 'hp'. Names are short labels; story text lives in the dialogue files as [PLACEHOLDER].",
+	"_doc": "Do Anything units (system shoes): the demo's characters and threats, then the mouse heist's cast.",
+	"shoes_hero": {
+		"name": "[PLACEHOLDER] Hero",
+		"class": "shoes_hero",
+		"ruleset": "custom",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#e8d27a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"abilities": [
+			"shoes_strike",
+			"shoes_throw"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		}
+	},
+	"shoes_friend": {
+		"name": "[PLACEHOLDER] Friend",
+		"class": "shoes_friend",
+		"ruleset": "custom",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#7ae8a0",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"abilities": [
+			"shoes_strike",
+			"shoes_throw"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8dcc0",
+				"hair": "#8a5a30",
+				"cloth1": "#3ab05a",
+				"cloth2": "#8a5a30",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "harengon",
+			"head": "rabbit",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.9
+		}
+	},
+	"shoes_brute": {
+		"name": "[PLACEHOLDER] Brute",
+		"ruleset": "custom",
+		"threat": 2,
+		"hp": 4,
+		"speed": 9,
+		"abilities": [
+			"shoes_strike"
+		],
+		"sprite": "m_goblin",
+		"scale": 0.9,
+		"role": "aggressive",
+		"sight": 7
+	},
 	"shoes_mouse_brie": {
 		"name": "Brie",
 		"class": "shoes_friend",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"kind": "character",
 		"level": 1,
 		"speed": 9,
@@ -46,7 +146,7 @@
 	"shoes_mouse_nib": {
 		"name": "Nib",
 		"class": "shoes_friend",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"kind": "character",
 		"level": 1,
 		"speed": 9,
@@ -88,7 +188,7 @@
 	},
 	"shoes_gran": {
 		"name": "Gran",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 1,
 		"hp": 3,
 		"speed": 9,
@@ -122,7 +222,7 @@
 	},
 	"shoes_juggler": {
 		"name": "Juggler",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 1,
 		"hp": 3,
 		"speed": 9,
@@ -156,7 +256,7 @@
 	},
 	"shoes_vendor": {
 		"name": "Pie vendor",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 1,
 		"hp": 3,
 		"speed": 9,
@@ -190,7 +290,7 @@
 	},
 	"shoes_dog": {
 		"name": "Guard dog",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 1,
 		"hp": 4,
 		"speed": 9,
@@ -204,7 +304,7 @@
 	},
 	"shoes_cat": {
 		"name": "Cat",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 2,
 		"hp": 5,
 		"speed": 9,
@@ -238,7 +338,7 @@
 	},
 	"shoes_owl": {
 		"name": "Owl",
-		"ruleset": "shoes",
+		"ruleset": "custom",
 		"threat": 2,
 		"hp": 4,
 		"speed": 9,

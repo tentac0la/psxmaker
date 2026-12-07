@@ -41,7 +41,7 @@ func run(m) -> void:
 	_pure_checks()
 	# --- chapter 1: mouse heist (shoes)
 	say("start: campaign %s adventure %s key %s party %s" % [GameState.campaign, GameState.adventure, GameState.system_key(), ids()])
-	ok("starts_at_heist", GameState.campaign == "sampler" and GameState.adventure == "mouse_heist" and Rules.ruleset.id == "shoes", GameState.system_key())
+	ok("starts_at_heist", GameState.campaign == "sampler" and GameState.adventure == "mouse_heist" and GameState.system_key() == "custom/shoes", GameState.system_key())
 	GameState.set_flag("heist_cheese", true)
 	GameState.set_flag("heist_alarm", 3)
 	GameState.set_flag("not_carried_flag", true)
@@ -129,7 +129,7 @@ func _old_save_check() -> void:
 	f.store_string(FileAccess.get_file_as_string(path))
 	f.close()
 	await main.load_saved_game("old_v4")
-	ok("old_save_v4", GameState.campaign == "" and GameState.adventure == "mouse_heist" and Rules.ruleset.id == "shoes"
+	ok("old_save_v4", GameState.campaign == "" and GameState.adventure == "mouse_heist" and GameState.system_key() == "custom/shoes"
 		and GameState.get_flag("heist_briefed") and not main.party.is_empty(), "%s %s %s" % [GameState.campaign, GameState.adventure, Rules.ruleset.id])
 
 

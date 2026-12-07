@@ -200,19 +200,21 @@ every check targets 10 (DC 13/16/19 = 1/2/3 difficulty dice). Rule data: `data/r
 numbers are our reading of the game (see `docs/wip_lancer.md` for what is uncertain).
 This is unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. No Massif Press text, art or logos are used.
 
-### Do Anything (`shoes`, inspired by "I roll to see if I have shoes on!")
+### Do Anything (system `shoes`, inspired by "I roll to see if I have shoes on!")
+A data system: `data/systems/shoes/system.json` (`"ruleset": "custom", "system": "shoes"`), run by the custom ruleset's
+`opposed_pool` family (`scripts/rulesets/custom/learned_pool.gd`; format in `docs/system_format.md`).
 Skills from play. A check rolls d6s equal to the matching skill level; the higher total beats an opposing roll
 (a DC becomes opposing dice: DC 10 = 2d6; ties lose). Everyone starts with "Do Anything 1". A dialogue check or an
 interactable (door/trap data) may carry `"learn": "<Skill Name>"` (default: the check id, prettified): if every die
 shows 6 the character learns it one level higher than the skill rolled; a failed roll gives 1 XP, and XP is spent
 automatically (1 per non-six die) to turn dice into sixes, only to earn that skill. Never in combat.
 **Matching:** a skill stores tags `[slug(name), check id, aliases of the id]`; a check looks for `[slug(learn), check id,
-aliases]`; the highest-level skill sharing a tag is rolled (ties: learned later), else Do Anything. `rules.json aliases`
-maps 5e ids (persuasion -> social, athletics -> brawn + combat...). Combat: opposed rolls with the best `combat`
+aliases]`; the highest-level skill sharing a tag is rolled (ties: learned later), else Do Anything. 
+`learning.aliases` maps 5e ids (persuasion -> social, athletics -> brawn + combat...). Combat: opposed rolls with the best `combat`
 skill (else Do Anything) vs the target's; enemies roll `threat` dice; damage = margin, 1..6. State: `Unit.rs`
 (`skills`, `xp`; `threat` for monsters). 5e adventures run (stat blocks get threat from HP). Sheet shows skills in the
 PartyMenu. Demo: adventure `shoes_demo` (`tools/build_shoes_rooms.tscn` writes only `rooms/shoes_*.tscn`).
-Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/rulesets/shoes/LICENSE.md`.
+Test: `-- --adventure shoes_demo --shoes-test` ("[shoes] RESULT"). Attribution: `data/systems/shoes/LICENSE.md`.
 
 **Mouse heist** (adventure `mouse_heist`, "The Cheese Caper"): a longer shoes adventure. A mouse crew steals the prize cheese from a
 village spring festival across four rooms: `shoes_heist_burrow` (briefing, practice objects), `shoes_heist_festival` (distract the
@@ -220,7 +222,7 @@ crowd, stalls, a guard dog, the cellar grate), `shoes_heist_pantry` (cat, mouset
 (owl, obstacles, the getaway hole). Almost every object is a `talk` interactable (`heist_*` kinds in `data/interactables.json`, each
 naming its `data/dialogue/heist_*.json`) whose checks carry `"learn"` names, so failing and fluking teach silly skills. Results end the
 talk, so objects can be retried; no gate depends on a lucky roll (every door/talk has a fallback that costs `heist_alarm`, a counter the
-ending reads). Crew and townsfolk: `data/rulesets/shoes/packs/heist/units.json` (mouse look = appearance head `mouse`; in the creator pick
+ending reads). Crew and townsfolk: `data/systems/shoes/units.json` (mouse look = appearance head `mouse`; in the creator pick
 the Mouse head in the Look tab). All story text is `[PLACEHOLDER] (beat: ...)`. Rooms: `tools/build_heist_rooms.tscn` writes only
 `rooms/shoes_heist_*.tscn` (`-- shoes_heist_pantry` rebuilds one; it overwrites hand edits). Test: `-- --adventure mouse_heist --heist-test`
 ("[heist] RESULT ... done=true"). The validator also checks interactable `dialogue` files and dialogue `open_door`/`disarm_trap`/`spring_trap` uids.

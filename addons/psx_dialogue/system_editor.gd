@@ -9,7 +9,7 @@ const DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
-const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "band_on", "bands", "difficulty",
+const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "band_on", "bands", "difficulty",
 	"resources", "harm", "combat", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
@@ -651,9 +651,13 @@ func _resolution_section() -> void:
 	var r := _sub(data, "resolution")
 	var fam := str(r.get("family", "pool_keep"))
 	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate"], "pool_keep", true)
+	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool"], "pool_keep", true)
 	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
-		"count": "count dice at or above a number", "fate": "4dF + modifier"}.get(fam, ""))
+		"count": "count dice at or above a number", "fate": "4dF + modifier",
+		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play"}.get(fam, ""))
+	if fam == "opposed_pool":
+		_opposed_section(r)
+		return
 	row = _row(_form, "dice")
 	_int(row, r, "dice", 1, 0, 20)
 	if fam != "fate":
@@ -691,6 +695,45 @@ func _resolution_section() -> void:
 	_text(row, mc, "gear_field", "item field, e.g. steps")
 	_check(row, mc, "statuses", "status mods.hit", true)
 	_enum(_row(_form, "band on"), data, "band_on", ["value", "margin"], "value")
+
+
+## family opposed_pool: the "opposed" numbers and the "learning" rules (docs/system_format.md).
+func _opposed_section(r: Dictionary) -> void:
+	_int(_row(_form, "die faces"), r, "die", 6, 2, 100)
+	_heading(_form, "Opposed pools")
+	var o := _sub(data, "opposed")
+	var row := _row(_form, "DC per die")
+	_int(row, o, "dc_per_die", 5, 1, 50)
+	_label(row, "damage cap")
+	_int(row, o, "damage_cap", 6, 1, 99)
+	_label(row, "character HP")
+	_int(row, o, "hp_character", 10, 1, 999)
+	row = _row(_form, "max threat")
+	_int(row, o, "max_threat", 6, 1, 20)
+	_label(row, "HP per threat")
+	_int(row, o, "hp_per_threat", 3, 1, 99)
+	row = _row(_form, "5e blocks: threat per HP")
+	_int(row, o, "threat_per_hp", 20, 1, 999)
+	_label(row, "HP divisor")
+	_int(row, o, "threat_hp_divisor", 10, 1, 999)
+	_hint(_form, "A DC becomes round(DC / DC per die) opposing dice. Damage = the margin, 1..cap. Monsters roll their units.json \"threat\".")
+	_heading(_form, "Learning (skills from play)")
+	var l := _sub(data, "learning")
+	row = _row(_form, "base skill")
+	_text(row, l, "base_skill", "Do Anything", true)
+	_label(row, "max level")
+	_int(row, l, "max_level", 6, 1, 20)
+	row = _row(_form, "XP per failed roll")
+	_int(row, l, "xp_per_fail", 1, 0, 99)
+	_check(row, l, "spend_xp", "spend XP to learn (1 per non-six die)", true)
+	row = _row(_form, "combat tag")
+	_text(row, l, "combat_tag", "combat")
+	_label(row, "default check")
+	_text(row, l, "default_check", "do_anything")
+	_hint(_form, "Aliases: extra tags per check id, used to find a matching learned skill and to tag a new one (e.g. persuasion: social).")
+	var al := _sub(l, "aliases")
+	for sid in _ids("skills") + al.keys().filter(func(k): return not str(k) in _ids("skills")):
+		_strs(_row(_form, str(sid)), al, str(sid), "tags, e.g. social, talk")
 
 
 func _bands_section() -> void:
