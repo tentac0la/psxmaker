@@ -43,7 +43,7 @@ func _ready() -> void:
 	var latest := GameState.latest_slot()
 	var cont := UIKit.button(col, "Continue", func(): _start(latest), 220)
 	cont.disabled = latest == ""
-	var advs := GameState.load_json("res://data/adventures.json")
+	var advs := GameState.adventures()
 	var adv_ids: Array = advs.keys().filter(func(k): return not str(k).begins_with("_"))
 	# adventure picker: the main story (start.json) first, then adventures.json entries, each with its ruleset
 	_adv = OptionButton.new()
@@ -166,7 +166,7 @@ func _new_game(adv: String) -> void:
 	GameState.clear_campaign()
 	GameState.next_adventure = adv
 	GameState.adventure = ""   # else the creator reads the last-played adventure's system (Cairn after a Cairn run)
-	var advs := GameState.load_json("res://data/adventures.json")
+	var advs := GameState.adventures()
 	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
 	var creator := Rules.ruleset.ui_path("creator")
 	get_tree().change_scene_to_file(creator if creator != "" else GAME)   # no creator: the ruleset's start party

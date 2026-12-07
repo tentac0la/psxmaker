@@ -59,7 +59,7 @@ var _comp_status: Label
 
 func _ready() -> void:
 	look = Appearance.default_look()
-	var adv_sp := str(GameState.load_json("res://data/adventures.json").get(GameState.next_adventure, {}).get("species", ""))
+	var adv_sp := str(GameState.adventures().get(GameState.next_adventure, {}).get("species", ""))
 	if adv_sp != "" and not Appearance.species(adv_sp).is_empty():   # an adventure can start you as a mouse
 		Appearance.apply_species(look, adv_sp)
 	_scores = Rules.ruleset.creator_scores()

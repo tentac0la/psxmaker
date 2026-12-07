@@ -89,7 +89,7 @@ func _ready() -> void:
 ## Explore music for a room, first match wins: the adventure's "room_music"[room]; the room's own
 ## "music" if it names a real track other than the generic "explore"; the adventure's "music"; "explore".
 func explore_music(room_id: String, room_music: String) -> String:
-	var adv: Dictionary = load_json("res://data/adventures.json").get(adventure, {}) if adventure != "" else {}
+	var adv: Dictionary = adventures().get(adventure, {}) if adventure != "" else {}
 	var per_room: Dictionary = adv.get("room_music", {})
 	if per_room.has(room_id):
 		return str(per_room[room_id])
@@ -101,7 +101,7 @@ func explore_music(room_id: String, room_music: String) -> String:
 
 ## Battle music: the adventure's "combat_music", else the shared "combat" theme.
 func combat_music() -> String:
-	var adv: Dictionary = load_json("res://data/adventures.json").get(adventure, {}) if adventure != "" else {}
+	var adv: Dictionary = adventures().get(adventure, {}) if adventure != "" else {}
 	return str(adv.get("combat_music", "combat"))
 
 
@@ -112,7 +112,7 @@ func reset(adv := "") -> void:
 		adv = next_adventure
 	adventure = adv
 	if adv != "":
-		start.merge(load_json("res://data/adventures.json").get(adv, {}), true)
+		start.merge(adventure_data(adv), true)
 	Rules.use_ruleset(str(start.get("ruleset", "")))
 	ruleset = Rules.ruleset.id
 	start_level = int(start.get("level", 1))
@@ -190,6 +190,32 @@ func _merge_ruleset_content() -> void:
 	for pair in [["units", units_db], ["abilities", abilities_db], ["items", items_db], ["statuses", statuses_db]]:
 		var into: Dictionary = pair[1]
 		into.merge(GameData.content(pair[0]), false)   # GameData.content: the one pack loader (packs/ subfolders too)
+
+
+const ADVENTURES := "res://data/adventures.json"
+var _adv_cache: Dictionary = {}
+var _adv_mtime := -1
+
+
+## data/adventures.json, parsed once (re-read if the file changes, e.g. a pack install). Read-only:
+## duplicate before changing it.
+func adventures() -> Dictionary:
+	var mt := FileAccess.get_modified_time(ADVENTURES) if FileAccess.file_exists(ADVENTURES) else 0
+	if mt != _adv_mtime or _adv_cache.is_empty():
+		_adv_cache = load_json(ADVENTURES)
+		_adv_mtime = mt
+	return _adv_cache
+
+
+## One adventures.json entry (a deep copy). id "" = the running adventure, else the one about to start
+## (next_adventure, for the creator and title screen); {} when there is none.
+func adventure_data(id := "") -> Dictionary:
+	if id == "":
+		id = adventure if adventure != "" else next_adventure
+	if id == "":
+		return {}
+	var ad = adventures().get(id, {})
+	return ad.duplicate(true) if ad is Dictionary else {}
 
 
 func load_json(path: String) -> Dictionary:

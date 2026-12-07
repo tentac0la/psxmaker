@@ -172,7 +172,7 @@ func _ready() -> void:
 			add_child(sbd)
 			sbd.open(party.filter(func(pu): return pu.unit_id == "wizard")[0])
 		elif "intro" in args:   # -- --adventure <id> --shot intro: the adventure's opening card
-			var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+			var ad: Dictionary = GameState.adventures().get(GameState.adventure, {})
 			chapter_card(str(ad.get("name", "")), str(ad.get("desc", "")), 30.0)
 		elif "partymenu" in args:
 			party_menu.open_menu(self)
@@ -1044,7 +1044,7 @@ func _choose_chapter(options: Array) -> int:
 func _adventure_intro() -> void:
 	if GameState.adventure == "" or GameState.campaign != "" or smoke_test:
 		return
-	var ad: Dictionary = GameState.load_json("res://data/adventures.json").get(GameState.adventure, {})
+	var ad: Dictionary = GameState.adventures().get(GameState.adventure, {})
 	if str(ad.get("desc", "")) != "":
 		await chapter_card(str(ad.get("name", GameState.adventure)), str(ad["desc"]), 6.0)
 
@@ -2164,4 +2164,4 @@ func _smoke_phase1() -> void:
 
 
 func load_json_adv() -> Dictionary:
-	return GameState.load_json("res://data/adventures.json").get(GameState.adventure, {}) if GameState.adventure != "" else {}
+	return GameState.adventure_data() if GameState.adventure != "" else {}
