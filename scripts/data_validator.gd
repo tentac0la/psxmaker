@@ -337,7 +337,6 @@ static func validate() -> Array:
 				p.append("cutscene %s: dialogue '%s' missing" % [f, step["say"]])
 	warnings = []
 	_check_adventure_music(advs, p)
-	_check_companion_classes(advs)
 	_check_cutscene_cameras(room_ids)
 	_check_condition_flags(room_ids)
 	return p
@@ -364,34 +363,6 @@ static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
 				p.append("adventures.json %s: room_music %s '%s' is not a track in data/audio.json music" % [aid, room, rm[room]])
 			if not str(room) in adv_rooms:
 				p.append("adventures.json %s: room_music key '%s' is not one of the adventure's rooms" % [aid, room])
-
-
-## A companion with the class the player can pick is dropped when the player picks it (warn).
-static func _check_companion_classes(advs: Dictionary) -> void:
-	var by_rules := {}
-	for aid in advs:
-		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
-			continue
-		var ad: Dictionary = advs[aid]
-		var rid := str(ad.get("ruleset", Rules.data.get("ruleset", "dnd5e")))
-		if not Ruleset.exists(rid):
-			continue
-		var key := "%s|%s|%s" % [rid, ad.get("system", ""), ad.get("pack", "")]
-		if not by_rules.has(key):
-			var r := Ruleset.create(Rules.data, rid)
-			if "system_override" in r and ad.has("system"):
-				r.set("system_override", str(ad["system"]))
-			if "pack_override" in r and ad.has("pack"):
-				r.set("pack_override", str(ad["pack"]))
-			by_rules[key] = r.creator_classes()
-		var pickable: Dictionary = by_rules[key]
-		var twins: Array = []
-		for cid in ad.get("companions", []):
-			var cls := str(GameState.units_db.get(str(cid), {}).get("class", ""))
-			if cls != "" and pickable.has(cls):
-				twins.append("%s (%s)" % [cid, cls] if cls != str(cid) else str(cid))
-		if not twins.is_empty():
-			warnings.append("adventures.json %s: companions with a class the player can pick: %s" % [aid, ", ".join(twins)])
 
 
 ## Cutscene "camera" names a unit/node in a room that plays it (or "leader"); warn otherwise.

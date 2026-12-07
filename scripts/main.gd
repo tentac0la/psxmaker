@@ -1841,7 +1841,7 @@ func _smoke_phase1() -> void:
 	var caught := DataValidator.validate().size()
 	GameState.classes_db["fighter"]["levels"]["1"]["abilities"].erase("no_such_ability")
 	ok.call("validator", probs.is_empty() and caught == 1, "clean=%d injected=%d" % [probs.size(), caught])
-	# character creator: build a character, install it, party = player + 3 companions, layered sprite
+	# character creator: build a character, install it, party = player + 3 companions (same class allowed), layered sprite
 	var cc: Control = load("res://scenes/character_creator.tscn").instantiate()
 	add_child(cc)
 	cc.stats["str"] = 15
@@ -1858,7 +1858,7 @@ func _smoke_phase1() -> void:
 	GameState.set_player(def)
 	var ids := GameState.party_ids()
 	GameState.set_player(saved_player)
-	ok.call("creator", over and species_ok and ids.size() == 4 and ids[0] == "player" and "wizard" not in ids and party[0].unit_id == "player"
+	ok.call("creator", over and species_ok and ids.size() == 4 and ids[0] == "player" and party[0].unit_id == "player"
 		and party[0]._anim != null and party[0]._anim.material_override is ShaderMaterial, "party %s" % [ids])
 	# all 12 classes at level 10: every granted ability exists, pools sized, key mechanics work
 	var cls_bad: Array = []
