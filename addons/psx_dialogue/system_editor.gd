@@ -238,6 +238,8 @@ func new_system(name: String, copy: bool) -> String:
 		var d2 := read_json(_path(id))
 		d2["meta"]["name"] = str(d2.get("meta", {}).get("name", "")) + " (copy)"
 		write_json(_path(id), tidy(d2))
+		for t in ["abilities", "items", "statuses", "units"]:   # the copy's own content files are new: re-read them
+			_content[t] = GameData.content(t)
 	else:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR + id))
 		write_json(_path(id), tidy(blank(id)))
@@ -442,21 +444,25 @@ func _show() -> void:
 	_heading(top, "System: %s" % sid)
 	_test_row(top)
 	_meta_section()
-	_checks_section()
-	_resolution_section()
-	_bands_section()
-	_tester_section()
-	_difficulty_section()
-	_resources_section()
-	_harm_section()
-	_combat_section()
-	_statuses_section()
-	_gm_moves_section()
-	_trackers_section()
-	_advancement_section()
-	_classes_section()
-	_backgrounds_section()
-	_misc_section()
+	var engine_fam := str(data.get("resolution", {}).get("family", "")) in ["fitd", "lancer"]
+	if engine_fam:   # whole-engine families: their own section holds the rules (no stats, bands, resources...)
+		_resolution_section()
+	else:
+		_checks_section()
+		_resolution_section()
+		_bands_section()
+		_tester_section()
+		_difficulty_section()
+		_resources_section()
+		_harm_section()
+		_combat_section()
+		_statuses_section()
+		_gm_moves_section()
+		_trackers_section()
+		_advancement_section()
+		_classes_section()
+		_backgrounds_section()
+		_misc_section()
 	_heading(_form, "Delete")
 	_btn(_form, "Delete this system", func():
 		var d := ConfirmationDialog.new()
@@ -2294,6 +2300,10 @@ func selftest() -> Array:
 	open_system("brp")   # the percentile family's form
 	expect.call(_form != null and _form.get_child_count() > 0, "brp: form not built")
 	expect.call(problem_list.is_empty(), "brp: problems %s" % str(problem_list))
+	for fam_sys in ["fitd", "ln"]:   # the fitd and lancer families' forms
+		open_system(fam_sys)
+		expect.call(_form != null and _form.get_child_count() > 0, fam_sys + ": form not built")
+		expect.call(problem_list.is_empty(), "%s: problems %s" % [fam_sys, str(problem_list)])
 	open_system("ironsworn")   # the challenge family's form (ranks, oracles, adds) builds and validates clean
 	expect.call(_form != null and _form.get_child_count() > 0, "ironsworn: form not built")
 	expect.call(problem_list.is_empty(), "ironsworn: problems %s" % str(problem_list))
