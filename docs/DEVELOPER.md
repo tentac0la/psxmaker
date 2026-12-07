@@ -14,8 +14,8 @@ godot --path . -- --adventure <id> --shot room=<room>     # screenshot.png (need
 godot --headless --editor --path . -- --psx-dialogue-selftest   # editor round trip of every conversation
 ```
 
-Per-adventure tests live in `scripts/tests/<name>_test.gd` and start from flags parsed in `scripts/main.gd`
-(`--isle-test`, `--heist-test`, `--noir-test`, ...). CI (GitHub "smoke") runs the validator and smoke test on
+Per-adventure tests live in `scripts/tests/<name>_test.gd`; `scripts/tests/runner.gd` maps each flag
+(`--isle-test`, `--heist-test`, `--noir-test`, ...) to its script and holds the `--smoke` test. CI (GitHub "smoke") runs the validator and smoke test on
 every PR. Dice are real: run combat changes several times.
 
 ## 2. The map
@@ -26,7 +26,8 @@ every PR. Dice are real: run combat changes several times.
 | `autoload/rules.gd` | `Rules.ruleset` (the active ruleset), the condition language, rule-module loader and hook events (documented at the top) |
 | `autoload/dialogue_manager.gd` | dialogue box; the node format is documented at the top |
 | `autoload/audio.gd` | `Audio.sfx(id)`, `Audio.music(id)`; ids come from `data/audio.json` |
-| `scripts/main.gd` | room loading, modes (explore / combat / dialogue), input, dialogue events, and most test entry points |
+| `scripts/main.gd` | room loading, modes (explore / combat / dialogue), input, dialogue events |
+| `scripts/tests/runner.gd` | test entry points (flag -> script) and the 5e smoke test |
 | `scripts/combat.gd`, `ai_controller.gd`, `unit.gd` | turns, AI scoring, a unit's stats/statuses/abilities |
 | `scripts/rulesets/<id>/ruleset.gd` | coded rulesets (5e, BRP, PbtA, Fate, FitD, Ironsworn, Lancer, Shoes) |
 | `scripts/rulesets/custom/ruleset.gd` | the data-driven ruleset that reads `data/systems/<id>/system.json` |
