@@ -7,7 +7,7 @@ extends CanvasLayer
 
 const BUTTONS_A := [   # left / top bar: turn flow and camera
 	["End turn", "end_turn"], ["Cancel", "cancel"], ["Next", "next_leader"], ["Sneak", "sneak"],
-	["⟲", "rotate_left"], ["⟳", "rotate_right"], ["＋", "zoom_in"], ["－", "zoom_out"],
+	["Turn L", "rotate_left"], ["Turn R", "rotate_right"], ["Zoom +", "zoom_in"], ["Zoom -", "zoom_out"],
 ]
 const BUTTONS_B := [   # right / bottom bar: menus and system
 	["Menu", "menu"], ["Party", "party"], ["Bag", "inventory"], ["Journal", "journal"],
