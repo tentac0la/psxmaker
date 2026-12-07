@@ -2,7 +2,7 @@
 
 A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movement and rules,
 billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
-Everything is placeholder art generated in code, so there are no asset files yet.
+System architecture, TTRPG mechanics, demo adventures, and Creative Commons asset curation by tentac0la. GDScript implementation was written in collaboration with Claude and reviewed for modularity and clean data separation. PRs and idiomatic GDScript improvements from Godot veterans are very welcome!"
 
 ## Getting the code
 
