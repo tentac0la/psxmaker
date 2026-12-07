@@ -3,12 +3,12 @@ extends Control
 ## Fate hero creation (Ruleset.ui_path("creator") under Fate): name, archetype of the pack in play (its stunts and
 ## abilities), the approach rating array (swap two), three free aspects (high concept, trouble, one more) beside the
 ## archetype's power aspects, and a live preview. The hero looks like the archetype's sample hero. The rules live in
-## RulesetFate; this is only the form (the 5e creator, scripts/character_creator.gd, is untouched).
+## CustomFateCore (scripts/rulesets/custom/fate_core.gd); this is only the form (the 5e creator, scripts/character_creator.gd, is untouched).
 
 const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
 
-var rs: RulesetFate
+var rs: CustomFateCore
 var archetype := ""
 var approaches: Dictionary = {}   # approach -> rating
 var aspect_names: Array = ["[PLACEHOLDER] High Concept", "[PLACEHOLDER] Trouble", "[PLACEHOLDER] Aspect"]
@@ -23,9 +23,7 @@ var _summary: Label
 
 
 func _ready() -> void:
-	rs = Rules.ruleset as RulesetFate
-	if rs == null:
-		rs = RulesetFate.new()
+	rs = CustomFateCore.find()
 	var pk: Dictionary = rs.pack()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()

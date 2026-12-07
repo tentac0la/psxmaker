@@ -1,7 +1,7 @@
 {
 	"_doc": "Majestic adventure (Fate pack; minimal, original structure; all story text is placeholder). Checks are Fate approaches against a ladder difficulty (dc 2 = Fair, 3 = Good).",
 	"folder": "Majestic",
-	"ruleset": "fate",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

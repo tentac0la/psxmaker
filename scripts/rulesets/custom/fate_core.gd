@@ -1,141 +1,179 @@
 @tool
-class_name RulesetFate
-extends Ruleset
-## A generic Fate engine (Fate Core System SRD, Evil Hat Productions, CC BY 3.0: data/rulesets/fate/LICENSE.md),
-## kept genre-neutral. Genres are PACKS: data/rulesets/fate/packs/<pack>/pack.json (approaches, stunts, archetypes,
-## consequence sizes) plus that pack's units/abilities/items/statuses. An adventure names its pack
-## ("ruleset": "fate", "pack": "majestic"). See docs/ruleset_layer.md ("Fate").
+class_name CustomFateCore
+extends RefCounted
+## The custom ruleset's `resolution.family: "fate_core"` (docs/system_format.md, "Fate Core: aspects, stress and
+## consequences"): the Fate Core SRD engine (Evil Hat Productions, CC BY 3.0) that was scripts/rulesets/fate.
+## RulesetCustom hands every rule method to this object while the active system uses that family; the genre (stunts,
+## archetypes, consequence sizes, the approach array, the ladder) is system.json's `fate_core` section and the
+## approaches are its `stats`.
 ##
-## Core rules implemented:
-##  - Roll 4dF + approach rating (+ stunt) against a difficulty on the ladder (Mediocre 0 ... Legendary +8).
-##    Shifts = total - opposition. Success is shifts >= 0 (a tie is "success at a cost": the "partial" branch),
-##    success with style is 3+ shifts.
-##  - The four actions: Overcome (dialogue/interactable checks), Create an Advantage (a +2 "advantage" from a
-##    check's advantage_if flag), Attack and Defend (opposed rolls in combat: attacker's approach vs the
-##    defender's better of the pack's defend_with approaches).
-##  - Aspects, invoking and compels: invoking an aspect spends a fate point for +2 (or a reroll); the dialogue
-##    roll picker lets the player choose, everything else invokes automatically only when it turns a miss into a
-##    hit. A compel (dialogue event {"type": "ruleset", "do": "compel"}) gives a fate point. Refresh on rest.
-##  - Stunts: pack stunts add a bonus to an ability ("stunt": id) or to the approaches they name.
-##  - Stress (the unit's hp) and consequences (mild/moderate/severe absorb 2/4/6); when neither is left a unit is
-##    taken out (down). Rest clears stress, steps consequences down, and each one recovered is a growth point.
-##  - Advancement: milestones spend growth to raise an approach or learn a stunt (party menu's level-up button).
-##
-## Unit data: a units.json entry carries a "fate" block.
-##   heroes:  {"archetype", "approaches": {name: rating}, "aspects": [..], "stunts": [ids], "refresh": 3}
-##   threats: {"rating": n, "consequences": ["mild"], "fp": n}   (one rating for every approach)
-## "stats" holds the same ratings ({"rating": n} for threats) so dialogue "vs" checks can roll the other side.
-## Persistent state is Unit.rs: fp, cons, growth, spent, up {approach: +n}, stunts [extra ids].
+##  - Roll 4dF + approach rating (+ stunt) against a difficulty on the ladder. Shifts = total - opposition: >= 0
+##    succeeds (a tie is "success at a cost": the "partial" branch), style_shifts+ succeeds with style.
+##  - Overcome (dialogue checks: an interactive roll screen, fate_roll_picker.gd), Attack and Defend (opposed rolls:
+##    the attacker's approach vs the defender's best defend_with approach; shifts become stress).
+##  - Aspects: invoking one spends a fate point for +invoke_bonus or a reroll; rolls nobody steers invoke only when
+##    it turns a miss into a hit. Compels (event {"do": "compel"}) give a fate point; rest refreshes.
+##  - Stunts add a bonus to an ability ("stunt": id) or, with "checks", to rolls of their approaches.
+##  - Stress (hp) and consequences (absorbing their size); with neither left a unit is taken out. Rest clears stress,
+##    steps consequences down, each recovered one is a growth point. Milestones spend growth (fate_advance_dialog.gd).
+## Unit data: units.json "fate" block. Heroes: {"archetype", "approaches", "aspects", "stunts", "refresh"};
+## threats: {"rating", "consequences", "fp"}. State in Unit.rs: fp, cons, growth, spent, up {approach: +n}, stunts.
 
-const DIR := "res://data/rulesets/fate/"
-const PACKS := DIR + "packs/"
-## 5e saves/stats some shared data still names (trap saves, effect saves) -> approach.
-const STAT_MAP := {"str": "forceful", "con": "forceful", "dex": "quick", "int": "clever", "wis": "careful", "cha": "flashy"}
+static var _dist8: Array = []   # P(difference of two 4dF rolls == k - 8), lazily built
 
-static var _dist8: Array = []   # P(8dF difference of two 4dF rolls == k - 8), lazily built
-var _pack_cache: Dictionary = {}
-var pack_override := ""   # tests: force a pack
-var _rules: Dictionary = {}
+var r   # the RulesetCustom that owns this
 
 
-func _init() -> void:
-	_rules = GameData.table("rulesets/fate/rules")
+func _init(owner) -> void:
+	r = owner
+
+
+## The fate_core rules of the running custom ruleset (the creator and dialogs), else a fresh one on system "msr".
+static func find() -> CustomFateCore:
+	var cr := Rules.ruleset as RulesetCustom
+	if cr == null or cr.family() != "fate_core":
+		cr = RulesetCustom.new()
+		cr.use_system("msr")
+	return cr._fc
+
+
+func cfg() -> Dictionary:
+	var v = r.sys().get("fate_core", {})
+	return v if v is Dictionary else {}
 
 
 func display_name() -> String:
-	return "Fate (Fate Core SRD engine)"
+	return str(r.sys().get("meta", {}).get("name", "Fate"))
 
 
-func supports_module(_module_id: String) -> bool:
-	return false   # shove/clash/terrain/... are 5e modules
+func help_text() -> String:
+	return r.help_text()
 
 
-# --- Packs ----------------------------------------------------------------------------
+func approaches() -> Array:
+	return Array(r.stats())
 
-static func pack_ids() -> PackedStringArray:
-	var out := PackedStringArray()
-	var da := DirAccess.open(PACKS)
-	if da:
-		for d in da.get_directories():
-			if FileAccess.file_exists(PACKS + "%s/pack.json" % d):
-				out.append(d)
-	out.sort()
+
+## Archetypes keyed by id (the shape the creator reads).
+func archetypes() -> Dictionary:
+	var out := {}
+	for a in cfg().get("archetypes", []):
+		if a is Dictionary:
+			out[str(a.get("id", ""))] = a
 	return out
 
 
-func load_pack(pid: String) -> Dictionary:
-	if not _pack_cache.has(pid):
-		_pack_cache[pid] = GameData.table("rulesets/fate/packs/%s/pack" % pid)
-	return _pack_cache[pid]
-
-
-## The pack in play: --fate-pack <id>, else the adventure's "pack", else rules.json default_pack.
-func pack_id() -> String:
-	if pack_override != "":
-		return pack_override
-	var args := OS.get_cmdline_user_args()
-	var at := args.find("--fate-pack")
-	if at >= 0 and at + 1 < args.size():
-		return args[at + 1]
-	var gs = _gs()
-	if gs:
-		var adv := str(gs.adventure) if str(gs.adventure) != "" else str(gs.next_adventure)
-		if adv != "":
-			var a = GameData.table("adventures").get(adv, {})
-			if a is Dictionary and a.has("pack"):
-				return str(a["pack"])
-	return str(_rules.get("default_pack", "majestic"))
-
-
+## The pack-shaped view the creator reads (approaches, approach_array, archetypes, refresh).
 func pack() -> Dictionary:
-	return load_pack(pack_id())
-
-
-func _gs():
-	var ml = Engine.get_main_loop()
-	return ml.root.get_node_or_null("GameState") if ml is SceneTree else null
-
-
-## Approaches of the pack in play (the editors and validator see every pack's: see check_ids).
-func approaches() -> Array:
-	return pack().get("approaches", [])
+	return {"approaches": approaches(), "approach_array": cfg().get("approach_array", [3, 2, 2, 1, 1, 0]),
+		"archetypes": archetypes(), "refresh": int(cfg().get("refresh", 3))}
 
 
 func stunt_table() -> Dictionary:
 	var out := {}
-	for pid in pack_ids():
-		out.merge(load_pack(pid).get("stunts", {}))
+	for s in cfg().get("stunts", []):
+		if s is Dictionary:
+			out[str(s.get("id", ""))] = s
 	return out
+
+
+func consequence_sizes() -> Dictionary:
+	var out := {}
+	for c in cfg().get("consequences", []):
+		if c is Dictionary:
+			out[str(c.get("id", ""))] = int(c.get("absorb", 2))
+	return out if not out.is_empty() else {"mild": 2, "moderate": 4, "severe": 6}
+
+
+func growth_xp() -> int:
+	return maxi(1, int(cfg().get("growth_xp", 100)))
 
 
 func ladder_name(n: int) -> String:
-	var lad: Dictionary = _rules.get("ladder", {})
-	var k := clampi(n, -2, 8)
-	return str(lad.get(str(k), str(k)))
+	var lo := 999
+	var hi := -999
+	for x in cfg().get("ladder", []):
+		lo = mini(lo, int(x.get("value", 0)))
+		hi = maxi(hi, int(x.get("value", 0)))
+	var k := clampi(n, lo, hi) if lo <= hi else n
+	for x in cfg().get("ladder", []):
+		if int(x.get("value", 0)) == k:
+			return str(x.get("label", k))
+	return str(k)
 
 
-## Every pack's archetype sample heroes keyed by unit id, so any pack's hero resolves its class.
+func approach_for(what: String) -> String:
+	if what in approaches():
+		return what
+	var sm := {}
+	for x in cfg().get("stat_map", []):
+		sm[str(x.get("from", ""))] = str(x.get("to", ""))
+	return str(sm.get(what.trim_prefix("save_"), approaches()[0] if not approaches().is_empty() else "careful"))
+
+
+func refresh_of(u) -> int:
+	var f := fate_block(u)
+	return int(f.get("refresh", f.get("fp", cfg().get("default_refresh", 3)) if not is_hero(u) else cfg().get("default_refresh", 3)))
+
+
 func class_table() -> Dictionary:
 	var out := {}
-	for pid in pack_ids():
-		var arch: Dictionary = load_pack(pid).get("archetypes", {})
-		for aid in arch:
-			var a: Dictionary = arch[aid]
-			out[str(a.get("unit", ""))] = {"name": a.get("name", aid), "desc": a.get("desc", ""), "archetype": aid, "pack": pid}
-	return out
-
-
-func creator_classes() -> Dictionary:
-	var out := {}
-	for aid in pack().get("archetypes", {}):
-		var a: Dictionary = pack()["archetypes"][aid]
-		out[str(a.get("unit", ""))] = {"name": a.get("name", aid), "desc": a.get("desc", "")}
+	for aid in archetypes():
+		var a: Dictionary = archetypes()[aid]
+		out[str(a.get("unit", ""))] = {"name": a.get("name", aid), "desc": a.get("desc", ""), "archetype": aid}
 	return out
 
 
 func default_class() -> String:
-	var ids: Array = creator_classes().keys()
+	var ids: Array = class_table().keys()
 	return str(ids[0]) if not ids.is_empty() else ""
+
+
+## Dialogue/interactable check with the interactive roll screen (invoke aspects, reroll, confirm).
+## Coroutine: the dialogue box awaits it. Threats and runs with no scene tree roll straight away.
+func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	var ml = Engine.get_main_loop()
+	var host: Node = ml.root if ml is SceneTree else null
+	var what := str(c.get("skill", "careful"))
+	if host == null or not is_hero(u):
+		return check(u, what, dc, advantage)
+	var picker: Node = load("res://scripts/rulesets/custom/fate_roll_picker.gd").new()
+	host.add_child(picker)
+	var res: Dictionary = await picker.pick(u, what, dc, advantage)
+	picker.queue_free()
+	return res
+
+
+func recalc(u, mods: Dictionary) -> void:
+	u.max_hp = int(u.base.get("hp", 6)) + int(mods.get("hp", 0))
+
+
+## Spend one growth: "approach" (+1, up to approach_cap) or "stunt" (learn one).
+func advance(u, kind: String, what: String) -> bool:
+	if growth(u) < 1 or not is_hero(u):
+		return false
+	match kind:
+		"approach":
+			if what not in fate_block(u).get("approaches", {}) or rating(u, what) >= int(cfg().get("approach_cap", 4)):
+				return false
+			var up: Dictionary = u.rs.get("up", {}).duplicate()
+			up[what] = int(up.get(what, 0)) + 1
+			u.rs["up"] = up
+		"stunt":
+			if what in stunts_of(u) or not stunt_table().has(what):
+				return false
+			var st: Array = u.rs.get("stunts", []).duplicate()
+			st.append(what)
+			u.rs["stunts"] = st
+		_:
+			return false
+	u.rs["spent"] = int(u.rs.get("spent", 0)) + 1
+	u.level = 1 + int(u.rs["spent"])
+	return true
+
+
+func can_level_up(u) -> bool:
+	return is_hero(u) and growth(u) > 0
 
 
 # --- Dice and the ladder ---------------------------------------------------------------
@@ -182,7 +220,7 @@ static func p_diff_greater(k: int) -> float:
 
 # --- Traits ------------------------------------------------------------------------------
 
-static func is_hero(u) -> bool:
+func is_hero(u) -> bool:
 	return u.base.get("fate", {}).has("approaches")
 
 
@@ -190,10 +228,6 @@ func fate_block(u) -> Dictionary:
 	return u.base.get("fate", {})
 
 
-func approach_for(what: String) -> String:
-	if what in approaches() or what in check_ids():
-		return what
-	return str(STAT_MAP.get(what.trim_prefix("save_"), approaches()[0] if not approaches().is_empty() else "careful"))
 
 
 ## Approach rating (a number on the ladder), with milestone raises. Threats have one rating for everything.
@@ -234,9 +268,6 @@ func fate_points(u) -> int:
 	return int(u.rs.get("fp", refresh_of(u)))
 
 
-func refresh_of(u) -> int:
-	var f := fate_block(u)
-	return int(f.get("refresh", f.get("fp", _rules.get("default_refresh", 3)) if not is_hero(u) else _rules.get("default_refresh", 3)))
 
 
 func aspects_of(u) -> Array:
@@ -272,7 +303,7 @@ func invoke(u, r: Dictionary, aspect: String) -> bool:
 		return false
 	u.rs["fp"] = fate_points(u) - 1
 	r["invokes"].append(aspect)
-	r["bonus"] = int(r["bonus"]) + int(_rules.get("invoke_bonus", 2))
+	r["bonus"] = int(r["bonus"]) + int(cfg().get("invoke_bonus", 2))
 	r["total"] = int(r["dsum"]) + int(r["bonus"])
 	return true
 
@@ -294,7 +325,7 @@ func reroll(u, r: Dictionary, aspect: String) -> bool:
 func auto_invoke(u, r: Dictionary, need: int) -> void:
 	if fate_points(u) <= 0:
 		return
-	var bonus := int(_rules.get("invoke_bonus", 2))
+	var bonus := int(cfg().get("invoke_bonus", 2))
 	for a in aspects_of(u):
 		if int(r["total"]) >= need:
 			return
@@ -306,7 +337,7 @@ func auto_invoke(u, r: Dictionary, need: int) -> void:
 ## A roll against a difficulty -> the check() result shape the dialogue box shows.
 func finish(_u, r: Dictionary, dc: int) -> Dictionary:
 	var shifts := int(r["total"]) - dc
-	var style: bool = shifts >= int(_rules.get("style_shifts", 3))
+	var style: bool = shifts >= int(cfg().get("style_shifts", 3))
 	var out := {"total": int(r["total"]), "roll": int(r["dsum"]), "rolls": r["dice"], "bonus": int(r["bonus"]), "dc": dc,
 		"success": shifts >= 0, "shifts": shifts, "style": style, "detail": describe(r)}
 	if shifts == 0:
@@ -327,29 +358,12 @@ func describe(r: Dictionary) -> String:
 
 # --- Checks (Overcome / Create an Advantage) ---------------------------------------------------------
 
-func stats() -> PackedStringArray:
-	return PackedStringArray()
 
 
-func skills() -> Dictionary:
-	var out := {}
-	for ap in check_ids():
-		out[ap] = ap
-	return out
 
 
-## A dialogue (checked against every pack: they ship together) or the pack in play.
-func check_ids() -> PackedStringArray:
-	var out := PackedStringArray()
-	for pid in pack_ids():
-		for ap in load_pack(pid).get("approaches", []):
-			if str(ap) not in out:
-				out.append(str(ap))
-	return out
 
 
-func is_check_id(what: String) -> bool:
-	return what in check_ids()
 
 
 func check_label(what: String) -> String:
@@ -368,19 +382,6 @@ func check(u, what: String, dc: int, advantage := false, disadvantage := false) 
 	return finish(u, r, dc)
 
 
-## Dialogue/interactable check with the interactive roll screen (invoke aspects, reroll, confirm).
-## Coroutine: the dialogue box awaits it. Threats and runs with no scene tree roll straight away.
-func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
-	var ml = Engine.get_main_loop()
-	var host: Node = ml.root if ml is SceneTree else null
-	var what := str(c.get("skill", "careful"))
-	if host == null or not is_hero(u):
-		return check(u, what, dc, advantage)
-	var picker: Node = load("res://scripts/rulesets/fate/roll_picker.gd").new()
-	host.add_child(picker)
-	var r: Dictionary = await picker.pick(u, what, dc, advantage)
-	picker.queue_free()
-	return r
 
 
 ## The other side of a contested check (dialogue "vs"): 4dF plus their rating. A unit's "stats" block holds
@@ -443,7 +444,7 @@ func result_text(r: Dictionary) -> String:
 ## defender's better defend_with approach. Shifts become stress.
 
 func initiative(u) -> int:
-	var ap: String = str(pack().get("defend_with", ["quick"])[0])
+	var ap: String = str(cfg().get("defend_with", ["quick"])[0])
 	return _sum(roll_4df()) + rating(u, ap)
 
 
@@ -454,7 +455,7 @@ func attack_bonus(user, ability: Dictionary) -> int:
 
 func defense(u) -> int:
 	var best := -99
-	for ap in pack().get("defend_with", ["quick", "careful"]):
+	for ap in cfg().get("defend_with", ["quick", "careful"]):
 		best = maxi(best, rating(u, str(ap)))
 	return best + (int(u.ac) - int(u.base.get("ac", 10)))   # statuses and armour mods ride on ac
 
@@ -469,7 +470,7 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 	if fate_points(user) > 0 and int(a["total"]) <= d_total:
 		auto_invoke(user, a, d_total + 1)   # +2 only if it turns the miss into a hit
 	var shifts := int(a["total"]) - d_total
-	var style: bool = shifts >= int(_rules.get("style_shifts", 3))
+	var style: bool = shifts >= int(cfg().get("style_shifts", 3))
 	var dmg := 0
 	if shifts > 0:
 		dmg = shifts + int(ability.get("harm", 0)) + (1 if style else 0)
@@ -503,9 +504,6 @@ func effect_dc(u) -> int:
 
 # --- Harm: stress and consequences ------------------------------------------------------------------
 
-func consequence_sizes() -> Dictionary:
-	var out: Dictionary = pack().get("consequences", {})
-	return out if not out.is_empty() else {"mild": 2, "moderate": 4, "severe": 6}
 
 
 ## Shifts decide the harm (attack_roll's "damage"); the target's consequences then absorb part of it.
@@ -539,9 +537,6 @@ func absorb_harm(u, amount: int) -> int:
 	return maxi(0, amount - int(sizes.get(pick, 2)))
 
 
-## Health is the stress track (the unit's "hp"); the shared 5e class math doesn't apply.
-func recalc(u, mods: Dictionary) -> void:
-	u.max_hp = int(u.base.get("hp", 6)) + int(mods.get("hp", 0))
 
 
 ## Rest: stress clears (the engine heals), fate points refresh, mild consequences go, moderate -> mild,
@@ -579,62 +574,26 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 
 # --- Advancement: milestones -------------------------------------------------------------------
 
-func growth_xp() -> int:
-	return maxi(1, int(pack().get("growth_xp", 100)))
 
 
 func growth(u) -> int:
-	var gs = _gs()
+	var gs = r._gs()
 	var xp: int = int(gs.party_xp) if gs else 0
 	return int(u.rs.get("growth", 0)) + xp / growth_xp() - int(u.rs.get("spent", 0))
 
 
-## Spend one growth: "approach" (+1 to an approach, up to the pack's approach_cap) or "stunt" (learn one).
-func advance(u, kind: String, what: String) -> bool:
-	if growth(u) < 1 or not is_hero(u):
-		return false
-	match kind:
-		"approach":
-			if what not in fate_block(u).get("approaches", {}) or rating(u, what) >= int(pack().get("approach_cap", 4)):
-				return false
-			var up: Dictionary = u.rs.get("up", {}).duplicate()
-			up[what] = int(up.get(what, 0)) + 1
-			u.rs["up"] = up
-		"stunt":
-			if what in stunts_of(u) or not stunt_table().has(what):
-				return false
-			var st: Array = u.rs.get("stunts", []).duplicate()
-			st.append(what)
-			u.rs["stunts"] = st
-		_:
-			return false
-	u.rs["spent"] = int(u.rs.get("spent", 0)) + 1
-	u.level = 1 + int(u.rs["spent"])   # the unit's level counts the milestones taken, so the menu's button follows XP
-	return true
 
 
-## The party menu's level-up button shows whenever a hero has growth to spend (XP milestones and recovered
-## consequences). Unit.level only counts the milestones taken.
-func can_level_up(u) -> bool:
-	return is_hero(u) and growth(u) > 0
 
 
-func level_cap() -> int:
-	return 30
 
 
-func xp_for_level(level: int) -> int:
-	return maxi(0, level - 1) * growth_xp()
 
 
 # --- Presentation ---------------------------------------------------------------------------------
 
-func health_label() -> String:
-	return "Stress"
 
 
-func defense_label() -> String:
-	return "Def"
 
 
 func sheet_lines(u) -> Array:
@@ -652,80 +611,69 @@ func sheet_lines(u) -> Array:
 	return lines
 
 
-func ui_path(kind: String) -> String:
-	match kind:
-		"creator": return "res://scenes/fate_creator.tscn"
-		"level_up": return "res://scripts/rulesets/fate/advance_dialog.gd"
-	return ""
-
-
 # --- Validation ------------------------------------------------------------------------------------
 
-func validate(p: Array) -> void:
-	var gs = _gs()
-	if gs == null:
+func validate(sid: String, s: Dictionary, p: Array, ab: Dictionary, un: Dictionary) -> void:
+	var w := "system " + sid
+	var c = s.get("fate_core", {})
+	if not c is Dictionary or c.is_empty():
+		p.append("%s: family fate_core needs a 'fate_core' section" % w)
 		return
-	if _rules.is_empty():
-		p.append("fate: %srules.json is missing or bad" % DIR)
-		return
-	if pack_ids().is_empty():
-		p.append("fate: no packs in %s" % PACKS)
-	if not FileAccess.file_exists(DIR + "LICENSE.md"):
-		p.append("fate: %sLICENSE.md (attribution) is missing" % DIR)
-	var all_stunts := stunt_table()
-	for pid in pack_ids():
-		var pk := load_pack(pid)
-		var w := "fate pack " + pid
-		var aps: Array = pk.get("approaches", [])
-		if aps.is_empty():
-			p.append("%s: approaches missing" % w)
-		if pk.get("approach_array", []).size() != aps.size():
-			p.append("%s: approach_array needs %d ratings" % [w, aps.size()])
-		for ap in pk.get("defend_with", []):
-			if ap not in aps:
-				p.append("%s: defend_with '%s' is not an approach" % [w, ap])
-		for sid in pk.get("stunts", {}):
-			for ap in pk["stunts"][sid].get("approaches", []):
-				if ap not in aps:
-					p.append("%s stunt %s: '%s' is not an approach" % [w, sid, ap])
-		for aid in pk.get("archetypes", {}):
-			var a: Dictionary = pk["archetypes"][aid]
-			if not gs.units_db.has(str(a.get("unit", ""))):
-				p.append("%s archetype %s: sample unit '%s' not in units" % [w, aid, a.get("unit", "")])
-			for s in a.get("stunts", []):
-				if not pk.get("stunts", {}).has(s):
-					p.append("%s archetype %s: unknown stunt '%s'" % [w, aid, s])
-			for ab in a.get("abilities", []):
-				if not gs.abilities_db.has(str(ab)):
-					p.append("%s archetype %s: unknown ability '%s'" % [w, aid, ab])
-			for ap in a.get("approach_order", []):
-				if ap not in aps:
-					p.append("%s archetype %s: approach_order '%s' is not an approach" % [w, aid, ap])
-		for uid in GameData.table("rulesets/fate/packs/%s/units" % pid):
-			var ud = GameData.table("rulesets/fate/packs/%s/units" % pid)[uid]
-			if not ud is Dictionary or not ud.has("fate"):
-				continue
-			var f: Dictionary = ud["fate"]
-			if f.has("approaches"):
-				for ap in aps:
-					if not f["approaches"].has(ap):
-						p.append("unit %s: missing approach '%s'" % [uid, ap])
-				for s in f.get("stunts", []):
-					if not all_stunts.has(s):
-						p.append("unit %s: unknown stunt '%s'" % [uid, s])
-				if not pk.get("archetypes", {}).has(str(f.get("archetype", ""))):
-					p.append("unit %s: unknown archetype '%s'" % [uid, f.get("archetype", "")])
-			elif not f.has("rating"):
-				p.append("unit %s: fate block needs approaches (hero) or rating (threat)" % uid)
-			for k in f.get("consequences", []):
-				if not pk.get("consequences", {}).has(str(k)):
-					p.append("unit %s: unknown consequence '%s'" % [uid, k])
-		var abs_table := GameData.table("rulesets/fate/packs/%s/abilities" % pid)
-		for aid in abs_table:
-			var ab = abs_table[aid]
-			if not ab is Dictionary:
-				continue
-			if ab.has("approach") and str(ab["approach"]) not in aps:
-				p.append("ability %s: '%s' is not an approach" % [aid, ab["approach"]])
-			if ab.has("stunt") and not pk.get("stunts", {}).has(str(ab["stunt"])):
-				p.append("ability %s: unknown stunt '%s'" % [aid, ab["stunt"]])
+	var aps: Array = RulesetCustom._list_of(s, "stats").map(func(x): return str(x.get("id", "")))
+	if aps.is_empty():
+		p.append("%s: fate_core: the approaches (stats) are missing" % w)
+	if c.get("approach_array", []).size() != aps.size():
+		p.append("%s: fate_core.approach_array needs %d ratings" % [w, aps.size()])
+	for ap in c.get("defend_with", []):
+		if not str(ap) in aps:
+			p.append("%s: fate_core.defend_with '%s' is not an approach" % [w, ap])
+	var stunts := {}
+	for x in c.get("stunts", []):
+		stunts[str(x.get("id", ""))] = true
+		for ap in x.get("approaches", []):
+			if not str(ap) in aps:
+				p.append("%s: fate_core stunt %s: '%s' is not an approach" % [w, x.get("id", ""), ap])
+	var cons := {}
+	for x in c.get("consequences", []):
+		cons[str(x.get("id", ""))] = true
+	var arch := {}
+	for a in c.get("archetypes", []):
+		var aid := str(a.get("id", ""))
+		arch[aid] = true
+		if not un.has(str(a.get("unit", ""))):
+			p.append("%s: archetype %s: sample unit '%s' not in units" % [w, aid, a.get("unit", "")])
+		for x in a.get("stunts", []):
+			if not stunts.has(str(x)):
+				p.append("%s: archetype %s: unknown stunt '%s'" % [w, aid, x])
+		for x in a.get("abilities", []):
+			if not ab.has(str(x)):
+				p.append("%s: archetype %s: unknown ability '%s'" % [w, aid, x])
+		for ap in a.get("approach_order", []):
+			if not str(ap) in aps:
+				p.append("%s: archetype %s: approach_order '%s' is not an approach" % [w, aid, ap])
+	var prefix := sid + "_"
+	for uid in un:
+		if not str(uid).begins_with(prefix) or not un[uid] is Dictionary or not un[uid].has("fate"):
+			continue
+		var f: Dictionary = un[uid]["fate"]
+		if f.has("approaches"):
+			for ap in aps:
+				if not f["approaches"].has(ap):
+					p.append("%s: unit %s: missing approach '%s'" % [w, uid, ap])
+			for x in f.get("stunts", []):
+				if not stunts.has(str(x)):
+					p.append("%s: unit %s: unknown stunt '%s'" % [w, uid, x])
+			if not arch.has(str(f.get("archetype", ""))):
+				p.append("%s: unit %s: unknown archetype '%s'" % [w, uid, f.get("archetype", "")])
+		elif not f.has("rating"):
+			p.append("%s: unit %s: fate block needs approaches (hero) or rating (threat)" % [w, uid])
+		for k in f.get("consequences", []):
+			if not cons.has(str(k)):
+				p.append("%s: unit %s: unknown consequence '%s'" % [w, uid, k])
+	for aid in ab:
+		if not str(aid).begins_with(prefix) or not ab[aid] is Dictionary:
+			continue
+		if ab[aid].has("approach") and not str(ab[aid]["approach"]) in aps:
+			p.append("%s: ability %s: '%s' is not an approach" % [w, aid, ab[aid]["approach"]])
+		if ab[aid].has("stunt") and not stunts.has(str(ab[aid]["stunt"])):
+			p.append("%s: ability %s: unknown stunt '%s'" % [w, aid, ab[aid]["stunt"]])

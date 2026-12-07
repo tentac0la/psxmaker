@@ -29,6 +29,15 @@ var _lp: CustomLearnedPool:
 		if _lp_obj == null:
 			_lp_obj = CustomLearnedPool.new(self)
 		return _lp_obj
+var _fc_obj: CustomFateCore
+## The Fate Core rules (scripts/rulesets/custom/fate_core.gd) while the system uses that family, else null.
+var _fc: CustomFateCore:
+	get:
+		if family() != "fate_core":
+			return null
+		if _fc_obj == null:
+			_fc_obj = CustomFateCore.new(self)
+		return _fc_obj
 var _pc_obj: CustomPercentile
 ## The percentile rules (scripts/rulesets/custom/percentile.gd, BRP) while the system uses that family, else null.
 var _pc: CustomPercentile:
@@ -171,6 +180,8 @@ func family() -> String:
 # --- Classes, backgrounds, checks ----------------------------------------------------------
 
 func class_table() -> Dictionary:
+	if _fc:
+		return _fc.class_table()
 	if _lp:
 		return _lp.class_table()
 	var out := {}
@@ -180,12 +191,16 @@ func class_table() -> Dictionary:
 
 
 func creator_classes() -> Dictionary:
+	if _fc:
+		return _fc.class_table()
 	if _lp:
 		return _lp.creator_classes()
 	return sys().get("classes", {})
 
 
 func default_class() -> String:
+	if _fc:
+		return _fc.default_class()
 	if _lp:
 		return _lp.default_class()
 	var ids: Array = creator_classes().keys()
@@ -536,6 +551,8 @@ func stat_table_mod(v: int) -> int:
 
 
 func check_bonus(u, what: String) -> int:
+	if _fc:
+		return _fc.check_bonus(u, what)
 	if _lp:
 		return _lp.check_bonus(u, what)
 	if _pc:
@@ -616,6 +633,9 @@ func set_meter(u, rid: String, v: int) -> void:
 
 
 func on_long_rest(u) -> void:
+	if _fc:
+		_fc.on_long_rest(u)
+		return
 	if _pc:
 		_pc.on_long_rest(u)
 	for r in meters():
@@ -679,6 +699,8 @@ func _result_dict(r: Dictionary, dc: int) -> Dictionary:
 
 
 func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
+	if _fc:
+		return _fc.check(u, what, dc, advantage, disadvantage)
 	if _lp:
 		return _lp.check(u, what, dc, advantage, disadvantage)
 	if _pc:
@@ -706,7 +728,17 @@ func _xp_on_fail(u, result: String) -> void:
 
 
 ## Dialogue/interactable check: "invoke": [tag ids]; "risk": n harm on a fail (risk_partial of it on a partial).
+## A coroutine (the fate_core family opens its roll screen): the dialogue box awaits it. Callers that can't
+## await (tests) use check_def_sync, which every other family runs.
 func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	if _fc:
+		return await _fc.check_def(u, c, dc, advantage)
+	return check_def_sync(u, c, dc, advantage)
+
+
+func check_def_sync(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	if _fc:
+		return _fc.check(u, str(c.get("skill", "")), dc, advantage)
 	if _lp:
 		return _lp.check_def(u, c, dc, advantage)
 	if _pc:
@@ -729,6 +761,8 @@ func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
 
 
 func stat_save(u, stat: String, dc: int) -> bool:
+	if _fc:
+		return _fc.stat_save(u, stat, dc)
 	if _lp:
 		return _lp.stat_save(u, stat, dc)
 	if _pc:
@@ -737,6 +771,8 @@ func stat_save(u, stat: String, dc: int) -> bool:
 
 
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
+	if _fc:
+		return _fc.saving_throw(u, stat, dc, advantage)
 	if _lp:
 		return _lp.check(u, "save_" + stat, dc, advantage)
 	if _pc:
@@ -747,6 +783,8 @@ func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 
 
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
+	if _fc:
+		return _fc.opposed_roll(_stat_block, _stat)
 	if _lp:
 		return _lp.opposed_roll(_stat_block, _stat)
 	if _pc:
@@ -757,6 +795,8 @@ func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 
 
 func save_fail_chance(u, stat: String, dc: int) -> float:
+	if _fc:
+		return _fc.save_fail_chance(u, stat, dc)
 	if _lp:
 		return _lp.save_fail_chance(u, stat, dc)
 	if _pc:
@@ -767,6 +807,8 @@ func save_fail_chance(u, stat: String, dc: int) -> float:
 
 
 func has_partial_results() -> bool:
+	if _fc:
+		return true
 	if _lp or _pc:
 		return false
 	return _list("bands").any(func(b): return b is Dictionary and str(b.get("result", "")) == "partial")
@@ -775,6 +817,8 @@ func has_partial_results() -> bool:
 # --- Presentation of checks ---------------------------------------------------------------------------
 
 func die_faces() -> int:
+	if _fc:
+		return 3
 	if _lp:
 		return _lp.faces()
 	if _pc:
@@ -785,6 +829,8 @@ func die_faces() -> int:
 
 
 func dc_text(dc: int) -> String:
+	if _fc:
+		return _fc.dc_text(dc)
 	if _lp:
 		return _lp.dc_text(dc)
 	if _pc:
@@ -797,6 +843,8 @@ func dc_text(dc: int) -> String:
 
 
 func dc_hint() -> String:
+	if _fc:
+		return _fc.dc_hint()
 	if _lp:
 		return _lp.dc_hint()
 	if _pc:
@@ -805,6 +853,8 @@ func dc_hint() -> String:
 
 
 func bonus_text(bonus: int) -> String:
+	if _fc:
+		return _fc.bonus_text(bonus)
 	if _lp:
 		return _lp.bonus_text(bonus)
 	if _pc:
@@ -816,6 +866,8 @@ func bonus_text(bonus: int) -> String:
 
 
 func roll_text(r: Dictionary) -> String:
+	if _fc:
+		return _fc.roll_text(r)
 	if _lp:
 		return _lp.roll_text(r)
 	if _pc:
@@ -832,6 +884,8 @@ func roll_text(r: Dictionary) -> String:
 
 
 func roll_text_short(r: Dictionary) -> String:
+	if _fc:
+		return _fc.roll_text_short(r)
 	if _lp:
 		return _lp.roll_text_short(r)
 	if _pc:
@@ -842,6 +896,8 @@ func roll_text_short(r: Dictionary) -> String:
 
 
 func result_text(r: Dictionary) -> String:
+	if _fc:
+		return _fc.result_text(r)
 	if _lp or _pc:
 		return super.result_text(r)
 	return str(r.get("label", band_for(int(r.get("roll", 0))).get("label", "")))
@@ -854,6 +910,8 @@ func _combat() -> Dictionary:
 
 
 func initiative(u) -> int:
+	if _fc:
+		return _fc.initiative(u)
 	if _lp:
 		return _lp.initiative(u)
 	if _pc:
@@ -869,6 +927,8 @@ func initiative(u) -> int:
 func attack_bonus(user, ability: Dictionary) -> int:
 	if _lp:
 		return _lp.combat_dice(user)
+	if _fc:
+		return _fc.attack_bonus(user, ability)
 	if _pc:
 		return _pc.attack_bonus(user, ability)
 	if _ch:
@@ -888,6 +948,8 @@ func attack_skill(ability: Dictionary) -> String:
 func defense(u) -> int:
 	if _lp:
 		return _lp.combat_dice(u)
+	if _fc:
+		return _fc.defense(u)
 	if _ch or _pc:
 		return 0
 	return int(u.ac)
@@ -907,6 +969,8 @@ func defend_mod(u) -> int:
 func defense_against(attacker, target) -> int:
 	if _lp:
 		return _lp.combat_dice(target)
+	if _fc:
+		return _fc.defense(target)
 	if _pc:
 		return 0
 	if _ch:
@@ -922,6 +986,8 @@ func defense_against(attacker, target) -> int:
 
 
 func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
+	if _fc:
+		return _fc.attack_roll(user, ability, target, adv, dis, bonus, target_defense)
 	if _lp:
 		return _lp.attack_roll(user, bonus, target_defense)
 	if _pc:
@@ -970,6 +1036,8 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 
 
 func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
+	if _fc:
+		return _fc.hit_chance(bonus, target_defense, adv, dis)
 	if _lp:
 		return _lp.win_chance(bonus, target_defense)
 	if _pc:
@@ -1021,6 +1089,8 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 		return _lp.final_damage(dmg, roll)
 	if _pc:
 		return _pc.final_damage(_user, _ability, target, dmg, dmg_expr, roll)
+	if _fc:
+		return _fc.final_damage(_user, _ability, target, dmg, dmg_expr, roll)
 	if _ch:
 		return _ch.final_damage(_user, target, dmg, roll)
 	var c := _combat()
@@ -1140,6 +1210,8 @@ func _post(text: String) -> void:
 
 
 func effect_dc(_u) -> int:
+	if _fc:
+		return _fc.effect_dc(_u)
 	if _pc:
 		return _pc.effect_dc(_u)
 	return 10
@@ -1165,7 +1237,7 @@ func _on_unit_abilities(ctx: Dictionary) -> void:
 
 
 func _on_attack(ctx: Dictionary) -> void:
-	if _pc:
+	if _pc or _fc:
 		return
 	if _ch:
 		_ch.on_attack(ctx)
@@ -1216,6 +1288,9 @@ func recalc(u, m: Dictionary) -> void:
 		return
 	if _pc:
 		_pc.recalc(u, m)
+		return
+	if _fc:
+		_fc.recalc(u, m)
 		return
 	var seed = u.base.get("rs", {})   # creator-made characters: their starting rules state (stats, tags, text...)
 	if seed is Dictionary:
@@ -1268,6 +1343,8 @@ func track(tid: String, add: int) -> Array:
 ## {"clock": id, "add": n} | {"harm": n, "who": "leader"|"all"} | {"resource": id, "add": n} | {<meter id>: n}
 func dialogue_event(ev: Dictionary, party: Array) -> Array:
 	var out: Array = []
+	if _fc and ev.has("do"):   # compel / fate points
+		return _fc.dialogue_event(ev, party)
 	if _pc and ev.has("sanity"):
 		out.append_array(_pc.dialogue_event(ev, party))
 	if _ch and ev.has("do"):   # progress tracks, oracles, meters (challenge family)
@@ -1303,11 +1380,15 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 # --- Advancement -----------------------------------------------------------------------------------------
 
 func level_cap() -> int:
+	if _fc:
+		return 30
 	var a := _sec("advancement")
 	return 1 if str(a.get("mode", "none")) == "none" else int(a.get("level_cap", 1))
 
 
 func xp_for_level(level: int) -> int:
+	if _fc:
+		return maxi(0, level - 1) * _fc.growth_xp()
 	var xp: Array = _sec("advancement").get("xp", [])
 	if level <= 1 or xp.is_empty():
 		return 0
@@ -1315,6 +1396,8 @@ func xp_for_level(level: int) -> int:
 
 
 func can_level_up(u) -> bool:
+	if _fc:
+		return _fc.can_level_up(u)
 	if has_unspent(u):
 		return true   # grants left to spend (the level-up dialog)
 	if str(_sec("advancement").get("mode", "none")) != "xp":
@@ -1336,6 +1419,8 @@ func proficiency(_level: int) -> int:
 # --- Presentation -------------------------------------------------------------------------------------------
 
 func health_label() -> String:
+	if _fc:
+		return "Stress"
 	if _lp or _pc:
 		return "HP"
 	var hp := _list("resources").filter(func(r): return r is Dictionary and str(r.get("role", "")) == "hp")
@@ -1343,6 +1428,8 @@ func health_label() -> String:
 
 
 func defense_label() -> String:
+	if _fc:
+		return "Def"
 	if _pc:
 		return "Armour"
 	if _lp:
@@ -1361,6 +1448,8 @@ func hud_line(u) -> String:
 
 
 func sheet_lines(u) -> Array:
+	if _fc:
+		return _fc.sheet_lines(u)
 	if _lp:
 		return _lp.sheet_lines(u)
 	if _pc:
@@ -1394,6 +1483,8 @@ func sheet_lines(u) -> Array:
 
 
 func ui_path(kind: String) -> String:
+	if _fc:
+		return {"creator": "res://scenes/fate_creator.tscn", "level_up": "res://scripts/rulesets/custom/fate_advance_dialog.gd"}.get(kind, "")
 	if _pc:
 		return "res://scenes/brp_creator.tscn" if kind == "creator" else ""
 	if _lp:
@@ -1753,9 +1844,11 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		p.append("%s: resolution is required" % w)
 		res = {}
 	var fam := str(res.get("family", ""))
-	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile"])
+	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core"])
 	if fam == "percentile":
 		CustomPercentile.new(self).validate(sid, s, p, ab, un)
+	if fam == "fate_core":
+		CustomFateCore.new(self).validate(sid, s, p, ab, un)
 	if fam == "opposed_pool":
 		CustomLearnedPool.new(self).validate(sid, s, p, ab, un)
 	if fam == "challenge":

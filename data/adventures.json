@@ -364,7 +364,8 @@
 	"majestic": {
 		"name": "Majestic: Night Shift",
 		"desc": "Night shift for a team of new superheroes: a crime spree on the street leads to a warehouse, a rooftop and a secret lab. Find out who is behind it and stop them before the city wakes up.",
-		"ruleset": "fate",
+		"ruleset": "custom",
+		"system": "msr",
 		"room": "msr_street",
 		"spawn": "start",
 		"level": 1,
@@ -382,14 +383,13 @@
 			"msr_oracle"
 		],
 		"roster": [],
-		"credit": "Rules: the generic Fate engine, from the Fate Core System SRD (Evil Hat Productions, CC BY 3.0), with a homebrew superhero pack; the Majestic Superheroic Roleplaying SRD's own attribution is still pending (see data/rulesets/fate/LICENSE.md). Story: original, placeholder text. Art: Kenney (CC0) kits and LPC characters already in the repo.",
+		"credit": "Rules: the generic Fate engine, from the Fate Core System SRD (Evil Hat Productions, CC BY 3.0), with a homebrew superhero pack; the Majestic Superheroic Roleplaying SRD's own attribution is still pending (see data/systems/msr/LICENSE.md). Story: original, placeholder text. Art: Kenney (CC0) kits and LPC characters already in the repo.",
 		"rooms": [
 			"msr_street",
 			"msr_warehouse",
 			"msr_lab",
 			"msr_rooftop"
 		],
-		"pack": "majestic",
 		"music": "fathom",
 		"combat_music": "battle_dnb_short_circuit"
 	},
