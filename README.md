@@ -192,8 +192,9 @@ Attribution: `data/systems/ironsworn/LICENSE.md`.
 A small tactical mech ruleset: d20 + bonus vs Evasion (E-Defense for tech), accuracy and difficulty as the highest of N d6,
 HP with structure and stress tables, heat, armor, Overcharge, Barrage and Stabilize. Pilot and mech are one unit (frame +
 HASE + grit; the four HASE values ride on STR/DEX/INT/CON). Dialogue checks name pilot triggers (+2 per rank) or HASE stats and
-every check targets 10 (DC 13/16/19 = 1/2/3 difficulty dice). Rule data: `data/rulesets/lancer/` (ids `ln_*`); code:
-`scripts/rulesets/lancer/ruleset.gd`. It added the shared hooks `order_turns`, `can_use_ability`, `on_zero_hp`, `can_level_up`,
+every check targets 10 (DC 13/16/19 = 1/2/3 difficulty dice). It is the custom ruleset's `lancer` family
+(`scripts/rulesets/custom/lancer.gd`, docs/system_format.md "Lancer") with the system `data/systems/ln/` (ids `ln_*`;
+system.json's `lancer` section: frames, NPC classes, HASE presets, talents, structure/stress tables). It added the shared hooks `order_turns`, `can_use_ability`, `on_zero_hp`, `can_level_up`,
 `hud_line`, `unit_label`, the `"full"` action cost and the `ability_used` / `combat_end` / `ai_turn` events (see
 `docs/ruleset_layer.md`). Adventure `lancer` ("Relay Station": dock, yard, relay, core; `tools/build_lancer_rooms.tscn` writes only
 `rooms/ln_*.tscn`). Test: `-- --adventure lancer --lancer-test` ("[lancer] RESULT"). All rule text is our own wording and the

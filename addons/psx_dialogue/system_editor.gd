@@ -9,7 +9,7 @@ const DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
-const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "fitd", "modules", "band_on", "bands", "difficulty",
+const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "fitd", "lancer", "modules", "band_on", "bands", "difficulty",
 	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
@@ -657,14 +657,18 @@ func _resolution_section() -> void:
 	var r := _sub(data, "resolution")
 	var fam := str(r.get("family", "pool_keep"))
 	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core", "fitd"], "pool_keep", true)
+	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core", "fitd", "lancer"], "pool_keep", true)
 	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
 		"count": "count dice at or above a number", "fate": "4dF + modifier",
 		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play",
 		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss",
 		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use",
 		"fate_core": "4dF + approach on the ladder (Fate Core): aspects and fate points, stunts, stress and consequences",
-		"fitd": "d6 action pools keep the highest (Forged in the Dark): position/effect, stress/trauma, clocks, downtime"}.get(fam, ""))
+		"fitd": "d6 action pools keep the highest (Forged in the Dark): position/effect, stress/trauma, clocks, downtime",
+		"lancer": "mechs (Lancer): d20 vs 10 / Evasion / E-Defense, accuracy and difficulty d6s, heat, structure and stress"}.get(fam, ""))
+	if fam == "lancer":
+		_lancer_section()
+		return
 	if fam == "fitd":
 		_fitd_section()
 		return
@@ -763,6 +767,20 @@ func _opposed_section(r: Dictionary) -> void:
 func _family() -> String:
 	var r = data.get("resolution", {})
 	return str(r.get("family", "pool_keep")) if r is Dictionary else "pool_keep"
+
+
+## family lancer: the "lancer" section (docs/system_format.md, "Lancer"). The main numbers are a form; frames, NPC
+## classes and the structure/stress tables are nested objects, listed here and edited in system.json.
+func _lancer_section() -> void:
+	_heading(_form, "Lancer (pilot classes come from the frames)")
+	var c := _sub(data, "lancer")
+	var row := _row(_form, "start LL")
+	_int(row, c, "start_ll", 2, 0, 12)
+	_label(row, "LL cap")
+	_int(row, c, "ll_cap", 6, 1, 12)
+	for k in ["frames", "npc_classes", "talents", "structure_effects", "stress_effects"]:
+		row = _row(_form, k)
+		_label(row, ", ".join(_sub(c, k).keys().filter(func(x): return not str(x).begins_with("_"))) + "  (edit in system.json)")
 
 
 ## family fitd: the "fitd" section (docs/system_format.md, "Forged in the Dark"). Its four tables are nested objects

@@ -34,13 +34,13 @@ func open(u: Unit) -> void:
 		_box.remove_child(c)
 		c.queue_free()
 	_title.text = "%s: license level %d -> %d. Raise one mech skill by 1." % [u.display_name, u.level, u.level + 1]
-	var rs := Rules.ruleset as RulesetLancer
-	for k in RulesetLancer.HASE:
+	var rs := CustomLancer.find()
+	for k in CustomLancer.HASE:
 		var cur := rs.hase_value(u, k)
 		var b := Button.new()
 		b.text = "%s  %d -> %d" % [k.capitalize(), cur, cur + 1]
 		b.disabled = cur >= int(rs.lrules().get("hase_cap", 6))
-		b.pressed.connect(_pick.bind(str(RulesetLancer.HASE_STAT[k])))
+		b.pressed.connect(_pick.bind(str(CustomLancer.HASE_STAT[k])))
 		_box.add_child(b)
 	visible = true
 
