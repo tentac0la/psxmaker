@@ -397,7 +397,8 @@
 	"lancer": {
 		"name": "Relay Station (Lancer)",
 		"desc": "Your mech lance is sent to retake a relay station overrun by hostile drones and war machines. Fight through the dock and the yard, secure the relay and shut down the core.",
-		"ruleset": "lancer",
+		"ruleset": "custom",
+		"system": "ln",
 		"room": "ln_dock",
 		"spawn": "start",
 		"flags": {

@@ -1,5 +1,5 @@
 {
-	"_doc": "Lancer units (merged into units.json by GameData.content). Pilots: class = pilot class (scripts/rulesets/lancer/ruleset.gd class_table), stats = HASE on STR/DEX/INT/CON. Enemies: lancer.npc names an rules.json npc_classes entry; weapons are listed in abilities.",
+	"_doc": "Lancer units (merged into units.json by GameData.content). Pilots: class = pilot class (scripts/rulesets/custom/lancer.gd class_table), stats = HASE on STR/DEX/INT/CON. Enemies: lancer.npc names a system.json lancer.npc_classes entry; weapons are listed in abilities.",
 	"ln_pilot_everest": {
 		"name": "Anvil",
 		"class": "ln_pilot_everest",
@@ -37,8 +37,7 @@
 		"model": "kenney_space_astronauta",
 		"scale": 1.4,
 		"speed": 6.0,
-		"sight": 10,
-		"ruleset": "lancer"
+		"sight": 10
 	},
 	"ln_pilot_nelson": {
 		"name": "Cutter",
@@ -76,8 +75,7 @@
 		"model": "kenney_space_astronautb",
 		"scale": 1.4,
 		"speed": 7.5,
-		"sight": 10,
-		"ruleset": "lancer"
+		"sight": 10
 	},
 	"ln_pilot_swallowtail": {
 		"name": "Kite",
@@ -115,8 +113,7 @@
 		"model": "kenney_space_astronauta",
 		"scale": 1.4,
 		"speed": 9.0,
-		"sight": 10,
-		"ruleset": "lancer"
+		"sight": 10
 	},
 	"ln_pilot_goblin": {
 		"name": "Hex",
@@ -154,8 +151,7 @@
 		"model": "kenney_space_astronautb",
 		"scale": 1.4,
 		"speed": 7.5,
-		"sight": 10,
-		"ruleset": "lancer"
+		"sight": 10
 	},
 	"ln_grunt": {
 		"name": "Grunt drone",
@@ -187,8 +183,7 @@
 		"role": "aggressive",
 		"sight": 10,
 		"xp": 25,
-		"color": "#c04040",
-		"ruleset": "lancer"
+		"color": "#c04040"
 	},
 	"ln_berserker": {
 		"name": "Berserker",
@@ -203,8 +198,7 @@
 		"role": "aggressive",
 		"sight": 10,
 		"xp": 30,
-		"color": "#c04040",
-		"ruleset": "lancer"
+		"color": "#c04040"
 	},
 	"ln_sniper": {
 		"name": "Sniper turret",
@@ -219,8 +213,7 @@
 		"role": "ranged",
 		"sight": 10,
 		"xp": 30,
-		"color": "#c04040",
-		"ruleset": "lancer"
+		"color": "#c04040"
 	},
 	"ln_scout": {
 		"name": "Scout rover",
@@ -236,8 +229,7 @@
 		"role": "aggressive",
 		"sight": 10,
 		"xp": 25,
-		"color": "#c04040",
-		"ruleset": "lancer"
+		"color": "#c04040"
 	},
 	"ln_demolisher": {
 		"name": "Demolisher",
@@ -253,7 +245,6 @@
 		"role": "aggressive",
 		"sight": 10,
 		"xp": 60,
-		"color": "#c04040",
-		"ruleset": "lancer"
+		"color": "#c04040"
 	}
 }

@@ -6,7 +6,7 @@ the Lancer Third Party License; Lancer is copyright Massif Press. Own wording on
 ## Done
 - Shared hooks added with 5e-preserving defaults: `order_turns`, `can_use_ability`, `on_zero_hp`, `can_level_up`, `hud_line`,
   `unit_label`; ability cost `"full"`; Rules events `ability_used`, `combat_end`, `ai_turn`.
-- `scripts/rulesets/lancer/ruleset.gd`, `scripts/ui/lancer_level_up.gd`, data in `data/rulesets/lancer/` (rules, abilities,
+- `scripts/rulesets/custom/lancer.gd`, `scripts/ui/lancer_level_up.gd`, data in `data/systems/ln/` (rules, abilities,
   statuses, units (4 pilots + 6 enemies), items), Kenney Space/Factory/Tower Defense models.
 - Rooms `ln_dock/yard/relay/core` via `tools/build_lancer_rooms.tscn` (writes only `rooms/ln_*.tscn`), `[PLACEHOLDER]` dialogues
   (`ln_*`, `"ruleset": "lancer"`), adventure `lancer`, `scripts/tests/lancer_test.gd`.

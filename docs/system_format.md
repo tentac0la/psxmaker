@@ -80,7 +80,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` \| `fate_core` \| `fitd` | the dice model (`fitd`: "Forged in the Dark" below; `opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills"; `fate_core`: "Fate Core" below) |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` \| `fate_core` \| `fitd` \| `lancer` | the dice model (`lancer`: "Lancer" below; `fitd`: "Forged in the Dark" below; `opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills"; `fate_core`: "Fate Core" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -454,6 +454,23 @@ the best roll; a desperate check marks attribute XP. Events `{"type": "ruleset",
 | `engagement` | `bonus`, `bonus_if` | the engagement roll: sets `fitd_position` |
 | `bargain` | `clock`, `ticks`, `stress`, `text` | a devil's bargain taken: +1d on the next action roll (flag `fitd_bargain`), paid now by the clock and/or stress |
 
+## Lancer (`resolution.family: "lancer"`)
+Mech tactics after Lancer (unofficial, Lancer Third Party License; Lancer is copyright Massif Press; own wording and numbers).
+Code: `scripts/rulesets/custom/lancer.gd` (level-up dialog `scripts/ui/lancer_level_up.gd`). Example: `data/systems/ln/`.
+Like `fitd`, the system needs no `stats`/`skills`/`bands`; the validator checks the `lancer` section and the content.
+
+`resolution`: `{"family": "lancer", "die": 20}`. `lancer` (object): `frames` (id -> name, model, hp, evasion, edef, heat
+cap, speed, armor, size, weapons, systems, core; each frame makes a pilot class `ln_pilot_<frame>`), `npc_classes`
+(enemy templates), `hase_presets` (per frame; points sum to 2 + `start_ll`), `start_ll`, `ll_cap`, `ll_xp`, `talents`
+(id -> name; each is a status), `generic_actions`, `difficulty_by_dc`, `structure_table` / `stress_table` (d6 result ->
+effect id) with `structure_effects` / `stress_effects` (id -> {status, ...}), `square`, `model_scale`.
+
+Rules: checks and attacks are d20 + bonus vs 10 (checks), Evasion or E-Defense; accuracy adds the best of N d6, difficulty
+subtracts it; a dialogue dc becomes difficulty dice. Heat fills a meter (over the cap: stress damage and a stress-table
+roll); HP 0 costs a structure (structure-table roll); turns alternate sides (`order_turns`); full actions use both quick
+actions. Units: pilots carry `{"lancer": {"triggers": {...}}}`, enemies `{"lancer": {"npc": "<npc class>"}}`. Event:
+`{"type": "ruleset", "do": "repair"}` (field repair).
+
 ## Packs (sharing a system)
 A **pack** is a system plus, optionally, the adventures that use it, as a folder and a `.zip` with a manifest
 `pack.json` at its root. Story > Systems has **Export pack…** and **Import pack…**; the code is
@@ -511,7 +528,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
   change size (step dice d4..d12), wild dice, PbtA moves' outcome lists
-  outside combat (dialogue branches carry them; `on_<result>` covers attacks), Lancer heat/structure (FitD position/effect: the `fitd` family).
+  outside combat (dialogue branches carry them; `on_<result>` covers attacks) (FitD position/effect: the `fitd` family; Lancer heat/structure: the `lancer` family).
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
 - Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
 - Per-ability custom outcomes beyond the skill's `on_<result>` (only global bands).
@@ -555,6 +572,11 @@ ruleset `ironsworn` migrate to custom/ironsworn (meters keep their `ironsworn_*`
 - Professions are classes with ids `brp_<profession>` (the sample units' `profession` follows); `rules.json` maps became
   `{from, to}` record lists; units no longer carry `"ruleset": "brp"` (a BRP stat block is one with SIZ).
 - The content is merged like every system's (always), and validated by the custom ruleset's validator.
+
+## Lancer as data: differences from the coded `lancer` ruleset
+`data/systems/ln/` replaces `scripts/rulesets/lancer` and `data/rulesets/lancer/` (removed): `rules.json` became system.json's
+`lancer` section; the system id is `ln` (the prefix its ids and rooms already use); saves with ruleset `lancer` migrate to
+custom/ln. Dialogues say `"ruleset": "custom", "system": "ln"`. Units lost their `"ruleset": "lancer"` tag.
 
 ## FitD as data: differences from the coded `fitd` ruleset
 `data/systems/fitd/` replaces `scripts/rulesets/fitd` + `fitd_core` and `data/rulesets/fitd/` (removed): `rules.json`,

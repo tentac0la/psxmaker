@@ -1,6 +1,10 @@
 @tool
-class_name RulesetLancer
+class_name CustomLancer
 extends Ruleset
+## The custom ruleset's `resolution.family: "lancer"` (docs/system_format.md, "Lancer"); was scripts/rulesets/lancer.
+## RulesetCustom hands every rule method to this object while the active system uses that family (it extends Ruleset
+## only for the interface defaults). Numbers, frames, NPC classes and tables are system.json's `lancer` section
+## (data/systems/ln/); a new mech setting is a new system folder with family "lancer".
 ## Lancer (unofficial work published via the Lancer Third Party License; Lancer is copyright Massif Press).
 ## A small tactical mech ruleset in this project's own words: no Massif text, art or logos. The mechanics follow
 ## the published game's general shape (d20 + bonus against a target number, accuracy and difficulty as d6s,
@@ -14,7 +18,7 @@ extends Ruleset
 ##
 ## DICE. Checks and attacks are d20 + bonus. Accuracy (+N) adds the highest of N d6s, difficulty (-N) subtracts
 ## the highest of N d6s; they cancel one for one. Every check targets 10; a dialogue DC becomes difficulty dice
-## (rules.json difficulty_by_dc). An attack hits at or above Evasion (tech attacks: E-Defense); a total of 20+
+## (system.json lancer difficulty_by_dc). An attack hits at or above Evasion (tech attacks: E-Defense); a total of 20+
 ## is a crit (the damage is rolled twice, keep the higher). Armor takes flat damage off kinetic, explosive and
 ## energy hits; Exposed doubles them first. Heat damage goes on the heat meter instead of HP.
 ##
@@ -32,12 +36,43 @@ const HASE := ["hull", "agility", "systems", "engineering"]
 const HASE_STAT := {"hull": "str", "agility": "dex", "systems": "int", "engineering": "con"}
 const STAT_HASE := {"str": "hull", "dex": "agility", "int": "systems", "con": "engineering", "wis": "systems", "cha": "agility"}
 const DAMAGE_KINDS := ["kinetic", "explosive", "energy"]
-const DIR := "res://data/rulesets/lancer/"
 const PILOT_PREFIX := "ln_pilot_"
 const TARGET := 10
 
 var _rules: Dictionary = {}
 var _classes: Dictionary = {}
+
+
+var owner_rs = null   # the RulesetCustom that owns this (null: standalone, reads data/systems/<id>/ itself)
+
+
+func _init(owner = null, sid := "ln") -> void:
+	owner_rs = owner
+	id = sid
+
+
+## The lancer rules of the running custom ruleset (dialogs, tests), else a fresh one on system "ln".
+static func find() -> CustomLancer:
+	var ml = Engine.get_main_loop()
+	var rn = ml.root.get_node_or_null("Rules") if ml is SceneTree else null
+	var cr = rn.ruleset if rn != null else null
+	if cr is RulesetCustom and cr.family() == "lancer":
+		return cr._ln
+	return CustomLancer.new(null, "ln")
+
+
+func _system() -> Dictionary:
+	if owner_rs != null:
+		return owner_rs.sys()
+	return GameData.table("systems/%s/system" % id)
+
+
+## "rules" is system.json's `lancer` section; content tables are data/systems/<id>/<name>.json.
+func rule_table(table_name: String) -> Dictionary:
+	if table_name == "rules":
+		var v = _system().get("lancer", {})
+		return v if v is Dictionary else {}
+	return GameData.table("systems/%s/%s" % [id, table_name])
 
 
 # --- Data access -----------------------------------------------------------------------
@@ -76,11 +111,11 @@ func _ability_def(aid: String) -> Dictionary:
 
 
 func display_name() -> String:
-	return "Lancer (unofficial)"
+	return str(_system().get("meta", {}).get("name", "Lancer (unofficial)"))
 
 
 func tables() -> PackedStringArray:
-	return PackedStringArray(["units", "abilities", "statuses", "items"])   # content packs in data/rulesets/lancer/
+	return PackedStringArray()   # content lives in data/systems/<id>/ (merged like every system's)
 
 
 func supports_module(_module_id: String) -> bool:
@@ -923,7 +958,6 @@ func creator_finish(def: Dictionary, picks: Dictionary) -> void:
 	def["model"] = str(f.get("model", "kenney_space_astronauta"))
 	def["scale"] = float(lrules().get("model_scale", 1.4))
 	def["speed"] = float(f.get("speed", 4)) * float(lrules().get("square", 1.5))
-	def["ruleset"] = "lancer"
 	for k in ["skills", "resists", "background", "deity", "feats", "choices", "equipment", "ac"]:
 		def.erase(k)
 
@@ -976,20 +1010,15 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 func validate(p: Array) -> void:
 	var r := lrules()
 	if r.is_empty():
-		p.append("lancer: data/rulesets/lancer/rules.json is missing")
+		p.append("data/systems/%s/system.json: the lancer section is missing" % id)
 		return
 	var abil := GameData.content("abilities")
 	var stat := GameData.content("statuses")
 	var units := GameData.content("units")
 	var props := GameData.table("props")
-	for k in ["units", "abilities", "statuses"]:
-		var d := _json(DIR + k + ".json")
-		for key in d:
-			if not str(key).begins_with("_") and not str(key).begins_with("ln_"):
-				p.append("lancer %s.json: id '%s' must start with ln_" % [k, key])
 	for a in r.get("generic_actions", []):
 		if not abil.has(str(a)):
-			p.append("lancer rules.json generic_actions: unknown ability '%s'" % a)
+			p.append("lancer system.json lancer generic_actions: unknown ability '%s'" % a)
 	for fid in frames():
 		var f: Dictionary = frames()[fid]
 		for a in f.get("weapons", []) + f.get("systems", []) + [f.get("core", "")]:
@@ -1001,7 +1030,7 @@ func validate(p: Array) -> void:
 		if not props.has(str(f.get("model", ""))):
 			p.append("lancer frame %s: model '%s' is not in props.json" % [fid, f.get("model", "")])
 		if not r.get("hase_presets", {}).has(fid):
-			p.append("lancer rules.json hase_presets: missing %s" % fid)
+			p.append("lancer system.json lancer hase_presets: missing %s" % fid)
 		else:
 			var tot := 0
 			for k in HASE:
@@ -1016,19 +1045,19 @@ func validate(p: Array) -> void:
 				p.append("lancer npc class %s: unknown ability '%s'" % [nid, a])
 	for tid in r.get("talents", {}):
 		if not stat.has(str(tid)):
-			p.append("lancer rules.json talents: '%s' is not in statuses.json" % tid)
+			p.append("lancer system.json lancer talents: '%s' is not in statuses.json" % tid)
 	for key in ["structure_effects", "stress_effects"]:
 		for res in r.get(key, {}):
 			if str(res).begins_with("_"):
 				continue
 			var sid := str(r[key][res].get("status", ""))
 			if sid != "" and not stat.has(sid):
-				p.append("lancer rules.json %s %s: unknown status '%s'" % [key, res, sid])
+				p.append("lancer system.json lancer %s %s: unknown status '%s'" % [key, res, sid])
 	for tkey in ["structure_table", "stress_table"]:
 		var allowed: Array = r.get(tkey.replace("table", "effects"), {}).keys()
 		for roll in r.get(tkey, {}):
 			if not str(roll).begins_with("_") and str(r[tkey][roll]) not in allowed:
-				p.append("lancer rules.json %s %s: '%s' has no entry in %s" % [tkey, roll, r[tkey][roll], tkey.replace("table", "effects")])
+				p.append("lancer system.json lancer %s %s: '%s' has no entry in %s" % [tkey, roll, r[tkey][roll], tkey.replace("table", "effects")])
 	for uid in units:
 		if not str(uid).begins_with("ln_") or not units[uid] is Dictionary:
 			continue

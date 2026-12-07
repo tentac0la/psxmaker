@@ -202,19 +202,10 @@ docs/system_format.md).
 Retired as a coded ruleset: the Fate engine is the custom ruleset's `fate_core` family and Majestic is the system
 `data/systems/msr` (see docs/system_format.md, "Fate Core").
 
-## Lancer (data/rulesets/lancer)
-Unofficial work published via the Lancer Third Party License. Lancer is copyright Massif Press. Own wording only; every rule
-detail was written without the source book (see docs/wip_lancer.md for the uncertain ones).
-- Pilot and mech are one `Unit`: class = pilot class (`ln_pilot_<frame>`, from `class_table()`), HASE on STR/DEX/INT/CON,
-  `Unit.level` = license level (1..6, `level_cap`/`xp_for_level` from `ll_xp`, level-up raises one HASE through `Unit.asi`, own dialog
-  `ui_path("level_up")`). Enemies: `{"lancer": {"npc": "<npc class>"}}`. `recalc` derives HP, Evasion, speed, hit bonus and caches the rest
-  as unit meta `ln`; saved state (heat, structure/stress lost, offline systems, Overcharge count) lives in `Unit.rs`.
-- Attacks: `attack_roll` (d20 + bonus + accuracy dice; Locked On used up), `final_damage` (crit keeps the higher of two rolls, Exposed, armor, heat
-  damage onto the meter), reliable damage on a miss via the `attack_resolved` hook. Heat costs via `ability_used`; Barrage/Stabilize via
-  `perform_special`; AI via `ai_special` / `ai_turn`.
-- Content: `GameData.content` packs (`ln_*` ids; the validator checks the prefix). Creator: the shared one in array mode with picks (weapons,
-  systems, triggers, talents) through `creator_*`. Dialogue files carry `"ruleset": "lancer"`; the `{"type": "ruleset", "do": "repair"}` event is a field repair.
-- Test: `-- --adventure lancer --lancer-test`.
+## Lancer
+Retired as a coded ruleset: the engine is the custom ruleset's `lancer` family (`scripts/rulesets/custom/lancer.gd`) and the
+Relay Station content is the system `data/systems/ln` (see docs/system_format.md, "Lancer"). It added the shared hooks
+`order_turns`, `can_use_ability`, `on_zero_hp`, `can_level_up` and `unit_label`; RulesetCustom forwards them.
 
 ## Custom (data/systems)
 The data-driven ruleset: `scripts/rulesets/custom/ruleset.gd` reads `data/systems/<system>/system.json`; the format and what it

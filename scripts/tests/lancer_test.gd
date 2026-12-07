@@ -26,7 +26,7 @@ func run(m) -> void:
 	Engine.time_scale = 6.0
 	await _wait(1.0)
 	await talk_through([])
-	var rs: RulesetLancer = Rules.ruleset
+	var rs: CustomLancer = CustomLancer.find()
 	say("start: ruleset %s room %s party %s" % [rs.id, GameState.current_room, GameState.party_ids()])
 	_rules_checks(rs)
 	await _level_check(rs)
@@ -60,7 +60,7 @@ func talk_unit_obj(node_name: String, picks: Array) -> void:
 	await use_talk(node_name, picks)
 
 
-func _rules_checks(rs: RulesetLancer) -> void:
+func _rules_checks(rs: CustomLancer) -> void:
 	var p: Unit = main.party[0]
 	var info := rs.li(p)
 	ok("pilot derived", not info.is_empty() and p.max_hp >= 10 + 2 * int(info["hase"]["hull"]) and p.ac == 8 + int(info["hase"]["agility"]),
@@ -69,9 +69,9 @@ func _rules_checks(rs: RulesetLancer) -> void:
 	var hi := true
 	var lo := true
 	for i in 200:
-		hi = hi and int(RulesetLancer.accuracy_roll(2)["acc"]) >= 1 and int(RulesetLancer.accuracy_roll(2)["acc"]) <= 6
-		lo = lo and int(RulesetLancer.accuracy_roll(-1)["acc"]) <= -1 and int(RulesetLancer.accuracy_roll(-1)["acc"]) >= -6
-	ok("accuracy and difficulty dice", hi and lo and int(RulesetLancer.accuracy_roll(0)["acc"]) == 0)
+		hi = hi and int(CustomLancer.accuracy_roll(2)["acc"]) >= 1 and int(CustomLancer.accuracy_roll(2)["acc"]) <= 6
+		lo = lo and int(CustomLancer.accuracy_roll(-1)["acc"]) <= -1 and int(CustomLancer.accuracy_roll(-1)["acc"]) >= -6
+	ok("accuracy and difficulty dice", hi and lo and int(CustomLancer.accuracy_roll(0)["acc"]) == 0)
 	var c := rs.check(p, "assault", 10)
 	ok("check shape", c.has("total") and c.has("success") and int(c["total"]) == int(c["roll"]) + int(c["bonus"]) + int(c["acc"]))
 	ok("trigger bonus", rs.check_bonus(p, "assault") + rs.check_bonus(p, "hold_your_ground") == 4 or rs.check_bonus(p, "assault") == 2, "assault %d" % rs.check_bonus(p, "assault"))
@@ -126,7 +126,7 @@ func _rules_checks(rs: RulesetLancer) -> void:
 	rs.st(hot)["heat"] = 0
 
 
-func _level_check(rs: RulesetLancer) -> void:
+func _level_check(rs: CustomLancer) -> void:
 	var p: Unit = main.party[0]
 	var before := int(rs.li(p)["hase"]["hull"])
 	GameState.add_xp(100)
@@ -135,7 +135,7 @@ func _level_check(rs: RulesetLancer) -> void:
 	ok("level up raises hull", p.level == 3 and int(rs.li(p)["hase"]["hull"]) == before + 1 and int(rs.li(p)["grit"]) == 2, "hull %s grit %s" % [rs.li(p)["hase"]["hull"], rs.li(p)["grit"]])
 
 
-func _order_check(rs: RulesetLancer) -> void:
+func _order_check(rs: CustomLancer) -> void:
 	var o: Array = main.combat.order
 	var sides: Array = o.map(func(u): return u.party_side())
 	var alt := true
