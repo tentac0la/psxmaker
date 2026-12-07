@@ -180,7 +180,10 @@ func system_id() -> String:
 	if gs:
 		var adv := str(gs.adventure) if str(gs.adventure) != "" else str(gs.next_adventure)
 		if adv != "":
-			var a = GameData.table("adventures").get(adv, {})
+			# GameState's cached copy: this runs many times a frame (HUD, labels), and parsing
+			# adventures.json each time made frames take 50+ ms.
+			var advs: Dictionary = gs.adventures() if gs.has_method("adventures") else GameData.table("adventures")
+			var a = advs.get(adv, {})
 			if a is Dictionary and a.has("system"):
 				return str(a["system"])
 	var ids := system_ids()
