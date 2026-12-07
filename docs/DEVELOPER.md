@@ -30,7 +30,7 @@ every PR. Dice are real: run combat changes several times.
 | `scripts/tests/runner.gd` | test entry points (flag -> script) and the 5e smoke test |
 | `scripts/combat.gd`, `ai_controller.gd`, `unit.gd` | turns, AI scoring, a unit's stats/statuses/abilities |
 | `scripts/rulesets/<id>/ruleset.gd` | coded ruleset (5e); 24XX, PbtA, Shoes, Ironsworn, BRP, Fate (Majestic), FitD and Lancer are data systems (`data/systems/`) |
-| `scripts/rulesets/custom/ruleset.gd` | the data-driven ruleset that reads `data/systems/<id>/system.json` |
+| `scripts/rulesets/custom/ruleset.gd` | the data-driven ruleset that reads `data/systems/<id>/system.json`; its logic lives in static helpers beside it (`resolution.gd`, `combat_rules.gd`, `harm.gd`, `dialogue_events.gd`, `advancement.gd`, `validation.gd`) behind same-signature forwards |
 | `scripts/modules/<id>/module.gd` | optional rules (shove, stealth, terrain, reactions, weapon mastery, clash) |
 | `scripts/data_validator.gd` | every cross-file reference check; runs at boot |
 | `addons/psx_dialogue/` | Story screen (dialogue, adventures, systems, cutscenes...) |
