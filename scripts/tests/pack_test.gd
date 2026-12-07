@@ -45,6 +45,12 @@ static func run() -> int:
 	var r1 := PackCli.import_path(str(fu["zip"]), "skip", "", area, true)
 	expect.call(r1["ok"], "import fu zip into temp area: %s" % str(r1.get("errors", [])))
 	for p in paths:
+		if str(p) in SystemPack.MERGE_TABLES:   # merged tables hold only the pack's entries: each must equal the original
+			var got := SystemPack.GameData_table_at(area, str(p))
+			var orig := SystemPack.GameData_table_at("res://", str(p))
+			expect.call(not got.is_empty() and got.keys().all(func(k): return orig.has(k) and JSON.stringify(orig[k]) == JSON.stringify(got[k])),
+				"temp area entries of %s: %s" % [p, str(got.keys())])
+			continue
 		expect.call(FileAccess.get_file_as_bytes(area + str(p)) == FileAccess.get_file_as_bytes("res://" + str(p)), "temp area copy of " + str(p))
 	# --- import fu under a new id (rename): prefixes and references rewritten, validator clean
 	var r2 := PackCli.import_path(out + "/fu_classic", "rename", "pkfu", "res://", true)
@@ -100,6 +106,7 @@ static func run() -> int:
 
 
 static func _end(fails: Array, undo: Array) -> int:
+	undo.reverse()   # last import first: each undo restores the merge tables as they were before its own apply
 	for a in undo:
 		SystemPack.undo(a)
 	SystemPack.remove_tree(TMP)
