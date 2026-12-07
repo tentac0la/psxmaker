@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://qllklk34lfty"
 path.s3tc="res://.godot/imported/colormap.png-a2fbca1a7914182c1437c7450e419f9a.s3tc.ctex"
+path.etc2="res://.godot/imported/colormap.png-a2fbca1a7914182c1437c7450e419f9a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/kenney_survival/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-a2fbca1a7914182c1437c7450e419f9a.s3tc.ctex"]
+dest_files=["res://.godot/imported/colormap.png-a2fbca1a7914182c1437c7450e419f9a.s3tc.ctex", "res://.godot/imported/colormap.png-a2fbca1a7914182c1437c7450e419f9a.etc2.ctex"]
 
 [params]
 

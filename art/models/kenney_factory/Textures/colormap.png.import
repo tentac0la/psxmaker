@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5s5tx7bqbqms"
 path.s3tc="res://.godot/imported/colormap.png-93bf92eb8babce1befeffc8454e94ead.s3tc.ctex"
+path.etc2="res://.godot/imported/colormap.png-93bf92eb8babce1befeffc8454e94ead.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/kenney_factory/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-93bf92eb8babce1befeffc8454e94ead.s3tc.ctex"]
+dest_files=["res://.godot/imported/colormap.png-93bf92eb8babce1befeffc8454e94ead.s3tc.ctex", "res://.godot/imported/colormap.png-93bf92eb8babce1befeffc8454e94ead.etc2.ctex"]
 
 [params]
 

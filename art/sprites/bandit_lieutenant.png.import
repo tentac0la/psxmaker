@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7wjowkdoi0nt"
 path.s3tc="res://.godot/imported/bandit_lieutenant.png-f2368a3e81fcbed63944f7d85b5a27f1.s3tc.ctex"
+path.etc2="res://.godot/imported/bandit_lieutenant.png-f2368a3e81fcbed63944f7d85b5a27f1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/sprites/bandit_lieutenant.png"
-dest_files=["res://.godot/imported/bandit_lieutenant.png-f2368a3e81fcbed63944f7d85b5a27f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/bandit_lieutenant.png-f2368a3e81fcbed63944f7d85b5a27f1.s3tc.ctex", "res://.godot/imported/bandit_lieutenant.png-f2368a3e81fcbed63944f7d85b5a27f1.etc2.ctex"]
 
 [params]
 

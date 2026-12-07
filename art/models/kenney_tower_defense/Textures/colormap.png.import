@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvv7o63rcwy8a"
 path.s3tc="res://.godot/imported/colormap.png-aa8c22e4447b003bb8268c6c0be2e766.s3tc.ctex"
+path.etc2="res://.godot/imported/colormap.png-aa8c22e4447b003bb8268c6c0be2e766.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/models/kenney_tower_defense/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-aa8c22e4447b003bb8268c6c0be2e766.s3tc.ctex"]
+dest_files=["res://.godot/imported/colormap.png-aa8c22e4447b003bb8268c6c0be2e766.s3tc.ctex", "res://.godot/imported/colormap.png-aa8c22e4447b003bb8268c6c0be2e766.etc2.ctex"]
 
 [params]
 
