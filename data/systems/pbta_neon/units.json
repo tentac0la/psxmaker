@@ -3,7 +3,7 @@
 	"pbta_neon_muscle": {
 		"name": "[PLACEHOLDER] Muscle",
 		"class": "pbta_neon_muscle",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "neon",
 		"level": 1,
@@ -51,7 +51,7 @@
 	"pbta_neon_runner": {
 		"name": "[PLACEHOLDER] Runner",
 		"class": "pbta_neon_runner",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "neon",
 		"level": 1,
@@ -100,7 +100,7 @@
 	"pbta_neon_decker": {
 		"name": "[PLACEHOLDER] Decker",
 		"class": "pbta_neon_decker",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "neon",
 		"level": 1,
@@ -148,7 +148,7 @@
 	"pbta_neon_patch": {
 		"name": "[PLACEHOLDER] Patch",
 		"class": "pbta_neon_patch",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "neon",
 		"level": 1,

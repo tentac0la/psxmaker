@@ -1368,7 +1368,10 @@ func _combat_section() -> void:
 	_enum(r, op, "status", [""] + _content_ids("statuses"))
 	_label(r, "rounds")
 	_int(r, op, "rounds", 1, 0, 99)
-	_float(_row(_form, "defend partial harm x"), c, "defend_partial_damage", 0.5)
+	r = _row(_form, "defend partial harm x")
+	_float(r, c, "defend_partial_damage", 0.5)
+	_label(r, "rounding")
+	_enum(r, c, "partial_damage_rounding", ["up", "down"])
 	_check(_row(_form, "help action"), c, "help_action", "an action in a fight gets a downed ally up (BG3 Help)", false)
 
 

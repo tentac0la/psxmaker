@@ -151,7 +151,7 @@ static func validate() -> Array:
 	for f in GameData.file_ids("res://data/dialogue", "json"):
 		var dd := GameState.load_json("res://data/dialogue/%s.json" % f)
 		var nodes: Dictionary = dd.get("nodes", {})
-		var dlg_rs: Ruleset = null   # a dialogue written for one system names it: "ruleset": "pbta" (else: any adventure's ruleset)
+		var dlg_rs: Ruleset = null   # a dialogue written for one system names it: "ruleset": "custom" (else: any adventure's ruleset)
 		if dd.has("ruleset"):
 			if not Ruleset.exists(str(dd["ruleset"])):
 				p.append("dialogue %s: ruleset '%s' isn't registered" % [f, dd["ruleset"]])

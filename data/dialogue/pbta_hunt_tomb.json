@@ -1,7 +1,7 @@
 {
 	"_doc": "Hunters: the old tomb (Spout Lore). A clue: 10+ the clue, 7-9 the clue at a cost (the GM's move: harm), 6- nothing.",
 	"folder": "Hunters (PbtA)",
-	"ruleset": "pbta",
+	"ruleset": "custom",
 	"start": "look",
 	"nodes": {
 		"look": {

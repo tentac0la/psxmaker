@@ -3,7 +3,7 @@
 	"pbta_capes_powerhouse": {
 		"name": "[PLACEHOLDER] Powerhouse",
 		"class": "pbta_capes_powerhouse",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "capes",
 		"level": 1,
@@ -51,7 +51,7 @@
 	"pbta_capes_blur": {
 		"name": "[PLACEHOLDER] Blur",
 		"class": "pbta_capes_blur",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "capes",
 		"level": 1,
@@ -99,7 +99,7 @@
 	"pbta_capes_brain": {
 		"name": "[PLACEHOLDER] Brain",
 		"class": "pbta_capes_brain",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "capes",
 		"level": 1,
@@ -146,7 +146,7 @@
 	"pbta_capes_heart": {
 		"name": "[PLACEHOLDER] Heart",
 		"class": "pbta_capes_heart",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
 		"pack": "capes",
 		"level": 1,

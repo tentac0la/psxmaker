@@ -218,6 +218,7 @@
 		"damage": "weapon",
 		"critical_damage": "none",
 		"defend_partial_damage": 0.5,
+		"partial_damage_rounding": "down",
 		"class_damage_field": "damage"
 	},
 	"gm_moves": [

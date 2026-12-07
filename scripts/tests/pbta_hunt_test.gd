@@ -16,7 +16,7 @@ func run(m) -> void:
 	Engine.time_scale = 6.0
 	await _wait(1.0)
 	await talk_through([])
-	say("start: ruleset %s pack %s room %s party %s hp %s" % [Rules.ruleset.id, Rules.ruleset.pack_id(), GameState.current_room,
+	say("start: ruleset %s system %s room %s party %s hp %s" % [Rules.ruleset.id, Rules.ruleset.system_id(), GameState.current_room,
 		GameState.party_ids(), main.party.map(func(u): return "%d/%d" % [u.hp, u.max_hp])])
 	for i in 5:
 		if GameState.get_flag("clue_sheriff"):

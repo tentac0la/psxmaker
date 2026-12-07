@@ -152,6 +152,8 @@ How a dialogue's `"dc"` number enters the model.
 | `armor_max` | int | cap on armor |
 | `armor_mode` | enum `steps` \| `reduce` \| `target` | `steps`: armor is a modifier against the attacker and for the defender's roll; `reduce`: subtract from damage; `target`: armor + `defense_base` is the target number |
 | `defense_base` | int | for `armor_mode: target` |
+
+With `armor_mode: reduce`, an ability's `"piercing": N` ignores N points of the target's armor (also on counter-blows).
 | `wounded_at` | float | hp fraction at or below which `wounded_mod` applies (24XX: 0.5, Bloodied) |
 | `wounded_mod` | int | |
 | `absorb` | string | a meter that soaks harm before hp (fills toward its max) |
@@ -173,7 +175,8 @@ How a dialogue's `"dc"` number enters the model.
 | `damage` | enum `weapon` \| `by_band` | weapon/ability dice, or `damage_by_band` `{"partial": n, "success": n, "critical": n}` |
 | `critical_damage` | enum `none` \| `double` \| `max` | |
 | `on_partial_attack` | `{"status", "rounds"}` | 24XX: Exposed |
-| `defend_partial_damage` | float | harm scale on a partial defense (min 1) |
+| `defend_partial_damage` | float | harm scale on a partial defense |
+| `partial_damage_rounding` | enum `up` \| `down` | `up` (default): scaled harm rounds up and is at least 1; `down`: rounds down, can be 0 (PbtA) |
 | `class_damage_field` | string | `"CLASS"` in an ability's damage becomes this field of the user's class (PbtA: the playbook's `damage` die) |
 
 ## gm_moves (array, optional)
@@ -590,14 +593,16 @@ custom/msr. The genre packs became systems: a new genre is a new system folder u
 with the system id, so Majestic's system id is `msr`, the prefix its rooms already use). The adventure's `"pack"` is gone.
 
 ## PbtA as data: differences from the coded `pbta` ruleset
-`data/systems/pbta_hearth/` is the first PbtA pack moved to data (the other packs still run on `scripts/rulesets/pbta`).
+Every PbtA pack is a system: `data/systems/pbta_hunters`, `pbta_capes`, `pbta_neon`, `pbta_ashlands`, `pbta_hearth`.
 - Moves are `skills` (with `stat`), playbooks are `classes` (`base_hp` + the `con` score, `damage` die via `CLASS`),
-  threats' abilities keep `gm_move`, and the pack's GM moves are `gm_moves`. Core abilities/items/statuses (`pbta_*`)
-  are shared from `data/rulesets/pbta`.
+  threats' abilities keep `gm_move`, and the pack's GM moves are `gm_moves`; pack `trackers` are the system's
+  `trackers` (the dialogue event `{"type": "ruleset", "track": id, "add": n}`). Core abilities/items/statuses
+  (`pbta_*`) are shared from `data/rulesets/pbta` (no ruleset there any more).
 - 2d6 + stat via `sum` (2 dice, `stat_table` = the DW score table), bands 10+ `success` (STRONG HIT) / 7-9 `partial`
   (WEAK HIT) / 6- `fail` (MISS); advantage keeps the best two of 3d6, as before.
-- Combat: party first (by Dex); Strike (`hack_and_slash`) counters on 7-9 and 6-, Toss (`volley`) loses 1d6 on 7-9;
-  threats' GM moves are defended with the pack's defy stat (10+ avoids, 7-9 half, 6- full); armor reduces damage.
-- Differences: half damage on a weak defense rounds up (coded: down) and is at least 1; `piercing` is not read (no
-  hearth ability has it); results are named `success`/`partial`/`fail` with band labels; the creator is the custom one
-  (name and look, playbook with its picks, the pack's score array).
+- Combat: party first (by Dex); Strike (`hack_and_slash`) counters on 7-9 and 6-, Toss (`volley`) loses 1d6 on 7-9,
+  `cast_a_spell` on 7-9 drains the caster (`pbta_drained`, 3 rounds); threats' GM moves are defended with the pack's
+  defy stat (`combat.defend_skill`; 10+ avoids, 7-9 half rounded down, 6- full); armor reduces damage, less `piercing`.
+- Differences: results are named `success`/`partial`/`fail` with band labels; the creator is the custom one
+  (name and look, playbook with its picks, the pack's score array). The pack's `threats` list is not kept (threats
+  are the system's units without a class).
