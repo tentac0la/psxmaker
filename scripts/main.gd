@@ -1083,6 +1083,8 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Dialogue.active or room == null or dev.visible:
 		return
+	if _touch_input(event):
+		return
 	if event is InputEventKey and event.echo:
 		return
 	if event.is_action_pressed("rotate_left"):
@@ -1126,6 +1128,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ability_next") or event.is_action_pressed("ability_prev"):
 		_cycle_ability(1 if event.is_action_pressed("ability_next") else -1)
 	elif event.is_action_pressed("select"):
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return   # a finger's emulated click: _touch_input decides on release (tap vs swipe vs pinch)
 		if mode == Mode.EXPLORE:
 			_explore_click()
 		elif mode == Mode.COMBAT:
@@ -1447,6 +1451,59 @@ func _ability_hover(u: Unit) -> void:
 	else:
 		hud.set_hover(str(ab.get("name", "")))
 	path_preview.draw_rings(rings)
+
+
+# --- Touch (phones, tablets) ----------------------------------------------------------------
+# Tap = click (move / pick / act). One-finger horizontal swipe = rotate the camera 90°.
+# Two-finger pinch = zoom. UI buttons get taps through Godot's touch-to-mouse emulation as usual.
+
+const TAP_MAX_MOVE := 14.0      # px a finger may wander and still count as a tap
+const SWIPE_MIN := 60.0         # px of horizontal travel for a rotate swipe
+var _touches := {}              # finger index -> {"start": Vector2, "pos": Vector2}
+var _touch_multi := false       # two fingers were down during this gesture: no tap, no swipe
+var _pinch_dist := 0.0
+
+
+func _touch_input(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		var t := event as InputEventScreenTouch
+		if t.pressed:
+			_touches[t.index] = {"start": t.position, "pos": t.position}
+			if _touches.size() >= 2:
+				_touch_multi = true
+				_pinch_dist = _finger_spread()
+			return true
+		var info: Dictionary = _touches.get(t.index, {})
+		_touches.erase(t.index)
+		if info.is_empty() or _touch_multi:
+			if _touches.is_empty():
+				_touch_multi = false
+			return true
+		var d: Vector2 = t.position - (info["start"] as Vector2)
+		if d.length() <= TAP_MAX_MOVE:
+			if mode == Mode.EXPLORE:
+				_explore_click()
+			elif mode == Mode.COMBAT:
+				_combat_click()
+		elif absf(d.x) >= SWIPE_MIN and absf(d.x) > absf(d.y) * 1.5:
+			camera_rig.rotate_step(-1 if d.x > 0 else 1)
+		return true
+	if event is InputEventScreenDrag:
+		var dr := event as InputEventScreenDrag
+		if _touches.has(dr.index):
+			_touches[dr.index]["pos"] = dr.position
+		if _touches.size() >= 2 and _pinch_dist > 0.0:
+			var now := _finger_spread()
+			if absf(now - _pinch_dist) > 24.0:
+				camera_rig.zoom(-1.0 if now > _pinch_dist else 1.0)   # spread = zoom in
+				_pinch_dist = now
+		return true
+	return false
+
+
+func _finger_spread() -> float:
+	var ps: Array = _touches.values().map(func(v): return v["pos"])
+	return (ps[0] as Vector2).distance_to(ps[1]) if ps.size() >= 2 else 0.0
 
 
 # --- Picking -----------------------------------------------------------------------------
