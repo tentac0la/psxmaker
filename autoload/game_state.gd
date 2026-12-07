@@ -279,22 +279,25 @@ func default_player(cls := "fighter") -> Dictionary:
 		var cd: Dictionary = Rules.ruleset.class_table().get(cls, {})
 		c = {"class": cls, "level": 1, "ac": 10, "speed": 9, "color": "#e8d27a", "stats": cd.get("preset", {}).duplicate(),
 			"equipment": cd.get("equipment", {}).duplicate(), "background": "soldier", "feats": ["savage_attacker"]}
+	if units_db.has(cls):
+		c["from_unit"] = cls   # this unit became the player: don't also bring it along (see available())
 	c.erase("sprite")
 	c["name"] = "Hero"
 	c["appearance"] = Appearance.default_look()
 	return c
 
 
-## Party unit ids: the player first, then the companions from start.json minus the player's class.
+## Party unit ids: the player first, then the companions from start.json minus the player's own unit.
 func party_ids() -> Array:
 	if player_def.is_empty():
 		return active.slice(0, MAX_COMPANIONS + 1)
 	return ["player"] + active.filter(func(c): return available(c)).slice(0, MAX_COMPANIONS)
 
 
-## A recruited companion the player can take along: not the player's own class (they'd be twins).
+## A recruited companion the player can take along: anyone but the unit the player was made from
+## (default_player marks it "from_unit"). Companions of the same class are fine.
 func available(id: String) -> bool:
-	return id in roster and (player_def.is_empty() or str(units_db.get(id, {}).get("class", id)) != str(player_def.get("class", "")))
+	return id in roster and (player_def.is_empty() or id != str(player_def.get("from_unit", "player")))
 
 
 ## Adds a companion to the roster (dialogue event "recruit"). Joins the party if there's room.

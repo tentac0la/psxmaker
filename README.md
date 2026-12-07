@@ -566,7 +566,7 @@ finds `player`).
 `data/start.json`: `companions` travel with the player at the start (up to 3); `roster` are already
 recruited and wait at camp. Every class has a companion in `units.json` (sprite = its id). At camp,
 "[Change the party]" opens the party screen; whoever stays behind keeps their HP, gear and progress
-(saved as `bench`). The player's own class is never offered (no twins).
+(saved as `bench`). The unit the player was made from is never offered (no twins); companions of the same class are.
 Recruit in dialogue with `"event": {"type": "recruit", "unit": "warlock"}`: they join if there's room,
 otherwise they wait at camp; the room's copy of them leaves (add `"remove": false` to keep it).
 Any placed unit can have a `when` condition (Inspector) so it only appears once the story allows:
