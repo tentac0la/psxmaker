@@ -199,8 +199,8 @@
 	"pbta_hearth": {
 		"name": "Hearthside demo (PbtA)",
 		"desc": "Trouble has come to a cosy village: a fox and a bad-tempered goose are causing chaos. Your neighbours band together to set things right in this one-room demo of the hearth rules.",
-		"ruleset": "pbta",
-		"pack": "hearth",
+		"ruleset": "custom",
+		"system": "pbta_hearth",
 		"room": "pbta_hearth_demo",
 		"spawn": "start",
 		"flags": {

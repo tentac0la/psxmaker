@@ -469,6 +469,7 @@ func unit_mod(u, what: String, invoke: Array = []) -> int:
 		match str(mc.get("stat", "none")):
 			"value": m += stat_value(u, stat_id)
 			"mod": m += floori((stat_value(u, stat_id) - 10) / 2.0)
+			"table": m += stat_table_mod(stat_value(u, stat_id))
 	var gf := str(mc.get("gear_field", ""))
 	var gs = _gs()
 	if gf != "" and gs:
@@ -487,6 +488,18 @@ func unit_mod(u, what: String, invoke: Array = []) -> int:
 			m += int(t.get("roll_mod", 0))
 	m += wound_mod(u)
 	return _cap(m)
+
+
+## resolution.stat_table [[max score, modifier], ...] ascending (Dungeon World: 3 -> -3 ... 18 -> +3);
+## above the last row: the last row's modifier.
+func stat_table_mod(v: int) -> int:
+	var rows = _res().get("stat_table", [])
+	if not rows is Array or rows.is_empty():
+		return 0
+	for row in rows:
+		if row is Array and row.size() >= 2 and v <= int(row[0]):
+			return int(row[1])
+	return int(rows[rows.size() - 1][1]) if rows[rows.size() - 1] is Array else 0
 
 
 func check_bonus(u, what: String) -> int:
@@ -613,7 +626,17 @@ func _check(u, what: String, dc: int, advantage: bool, disadvantage: bool, invok
 	var a := (1 if advantage else 0) - (1 if disadvantage else 0)
 	var mod := unit_mod(u, what, invoke) + dc_mod(dc) + (a if _adv_mode() == "modifier" else 0)
 	var target := dc_target(dc) + _base_target(u, what)
-	return _result_dict(roll_for(u, mod, target, a if _adv_mode() == "keep" else 0), dc)
+	var r := _result_dict(roll_for(u, mod, target, a if _adv_mode() == "keep" else 0), dc)
+	_xp_on_fail(u, str(r["result"]))
+	return r
+
+
+## advancement.xp_on_fail: a party member's failed roll (check or attack) adds this to the party XP (PbtA: mark XP on a miss).
+func _xp_on_fail(u, result: String) -> void:
+	var n := int(_sec("advancement").get("xp_on_fail", 0))
+	var gs = _gs()
+	if n > 0 and gs and u and u.party_side() and RANK.get(result, 1) < 2:
+		gs.party_xp += n
 
 
 ## Dialogue/interactable check: "invoke": [tag ids]; "risk": n harm on a fail (risk_partial of it on a partial).
@@ -676,6 +699,8 @@ func die_faces() -> int:
 func dc_text(dc: int) -> String:
 	if _lp:
 		return _lp.dc_text(dc)
+	if str(_sec("difficulty").get("text", "")) != "":
+		return str(_sec("difficulty")["text"])   # fixed bands, dc unused (PbtA: "2d6: 10+ / 7-9 / 6-")
 	if str(_sec("difficulty").get("mode", "ladder")) == "target":
 		return "Target %d" % dc
 	return str(_rung(dc).get("label", "DC %d" % dc))
@@ -741,8 +766,13 @@ func attack_bonus(user, ability: Dictionary) -> int:
 	if user.party_side() or str(_combat().get("enemy_attack", "target_defends")) == "roll":
 		if not user.party_side():
 			return int(user.base.get("attack", 0)) + int(user.hit_bonus) + wound_mod(user)
-		return unit_mod(user, str(ability.get("skill", _combat().get("default_skill", ""))))
+		return unit_mod(user, attack_skill(ability))
 	return 0
+
+
+## The check an attack rolls: the ability's "skill", else its "move" (PbtA), else combat.default_skill.
+func attack_skill(ability: Dictionary) -> String:
+	return str(ability.get("skill", ability.get("move", _combat().get("default_skill", ""))))
 
 
 func defense(u) -> int:
@@ -787,9 +817,14 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 		var d := roll_for(target, dm, 0, -a if km else 0)
 		var t := result_of(int(d["value"]))
 		var avoided: bool = RANK.get(t, 1) >= 3
-		return {"roll": int(d["value"]), "total": int(d["value"]), "hit": not avoided, "crit": false, "tier": t, "rolls": d["rolls"],
+		var out := {"roll": int(d["value"]), "total": int(d["value"]), "hit": not avoided, "crit": false, "tier": t, "rolls": d["rolls"],
 			"damage_scale": float(_combat().get("defend_partial_damage", 0.5)) if t == "partial" else 1.0,
 			"note": "%s defends: %s%s" % [target.display_name, band_for(int(d["value"])).get("label", t), " (%s)" % d["spent"] if d["spent"] != "" else ""]}
+		var gm := str(ability.get("gm_move", ""))
+		if gm != "":   # gm_moves: the threat's move names what happens (and may move a tracker on a hit)
+			out["gm_move"] = gm
+			out["note"] = "GM move: %s; %s" % [str(_find("gm_moves", gm).get("name", ability.get("name", gm))), out["note"]]
+		return out
 	var mod := bonus + (0 if km else a)
 	var tgt := 0
 	if target_defense >= 400:
@@ -798,9 +833,20 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 		tgt = target_defense
 	var r := roll_for(user, mod, tgt, a if km else 0)
 	var t2 := result_of(int(r["value"]))
-	var sk := str(ability.get("skill", _combat().get("default_skill", "")))
-	return {"roll": int(r["value"]), "total": int(r["value"]), "hit": RANK.get(t2, 1) >= 2, "crit": t2 == "critical", "tier": t2, "rolls": r["rolls"],
+	var sk := attack_skill(ability)
+	var res := {"roll": int(r["value"]), "total": int(r["value"]), "hit": RANK.get(t2, 1) >= 2, "crit": t2 == "critical", "tier": t2, "rolls": r["rolls"],
 		"note": "%s %s%s" % [check_label(sk), band_for(int(r["value"])).get("label", t2), " (%s)" % r["spent"] if r["spent"] != "" else ""]}
+	# a skill's own outcome for this result (PbtA moves): skills[].on_partial / on_fail / ...
+	var eff = _find("skills", sk).get("on_" + t2, {})
+	if eff is Dictionary and user.party_side():
+		if bool(eff.get("counter", false)):
+			res["counter"] = true   # the target hits back (attack_resolved hook)
+		if str(eff.get("damage_minus", "")) != "":
+			res["damage_mod"] = -Dice.roll(str(eff["damage_minus"]))
+		if str(eff.get("status", "")) != "":
+			res["self_status"] = [str(eff["status"]), int(eff.get("rounds", 2))]
+	_xp_on_fail(user, t2)
+	return res
 
 
 func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
@@ -819,6 +865,14 @@ func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
 	else:
 		tgt = target_defense
 	return p_result(mod, ["partial", "success", "critical"], tgt, a if km else 0)
+
+
+## combat.class_damage_field: "CLASS" in an ability's damage is that field of the user's class (PbtA: the playbook die).
+func damage_expr(user, _ability: Dictionary, expr: String) -> String:
+	var f := str(_combat().get("class_damage_field", ""))
+	if f != "" and expr.contains("CLASS"):
+		expr = expr.replace("CLASS", str(user.class_def().get(f, "1d6")))
+	return expr
 
 
 func crit_extra(_dmg_expr: String) -> int:
@@ -852,6 +906,7 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 	var scale := float(roll.get("damage_scale", 1.0))
 	if dmg > 0 and scale < 1.0:
 		dmg = maxi(ceili(dmg * scale), 1)
+	dmg += int(roll.get("damage_mod", 0))   # a skill's on_<result>.damage_minus
 	if armor_mode() == "reduce" and target:
 		dmg -= int(target.ac)
 	dmg = maxi(dmg, 0)
@@ -986,11 +1041,36 @@ func _on_attack(ctx: Dictionary) -> void:
 	if op is Dictionary and str(op.get("status", "")) != "" and user.party_side() and str(roll.get("tier", "")) == "partial" and user.alive \
 			and not roll.has("damage_scale"):
 		user.add_status(str(op["status"]), int(op.get("rounds", 2)))
+	if roll.has("self_status") and user.alive:
+		user.add_status(str(roll["self_status"][0]), int(roll["self_status"][1]))
+	var gm := _find("gm_moves", str(roll.get("gm_move", "")))
+	if str(gm.get("track", "")) != "" and ctx.get("hit", false):
+		for line in track(str(gm["track"]), int(gm.get("add", 1))):
+			_post("  " + str(line))
 	var target = ctx.get("target")
+	if roll.get("counter", false) and target and is_instance_valid(target) and target.alive and user.alive and ctx.has("combat"):
+		_counter(target, user, ctx["combat"])
 	if target and target.alive:
 		for th in _sec("harm").get("thresholds", []):
 			if int(target.hp) <= int(th.get("at", 0)) and str(th.get("status", "")) != "":
 				target.add_status(str(th["status"]), int(th.get("rounds", 99)))
+
+
+## A counter-blow: the target's first plain attack in reach hits back, armor soaking it (skills[].on_<result>.counter).
+func _counter(t, u, combat) -> void:
+	for aid in t.abilities:
+		var a: Dictionary = t.ability(aid)
+		if str(a.get("type", "attack")) != "attack" or a.has("save"):
+			continue
+		if MoveRules.flat_dist(t.global_position, u.global_position) > float(a.get("range", 1.6)) + 0.4:
+			return
+		var dmg := Dice.roll(combat.damage_expr(t, a))
+		if armor_mode() == "reduce":
+			dmg -= int(u.ac)
+		dmg = maxi(dmg, 0)
+		var taken: int = u.take_damage(dmg, str(a.get("element", ""))) if dmg > 0 else 0
+		_post("  %s hits back (%s): %d" % [t.display_name, a.get("name", aid), taken])
+		return
 
 
 # --- Units ----------------------------------------------------------------------------------------------
@@ -1011,6 +1091,8 @@ func recalc(u, m: Dictionary) -> void:
 	var cd: Dictionary = u.class_def()
 	if not cd.is_empty():
 		u.max_hp = int(cd.get(str(h.get("hp_field", "hp")), 6)) + int(m.get("hp", 0))
+		if str(h.get("hp_stat", "")) != "":   # PbtA: base HP + the CON score
+			u.max_hp += stat_value(u, str(h["hp_stat"]))
 	else:
 		u.max_hp = int(u.base.get("hp", 4)) + int(m.get("hp", 0))
 	u.max_hp += int(u.rs.get("max_hp_bonus", 0))   # zero-hp table rows (Cairn scars)
@@ -1046,8 +1128,8 @@ func track(tid: String, add: int) -> Array:
 ## {"clock": id, "add": n} | {"harm": n, "who": "leader"|"all"} | {"resource": id, "add": n} | {<meter id>: n}
 func dialogue_event(ev: Dictionary, party: Array) -> Array:
 	var out: Array = []
-	if ev.has("clock"):
-		out.append_array(track(str(ev["clock"]), int(ev.get("add", 1))))
+	if ev.has("clock") or ev.has("track"):   # "track" = the coded PbtA spelling
+		out.append_array(track(str(ev.get("clock", ev.get("track", ""))), int(ev.get("add", 1))))
 	if ev.has("harm"):
 		var who: Array = party.filter(func(u): return u.alive)
 		if str(ev.get("who", "leader")) != "all" and not who.is_empty():
@@ -1530,7 +1612,19 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 	var mc = res.get("modifiers", {})
 	if mc is Dictionary:
 		_enum(p, w, "resolution.modifiers.rank", mc.get("rank", "none"), ["none", "add"])
-		_enum(p, w, "resolution.modifiers.stat", mc.get("stat", "none"), ["none", "value", "mod"])
+		_enum(p, w, "resolution.modifiers.stat", mc.get("stat", "none"), ["none", "value", "mod", "table"])
+		if str(mc.get("stat", "")) == "table" and (not res.get("stat_table", []) is Array or res.get("stat_table", []).is_empty()):
+			p.append("%s: resolution.stat_table must list [max score, modifier] rows for modifiers.stat table" % w)
+	for gmv in _list("gm_moves", sid):
+		if not gmv is Dictionary or str(gmv.get("id", "")) == "":
+			p.append("%s: gm_moves entries need an id" % w)
+		elif str(gmv.get("track", "")) != "" and not s.get("trackers", {}).has(str(gmv["track"])):
+			p.append("%s: gm_moves.%s.track '%s' is not a tracker" % [w, gmv["id"], gmv["track"]])
+	for x in _list("skills", sid):
+		for res_k in RESULTS:
+			var eff = x.get("on_" + res_k, {}) if x is Dictionary else {}
+			if eff is Dictionary and str(eff.get("status", "")) != "" and not st.has(str(eff["status"])):
+				p.append("%s: skills.%s.on_%s.status '%s' is not a status" % [w, x.get("id", ""), res_k, eff["status"]])
 	_enum(p, w, "band_on", s.get("band_on", "value"), ["value", "margin"])
 	var bands := _list("bands", sid)
 	if bands.is_empty():

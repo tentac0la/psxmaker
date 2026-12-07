@@ -181,8 +181,8 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
   10+ avoids, 7-9 half, 6- full. A GM move may move a tracker (clock / resource).
 - Dialogue: moves are check ids; 7-9 goes to `"partial"`. Trackers: event `{"type": "ruleset", "track": "heat", "add": 1}`
   (flags `track_<id>`, `track_<id>_full`). Relationship moves use the approval system (`"approve"`).
-- Packs: hunters (full 4-room adventure `pbta_hunters`), capes, neon, ashlands, hearth (one-room demos `pbta_<pack>`).
-- Tests: `-- --adventure pbta_hunters --hunt-test` ("[hunt] RESULT"); `-- --adventure pbta_hearth --pbta-pack-smoke` ("[pbta-pack] DONE 5/5").
+- Packs: hunters (full 4-room adventure `pbta_hunters`), capes, neon, ashlands (one-room demos `pbta_<pack>`); hearth moved to data (`data/systems/pbta_hearth`, custom ruleset).
+- Tests: `-- --adventure pbta_hunters --hunt-test` ("[hunt] RESULT"); `-- --adventure pbta_hunters --pbta-pack-smoke` ("[pbta-pack] DONE 5/5": four coded packs plus `data/systems/pbta_hearth`).
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
 

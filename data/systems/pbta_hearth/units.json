@@ -3,9 +3,8 @@
 	"pbta_hearth_gardener": {
 		"name": "[PLACEHOLDER] Gardener",
 		"class": "pbta_hearth_gardener",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
-		"pack": "hearth",
 		"level": 1,
 		"speed": 9,
 		"color": "#c94a4a",
@@ -50,9 +49,8 @@
 	"pbta_hearth_tinker": {
 		"name": "[PLACEHOLDER] Tinker",
 		"class": "pbta_hearth_tinker",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
-		"pack": "hearth",
 		"level": 1,
 		"speed": 9,
 		"color": "#4ac96a",
@@ -97,9 +95,8 @@
 	"pbta_hearth_neighbor": {
 		"name": "[PLACEHOLDER] Neighbor",
 		"class": "pbta_hearth_neighbor",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
-		"pack": "hearth",
 		"level": 1,
 		"speed": 9,
 		"color": "#8a8a8a",
@@ -144,9 +141,8 @@
 	"pbta_hearth_wanderer": {
 		"name": "[PLACEHOLDER] Wanderer",
 		"class": "pbta_hearth_wanderer",
-		"ruleset": "pbta",
+		"ruleset": "custom",
 		"kind": "character",
-		"pack": "hearth",
 		"level": 1,
 		"speed": 9,
 		"color": "#6a4ac9",

@@ -149,7 +149,7 @@ into the shared tables at boot; their ids start with `brp_`). Run it with `-- --
 
 ### PbtA (`pbta`, Dungeon World SRD, CC-BY 3.0)
 A general Powered-by-the-Apocalypse engine; every genre is a data pack in `data/rulesets/pbta/packs/<pack>/`
-(hunters, capes, neon, ashlands, hearth). 2d6 + stat, 10+ / 7-9 (dialogue `"partial"`) / 6-; moves are actions,
+(hunters, capes, neon, ashlands; hearth now runs as the data system `data/systems/pbta_hearth`, see docs/system_format.md). 2d6 + stat, 10+ / 7-9 (dialogue `"partial"`) / 6-; moves are actions,
 GM moves are enemy turns, armor soaks damage, trackers are clocks/resources. Details, tests and the consolidated
 `Ruleset` interface: `docs/ruleset_layer.md`. Attribution: `data/rulesets/pbta/LICENSE.md`.
 

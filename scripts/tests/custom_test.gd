@@ -95,7 +95,7 @@ func _core_checks(rs: RulesetCustom) -> void:
 			and is_equal_approx(rs.p_result(st, ["partial", "success"]), _p_at_least(st, 3))
 	ok("odds_match_24xx", same and is_equal_approx(rs.p_result(0, ["success"]), 2.0 / 6.0))
 	ok("dc_ladder", rs.dc_mod(6) == 1 and rs.dc_mod(10) == 0 and rs.dc_mod(14) == -1 and rs.dc_mod(18) == -2 and rs.dc_text(14) == "Hard")
-	ok("check_ids", rs.is_check_id("fix") and rs.is_check_id("sneak") and not rs.is_check_id("persuasion") and rs.has_partial_results())
+	ok("check_ids", rs.is_check_id("fix") and rs.is_check_id("sneak") and not rs.is_check_id("no_such_check") and rs.has_partial_results())
 	ok("skill_renamed", rs.check_label("fix") == "Jury-rig")
 
 

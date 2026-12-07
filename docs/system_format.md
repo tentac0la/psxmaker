@@ -28,7 +28,8 @@ a dice tester, and the validator's problems).
 
 Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
 `data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation),
-`data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`).
+`data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`),
+`data/systems/pbta_hearth/` (the PbtA "hearth" pack: 2d6 + stat moves, GM moves; runs `pbta_hearth`).
 
 ---
 
@@ -54,10 +55,14 @@ Chains collapse (`a`->`b` then `b`->`c` also records `a`->`c`). Deleting a recor
 else the unit's `"stats"` in units.json, else `default`.
 
 ## skills (array)
-`{"id", "name", "text"?, "stat"?}`. Skill ids are the **check ids** dialogues name. `stat` = the stat the
+`{"id", "name", "text"?, "stat"?, "on_partial"?, "on_fail"?, ...}`. Skill ids are the **check ids** dialogues name. `stat` = the stat the
 skill keys off (its value is added per `resolution.modifiers.stat`). A unit is **trained** in a skill if it is
 in its class's `skills`, its own `"skills"` list, or a background/pick gave it; a unit's `"skill_ranks"`
 (`{id: n}`) gives ranks. A check may also name a stat id directly.
+`on_<result>` (`partial`, `fail`, `success`, ...; PbtA move outcomes) applies when a **party attack** rolls this skill and
+gets that result: `{"counter": true}` (the target's first plain attack in reach hits back, armor soaking it),
+`{"damage_minus": "1d6"}` (taken off the damage), `{"status": id, "rounds": n}` (on the attacker). An ability names
+the skill it rolls with `"skill"` or `"move"` (else `combat.default_skill`).
 
 ## tags (array, optional)
 Free-text descriptor slots (FU's Body/Mind/Edge/Flaw): `{"id", "name", "roll_mod", "auto"}`. A unit carries
@@ -79,6 +84,7 @@ tag to every roll (rarely right).
 | `advantage` | enum `modifier` \| `keep` | `modifier`: advantage = +1 modifier, disadvantage = -1 (a step for pools); `keep` (`sum` only): roll one extra die, drop the lowest (advantage) or highest |
 | `modifiers` | object | where the modifier comes from, below |
 | `base_target` | enum `none` \| `stat` \| `skill` \| `stat_plus_skill` | `direction: under`: the number to roll under |
+| `stat_table` | array `[max score, modifier]` | ascending; `modifiers.stat: table` uses the first row whose max >= the score (above the last row: its modifier). Dungeon World: `[[3,-3],[5,-2],[8,-1],[12,0],[15,1],[17,2],[18,3]]` |
 
 `modifiers` (all optional ints/enums; the sum is the roll's modifier: steps for `pool_keep`, extra dice for
 `count`, a flat add for `sum`/`fate`):
@@ -86,7 +92,7 @@ tag to every roll (rarely right).
 |---|---|---|
 | `trained` | int | added when the unit is trained in the checked skill (24XX: 1) |
 | `rank` | enum `none` \| `add` | add the unit's `skill_ranks[skill]` |
-| `stat` | enum `none` \| `value` \| `mod` | add the keyed stat's value, or `(value - 10) / 2` |
+| `stat` | enum `none` \| `value` \| `mod` \| `table` | add the keyed stat's value, `(value - 10) / 2`, or its row in `resolution.stat_table` |
 | `gear_field` | string | item field `{skill: n, "*": n}` added while equipped (24XX: `steps`) |
 | `statuses` | bool | add the unit's status `mods.hit` (shared status format) |
 
@@ -113,6 +119,7 @@ How a dialogue's `"dc"` number enters the model.
 | `ladder` | array `{"max_dc", "mod", "label"}` | ascending; the first rung with `dc <= max_dc` (last rung otherwise) |
 | `hint` | string | editor hint text for the dc field |
 | `opposed` | int | the dc used when a dialogue check is contested (`vs`) |
+| `text` | string | fixed text for every check's difficulty when the bands ignore the dc (PbtA: `2d6: 10+ / 7-9 / 6-`) |
 
 ## resources (array)
 `{"id", "name", "min", "max", "start", "role", "refresh", "hud", "spend"}`.
@@ -130,6 +137,7 @@ How a dialogue's `"dc"` number enters the model.
 | Field | Type | Meaning |
 |---|---|---|
 | `hp_field` | string | class field with max hp (24XX: `base_hp`); units without a class use their `"hp"` |
+| `hp_stat` | string | a stat whose score is added to a class unit's max hp (PbtA: `con`) |
 | `armor_field` | string | unit field with armor (24XX: `armor`); plus gear/status `mods.ac` |
 | `armor_max` | int | cap on armor |
 | `armor_mode` | enum `steps` \| `reduce` \| `target` | `steps`: armor is a modifier against the attacker and for the defender's roll; `reduce`: subtract from damage; `target`: armor + `defense_base` is the target number |
@@ -156,10 +164,16 @@ How a dialogue's `"dc"` number enters the model.
 | `critical_damage` | enum `none` \| `double` \| `max` | |
 | `on_partial_attack` | `{"status", "rounds"}` | 24XX: Exposed |
 | `defend_partial_damage` | float | harm scale on a partial defense (min 1) |
+| `class_damage_field` | string | `"CLASS"` in an ability's damage becomes this field of the user's class (PbtA: the playbook's `damage` die) |
+
+## gm_moves (array, optional)
+`{"id", "name", "text", "track"?, "add"?}`. A threat ability with `"gm_move": id` attacks as that GM move: with
+`enemy_attack: target_defends` the target rolls `defend_skill` (PbtA's "act under pressure"); the attack note names the
+move, and on a hit `track` (a `trackers` id) moves by `add`.
 
 ## trackers
 `{id: {"name", "max", "start"}}`, flag `<tracker_flag_prefix><id>` and `..._full`. Event
-`{"type": "ruleset", "clock": id, "add": n}`. Also `{"harm": n, "who": "leader"|"all"}`.
+`{"type": "ruleset", "clock": id, "add": n}` (or `"track": id`, the coded PbtA spelling). Also `{"harm": n, "who": "leader"|"all"}`.
 
 ## advancement
 `rank_cap`: `fixed` (default: `max_rank` for every skill) \| `stat` (a skill's ranks are capped by its stat's value, and by `max_rank`).
@@ -172,6 +186,7 @@ How a dialogue's `"dc"` number enters the model.
 | `per_level` | object `{"stat_points", "skill_ranks", "picks"}` | grants each new level adds to `Unit.rs["unspent"]` |
 | `pick_list` | string | the `lists` id level-up picks come from (required when `per_level.picks` > 0) |
 | `max_rank` | int | the highest skill rank a level-up rank can reach (default 99) |
+| `xp_on_fail` | int | a party member's failed or fumbled roll (checks and attacks) adds this to the party XP (PbtA: mark XP on a miss); works with any `mode` |
 
 The level-up dialog (`scripts/rulesets/custom/level_up_dialog.gd`, the ruleset's `ui_path("level_up")`) gains the level
 and spends grants one at a time: a stat point raises a stat by 1 (up to its `max`, into `rs.stats`), a skill rank adds
@@ -339,11 +354,11 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
-  change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves with
-  move-specific outcome lists, FitD position/effect, Fate invokes/compels, Lancer heat/structure.
+  change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves' outcome lists
+  outside combat (dialogue branches carry them; `on_<result>` covers attacks), FitD position/effect, Fate invokes/compels, Lancer heat/structure.
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
 - Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
-- Per-ability custom outcomes (only global bands), counter-attacks, clocks driven by combat.
+- Per-ability custom outcomes beyond the skill's `on_<result>` (only global bands).
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
   boxes of different sizes, consequences.
 - Skill improvement by use outside the `opposed_pool` family; level-up grants other than stat points, skill ranks and list
@@ -368,3 +383,16 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
   coded ruleset).
 - Initiative, Edge, risk, Bloodied, Exposed, half harm, trackers (`x24_track_` flags) and the creator behave the same; the
   test compares pool odds and hit chances numerically against `Ruleset24xx`.
+
+## PbtA as data: differences from the coded `pbta` ruleset
+`data/systems/pbta_hearth/` is the first PbtA pack moved to data (the other packs still run on `scripts/rulesets/pbta`).
+- Moves are `skills` (with `stat`), playbooks are `classes` (`base_hp` + the `con` score, `damage` die via `CLASS`),
+  threats' abilities keep `gm_move`, and the pack's GM moves are `gm_moves`. Core abilities/items/statuses (`pbta_*`)
+  are shared from `data/rulesets/pbta`.
+- 2d6 + stat via `sum` (2 dice, `stat_table` = the DW score table), bands 10+ `success` (STRONG HIT) / 7-9 `partial`
+  (WEAK HIT) / 6- `fail` (MISS); advantage keeps the best two of 3d6, as before.
+- Combat: party first (by Dex); Strike (`hack_and_slash`) counters on 7-9 and 6-, Toss (`volley`) loses 1d6 on 7-9;
+  threats' GM moves are defended with the pack's defy stat (10+ avoids, 7-9 half, 6- full); armor reduces damage.
+- Differences: half damage on a weak defense rounds up (coded: down) and is at least 1; `piercing` is not read (no
+  hearth ability has it); results are named `success`/`partial`/`fail` with band labels; the creator is the custom one
+  (name and look, playbook with its picks, the pack's score array).
