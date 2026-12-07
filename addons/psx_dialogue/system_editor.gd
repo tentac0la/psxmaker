@@ -1,5 +1,15 @@
 @tool
+class_name PsxSystemEditor
 extends StoryBase
+const _Meta := preload("res://addons/psx_dialogue/system_sections/meta.gd")
+const _Resolution := preload("res://addons/psx_dialogue/system_sections/resolution.gd")
+const _Tester := preload("res://addons/psx_dialogue/system_sections/tester.gd")
+const _Harm := preload("res://addons/psx_dialogue/system_sections/harm.gd")
+const _Combat := preload("res://addons/psx_dialogue/system_sections/combat.gd")
+const _Content := preload("res://addons/psx_dialogue/system_sections/content.gd")
+const _Classes := preload("res://addons/psx_dialogue/system_sections/classes.gd")
+const _Creator := preload("res://addons/psx_dialogue/system_sections/creator.gd")
+const _Packs := preload("res://addons/psx_dialogue/system_sections/packs.gd")
 ## Story > Systems: edit a data-driven rule system, data/systems/<id>/system.json (docs/system_format.md,
 ## played by the `custom` ruleset). One form per section of the format, a table of result bands with
 ## live odds, a dice tester, and the same Problems the game's validator reports.
@@ -626,148 +636,20 @@ func _records(parent: Control, arr: Array, cols: Array, template: Dictionary, re
 
 
 func _meta_section() -> void:
-	_heading(_form, "Meta (who made these rules; all required but desc)")
-	var m := _sub(data, "meta")
-	for k in ["name", "version", "author", "licence", "credit", "source_url"]:
-		_text(_row(_form, k), m, k, {"licence": "e.g. CC BY 4.0", "credit": "the attribution line the licence asks for"}.get(k, ""), true)
-	_text(_row(_form, "desc"), m, "desc")
-	# the character creator's "?" panel: plain-language guide (core roll, what the stats mean, what to pick)
-	var hr := _row(_form, "help text")
-	var te := TextEdit.new()
-	te.text = str(data.get("help", ""))
-	te.custom_minimum_size = Vector2(360, 90)
-	te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	te.text_changed.connect(func(): data["help"] = te.text; _changed())
-	hr.add_child(te)
+	_Meta._meta_section(self)
 
 
 func _checks_section() -> void:
-	_heading(_form, "Stats")
-	_hint(_form, "Numbers a character has (stored per unit in its rules state, not the engine's six scores). May be empty.")
-	_records(_form, _arr("stats"), [{"k": "id"}, {"k": "name"}, {"k": "min", "t": "int"}, {"k": "max", "t": "int", "d": 10},
-		{"k": "default", "t": "int"}, {"k": "desc"}], {"id": "", "name": "", "min": 0, "max": 10, "default": 0})
-	_heading(_form, "Skills (the check ids dialogues name)")
-	_records(_form, _arr("skills"), [{"k": "id"}, {"k": "name"}, {"k": "stat", "t": "enum", "o": [""] + _ids("stats")}, {"k": "text"}]
-		+ ([{"k": "stats", "t": "ids", "o": _ids("stats") + _ids("resources"), "h": "stats (best rolled)"}] if _family() == "challenge" else [])
-		+ ([{"k": "base", "t": "int", "h": "base %"}, {"k": "base_stat", "t": "enum", "o": [""] + _ids("stats"), "h": "or stat"},
-			{"k": "base_x", "t": "int", "d": 1, "h": "x"}, {"k": "group"}] if _family() == "percentile" else []),
-		{"id": "", "name": ""})
-	_heading(_form, "Tags (free-text descriptors, FU style)")
-	_records(_form, _arr("tags"), [{"k": "id"}, {"k": "name"}, {"k": "roll_mod", "t": "int"}, {"k": "auto", "t": "bool"}],
-		{"id": "", "name": "", "roll_mod": 1})
+	_Meta._checks_section(self)
 
 
 func _resolution_section() -> void:
-	_heading(_form, "Resolution (the dice)")
-	var r := _sub(data, "resolution")
-	var fam := str(r.get("family", "pool_keep"))
-	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core", "fitd", "lancer"], "pool_keep", true)
-	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
-		"count": "count dice at or above a number", "fate": "4dF + modifier",
-		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play",
-		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss",
-		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use",
-		"fate_core": "4dF + approach on the ladder (Fate Core): aspects and fate points, stunts, stress and consequences",
-		"fitd": "d6 action pools keep the highest (Forged in the Dark): position/effect, stress/trauma, clocks, downtime",
-		"lancer": "mechs (Lancer): d20 vs 10 / Evasion / E-Defense, accuracy and difficulty d6s, heat, structure and stress"}.get(fam, ""))
-	if fam == "lancer":
-		_lancer_section()
-		return
-	if fam == "fitd":
-		_fitd_section()
-		return
-	if fam == "fate_core":
-		_fate_core_section()
-		return
-	if fam == "percentile":
-		_percentile_section()
-		return
-	if fam == "opposed_pool":
-		_opposed_section(r)
-		return
-	if fam == "challenge":
-		_challenge_section()
-		return
-	row = _row(_form, "dice")
-	_int(row, r, "dice", 1, 0, 20)
-	if fam != "fate":
-		_label(row, "die faces")
-		_int(row, r, "die", 6, 2, 100)
-	if fam in ["sum", "fate"]:
-		row = _row(_form, "direction")
-		_enum(row, r, "direction", ["over", "under"], "over", true)
-		if str(r.get("direction", "over")) == "under":
-			_label(row, "base target")
-			_enum(row, r, "base_target", ["none", "stat", "skill", "stat_plus_skill"], "none")
-	if fam == "pool_keep":
-		_int(_row(_form, "max_steps (+-)"), r, "max_steps", 2, 0, 10)
-	if fam == "count":
-		row = _row(_form, "success_on")
-		_int(row, r, "success_on", 5, 1, 100)
-		_label(row, "min dice")
-		_int(row, r, "min_dice", 1, 0, 20)
-	_enum(_row(_form, "advantage"), r, "advantage", ["modifier", "keep"] if fam == "sum" else ["modifier"], "modifier")
-	if fam == "sum":
-		_label(_form, "Natural results: this raw roll (one die's face, or the dice total) gives this result whatever the modifiers (Cairn d20: 1 passes, 20 fails; 2d6: 2 fails, 12 succeeds)")
-		if not r.get("natural", []) is Array or not r.has("natural"):
-			r["natural"] = []
-		_records(_form, r["natural"], [{"k": "face", "t": "int", "d": 1}, {"k": "result", "t": "enum", "o": ["critical", "success", "partial", "fail", "fumble"]}],
-			{"face": 1, "result": "success"})
-	_hint(_form, "Modifiers: where a roll's modifier comes from (steps for pool_keep, extra dice for count, a flat add otherwise).")
-	var mc := _sub(r, "modifiers")
-	row = _row(_form, "trained adds")
-	_int(row, mc, "trained", 0, -10, 10)
-	_label(row, "rank")
-	_enum(row, mc, "rank", ["none", "add"], "none")
-	_label(row, "stat")
-	_enum(row, mc, "stat", ["none", "value", "mod", "table"], "none", true)
-	if str(mc.get("stat", "none")) == "table":
-		_stat_table(_row(_form, "stat table (score:mod)"), r)
-	row = _row(_form, "gear field")
-	_text(row, mc, "gear_field", "item field, e.g. steps")
-	_check(row, mc, "statuses", "status mods.hit", true)
-	_enum(_row(_form, "band on"), data, "band_on", ["value", "margin"], "value")
+	_Resolution._resolution_section(self)
 
 
 ## family opposed_pool: the "opposed" numbers and the "learning" rules (docs/system_format.md).
 func _opposed_section(r: Dictionary) -> void:
-	_int(_row(_form, "die faces"), r, "die", 6, 2, 100)
-	_heading(_form, "Opposed pools")
-	var o := _sub(data, "opposed")
-	var row := _row(_form, "DC per die")
-	_int(row, o, "dc_per_die", 5, 1, 50)
-	_label(row, "damage cap")
-	_int(row, o, "damage_cap", 6, 1, 99)
-	_label(row, "character HP")
-	_int(row, o, "hp_character", 10, 1, 999)
-	row = _row(_form, "max threat")
-	_int(row, o, "max_threat", 6, 1, 20)
-	_label(row, "HP per threat")
-	_int(row, o, "hp_per_threat", 3, 1, 99)
-	row = _row(_form, "5e blocks: threat per HP")
-	_int(row, o, "threat_per_hp", 20, 1, 999)
-	_label(row, "HP divisor")
-	_int(row, o, "threat_hp_divisor", 10, 1, 999)
-	_hint(_form, "A DC becomes round(DC / DC per die) opposing dice. Damage = the margin, 1..cap. Monsters roll their units.json \"threat\".")
-	_heading(_form, "Learning (skills from play)")
-	var l := _sub(data, "learning")
-	row = _row(_form, "base skill")
-	_text(row, l, "base_skill", "Do Anything", true)
-	_label(row, "max level")
-	_int(row, l, "max_level", 6, 1, 20)
-	row = _row(_form, "XP per failed roll")
-	_int(row, l, "xp_per_fail", 1, 0, 99)
-	_check(row, l, "spend_xp", "spend XP to learn (1 per non-six die)", true)
-	row = _row(_form, "combat tag")
-	_text(row, l, "combat_tag", "combat")
-	_label(row, "default check")
-	_text(row, l, "default_check", "do_anything")
-	_hint(_form, "Aliases: extra tags per check id, used to find a matching learned skill and to tag a new one (e.g. persuasion: social).")
-	var al := _sub(l, "aliases")
-	for sid in _ids("skills") + al.keys().filter(func(k): return not str(k) in _ids("skills")):
-		_strs(_row(_form, str(sid)), al, str(sid), "tags, e.g. social, talk")
+	_Resolution._opposed_section(self, r)
 
 
 func _family() -> String:
@@ -778,261 +660,38 @@ func _family() -> String:
 ## family lancer: the "lancer" section (docs/system_format.md, "Lancer"). The main numbers are a form; frames, NPC
 ## classes and the structure/stress tables are nested objects, listed here and edited in system.json.
 func _lancer_section() -> void:
-	_heading(_form, "Lancer (pilot classes come from the frames)")
-	var c := _sub(data, "lancer")
-	var row := _row(_form, "start LL")
-	_int(row, c, "start_ll", 2, 0, 12)
-	_label(row, "LL cap")
-	_int(row, c, "ll_cap", 6, 1, 12)
-	for k in ["frames", "npc_classes", "talents", "structure_effects", "stress_effects"]:
-		row = _row(_form, k)
-		_label(row, ", ".join(_sub(c, k).keys().filter(func(x): return not str(x).begins_with("_"))) + "  (edit in system.json)")
+	_Resolution._lancer_section(self)
 
 
 ## family fitd: the "fitd" section (docs/system_format.md, "Forged in the Dark"). Its four tables are nested objects
 ## (rules numbers, playbooks with specials, crews, clocks); the form edits the main numbers and the clocks and shows
 ## the rest as JSON (edit those in system.json).
 func _fitd_section() -> void:
-	_heading(_form, "Forged in the Dark (playbooks are the classes)")
-	var c := _sub(data, "fitd")
-	var rl := _sub(c, "rules")
-	var row := _row(_form, "stress max")
-	_int(row, rl, "stress_max", 9, 1, 20)
-	_label(row, "creation dots")
-	_int(row, rl, "creation_dots", 7, 0, 20)
-	_label(row, "max dots")
-	_int(row, rl, "max_dots", 4, 1, 6)
-	row = _row(_form, "push stress")
-	_int(row, rl, "push_stress", 2, 0, 9)
-	_label(row, "assist stress")
-	_int(row, rl, "assist_stress", 1, 0, 9)
-	var clocks := _sub(c, "clocks")
-	for cid in clocks.keys():
-		if str(cid).begins_with("_") or not clocks[cid] is Dictionary:
-			continue
-		row = _row(_form, "clock " + str(cid))
-		_int(row, clocks[cid], "size", 4, 4, 12)
-	for k in ["playbooks", "crews"]:
-		row = _row(_form, k)
-		_label(row, ", ".join(_sub(c, k).keys().filter(func(x): return not str(x).begins_with("_"))) + "  (edit in system.json)")
+	_Resolution._fitd_section(self)
 
 
 ## family fate_core: the "fate_core" section (docs/system_format.md, "Fate Core"). The approaches are the stats.
 func _fate_core_section() -> void:
-	_heading(_form, "Fate Core (approaches are the stats above)")
-	var c := _sub(data, "fate_core")
-	var row := _row(_form, "approach array")
-	_ints(row, c, "approach_array", "e.g. 3, 2, 2, 1, 1, 0")
-	_label(row, "defend with")
-	_id_list(row, c, "defend_with", _ids("stats"))
-	row = _row(_form, "refresh")
-	_int(row, c, "refresh", 3, 0, 20)
-	_label(row, "threat default")
-	_int(row, c, "default_refresh", 3, 0, 20)
-	_label(row, "approach cap")
-	_int(row, c, "approach_cap", 4, 0, 10)
-	row = _row(_form, "invoke bonus")
-	_int(row, c, "invoke_bonus", 2, 0, 10)
-	_label(row, "style shifts")
-	_int(row, c, "style_shifts", 3, 1, 10)
-	_label(row, "XP per growth")
-	_int(row, c, "growth_xp", 100, 1, 9999)
-	for key in ["consequences", "ladder", "stunts", "archetypes", "stat_map"]:
-		if not c.get(key, []) is Array or not c.has(key):
-			c[key] = []
-	_hint(_form, "Consequences: a slot absorbs this much harm when stress can't take a hit (threats list theirs in units.json fate.consequences).")
-	_records(_form, c["consequences"], [{"k": "id"}, {"k": "absorb", "t": "int", "d": 2}], {"id": "", "absorb": 2})
-	_hint(_form, "The ladder: a number's name.")
-	_records(_form, c["ladder"], [{"k": "value", "t": "int"}, {"k": "label"}], {"value": 0, "label": ""})
-	_hint(_form, "Stunts: +bonus to an ability naming the stunt, or (checks) to any roll of these approaches.")
-	_records(_form, c["stunts"], [{"k": "id"}, {"k": "name"}, {"k": "approaches", "t": "ids", "o": _ids("stats")}, {"k": "bonus", "t": "int", "d": 2},
-		{"k": "checks", "t": "bool"}, {"k": "desc"}], {"id": "", "name": "", "approaches": [], "bonus": 2, "checks": false})
-	_hint(_form, "Archetypes (the creator): sample unit, stress, stunts, aspects, abilities, and the order the approach array fills.")
-	var st_ids: Array = c["stunts"].map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
-	_records(_form, c["archetypes"], [{"k": "id"}, {"k": "name"}, {"k": "unit", "t": "enum", "o": [""] + _content_ids("units")},
-		{"k": "stress", "t": "int", "d": 6}, {"k": "stunts", "t": "ids", "o": st_ids}, {"k": "aspects", "t": "ids", "o": []},
-		{"k": "abilities", "t": "ids", "o": _content_ids("abilities")}, {"k": "approach_order", "t": "ids", "o": _ids("stats")}, {"k": "desc"}],
-		{"id": "", "name": "", "unit": "", "stress": 6})
-	_hint(_form, "5e stat ids (trap saves, effects) -> approach.")
-	_records(_form, c["stat_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("stats")}], {"from": "", "to": ""})
+	_Resolution._fate_core_section(self)
 
 
 ## family percentile: the "percentile" section (docs/system_format.md, "Percentile skills").
 func _percentile_section() -> void:
-	_heading(_form, "Percentile skills (d100 roll-under)")
-	var c := _sub(data, "percentile")
-	var row := _row(_form, "critical: chance /")
-	_int(row, c, "critical_div", 20, 1, 100)
-	_label(row, "special: chance /")
-	_int(row, c, "special_div", 5, 1, 100)
-	_label(row, "fumble: top 1/")
-	_int(row, c, "fumble_div", 20, 1, 100)
-	row = _row(_form, "always succeeds <=")
-	_int(row, c, "auto_success", 5, 0, 100)
-	_label(row, "always fails >=")
-	_int(row, c, "auto_fail", 96, 1, 101)
-	_label(row, "skill max")
-	_int(row, c, "skill_max", 100, 1, 999)
-	row = _row(_form, "DC easy <=")
-	_int(row, c, "easy_max", 9, 0, 99)
-	_label(row, "difficult >=")
-	_int(row, c, "difficult_min", 15, 0, 99)
-	_label(row, "stat roll x")
-	_int(row, c, "characteristic_roll_mult", 5, 1, 20)
-	row = _row(_form, "resistance base")
-	_int(row, c, "resistance_base", 50, 0, 100)
-	_label(row, "per point")
-	_int(row, c, "resistance_step", 5, 0, 50)
-	_label(row, "extra defence -%")
-	_int(row, c, "defense_penalty", 30, 0, 100)
-	row = _row(_form, "improvement dice")
-	_text(row, c, "improvement_dice", "1d6")
-	_label(row, "5e trained +")
-	_int(row, c, "trained_bonus", 25, 0, 100)
-	_label(row, "SIZ default")
-	_int(row, c, "siz_default", 12, 1, 30)
-	row = _row(_form, "sanity meter")
-	_enum(row, c, "sanity_resource", [""] + _ids("resources"), "")
-	_label(row, "x POW")
-	_int(row, c, "sanity_mult", 5, 1, 20)
-	row = _row(_form, "5e attack base %")
-	_int(row, c, "five_e_attack_base", 30, 0, 100)
-	_label(row, "per +1")
-	_int(row, c, "five_e_attack_step", 5, 0, 20)
-	_label(row, "starting party")
-	_id_list(row, c, "party", _content_ids("units"))
-	for key in ["damage_bonus", "skill_map", "stat_map", "characteristic_from_5e", "creation_rolls"]:
-		if not c.get(key, []) is Array or not c.has(key):
-			c[key] = []
-	_hint(_form, "Damage bonus: STR+SIZ up to max -> dice (\"\" none, \"-1d4\" a penalty); above the last row +1d6 per step.")
-	_int(_row(_form, "step per +1d6"), c, "damage_bonus_step", 16, 1, 99)
-	_records(_form, c["damage_bonus"], [{"k": "max", "t": "int"}, {"k": "dice"}], {"max": 0, "dice": ""})
-	_hint(_form, "5e content: check ids -> skills, stat ids -> stats, and the 5e score each stat borrows for 5e stat blocks.")
-	_records(_form, c["skill_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("skills")}], {"from": "", "to": ""})
-	_records(_form, c["stat_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("stats")}], {"from": "", "to": ""})
-	_records(_form, c["characteristic_from_5e"], [{"k": "stat", "t": "enum", "o": _ids("stats")}, {"k": "from"}], {"stat": "", "from": ""})
-	_heading(_form, "Character creation (rolled stats, profession and personal skill points)")
-	_records(_form, c["creation_rolls"], [{"k": "stat", "t": "enum", "o": _ids("stats")}, {"k": "dice"}], {"stat": "", "dice": "3d6"})
-	row = _row(_form, "profession points")
-	_int(row, c, "creation_profession_points", 250, 0, 999)
-	_label(row, "personal = INT x")
-	_int(row, c, "creation_personal_mult", 10, 0, 50)
-	_label(row, "step")
-	_int(row, c, "creation_step", 5, 1, 50)
-	_label(row, "cap")
-	_int(row, c, "creation_skill_cap", 75, 1, 100)
+	_Resolution._percentile_section(self)
 
 
 ## family challenge: the "challenge" section and the oracles (docs/system_format.md, "Action and challenge dice").
 func _challenge_section() -> void:
-	_heading(_form, "Action and challenge dice")
-	var c := _sub(data, "challenge")
-	var row := _row(_form, "action die")
-	_int(row, c, "action_die", 6, 2, 100)
-	_label(row, "challenge die")
-	_int(row, c, "challenge_die", 10, 2, 100)
-	_label(row, "challenge dice")
-	_int(row, c, "challenge_dice", 2, 1, 5)
-	_label(row, "score cap")
-	_int(row, c, "score_cap", 10, 1, 100)
-	row = _row(_form, "momentum meter")
-	_enum(row, c, "momentum", [""] + _ids("resources"), "")
-	_label(row, "reset")
-	_int(row, c, "momentum_reset", 2, -10, 20)
-	_label(row, "strong hit")
-	_int(row, c, "momentum_on_strong", 1, -5, 5)
-	_label(row, "miss")
-	_int(row, c, "momentum_on_miss", -1, -5, 5)
-	row = _row(_form, "progress boxes")
-	_int(row, c, "track_boxes", 10, 1, 40)
-	_label(row, "ticks per box")
-	_int(row, c, "ticks_per_box", 4, 1, 10)
-	_label(row, "default rank")
-	_text(row, c, "default_rank", "dangerous", true)
-	row = _row(_form, "prepared status")
-	_enum(row, c, "prepared_status", [""] + _content_ids("statuses"), "")
-	_label(row, "asset list")
-	_enum(row, c, "asset_list", [""] + _ids("lists"), "")
-	row = _row(_form, "clash check")
-	_text(row, c, "clash_check", "clash")
-	_label(row, "stats")
-	_id_list(row, c, "clash_stats", _ids("stats"))
-	row = _row(_form, "initiative stat")
-	_enum(row, c, "initiative_stat", [""] + _ids("stats"), "")
-	_label(row, "+")
-	_int(row, c, "initiative_add", 4, -10, 20)
-	_label(row, "threats roll")
-	_text(row, c, "threat_initiative", "1d10")
-	row = _row(_form, "end-the-fight move")
-	_text(row, c, "end_fight_move", "end_the_fight")
-	_label(row, "momentum cost (weak/miss)")
-	_int(row, c, "end_fight_cost", 2, 0, 10)
-	_hint(_form, "Ranks: progress ticks a hit marks on a threat of this rank (its hp is the track) and the harm it deals. Units pick one with \"rank\".")
-	if not c.get("ranks", []) is Array or not c.has("ranks"):
-		c["ranks"] = []
-	_records(_form, c["ranks"], [{"k": "id"}, {"k": "ticks", "t": "int", "d": 8}, {"k": "harm", "t": "int", "d": 2}], {"id": "", "ticks": 8, "harm": 2})
-	_hint(_form, "Other moves (progress moves, names for labels): not rolled with a stat.")
-	if not c.get("moves", []) is Array or not c.has("moves"):
-		c["moves"] = []
-	_records(_form, c["moves"], [{"k": "id"}, {"k": "name"}, {"k": "text"}], {"id": "", "name": ""})
-	_heading(_form, "Oracles (dialogue event {\"do\": \"oracle\", \"tables\": [ids]})")
-	var orc := _arr("oracles")
-	for i in orc.size():
-		if not orc[i] is Dictionary:
-			continue
-		var o: Dictionary = orc[i]
-		row = _row(_form, "oracle id")
-		_text(row, o, "id", "", true)
-		_label(row, "name")
-		_text(row, o, "name")
-		_label(row, "dice")
-		_text(row, o, "dice", "1d100")
-		_btn(row, "✕", func(): orc.remove_at(i); _changed(true))
-		var te := TextEdit.new()
-		te.text = "\n".join(o.get("rows", []).map(func(x): return "%d-%d %s" % [int(x.get("min", 0)), int(x.get("max", 0)), str(x.get("text", ""))]))
-		te.custom_minimum_size = Vector2(360, 80)
-		te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		te.tooltip_text = "One row per line: min-max text"
-		te.text_changed.connect(func():
-			var rows: Array = []
-			for line in te.text.split("\n", false):
-				var sp := line.strip_edges().split(" ", true, 1)
-				var mm := sp[0].split("-")
-				if mm.size() == 2 and mm[0].is_valid_int() and mm[1].is_valid_int():
-					rows.append({"min": int(mm[0]), "max": int(mm[1]), "text": sp[1] if sp.size() > 1 else ""})
-			o["rows"] = rows
-			_changed())
-		_form.add_child(te)
-	_btn(_form, "+ oracle", func(): orc.append({"id": "oracle_%d" % (orc.size() + 1), "name": "", "dice": "1d100", "rows": []}); _changed(true))
+	_Resolution._challenge_section(self)
 
 
 ## resolution.stat_table as "3:-3, 5:-2, 8:-1, ..." (ascending max score : modifier).
 func _stat_table(parent: Control, r: Dictionary) -> void:
-	var e := LineEdit.new()
-	var rows = r.get("stat_table", [])
-	e.text = ", ".join(rows.map(func(x): return "%d:%d" % [int(x[0]), int(x[1])])) if rows is Array else ""
-	e.placeholder_text = "e.g. 3:-3, 5:-2, 8:-1, 12:0, 15:1, 17:2, 18:3"
-	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	e.text_changed.connect(func(t):
-		var out: Array = []
-		for part in t.split(",", false):
-			var kv: PackedStringArray = str(part).strip_edges().split(":")
-			if kv.size() == 2 and kv[0].strip_edges().is_valid_int() and kv[1].strip_edges().is_valid_int():
-				out.append([int(kv[0]), int(kv[1])])
-		r["stat_table"] = out
-		_changed())
-	parent.add_child(e)
+	_Resolution._stat_table(self, parent, r)
 
 
 func _bands_section() -> void:
-	_heading(_form, "Result bands (first match wins)")
-	_hint(_form, "A band matches the band value when it is within min..max (either may be blank) or listed in values.")
-	_records(_form, _arr("bands"), [{"k": "result", "t": "enum", "o": RESULTS, "d": "success"}, {"k": "label"},
-		{"k": "min", "t": "optint"}, {"k": "max", "t": "optint"}, {"k": "values", "t": "ints", "ph": "e.g. 6, 4"}],
-		{"result": "success", "label": "", "min": 1})
-	_odds = VBoxContainer.new()
-	_form.add_child(_odds)
-	_refresh_odds()
+	_Resolution._bands_section(self)
 
 
 func _sync() -> void:
@@ -1042,337 +701,62 @@ func _sync() -> void:
 
 ## Exact distribution of the band value for pool_keep on values; else Monte Carlo through the ruleset.
 func value_dist(mod: int, target := 0, keep_adv := 0, n := 3000) -> Dictionary:
-	_sync()
-	var out := {}
-	if _rs.family() == "pool_keep" and str(data.get("band_on", "value")) == "value":
-		var f := _rs._faces()
-		var m := _rs._cap(mod)
-		var k := maxi(int(get_field("resolution.dice", 1)), 1) + absi(m)
-		for v in range(1, f + 1):
-			if m >= 0:
-				out[v] = pow(float(v) / f, k) - pow(float(v - 1) / f, k)
-			else:
-				out[v] = pow(float(f - v + 1) / f, k) - pow(float(f - v) / f, k)
-		return out
-	for i in n:
-		var v := int(_rs.roll_model(mod, target, keep_adv)["value"])
-		out[v] = float(out.get(v, 0.0)) + 1.0 / n
-	return out
+	return _Resolution.value_dist(self, mod, target, keep_adv, n)
 
 
 ## Index of the first band that matches v (-1 = none: the ruleset counts it as a fail).
 func band_index(v: int) -> int:
-	var bands := _arr("bands")
-	for i in bands.size():
-		var b = bands[i]
-		if not b is Dictionary:
-			continue
-		if b.has("values"):
-			if b["values"] is Array and b["values"].any(func(x): return int(x) == v):
-				return i
-			continue
-		if b.has("min") and v < int(b["min"]):
-			continue
-		if b.has("max") and v > int(b["max"]):
-			continue
-		return i
-	return -1
+	return _Resolution.band_index(self, v)
 
 
 func band_odds(mod: int, target := 0, keep_adv := 0) -> Array:
-	var out: Array = []
-	out.resize(_arr("bands").size() + 1)
-	out.fill(0.0)
-	var dist := value_dist(mod, target, keep_adv)
-	for v in dist:
-		var i := band_index(int(v))
-		out[i if i >= 0 else out.size() - 1] += float(dist[v])
-	return out
+	return _Resolution.band_odds(self, mod, target, keep_adv)
 
 
 func _mods() -> Array:
-	if str(get_field("resolution.family", "")) == "pool_keep":
-		var m := mini(int(get_field("resolution.max_steps", 2)), 3)
-		return range(-m, m + 1)
-	return range(-2, 3)
+	return _Resolution._mods(self)
 
 
 func _uses_target() -> bool:
-	return str(get_field("difficulty.mode", "")) == "target" or str(data.get("band_on", "value")) == "margin" \
-		or str(get_field("resolution.direction", "over")) == "under"
+	return _Resolution._uses_target(self)
 
 
 func _refresh_odds() -> void:
-	if _odds == null or not is_instance_valid(_odds):
-		return
-	for c in _odds.get_children():
-		c.queue_free()
-	_heading(_odds, "Odds per band, by roll modifier")
-	if _uses_target():
-		var r := _row(_odds, "target number")
-		_spin(r, _odds_target, -50, 200, 1, func(v): _odds_target = int(v); _refresh_odds())
-	var mods := _mods()
-	var g := GridContainer.new()
-	g.columns = mods.size() + 1
-	_odds.add_child(g)
-	_label(g, "band \\ mod")
-	for m in mods:
-		_label(g, "%+d" % m)
-	var cols: Array = mods.map(func(m): return band_odds(m, _odds_target))
-	var bands := _arr("bands")
-	for i in bands.size() + 1:
-		var nm := "(no band: fail)" if i == bands.size() else "%s %s" % [str(bands[i].get("result", "")), str(bands[i].get("label", ""))]
-		if i == bands.size() and cols.all(func(c): return float(c[i]) == 0.0):
-			continue
-		_label(g, nm)
-		for c in cols:
-			_label(g, "%d%%" % roundi(float(c[i]) * 100))
-	_label(g, "any success")
-	for m in mods:
-		_sync()
-		_label(g, "%d%%" % roundi(_rs.p_result(m, ["critical", "success", "partial"], _odds_target) * 100))
+	_Resolution._refresh_odds(self)
 
 
 # --- Dice tester -----------------------------------------------------------------------------------
 
 func _tester_section() -> void:
-	_heading(_form, "Dice tester")
-	var t := _tester
-	var r := _row(_form, "check")
-	_enum(r, t, "check", [""] + check_ids())
-	_check(r, t, "trained", "trained / has tag")
-	_label(r, "rank")
-	_int(r, t, "rank", 0, 0, 20)
-	_label(r, "stat value")
-	_int(r, t, "stat", 10, -20, 100)
-	r = _row(_form, "difficulty")
-	var lad: Array = get_field("difficulty.ladder", [])
-	if str(get_field("difficulty.mode", "")) == "ladder" and lad is Array and not lad.is_empty():
-		var idx: Array = range(lad.size())
-		_option(r, idx, str(t["rung"]), func(v): t["rung"] = int(v), idx.map(func(i): return "%s (%+d)" % [lad[i].get("label", ""), int(lad[i].get("mod", 0))]))
-	if _uses_target():
-		_label(r, "target")
-		_int(r, t, "target", 10, -50, 200)
-	_label(r, "extra mod/steps")
-	_int(r, t, "extra", 0, -10, 10)
-	_option(r, [0, 1, -1], str(t["adv"]), func(v): t["adv"] = int(v), ["normal", "advantage", "disadvantage"])
-	r = _row(_form, "")
-	_btn(r, "Roll once", func(): roll_test(1))
-	_label(r, "or")
-	_int(r, t, "n", 1000, 10, 100000)
-	_btn(r, "Roll N times", func(): roll_test(int(t["n"])))
-	_tester_out = RichTextLabel.new()
-	_tester_out.bbcode_enabled = true
-	_tester_out.fit_content = true
-	_form.add_child(_tester_out)
+	_Tester._tester_section(self)
 
 
 ## The tester's roll modifier, target and keep-advantage, from its settings (same rules as unit_mod).
 func tester_roll_args() -> Dictionary:
-	var t := _tester
-	var mc: Dictionary = get_field("resolution.modifiers", {})
-	var what := str(t["check"])
-	var mod := int(t["extra"])
-	var tag := _record("tags", what)
-	if not tag.is_empty():
-		mod += int(tag.get("roll_mod", 0)) if bool(t["trained"]) else 0
-	elif bool(t["trained"]) and not _record("skills", what).is_empty():
-		mod += int(mc.get("trained", 0))
-	if str(mc.get("rank", "none")) == "add":
-		mod += int(t["rank"])
-	var stat_id := what if not _record("stats", what).is_empty() else str(_record("skills", what).get("stat", ""))
-	if stat_id != "":
-		match str(mc.get("stat", "none")):
-			"value": mod += int(t["stat"])
-			"mod": mod += floori((int(t["stat"]) - 10) / 2.0)
-	var lad: Array = get_field("difficulty.ladder", [])
-	if str(get_field("difficulty.mode", "")) == "ladder" and lad is Array and int(t["rung"]) < lad.size():
-		mod += int(lad[int(t["rung"])].get("mod", 0))
-	var target := int(t["target"])
-	if str(get_field("resolution.direction", "over")) == "under":
-		match str(get_field("resolution.base_target", "none")):
-			"stat": target = int(t["stat"])
-			"skill": target = int(t["rank"])
-			"stat_plus_skill": target = int(t["stat"]) + int(t["rank"])
-	var keep := 0
-	if str(get_field("resolution.advantage", "modifier")) == "keep" and str(get_field("resolution.family", "")) == "sum":
-		keep = int(t["adv"])
-	else:
-		mod += int(t["adv"])
-	return {"mod": mod, "target": target, "keep": keep}
+	return _Tester.tester_roll_args(self)
 
 
 ## Rolls n times; returns {"counts": [per band + none], "expected": [...], "last": roll}. Also fills the tester's output.
 func roll_test(n: int) -> Dictionary:
-	_sync()
-	var a := tester_roll_args()
-	var bands := _arr("bands")
-	var counts: Array = []
-	counts.resize(bands.size() + 1)
-	counts.fill(0)
-	var last := {}
-	for i in n:
-		last = _rs.roll_model(int(a["mod"]), int(a["target"]), int(a["keep"]))
-		var bi := band_index(int(last["value"]))
-		counts[bi if bi >= 0 else bands.size()] += 1
-	var expected := band_odds(int(a["mod"]), int(a["target"]), int(a["keep"]))
-	var lines: Array = []
-	if n == 1:
-		var bi := band_index(int(last["value"]))
-		var b: Dictionary = bands[bi] if bi >= 0 else {"result": "fail", "label": "(no band)"}
-		lines.append("mod %+d  rolls %s  value %d  →  [b]%s[/b] (%s)" % [int(a["mod"]), str(last["rolls"]), int(last["value"]), b.get("label", ""), b.get("result", "")])
-	else:
-		lines.append("%d rolls at mod %+d%s:" % [n, int(a["mod"]), (" target %d" % int(a["target"])) if _uses_target() else ""])
-		for i in bands.size() + 1:
-			if i == bands.size() and counts[i] == 0 and float(expected[i]) == 0.0:
-				continue
-			var nm := "(no band)" if i == bands.size() else str(bands[i].get("label", bands[i].get("result", "")))
-			var got: float = 100.0 * int(counts[i]) / n
-			var off := absf(got - float(expected[i]) * 100.0) > 3.0 + 300.0 / sqrt(n)
-			lines.append("%s%s: %.1f%%  (computed %.1f%%)%s" % ["[color=#ff7a7a]" if off else "", nm, got, float(expected[i]) * 100.0, "[/color]" if off else ""])
-	if _tester_out and is_instance_valid(_tester_out):
-		_tester_out.text = "\n".join(lines)
-	return {"counts": counts, "expected": expected, "last": last}
+	return _Tester.roll_test(self, n)
 
 
 # --- The other sections ------------------------------------------------------------------------------
 
 func _difficulty_section() -> void:
-	_heading(_form, "Difficulty (how a dialogue's dc number enters the roll)")
-	var d := _sub(data, "difficulty")
-	_enum(_row(_form, "mode"), d, "mode", ["ladder", "target"], "ladder", true)
-	if str(d.get("mode", "ladder")) == "ladder":
-		_hint(_form, "Rungs ascend: the first rung with dc <= max_dc adds its mod.")
-		if not d.get("ladder", []) is Array:
-			d["ladder"] = []
-		_records(_form, d["ladder"], [{"k": "max_dc", "t": "int"}, {"k": "mod", "t": "int"}, {"k": "label"}], {"max_dc": 99, "mod": 0, "label": ""})
-	else:
-		_hint(_form, "The dc is the target number (use band on: margin).")
-	_text(_row(_form, "editor hint"), d, "hint")
-	_text(_row(_form, "fixed check text"), d, "text", "e.g. 2d6: 10+ / 7-9 / 6- (bands fixed, dc unused)")
-	_int(_row(_form, "opposed dc"), d, "opposed", 10)
+	_Harm._difficulty_section(self)
 
 
 func _resources_section() -> void:
-	_heading(_form, "Resources (exactly one hp)")
-	var res := _arr("resources")
-	_records(_form, res, [{"k": "id"}, {"k": "name"}, {"k": "role", "t": "enum", "o": ["hp", "meter"], "d": "meter"},
-		{"k": "min", "t": "int"}, {"k": "max", "t": "int"}, {"k": "start", "t": "int"},
-		{"k": "refresh", "t": "enum", "o": ["long_rest", "never"], "d": "never"}, {"k": "who", "t": "enum", "o": ["party", "all"], "d": "party"},
-		{"k": "hud", "t": "bool"}, {"k": "at_zero", "t": "enum", "o": ["", "down"], "h": "at 0"}, {"k": "flag", "ph": "flag, {unit}"}],
-		{"id": "", "name": "", "role": "meter", "min": 0, "max": 3, "start": 1, "refresh": "long_rest", "who": "party", "hud": true, "at_zero": ""}, ["role"])
-	_hint(_form, "at 0 \"down\": emptying this meter takes the unit out (Morale). Conditions can read the lead character's meters as meter_<id> and meter_<id>_pct (0 to 1).")
-	for r in res:
-		if not r is Dictionary or str(r.get("role", "meter")) == "hp":
-			continue
-		_label(_form, "Automatic spends of %s" % r.get("id", "?"))
-		if not r.get("spend", []) is Array:
-			r["spend"] = []
-		if not r.has("spend"):
-			r["spend"] = []
-		_records(_form, r["spend"], [{"k": "on", "t": "enum", "o": ["fail"], "d": "fail"}, {"k": "effect", "t": "enum", "o": ["reroll", "bump"], "d": "reroll"},
-			{"k": "cost", "t": "int", "d": 1}, {"k": "amount", "t": "optint"}], {"on": "fail", "effect": "reroll", "cost": 1})
+	_Harm._resources_section(self)
 
 
 func _harm_section() -> void:
-	_heading(_form, "Harm")
-	var h := _sub(data, "harm")
-	var r := _row(_form, "class hp field")
-	_text(r, h, "hp_field", "hp")
-	_label(r, "+ stat score")
-	_enum(r, h, "hp_stat", [""] + _ids("stats"), "")
-	_label(r, "unit armor field")
-	_text(r, h, "armor_field", "armor")
-	r = _row(_form, "armor mode")
-	_enum(r, h, "armor_mode", ["steps", "reduce", "target"], "steps", true)
-	_label(r, "max")
-	_int(r, h, "armor_max", 2, 0, 99)
-	if str(h.get("armor_mode", "steps")) == "target":
-		_label(r, "defense base")
-		_int(r, h, "defense_base", 10)
-	r = _row(_form, "wounded at (hp fraction)")
-	_float(r, h, "wounded_at", 0.5)
-	_label(r, "wounded mod")
-	_int(r, h, "wounded_mod", -1, -10, 10)
-	r = _row(_form, "absorb meter")
-	_enum(r, h, "absorb", [""] + _meters(), "")
-	_label(r, "risk on partial")
-	_float(r, h, "risk_partial", 0.5)
-	_label(_form, "Thresholds: when hp falls to `at` or below, add a status")
-	if not h.get("thresholds", []) is Array or not h.has("thresholds"):
-		h["thresholds"] = []
-	_records(_form, h["thresholds"], [{"k": "at", "t": "int"}, {"k": "status", "t": "enum", "o": _content_ids("statuses")}, {"k": "rounds", "t": "int", "d": 1}],
-		{"at": 0, "status": "", "rounds": 1})
-	_label(_form, "At 0 hp")
-	r = _row(_form, "a unit at 0 hp")
-	_enum(r, h, "zero_hp", ["down", "stand"], "down")
-	_hint(r, "down: it drops (5e, 24XX). stand: it keeps going; only overflow or a table row takes it out (Cairn).")
-	_hint(_form, "Overflow: harm past 0 hp comes off this stat, then a save on it; failing (or the stat reaching 0) adds the status and, if ticked, takes the unit out (Cairn: STR, critical damage).")
-	var ov := _sub(h, "overflow")
-	r = _row(_form, "overflow stat")
-	_enum(r, ov, "stat", [""] + _ids("stats"), "")
-	_label(r, "fail status")
-	_enum(r, ov, "fail_status", [""] + _content_ids("statuses"), "")
-	_label(r, "save dc")
-	_int(r, ov, "save_dc", 0, 0, 100)
-	_check(r, ov, "fail_down", "fail takes it out", true)
-	_hint(_form, "Zero-hp table: when a hit lands hp on exactly 0 (or any 0), the row matching the hp that hit took runs (Cairn scars). Each row can add a status, raise max hp or a stat by a roll (raise = keep the roll if higher, add, set), gate those on a save, and take the unit out.")
-	var zt := _sub(h, "zero_table")
-	r = _row(_form, "table runs when hp is")
-	_enum(r, zt, "when", ["exact", "any"], "exact")
-	if not zt.get("rows", []) is Array or not zt.has("rows"):
-		zt["rows"] = []
-	var chk: Array = [""] + check_ids()
-	_records(_form, zt["rows"], [{"k": "min", "t": "int", "d": 1, "h": "hp lost from"}, {"k": "max", "t": "int", "d": 1, "h": "to"},
-		{"k": "name"}, {"k": "text", "h": "what happens"},
-		{"k": "status", "t": "enum", "o": [""] + _content_ids("statuses")}, {"k": "rounds", "t": "int", "d": 99},
-		{"k": "save", "t": "enum", "o": chk, "h": "save first"},
-		{"k": "max_hp_dice", "ph": "1d6", "h": "max hp roll"}, {"k": "max_hp_mode", "t": "enum", "o": ["raise", "add", "set"], "d": "raise", "h": "max hp"},
-		{"k": "stat", "t": "enum", "o": [""] + _ids("stats")}, {"k": "stat_dice", "ph": "3d6", "h": "stat roll"},
-		{"k": "stat_mode", "t": "enum", "o": ["raise", "add", "set"], "d": "raise", "h": "stat"},
-		{"k": "down", "t": "bool", "h": "takes out"}],
-		{"min": 1, "max": 1, "name": "", "text": "", "status": "", "rounds": 99, "save": "", "max_hp_dice": "", "max_hp_mode": "raise",
-			"stat": "", "stat_dice": "", "stat_mode": "raise", "down": false})
+	_Harm._harm_section(self)
 
 
 func _combat_section() -> void:
-	_heading(_form, "Combat")
-	var c := _sub(data, "combat")
-	var checks: Array = [""] + check_ids()
-	var r := _row(_form, "turn order")
-	_enum(r, c, "turn_order", ["party_first", "roll"], "party_first")
-	_label(r, "CLASS damage = class field")
-	_text(r, c, "class_damage_field", "e.g. damage")
-	_label(r, "initiative check")
-	_enum(r, c, "initiative_skill", checks)
-	r = _row(_form, "party attack")
-	_enum(r, c, "party_attack", ["roll", "auto"], "roll")
-	_label(r, "default skill")
-	_enum(r, c, "default_skill", checks)
-	r = _row(_form, "enemy attack")
-	_enum(r, c, "enemy_attack", ["target_defends", "roll", "auto"], "target_defends")
-	_label(r, "defend skill")
-	_enum(r, c, "defend_skill", checks)
-	r = _row(_form, "damage")
-	_enum(r, c, "damage", ["weapon", "by_band"], "weapon", true)
-	_label(r, "critical")
-	_enum(r, c, "critical_damage", ["none", "double", "max"], "none")
-	if str(c.get("damage", "weapon")) == "by_band":
-		var bb := _sub(c, "damage_by_band")
-		r = _row(_form, "damage by band")
-		for k in ["partial", "success", "critical"]:
-			_label(r, k)
-			_int(r, bb, k, 1, 0, 99)
-	var op := _sub(c, "on_partial_attack")
-	r = _row(_form, "on partial attack")
-	_enum(r, op, "status", [""] + _content_ids("statuses"))
-	_label(r, "rounds")
-	_int(r, op, "rounds", 1, 0, 99)
-	r = _row(_form, "defend partial harm x")
-	_float(r, c, "defend_partial_damage", 0.5)
-	_label(r, "rounding")
-	_enum(r, c, "partial_damage_rounding", ["up", "down"])
-	_check(_row(_form, "help action"), c, "help_action", "an action in a fight gets a downed ally up (BG3 Help)", false)
+	_Combat._combat_section(self)
 
 
 # --- Content: the system's own abilities, items and statuses (data/systems/<sid>/<kind>.json) ----------
@@ -1390,269 +774,54 @@ var _content_snap := {}   # kind -> JSON of the records as loaded/saved; save wr
 
 
 func _content_path(kind: String) -> String:
-	return DIR + sid + "/" + kind + ".json"
+	return _Content._content_path(self, kind)
 
 
 func load_content() -> void:
-	pack_content = {}
-	_content_snap = {}
-	for kind in CONTENT_KINDS:
-		var arr: Array = []
-		var d := read_json(_content_path(kind)) if FileAccess.file_exists(_content_path(kind)) else {}
-		for k in d:
-			if str(k).begins_with("_") or not d[k] is Dictionary:
-				continue
-			var rec: Dictionary = (d[k] as Dictionary).duplicate(true)
-			rec["id"] = str(k)
-			for fk in FLAT[kind]:
-				var p: Array = FLAT[kind][fk]
-				var sub = rec.get(p[0], {})
-				if sub is Dictionary and sub.has(p[1]):
-					rec[fk] = sub[p[1]]
-			arr.append(rec)
-		pack_content[kind] = arr
-		_content_snap[kind] = JSON.stringify(arr)
+	_Content.load_content(self)
 
 
 ## Write each changed kind back as {id: record}; nested fields rebuilt, empty ones dropped.
 func save_content() -> void:
-	for kind in CONTENT_KINDS:
-		if JSON.stringify(pack_content.get(kind, [])) == str(_content_snap.get(kind, "")):
-			continue
-		var out := {}
-		var path := _content_path(kind)
-		var old := read_json(path) if FileAccess.file_exists(path) else {}
-		if old.has("_doc"):
-			out["_doc"] = old["_doc"]
-		for rec in pack_content.get(kind, []):
-			var id := str(rec.get("id", "")).strip_edges()
-			if id == "":
-				continue
-			var r: Dictionary = (rec as Dictionary).duplicate(true)
-			r.erase("id")
-			for fk in FLAT[kind]:
-				var p: Array = FLAT[kind][fk]
-				var v = r.get(fk, null)
-				r.erase(fk)
-				var sub: Dictionary = r.get(p[0], {}) if r.get(p[0], {}) is Dictionary else {}
-				if v == null or (v is String and v == "") or (v is bool and not v) or ((v is int or v is float) and v == 0):
-					sub.erase(p[1])
-				else:
-					sub[p[1]] = v
-				if sub.is_empty():
-					r.erase(p[0])
-				else:
-					r[p[0]] = sub
-			for k in r.keys():
-				if r[k] is String and r[k] == "" and k != "name":
-					r.erase(k)
-			out[id] = r
-			_content[kind][id] = r
-		if out.is_empty() and not FileAccess.file_exists(path):
-			continue
-		write_json(path, out)
-		_content_snap[kind] = JSON.stringify(pack_content[kind])
+	_Content.save_content(self)
 
 
 func add_content(kind: String, rec: Dictionary) -> void:
-	pack_content[kind].append(rec)
-	_changed(true)
+	_Content.add_content(self, kind, rec)
 
 
 func _statuses_section() -> void:
-	_heading(_form, "Abilities, items, statuses")
-	_hint(_form, "This system's own content (data/systems/%s/). Ids must start with \"%s_\". Abilities appear on the hotbar when a class lists them; items in class equipment and creator gear; statuses in harm and combat." % [sid, sid])
-	if pack_content.is_empty():
-		load_content()
-	var checks: Array = [""] + check_ids()
-	var statuses: Array = [""] + _content_ids("statuses")
-	_label(_form, "Abilities (type attack = a hotbar attack; weapon = uses the equipped weapon's damage)")
-	_records(_form, pack_content["abilities"], [{"k": "id", "ph": sid + "_attack"}, {"k": "name"},
-		{"k": "type", "t": "enum", "o": ["attack", "heal", "buff", "self"], "d": "attack"},
-		{"k": "skill", "t": "enum", "o": checks, "h": "check"}, {"k": "weapon", "t": "bool", "h": "weapon dmg"},
-		{"k": "damage", "ph": "1d6", "h": "damage/heal"}, {"k": "range", "t": "float", "h": "range m"},
-		{"k": "anim", "t": "enum", "o": ["slash", "shoot", "cast"], "d": "slash"},
-		{"k": "apply_status", "t": "enum", "o": statuses, "h": "status"}, {"k": "status_rounds", "t": "int", "h": "rounds"}],
-		{"id": sid + "_", "name": "", "type": "attack", "anim": "slash", "range": 1.6, "weapon": true, "damage": ""})
-	_label(_form, "Items (weapon damage and armor are what combat reads; armor is subtracted or used as steps per Harm)")
-	_records(_form, pack_content["items"], [{"k": "id", "ph": sid + "_sword"}, {"k": "name"},
-		{"k": "slot", "t": "enum", "o": ["weapon", "ranged", "armor", "shield", "accessory", "consumable"], "d": "weapon"},
-		{"k": "weapon_damage", "ph": "1d8", "h": "weapon dmg"}, {"k": "ranged", "t": "bool"}, {"k": "weapon_range", "t": "float", "h": "range m"},
-		{"k": "armor", "t": "int"}, {"k": "price", "t": "int"}, {"k": "desc", "h": "description"}],
-		{"id": sid + "_", "name": "", "slot": "weapon", "price": 0, "desc": ""})
-	_label(_form, "Statuses (hit = roll modifier or steps, ac = armor/defense; skip turn = taken out)")
-	_records(_form, pack_content["statuses"], [{"k": "id", "ph": sid + "_deprived"}, {"k": "name"},
-		{"k": "hit", "t": "int"}, {"k": "ac", "t": "int"}, {"k": "skip_turn", "t": "bool", "h": "skip turn"}, {"k": "desc", "h": "description"}],
-		{"id": sid + "_", "name": "", "desc": ""})
+	_Content._statuses_section(self)
 
 
 ## gm_moves: what a threat ability's "gm_move" means; a hit may move a tracker. Then per-skill outcomes (PbtA moves).
 func _gm_moves_section() -> void:
-	_heading(_form, "GM moves (threat abilities' gm_move)")
-	_records(_form, _arr("gm_moves"), [{"k": "id"}, {"k": "name"}, {"k": "text"}, {"k": "track", "t": "enum", "o": [""] + _sub(data, "trackers").keys()},
-		{"k": "add", "t": "int", "d": 1}], {"id": "", "name": ""})
-	_heading(_form, "Skill outcomes in combat (PbtA moves)")
-	_hint(_form, "When a party attack rolls this skill and gets the result: counter = the target hits back; minus = damage dice taken off; status = on the attacker.")
-	for sk in _arr("skills"):
-		if not sk is Dictionary or str(sk.get("id", "")) == "":
-			continue
-		for res in ["partial", "fail"]:
-			var eff := _sub(sk, "on_" + res)
-			var row := _row(_form, "%s %s" % [sk["id"], res])
-			_check(row, eff, "counter", "counter")
-			_label(row, "minus")
-			_text(row, eff, "damage_minus", "e.g. 1d6")
-			_label(row, "status")
-			_text(row, eff, "status")
+	_Content._gm_moves_section(self)
 
 
 func _trackers_section() -> void:
-	_heading(_form, "Trackers (clocks)")
-	var tr := _sub(data, "trackers")
-	_text(_row(_form, "flag prefix"), data, "tracker_flag_prefix", sid + "_track_")
-	for tid in tr.keys():
-		var t: Dictionary = tr[tid]
-		var r := _row(_form, "")
-		var holder := [str(tid)]
-		var e := LineEdit.new()
-		e.text = str(tid)
-		e.custom_minimum_size.x = 120
-		e.text_changed.connect(func(nt):
-			nt = AssetImporter.slug(nt)
-			if nt == "" or tr.has(nt):
-				return
-			var copy := tr.duplicate()
-			tr.clear()
-			for k in copy:
-				tr[nt if k == holder[0] else k] = copy[k]
-			holder[0] = nt
-			_changed())
-		r.add_child(e)
-		_text(r, t, "name", "name", true)
-		_label(r, "max")
-		_int(r, t, "max", 4, 1, 99)
-		_label(r, "start")
-		_int(r, t, "start", 0, 0, 99)
-		_btn(r, "✕", func(): tr.erase(holder[0]); _changed(true))
-	_btn(_form, "+ tracker", func():
-		var n := 1
-		while tr.has("clock_%d" % n):
-			n += 1
-		tr["clock_%d" % n] = {"name": "Clock", "max": 4, "start": 0}
-		_changed(true))
+	_Content._trackers_section(self)
 
 
 func _advancement_section() -> void:
-	_heading(_form, "Advancement")
-	var a := _sub(data, "advancement")
-	var r := _row(_form, "mode")
-	_enum(r, a, "mode", ["none", "xp", "milestone"], "none", true)
-	_label(r, "party XP per failed roll")
-	_int(r, a, "xp_on_fail", 0, 0, 99)
-	if str(a.get("mode", "none")) == "none":
-		return
-	_label(r, "level cap")
-	_int(r, a, "level_cap", 1, 1, 99)
-	if str(a.get("mode", "")) == "xp":
-		_ints(_row(_form, "xp for level 2, 3, ..."), a, "xp", "e.g. 300, 900, 2700")
-	var pl := _sub(a, "per_level")
-	r = _row(_form, "per level")
-	for k in ["stat_points", "skill_ranks", "picks"]:
-		_label(r, k)
-		_int(r, pl, k, 0, 0, 99)
-	r = _row(_form, "picks come from")
-	_enum(r, a, "pick_list", [""] + _ids("lists"), "")
-	_label(r, "max skill rank")
-	_int(r, a, "max_rank", 99, 1, 99)
-	_label(r, "skill cap")
-	_enum(r, a, "rank_cap", ["fixed", "stat"], "fixed")
-	_hint(_form, "Grants are spent on the level-up screen (party menu). A milestone dialogue event {\"type\": \"ruleset\", \"advance\": true} gives everyone a level.")
+	_Classes._advancement_section(self)
 
 
 func _classes_section() -> void:
-	_heading(_form, "Classes")
-	var hpf := str(get_field("harm.hp_field", "hp"))
-	_hint(_form, "Each class needs a sample unit with the same id (units.json). Max hp is the class field '%s' (harm)." % hpf)
-	var arr := _arr("classes")
-	var skills: Array = check_ids()
-	var abilities := _content_ids("abilities")
-	for i in arr.size():
-		if not arr[i] is Dictionary:
-			continue
-		var c: Dictionary = arr[i]
-		var box := VBoxContainer.new()
-		_form.add_child(box)
-		var r := _row(box, "id")
-		_text(r, c, "id", sid + "_", true)
-		_label(r, "name")
-		_text(r, c, "name", "", true)
-		_label(r, hpf)
-		_int(r, c, hpf, 6, 0, 999)
-		_btn(r, "↑", func():
-			if i > 0:
-				arr.insert(i - 1, arr.pop_at(i))
-				_changed(true))
-		_btn(r, "Copy", func():
-			var d: Dictionary = c.duplicate(true)
-			d["id"] = str(c.get("id", "")) + "_copy"
-			arr.insert(i + 1, d)
-			_changed(true))
-		_btn(r, "✕", func(): arr.remove_at(i); _changed(true))
-		_text(_row(box, "desc"), c, "desc")
-		_id_list(_row(box, "skills"), c, "skills", skills)
-		var lv := _sub(_sub(c, "levels"), "1")
-		_id_list(_row(box, "level 1 abilities"), lv, "abilities", abilities)
-		var eq := _sub(c, "equipment")
-		r = _row(box, "equipment")
-		for slot in SLOTS:
-			_label(r, slot)
-			var items := _content_ids("items", func(it): return it is Dictionary and str(it.get("slot", "")) == slot)
-			_option(r, [""] + items, str(eq.get(slot, "")), func(v):
-				if str(v) == "":
-					eq.erase(slot)
-				else:
-					eq[slot] = str(v)
-				_changed(), ["(none)"] + items)
-		_class_picks(box, c)
-		box.add_child(HSeparator.new())
-	_btn(_form, "+ class", func():
-		arr.append({"id": sid + "_class_%d" % (arr.size() + 1), "name": "", "desc": "", hpf: 6, "skills": [], "equipment": {},
-			"levels": {"1": {"abilities": []}}, "picks": []})
-		_changed(true))
+	_Classes._classes_section(self)
 
 
 func _backgrounds_section() -> void:
-	_heading(_form, "Backgrounds (optional; each grants one skill)")
-	_records(_form, _arr("backgrounds"), [{"k": "id"}, {"k": "name"}, {"k": "skill", "t": "enum", "o": [""] + check_ids()},
-		{"k": "items", "t": "ids", "o": _content_ids("items"), "h": "starting gear"}, {"k": "desc"}],
-		{"id": "", "name": "", "skill": "", "items": [], "desc": ""})
+	_Classes._backgrounds_section(self)
 
 
 func _misc_section() -> void:
-	_lists_section()
-	_steps_section()
-	_heading(_form, "Text")
-	var tx := _sub(data, "text")
-	var r := _row(_form, "bonus word")
-	_text(r, tx, "bonus_word", "step")
-	_check(r, tx, "keep_text", "show kept die", true)
+	_Meta._misc_section(self)
 
 
 ## A list of strings as "a, b".
 func _strs(parent: Control, d: Dictionary, key: String, ph := "") -> LineEdit:
-	var e := LineEdit.new()
-	e.text = ", ".join(d.get(key, []).map(func(x): return str(x))) if d.get(key, []) is Array else ""
-	e.placeholder_text = ph
-	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	e.text_changed.connect(func(t):
-		var arr: Array = Array(t.split(",", false)).map(func(x): return str(x).strip_edges()).filter(func(x): return x != "")
-		if arr.is_empty():
-			d.erase(key)
-		else:
-			d[key] = arr
-		_changed())
-	parent.add_child(e)
-	return e
+	return _Classes._strs(self, parent, d, key, ph)
 
 
 ## Items as "id x2, id": {id: n}.
@@ -1687,104 +856,16 @@ func _items_field(parent: Control, d: Dictionary, key: String) -> LineEdit:
 
 ## A class's picks (chosen in the class step): [{id, label, options: [{id, name, desc, skill, abilities, items}]}].
 func _class_picks(box: VBoxContainer, c: Dictionary) -> void:
-	if not c.get("picks", []) is Array or not c.has("picks"):
-		c["picks"] = []
-	var picks: Array = c["picks"]
-	_label(box, "Picks (one option of each is chosen in the creator's class step):")
-	for i in picks.size():
-		if not picks[i] is Dictionary:
-			continue
-		var pk: Dictionary = picks[i]
-		var r := _row(box, "  pick id")
-		_text(r, pk, "id", "gear", true)
-		_label(r, "label")
-		_text(r, pk, "label", "Gear")
-		_btn(r, "✕ pick", func(): picks.remove_at(i); _changed(true))
-		if not pk.get("options", []) is Array:
-			pk["options"] = []
-		var opts: Array = pk["options"]
-		for j in opts.size():
-			var o: Dictionary = opts[j]
-			var orow := _row(box, "    option")
-			_text(orow, o, "id", "id", true)
-			_text(orow, o, "name", "name", true)
-			_text(orow, o, "desc", "desc")
-			_label(orow, "skill")
-			_enum(orow, o, "skill", [""] + check_ids(), "")
-			_btn(orow, "✕", func(): opts.remove_at(j); _changed(true))
-			var orow2 := _row(box, "      grants")
-			_label(orow2, "abilities")
-			_id_list(orow2, o, "abilities", _content_ids("abilities"))
-			_label(orow2, "items")
-			_items_field(orow2, o, "items")
-		_btn(box, "    + option", func(): opts.append({"id": "opt_%d" % (opts.size() + 1), "name": "", "desc": ""}); _changed(true))
-	_btn(box, "+ pick", func(): picks.append({"id": "pick_%d" % (picks.size() + 1), "label": "", "options": []}); _changed(true))
+	_Classes._class_picks(self, box, c)
 
 
 func _lists_section() -> void:
-	_heading(_form, "Lists (what picks/gear steps and level-up picks choose from)")
-	_hint(_form, "Each entry may grant abilities, items, a skill or a status (a lasting passive). kind is a hint for the creator: text = plain words kept on the sheet.")
-	var arr := _arr("lists")
-	for i in arr.size():
-		if not arr[i] is Dictionary:
-			continue
-		var l: Dictionary = arr[i]
-		var r := _row(_form, "list id")
-		_text(r, l, "id", "", true)
-		_label(r, "name")
-		_text(r, l, "name")
-		_label(r, "kind")
-		_enum(r, l, "kind", ["abilities", "items", "statuses", "text"], "abilities")
-		_btn(r, "✕", func(): arr.remove_at(i); _changed(true))
-		if not l.get("entries", []) is Array:
-			l["entries"] = []
-		var ents: Array = l["entries"]
-		for j in ents.size():
-			var e: Dictionary = ents[j]
-			var er := _row(_form, "  entry")
-			_text(er, e, "id", "id", true)
-			_text(er, e, "name", "name", true)
-			_text(er, e, "desc", "desc")
-			_btn(er, "↑", func():
-				if j > 0:
-					ents.insert(j - 1, ents.pop_at(j))
-					_changed(true))
-			_btn(er, "✕", func(): ents.remove_at(j); _changed(true))
-			var er2 := _row(_form, "    grants")
-			_label(er2, "abilities")
-			_id_list(er2, e, "abilities", _content_ids("abilities"))
-			_label(er2, "items")
-			_items_field(er2, e, "items")
-			_label(er2, "skill")
-			_enum(er2, e, "skill", [""] + check_ids(), "")
-			_label(er2, "status")
-			_enum(er2, e, "status", [""] + _content_ids("statuses"), "")
-			if _family() == "challenge":
-				_label(er2, "adds")
-				_adds_field(er2, e)
-		_btn(_form, "  + entry", func(): ents.append({"id": "entry_%d" % (ents.size() + 1), "name": ""}); _changed(true))
-	_btn(_form, "+ list", func(): arr.append({"id": "list_%d" % (arr.size() + 1), "name": "", "kind": "abilities", "entries": []}); _changed(true))
+	_Classes._lists_section(self)
 
 
 ## A list entry's "adds" {move or ability id: n} (challenge family) as "strike:1, clash:1".
 func _adds_field(parent: Control, e: Dictionary) -> void:
-	var le := LineEdit.new()
-	var ad = e.get("adds", {})
-	le.text = ", ".join(ad.keys().map(func(k): return "%s:%d" % [k, int(ad[k])])) if ad is Dictionary else ""
-	le.placeholder_text = "move:+n, ..."
-	le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	le.text_changed.connect(func(t):
-		var out := {}
-		for part in t.split(",", false):
-			var kv: PackedStringArray = str(part).strip_edges().split(":")
-			if kv.size() == 2 and kv[1].strip_edges().is_valid_int():
-				out[kv[0].strip_edges()] = int(kv[1])
-		if out.is_empty():
-			e.erase("adds")
-		else:
-			e["adds"] = out
-		_changed())
-	parent.add_child(le)
+	_Classes._adds_field(self, parent, e)
 
 
 ## Fields each step type shows (besides id, type, title, tab, help, required).
@@ -1801,166 +882,22 @@ const STEP_DEFAULTS := {
 
 
 func _steps_section() -> void:
-	_heading(_form, "Character creator (steps, in order)")
-	var cr := _sub(data, "creator")
-	if not cr.get("steps") is Array:
-		cr["steps"] = _legacy_steps()
-	var steps: Array = cr["steps"]
-	var pr := HBoxContainer.new()
-	_form.add_child(pr)
-	_hint(pr, "One tab per step; steps with the same tab share it. Begin stays off until every required step is done.")
-	_btn(pr, "▶ Preview creator", preview_creator)
-	for i in steps.size():
-		if not steps[i] is Dictionary:
-			continue
-		var st: Dictionary = steps[i]
-		var box := VBoxContainer.new()
-		_form.add_child(box)
-		var r := _row(box, "%d." % (i + 1))
-		_text(r, st, "id", "id", true)
-		_option(r, RulesetCustom.STEP_TYPES, str(st.get("type", "")), func(v):
-			var keep := {}
-			for k in ["id", "title", "tab", "help", "required"]:
-				if st.has(k):
-					keep[k] = st[k]
-			st.clear()
-			st.merge(keep)
-			st["type"] = str(v)
-			st.merge(STEP_DEFAULTS.get(str(v), {}).duplicate(true))
-			_changed(true))
-		_text(r, st, "title", "title", true)
-		_text(r, st, "tab", "tab (= title)")
-		_check(r, st, "required", "required")
-		_btn(r, "↑", func():
-			if i > 0:
-				steps.insert(i - 1, steps.pop_at(i))
-				_changed(true))
-		_btn(r, "↓", func():
-			if i < steps.size() - 1:
-				steps.insert(i + 1, steps.pop_at(i))
-				_changed(true))
-		_btn(r, "✕", func(): steps.remove_at(i); _changed(true))
-		_text(_row(box, "help"), st, "help", "shown under the title")
-		_step_fields(box, st)
-		box.add_child(HSeparator.new())
-	_btn(_form, "+ step", func():
-		steps.append({"id": "step_%d" % (steps.size() + 1), "type": "text", "title": "Notes", "help": "", "required": false,
-			"fields": [{"id": "notes", "label": "Notes"}]})
-		_changed(true))
+	_Creator._steps_section(self)
 
 
 ## What a file without steps gets (the ruleset's defaults), as a starting point to edit.
 func _legacy_steps() -> Array:
-	_rs.set_system_data(sid, data)
-	_rs.use_system(sid)
-	var out: Array = _rs.creator_steps().duplicate(true)
-	_rs.use_system("")
-	return out
+	return _Creator._legacy_steps(self)
 
 
 ## The fields of one step's type, and only those.
 func _step_fields(box: VBoxContainer, st: Dictionary) -> void:
-	match str(st.get("type", "")):
-		"name_look":
-			var r := _row(box, "name max length")
-			_int(r, st, "max_length", 20, 1, 60)
-		"stats":
-			var r := _row(box, "mode")
-			_enum(r, st, "mode", RulesetCustom.STAT_MODES, "fixed", true)
-			match str(st.get("mode", "fixed")):
-				"array":
-					_label(r, "values (one per stat, in stat order)")
-					_ints(r, st, "array", "e.g. 3, 2, 1")
-				"point_buy":
-					_label(r, "points")
-					_int(r, st, "points", 10, 0, 999)
-					_label(r, "min")
-					_int(r, st, "min", 1, -99, 99)
-					_label(r, "max")
-					_int(r, st, "max", 5, -99, 99)
-					_check(r, st, "spend_all", "must spend all")
-					_hint(box, "Cost table (empty = 1 point per step above min):")
-					if not st.get("cost", []) is Array:
-						st["cost"] = []
-					_records(box, st["cost"], [{"k": "value", "t": "int"}, {"k": "cost", "t": "int"}], {"value": 0, "cost": 0})
-				"roll":
-					_label(r, "dice per stat")
-					_text(r, st, "dice", "3d6")
-					_label(r, "rerolls")
-					_int(r, st, "rerolls", 0, 0, 9)
-				_:
-					_label(r, "(each stat's default)")
-		"skills":
-			var r := _row(box, "mode")
-			_enum(r, st, "mode", ["pick", "ranks"], "pick", true)
-			if str(st.get("mode", "pick")) == "ranks":
-				_label(r, "budget")
-				_int(r, st, "budget", 4, 0, 99)
-				_label(r, "max per skill")
-				_int(r, st, "max_rank", 2, 1, 99)
-			else:
-				_label(r, "pick")
-				_int(r, st, "count", 2, 0, 99)
-			_id_list(_row(box, "from (empty = all)"), st, "from", _ids("skills"))
-		"tags":
-			var r := _row(box, "max length")
-			_int(r, st, "max_length", 24, 0, 200)
-			if not st.get("slots", []) is Array:
-				st["slots"] = []
-			var slots: Array = st["slots"]
-			for j in slots.size():
-				var sl: Dictionary = slots[j]
-				var sr := _row(box, "  slot")
-				_enum(sr, sl, "tag", _ids("tags"), "")
-				_text(sr, sl, "placeholder", "placeholder")
-				_strs(sr, sl, "suggestions", "suggestions, comma separated")
-				_check(sr, sl, "optional", "optional")
-				_btn(sr, "✕", func(): slots.remove_at(j); _changed(true))
-			_btn(box, "  + slot", func(): slots.append({"tag": "", "suggestions": []}); _changed(true))
-		"gear":
-			var r := _row(box, "mode")
-			_enum(r, st, "mode", ["list", "text"], "text", true)
-			_label(r, "how many")
-			_int(r, st, "count", 2, 1, 20)
-			if str(st.get("mode", "text")) == "list":
-				_label(r, "list")
-				_enum(r, st, "list", _ids("lists"), "")
-			else:
-				_label(r, "max length")
-				_int(r, st, "max_length", 24, 0, 200)
-				var r2 := _row(box, "placeholder")
-				_text(r2, st, "placeholder", "adjective + noun")
-				_label(r2, "label")
-				_text(r2, st, "label", "Item")
-				_strs(_row(box, "suggestions"), st, "suggestions", "Rusty Sword, Lucky Coin")
-		"picks":
-			var r := _row(box, "list")
-			_enum(r, st, "list", _ids("lists"), "")
-			_label(r, "how many")
-			_int(r, st, "count", 1, 1, 20)
-		"resources":
-			var r := _row(box, "meters (empty = all)")
-			_id_list(r, st, "resources", _meters())
-			_label(r, "total at most (0 = no limit)")
-			_int(r, st, "budget", 0, 0, 99)
-		"text":
-			var r := _row(box, "max length")
-			_int(r, st, "max_length", 0, 0, 500)
-			if not st.get("fields", []) is Array:
-				st["fields"] = []
-			_records(box, st["fields"], [{"k": "id"}, {"k": "label"}, {"k": "placeholder"}, {"k": "multiline", "t": "bool"}, {"k": "optional", "t": "bool"}],
-				{"id": "", "label": "", "placeholder": ""})
+	_Creator._step_fields(self, box, st)
 
 
 ## Run the creator scene with this system (saved first).
 func preview_creator() -> void:
-	save()
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, "-- --creator-preview --system %s" % sid)
-	EditorInterface.play_custom_scene("res://scenes/custom_creator.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	await _Creator.preview_creator(self)
 
 
 # --- Packs (docs/system_format.md "Packs"; scripts/system_pack.gd) ----------------------------------------
@@ -1971,129 +908,24 @@ const PACK_OPTS := [["adventures", "Adventures that use this system"], ["rooms",
 
 ## Save only pending edits (a save rewrites the file in tidy key order).
 func _flush() -> void:
-	if dirty:
-		save()
+	_Packs._flush(self)
 
 
 func open_export() -> void:
-	if sid == "":
-		_status.text = "Pick a system to export."
-		return
-	_flush()
-	var dlg := ConfirmationDialog.new()
-	dlg.title = "Export pack: " + sid
-	dlg.ok_button_text = "Choose folder…"
-	var box := VBoxContainer.new()
-	dlg.add_child(box)
-	var meta: Dictionary = data.get("meta", {})
-	var fields := {}
-	for k in ["version", "licence", "credit", "author", "source_url"]:
-		var r := _row(box, k)
-		var le := LineEdit.new()
-		le.text = str(meta.get(k, ""))
-		le.custom_minimum_size.x = 360
-		r.add_child(le)
-		fields[k] = le
-	var opts := {}
-	for o in PACK_OPTS:
-		var cb := CheckBox.new()
-		cb.text = o[1]
-		cb.button_pressed = true
-		box.add_child(cb)
-		opts[o[0]] = cb
-	var adv := adventures_for(sid).filter(func(a): return str(GameData.table("adventures")[a].get("system", "")) == sid)
-	_hint(box, "Adventures: " + (", ".join(adv) if not adv.is_empty() else "(none use this system)"))
-	add_child(dlg)
-	dlg.confirmed.connect(func():
-		var m := {}
-		for k in fields:
-			m[k] = (fields[k] as LineEdit).text.strip_edges()
-		if m["licence"] == "" or m["credit"] == "":
-			_status.text = "Export refused: licence and credit are required."
-			dlg.queue_free()
-			return
-		var o2 := {}
-		for k in opts:
-			o2[k] = (opts[k] as CheckBox).button_pressed
-		var fd := FileDialog.new()
-		fd.access = FileDialog.ACCESS_FILESYSTEM
-		fd.file_mode = FileDialog.FILE_MODE_OPEN_DIR
-		fd.title = "Export %s to folder" % sid
-		add_child(fd)
-		fd.dir_selected.connect(func(dir): _do_export(dir, o2, m); fd.queue_free())
-		fd.canceled.connect(fd.queue_free)
-		fd.popup_centered_ratio(0.6)
-		dlg.queue_free())
-	dlg.canceled.connect(dlg.queue_free)
-	dlg.popup_centered()
+	_Packs.open_export(self)
 
 
 func _do_export(dir: String, opts: Dictionary, meta: Dictionary) -> void:
-	var r := SystemPack.export_pack(sid, dir, opts, meta)
-	var msg := ("Exported %d file(s):\n%s\n%s" % [r["manifest"]["files"].size(), r["folder"], r["zip"]]) if r["ok"] else "Export failed: " + str(r["error"])
-	if r["ok"] and not r["warnings"].is_empty():
-		msg += "\n\nWarnings:\n• " + "\n• ".join(r["warnings"])
-	_status.text = "Exported." if r["ok"] else "Export failed."
-	_info("Export pack", msg)
+	_Packs._do_export(self, dir, opts, meta)
 
 
 func open_import() -> void:
-	var fd := FileDialog.new()
-	fd.access = FileDialog.ACCESS_FILESYSTEM
-	fd.file_mode = FileDialog.FILE_MODE_OPEN_ANY
-	fd.filters = PackedStringArray(["*.zip ; Pack zip", "pack.json ; Pack folder manifest"])
-	fd.title = "Import pack (a .zip, a pack folder or its pack.json)"
-	add_child(fd)
-	fd.file_selected.connect(func(p): _review_import(p); fd.queue_free())
-	fd.dir_selected.connect(func(p): _review_import(p); fd.queue_free())
-	fd.canceled.connect(fd.queue_free)
-	fd.popup_centered_ratio(0.6)
+	_Packs.open_import(self)
 
 
 ## The summary: manifest, every file that would be written, conflicts and the policy for them.
 func _review_import(path: String, policy := "skip", new_id := "") -> void:
-	var pack := SystemPack.read_pack(path)
-	var errs: Array = pack["errors"] if not pack["ok"] else SystemPack.check_pack(pack)
-	if not errs.is_empty():
-		_info("Import rejected", "• " + "\n• ".join(errs))
-		return
-	var pl := SystemPack.plan(pack, policy, new_id)
-	if not pl["ok"]:
-		_info("Import rejected", "• " + "\n• ".join(pl["errors"]))
-		return
-	var m: Dictionary = pack["manifest"]
-	var dlg := ConfirmationDialog.new()
-	dlg.title = "Import pack: " + str(m["id"])
-	dlg.ok_button_text = "Import"
-	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(640, 420)
-	dlg.add_child(box)
-	_label(box, "%s %s by %s\nLicence: %s\nCredit: %s\nNeeds: format %s, engine %s%s" % [m["name"], m["version"], m["author"], m["licence"],
-		m["credit"], m["format_min"], m["engine_min"], (", " + ", ".join(m.get("depends", []).map(func(d): return str(d.get("id", d)) if d is Dictionary else str(d)))) if not m.get("depends", []).is_empty() else ""])
-	var r := _row(box, "On conflict")
-	var pick := [policy]
-	var idle := LineEdit.new()
-	idle.placeholder_text = "%s_2" % m["id"]
-	idle.text = new_id
-	_option(r, SystemPack.POLICIES, policy, func(v): pick[0] = str(v))
-	r.add_child(idle)
-	_btn(r, "Re-check", func(): dlg.queue_free(); _review_import(path, pick[0], idle.text.strip_edges()))
-	_hint(box, "%d conflict(s). skip: keep yours; overwrite: take the pack's; rename: import the system as a new id (its \"<id>_\" prefixes and references are rewritten) and give clashing items that id as a prefix. Press Re-check after changing." % pl["conflicts"])
-	var list := RichTextLabel.new()
-	list.bbcode_enabled = true
-	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	list.text = "\n".join(Array(SystemPack.describe(pl)).map(func(l): return ("[color=#ff9a6a]%s[/color]" % l) if l.contains("(conflict)") else l))
-	box.add_child(list)
-	add_child(dlg)
-	dlg.confirmed.connect(func():
-		var applied := SystemPack.apply(pl)
-		dlg.queue_free()
-		var probs := run_validator()
-		refresh_files()
-		_info("Import pack", "%s: %d file(s) written.\n\nValidator: %s" % [pl["id"], applied["written"].size(),
-			"0 problems." if probs.is_empty() else "%d problem(s):\n• %s" % [probs.size(), "\n• ".join(probs)]]))
-	dlg.canceled.connect(dlg.queue_free)
-	dlg.popup_centered()
+	_Packs._review_import(self, path, policy, new_id)
 
 
 ## The game's DataValidator needs the autoloads, so run a headless boot and read its "[data]" lines.
@@ -2109,12 +941,7 @@ static func run_validator() -> Array:
 
 
 func _info(title: String, text: String) -> void:
-	var a := AcceptDialog.new()
-	a.title = title
-	a.dialog_text = text
-	add_child(a)
-	a.confirmed.connect(a.queue_free)
-	a.popup_centered()
+	_Packs._info(self, title, text)
 
 
 # --- Test in game, problems ---------------------------------------------------------------------------

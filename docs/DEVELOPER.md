@@ -111,7 +111,8 @@ The full interface with defaults is `scripts/rulesets/ruleset.gd`.
 - **New rule for every system** → add a method with a neutral default to `ruleset.gd`, implement it in the
   rulesets that care (5e: `scripts/rulesets/dnd5e/ruleset.gd`; 5e table checks go in `RulesetDnd5e.validate`).
 - **New option for data-driven systems** → read it from `system.json` in `scripts/rulesets/custom/ruleset.gd`,
-  document it in `docs/system_format.md`, and add the field to `addons/psx_dialogue/system_editor.gd`.
+  document it in `docs/system_format.md`, and add the field to its form section in
+  `addons/psx_dialogue/system_sections/` (composed by `system_editor.gd`).
 - **Optional rule** → a module: `scripts/modules/<id>/module.gd` extending `RuleModule`, switched on in
   `data/rules.json` `"modules"`, loaded only if `supports_module(id)`. Hook events are listed at the top of
   `autoload/rules.gd`; handlers get one Dictionary they may modify and may be async.
