@@ -51,6 +51,7 @@ func _ready() -> void:
 	_build_viewport()
 	hud = Hud.new()
 	add_child(hud)
+	_setup_touch_ui()
 	combat = Combat.new()
 	combat.main = self
 	add_child(combat)
@@ -216,12 +217,45 @@ func _ready() -> void:
 
 # --- Setup ---------------------------------------------------------------------------
 
+var _game_box: Control        # the SubViewportContainer the game is drawn in
+var touch_bar: TouchBar        # on-screen buttons (touch devices / --touch-ui)
+
+
+## Touch devices: widen the window's logical area so the bars outside the 640x480 game can hold
+## buttons, keep the game and HUD in a centred 640x480 rect, and put a TouchBar in the margins.
+func _setup_touch_ui() -> void:
+	if not (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or "--touch-ui" in OS.get_cmdline_user_args()):
+		return
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	touch_bar = TouchBar.new()
+	add_child(touch_bar)
+	get_viewport().size_changed.connect(_layout_touch_ui)
+	_layout_touch_ui.call_deferred()
+
+
+func _layout_touch_ui() -> void:
+	var whole := get_viewport().get_visible_rect()
+	var game := Rect2((whole.size - Vector2(640, 480)) / 2.0, Vector2(640, 480))
+	for c in [_game_box, hud.get_child(0) if hud and hud.get_child_count() > 0 else null]:
+		if c is Control:
+			(c as Control).set_anchors_preset(Control.PRESET_TOP_LEFT)
+			(c as Control).position = game.position
+			(c as Control).size = game.size
+	touch_bar.layout(game, whole)
+
+
+## The rect the game image covers on screen (the whole window unless the touch bars are showing).
+func game_rect() -> Rect2:
+	return _game_box.get_global_rect() if _game_box else get_viewport().get_visible_rect()
+
+
 func _build_viewport() -> void:
 	var container := SubViewportContainer.new()
 	container.set_anchors_preset(Control.PRESET_FULL_RECT)
 	container.stretch = true
 	container.stretch_shrink = 2                      # 640x480 window area -> 320x240 3D
 	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_game_box = container
 	container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var post := ShaderMaterial.new()
 	post.shader = load("res://shaders/psx_post.gdshader")
@@ -1467,6 +1501,8 @@ var _pinch_dist := 0.0
 func _touch_input(event: InputEvent) -> bool:
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
+		if t.pressed and not game_rect().has_point(t.position):
+			return true   # outside the game picture (touch bar margins)
 		if t.pressed:
 			_touches[t.index] = {"start": t.position, "pos": t.position}
 			if _touches.size() >= 2:
@@ -1510,8 +1546,8 @@ func _finger_spread() -> float:
 
 func _sv_mouse() -> Vector2:
 	# Root viewport (640x480) -> low-res subviewport coordinates
-	var root_size := get_viewport().get_visible_rect().size
-	return get_viewport().get_mouse_position() * Vector2(subviewport.size) / root_size
+	var r := game_rect()
+	return (get_viewport().get_mouse_position() - r.position) * Vector2(subviewport.size) / r.size
 
 
 func _ray_ground() -> Dictionary:
