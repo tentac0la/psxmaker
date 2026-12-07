@@ -8,7 +8,7 @@ extends IsleTest
 ## blocks the story. Prints "[heist] ..." lines, "[heist] FAIL ..." on a broken step and "[heist] RESULT ... done=...".
 
 var fails := 0
-var rs: RulesetShoes
+var rs: RulesetCustom
 
 
 func say(t: String) -> void:
@@ -93,7 +93,7 @@ func run(m) -> void:
 	Engine.time_scale = 6.0
 	await _wait(1.0)
 	rs = Rules.ruleset
-	ok("ruleset active", rs is RulesetShoes, rs.id)
+	ok("ruleset active", rs is RulesetCustom and rs.system_id() == "shoes" and rs.family() == "opposed_pool", rs.id)
 	ok("crew of three mice", main.party.size() == 3, str(main.party.map(func(u): return u.unit_id)))
 	var lead: Unit = main.leader()
 	ok("everyone starts with Do Anything 1", main.party.all(func(u): return rs.skill_list(u).size() == 1 and rs.check_bonus(u, "perception") == 1))

@@ -4,7 +4,7 @@ This ruleset is **inspired by** the tabletop game *I roll to see if I have shoes
 "Roll for Shoes") by DWeird, itself after the idea by Ben Wray. We did not find a licence stated for it, so
 nothing is copied: the dice-pool idea (a check rolls as many d6 as your skill level; the higher total wins;
 skills are gained by play, starting from a single catch-all skill) is re-implemented here in our own words
-and our own data. All rule text, names and numbers in `scripts/rulesets/shoes/ruleset.gd` and this folder
+and our own data. All rule text, names and numbers in `data/systems/shoes/` (run by `scripts/rulesets/custom/learned_pool.gd`)
 are original. This is not endorsed by the original authors.
 
 Where this version differs: new skills are earned only through dialogue checks and object interactions

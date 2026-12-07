@@ -1,7 +1,7 @@
 {
 	"_doc": "Do Anything demo: the brute guarding the yard. Every approach is a check that can teach a skill; only picking a fight (or botching the shove) starts combat.",
 	"folder": "Shoes demo",
-	"ruleset": "shoes",
+	"ruleset": "custom",
 	"start": "start",
 	"nodes": {
 		"start": {

@@ -133,7 +133,7 @@ One name per concept. Base defaults reproduce 5e, so 5e and BRP play unchanged. 
 | `attack_resolved` hook ctx `"roll"` | The `attack_roll` result, for after-hit rules (PbtA counter-blows, strain, trackers) | — |
 | `group_success(results)` | Dialogue group check (`"who": "all"`): every living member's `check()` result in, overall success out. FitD: the best roll carries the group | everyone must pass |
 | `after_check(u, what, r)` | After a dialogue check resolved for the rolling unit (stress, XP marks...) | no-op |
-| `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. Shoes uses it to learn skills | `check(u, c.skill, dc, adv)` |
+| `check_def(u, c, dc, adv)` | A dialogue/interactable check dict `{"skill","dc","learn"?}` (dialogue manager calls this). Result may add `"note"`, shown under the result. The custom `opposed_pool` family (system `shoes`) uses it to learn skills | `check(u, c.skill, dc, adv)` |
 | `order_turns(order, rolls)` | The turn order for a fight (`Combat.start`) | highest roll first (Lancer alternates sides) |
 | `can_use_ability(u, id, ab)` | Extra limits on an ability, called from `Unit.can_use` (heat interlock, systems offline, once-per-turn) | true |
 | `on_zero_hp(u, overflow)` | HP just hit 0 (`Unit.take_damage`): return true if the ruleset keeps the unit up (it sets `u.hp`; Lancer structure damage) | false |

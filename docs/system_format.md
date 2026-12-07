@@ -27,7 +27,8 @@ advancement, classes/backgrounds and their picks, lists, creator steps with a **
 a dice tester, and the validator's problems).
 
 Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_derelict_data` adventure),
-`data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation).
+`data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation),
+`data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`).
 
 ---
 
@@ -67,7 +68,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` | the dice model |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` | the dice model (`opposed_pool`: see "Opposed pools and learned skills" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -245,6 +246,41 @@ Example (FU Classic, abridged):
 ## text
 `{"bonus_word": "step", "keep_text": true}`: display only.
 
+## Opposed pools and learned skills (`resolution.family: "opposed_pool"`)
+Both sides roll a pool of `resolution.die`-sided dice and sum them; the higher total wins, ties go to the opposition.
+This family takes over every rule (code: `scripts/rulesets/custom/learned_pool.gd`), so `bands`, `difficulty` and the
+`hp` resource are only there to satisfy the shared checks (give one `success` band `min 1`, one `fail` band, `difficulty.mode`
+`target`, and a `role: hp` resource). `stats`/`skills` list the check ids dialogues may name; ids starting `<system>_`
+and `save_<stat>` are also accepted.
+
+`opposed` (ints):
+| Field | Meaning |
+|---|---|
+| `dc_per_die` | a dialogue `dc` n becomes round(n / this) opposing dice (at least 1); a `vs` uses the stat block's `threat` |
+| `damage_cap` | hp one hit can take; damage = the attack's margin, 1..cap |
+| `hp_character` | health of characters (units with a class or `"kind": "character"`) |
+| `max_threat`, `hp_per_threat` | monsters roll their units.json `"threat"` dice (1..max); without `"hp"` they get threat x this |
+| `threat_per_hp`, `threat_hp_divisor` | 5e stat blocks played under this system: threat = 1 + hp / threat_per_hp, hp = hp / divisor (2..15) |
+
+`learning` (skill improvement by use):
+| Field | Type | Meaning |
+|---|---|---|
+| `base_skill` | string | the catch-all skill everyone starts with at level 1 |
+| `max_level` | int | top skill level (= dice) |
+| `xp_per_fail` | int | XP (`Unit.rs["xp"]`) a party member gains per failed roll (checks and attacks) |
+| `spend_xp` | bool | after a learnable roll that was not all top faces, spend 1 XP per other die to learn anyway |
+| `combat_tag` | string | attack and defense roll the best skill with this tag (else the base skill) |
+| `default_check` | string | the check id when a check names none |
+| `aliases` | object `{check id: [tags]}` | extra tags a check looks for, also given to a skill learned on it (`athletics: ["brawn", "combat"]`) |
+
+Learning happens only on dialogue and interactable checks (`check_def`), never in combat: a check may name
+`"learn": "<Skill Name>"` (else the check id, prettified). If every die shows the top face, the character learns that
+skill one level above the skill rolled; otherwise XP is spent as above. The check's own result never changes. A learned
+skill is stored as `{"name", "level", "tags": [slug(name), check id, aliases]}` in `Unit.rs["skills"]`; a check rolls the
+highest-level skill sharing a tag with `[slug(learn), check id, aliases]` (ties: learned later), else the base skill.
+Classes may set `"hidden": true` (not offered in the creator); the creator is the shared one (name and look), and a new
+character gets its class's level-1 `abilities`.
+
 ---
 
 ## Packs (sharing a system)
@@ -306,11 +342,12 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
   change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves with
   move-specific outcome lists, FitD position/effect, Fate invokes/compels, Lancer heat/structure.
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
-- Opposed rolls where both sides roll and compare (`vs` uses `difficulty.opposed`).
+- Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
 - Per-ability custom outcomes (only global bands), counter-attacks, clocks driven by combat.
 - Multiple damage types, resistances by system rule (the shared `resists` still work), stress tracks with
   boxes of different sizes, consequences.
-- Skill improvement by use; level-up grants other than stat points, skill ranks and list picks; statuses from level-up picks.
+- Skill improvement by use outside the `opposed_pool` family; level-up grants other than stat points, skill ranks and list
+  picks; statuses from level-up picks.
 - Inventory slot limits (Cairn's 10 slots, bulky items), swapping two rolled stats in the creator, healing that waits on time (a scar's "after you recover").
 - Free-text gear has no rules effect (it is descriptive); creator steps that depend on another step's choice.
 

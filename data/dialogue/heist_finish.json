@@ -1,7 +1,7 @@
 {
 	"_doc": "Ending. Skipped guards get one last look (heist_alarm +1 each), then the rooftop dash decides it: alarm >= 6 caught; alarm 3-5 messy (drop the cheese or lose a crew mouse); otherwise a dash check: success clean, failure messy. Taking the cheese home needs a clean or messy-with-cheese escape.",
 	"folder": "Mouse heist (Shoes)",
-	"ruleset": "shoes",
+	"ruleset": "custom",
 	"start": "resume",
 	"nodes": {
 		"resume": {

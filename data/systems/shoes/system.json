@@ -1,0 +1,298 @@
+{
+	"_doc": "Do Anything as data (docs/system_format.md: family opposed_pool + learning). A dice-pool system where skills are learned from play. Inspired by the free game 'I roll to see if I have shoes on!' (see LICENSE.md); every rule here is written in our own words. Runs the shoes_demo and mouse_heist adventures.",
+	"format": 3,
+	"meta": {
+		"name": "Do Anything",
+		"version": "1.0",
+		"author": "psxmaker (after DWeird / Ben Wray)",
+		"licence": "Original wording; source game has no stated licence (see LICENSE.md)",
+		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (all rules re-written, see data/systems/shoes/LICENSE.md).",
+		"source_url": "data/systems/shoes/LICENSE.md (no public source link recorded)",
+		"desc": "Roll d6 equal to your skill against opposing dice; fail and you learn."
+	},
+	"help": [
+		"Core roll: roll a d6 and add your skill. Everyone starts with only 'Do Anything 1', so most rolls are hard.",
+		"Whenever you fail a roll you learn a new skill named after what you tried, at level 1. Fail with that skill again and it goes up. Failure is how you grow.",
+		"There is nothing else to pick: choose a name and a look and start trying things."
+	],
+	"stats": [
+		{
+			"id": "str",
+			"name": "Strength",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		},
+		{
+			"id": "dex",
+			"name": "Dexterity",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		},
+		{
+			"id": "con",
+			"name": "Constitution",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		},
+		{
+			"id": "int",
+			"name": "Intelligence",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		},
+		{
+			"id": "wis",
+			"name": "Wisdom",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		},
+		{
+			"id": "cha",
+			"name": "Charisma",
+			"min": 1,
+			"max": 20,
+			"default": 10
+		}
+	],
+	"skills": [
+		{
+			"id": "do_anything",
+			"name": "Do Anything"
+		},
+		{
+			"id": "athletics",
+			"name": "Athletics"
+		},
+		{
+			"id": "acrobatics",
+			"name": "Acrobatics"
+		},
+		{
+			"id": "sleight_of_hand",
+			"name": "Sleight Of Hand"
+		},
+		{
+			"id": "stealth",
+			"name": "Stealth"
+		},
+		{
+			"id": "arcana",
+			"name": "Arcana"
+		},
+		{
+			"id": "history",
+			"name": "History"
+		},
+		{
+			"id": "investigation",
+			"name": "Investigation"
+		},
+		{
+			"id": "nature",
+			"name": "Nature"
+		},
+		{
+			"id": "religion",
+			"name": "Religion"
+		},
+		{
+			"id": "animal_handling",
+			"name": "Animal Handling"
+		},
+		{
+			"id": "insight",
+			"name": "Insight"
+		},
+		{
+			"id": "medicine",
+			"name": "Medicine"
+		},
+		{
+			"id": "perception",
+			"name": "Perception"
+		},
+		{
+			"id": "survival",
+			"name": "Survival"
+		},
+		{
+			"id": "deception",
+			"name": "Deception"
+		},
+		{
+			"id": "intimidation",
+			"name": "Intimidation"
+		},
+		{
+			"id": "performance",
+			"name": "Performance"
+		},
+		{
+			"id": "persuasion",
+			"name": "Persuasion"
+		}
+	],
+	"resolution": {
+		"family": "opposed_pool",
+		"die": 6,
+		"dice": 1
+	},
+	"band_on": "margin",
+	"bands": [
+		{
+			"result": "success",
+			"label": "WIN",
+			"min": 1
+		},
+		{
+			"result": "fail",
+			"label": "LOSE",
+			"max": 0
+		}
+	],
+	"difficulty": {
+		"mode": "target",
+		"hint": "Opposing dice: 5 = 1d6 (trivial) · 10 = 2d6 · 15 = 3d6 · 20 = 4d6 · 25 = 5d6"
+	},
+	"resources": [
+		{
+			"id": "hp",
+			"name": "HP",
+			"role": "hp"
+		}
+	],
+	"opposed": {
+		"_doc": "A DC n becomes round(n / dc_per_die) opposing dice (at least 1). damage_cap: most HP one hit takes (damage = the margin). hp_character: characters' health. Monsters roll their units.json 'threat' dice; hp_per_threat gives health to threats without 'hp'. 5e stat blocks run here: threat = 1 + hp / threat_per_hp (max max_threat), hp = hp / threat_hp_divisor.",
+		"dc_per_die": 5,
+		"max_threat": 6,
+		"damage_cap": 6,
+		"hp_character": 10,
+		"hp_per_threat": 3,
+		"threat_hp_divisor": 10,
+		"threat_per_hp": 20
+	},
+	"learning": {
+		"_doc": "Skills learned in play: the base skill at level 1 to start; max_level: top skill level (dice); xp_per_fail: XP per failed roll, spent automatically (1 per non-six die) to learn the check's skill; combat_tag: the tag combat rolls look for; aliases: check id -> extra tags, used to find a matching skill and to tag a newly learned one.",
+		"base_skill": "Do Anything",
+		"max_level": 6,
+		"xp_per_fail": 1,
+		"spend_xp": true,
+		"combat_tag": "combat",
+		"default_check": "do_anything",
+		"aliases": {
+			"persuasion": [
+				"social"
+			],
+			"deception": [
+				"social"
+			],
+			"intimidation": [
+				"social"
+			],
+			"insight": [
+				"social"
+			],
+			"performance": [
+				"social"
+			],
+			"stealth": [
+				"sneak"
+			],
+			"sleight_of_hand": [
+				"nimble"
+			],
+			"acrobatics": [
+				"nimble",
+				"combat"
+			],
+			"athletics": [
+				"brawn",
+				"combat"
+			],
+			"perception": [
+				"notice"
+			],
+			"investigation": [
+				"notice"
+			],
+			"survival": [
+				"wild"
+			],
+			"nature": [
+				"wild"
+			],
+			"animal_handling": [
+				"wild"
+			],
+			"arcana": [
+				"lore"
+			],
+			"history": [
+				"lore"
+			],
+			"religion": [
+				"lore"
+			],
+			"medicine": [
+				"care"
+			]
+		}
+	},
+	"combat": {
+		"turn_order": "roll"
+	},
+	"classes": [
+		{
+			"id": "shoes_hero",
+			"name": "Adventurer",
+			"desc": "Anyone at all. You begin with Do Anything 1 and learn the rest by trying things.",
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"equipment": {},
+			"levels": {
+				"1": {
+					"abilities": [
+						"shoes_strike",
+						"shoes_throw"
+					]
+				}
+			},
+			"hp": 10
+		},
+		{
+			"id": "shoes_friend",
+			"name": "Friend",
+			"desc": "Anyone at all. You begin with Do Anything 1 and learn the rest by trying things.",
+			"preset": {
+				"str": 10,
+				"dex": 10,
+				"con": 10,
+				"int": 10,
+				"wis": 10,
+				"cha": 10
+			},
+			"equipment": {},
+			"levels": {
+				"1": {
+					"abilities": [
+						"shoes_strike",
+						"shoes_throw"
+					]
+				}
+			},
+			"hidden": true,
+			"hp": 10
+		}
+	]
+}

@@ -229,7 +229,8 @@
 	"shoes_demo": {
 		"name": "Do Anything demo",
 		"desc": "A tiny sandbox for the do-anything rules: try whatever you like, and every failure teaches you a new skill. Talk your way in, get the stuck door open and reach the end.",
-		"ruleset": "shoes",
+		"ruleset": "custom",
+		"system": "shoes",
 		"room": "shoes_demo",
 		"spawn": "start",
 		"flags": {
@@ -244,7 +245,7 @@
 			"shoes_hero",
 			"shoes_friend"
 		],
-		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/rulesets/shoes/LICENSE.md). Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/systems/shoes/LICENSE.md). Story text is placeholder. Art: Kenney Nature kit (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
 		"rooms": [
 			"shoes_demo"
 		],
@@ -254,7 +255,8 @@
 	"mouse_heist": {
 		"name": "The Cheese Caper (mouse heist)",
 		"desc": "A crew of mice plans to steal the prize cheese from the village spring festival. Make a plan in the burrow, slip through the pantry and the fair, and get away with it; every failed attempt teaches a new, silly skill.",
-		"ruleset": "shoes",
+		"ruleset": "custom",
+		"system": "shoes",
 		"room": "shoes_heist_burrow",
 		"spawn": "start",
 		"flags": {
@@ -271,7 +273,7 @@
 			"shoes_mouse_brie",
 			"shoes_mouse_nib"
 		],
-		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/rulesets/shoes/LICENSE.md). Original story, names and setting; story text is placeholder. Art: Kenney Nature / Survival / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS). Tip: pick the Mouse head in the creator's Look tab.",
+		"credit": "Rules: inspired by 'I roll to see if I have shoes on!' by DWeird, after Ben Wray (no licence stated; all rules re-written, see data/systems/shoes/LICENSE.md). Original story, names and setting; story text is placeholder. Art: Kenney Nature / Survival / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS). Tip: pick the Mouse head in the creator's Look tab.",
 		"rooms": [
 			"shoes_heist_burrow",
 			"shoes_heist_festival",

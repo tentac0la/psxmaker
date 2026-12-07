@@ -10,6 +10,7 @@ signal quest_changed(quest_id: String, stage: int)
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
 const SAVE_VERSION := 5   # v5: campaign context + the active system/pack
+const RULESET_TO_SYSTEM := {"shoes": "shoes"}   # old ruleset id -> data/systems/<id> (migrate)
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
 var playtime := 0.0          # seconds, saved
@@ -542,6 +543,15 @@ func migrate(d: Dictionary) -> Dictionary:
 		d["campaign"] = {"id": "", "path": [], "done": false}
 		d["system"] = ""
 		v = 5
+	# Coded rulesets that became data systems (docs/system_format.md): the save keeps playing under "custom";
+	# the adventure's "system" picks the system file. Not a format change, so no version bump.
+	if RULESET_TO_SYSTEM.has(str(d.get("ruleset", ""))):
+		var sysid: String = RULESET_TO_SYSTEM[str(d["ruleset"])]
+		d["ruleset"] = "custom"
+		if str(d.get("system", "")) == "" or not str(d["system"]).begins_with("custom/"):
+			d["system"] = "custom/" + sysid
+		if d.get("player", {}) is Dictionary and RULESET_TO_SYSTEM.has(str(d["player"].get("ruleset", ""))):
+			d["player"]["ruleset"] = "custom"
 	d["version"] = v
 	return d
 
