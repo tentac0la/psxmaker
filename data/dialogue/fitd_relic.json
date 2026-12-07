@@ -1,7 +1,8 @@
 {
 	"_doc": "fitd vault: the relic ends the adventure once the Inquisitor is dead.",
 	"folder": "Vampires (FitD)",
-	"ruleset": "fitd",
+	"ruleset": "custom",
+	"system": "fitd",
 	"start": "look",
 	"nodes": {
 		"look": {

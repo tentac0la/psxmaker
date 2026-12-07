@@ -228,18 +228,18 @@ the Mouse head in the Look tab). All story text is `[PLACEHOLDER] (beat: ...)`. 
 ("[heist] RESULT ... done=true"). The validator also checks interactable `dialogue` files and dialogue `open_door`/`disarm_trap`/`spring_trap` uids.
 
 ### Forged in the Dark (`fitd`, Blades in the Dark SRD, CC-BY 3.0)
-A general Forged in the Dark engine (`scripts/rulesets/fitd_core/fitd_core.gd`) with a vampire hack on top
-(`scripts/rulesets/fitd/ruleset.gd`, data in `data/rulesets/fitd/`; a crime or heist pack extends the core and ships a
-data folder). Action rolls are d6 pools: highest die 6 full, two 6s critical, 4-5 partial (dialogue `"partial"`), 1-3 bad
+The custom ruleset's `fitd` family (`scripts/rulesets/custom/fitd_core.gd`, docs/system_format.md "Forged in the Dark")
+with a vampire hack as the system `data/systems/fitd/` (system.json's `fitd` section: rules, playbooks, crews, clocks; a
+crime or heist hack is another system folder, no code). Action rolls are d6 pools: highest die 6 full, two 6s critical, 4-5 partial (dialogue `"partial"`), 1-3 bad
 (zero dots: roll two, keep the lowest). Position (controlled / risky / desperate; a dialogue `"dc"` of 10 / 15 / above) and
 effect set the cost and the result. **Tactical layer:** a PC turn is one action roll, effect ticks the threat's clock (its HP),
 a partial or bad result lets the target hit back (harm by position, resisted for stress; armor once per fight); a threat's turn
 is a GM move that inflicts harm. Stress past the max is trauma; rest clears stress and eases harm; desperate rolls and
 dialogue events mark XP. Dialogue events: `{"type": "ruleset", "do": "clock" | "xp" | "stress" | "downtime" | "crew" |
-"engagement"}`. Creator: `scenes/fitd_creator.tscn` (playbook, special, vice, crew, action dots). Adventure `fitd_vampires`
+"engagement" | "bargain"}` (a devil's bargain: +1d on the next roll, paid with a clock tick or stress). Creator: `scenes/fitd_creator.tscn` (playbook, special, vice, crew, action dots). Adventure `fitd_vampires`
 (haven, streets, chapel, vault; `tools/build_fitd_rooms.tscn` writes only `rooms/fitd_*.tscn`). Test:
 `-- --adventure fitd_vampires --fitd-test` ("[fitd] RESULT"). Rules are in our own words; the SRD attribution is in
-`data/rulesets/fitd/LICENSE.md` and the Credits screen. Details: `docs/ruleset_fitd.md`.
+`data/systems/fitd/LICENSE.md` and the Credits screen. Details: `docs/ruleset_fitd.md`.
 
 ### Fate (Fate Core System SRD, CC BY 3.0): custom system `msr`, Majestic (superheroes)
 The Fate engine runs on the custom ruleset's `fate_core` family (`scripts/rulesets/custom/fate_core.gd`, docs/system_format.md

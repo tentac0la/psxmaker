@@ -1,7 +1,8 @@
 {
 	"_doc": "fitd chapel: a hidden alcove by the vault stairs. Once per run the crew can catch their breath before the vault: a downtime step (harm eases one level, stress clears by a roll, armor back).",
 	"folder": "Vampires (FitD)",
-	"ruleset": "fitd",
+	"ruleset": "custom",
+	"system": "fitd",
 	"start": "look",
 	"nodes": {
 		"look": {

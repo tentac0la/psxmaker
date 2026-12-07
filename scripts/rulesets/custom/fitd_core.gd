@@ -1,15 +1,12 @@
 @tool
-class_name RulesetFitdCore
+class_name CustomFitdCore
 extends Ruleset
-## Forged in the Dark core (Blades in the Dark SRD, CC-BY 3.0; see data/rulesets/fitd/LICENSE.md).
-## Hack-neutral: every number and list comes from the hack's data folder (data/rulesets/<id>/: rules.json,
-## playbooks.json, crews.json, clocks.json + merged units/abilities/items/statuses). A hack (the vampire
-## game in scripts/rulesets/fitd/, a later monster-hunter one) extends this class and only overrides
-## names or adds its own rules.
-##
-## It sits on the shared Ruleset interface (docs/ruleset_layer.md) with no special cases in shared code except
-## the two generic hooks group_success() and after_check(). A crime/heist pack (a Blades-style city, a space
-## crew) reuses this class and only supplies a data folder.
+## The custom ruleset's `resolution.family: "fitd"` (docs/system_format.md, "Forged in the Dark"): the Blades in the
+## Dark SRD engine (CC BY 3.0; see data/systems/fitd/LICENSE.md) that was scripts/rulesets/fitd_core.
+## Hack-neutral: every number and list comes from system.json's `fitd` section (rules, playbooks, crews, clocks)
+## plus the system's own units/abilities/items/statuses. RulesetCustom hands every rule method to this object
+## while the active system uses that family (it extends Ruleset only to keep the interface defaults); a
+## crime/heist hack is a new data/systems/<id>/ folder with family "fitd", no code.
 ##
 ## How a fiction-first, turn-less system runs in the tactical layer (docs/ruleset_fitd.md):
 ##   - Turn order: the crew acts first (party initiative 100+), then the GM (every threat, in turn).
@@ -33,10 +30,41 @@ const EFFECTS := ["zero", "limited", "standard", "great", "extreme"]
 var _rules_cache: Dictionary = {}
 var _tables: Dictionary = {}
 var _combat = null   # the running Combat (cached from the round_start hook; position and assists need the map)
+var owner_rs = null   # the RulesetCustom that owns this (null: standalone, reads data/systems/<id>/ itself)
+
+
+func _init(owner = null, sid := "fitd") -> void:
+	owner_rs = owner
+	id = sid
+
+
+## The fitd rules of the running custom ruleset (the creator, tests), else a fresh one on system "fitd".
+static func find() -> CustomFitdCore:
+	var ml = Engine.get_main_loop()
+	var rn = ml.root.get_node_or_null("Rules") if ml is SceneTree else null
+	var cr = rn.ruleset if rn != null else null
+	if cr is RulesetCustom and cr.family() == "fitd":
+		return cr._fd
+	return CustomFitdCore.new(null, "fitd")
+
+
+func _system() -> Dictionary:
+	if owner_rs != null:
+		return owner_rs.sys()
+	return GameData.table("systems/%s/system" % id)
+
+
+## The hack's tables: system.json `fitd.<name>` (rules, playbooks, crews, clocks); the content files
+## (units, abilities, items, statuses) are data/systems/<id>/<name>.json.
+func rule_table(table_name: String) -> Dictionary:
+	if table_name in ["units", "abilities", "items", "statuses"]:
+		return GameData.table("systems/%s/%s" % [id, table_name])
+	var v = _system().get("fitd", {}).get(table_name, {})
+	return v if v is Dictionary else {}
 
 
 func display_name() -> String:
-	return "Forged in the Dark"
+	return str(_system().get("meta", {}).get("name", "Forged in the Dark"))
 
 
 func tables() -> PackedStringArray:
@@ -255,6 +283,9 @@ func position_for_dc(dc: int) -> String:
 ## branch ("partial" / "critical"; a bad result is a plain failure).
 func check(u, what: String, dc: int, advantage := false, _disadvantage := false) -> Dictionary:
 	var pool: int = check_bonus(u, what) + (1 if advantage else 0)
+	if int(_flag("fitd_bargain", 0)) > 0 and is_pc(u):   # a devil's bargain taken: +1d on this roll
+		pool += 1
+		_gs().set_flag("fitd_bargain", 0)
 	var p := roll_pool(pool)
 	var branch := ""
 	if p["tier"] == "partial" or p["tier"] == "critical":
@@ -687,7 +718,7 @@ func _on_round_start(ctx: Dictionary) -> void:
 
 
 ## The events a dialogue node may fire: {"type": "ruleset", "do": <one of these>, ...}.
-const EVENTS := ["clock", "xp", "stress", "downtime", "crew", "engagement"]
+const EVENTS := ["clock", "xp", "stress", "downtime", "crew", "engagement", "bargain"]
 
 
 func dialogue_event(ev: Dictionary, party: Array) -> Array:
@@ -715,6 +746,16 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 					if ev.has(k):
 						gs.add_flag("fitd_crew_" + k if k in ["rep", "xp"] else "fitd_" + k, int(ev[k]))
 			out.append("Crew: rep %d, heat %d, coin %d" % [int(_flag("fitd_crew_rep")), int(_flag("fitd_heat")), int(_flag("fitd_coin"))])
+		"bargain":   # {"do": "bargain", "clock": "alarm", "ticks": 1, "stress": 0, "text": "..."}: the GM's devil's
+			# bargain, accepted: +1d on the next action roll, paid now (a clock ticks and/or the crew takes stress)
+			if gs:
+				gs.set_flag("fitd_bargain", 1)
+			if str(ev.get("clock", "")) != "":
+				out.append(tick_clock(str(ev["clock"]), int(ev.get("ticks", 1))))
+			for u in pcs:
+				if int(ev.get("stress", 0)) > 0:
+					add_stress(u, int(ev["stress"]))
+			out.append("Devil's bargain: %s (+1d on the next roll)" % str(ev.get("text", "you take the deal")))
 		"engagement":   # {"do": "engagement", "bonus": n, "bonus_if": "flag"}: 1d + bonuses -> the score's starting position
 			var n: int = 1 + int(ev.get("bonus", 0))
 			if gs and ev.has("bonus_if") and gs.check(str(ev["bonus_if"])):
@@ -833,7 +874,7 @@ func ui_path(kind: String) -> String:
 	return "res://scenes/fitd_creator.tscn" if kind == "creator" else ""
 
 
-# --- Creator support (the form is scripts/rulesets/fitd_core/creator.gd) --------------------------------
+# --- Creator support (the form is scripts/rulesets/custom/fitd_creator.gd) --------------------------------
 
 ## The starting character for a playbook: its sample unit with the player's action dots, special, vice and crew.
 func build_character(char_name: String, playbook: String, dots_set: Dictionary, special: String, vice: String) -> Dictionary:
@@ -862,11 +903,15 @@ func vices() -> Array:
 
 func validate(p: Array) -> void:
 	var acts := actions()
+	var w := "data/systems/%s/system.json" % id
+	for sec in ["rules", "playbooks", "crews", "clocks"]:
+		if not _system().get("fitd", {}).get(sec, null) is Dictionary:
+			p.append("%s: fitd.%s must be an object" % [w, sec])
 	var ab := GameData.content("abilities")
 	var it := GameData.content("items")
 	var un := GameData.content("units")
 	if acts.is_empty():
-		p.append("ruleset %s: rules.json has no attributes/actions" % id)
+		p.append("ruleset %s: system.json fitd.rules has no attributes/actions" % id)
 	var pbs: Dictionary = class_table()
 	for pid in pbs:
 		if not un.has(pid):
@@ -893,15 +938,12 @@ func validate(p: Array) -> void:
 			p.append("%s clock %s: size must be 4, 6, 8, 10 or 12" % [id, cid])
 	var clock := str(r().get("combat_clock", ""))
 	if clock != "" and not t("clocks").has(clock):
-		p.append("%s rules.json: combat_clock '%s' not in clocks.json" % [id, clock])
-	var prefix := id + "_"
-	for tb in ["units", "abilities", "items", "statuses"]:   # this ruleset's own content files
+		p.append("%s rules.json: combat_clock '%s' not in fitd.clocks" % [id, clock])
+	for tb in ["units", "abilities", "items", "statuses"]:   # this system's own content files (prefixes: RulesetCustom.validate)
 		var own := rule_table(tb)
 		for k in own:
 			if str(k).begins_with("_"):
 				continue
-			if not str(k).begins_with(prefix):
-				p.append("data/rulesets/%s/%s.json: id '%s' must start with %s" % [id, tb, k, prefix])
 			var d = own[k]
 			if tb == "abilities" and d is Dictionary and d.has("action") and not str(d["action"]) in acts:
 				p.append("%s ability %s: unknown action '%s'" % [id, k, d["action"]])
@@ -935,7 +977,7 @@ func validate(p: Array) -> void:
 	# dialogue files written for this ruleset: their events and check ids
 	for f in GameData.file_ids("res://data/dialogue", "json"):
 		var dd := GameData.table("dialogue/" + f)
-		if str(dd.get("ruleset", "")) != id:
+		if str(dd.get("system", "")) != id:   # dialogues of this system say "ruleset": "custom", "system": "<id>"
 			continue
 		for n in dd.get("nodes", {}):
 			var node: Dictionary = dd["nodes"][n]
@@ -944,14 +986,14 @@ func validate(p: Array) -> void:
 				if not str(ev.get("do", "")) in EVENTS:
 					p.append("dialogue %s/%s: %s event do '%s' unknown (%s)" % [f, n, id, ev.get("do", ""), EVENTS])
 				if str(ev.get("do", "")) == "clock" and not t("clocks").has(str(ev.get("clock", ""))):
-					p.append("dialogue %s/%s: clock '%s' not in clocks.json" % [f, n, ev.get("clock", "")])
+					p.append("dialogue %s/%s: clock '%s' not in fitd.clocks" % [f, n, ev.get("clock", "")])
 			for ch in node.get("choices", []):
 				if ch.has("check") and not is_check_id(str(ch["check"].get("skill", ""))):
 					p.append("dialogue %s/%s: '%s' is not an action or attribute of %s" % [f, n, ch["check"].get("skill", ""), id])
 	# adventures that run on this ruleset: a crew type that exists
 	var advs := GameData.table("adventures")
 	for aid in advs:
-		if advs[aid] is Dictionary and str(advs[aid].get("ruleset", "")) == id:
+		if advs[aid] is Dictionary and str(advs[aid].get("system", "")) == id:
 			var crew := str(advs[aid].get("flags", {}).get("fitd_crew", ""))
 			if crew != "" and not t("crews").has(crew):
-				p.append("adventures.json %s: crew '%s' not in crews.json" % [aid, crew])
+				p.append("adventures.json %s: crew '%s' not in fitd.crews" % [aid, crew])

@@ -328,7 +328,8 @@
 	"fitd_vampires": {
 		"name": "The Relic Under the Chapel (Forged in the Dark)",
 		"desc": "Your vampire crew has one night to steal a holy relic from the vault under a sun-chapel. Plan in the haven, get through the watched streets and the chapel, and be gone with the relic before dawn.",
-		"ruleset": "fitd",
+		"ruleset": "custom",
+		"system": "fitd",
 		"room": "fitd_haven",
 		"spawn": "start",
 		"flags": {
@@ -351,7 +352,7 @@
 			"fitd_courtier",
 			"fitd_hemomancer"
 		],
-		"credit": "Rules: Blades in the Dark SRD (One Seven Design, John Harper), CC-BY 3.0, adapted as a general Forged in the Dark engine (data/rulesets/fitd/LICENSE.md). Original vampire hack and adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
+		"credit": "Rules: Blades in the Dark SRD (One Seven Design, John Harper), CC-BY 3.0, adapted as a general Forged in the Dark engine (data/systems/fitd/LICENSE.md). Original vampire hack and adventure, story text is placeholder. Art: Kenney Graveyard / Nature / Mini Dungeon kits (CC0), LPC terrain and characters (CC-BY-SA / GPL, see CREDITS).",
 		"rooms": [
 			"fitd_haven",
 			"fitd_streets",

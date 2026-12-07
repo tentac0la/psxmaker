@@ -186,18 +186,10 @@ the creator offers that pack's playbooks. A new genre is a folder, no code.
 - Rooms: `tools/build_pbta_rooms.tscn` writes only `rooms/pbta_*.tscn`.
 - Stubbed: advancement (XP marked, level cap 1), Defend's hold, bonds, debilities, load.
 
-## Forged in the Dark (data/rulesets/fitd)
-Blades in the Dark SRD (CC-BY 3.0, `data/rulesets/fitd/LICENSE.md`). `RulesetFitdCore` (scripts/rulesets/fitd_core) is the
-generic engine; `RulesetFitd` (scripts/rulesets/fitd) is the vampire hack (a name; content is data). A later crime/heist pack
-extends the core with its own `data/rulesets/<id>/` (rules.json, playbooks.json, crews.json, clocks.json + units/abilities/items/statuses).
-Full mapping: `docs/ruleset_fitd.md`.
-- Shared hooks it added: `group_success`, `after_check` (above). Everything else uses the consolidated interface:
-  `attack_roll` is the action roll (position, assist, push), `final_damage` the clock ticks (or a threat's harm on a PC),
-  the `attack_resolved` hook (`roll`) the consequence; `check()` returns `tier` and `"branch": "partial" | "critical"`
-  (`has_partial_results()` is true); `dialogue_event` handles `{"type": "ruleset", "do": ...}`; `recalc` sets harm boxes as health.
-- Classes are playbooks (`class_table()`); a unit's `"class"` is its playbook id, which is also the id of its sample character.
-- The creator is its own scene (`ui_path("creator")`, `scenes/fitd_creator.tscn`).
-- Test: `-- --adventure fitd_vampires --fitd-test` ("[fitd] RESULT ... done=true").
+## Forged in the Dark
+Retired as a coded ruleset: the engine is the custom ruleset's `fitd` family (`scripts/rulesets/custom/fitd_core.gd`) and
+the vampire hack is the system `data/systems/fitd` (see docs/system_format.md, "Forged in the Dark"; mapping:
+`docs/ruleset_fitd.md`). It added the shared hooks `group_success` and `after_check` (above); RulesetCustom forwards them.
 
 ## 24XX
 Retired as a coded ruleset: 24XX is now the custom system `data/systems/24xx` (see docs/system_format.md).

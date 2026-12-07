@@ -47,6 +47,15 @@ var _pc: CustomPercentile:
 		if _pc_obj == null:
 			_pc_obj = CustomPercentile.new(self)
 		return _pc_obj
+var _fd_obj: CustomFitdCore
+## The Forged in the Dark rules (scripts/rulesets/custom/fitd_core.gd) while the system uses that family, else null.
+var _fd: CustomFitdCore:
+	get:
+		if family() != "fitd":
+			return null
+		if _fd_obj == null or _fd_obj.id != system_id():
+			_fd_obj = CustomFitdCore.new(self, system_id())
+		return _fd_obj
 var _ch_obj: CustomChallengeDice
 ## The challenge rules (scripts/rulesets/custom/challenge_dice.gd, Ironsworn) while the system uses that family, else null.
 var _ch: CustomChallengeDice:
@@ -59,6 +68,8 @@ var _ch: CustomChallengeDice:
 
 
 func display_name() -> String:
+	if _fd:
+		return _fd.display_name()
 	return "Custom: " + str(sys().get("meta", {}).get("name", system_id()))
 
 
@@ -69,12 +80,16 @@ func _gs():
 
 ## system.json "modules": optional rule modules this system allows (BRP: ["terrain"]); the 5e ones assume d20 math.
 func supports_module(module_id: String) -> bool:
+	if _fd:
+		return _fd.supports_module(module_id)
 	var m = sys().get("modules", [])
 	return m is Array and module_id in m
 
 
 ## system.json "help" (Systems form: Meta > Help text), else the custom ruleset's own manifest text.
 func help_text() -> String:
+	if _fd:
+		return _fd.help_text()
 	var h = sys().get("help", "")
 	if h is Array:
 		h = "\n\n".join(PackedStringArray(h))
@@ -83,6 +98,8 @@ func help_text() -> String:
 
 ## system.json combat.help_action (Systems form: Combat > "Help action").
 func help_action() -> bool:
+	if _fd:
+		return _fd.help_action()
 	return bool(sys().get("combat", {}).get("help_action", false))
 
 
@@ -179,7 +196,29 @@ func family() -> String:
 
 # --- Classes, backgrounds, checks ----------------------------------------------------------
 
+func tables() -> PackedStringArray:
+	if _fd:
+		return _fd.tables()
+	return super()
+
+
+## fitd: a group action succeeds on the best roll; after a check, a desperate roll marks XP and costs stress.
+func group_success(results: Array) -> bool:
+	if _fd:
+		return _fd.group_success(results)
+	return super(results)
+
+
+func after_check(u, what: String, res: Dictionary) -> void:
+	if _fd:
+		_fd.after_check(u, what, res)
+		return
+	super(u, what, res)
+
+
 func class_table() -> Dictionary:
+	if _fd:
+		return _fd.class_table()
 	if _fc:
 		return _fc.class_table()
 	if _lp:
@@ -187,10 +226,14 @@ func class_table() -> Dictionary:
 	var out := {}
 	for sid in system_ids():
 		out.merge(load_system(sid).get("classes", {}))
+		if str(load_system(sid).get("resolution", {}).get("family", "")) == "fitd":   # playbooks are its classes
+			out.merge(CustomFitdCore.new(null, sid).class_table())
 	return out
 
 
 func creator_classes() -> Dictionary:
+	if _fd:
+		return _fd.creator_classes()
 	if _fc:
 		return _fc.class_table()
 	if _lp:
@@ -199,6 +242,8 @@ func creator_classes() -> Dictionary:
 
 
 func default_class() -> String:
+	if _fd:
+		return _fd.default_class()
 	if _fc:
 		return _fc.default_class()
 	if _lp:
@@ -230,6 +275,8 @@ func _find(key: String, id: String, sid := "") -> Dictionary:
 
 
 func stats() -> PackedStringArray:
+	if _fd:
+		return _fd.stats()
 	var out := PackedStringArray()
 	for s in _list("stats"):
 		out.append(str(s.get("id", "")))
@@ -237,6 +284,8 @@ func stats() -> PackedStringArray:
 
 
 func skills() -> Dictionary:
+	if _fd:
+		return _fd.skills()
 	var out := {}
 	for s in _list("skills"):
 		out[str(s.get("id", ""))] = str(s.get("stat", ""))
@@ -255,6 +304,8 @@ func check_ids_for(sid: String) -> PackedStringArray:
 
 
 func check_ids() -> PackedStringArray:
+	if _fd:
+		return _fd.check_ids()
 	return check_ids_for(system_id())
 
 
@@ -266,6 +317,8 @@ func is_check_id(what: String) -> bool:
 		if str(load_system(sid).get("resolution", {}).get("family", "")) == "opposed_pool" and CustomLearnedPool.new(self).is_check_id(sid, what):
 			return true
 		if str(load_system(sid).get("resolution", {}).get("family", "")) == "percentile" and CustomPercentile.new(self).is_check_id(sid, what):
+			return true
+		if str(load_system(sid).get("resolution", {}).get("family", "")) == "fitd" and CustomFitdCore.new(null, sid).is_check_id(what):
 			return true
 	return false
 
@@ -296,6 +349,8 @@ func combat_dice(u) -> int:
 
 
 func check_label(what: String) -> String:
+	if _fd:
+		return _fd.check_label(what)
 	if _lp:
 		return _lp.check_label(what)
 	if _pc:
@@ -432,6 +487,8 @@ func p_result(mod: int, results: Array, target := 0, keep_adv := 0) -> float:
 
 
 func roll_die(advantage := false, disadvantage := false) -> Dictionary:
+	if _fd:
+		return _fd.roll_die(advantage, disadvantage)
 	if _lp:
 		return _lp.roll_die()
 	if _pc:
@@ -551,6 +608,8 @@ func stat_table_mod(v: int) -> int:
 
 
 func check_bonus(u, what: String) -> int:
+	if _fd:
+		return _fd.check_bonus(u, what)
 	if _fc:
 		return _fc.check_bonus(u, what)
 	if _lp:
@@ -633,6 +692,9 @@ func set_meter(u, rid: String, v: int) -> void:
 
 
 func on_long_rest(u) -> void:
+	if _fd:
+		_fd.on_long_rest(u)
+		return
 	if _fc:
 		_fc.on_long_rest(u)
 		return
@@ -699,6 +761,8 @@ func _result_dict(r: Dictionary, dc: int) -> Dictionary:
 
 
 func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
+	if _fd:
+		return _fd.check(u, what, dc, advantage, disadvantage)
 	if _fc:
 		return _fc.check(u, what, dc, advantage, disadvantage)
 	if _lp:
@@ -731,6 +795,8 @@ func _xp_on_fail(u, result: String) -> void:
 ## A coroutine (the fate_core family opens its roll screen): the dialogue box awaits it. Callers that can't
 ## await (tests) use check_def_sync, which every other family runs.
 func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
+	if _fd:
+		return await _fd.check_def(u, c, dc, advantage)
 	if _fc:
 		return await _fc.check_def(u, c, dc, advantage)
 	return check_def_sync(u, c, dc, advantage)
@@ -761,6 +827,8 @@ func check_def_sync(u, c: Dictionary, dc: int, advantage := false) -> Dictionary
 
 
 func stat_save(u, stat: String, dc: int) -> bool:
+	if _fd:
+		return _fd.stat_save(u, stat, dc)
 	if _fc:
 		return _fc.stat_save(u, stat, dc)
 	if _lp:
@@ -771,6 +839,8 @@ func stat_save(u, stat: String, dc: int) -> bool:
 
 
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
+	if _fd:
+		return _fd.saving_throw(u, stat, dc, advantage)
 	if _fc:
 		return _fc.saving_throw(u, stat, dc, advantage)
 	if _lp:
@@ -783,6 +853,8 @@ func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 
 
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
+	if _fd:
+		return _fd.opposed_roll(_stat_block, _stat)
 	if _fc:
 		return _fc.opposed_roll(_stat_block, _stat)
 	if _lp:
@@ -795,6 +867,8 @@ func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 
 
 func save_fail_chance(u, stat: String, dc: int) -> float:
+	if _fd:
+		return _fd.save_fail_chance(u, stat, dc)
 	if _fc:
 		return _fc.save_fail_chance(u, stat, dc)
 	if _lp:
@@ -807,6 +881,8 @@ func save_fail_chance(u, stat: String, dc: int) -> float:
 
 
 func has_partial_results() -> bool:
+	if _fd:
+		return _fd.has_partial_results()
 	if _fc:
 		return true
 	if _lp or _pc:
@@ -817,6 +893,8 @@ func has_partial_results() -> bool:
 # --- Presentation of checks ---------------------------------------------------------------------------
 
 func die_faces() -> int:
+	if _fd:
+		return _fd.die_faces()
 	if _fc:
 		return 3
 	if _lp:
@@ -829,6 +907,8 @@ func die_faces() -> int:
 
 
 func dc_text(dc: int) -> String:
+	if _fd:
+		return _fd.dc_text(dc)
 	if _fc:
 		return _fc.dc_text(dc)
 	if _lp:
@@ -843,6 +923,8 @@ func dc_text(dc: int) -> String:
 
 
 func dc_hint() -> String:
+	if _fd:
+		return _fd.dc_hint()
 	if _fc:
 		return _fc.dc_hint()
 	if _lp:
@@ -853,6 +935,8 @@ func dc_hint() -> String:
 
 
 func bonus_text(bonus: int) -> String:
+	if _fd:
+		return _fd.bonus_text(bonus)
 	if _fc:
 		return _fc.bonus_text(bonus)
 	if _lp:
@@ -866,6 +950,8 @@ func bonus_text(bonus: int) -> String:
 
 
 func roll_text(r: Dictionary) -> String:
+	if _fd:
+		return _fd.roll_text(r)
 	if _fc:
 		return _fc.roll_text(r)
 	if _lp:
@@ -884,6 +970,8 @@ func roll_text(r: Dictionary) -> String:
 
 
 func roll_text_short(r: Dictionary) -> String:
+	if _fd:
+		return _fd.roll_text_short(r)
 	if _fc:
 		return _fc.roll_text_short(r)
 	if _lp:
@@ -896,6 +984,8 @@ func roll_text_short(r: Dictionary) -> String:
 
 
 func result_text(r: Dictionary) -> String:
+	if _fd:
+		return _fd.result_text(r)
 	if _fc:
 		return _fc.result_text(r)
 	if _lp or _pc:
@@ -910,6 +1000,8 @@ func _combat() -> Dictionary:
 
 
 func initiative(u) -> int:
+	if _fd:
+		return _fd.initiative(u)
 	if _fc:
 		return _fc.initiative(u)
 	if _lp:
@@ -925,6 +1017,8 @@ func initiative(u) -> int:
 
 
 func attack_bonus(user, ability: Dictionary) -> int:
+	if _fd:
+		return _fd.attack_bonus(user, ability)
 	if _lp:
 		return _lp.combat_dice(user)
 	if _fc:
@@ -946,6 +1040,8 @@ func attack_skill(ability: Dictionary) -> String:
 
 
 func defense(u) -> int:
+	if _fd:
+		return _fd.defense(u)
 	if _lp:
 		return _lp.combat_dice(u)
 	if _fc:
@@ -967,6 +1063,8 @@ func defend_mod(u) -> int:
 ## >= 1500: the target rolls to defend with (value - 2000); 400..1499: the attacker rolls with (value - 500)
 ## armor against it; below 400: a target number to beat.
 func defense_against(attacker, target) -> int:
+	if _fd:
+		return _fd.defense_against(attacker, target)
 	if _lp:
 		return _lp.combat_dice(target)
 	if _fc:
@@ -986,6 +1084,8 @@ func defense_against(attacker, target) -> int:
 
 
 func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
+	if _fd:
+		return _fd.attack_roll(user, ability, target, adv, dis, bonus, target_defense)
 	if _fc:
 		return _fc.attack_roll(user, ability, target, adv, dis, bonus, target_defense)
 	if _lp:
@@ -1036,6 +1136,8 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 
 
 func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
+	if _fd:
+		return _fd.hit_chance(bonus, target_defense, adv, dis)
 	if _fc:
 		return _fc.hit_chance(bonus, target_defense, adv, dis)
 	if _lp:
@@ -1061,6 +1163,8 @@ func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
 
 ## combat.class_damage_field: "CLASS" in an ability's damage is that field of the user's class (PbtA: the playbook die).
 func damage_expr(user, _ability: Dictionary, expr: String) -> String:
+	if _fd:
+		return _fd.damage_expr(user, _ability, expr)
 	var f := str(_combat().get("class_damage_field", ""))
 	if f != "" and expr.contains("CLASS"):
 		expr = expr.replace("CLASS", str(user.class_def().get(f, "1d6")))
@@ -1068,10 +1172,14 @@ func damage_expr(user, _ability: Dictionary, expr: String) -> String:
 
 
 func crit_extra(_dmg_expr: String) -> int:
+	if _fd:
+		return _fd.crit_extra(_dmg_expr)
 	return 0   # final_damage applies combat.critical_damage
 
 
 func damage_mod(_u, _stat: String) -> int:
+	if _fd:
+		return _fd.damage_mod(_u, _stat)
 	return 0
 
 
@@ -1085,6 +1193,8 @@ static func dice_max(expr: String) -> int:
 
 
 func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: String, roll: Dictionary) -> int:
+	if _fd:
+		return _fd.final_damage(_user, _ability, target, dmg, dmg_expr, roll)
 	if _lp:
 		return _lp.final_damage(dmg, roll)
 	if _pc:
@@ -1126,6 +1236,8 @@ func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: Strin
 # rows keyed on the hp the hit took, run when hp lands on exactly 0 ("exact") or at any 0 ("any").
 
 func on_zero_hp(u, overflow: int) -> bool:
+	if _fd:
+		return _fd.on_zero_hp(u, overflow)
 	var h := _sec("harm")
 	var stand := str(h.get("zero_hp", "down")) == "stand"
 	var ov = h.get("overflow", {})
@@ -1210,6 +1322,8 @@ func _post(text: String) -> void:
 
 
 func effect_dc(_u) -> int:
+	if _fd:
+		return _fd.effect_dc(_u)
 	if _fc:
 		return _fc.effect_dc(_u)
 	if _pc:
@@ -1218,6 +1332,9 @@ func effect_dc(_u) -> int:
 
 
 func attach(rules_node: Node) -> void:
+	if _fd:
+		_fd.attach(rules_node)
+		return
 	rules_node.hook("attack_resolved", _on_attack)
 	rules_node.hook("unit_abilities", _on_unit_abilities)
 
@@ -1283,6 +1400,9 @@ func _counter(t, u, combat) -> void:
 # --- Units ----------------------------------------------------------------------------------------------
 
 func recalc(u, m: Dictionary) -> void:
+	if _fd:
+		_fd.recalc(u, m)
+		return
 	if _lp:
 		_lp.recalc(u, m)
 		return
@@ -1342,6 +1462,8 @@ func track(tid: String, add: int) -> Array:
 
 ## {"clock": id, "add": n} | {"harm": n, "who": "leader"|"all"} | {"resource": id, "add": n} | {<meter id>: n}
 func dialogue_event(ev: Dictionary, party: Array) -> Array:
+	if _fd:
+		return _fd.dialogue_event(ev, party)
 	var out: Array = []
 	if _fc and ev.has("do"):   # compel / fate points
 		return _fc.dialogue_event(ev, party)
@@ -1380,6 +1502,8 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 # --- Advancement -----------------------------------------------------------------------------------------
 
 func level_cap() -> int:
+	if _fd:
+		return _fd.level_cap()
 	if _fc:
 		return 30
 	var a := _sec("advancement")
@@ -1387,6 +1511,8 @@ func level_cap() -> int:
 
 
 func xp_for_level(level: int) -> int:
+	if _fd:
+		return _fd.xp_for_level(level)
 	if _fc:
 		return maxi(0, level - 1) * _fc.growth_xp()
 	var xp: Array = _sec("advancement").get("xp", [])
@@ -1396,6 +1522,8 @@ func xp_for_level(level: int) -> int:
 
 
 func can_level_up(u) -> bool:
+	if _fd:
+		return _fd.can_level_up(u)
 	if _fc:
 		return _fc.can_level_up(u)
 	if has_unspent(u):
@@ -1413,12 +1541,16 @@ func xp_reached(u) -> bool:
 
 
 func proficiency(_level: int) -> int:
+	if _fd:
+		return _fd.proficiency(_level)
 	return 0
 
 
 # --- Presentation -------------------------------------------------------------------------------------------
 
 func health_label() -> String:
+	if _fd:
+		return _fd.health_label()
 	if _fc:
 		return "Stress"
 	if _lp or _pc:
@@ -1428,6 +1560,8 @@ func health_label() -> String:
 
 
 func defense_label() -> String:
+	if _fd:
+		return _fd.defense_label()
 	if _fc:
 		return "Def"
 	if _pc:
@@ -1440,6 +1574,8 @@ func defense_label() -> String:
 
 
 func hud_line(u) -> String:
+	if _fd:
+		return _fd.hud_line(u)
 	var parts: Array = []
 	for r in meters():
 		if bool(r.get("hud", false)) and _holds(u, r):
@@ -1448,6 +1584,8 @@ func hud_line(u) -> String:
 
 
 func sheet_lines(u) -> Array:
+	if _fd:
+		return _fd.sheet_lines(u)
 	if _fc:
 		return _fc.sheet_lines(u)
 	if _lp:
@@ -1483,6 +1621,8 @@ func sheet_lines(u) -> Array:
 
 
 func ui_path(kind: String) -> String:
+	if _fd:
+		return _fd.ui_path(kind)
 	if _fc:
 		return {"creator": "res://scenes/fate_creator.tscn", "level_up": "res://scripts/rulesets/custom/fate_advance_dialog.gd"}.get(kind, "")
 	if _pc:
@@ -1662,6 +1802,8 @@ func _creator() -> Dictionary:
 
 
 func creator_scores() -> Dictionary:
+	if _fd:
+		return _fd.creator_scores()
 	if _lp:
 		return _lp.creator_scores()
 	var c := _creator()
@@ -1674,12 +1816,16 @@ func creator_scores() -> Dictionary:
 
 
 func creator_tabs() -> PackedStringArray:
+	if _fd:
+		return _fd.creator_tabs()
 	if _lp:
 		return _lp.creator_tabs()
 	return PackedStringArray(_creator().get("tabs", ["Identity", "Picks", "Look"]))
 
 
 func creator_picks_title() -> String:
+	if _fd:
+		return _fd.creator_picks_title()
 	for st in creator_steps():
 		if str(st.get("type", "")) == "class":
 			return str(st.get("title", "Picks"))
@@ -1687,6 +1833,8 @@ func creator_picks_title() -> String:
 
 
 func creator_picks(cls: String) -> Array:
+	if _fd:
+		return _fd.creator_picks(cls)
 	var out: Array = []
 	var bg := backgrounds()
 	if not bg.is_empty():
@@ -1706,6 +1854,9 @@ func creator_picks(cls: String) -> Array:
 
 
 func creator_finish(def: Dictionary, picks: Dictionary) -> void:
+	if _fd:
+		_fd.creator_finish(def, picks)
+		return
 	if _lp:
 		_lp.creator_finish(def, picks)
 		return
@@ -1738,12 +1889,16 @@ func creator_finish(def: Dictionary, picks: Dictionary) -> void:
 
 
 func starting_hp(c: Dictionary, _scores: Dictionary) -> int:
+	if _fd:
+		return _fd.starting_hp(c, _scores)
 	if _lp:
 		return _lp.starting_hp()
 	return int(c.get(str(_sec("harm").get("hp_field", "hp")), 6))
 
 
 func class_summary(c: Dictionary) -> String:
+	if _fd:
+		return _fd.class_summary(c)
 	if _lp:
 		return _lp.class_summary(c)
 	var ab: Array = c.get("levels", {}).get("1", {}).get("abilities", [])
@@ -1844,7 +1999,10 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		p.append("%s: resolution is required" % w)
 		res = {}
 	var fam := str(res.get("family", ""))
-	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core"])
+	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile", "fate_core", "fitd"])
+	if fam == "fitd":   # the hack is the fitd section; checked by CustomFitdCore.validate (no generic resolution)
+		CustomFitdCore.new(null, sid).validate(p)
+		return
 	if fam == "percentile":
 		CustomPercentile.new(self).validate(sid, s, p, ab, un)
 	if fam == "fate_core":
@@ -2225,8 +2383,12 @@ static func apply_renames(rs: Dictionary, renames: Array) -> bool:
 # --- Family hooks the shared code calls (percentile: BRP) ------------------------------------------------
 
 func start_party() -> Array:
+	if _fd:
+		return _fd.start_party()
 	return _pc.start_party() if _pc else []
 
 
 func item_use(spec: Dictionary, target) -> Array:
+	if _fd:
+		return _fd.item_use(spec, target)
 	return _pc.item_use(spec, target) if _pc else []

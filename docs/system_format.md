@@ -80,7 +80,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` \| `fate_core` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills"; `fate_core`: "Fate Core" below) |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` \| `fate_core` \| `fitd` | the dice model (`fitd`: "Forged in the Dark" below; `opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills"; `fate_core`: "Fate Core" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -424,6 +424,36 @@ Each archetype also needs a `classes` entry with the sample unit's id (the share
 
 ---
 
+## Forged in the Dark (`resolution.family: "fitd"`)
+The Blades in the Dark SRD engine (One Seven Design, CC BY 3.0; code: `scripts/rulesets/custom/fitd_core.gd`, creator
+`scripts/rulesets/custom/fitd_creator.gd` / `scenes/fitd_creator.tscn`). The system needs no `stats`/`skills`/`bands`: the
+actions, attributes and every number are the `fitd` section, and the validator checks only that section, the system's content
+and its dialogues. Example: `data/systems/fitd/` (the vampire hack). Rules in our words: `docs/ruleset_fitd.md`.
+
+`resolution`: `{"family": "fitd", "die": 6}`. `fitd` (object of four tables):
+| Key | Contents |
+|---|---|
+| `rules` | `attributes` {attr: [actions]}, `creation_dots`, `max_creation_dots`, `max_dots`, `stress_max`, `push_stress`, `assist_stress`, harm rows, trauma, `consequence` (harm by position), `dc_position` (dialogue dc -> controlled/risky/desperate), `dialogue_stress`, `combat_clock`, `xp_triggers` |
+| `playbooks` | the classes: id -> {`name`, `dots` {action: n}, `specials` {id: {`bonus_die`, `effect_up`, `armor`, `stress_max`, `resist_die`, `grants`}}, `xp_trigger`}. Each playbook id is also a sample unit's id. |
+| `crews` | crew types: id -> {`name`, `bonus_die`, `effect_up`, ...}; the adventure's flag `fitd_crew` picks one |
+| `clocks` | id -> {`name`, `size` (4/6/8/10/12)}; state in the flag `clock_<id>` |
+
+Units: PCs carry `actions` {action: dots}, `specials`, `vice`, `"class"` (a playbook); threats a `threat` block (`tier`,
+`harm`, `scale`, `armor`, `weakness`; hp is their clock). Items may carry a `fitd` effect block. Unit state in `Unit.rs`:
+`stress`, `trauma`, `harm`, `xp`, `specials`.
+
+Dialogue checks name an action or an attribute; the result's `"branch"` is `"partial"` / `"critical"`; group checks take
+the best roll; a desperate check marks attribute XP. Events `{"type": "ruleset", "do": ...}`:
+| `do` | Fields | Effect |
+|---|---|---|
+| `clock` | `clock`, `ticks` | ticks a clock |
+| `xp` | `trigger`, `amount` | playbook XP for every PC |
+| `stress` | `amount` | stress for every PC |
+| `downtime` | | every PC's long rest: vice clears stress, harm eases (the chapel's rest alcove) |
+| `crew` | `rep`, `heat`, `coin`, `xp` | crew flags (`fitd_crew_rep`, `fitd_heat`, `fitd_coin`, `fitd_crew_xp`) |
+| `engagement` | `bonus`, `bonus_if` | the engagement roll: sets `fitd_position` |
+| `bargain` | `clock`, `ticks`, `stress`, `text` | a devil's bargain taken: +1d on the next action roll (flag `fitd_bargain`), paid now by the clock and/or stress |
+
 ## Packs (sharing a system)
 A **pack** is a system plus, optionally, the adventures that use it, as a folder and a `.zip` with a manifest
 `pack.json` at its root. Story > Systems has **Export pack…** and **Import pack…**; the code is
@@ -481,7 +511,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
   change size (step dice d4..d12), wild dice, PbtA moves' outcome lists
-  outside combat (dialogue branches carry them; `on_<result>` covers attacks), FitD position/effect, Lancer heat/structure.
+  outside combat (dialogue branches carry them; `on_<result>` covers attacks), Lancer heat/structure (FitD position/effect: the `fitd` family).
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
 - Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
 - Per-ability custom outcomes beyond the skill's `on_<result>` (only global bands).
@@ -525,6 +555,12 @@ ruleset `ironsworn` migrate to custom/ironsworn (meters keep their `ironsworn_*`
 - Professions are classes with ids `brp_<profession>` (the sample units' `profession` follows); `rules.json` maps became
   `{from, to}` record lists; units no longer carry `"ruleset": "brp"` (a BRP stat block is one with SIZ).
 - The content is merged like every system's (always), and validated by the custom ruleset's validator.
+
+## FitD as data: differences from the coded `fitd` ruleset
+`data/systems/fitd/` replaces `scripts/rulesets/fitd` + `fitd_core` and `data/rulesets/fitd/` (removed): `rules.json`,
+`playbooks.json`, `crews.json` and `clocks.json` became system.json's `fitd` section; saves with ruleset `fitd` migrate to
+custom/fitd. Dialogues say `"ruleset": "custom", "system": "fitd"`. New: the `bargain` event (devil's bargains). A new hack
+(crime, heist, monster hunters) is a new system folder with family `fitd`; no code.
 
 ## Fate as data: differences from the coded `fate` ruleset
 `data/systems/msr/` replaces `scripts/rulesets/fate` and its pack `majestic` (removed); saves with ruleset `fate` migrate to
