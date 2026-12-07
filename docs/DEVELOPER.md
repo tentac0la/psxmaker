@@ -29,7 +29,7 @@ every PR. Dice are real: run combat changes several times.
 | `scripts/main.gd` | room loading, modes (explore / combat / dialogue), input, dialogue events |
 | `scripts/tests/runner.gd` | test entry points (flag -> script) and the 5e smoke test |
 | `scripts/combat.gd`, `ai_controller.gd`, `unit.gd` | turns, AI scoring, a unit's stats/statuses/abilities |
-| `scripts/rulesets/<id>/ruleset.gd` | coded rulesets (5e, BRP, PbtA, Fate, FitD, Ironsworn, Lancer) |
+| `scripts/rulesets/<id>/ruleset.gd` | coded rulesets (5e, PbtA, Fate, FitD, Lancer); 24XX, Shoes, Ironsworn and BRP are data systems (`data/systems/`) |
 | `scripts/rulesets/custom/ruleset.gd` | the data-driven ruleset that reads `data/systems/<id>/system.json` |
 | `scripts/modules/<id>/module.gd` | optional rules (shove, stealth, terrain, reactions, weapon mastery, clash) |
 | `scripts/data_validator.gd` | every cross-file reference check; runs at boot |

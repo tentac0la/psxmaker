@@ -1,9 +1,9 @@
 class_name BrpTest
 extends RefCounted
 ## Basic Roleplaying smoke test (AI plays the party):
-##     godot --headless --path . --quit-after 90000 -- --smoke --ruleset brp
+##     godot --headless --path . --quit-after 90000 -- --smoke --ruleset custom --system brp
 ## Rule checks ("[brp] <name>: PASS/FAIL ..."), then the test encounter from
-## data/rulesets/brp/encounters.json, then "[brp] DONE".
+## data/systems/brp/encounters.json, then "[brp] DONE".
 
 var main
 var fails := 0
@@ -23,7 +23,8 @@ func run(m) -> void:
 	main = m
 	Engine.time_scale = 6.0
 	await _wait(0.5)
-	var rs: RulesetBrp = Rules.ruleset as RulesetBrp
+	var cr := Rules.ruleset as RulesetCustom
+	var rs: CustomPercentile = cr._pc if cr else null
 	ok("ruleset", rs != null, Rules.ruleset.display_name())
 	if rs == null:
 		main.get_tree().quit()
@@ -45,7 +46,7 @@ func run(m) -> void:
 	var lv := [rs.success_level(1, 50), rs.success_level(3, 50), rs.success_level(10, 50), rs.success_level(50, 50),
 		rs.success_level(51, 50), rs.success_level(97, 50), rs.success_level(98, 50), rs.success_level(100, 50),
 		rs.success_level(5, 0), rs.success_level(96, 120)]
-	ok("success levels", lv == [4, 4, 3, 2, 1, 1, 0, 0, 2, 1], str(lv.map(func(x): return RulesetBrp.LEVEL_NAMES[x])))
+	ok("success levels", lv == [4, 4, 3, 2, 1, 1, 0, 0, 2, 1], str(lv.map(func(x): return CustomPercentile.LEVEL_NAMES[x])))
 	ok("difficulty", rs.apply_difficulty(40, 8) == 80 and rs.apply_difficulty(40, 12) == 40 and rs.apply_difficulty(40, 16) == 20,
 		"easy/normal/difficult of 40%")
 	# dialogue checks map onto skills
@@ -56,9 +57,9 @@ func run(m) -> void:
 	ok("resistance", rs.resistance_chance(10, 10) == 50 and rs.resistance_chance(14, 10) == 70 and rs.resistance_chance(1, 30) == 5, "50 + 5 x diff")
 	# damage: armour subtracts, critical ignores it, special adds the dice again
 	var wolf_like := {"name": "x", "damage": "1d8", "skill": "bite", "db": false, "range": 1.7}
-	var d_ok := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": RulesetBrp.SUCCESS}) == 2
-	var d_crit := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": RulesetBrp.CRITICAL})
-	var d_spec := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": RulesetBrp.SPECIAL})
+	var d_ok := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": CustomPercentile.SUCCESS}) == 2
+	var d_crit := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": CustomPercentile.CRITICAL})
+	var d_spec := rs.final_damage(thief, wolf_like, sol, 6, "1d8", {"level": CustomPercentile.SPECIAL})
 	ok("damage", d_ok and d_crit >= 9 and d_crit <= 16 and d_spec >= 3 and d_spec <= 10, "6 - 4 armour = 2, crit %d (8 + 1d8), special %d" % [d_crit, d_spec])
 	# parry / dodge: an attack the defender always beats
 	var miss_any := false
@@ -99,7 +100,7 @@ func run(m) -> void:
 
 
 func encounter(eid: String) -> void:
-	var e: Dictionary = GameData.table("rulesets/brp/encounters").get(eid, {})
+	var e: Dictionary = GameData.table("systems/brp/encounters").get(eid, {})
 	await main.load_room(str(e.get("room", "room_a")), str(e.get("spawn", "start")))
 	await _wait(0.3)
 	for u in main.room._units.get_children():

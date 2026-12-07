@@ -37,7 +37,8 @@
 	"brp_horror": {
 		"name": "Hollow Chapel (BRP)",
 		"desc": "Something has gone wrong at Hollow Chapel: the dead walk in the churchyard and the crypt below is open. Your small band of locals goes in to find the cause and cleanse the altar before the horror spreads, if your nerves hold.",
-		"ruleset": "brp",
+		"ruleset": "custom",
+		"system": "brp",
 		"room": "brp_churchyard",
 		"spawn": "start",
 		"flags": {

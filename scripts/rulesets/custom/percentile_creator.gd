@@ -1,13 +1,14 @@
 extends Control
 ## BRP character creation (Ruleset.ui_path("creator") under BRP): roll the seven characteristics,
 ## pick a profession, spend profession points on its skills and personal points (INT x 10) on any.
-## The rules live in RulesetBrp (roll_characteristics, professions, skill_points, build_character);
+## The rules live in CustomPercentile (scripts/rulesets/custom/percentile.gd: roll_characteristics, professions,
+## skill_points, build_character), the custom ruleset's percentile family;
 ## this is only the form. The 5e creator (scripts/character_creator.gd) is untouched.
 
 const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
 
-var rs: RulesetBrp
+var rs: CustomPercentile
 var stats: Dictionary = {}
 var prof := ""
 var alloc: Dictionary = {}        # skill -> points spent
@@ -23,9 +24,11 @@ var _derived: Label
 
 
 func _ready() -> void:
-	rs = Rules.ruleset as RulesetBrp
-	if rs == null:
-		rs = RulesetBrp.new()
+	var cr := Rules.ruleset as RulesetCustom
+	if cr == null or cr.family() != "percentile":
+		cr = RulesetCustom.new()
+		cr.use_system("brp")
+	rs = cr._pc
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color("#0c0c14")

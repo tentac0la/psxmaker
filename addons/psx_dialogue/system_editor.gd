@@ -9,7 +9,7 @@ const DIR := "res://data/systems/"
 const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
-const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "band_on", "bands", "difficulty",
+const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "modules", "band_on", "bands", "difficulty",
 	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
@@ -643,7 +643,9 @@ func _checks_section() -> void:
 		{"k": "default", "t": "int"}, {"k": "desc"}], {"id": "", "name": "", "min": 0, "max": 10, "default": 0})
 	_heading(_form, "Skills (the check ids dialogues name)")
 	_records(_form, _arr("skills"), [{"k": "id"}, {"k": "name"}, {"k": "stat", "t": "enum", "o": [""] + _ids("stats")}, {"k": "text"}]
-		+ ([{"k": "stats", "t": "ids", "o": _ids("stats") + _ids("resources"), "h": "stats (best rolled)"}] if _family() == "challenge" else []),
+		+ ([{"k": "stats", "t": "ids", "o": _ids("stats") + _ids("resources"), "h": "stats (best rolled)"}] if _family() == "challenge" else [])
+		+ ([{"k": "base", "t": "int", "h": "base %"}, {"k": "base_stat", "t": "enum", "o": [""] + _ids("stats"), "h": "or stat"},
+			{"k": "base_x", "t": "int", "d": 1, "h": "x"}, {"k": "group"}] if _family() == "percentile" else []),
 		{"id": "", "name": ""})
 	_heading(_form, "Tags (free-text descriptors, FU style)")
 	_records(_form, _arr("tags"), [{"k": "id"}, {"k": "name"}, {"k": "roll_mod", "t": "int"}, {"k": "auto", "t": "bool"}],
@@ -655,11 +657,15 @@ func _resolution_section() -> void:
 	var r := _sub(data, "resolution")
 	var fam := str(r.get("family", "pool_keep"))
 	var row := _row(_form, "family")
-	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge"], "pool_keep", true)
+	_enum(row, r, "family", ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile"], "pool_keep", true)
 	_hint(row, {"pool_keep": "roll dice, keep the highest (or lowest with penalty steps)", "sum": "NdX + modifier",
 		"count": "count dice at or above a number", "fate": "4dF + modifier",
 		"opposed_pool": "both sides roll d6 pools (skill level = dice), higher total wins; skills are learned in play",
-		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss"}.get(fam, ""))
+		"challenge": "action die + stat against challenge dice (Ironsworn): beat all = strong hit, some = weak hit, none = miss",
+		"percentile": "d100 roll-under skills (BRP): critical, special, success, failure, fumble; skills improve by use"}.get(fam, ""))
+	if fam == "percentile":
+		_percentile_section()
+		return
 	if fam == "opposed_pool":
 		_opposed_section(r)
 		return
@@ -749,6 +755,72 @@ func _opposed_section(r: Dictionary) -> void:
 func _family() -> String:
 	var r = data.get("resolution", {})
 	return str(r.get("family", "pool_keep")) if r is Dictionary else "pool_keep"
+
+
+## family percentile: the "percentile" section (docs/system_format.md, "Percentile skills").
+func _percentile_section() -> void:
+	_heading(_form, "Percentile skills (d100 roll-under)")
+	var c := _sub(data, "percentile")
+	var row := _row(_form, "critical: chance /")
+	_int(row, c, "critical_div", 20, 1, 100)
+	_label(row, "special: chance /")
+	_int(row, c, "special_div", 5, 1, 100)
+	_label(row, "fumble: top 1/")
+	_int(row, c, "fumble_div", 20, 1, 100)
+	row = _row(_form, "always succeeds <=")
+	_int(row, c, "auto_success", 5, 0, 100)
+	_label(row, "always fails >=")
+	_int(row, c, "auto_fail", 96, 1, 101)
+	_label(row, "skill max")
+	_int(row, c, "skill_max", 100, 1, 999)
+	row = _row(_form, "DC easy <=")
+	_int(row, c, "easy_max", 9, 0, 99)
+	_label(row, "difficult >=")
+	_int(row, c, "difficult_min", 15, 0, 99)
+	_label(row, "stat roll x")
+	_int(row, c, "characteristic_roll_mult", 5, 1, 20)
+	row = _row(_form, "resistance base")
+	_int(row, c, "resistance_base", 50, 0, 100)
+	_label(row, "per point")
+	_int(row, c, "resistance_step", 5, 0, 50)
+	_label(row, "extra defence -%")
+	_int(row, c, "defense_penalty", 30, 0, 100)
+	row = _row(_form, "improvement dice")
+	_text(row, c, "improvement_dice", "1d6")
+	_label(row, "5e trained +")
+	_int(row, c, "trained_bonus", 25, 0, 100)
+	_label(row, "SIZ default")
+	_int(row, c, "siz_default", 12, 1, 30)
+	row = _row(_form, "sanity meter")
+	_enum(row, c, "sanity_resource", [""] + _ids("resources"), "")
+	_label(row, "x POW")
+	_int(row, c, "sanity_mult", 5, 1, 20)
+	row = _row(_form, "5e attack base %")
+	_int(row, c, "five_e_attack_base", 30, 0, 100)
+	_label(row, "per +1")
+	_int(row, c, "five_e_attack_step", 5, 0, 20)
+	_label(row, "starting party")
+	_id_list(row, c, "party", _content_ids("units"))
+	for key in ["damage_bonus", "skill_map", "stat_map", "characteristic_from_5e", "creation_rolls"]:
+		if not c.get(key, []) is Array or not c.has(key):
+			c[key] = []
+	_hint(_form, "Damage bonus: STR+SIZ up to max -> dice (\"\" none, \"-1d4\" a penalty); above the last row +1d6 per step.")
+	_int(_row(_form, "step per +1d6"), c, "damage_bonus_step", 16, 1, 99)
+	_records(_form, c["damage_bonus"], [{"k": "max", "t": "int"}, {"k": "dice"}], {"max": 0, "dice": ""})
+	_hint(_form, "5e content: check ids -> skills, stat ids -> stats, and the 5e score each stat borrows for 5e stat blocks.")
+	_records(_form, c["skill_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("skills")}], {"from": "", "to": ""})
+	_records(_form, c["stat_map"], [{"k": "from"}, {"k": "to", "t": "enum", "o": _ids("stats")}], {"from": "", "to": ""})
+	_records(_form, c["characteristic_from_5e"], [{"k": "stat", "t": "enum", "o": _ids("stats")}, {"k": "from"}], {"stat": "", "from": ""})
+	_heading(_form, "Character creation (rolled stats, profession and personal skill points)")
+	_records(_form, c["creation_rolls"], [{"k": "stat", "t": "enum", "o": _ids("stats")}, {"k": "dice"}], {"stat": "", "dice": "3d6"})
+	row = _row(_form, "profession points")
+	_int(row, c, "creation_profession_points", 250, 0, 999)
+	_label(row, "personal = INT x")
+	_int(row, c, "creation_personal_mult", 10, 0, 50)
+	_label(row, "step")
+	_int(row, c, "creation_step", 5, 1, 50)
+	_label(row, "cap")
+	_int(row, c, "creation_skill_cap", 75, 1, 100)
 
 
 ## family challenge: the "challenge" section and the oracles (docs/system_format.md, "Action and challenge dice").
@@ -2122,6 +2194,9 @@ func selftest() -> Array:
 		expect.call(cp.is_empty(), "copy: problems %s" % str(cp))
 		delete_system(cid)
 		expect.call(not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIR + cid)), "copy not deleted")
+	open_system("brp")   # the percentile family's form
+	expect.call(_form != null and _form.get_child_count() > 0, "brp: form not built")
+	expect.call(problem_list.is_empty(), "brp: problems %s" % str(problem_list))
 	open_system("ironsworn")   # the challenge family's form (ranks, oracles, adds) builds and validates clean
 	expect.call(_form != null and _form.get_child_count() > 0, "ironsworn: form not built")
 	expect.call(problem_list.is_empty(), "ironsworn: problems %s" % str(problem_list))

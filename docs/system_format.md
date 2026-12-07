@@ -30,7 +30,8 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 `data/systems/fu_classic/` (FU Classic: dice, bands, descriptors, FU points and its character creation),
 `data/systems/shoes/` (Do Anything: opposed d6 pools and skills learned in play; runs `shoes_demo` and `mouse_heist`),
 `data/systems/pbta_hearth/` (the PbtA "hearth" pack: 2d6 + stat moves, GM moves; runs `pbta_hearth`),
-`data/systems/ironsworn/` (Ironsworn: action and challenge dice, momentum, progress tracks, assets, oracles; runs `ironsworn`).
+`data/systems/ironsworn/` (Ironsworn: action and challenge dice, momentum, progress tracks, assets, oracles; runs `ironsworn`),
+`data/systems/brp/` (Basic Roleplaying: d100 percentile skills, special/critical/fumble, skill improvement, Sanity; runs `brp_horror`).
 
 ---
 
@@ -39,6 +40,10 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 saving records it here; loading a save (`GameState.load_game`) rewrites the units' rules state
 (`RulesetCustom.apply_renames`: meters at `rs[id]`, stats at `rs.stats[id]`) so old saves keep their values.
 Chains collapse (`a`->`b` then `b`->`c` also records `a`->`c`). Deleting a record is not a rename.
+
+## modules (array of strings, optional)
+Rule modules (`scripts/modules/<id>`) this system allows when `data/rules.json` switches them on: `supports_module(id)`
+is true only for ids listed here (BRP: `["terrain"]`). The other modules assume d20 math.
 
 ## meta (required)
 | Field | Type | Notes |
@@ -74,7 +79,7 @@ tag to every roll (rarely right).
 ## resolution (required)
 | Field | Type | Meaning |
 |---|---|---|
-| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice" below) |
+| `family` | enum `pool_keep` \| `sum` \| `count` \| `fate` \| `opposed_pool` \| `challenge` \| `percentile` | the dice model (`opposed_pool`: see "Opposed pools and learned skills"; `challenge`: "Action and challenge dice"; `percentile`: "Percentile skills" below) |
 | `die` | int | faces (ignored for `fate`) |
 | `dice` | int | base number of dice (`sum`: N in NdX; `count`: base pool; `pool_keep`: 1 usually; `fate`: 4) |
 | `natural` | array `{"face", "result"}` | `sum`: when the raw roll (one die's face, or the dice total) equals `face`, the result is forced whatever the modifiers (Cairn d20: 1 = success, 20 = fail; Disco-style 2d6: 2 = fail, 12 = success) |
@@ -345,6 +350,40 @@ Dialogue events (`{"type": "ruleset", "do": ...}`):
 | `oracle` | `tables`, `flag` | rolls each oracle, logs it and stores the text in `flag` |
 | `meter` | `meter`, `amount`, `who` (`party` \| `leader`) | changes a meter (shared meters once; `health` is hp) |
 
+## Percentile skills (`resolution.family: "percentile"`)
+Basic Roleplaying's d100 roll-under (code: `scripts/rulesets/custom/percentile.gd`). Like `opposed_pool`, the family takes
+over every rule; `bands` only name the levels (band value 4 critical, 3 special, 2 success, 1 failure, 0 fumble),
+`difficulty` holds labels and the hint. Levels: critical (roll <= chance / `critical_div`, at least 1), special
+(<= chance / `special_div`), success, failure, fumble (the top 1 / `fumble_div` of the failure range); 01..`auto_success`
+always succeed, `auto_fail`..00 always fail. A dialogue dc reads as Easy (<= `easy_max`: chance x2), Normal or Difficult
+(>= `difficult_min`: chance / 2); advantage and disadvantage step it. Saves are resistance rolls
+(`resistance_base` + (stat - dc) x `resistance_step`, 5..95).
+
+- **Stats** are the characteristics (`str`, `con`, `siz`, `pow`, `dex` are required; the creator rolls `creation_rolls`).
+  They go into `Unit.scores`; HP = (CON + SIZ) / 2 (or units.json `hp`), armour = units.json `armor`.
+- **Skills**: `{"id", "name", "base"}` (a flat %) or `"base_stat"` + `"base_x"` (a stat times a multiplier), `"group"` (a hint).
+  A unit's units.json `"skills": {id: %}` is its full percentage; experience gains are added from `Unit.rs["gains"]`.
+  A check may name a stat (x `characteristic_roll_mult`), `save_<stat>` or `sanity`.
+- **Classes** are professions: `skills` (where profession points go), `levels.1.abilities` (starting weapons), `armor`,
+  `parry` (the parry skill), `sprite`. Sample units carry `"kind": "character"` and `"profession": <class id>`.
+- **5e content**: `skill_map` `[{"from": 5e check id, "to": skill}]`, `stat_map` `[{"from", "to"}]`,
+  `characteristic_from_5e` `[{"stat", "from": 5e score}]` (a 5e stat block borrows these; SIZ = `siz_default`; armour =
+  (AC - 10) / 2), `trained_bonus` (a 5e-proficient skill), `five_e_attack_base`/`_step` (a 5e attack's %).
+- **Combat**: initiative by DEX; an attack rolls its ability's `"skill"`; on a hit the target parries (melee, its `parry`)
+  or dodges, and the defence works if its level is at least the attack's; each extra defence since the defender's turn
+  is at -`defense_penalty`%. Special adds the weapon dice again, critical maximises them and ignores armour; abilities
+  with `"db": true` (or melee `"weapon"`) add the damage bonus (`damage_bonus` rows `{"max", "dice"}` on STR+SIZ, then
+  +1d6 per `damage_bonus_step`). Physical damage minus armour.
+- **Experience**: a successful roll ticks the skill (`Unit.rs["checks"]`); at a long rest each ticked skill rolls d100 and
+  gains `improvement_dice` if the roll is above it (or >= `auto_fail`), up to `skill_max`.
+- **Sanity**: the resource `sanity_resource` (`Unit.rs[id]`), starting at POW x `sanity_mult`. Dialogue event
+  `{"type": "ruleset", "sanity": ["0", "1d4"]}` (every party member rolls; flag `sanity_failed`), item use
+  `{"ruleset": {"sanity": "1d3"}}`.
+- **Creation** (`scenes/brp_creator.tscn`): roll `creation_rolls`, pick a class, spend `creation_profession_points` on its
+  skills and INT x `creation_personal_mult` anywhere, `creation_step` a click, up to `creation_skill_cap`.
+- `party`: unit ids a new game starts with when the adventure names none (`start_party`).
+- `encounters.json` beside system.json: test encounters (`-- --smoke --ruleset custom --system brp`).
+
 ---
 
 ## Packs (sharing a system)
@@ -403,7 +442,7 @@ Story > Systems > **Copy** uses the same rewrite: the whole system folder is dup
 
 ## Not expressible yet (use a code ruleset)
 - Natural-die triggers on more than one die (only single-die `sum` rolls, via `resolution.natural`), exploding dice, dice that
-  change size (step dice d4..d12), wild dice, BRP's special/critical by fraction of skill, PbtA moves' outcome lists
+  change size (step dice d4..d12), wild dice, PbtA moves' outcome lists
   outside combat (dialogue branches carry them; `on_<result>` covers attacks), FitD position/effect, Fate invokes/compels, Lancer heat/structure.
 - Spending more than one resource per roll, or choosing when to spend (spends are automatic on a failure).
 - Opposed rolls where both sides roll and compare, except in the `opposed_pool` family (`vs` uses `difficulty.opposed`).
@@ -442,6 +481,12 @@ ruleset `ironsworn` migrate to custom/ironsworn (meters keep their `ironsworn_*`
 - The creator is the custom one (name and look, archetype, the 3/2/2/1/1 array, three assets) instead of the shared creator
   with stats on STR..CHA.
 - Health is the `hp` resource; spirit, supply and momentum are flag meters (as before).
+
+## BRP as data: differences from the coded `brp` ruleset
+`data/systems/brp/` replaces `scripts/rulesets/brp` (removed); saves with ruleset `brp` migrate to custom/brp.
+- Professions are classes with ids `brp_<profession>` (the sample units' `profession` follows); `rules.json` maps became
+  `{from, to}` record lists; units no longer carry `"ruleset": "brp"` (a BRP stat block is one with SIZ).
+- The content is merged like every system's (always), and validated by the custom ruleset's validator.
 
 ## PbtA as data: differences from the coded `pbta` ruleset
 `data/systems/pbta_hearth/` is the first PbtA pack moved to data (the other packs still run on `scripts/rulesets/pbta`).

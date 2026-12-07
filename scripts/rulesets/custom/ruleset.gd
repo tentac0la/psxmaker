@@ -29,6 +29,15 @@ var _lp: CustomLearnedPool:
 		if _lp_obj == null:
 			_lp_obj = CustomLearnedPool.new(self)
 		return _lp_obj
+var _pc_obj: CustomPercentile
+## The percentile rules (scripts/rulesets/custom/percentile.gd, BRP) while the system uses that family, else null.
+var _pc: CustomPercentile:
+	get:
+		if family() != "percentile":
+			return null
+		if _pc_obj == null:
+			_pc_obj = CustomPercentile.new(self)
+		return _pc_obj
 var _ch_obj: CustomChallengeDice
 ## The challenge rules (scripts/rulesets/custom/challenge_dice.gd, Ironsworn) while the system uses that family, else null.
 var _ch: CustomChallengeDice:
@@ -49,8 +58,10 @@ func _gs():
 	return ml.root.get_node_or_null("GameState") if ml is SceneTree else null
 
 
-func supports_module(_module_id: String) -> bool:
-	return false   # the 5e modules assume d20 math
+## system.json "modules": optional rule modules this system allows (BRP: ["terrain"]); the 5e ones assume d20 math.
+func supports_module(module_id: String) -> bool:
+	var m = sys().get("modules", [])
+	return m is Array and module_id in m
 
 
 ## system.json "help" (Systems form: Meta > Help text), else the custom ruleset's own manifest text.
@@ -239,6 +250,8 @@ func is_check_id(what: String) -> bool:
 			return true
 		if str(load_system(sid).get("resolution", {}).get("family", "")) == "opposed_pool" and CustomLearnedPool.new(self).is_check_id(sid, what):
 			return true
+		if str(load_system(sid).get("resolution", {}).get("family", "")) == "percentile" and CustomPercentile.new(self).is_check_id(sid, what):
+			return true
 	return false
 
 
@@ -270,6 +283,8 @@ func combat_dice(u) -> int:
 func check_label(what: String) -> String:
 	if _lp:
 		return _lp.check_label(what)
+	if _pc:
+		return _pc.check_label(what)
 	for key in ["skills", "tags", "stats"]:
 		var e := _find(key, what)
 		if not e.is_empty():
@@ -404,6 +419,8 @@ func p_result(mod: int, results: Array, target := 0, keep_adv := 0) -> float:
 func roll_die(advantage := false, disadvantage := false) -> Dictionary:
 	if _lp:
 		return _lp.roll_die()
+	if _pc:
+		return _pc.roll_die()
 	var a := (1 if advantage else 0) - (1 if disadvantage else 0)
 	var r := roll_model(a if _adv_mode() == "modifier" else 0, 0, a if _adv_mode() == "keep" else 0)
 	return {"roll": int(r["value"]), "rolls": r["rolls"]}
@@ -521,6 +538,8 @@ func stat_table_mod(v: int) -> int:
 func check_bonus(u, what: String) -> int:
 	if _lp:
 		return _lp.check_bonus(u, what)
+	if _pc:
+		return _pc.check_bonus(u, what)
 	if _ch:
 		return _ch.check_bonus(u, what)
 	return unit_mod(u, what)
@@ -597,6 +616,8 @@ func set_meter(u, rid: String, v: int) -> void:
 
 
 func on_long_rest(u) -> void:
+	if _pc:
+		_pc.on_long_rest(u)
 	for r in meters():
 		if str(r.get("refresh", "never")) == "long_rest":
 			set_meter(u, str(r["id"]), int(r.get("start", 0)))
@@ -660,6 +681,8 @@ func _result_dict(r: Dictionary, dc: int) -> Dictionary:
 func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
 	if _lp:
 		return _lp.check(u, what, dc, advantage, disadvantage)
+	if _pc:
+		return _pc.check(u, what, dc, advantage, disadvantage)
 	if _ch:
 		return _ch.check(u, what, dc, advantage, disadvantage)
 	return _check(u, what, dc, advantage, disadvantage, [])
@@ -686,6 +709,8 @@ func _xp_on_fail(u, result: String) -> void:
 func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
 	if _lp:
 		return _lp.check_def(u, c, dc, advantage)
+	if _pc:
+		return _pc.check(u, str(c.get("skill", "")), dc, advantage)
 	if _ch:
 		return _ch.check(u, str(c.get("skill", "")), dc, advantage)
 	var inv = c.get("invoke", [])
@@ -706,12 +731,16 @@ func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
 func stat_save(u, stat: String, dc: int) -> bool:
 	if _lp:
 		return _lp.stat_save(u, stat, dc)
+	if _pc:
+		return bool(_pc.saving_throw(u, stat, dc)["success"])
 	return bool(check(u, stat, dc)["success"])
 
 
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 	if _lp:
 		return _lp.check(u, "save_" + stat, dc, advantage)
+	if _pc:
+		return _pc.saving_throw(u, stat, dc, advantage)
 	if _ch:
 		return _ch.check(u, _ch.save_stat(stat), dc, advantage)
 	return check(u, stat, dc, advantage)
@@ -720,6 +749,8 @@ func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 	if _lp:
 		return _lp.opposed_roll(_stat_block, _stat)
+	if _pc:
+		return _pc.opposed_roll(_stat_block, _stat)
 	if _ch:   # the other side is one challenge die
 		return Dice.roll("1d%d" % _ch.challenge_die())
 	return int(_sec("difficulty").get("opposed", 10))
@@ -728,13 +759,15 @@ func opposed_roll(_stat_block: Dictionary, _stat: String) -> int:
 func save_fail_chance(u, stat: String, dc: int) -> float:
 	if _lp:
 		return _lp.save_fail_chance(u, stat, dc)
+	if _pc:
+		return _pc.save_fail_chance(u, stat, dc)
 	if _ch:
 		return _ch.save_fail_chance(u, stat)
 	return 1.0 - p_result(unit_mod(u, stat) + dc_mod(dc), ["partial", "success", "critical"], dc_target(dc) + _base_target(u, stat))
 
 
 func has_partial_results() -> bool:
-	if _lp:
+	if _lp or _pc:
 		return false
 	return _list("bands").any(func(b): return b is Dictionary and str(b.get("result", "")) == "partial")
 
@@ -744,6 +777,8 @@ func has_partial_results() -> bool:
 func die_faces() -> int:
 	if _lp:
 		return _lp.faces()
+	if _pc:
+		return 100
 	if _ch:
 		return _ch.action_die()
 	return 3 if family() == "fate" else _faces()
@@ -752,6 +787,8 @@ func die_faces() -> int:
 func dc_text(dc: int) -> String:
 	if _lp:
 		return _lp.dc_text(dc)
+	if _pc:
+		return _pc.dc_text(dc)
 	if str(_sec("difficulty").get("text", "")) != "":
 		return str(_sec("difficulty")["text"])   # fixed bands, dc unused (PbtA: "2d6: 10+ / 7-9 / 6-")
 	if str(_sec("difficulty").get("mode", "ladder")) == "target":
@@ -762,12 +799,16 @@ func dc_text(dc: int) -> String:
 func dc_hint() -> String:
 	if _lp:
 		return _lp.dc_hint()
+	if _pc:
+		return _pc.dc_hint()
 	return str(_sec("difficulty").get("hint", "Difficulty number."))
 
 
 func bonus_text(bonus: int) -> String:
 	if _lp:
 		return _lp.bonus_text(bonus)
+	if _pc:
+		return "%d%%" % bonus
 	var w := str(_sec("text").get("bonus_word", ""))
 	if w == "":
 		return "%+d" % bonus
@@ -777,6 +818,8 @@ func bonus_text(bonus: int) -> String:
 func roll_text(r: Dictionary) -> String:
 	if _lp:
 		return _lp.roll_text(r)
+	if _pc:
+		return _pc.roll_text(r)
 	if _ch and r.has("challenge"):
 		return _ch.roll_text(r)
 	var rolls: Array = r.get("rolls", [r["roll"]])
@@ -791,13 +834,15 @@ func roll_text(r: Dictionary) -> String:
 func roll_text_short(r: Dictionary) -> String:
 	if _lp:
 		return _lp.roll_text_short(r)
+	if _pc:
+		return _pc.roll_text_short(r)
 	if _ch and r.has("challenge"):
 		return _ch.roll_text_short(r)
 	return "[%d]" % int(r["roll"])
 
 
 func result_text(r: Dictionary) -> String:
-	if _lp:
+	if _lp or _pc:
 		return super.result_text(r)
 	return str(r.get("label", band_for(int(r.get("roll", 0))).get("label", "")))
 
@@ -811,6 +856,8 @@ func _combat() -> Dictionary:
 func initiative(u) -> int:
 	if _lp:
 		return _lp.initiative(u)
+	if _pc:
+		return _pc.initiative(u)
 	if _ch:
 		return _ch.initiative(u)
 	var sk := str(_combat().get("initiative_skill", ""))
@@ -822,6 +869,8 @@ func initiative(u) -> int:
 func attack_bonus(user, ability: Dictionary) -> int:
 	if _lp:
 		return _lp.combat_dice(user)
+	if _pc:
+		return _pc.attack_bonus(user, ability)
 	if _ch:
 		return _ch.attack_bonus(user, ability)
 	if user.party_side() or str(_combat().get("enemy_attack", "target_defends")) == "roll":
@@ -839,7 +888,7 @@ func attack_skill(ability: Dictionary) -> String:
 func defense(u) -> int:
 	if _lp:
 		return _lp.combat_dice(u)
-	if _ch:
+	if _ch or _pc:
 		return 0
 	return int(u.ac)
 
@@ -858,6 +907,8 @@ func defend_mod(u) -> int:
 func defense_against(attacker, target) -> int:
 	if _lp:
 		return _lp.combat_dice(target)
+	if _pc:
+		return 0
 	if _ch:
 		return 0
 	if str(_combat().get("party_attack" if attacker.party_side() else "enemy_attack", "")) == "auto":
@@ -873,6 +924,8 @@ func defense_against(attacker, target) -> int:
 func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus: int, target_defense: int) -> Dictionary:
 	if _lp:
 		return _lp.attack_roll(user, bonus, target_defense)
+	if _pc:
+		return _pc.attack_roll(user, ability, target, adv, dis, bonus, target_defense)
 	if _ch:
 		return _ch.attack_roll(user, ability, target)
 	var a := (1 if adv else 0) - (1 if dis else 0)
@@ -919,6 +972,8 @@ func attack_roll(user, ability: Dictionary, target, adv: bool, dis: bool, bonus:
 func hit_chance(bonus: int, target_defense: int, adv: bool, dis: bool) -> float:
 	if _lp:
 		return _lp.win_chance(bonus, target_defense)
+	if _pc:
+		return _pc.hit_chance(bonus, target_defense, adv, dis)
 	if _ch:
 		return _ch.hit_chance(bonus + (1 if adv else 0) - (1 if dis else 0))
 	var a := (1 if adv else 0) - (1 if dis else 0)
@@ -964,6 +1019,8 @@ static func dice_max(expr: String) -> int:
 func final_damage(_user, _ability: Dictionary, target, dmg: int, dmg_expr: String, roll: Dictionary) -> int:
 	if _lp:
 		return _lp.final_damage(dmg, roll)
+	if _pc:
+		return _pc.final_damage(_user, _ability, target, dmg, dmg_expr, roll)
 	if _ch:
 		return _ch.final_damage(_user, target, dmg, roll)
 	var c := _combat()
@@ -1083,6 +1140,8 @@ func _post(text: String) -> void:
 
 
 func effect_dc(_u) -> int:
+	if _pc:
+		return _pc.effect_dc(_u)
 	return 10
 
 
@@ -1106,6 +1165,8 @@ func _on_unit_abilities(ctx: Dictionary) -> void:
 
 
 func _on_attack(ctx: Dictionary) -> void:
+	if _pc:
+		return
 	if _ch:
 		_ch.on_attack(ctx)
 		return
@@ -1152,6 +1213,9 @@ func _counter(t, u, combat) -> void:
 func recalc(u, m: Dictionary) -> void:
 	if _lp:
 		_lp.recalc(u, m)
+		return
+	if _pc:
+		_pc.recalc(u, m)
 		return
 	var seed = u.base.get("rs", {})   # creator-made characters: their starting rules state (stats, tags, text...)
 	if seed is Dictionary:
@@ -1204,6 +1268,8 @@ func track(tid: String, add: int) -> Array:
 ## {"clock": id, "add": n} | {"harm": n, "who": "leader"|"all"} | {"resource": id, "add": n} | {<meter id>: n}
 func dialogue_event(ev: Dictionary, party: Array) -> Array:
 	var out: Array = []
+	if _pc and ev.has("sanity"):
+		out.append_array(_pc.dialogue_event(ev, party))
 	if _ch and ev.has("do"):   # progress tracks, oracles, meters (challenge family)
 		return _ch.dialogue_event(ev, party)
 	if ev.has("clock") or ev.has("track"):   # "track" = the coded PbtA spelling
@@ -1270,13 +1336,15 @@ func proficiency(_level: int) -> int:
 # --- Presentation -------------------------------------------------------------------------------------------
 
 func health_label() -> String:
-	if _lp:
+	if _lp or _pc:
 		return "HP"
 	var hp := _list("resources").filter(func(r): return r is Dictionary and str(r.get("role", "")) == "hp")
 	return str(hp[0].get("name", "HP")) if not hp.is_empty() else "HP"
 
 
 func defense_label() -> String:
+	if _pc:
+		return "Armour"
 	if _lp:
 		return "Dice"
 	if _ch:
@@ -1295,6 +1363,8 @@ func hud_line(u) -> String:
 func sheet_lines(u) -> Array:
 	if _lp:
 		return _lp.sheet_lines(u)
+	if _pc:
+		return _pc.sheet_lines(u)
 	if _ch:
 		return _ch.sheet_lines(u)
 	var sk: Array = u.proficient_skills.map(func(k): return check_label(str(k)))
@@ -1324,6 +1394,8 @@ func sheet_lines(u) -> Array:
 
 
 func ui_path(kind: String) -> String:
+	if _pc:
+		return "res://scenes/brp_creator.tscn" if kind == "creator" else ""
 	if _lp:
 		return "res://scenes/character_creator.tscn" if kind == "creator" else ""
 	match kind:
@@ -1681,7 +1753,9 @@ func validate_data(sid: String, raw: Dictionary, p: Array, ab: Dictionary, it: D
 		p.append("%s: resolution is required" % w)
 		res = {}
 	var fam := str(res.get("family", ""))
-	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge"])
+	_enum(p, w, "resolution.family", fam, ["pool_keep", "sum", "count", "fate", "opposed_pool", "challenge", "percentile"])
+	if fam == "percentile":
+		CustomPercentile.new(self).validate(sid, s, p, ab, un)
 	if fam == "opposed_pool":
 		CustomLearnedPool.new(self).validate(sid, s, p, ab, un)
 	if fam == "challenge":
@@ -2053,3 +2127,13 @@ static func apply_renames(rs: Dictionary, renames: Array) -> bool:
 			into.erase(from)
 			changed = true
 	return changed
+
+
+# --- Family hooks the shared code calls (percentile: BRP) ------------------------------------------------
+
+func start_party() -> Array:
+	return _pc.start_party() if _pc else []
+
+
+func item_use(spec: Dictionary, target) -> Array:
+	return _pc.item_use(spec, target) if _pc else []

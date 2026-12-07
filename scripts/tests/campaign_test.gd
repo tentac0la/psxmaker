@@ -85,7 +85,7 @@ func run(m) -> void:
 	await talk_through([])
 	ok("restart_clean", GameState.campaign_path == ["mouse_heist"] and not GameState.get_flag("heist_cheese"))
 	await end_chapter()
-	ok("branch_else_to_brp", GameState.adventure == "brp_horror" and Rules.ruleset.id == "brp" and "brp_soldier" in ids(), "%s %s %s" % [GameState.adventure, Rules.ruleset.id, ids()])
+	ok("branch_else_to_brp", GameState.adventure == "brp_horror" and Rules.ruleset.id == "custom" and (Rules.ruleset as RulesetCustom).system_id() == "brp" and "brp_soldier" in ids(), "%s %s %s" % [GameState.adventure, Rules.ruleset.id, ids()])
 	ok("level_reset", GameState.party_xp == 0, str(GameState.party_xp))
 	await end_chapter()
 	ok("brp_branch_ends", GameState.campaign_done and main.last_card == "The Dreamer Wakes")
