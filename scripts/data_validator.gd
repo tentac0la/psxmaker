@@ -366,7 +366,7 @@ static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
 				p.append("adventures.json %s: room_music key '%s' is not one of the adventure's rooms" % [aid, room])
 
 
-## A companion with the class the player can pick is dropped when the player picks it (warn).
+## A companion with a class the player can pick travels as the player's twin if they pick it (warn).
 static func _check_companion_classes(advs: Dictionary) -> void:
 	var by_rules := {}
 	for aid in advs:

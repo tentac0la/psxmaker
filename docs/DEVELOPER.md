@@ -42,8 +42,8 @@ every PR. Dice are real: run combat changes several times.
 **Adventure** (`data/adventures.json`): `name`, `desc`, `ruleset`, `system` (custom only), `room`, `spawn`,
 `flags`, `gold`, `inventory`, `companions` (join at start), `roster` (waiting at camp), `rooms`, `credit`,
 `music`, `combat_music`, `room_music` `{room: track}`, `credits_music`, `species`, `watch_flags`.
-Companions whose `class` matches the player's are dropped from the party, so give pregens explicit
-`abilities`/`hp` and no class.
+A companion is dropped only if it is the unit the player was made from (test/default players copy the
+companion of their class); companions sharing the player's class still join.
 
 **Units, abilities, items, statuses**: `data/*.json` for 5e; `data/systems/<id>/*.json` for a custom
 system (ids must start with `<id>_`). A unit needs `appearance` (LPC look) or `sprite` (an entry in

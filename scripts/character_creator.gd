@@ -1,8 +1,8 @@
 extends Control
 ## Character creator: identity, class, point-buy abilities, extra skills, and look
 ## (stacked LPC layers with live, animated preview). "Begin" stores the result in
-## GameState.player_def and starts the game. The player takes the place of the
-## companion who shares their class (see GameState.party_ids()).
+## GameState.player_def and starts the game. Companions of the same class still join
+## (see GameState.party_ids()).
 
 const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
@@ -514,7 +514,7 @@ func _build() -> void:
 	_choice_pick = OptionButton.new()
 	_choice_pick.item_selected.connect(func(i): first_choice = _choice_pick.get_item_metadata(i))
 	idt.add_child(_choice_pick)
-	UIKit.label(idt, "Your character replaces the companion of the same class.", 11).modulate = Color(1, 1, 1, 0.6)
+	UIKit.label(idt, "Companions of the same class still travel with you.", 11).modulate = Color(1, 1, 1, 0.6)
 
 	if has_tab("Origin"):
 		_build_origin(tabs)
