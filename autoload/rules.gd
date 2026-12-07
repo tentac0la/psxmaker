@@ -73,6 +73,8 @@ func _validate_data() -> void:
 	for prob in problems:
 		push_warning("[data] " + prob)
 	print("[data] %d problem(s)" % problems.size())
+	for w in DataValidator.warnings:
+		print("[data] warning: " + str(w))
 
 
 # --- Modules -----------------------------------------------------------------------

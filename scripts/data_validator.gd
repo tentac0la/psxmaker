@@ -5,6 +5,13 @@ class_name DataValidator
 
 const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
+## Condition names the game provides itself (autoload/rules.gd _value) and prefixes it resolves.
+const BUILTIN_NAMES := ["gold", "party_xp", "party_level", "party_passive_perception"]
+const BUILTIN_PREFIXES := ["party_class_", "has_", "with_"]
+const NON_TRACKS := ["dungeon"]   # room music values that mean "use the adventure's track"
+
+## Soft findings from the last validate(): printed, but not counted as problems.
+static var warnings: Array = []
 
 
 static func validate() -> Array:
@@ -328,7 +335,159 @@ static func validate() -> Array:
 		for step in cs.get("steps", []):
 			if step.has("say") and not FileAccess.file_exists("res://data/dialogue/%s.json" % step["say"]):
 				p.append("cutscene %s: dialogue '%s' missing" % [f, step["say"]])
+	warnings = []
+	_check_adventure_music(advs, p)
+	_check_companion_classes(advs)
+	_check_cutscene_cameras(room_ids)
+	_check_condition_flags(room_ids)
 	return p
+
+
+## adventures.json music / combat_music / credits_music / room_music name data/audio.json "music" tracks;
+## room_music keys are rooms of that adventure.
+static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
+	var tracks: Dictionary = GameState.load_json("res://data/audio.json").get("music", {})
+	for aid in advs:
+		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
+			continue
+		var ad: Dictionary = advs[aid]
+		for key in ["music", "combat_music", "credits_music"]:
+			if ad.has(key) and not tracks.has(str(ad[key])) and not str(ad[key]) in NON_TRACKS:
+				p.append("adventures.json %s: %s '%s' is not a track in data/audio.json music" % [aid, key, ad[key]])
+		var rm = ad.get("room_music", {})
+		if not rm is Dictionary:
+			continue
+		var adv_rooms: Array = ad.get("rooms", []).map(func(r): return str(r))
+		adv_rooms.append(str(ad.get("room", "")))
+		for room in rm:
+			if not tracks.has(str(rm[room])) and not str(rm[room]) in NON_TRACKS:
+				p.append("adventures.json %s: room_music %s '%s' is not a track in data/audio.json music" % [aid, room, rm[room]])
+			if not str(room) in adv_rooms:
+				p.append("adventures.json %s: room_music key '%s' is not one of the adventure's rooms" % [aid, room])
+
+
+## A companion with the class the player can pick is dropped when the player picks it (warn).
+static func _check_companion_classes(advs: Dictionary) -> void:
+	var by_rules := {}
+	for aid in advs:
+		if str(aid).begins_with("_") or not advs[aid] is Dictionary:
+			continue
+		var ad: Dictionary = advs[aid]
+		var rid := str(ad.get("ruleset", Rules.data.get("ruleset", "dnd5e")))
+		if not Ruleset.exists(rid):
+			continue
+		var key := "%s|%s|%s" % [rid, ad.get("system", ""), ad.get("pack", "")]
+		if not by_rules.has(key):
+			var r := Ruleset.create(Rules.data, rid)
+			if "system_override" in r and ad.has("system"):
+				r.set("system_override", str(ad["system"]))
+			if "pack_override" in r and ad.has("pack"):
+				r.set("pack_override", str(ad["pack"]))
+			by_rules[key] = r.creator_classes()
+		var pickable: Dictionary = by_rules[key]
+		var twins: Array = []
+		for cid in ad.get("companions", []):
+			var cls := str(GameState.units_db.get(str(cid), {}).get("class", ""))
+			if cls != "" and pickable.has(cls):
+				twins.append("%s (%s)" % [cid, cls] if cls != str(cid) else str(cid))
+		if not twins.is_empty():
+			warnings.append("adventures.json %s: companions with a class the player can pick: %s" % [aid, ", ".join(twins)])
+
+
+## Cutscene "camera" names a unit/node in a room that plays it (or "leader"); warn otherwise.
+static func _check_cutscene_cameras(room_ids: Array) -> void:
+	var room_text := {}
+	for rid in room_ids:
+		room_text[rid] = FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)
+	var party_ids := {}
+	var advs: Dictionary = GameState.load_json("res://data/adventures.json")
+	for aid in advs:
+		if advs[aid] is Dictionary:
+			for cid in advs[aid].get("companions", []) + advs[aid].get("roster", []):
+				party_ids[str(cid)] = true
+	for f in GameData.file_ids("res://data/cutscenes", "json"):
+		var rooms: Array = room_ids.filter(func(rid): return ('cutscene = "%s"' % f) in str(room_text[rid]))
+		if rooms.is_empty():
+			rooms = room_ids   # started from dialogue: any room may play it
+		var cs := GameState.load_json("res://data/cutscenes/%s.json" % f)
+		for step in cs.get("steps", []):
+			if not step is Dictionary or not step.has("camera") or step["camera"] is Array:
+				continue
+			var who := str(step["camera"])
+			if who == "leader" or party_ids.has(who):
+				continue
+			var found := rooms.any(func(rid):
+				var t := str(room_text[rid])
+				return ('[node name="%s"' % who) in t or ('"%s"' % who) in t or ('_%s"' % who) in t)
+			if not found:
+				warnings.append("cutscene %s: camera '%s' is not 'leader' or a unit/node in %s" % [f, who, "a room that plays it" if rooms.size() < room_ids.size() else "any room"])
+
+
+## Conditions (dialogue "if"/"advantage_if", cutscene "when", unit "confront") that read a flag nothing sets (warn).
+static func _check_condition_flags(room_ids: Array) -> void:
+	var set_names := {}
+	var prefixes: Array = BUILTIN_PREFIXES.duplicate()
+	for rid in room_ids:
+		set_names["%s_cleared" % rid] = true
+	var conds: Array = []   # [where, condition]
+	for path in _files_under("res://data"):
+		if path.ends_with(".json"):
+			_collect_flags(GameState.load_json(path), path.trim_prefix("res://data/"), set_names, conds)
+	var setter := RegEx.create_from_string("(?:set|add)_flag\\(\\s*\"([A-Za-z0-9_]+)\"(\\s*\\+)?")
+	var flag_key := RegEx.create_from_string("flags\\[\"([A-Za-z0-9_]+)\"\\]\\s*=[^=]")
+	for dir in ["res://scripts", "res://autoload"]:
+		for path in _files_under(dir):
+			if not path.ends_with(".gd"):
+				continue
+			var src := FileAccess.get_file_as_string(path)
+			for m in setter.search_all(src):
+				if m.get_string(2) != "":
+					prefixes.append(m.get_string(1))
+				else:
+					set_names[m.get_string(1)] = true
+			for m in flag_key.search_all(src):
+				set_names[m.get_string(1)] = true
+	var ident := RegEx.create_from_string("[A-Za-z_][A-Za-z0-9_]*")
+	var seen := {}
+	for c in conds:
+		var cond := str(c[1])
+		if cond.begins_with("\"") or cond.is_valid_float():
+			continue
+		for m in ident.search_all(cond):
+			var n := m.get_string()
+			if n in ["and", "or", "not", "true", "false"] or n in BUILTIN_NAMES or set_names.has(n):
+				continue
+			if prefixes.any(func(pre): return n.begins_with(str(pre))):
+				continue
+			var key := "%s|%s" % [c[0], n]
+			if not seen.has(key):
+				seen[key] = true
+				warnings.append("%s: condition reads flag '%s', which nothing sets" % [c[0], n])
+
+
+static func _collect_flags(v, where: String, set_names: Dictionary, conds: Array) -> void:
+	if v is Array:
+		for x in v:
+			_collect_flags(x, where, set_names, conds)
+	elif v is Dictionary:
+		for k in v:
+			var x = v[k]
+			match str(k):
+				"set", "add", "flags":
+					if x is Dictionary:
+						for fk in x:
+							set_names[str(fk)] = true
+				"flag", "once_flag", "set_flag":
+					if x is String:
+						set_names[x] = true
+				"watch_flags":
+					if x is Array:
+						for fk in x:
+							set_names[str(fk)] = true
+				"if", "advantage_if", "when", "confront":
+					if x is String and where.begins_with("dialogue") or x is String and where.begins_with("cutscenes") or x is String and str(k) == "confront":
+						conds.append([where.trim_suffix(".json"), x])
+			_collect_flags(x, where, set_names, conds)
 
 
 static func _files_under(dir: String) -> Array:
