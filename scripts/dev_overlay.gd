@@ -3,7 +3,7 @@ extends CanvasLayer
 ## F1: developer tools for testing branches. Not for players: remove the F1 binding
 ## (or gate it behind OS.is_debug_build()) before shipping.
 ##   Flags: list, set "name=value" (true/false/number/text), evaluate a condition.
-##   Party: +XP, heal, +gold.   Rules: shove mode toggle.   Clash: fire one now.   Rooms: jump.
+##   Party: +XP, heal, +gold.   Rules: shove mode toggle.   Rooms: jump.
 
 var main
 var _flags: ItemList
@@ -11,7 +11,6 @@ var _set_edit: LineEdit
 var _eval_edit: LineEdit
 var _eval_out: Label
 var _shove_btn: Button
-var _clash_pick: OptionButton
 var _room_pick: OptionButton
 var _note: Label
 
@@ -38,11 +37,6 @@ func refresh() -> void:
 	_flags.add_item("-- party_xp = %d   gold = %d" % [GameState.party_xp, GameState.gold])
 	if Rules.modules.has("shove"):
 		_shove_btn.text = "Shove mode: %s (toggle)" % Rules.modules["shove"].mode()
-	_clash_pick.clear()
-	if Rules.modules.has("clash"):
-		for cid in Rules.modules["clash"].clashes:
-			if not cid.begins_with("_"):
-				_clash_pick.add_item(cid)
 	_room_pick.clear()
 	for r in GameData.file_ids("res://rooms", "tscn"):
 		_room_pick.add_item(r)
@@ -69,21 +63,6 @@ func _set_flag() -> void:
 
 func _eval() -> void:
 	_eval_out.text = "=> %s" % Rules.eval(_eval_edit.text)
-
-
-func _fire_clash() -> void:
-	if not Rules.modules.has("clash") or _clash_pick.item_count == 0:
-		return
-	var cid := _clash_pick.get_item_text(_clash_pick.selected)
-	var m = Rules.modules["clash"]
-	var d: Dictionary = m.clashes[cid]
-	var as_: Array = m._find(main, str(d.get("a", "party")), true)
-	var bs: Array = m._find(main, str(d.get("b", "")), false)
-	if as_.is_empty() or bs.is_empty():
-		_note.text = "Clash needs %s and %s in this room." % [d.get("a"), d.get("b")]
-		return
-	visible = false
-	await m.run(cid, as_[0], bs[0], main)
 
 
 func _build() -> void:
@@ -135,16 +114,6 @@ func _build() -> void:
 				u.recalc_stats()
 		refresh())
 	col.add_child(_shove_btn)
-	var crow := HBoxContainer.new()
-	col.add_child(crow)
-	_clash_pick = OptionButton.new()
-	_clash_pick.add_theme_font_size_override("font_size", 11)
-	crow.add_child(_clash_pick)
-	var fire := Button.new()
-	fire.text = "Fire clash"
-	fire.add_theme_font_size_override("font_size", 11)
-	fire.pressed.connect(_fire_clash)
-	crow.add_child(fire)
 	var rrow := HBoxContainer.new()
 	col.add_child(rrow)
 	_room_pick = OptionButton.new()

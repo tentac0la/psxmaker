@@ -50,6 +50,30 @@ func _use_prop_art(prop_id: String) -> void:
 		add_child(ring)
 
 
+var _near: NearMarker
+
+
+## Show or hide the "you can use this" marker (main calls this when the leader is close).
+func set_near(on: bool) -> void:
+	on = on and can_highlight()
+	if on and _near == null:
+		_near = NearMarker.new(maxf(0.5, radius() * 0.6), 1.4 if not is_door() else 2.6)
+		add_child(_near)
+	if _near:
+		_near.visible = on
+
+
+## Worth pointing out: not spent containers, not hidden or disarmed traps, not open doors.
+func can_highlight() -> bool:
+	if is_trap():
+		return detected and not used
+	if is_container():
+		return not used
+	if is_door():
+		return not open
+	return visible
+
+
 func display_name() -> String:
 	return str(data.get("name", kind))
 
