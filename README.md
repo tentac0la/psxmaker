@@ -4,7 +4,7 @@ A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movemen
 billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
 System architecture, TTRPG mechanics, demo adventures, and Creative Commons asset curation by tentac0la. GDScript implementation was written in collaboration with Claude and reviewed for modularity and clean data separation. PRs and idiomatic GDScript improvements from Godot veterans are very welcome!"
 
-**Docs:** `docs/DEVELOPER.md` (working in GDScript / JSON directly), `docs/system_format.md` (data-driven systems).
+**Docs:** `docs/COOKBOOK.md` (how do I…?), `docs/DEVELOPER.md` (working in GDScript / JSON directly), `docs/system_format.md` (data-driven systems).
 The form-based walkthrough is the "Tutorial: building Cairn in the Systems form" doc.
 
 ## Getting the code

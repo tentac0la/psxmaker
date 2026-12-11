@@ -1,0 +1,90 @@
+# How do I…?
+
+Short recipes for common changes. Each one names the file or form to use. After any change, run the game
+once (or `godot --headless --path . --quit-after 300`) and look for `[data] 0 problem(s)`: if something is
+wrong, that line's warnings name the file and field. More background: `docs/DEVELOPER.md`.
+
+## Characters and monsters
+
+**Change a monster's HP, damage or loot.** 5e monsters: `data/units.json` (e.g. `"bandit"`: `hp`, `ac`,
+`abilities`, `loot`). Other systems: `data/systems/<system>/units.json`. Damage lives on the ability in the
+matching `abilities.json` (`"damage": "1d6"`).
+
+**Add a new monster.** Copy an existing entry in the same `units.json`, give it a new id (other systems:
+start it with the system's prefix, e.g. `cairn_`), then place it in a room with the PSX Room dock (Build › Unit).
+
+**Give a character a different look.** Edit its `appearance` (LPC layers and colours) in its `units.json`
+entry, or point `sprite` at an entry in `data/sprites.json` for a creature sheet. The dialogue portrait
+comes from the same look.
+
+**Add a companion to an adventure.** Story › Adventures › your adventure › Companions (joins at the start)
+or Roster (waits at camp). Companions need their own `abilities` and `hp` in their unit entry.
+
+## Items, shops, money
+
+**Change a price or add stock.** Prices: `price` on the item in `data/items.json` (or the system's
+`items.json`). Stock: `data/shops.json` (`-1` = unlimited); `sell_ratio` is what the shop pays back.
+
+**Make a new item.** Copy an entry in `items.json`, new id, set `slot` (weapon, armor, accessory...) and
+its numbers. Give it to the player in a shop, as `loot`, or from dialogue with `"give": {"id": 1}`.
+
+**Starting gold or gear.** Story › Adventures › Gold / Inventory.
+
+## Rooms
+
+**Move a wall or prop, add a chest or a door.** Open the room in Godot and use the PSX Room dock (Build,
+Props, Textures). If a "Generated room" warning appears when you open it, the room is made by a script in
+`tools/` instead: edit that script (look for the room's `_begin("<room id>")` function, change the
+`_block`/`_prop`/`_unit` line's position or size) and run it:
+`godot --headless --path . res://tools/<script>.tscn -- <room id>`.
+
+**Connect two rooms.** PSX Room dock › Build › Exit, pick the target room and its spawn point. Keep spawn
+points at least 1.8 m from exits or the party bounces straight back.
+
+**Change a room's music.** Story › Adventures › Music › Per room.
+
+## Dialogue and story
+
+**Edit what someone says.** Story › Dialogue, find the conversation (folders are per adventure), click
+the line. Who says what is set on the character in the room (select the unit, Inspector › dialogue).
+
+**Add a skill check to a choice.** In the choice, set Check: the skill (5e `persuasion`; other systems
+use their own stat or skill ids), a DC, and which lines success / failure go to.
+
+**Make something happen once.** Set a flag in the line (`set: {"door_open": true}`) and hide the choice
+or line later with a condition (`if: "!door_open"`). Conditions: `flag`, `!flag`, `a and b`, `a or b`,
+`gold >= 50`, `has_<item id>`. Unlock something after a fight with `<room id>_cleared`.
+
+**A speech when you walk into a room.** Make a cutscene (Story › Cutscenes) whose steps `say` a dialogue,
+and put a Cutscene marker at the room's arrival spot (PSX Room dock › Build › Cutscene).
+
+**Start a fight from dialogue.** Event `start_combat` with the enemies' `group` (set on each unit in the
+room). `leave` makes a group walk away instead.
+
+## Rules
+
+**Tweak a data-driven system** (everything but 5e). Story › Systems, pick it: dice, difficulty, harm,
+classes, creator steps. ▶ Test in game tries it. Reference: `docs/system_format.md`.
+
+**Tweak 5e.** Numbers live in data (`classes.json`, `abilities.json`, `feats.json`); the dice maths is in
+`scripts/rulesets/dnd5e/ruleset.gd`. Optional rules (shove, stealth, terrain...) switch on and off in
+`data/rules.json` › `modules`.
+
+## Sound, music, art
+
+**Swap a sound effect.** Put the file in `audio/sfx/`, point the id at it in `data/audio.json` › `sfx`
+(ids like `hit`, `door`, `blip`), and credit it in `data/assets.json` › `packs`.
+
+**Add or change music.** File in `audio/music/`, entry in `data/audio.json` › `music`, then pick it in
+Story › Adventures › Music (▶ previews it). Credit in `data/assets.json`.
+
+**Import art or sound packs.** PSX Room dock › Import tab: it copies the files and records the credit.
+
+**Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme
+editor). The animated menu background: `shaders/ps2_bg.gdshader`. Phone buttons: `scripts/ui/touch_bar.gd`.
+
+## Checking your work
+
+**The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.
+**Play it**: the title screen's adventure list, or `godot --path . -- --adventure <id>`.
+**Screenshots**: F12 in game. **Full tests** (smoke, per-adventure): see `docs/DEVELOPER.md` §1.
