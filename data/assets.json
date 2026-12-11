@@ -843,19 +843,25 @@
 				"res://art/fonts/TitanOne-Regular.ttf": "ofl/titanone/TitanOne-Regular.ttf"
 			}
 		},
-		"psxmaker_n64_beeps": {
-			"source": "Generated for psxmaker (numpy tones, see PR)",
+		"kenney_sfx": {
+			"source": "https://kenney.nl/assets/interface-sounds, /rpg-audio, /casino-audio, /digital-audio",
 			"authors": [
-				"psxmaker"
+				"Kenney"
 			],
-			"license": "CC0",
+			"license": "CC0 1.0",
 			"imported": "2026-12-11",
 			"files": {
-				"res://audio/sfx/ui_n64_move.wav": "ui_n64_move.wav",
-				"res://audio/sfx/ui_n64_confirm.wav": "ui_n64_confirm.wav",
-				"res://audio/sfx/ui_n64_open.wav": "ui_n64_open.wav",
-				"res://audio/sfx/ui_n64_close.wav": "ui_n64_close.wav",
-				"res://audio/sfx/ui_n64_error.wav": "ui_n64_error.wav"
+				"res://audio/sfx/ui_ken_move.ogg": "Interface Sounds/click_002.ogg",
+				"res://audio/sfx/ui_ken_confirm.ogg": "Interface Sounds/confirmation_001.ogg",
+				"res://audio/sfx/ui_ken_open.ogg": "Interface Sounds/open_001.ogg",
+				"res://audio/sfx/ui_ken_close.ogg": "Interface Sounds/close_001.ogg",
+				"res://audio/sfx/ui_ken_error.ogg": "Interface Sounds/error_006.ogg",
+				"res://audio/sfx/sfx_ken_step.ogg": "RPG Audio/footstep00.ogg",
+				"res://audio/sfx/sfx_ken_door.ogg": "RPG Audio/doorOpen_1.ogg",
+				"res://audio/sfx/sfx_ken_chest.ogg": "RPG Audio/metalLatch.ogg",
+				"res://audio/sfx/sfx_ken_coin.ogg": "RPG Audio/handleCoins.ogg",
+				"res://audio/sfx/sfx_ken_dice.ogg": "Casino Audio/dice-throw-1.ogg",
+				"res://audio/sfx/sfx_ken_spotted.ogg": "Digital Audio/zapThreeToneUp.ogg"
 			}
 		}
 	}
