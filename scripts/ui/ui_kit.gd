@@ -1,7 +1,14 @@
 class_name UIKit
 ## Small helpers so every screen looks the same. Replace with a Theme resource later.
 
-static func panel(parent: Node, size: Vector2, border := Color("#5a5a72")) -> VBoxContainer:
+## PS2-style animated menu backdrop (shaders/ps2_bg.gdshader) on a full-screen ColorRect.
+static func backdrop(r: ColorRect) -> void:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/ps2_bg.gdshader")
+	r.material = m
+
+
+static func panel(parent: Node, size: Vector2, border := Color("#73a6ff")) -> VBoxContainer:
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.6)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -12,9 +19,10 @@ static func panel(parent: Node, size: Vector2, border := Color("#5a5a72")) -> VB
 	var p := PanelContainer.new()
 	p.custom_minimum_size = size
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#14141c")
+	st.bg_color = Color(0.03, 0.06, 0.2, 0.94)   # N64 menu blue (see ui/n64_theme.tres)
 	st.border_color = border
-	st.set_border_width_all(2)
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(10)
 	st.set_content_margin_all(12)
 	p.add_theme_stylebox_override("panel", st)
 	center.add_child(p)

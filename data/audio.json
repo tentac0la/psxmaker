@@ -85,15 +85,15 @@
 		},
 		"blip": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_vg_confirm.wav"
+			"file": "res://audio/sfx/ui_n64_confirm.wav"
 		},
 		"ui_open": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_vg_open.wav"
+			"file": "res://audio/sfx/ui_n64_open.wav"
 		},
 		"ui_close": {
 			"bus": "UI",
-			"file": "res://audio/sfx/ui_vg_close.wav"
+			"file": "res://audio/sfx/ui_n64_close.wav"
 		},
 		"spotted": {
 			"synth": {
@@ -107,11 +107,11 @@
 			"bus": "UI"
 		},
 		"ui_move": {
-			"file": "res://audio/sfx/ui_vg_move.wav",
+			"file": "res://audio/sfx/ui_n64_move.wav",
 			"bus": "UI"
 		},
 		"ui_error": {
-			"file": "res://audio/sfx/ui_vg_error.wav",
+			"file": "res://audio/sfx/ui_n64_error.wav",
 			"bus": "UI"
 		}
 	},

@@ -358,6 +358,8 @@ func _add_button(label: String, cb: Callable) -> void:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", 12)
 	b.custom_minimum_size.y = 0
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long choices wrap inside the box (wide N64 font)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(cb)
 	_choices.add_child(b)
 

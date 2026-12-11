@@ -28,6 +28,9 @@ func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color("#0c0c14")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg_mat := ShaderMaterial.new()
+	bg_mat.shader = load("res://shaders/ps2_bg.gdshader")   # PS2-style drifting haze and light pillars
+	bg.material = bg_mat
 	add_child(bg)
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
