@@ -493,9 +493,35 @@ func _process(delta: float) -> void:
 		Mode.EXPLORE:
 			_explore_process(delta)
 			_explore_hover()
+			_update_near_markers()
 		Mode.COMBAT:
 			_combat_hover()
 	hud.refresh(self)
+
+
+const NEAR_RANGE := 2.6   # metres from the leader at which things you can use light up
+
+
+## Light up interactables and characters you can talk to that are close to the party leader.
+func _update_near_markers() -> void:
+	var l := leader()
+	if l == null:
+		return
+	var p := l.global_position
+	for it in room.get_interactables():
+		(it as Interactable).set_near(it.global_position.distance_to(p) <= NEAR_RANGE + (it as Interactable).radius())
+	for u in room.get_units():
+		var talk: bool = u.faction == "neutral" and u.dialogue_id != "" and u.hp > 0
+		u.set_near(talk and u.global_position.distance_to(p) <= NEAR_RANGE)
+
+
+func _clear_near_markers() -> void:
+	if room == null:
+		return
+	for it in room.get_interactables():
+		(it as Interactable).set_near(false)
+	for u in room.get_units():
+		u.set_near(false)
 
 
 ## Play a dialogue as soon as the game is back in exploration (e.g. after a clash ends a fight).
@@ -707,6 +733,7 @@ func _npc_wander(delta: float) -> void:
 func start_combat(surprised: Array = []) -> void:
 	if mode == Mode.COMBAT:
 		return
+	_clear_near_markers()
 	mode = Mode.COMBAT
 	_pending_talk = null
 	selected_ability = ""
