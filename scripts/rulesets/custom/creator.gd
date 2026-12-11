@@ -97,6 +97,7 @@ func _build() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bgr := ColorRect.new()
 	bgr.color = Color("#0c0c14")
+	UIKit.backdrop(bgr)
 	bgr.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bgr)
 	var root := HBoxContainer.new()

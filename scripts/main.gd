@@ -238,7 +238,7 @@ func _setup_touch_ui() -> void:
 
 func _layout_touch_ui() -> void:
 	var whole := get_viewport().get_visible_rect()
-	var game := Rect2((whole.size - Vector2(640, 480)) / 2.0, Vector2(640, 480))
+	var game := touch_game_rect(whole)
 	for c in [_game_box, hud.get_child(0) if hud and hud.get_child_count() > 0 else null]:
 		if c is Control:
 			(c as Control).set_meta("touch_placed", true)   # already sized to the game rect
@@ -251,6 +251,14 @@ func _layout_touch_ui() -> void:
 			for c in layer.get_children():
 				if c is Control:
 					_fit_to_game(c)
+
+
+## Where the 640x480 game sits when the touch bar shows: centred between side bars in landscape,
+## at the top (buttons underneath, in thumb reach) in portrait.
+func touch_game_rect(whole: Rect2) -> Rect2:
+	var spare := whole.size - Vector2(640, 480)
+	var y := spare.y / 2.0 if spare.x >= spare.y else 0.0
+	return Rect2(Vector2(spare.x / 2.0, y), Vector2(640, 480))
 
 
 func _all_canvas_layers(n: Node) -> Array:
@@ -269,12 +277,13 @@ func _fit_to_game(c: Control) -> void:
 	if touch_bar == null or not is_instance_valid(c) or c == _game_box or c.has_meta("touch_placed"):
 		return
 	var whole := get_viewport().get_visible_rect()
-	var game := Rect2((whole.size - Vector2(640, 480)) / 2.0, Vector2(640, 480))
+	var game := touch_game_rect(whole)
 	if not c.has_meta("touch_offsets"):
 		c.set_meta("touch_offsets", [c.offset_left, c.offset_top, c.offset_right, c.offset_bottom])
 	var o: Array = c.get_meta("touch_offsets")
 	var mx := game.position.x
 	var my := game.position.y
+	var mb := whole.size.y - game.end.y   # space under the game (portrait puts the buttons there)
 	if c.anchor_left == 0.0 and c.anchor_right == 1.0:
 		c.offset_left = float(o[0]) + mx
 		c.offset_right = float(o[2]) - mx
@@ -286,10 +295,10 @@ func _fit_to_game(c: Control) -> void:
 		c.offset_right = float(o[2]) - mx
 	if c.anchor_top == 0.0 and c.anchor_bottom == 1.0:
 		c.offset_top = float(o[1]) + my
-		c.offset_bottom = float(o[3]) - my
+		c.offset_bottom = float(o[3]) - mb
 	elif c.anchor_top == 1.0 and c.anchor_bottom == 1.0:   # bottom strips (dialogue box)
-		c.offset_top = float(o[1]) - my
-		c.offset_bottom = float(o[3]) - my
+		c.offset_top = float(o[1]) - mb
+		c.offset_bottom = float(o[3]) - mb
 	elif c.anchor_top == 0.0 and c.anchor_bottom == 0.0:   # top strips
 		c.offset_top = float(o[1]) + my
 		c.offset_bottom = float(o[3]) + my

@@ -1,45 +1,67 @@
 class_name TouchBar
 extends CanvasLayer
-## On-screen buttons for touch devices, placed in the space outside the 640x480 game area
-## (left/right bars in landscape, top/bottom in portrait). Each button sends the same input
-## action a key would (see autoload/controls.gd), so the game handles it exactly like the keyboard.
-## Shown when the device has a touchscreen, or with `-- --touch-ui` for testing on desktop.
+## On-screen buttons for touch devices, in the space outside the 640x480 game area, laid out like an
+## N64 pad split in two: left hand has L, the yellow C cluster and Z; right hand has R, big blue A,
+## green B and the red Start. Each button sends the same input action as its key (autoload/controls.gd).
+## Shown when the device has a touchscreen, or with `-- --touch-ui` to test on desktop.
 
-const BUTTONS_A := [   # left / top bar: turn flow and camera
-	["End turn", "end_turn"], ["Cancel", "cancel"], ["Next", "next_leader"], ["Sneak", "sneak"],
-	["Turn L", "rotate_left"], ["Turn R", "rotate_right"], ["Zoom +", "zoom_in"], ["Zoom -", "zoom_out"],
+const BLUE := Color("#2d4fd8")
+const GREEN := Color("#1f9a3a")
+const YELLOW := Color("#f2c418")
+const RED := Color("#d8282e")
+const GRAY := Color("#8a8e9c")
+
+# [label, action, shape ("round"/"pill"), colour, centre x, centre y, width, height]
+# in a 1 x 2 design box: a side bar in landscape, each half of the area under the game in portrait.
+const LEFT := [
+	["L  Turn", "rotate_left", "pill", GRAY, 0.5, 0.12, 0.84, 0.15],
+	["Zoom+", "zoom_in", "round", YELLOW, 0.5, 0.52, 0.3, 0.3],
+	["Party", "party", "round", YELLOW, 0.2, 0.8, 0.3, 0.3],
+	["Bag", "inventory", "round", YELLOW, 0.8, 0.8, 0.3, 0.3],
+	["Zoom-", "zoom_out", "round", YELLOW, 0.5, 1.08, 0.3, 0.3],
+	["Z  Sneak", "sneak", "pill", GRAY, 0.5, 1.42, 0.84, 0.15],
+	["Journal", "journal", "pill", GRAY, 0.27, 1.8, 0.46, 0.13],
+	["Shot", "screenshot", "pill", GRAY, 0.75, 1.8, 0.4, 0.13],
 ]
-const BUTTONS_B := [   # right / bottom bar: menus and system
-	["Menu", "menu"], ["Party", "party"], ["Bag", "inventory"], ["Journal", "journal"],
-	["Save", "quicksave"], ["Load", "quickload"], ["Dev", "dev"], ["Shot", "screenshot"],
+const RIGHT := [
+	["Turn  R", "rotate_right", "pill", GRAY, 0.5, 0.12, 0.84, 0.15],
+	["Next", "next_leader", "pill", YELLOW, 0.5, 0.36, 0.6, 0.13],
+	["A\nEnd turn", "end_turn", "round", BLUE, 0.62, 0.74, 0.5, 0.5],
+	["B\nBack", "cancel", "round", GREEN, 0.28, 1.12, 0.36, 0.36],
+	["Start", "menu", "round", RED, 0.66, 1.42, 0.26, 0.26],
+	["Save", "quicksave", "pill", GRAY, 0.2, 1.8, 0.3, 0.13],
+	["Load", "quickload", "pill", GRAY, 0.5, 1.8, 0.3, 0.13],
+	["Dev", "dev", "pill", GRAY, 0.8, 1.8, 0.3, 0.13],
 ]
 
-var _a: GridContainer
-var _b: GridContainer
+var _left: Control
+var _right: Control
 
 
 func _ready() -> void:
 	layer = 50
-	_a = _bar(BUTTONS_A)
-	_b = _bar(BUTTONS_B)
+	_left = _bar(LEFT)
+	_right = _bar(RIGHT)
 
 
-func _bar(defs: Array) -> GridContainer:
-	var g := GridContainer.new()
-	g.add_theme_constant_override("h_separation", 4)
-	g.add_theme_constant_override("v_separation", 4)
+func _bar(defs: Array) -> Control:
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	var bg := ColorRect.new()   # PS2-style backdrop filling this bar's margin
+	bg.name = "Backdrop"
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIKit.backdrop(bg)
+	root.add_child(bg)
 	for d in defs:
 		var b := Button.new()
 		b.text = d[0]
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 12)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.set_meta("def", d)
 		var action: String = d[1]
 		b.pressed.connect(func(): _send(action))
-		g.add_child(b)
-	add_child(g)
-	return g
+		root.add_child(b)
+	return root
 
 
 func _send(action: String) -> void:
@@ -52,19 +74,53 @@ func _send(action: String) -> void:
 
 ## game: the rect the game is drawn in; whole: the visible screen. Fills the leftover space.
 func layout(game: Rect2, whole: Rect2) -> void:
-	var landscape := whole.size.x - game.size.x >= whole.size.y - game.size.y
-	if landscape:
-		var w := game.position.x - whole.position.x
-		_place(_a, Rect2(whole.position.x, whole.position.y, w, whole.size.y), 1)
-		_place(_b, Rect2(game.end.x, whole.position.y, whole.end.x - game.end.x, whole.size.y), 1)
-	else:
-		var h := game.position.y - whole.position.y
-		_place(_a, Rect2(whole.position.x, whole.position.y, whole.size.x, h), 4)
-		_place(_b, Rect2(whole.position.x, game.end.y, whole.size.x, whole.end.y - game.end.y), 4)
+	if whole.size.x - game.size.x >= whole.size.y - game.size.y:   # landscape: bars left and right
+		_place(_left, Rect2(whole.position.x, whole.position.y, game.position.x - whole.position.x, whole.size.y), false)
+		_place(_right, Rect2(game.end.x, whole.position.y, whole.end.x - game.end.x, whole.size.y), false)
+	else:                                                          # portrait: bars above and below
+		_place(_left, Rect2(whole.position.x, game.end.y, whole.size.x / 2.0, whole.end.y - game.end.y), false)
+		_place(_right, Rect2(whole.position.x + whole.size.x / 2.0, game.end.y, whole.size.x / 2.0, whole.end.y - game.end.y), false)
 
 
-func _place(g: GridContainer, r: Rect2, cols: int) -> void:
-	g.visible = r.size.x >= 24 and r.size.y >= 24
-	g.columns = cols if r.size.x >= 60 * cols else 1
-	g.position = r.position + Vector2(4, 4)
-	g.size = r.size - Vector2(8, 8)
+func _place(root: Control, r: Rect2, sideways: bool) -> void:
+	root.visible = r.size.x >= 40 and r.size.y >= 40
+	# fit the 1 x 2 design box (2 x 1 when sideways) inside r, centred
+	var box := Vector2(2, 1) if sideways else Vector2(1, 2)
+	var unit := minf(r.size.x / box.x, r.size.y / box.y)
+	var origin := r.position + (r.size - box * unit) / 2.0
+	var bg := root.get_node("Backdrop") as ColorRect
+	bg.position = r.position
+	bg.size = r.size
+	for b in root.get_children():
+		if not b.has_meta("def"):
+			continue
+		var d: Array = b.get_meta("def")
+		var c := Vector2(d[4], d[5])
+		var s := Vector2(d[6], d[7])
+		if sideways:
+			c = Vector2(c.y, c.x)
+			if d[2] == "round":
+				s = Vector2(s.y, s.x)
+		var size := s * unit
+		if d[2] == "round":
+			size = Vector2.ONE * minf(size.x, size.y)
+		(b as Button).position = origin + c * unit - size / 2.0
+		(b as Button).size = size
+		_style(b as Button, d[3], d[2] == "round", size)
+
+
+func _style(b: Button, col: Color, round: bool, size: Vector2) -> void:
+	var radius := int(minf(size.x, size.y) / 2.0)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = col.darkened(0.25) if state == "pressed" else (col.lightened(0.12) if state == "hover" else col)
+		st.border_color = col.darkened(0.55)
+		st.set_border_width_all(2)
+		st.border_width_bottom = 2 if state == "pressed" else 5
+		st.set_corner_radius_all(radius if round else int(size.y / 2.0))
+		st.anti_aliasing = true
+		b.add_theme_stylebox_override(state, st)
+	b.add_theme_font_size_override("font_size", clampi(int(minf(size.x, size.y) * (0.22 if round else 0.4)), 9, 20))
+	b.add_theme_color_override("font_color", Color.WHITE)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", Color(1, 1, 1, 0.8))

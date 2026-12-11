@@ -773,21 +773,6 @@
 				"res://audio/music/lim_rivener.ogg": "09 Rivener 155 BPM Loop (CC BY 4).wav"
 			}
 		},
-		"vaporglows_menu_sfx": {
-			"source": "Dope Menu Sound FX (vaporglows)",
-			"authors": [
-				"vaporglows"
-			],
-			"license": "[PLACEHOLDER] unconfirmed",
-			"imported": "2026-12-06",
-			"files": {
-				"res://audio/sfx/ui_vg_confirm.wav": "Confrim/confirm_15.wav",
-				"res://audio/sfx/ui_vg_open.wav": "Open Close Menu/7_open.wav",
-				"res://audio/sfx/ui_vg_close.wav": "Open Close Menu/7_close.wav",
-				"res://audio/sfx/ui_vg_error.wav": "Errors/Error_14.wav",
-				"res://audio/sfx/ui_vg_move.wav": "Movement/movement_25.wav"
-			}
-		},
 		"elevchyt_ps1_dnb": {
 			"source": "https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free",
 			"authors": [
@@ -845,6 +830,32 @@
 			"imported": "2026-12-06",
 			"files": {
 				"res://audio/music/battle_hallow_quest.ogg": "Hallow Quest_2.ogg"
+			}
+		},
+		"titan_one_font": {
+			"source": "https://fonts.google.com/specimen/Titan+One",
+			"authors": [
+				"Rodrigo Fuenzalida"
+			],
+			"license": "OFL-1.1",
+			"imported": "2026-12-11",
+			"files": {
+				"res://art/fonts/TitanOne-Regular.ttf": "ofl/titanone/TitanOne-Regular.ttf"
+			}
+		},
+		"psxmaker_n64_beeps": {
+			"source": "Generated for psxmaker (numpy tones, see PR)",
+			"authors": [
+				"psxmaker"
+			],
+			"license": "CC0",
+			"imported": "2026-12-11",
+			"files": {
+				"res://audio/sfx/ui_n64_move.wav": "ui_n64_move.wav",
+				"res://audio/sfx/ui_n64_confirm.wav": "ui_n64_confirm.wav",
+				"res://audio/sfx/ui_n64_open.wav": "ui_n64_open.wav",
+				"res://audio/sfx/ui_n64_close.wav": "ui_n64_close.wav",
+				"res://audio/sfx/ui_n64_error.wav": "ui_n64_error.wav"
 			}
 		}
 	}
