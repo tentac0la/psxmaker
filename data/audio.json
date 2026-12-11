@@ -2,13 +2,8 @@
 	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}). Battle music per adventure: adventures.json \"combat_music\".",
 	"sfx": {
 		"step": {
-			"synth": {
-				"wave": "noise",
-				"dur": 0.05,
-				"decay": 30,
-				"vol": 0.15
-			},
-			"pitch_var": 0.2
+			"file": "res://audio/sfx/sfx_ken_step.ogg",
+			"volume_db": -8
 		},
 		"swing": {
 			"pitch_var": 0.15,
@@ -37,27 +32,13 @@
 			"file": "res://audio/sfx/combat_crash.wav"
 		},
 		"door": {
-			"synth": {
-				"wave": "saw",
-				"f0": 120,
-				"f1": 90,
-				"dur": 0.5,
-				"decay": 3,
-				"vol": 0.25
-			}
+			"file": "res://audio/sfx/sfx_ken_door.ogg"
 		},
 		"chest": {
-			"synth": {
-				"wave": "square",
-				"f0": 660,
-				"f1": 990,
-				"dur": 0.15,
-				"decay": 8,
-				"vol": 0.25
-			}
+			"file": "res://audio/sfx/sfx_ken_chest.ogg"
 		},
 		"coin": {
-			"file": "res://audio/sfx/ui_gem_gather_orig.wav"
+			"file": "res://audio/sfx/sfx_ken_coin.ogg"
 		},
 		"trap": {
 			"file": "res://audio/sfx/combat_trap.wav"
@@ -72,46 +53,31 @@
 			"file": "res://audio/sfx/combat_ult.wav"
 		},
 		"dice": {
-			"synth": {
-				"wave": "square",
-				"f0": 1200,
-				"f1": 1200,
-				"dur": 0.03,
-				"decay": 30,
-				"vol": 0.12
-			},
-			"bus": "UI",
-			"pitch_var": 0.3
+			"file": "res://audio/sfx/sfx_ken_dice.ogg",
+			"bus": "UI"
 		},
 		"blip": {
-			"bus": "UI",
-			"file": "res://audio/sfx/ui_n64_confirm.wav"
+			"file": "res://audio/sfx/ui_ken_confirm.ogg",
+			"bus": "UI"
 		},
 		"ui_open": {
-			"bus": "UI",
-			"file": "res://audio/sfx/ui_n64_open.wav"
+			"file": "res://audio/sfx/ui_ken_open.ogg",
+			"bus": "UI"
 		},
 		"ui_close": {
-			"bus": "UI",
-			"file": "res://audio/sfx/ui_n64_close.wav"
+			"file": "res://audio/sfx/ui_ken_close.ogg",
+			"bus": "UI"
 		},
 		"spotted": {
-			"synth": {
-				"wave": "square",
-				"f0": 880,
-				"f1": 1320,
-				"dur": 0.2,
-				"decay": 6,
-				"vol": 0.3
-			},
+			"file": "res://audio/sfx/sfx_ken_spotted.ogg",
 			"bus": "UI"
 		},
 		"ui_move": {
-			"file": "res://audio/sfx/ui_n64_move.wav",
+			"file": "res://audio/sfx/ui_ken_move.ogg",
 			"bus": "UI"
 		},
 		"ui_error": {
-			"file": "res://audio/sfx/ui_n64_error.wav",
+			"file": "res://audio/sfx/ui_ken_error.ogg",
 			"bus": "UI"
 		}
 	},
