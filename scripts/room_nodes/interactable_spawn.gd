@@ -13,6 +13,8 @@ extends RoomMarker
 @export var contents := ""
 ## "talk" kinds (sign, altar, pool): the conversation clicking it opens (data/dialogue/<id>.json).
 @export var dialogue := ""
+## Optional data/events/<id>.json run when it is clicked (before its own behaviour, while the event's "if" holds).
+@export var event := ""
 ## Optional art from data/props.json (an imported chest, barrel...) instead of the placeholder shape.
 @export var prop := "":
 	set(v):
@@ -32,12 +34,14 @@ static func parse_contents(text: String) -> Dictionary:
 func _validate_property(property: Dictionary) -> void:
 	if property["name"] == "kind":
 		GameData.enum_hint(property, GameData.keys("interactables"))
+	elif property["name"] == "event":
+		GameData.enum_hint(property, GameData.file_ids("res://data/events", "json"), true)
 	elif property["name"] == "prop":
 		GameData.enum_hint(property, GameData.keys("props"), true)
 
 
 func to_def(room_id: String) -> Dictionary:
-	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents), "prop": prop, "dialogue": dialogue}
+	return {"uid": _uid(room_id), "kind": kind, "pos": global_position, "yaw": global_rotation.y, "contents": parse_contents(contents), "prop": prop, "dialogue": dialogue, "event": event}
 
 
 func _build_preview(root: Node3D) -> void:

@@ -28,6 +28,7 @@ var party_menu: PartyMenu
 var active_camp: CampScene   # set while the long-rest scene runs
 var dev: DevOverlay
 var cutscenes: CutscenePlayer
+var events: EventRunner
 var environment: Environment
 var sun: DirectionalLight3D
 var game_over: GameOverScreen
@@ -63,6 +64,10 @@ func _ready() -> void:
 	cutscenes = CutscenePlayer.new()
 	cutscenes.main = self
 	add_child(cutscenes)
+	events = EventRunner.new()
+	events.main = self
+	add_child(events)
+	Rules.flag_changed.connect(func(_f, _v): _check_condition_events.call_deferred())
 	dev = DevOverlay.new()
 	dev.main = self
 	add_child(dev)
@@ -93,6 +98,12 @@ func _ready() -> void:
 	var adv_at := OS.get_cmdline_user_args().find("--adventure")   # test an adventure: -- --adventure island
 	if adv_at >= 0 and adv_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
 		GameState.reset(OS.get_cmdline_user_args()[adv_at + 1])
+	var room_at := OS.get_cmdline_user_args().find("--room")   # playtest a room: -- --adventure a --room r [--spawn s]
+	var playtest := room_at >= 0 and room_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == ""
+	if playtest:
+		GameState.current_room = OS.get_cmdline_user_args()[room_at + 1]
+		var sp_at := OS.get_cmdline_user_args().find("--spawn")
+		GameState.start_spawn = OS.get_cmdline_user_args()[sp_at + 1] if sp_at >= 0 and sp_at + 1 < OS.get_cmdline_user_args().size() else "start"
 	_create_party()
 	Settings.changed.connect(func(k): if k == "dither": _apply_dither())
 	_apply_dither()
@@ -102,7 +113,13 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
-		await _adventure_intro()
+		if not playtest:
+			await _adventure_intro()
+	var ev_at := OS.get_cmdline_user_args().find("--event")   # Events editor's Run from here: -- --event id [--event-from n]
+	if ev_at >= 0 and ev_at + 1 < OS.get_cmdline_user_args().size():
+		var from_at := OS.get_cmdline_user_args().find("--event-from")
+		await get_tree().process_frame
+		await events.run(OS.get_cmdline_user_args()[ev_at + 1], int(OS.get_cmdline_user_args()[from_at + 1]) if from_at >= 0 and from_at + 1 < OS.get_cmdline_user_args().size() else 0)
 	var cut_at := OS.get_cmdline_user_args().find("--cutscene")   # Cutscene editor's Test button
 	if cut_at >= 0 and cut_at + 1 < OS.get_cmdline_user_args().size():
 		await cutscenes.play(OS.get_cmdline_user_args()[cut_at + 1])
@@ -458,6 +475,28 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	Audio.music(GameState.explore_music(id, room.music))
 	await hud.fade(false)
 	mode = Mode.EXPLORE
+	_room_enter_events.call_deferred()
+
+
+## Room "events": "enter" ones run on arrival (in order), then "condition" ones are checked.
+func _room_enter_events() -> void:
+	if room == null:
+		return
+	for id in room.events:
+		if str(EventRunner.load_event(id).get("trigger", "enter")) == "enter" and events.can_run(id) and not in_combat():
+			await events.run(id)
+	_check_condition_events()
+
+
+## A room's "condition" events start as soon as their "if" holds (while exploring).
+func _check_condition_events() -> void:
+	if room == null or events.running != "" or mode != Mode.EXPLORE:
+		return
+	for id in room.events:
+		var ev := EventRunner.load_event(id)
+		if str(ev.get("trigger", "")) == "condition" and str(ev.get("if", "")) != "" and events.can_run(id):
+			events.run(id)
+			return
 
 
 ## Navmesh path, cut short in front of closed doors (and spotted traps, for followers).
@@ -579,6 +618,15 @@ func _explore_process(delta: float) -> void:
 	room.detect_traps(self)
 	for p in party:
 		room.check_traps(p, self)
+	for trig in room.event_triggers:
+		var inside: bool = MoveRules.flat_dist(lead.global_position, trig["pos"]) <= float(trig["radius"])
+		if inside and not trig.get("_inside", false):
+			trig["_inside"] = true
+			if events.can_run(str(trig["event"])):
+				events.run(str(trig["event"]))
+				return
+		elif not inside:
+			trig["_inside"] = false
 	for trig in room.cutscene_triggers:
 		if MoveRules.flat_dist(lead.global_position, trig["pos"]) <= float(trig["radius"]) and cutscenes.can_play(str(trig["cutscene"])):
 			cutscenes.play(str(trig["cutscene"]))
@@ -862,6 +910,9 @@ func _party_wiped() -> void:
 
 ## Using an object while exploring (the leader is next to it).
 func interact(it: Interactable) -> void:
+	if it.has_meta("event") and events.can_run(str(it.get_meta("event"))):
+		events.run(str(it.get_meta("event")))
+		return
 	if it.is_container():
 		it.open_container(self)
 	elif it.is_talk():
@@ -924,6 +975,11 @@ func _find_interactable(uid: String) -> Interactable:
 
 
 func _talk(npc: Unit) -> void:
+	if npc.event_id != "" and events.can_run(npc.event_id):
+		events.run(npc.event_id)
+		return
+	if npc.dialogue_id == "@event":
+		return
 	mode = Mode.DIALOGUE
 	for u in party:
 		u.stop()
@@ -1320,7 +1376,7 @@ func _explore_click() -> void:
 		hud.post("%s attacks!" % lead.display_name)
 		start_combat()
 		return
-	if picked is Interactable and (picked.is_container() or picked.is_door() or picked.is_trap() or picked.is_talk()):
+	if picked is Interactable and (picked.is_container() or picked.is_door() or picked.is_trap() or picked.is_talk() or picked.has_meta("event")):
 		_pending_talk = null
 		_pending_open = picked
 		if MoveRules.flat_dist(lead.global_position, picked.global_position) > LOOT_RANGE:

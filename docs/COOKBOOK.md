@@ -61,6 +61,24 @@ and put a Cutscene marker at the room's arrival spot (PSX Room dock › Build �
 **Start a fight from dialogue.** Event `start_combat` with the enemies' `group` (set on each unit in the
 room). `leave` makes a group walk away instead.
 
+## Events (RPG Maker-style)
+
+**Make an event.** Story › Events › New. An event is a list of commands that runs top to bottom and saves to
+`data/events/<id>.json`. *Runs*: when clicked (a unit or object), on entering (a room's list or an EventTrigger
+marker) or when its condition holds (a room's list). *Only if* is a condition; *Only once* never runs it again
+(flag `event_done_<id>`). **+ Add command** offers: show dialogue (an existing conversation) or one line of
+text, choice (each option has its own indented commands and an optional `if`), if / else, set or add to a flag,
+give / take an item, give gold, heal party, start combat with a group, play a cutscene, play a sound, change
+music, travel to a room and spawn, wait, fade out / in, end adventure. ↑ ↓ reorder, ✕ removes.
+
+**Hook it up.** Select a unit or object in the room › Inspector › `event` (it runs instead of the dialogue
+while its *Only if* holds). Or add an **EventTrigger** node (Add Child Node › EventTrigger; walk into the circle).
+Or select the room's root node › Inspector › `events` for on-entering and condition events.
+
+**Try it.** *Test in room* picks a room and spawn; **▶ Run event** plays the game straight into it and runs the
+event; ▶ on a command runs it from there (from that command's top-level step). In code / tests:
+`main.events.run("<id>")`; `godot --headless --path . -- --event-test`.
+
 ## Rules
 
 **Tweak a data-driven system** (everything but 5e). Story › Systems, pick it: dice, difficulty, harm,

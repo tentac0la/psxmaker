@@ -1,0 +1,54 @@
+extends RefCounted
+## Events (scripts/event_runner.gd): runs an in-memory event with text, a choice, if/else, flags, items and gold,
+## clicking through the dialogue box, then checks the results and "once".
+##     godot --headless --path . --quit-after 20000 -- --event-test
+## Prints "[event] CHECK name PASS/FAIL" lines and "[event] RESULT checks=n/m".
+
+var main
+var passed := 0
+var total := 0
+
+
+func ok(name: String, cond: bool) -> void:
+	total += 1
+	passed += 1 if cond else 0
+	print("[event] CHECK %s %s" % [name, "PASS" if cond else "FAIL"])
+
+
+func run(m) -> void:
+	main = m
+	var item: String = GameState.items_db.keys().filter(func(k): return not str(k).begins_with("_"))[0]
+	var gold0: int = GameState.gold
+	var have0: int = GameState.count(item)
+	var ev := {"trigger": "interact", "once": true, "commands": [
+		{"cmd": "text", "text": "[test]"},
+		{"cmd": "set_flag", "flag": "evtest_a", "value": true},
+		{"cmd": "add_flag", "flag": "evtest_n", "amount": 2},
+		{"cmd": "choice", "text": "[test]", "options": [
+			{"text": "one", "commands": [{"cmd": "set_flag", "flag": "evtest_one"}]},
+			{"text": "two", "commands": [{"cmd": "set_flag", "flag": "evtest_two"}, {"cmd": "give_gold", "amount": 7}]}]},
+		{"cmd": "if", "cond": "evtest_a and evtest_two", "then": [{"cmd": "give_item", "item": item, "count": 2}],
+			"else": [{"cmd": "set_flag", "flag": "evtest_else"}]},
+		{"cmd": "wait", "seconds": 0.1},
+		{"cmd": "fade_out", "time": 0.05}, {"cmd": "fade_in", "time": 0.05},
+	]}
+	_clicker([0, 1])
+	await main.events.run_data(ev, "evtest")
+	ok("flags", GameState.get_flag("evtest_a") == true and int(GameState.get_flag("evtest_n", 0)) == 2)
+	ok("choice branch", GameState.get_flag("evtest_two") == true and not GameState.get_flag("evtest_one"))
+	ok("gold", GameState.gold == gold0 + 7)
+	ok("if then", GameState.count(item) == have0 + 2 and not GameState.get_flag("evtest_else"))
+	ok("once flag", GameState.get_flag("event_done_evtest") == true)
+	ok("back to explore", main.mode == main.Mode.EXPLORE and main.events.running == "")
+	print("[event] RESULT checks=%d/%d" % [passed, total])
+	main.get_tree().quit()
+
+
+## Clicks dialogue button `picks[i]` each time the box opens.
+func _clicker(picks: Array) -> void:
+	for p in picks:
+		while not Dialogue.active:
+			await main.get_tree().process_frame
+		await main.get_tree().create_timer(0.1).timeout
+		Dialogue.debug_choose(int(p))
+		await main.get_tree().create_timer(0.1).timeout

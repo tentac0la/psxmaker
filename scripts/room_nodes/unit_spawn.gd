@@ -19,6 +19,8 @@ extends RoomMarker
 ## Flag set when this unit turns hostile; if already set on load, it spawns hostile.
 @export var hostile_flag := ""
 @export var dialogue := ""
+## Optional data/events/<id>.json run when it is clicked (instead of the dialogue, while the event's "if" holds).
+@export var event := ""
 ## Only appears while this condition is true, e.g. "quest_watch == 99 and not warlock_met". Empty = always.
 @export var when := ""
 ## Metres this unit strolls around its spot while the party explores (idle wandering). -1 = the unit's own
@@ -32,11 +34,13 @@ func _validate_property(property: Dictionary) -> void:
 			GameData.enum_hint(property, PackedStringArray(GameData.content("units").keys().filter(func(k): return not str(k).begins_with("_"))))
 		"dialogue":
 			GameData.enum_hint(property, GameData.file_ids("res://data/dialogue", "json"), true)
+		"event":
+			GameData.enum_hint(property, GameData.file_ids("res://data/events", "json"), true)
 
 
 func to_def(room_id: String) -> Dictionary:
 	return {"uid": _uid(room_id), "id": unit_id, "pos": global_position, "faction": faction, "role": role,
-		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue, "when": when, "wander": wander}
+		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue, "event": event, "when": when, "wander": wander}
 
 
 func _build_preview(root: Node3D) -> void:
