@@ -151,6 +151,22 @@ Data systems: Story › Systems › Meta › *ability menu* (writes `"ui": {"abi
 
 **Group abilities in the command menu.** `"group": "Songs"` on the ability (Story › Abilities › Menu group).
 
+## Playtest and export
+
+**Play the room you're building.** Open the room, then **▶ Playtest this room** in the 3D view's toolbar (or
+Alt+F6). The game starts straight in that room with the adventure that lists it in Story › Adventures › Rooms,
+a default party, no title screen, creator or intro card. If several adventures list the room, or it has several
+spawn points, a small window asks which. Same from a terminal:
+`godot --path . -- --adventure <id> --room <room> --spawn <spawn>`.
+
+**Export the game.** **⇪ Export** beside it: pick a preset (Web, Android, Windows Desktop, Linux from
+`export_presets.cfg`) and press Export. It needs Godot's export templates once (Editor › Manage Export
+Templates › Download). Builds land in `build/<preset>/` (`build/web/index.html`, `build/android/<game>.apk`,
+`build/windows_desktop/<game>.exe`, `build/linux/<game>.x86_64`); `build/` is not committed. Android also needs
+the Android SDK and a keystore set in Editor Settings (never commit a keystore). **Export test build starting in
+this room** makes a build that skips the title and starts in the open room (it adds `test_start.json` to that
+build only). From a terminal: `godot --headless --path . --export-release "Web" build/web/index.html`.
+
 ## Checking your work
 
 **The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.
