@@ -34,6 +34,17 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 `data/systems/brp/` (Basic Roleplaying: d100 percentile skills, special/critical/fumble, skill improvement, Sanity; runs `brp_horror`),
 `data/systems/msr/` (Fate Core with the Majestic superhero genre: aspects, fate points, stress and consequences; runs `majestic`).
 
+### Ability presentation (optional, any abilities.json)
+| Field | Type | Notes |
+|---|---|---|
+| `anim` | enum `slash` \| `thrust` \| `shoot` \| `spellcast` | the user's one-shot animation (default `slash`) |
+| `icon` | string | `res://` PNG (or `"sheet:name"` from `data/icons.json`); shown by the ability menus |
+| `sfx` | string | `data/audio.json` sfx id played on use (replaces the animation's sound) |
+| `hit_sfx` | string | sfx id played on a hit or heal (replaces `hit`; crits still play `crit`) |
+| `projectile` | object | `{"sprite": res:// PNG or data/sprites.json id, "speed": m/s (12), "arc": m (0), "scale": 1}`; the hit resolves when it lands |
+
+Code: `scripts/ability_fx.gd`. The validator checks that files, sprite ids and sfx ids exist.
+
 ---
 
 ## renames (written by the editor)

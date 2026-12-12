@@ -83,6 +83,26 @@ Story › Adventures › Music (▶ previews it). Credit in `data/assets.json`.
 **Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme
 editor). The animated menu background: `shaders/ps2_bg.gdshader`. Phone buttons: `scripts/ui/touch_bar.gd`.
 
+## Abilities: icons, sounds, projectiles
+
+All of these are optional fields on the ability in `data/abilities.json` (5e) or
+`data/systems/<system>/abilities.json`; leave a field out and the ability looks and sounds as before.
+
+**Give an ability an icon.** `"icon": "res://art/icons/fire_bolt.png"` (any PNG in the project; an icon-sheet ref
+`"sheet:name"` from `data/icons.json` also works). The ability menus show it; without one they draw a disc with
+the ability's initials.
+
+**Give an ability its own sound.** `"sfx": "<id>"` plays when it is used, instead of the animation's swing /
+cast / shoot sound. `"hit_sfx": "<id>"` plays when it hits (or heals) instead of `hit`; a critical still plays
+`crit`. Ids are the keys of `data/audio.json` › `sfx` (add the file there first, see below).
+
+**Make an ability throw something.** `"projectile": {"sprite": "res://art/fx/arrow.png", "speed": 14, "arc": 1.5,
+"scale": 1}`. `sprite` is a PNG or a `data/sprites.json` id (its first frame); `speed` in metres per second
+(default 12), `arc` how high it climbs in metres (0 = straight), `scale` its size (1 = 0.02 m per pixel). The
+hit is rolled when it lands. The animation the user plays is still `"anim"` (`slash`, `thrust`, `shoot`, `spellcast`).
+
+The data check names any icon, sprite or sound id that doesn't resolve.
+
 ## Checking your work
 
 **The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.
