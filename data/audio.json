@@ -1,5 +1,5 @@
 {
-	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}). Battle music per adventure: adventures.json \"combat_music\".",
+	"_doc": "Sound table. Each id is either {\"file\": \"res://audio/x.ogg\"} or {\"synth\": {...}} (generated placeholder: wave square|sine|noise|saw, f0/f1 = start/end Hz, dur seconds, decay, vol 0-1). bus: SFX (default) | UI | Music. pitch_var: random pitch +- fraction. Replace synths with real files any time; missing files are skipped silently. music: ids for play_music (room 'music' export, combat, camp, victory). Adventures pick their own explore music with adventures.json \"music\" (and \"room_music\": {room: id}). Battle music per adventure: adventures.json \"combat_music\". menu_shuffle: true = title/menu screens play random credited music tracks (file listed in data/assets.json packs), a new one when each ends.",
 	"sfx": {
 		"step": {
 			"file": "res://audio/sfx/sfx_ken_step.ogg",
@@ -87,6 +87,7 @@
 			"file": "res://audio/sfx/orchestra_hit_major.ogg"
 		}
 	},
+	"menu_shuffle": true,
 	"music": {
 		"explore": {
 			"loop": true,

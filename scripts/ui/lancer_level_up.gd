@@ -47,6 +47,6 @@ func open(u: Unit) -> void:
 
 func _pick(stat: String) -> void:
 	unit.level_up("", stat)
-	Audio.sfx("level_up")
+	Audio.slot("level_up")
 	visible = false
 	done.emit()

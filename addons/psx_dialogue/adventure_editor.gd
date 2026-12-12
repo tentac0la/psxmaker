@@ -212,6 +212,7 @@ func _show() -> void:
 		rg.add_child(cb)
 
 	_music_section(a)
+	_sound_section(a)
 
 	_heading(_form, "Description and credit")
 	var ds := LineEdit.new()
@@ -269,6 +270,43 @@ func _music_section(a: Dictionary) -> void:
 			_put(a, "room_music", pm if not pm.is_empty() else ""), labels)
 		_btn(h, "▶", func(): _preview(str(ob.get_item_metadata(ob.selected))))
 	_btn(_form, "■ Stop preview", func(): _preview(""))
+
+
+## Sound slots: adventures.json "sfx" {slot: sfx id} re-scores named moments (GameState.SFX_SLOTS).
+func _sound_section(a: Dictionary) -> void:
+	_heading(_form, "Sounds")
+	_hint(_form, "Effects from data/audio.json \"sfx\" for named moments. (default) = the game's sound shown in brackets.")
+	var slots: Dictionary = preload("res://autoload/game_state.gd").SFX_SLOTS
+	var ids: Array = GameData.table("audio").get("sfx", {}).keys()
+	ids.sort()
+	for slot in slots:
+		var sl: String = slot
+		var def: String = str(slots[sl]) if str(slots[sl]) != "" else "silent"
+		var h := HBoxContainer.new()
+		_form.add_child(h)
+		_label(h, sl)
+		var per: Dictionary = a.get("sfx", {})
+		var ob := _option(h, [""] + ids, str(per.get(sl, "")), func(v):
+			var pm: Dictionary = a.get("sfx", {}).duplicate()
+			if str(v) == "":
+				pm.erase(sl)
+			else:
+				pm[sl] = str(v)
+			_put(a, "sfx", pm if not pm.is_empty() else ""), ["(default: %s)" % def] + ids)
+		_btn(h, "▶", func():
+			var v := str(ob.get_item_metadata(ob.selected))
+			_preview_sfx(v if v != "" else str(slots[sl])))
+
+
+func _preview_sfx(id: String) -> void:
+	var path := str(GameData.table("audio").get("sfx", {}).get(id, {}).get("file", ""))
+	if path == "" or not ResourceLoader.exists(path):
+		return
+	var p := AudioStreamPlayer.new()
+	add_child(p)
+	p.stream = load(path)
+	p.finished.connect(p.queue_free)
+	p.play()
 
 
 var _player: AudioStreamPlayer

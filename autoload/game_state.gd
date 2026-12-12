@@ -106,6 +106,24 @@ func combat_music() -> String:
 	return str(adv.get("combat_music", "combat"))
 
 
+## Named sound moments an adventure can re-score with adventures.json "sfx": {slot: sfx id}.
+## "" = silent by default. Play one with Audio.slot("<slot>").
+const SFX_SLOTS := {
+	"combat_start": "orchestra_hit_minor", "combat_end": "orchestra_hit_major", "defeat": "",
+	"level_up": "level_up", "turn_start": "", "spotted": "spotted", "door": "door",
+	"chest": "chest", "menu": "blip",
+}
+
+
+## The sfx id for a named moment: the adventure's "sfx"[slot], else SFX_SLOTS[slot].
+func sfx_slot(slot: String) -> String:
+	var adv: Dictionary = adventures().get(adventure, {}) if adventure != "" else {}
+	var over: Dictionary = adv.get("sfx", {}) if adv.get("sfx") is Dictionary else {}
+	if over.has(slot):
+		return str(over[slot])
+	return str(SFX_SLOTS.get(slot, ""))
+
+
 ## New game from start.json, with an adventures.json entry's fields laid over it.
 func reset(adv := "") -> void:
 	var start := load_json("res://data/start.json")

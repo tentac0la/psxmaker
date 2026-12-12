@@ -78,6 +78,16 @@ classes, creator steps. ▶ Test in game tries it. Reference: `docs/system_forma
 **Add or change music.** File in `audio/music/`, entry in `data/audio.json` › `music`, then pick it in
 Story › Adventures › Music (▶ previews it). Credit in `data/assets.json`.
 
+**Change an adventure's sounds for key moments.** Story › Adventures › Sounds: one dropdown per moment
+(▶ plays it): `combat_start` (initiative), `combat_end` (victory), `defeat`, `level_up`, `turn_start` (a party
+member's turn), `spotted`, `door`, `chest`, `menu` (button press). It writes `adventures.json` › `"sfx": {"door":
+"crash"}`; slots left out use the game's default (`orchestra_hit_minor` / `orchestra_hit_major` for battle start /
+victory, silent for defeat and turn start, the old sound for the rest). In code: `Audio.slot("door")`.
+
+**Title music.** `data/audio.json` › `"menu_shuffle": true` makes the title and creator screens play a random
+music track, then another when it ends (never the same twice running). Only tracks whose file is credited in a
+`data/assets.json` pack take part. `false` plays `explore` on a loop.
+
 **Import art or sound packs.** PSX Room dock › Import tab: it copies the files and records the credit.
 
 **Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme
