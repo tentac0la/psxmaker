@@ -89,6 +89,22 @@ static func _statuses_section(ed: PsxSystemEditor) -> void:
 		{"k": "anim", "t": "enum", "o": ["slash", "shoot", "cast"], "d": "slash"},
 		{"k": "apply_status", "t": "enum", "o": statuses, "h": "status"}, {"k": "status_rounds", "t": "int", "h": "rounds"}],
 		{"id": ed.sid + "_", "name": "", "type": "attack", "anim": "slash", "range": 1.6, "weapon": true, "damage": ""})
+	var link := HBoxContainer.new()
+	ed._form.add_child(link)
+	ed._label(link, "Icon, sounds, projectile, description:")
+	var mb := MenuButton.new()
+	mb.text = "Edit in Story > Abilities ▾"
+	mb.tooltip_text = "Opens the ability in the Abilities tab (saves straight to data/systems/%s/abilities.json)" % ed.sid
+	for rec in ed.pack_content["abilities"]:
+		if str(rec.get("id", "")) != "":
+			mb.get_popup().add_item(str(rec.get("name", "")) + "  (" + str(rec["id"]) + ")")
+			mb.get_popup().set_item_metadata(mb.get_popup().item_count - 1, str(rec["id"]))
+	mb.get_popup().index_pressed.connect(func(i):
+		if ed.dirty:
+			ed.save()   # the Abilities tab reads the file: write this form's edits first
+		if ed.plugin and ed.plugin.has_method("show_ability"):
+			ed.plugin.show_ability(ed.sid, str(mb.get_popup().get_item_metadata(i))))
+	link.add_child(mb)
 	ed._label(ed._form, "Items (weapon damage and armor are what combat reads; armor is subtracted or used as steps per Harm)")
 	ed._records(ed._form, ed.pack_content["items"], [{"k": "id", "ph": ed.sid + "_sword"}, {"k": "name"},
 		{"k": "slot", "t": "enum", "o": ["weapon", "ranged", "armor", "shield", "accessory", "consumable"], "d": "weapon"},
@@ -155,3 +171,20 @@ static func _trackers_section(ed: PsxSystemEditor) -> void:
 			n += 1
 		tr["clock_%d" % n] = {"name": "Clock", "max": 4, "start": 0}
 		ed._changed(true))
+
+
+## Story > Abilities saved an ability of this system: take its fields into the open form so a later Save here
+## doesn't write the old copy back. A form that had no unsaved content edits stays clean.
+static func ability_saved_outside(ed: PsxSystemEditor, system_id: String, id: String, rec: Dictionary) -> void:
+	if system_id != ed.sid or not ed.pack_content.has("abilities"):
+		return
+	var clean := JSON.stringify(ed.pack_content["abilities"]) == str(ed._content_snap.get("abilities", ""))
+	for r in ed.pack_content["abilities"]:
+		if str(r.get("id", "")) == id:
+			for k in r.keys():
+				if k != "id" and not rec.has(k) and not PsxSystemEditor.FLAT["abilities"].has(k):
+					r.erase(k)
+			for k in rec:
+				r[k] = rec[k].duplicate(true) if rec[k] is Dictionary or rec[k] is Array else rec[k]
+	if clean:
+		ed._content_snap["abilities"] = JSON.stringify(ed.pack_content["abilities"])

@@ -43,7 +43,8 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 | `hit_sfx` | string | sfx id played on a hit or heal (replaces `hit`; crits still play `crit`) |
 | `projectile` | object | `{"sprite": res:// PNG or data/sprites.json id, "speed": m/s (12), "arc": m (0), "scale": 1}`; the hit resolves when it lands |
 
-Code: `scripts/ability_fx.gd`. The validator checks that files, sprite ids and sfx ids exist.
+Code: `scripts/ability_fx.gd`. The validator checks that files, sprite ids and sfx ids exist. Edit them in **Story > Abilities** (the Systems form's
+abilities table links there).
 
 ---
 

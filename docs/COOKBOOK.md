@@ -88,6 +88,11 @@ editor). The animated menu background: `shaders/ps2_bg.gdshader`. Phone buttons:
 All of these are optional fields on the ability in `data/abilities.json` (5e) or
 `data/systems/<system>/abilities.json`; leave a field out and the ability looks and sounds as before.
 
+**The form: Story › Abilities.** Pick 5e or a system at the top left, then an ability. Edit its name,
+description, range, damage, animation, icon (… picks a PNG, the thumbnail shows it), sounds (▶ plays one) and
+projectile (sprite, speed, arc, scale). It saves to the file the ability came from. In Story › Systems, the
+abilities table's **Edit in Story › Abilities ▾** opens one of that system's abilities there.
+
 **Give an ability an icon.** `"icon": "res://art/icons/fire_bolt.png"` (any PNG in the project; an icon-sheet ref
 `"sheet:name"` from `data/icons.json` also works). The ability menus show it; without one they draw a disc with
 the ability's initials.
