@@ -105,7 +105,7 @@ static func button(parent: Control, text: String, cb: Callable, width := 0.0) ->
 	b.add_theme_font_size_override("font_size", 12)
 	if width > 0:
 		b.custom_minimum_size.x = width
-	b.pressed.connect(func(): Audio.sfx("blip"); cb.call())
+	b.pressed.connect(func(): Audio.slot("menu"); cb.call())
 	b.focus_entered.connect(func(): Audio.sfx("ui_move"))   # keyboard / pad moves between buttons
 	parent.add_child(b)
 	return b

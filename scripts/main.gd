@@ -660,7 +660,7 @@ func _check_sight() -> void:
 					if g == e or (e.group_tag != "" and g.group_tag == e.group_tag):
 						g.set_meta("confronted", true)
 				hud.post("%s spotted you!" % e.display_name)
-				Audio.sfx("spotted")
+				Audio.slot("spotted")
 				set_sneaking(false)
 				_talk(e)
 				return
@@ -677,7 +677,7 @@ func _check_sight() -> void:
 					and combat.has_los(e.global_position, combat.aim(p))
 			if ctx["detected"]:
 				hud.post("%s spotted %s!" % [e.display_name, p.display_name])
-				Audio.sfx("spotted")
+				Audio.slot("spotted")
 				set_sneaking(false)
 				var amb := int(e.base.get("ambush_dc", 0))   # hidden attackers (awakened trees): low passive Perception = Surprised
 				var caught: Array = party.filter(func(m): return m.alive and amb > 0 and 10 + m.check_bonus("perception") < amb)
@@ -767,6 +767,8 @@ func on_turn_started(u: Unit) -> void:
 	for o in all_units():
 		o.set_highlight("")
 	u.set_highlight("turn")
+	if u.faction == "party":
+		Audio.slot("turn_start")
 
 
 func on_combat_ended(victory: bool) -> void:
@@ -776,7 +778,7 @@ func on_combat_ended(victory: bool) -> void:
 		o.set_highlight("")
 	Audio.music(GameState.explore_music(room.room_id, str(room.get("music")) if room.get("music") else ""))
 	if victory:
-		Audio.sfx("level_up")
+		Audio.slot("combat_end")
 		hud.post("-- Victory.")
 		GameState.set_flag(room.room_id + "_cleared")
 		for u in party:
@@ -787,6 +789,7 @@ func on_combat_ended(victory: bool) -> void:
 		mode = Mode.EXPLORE
 		_update_highlights()
 	else:
+		Audio.slot("defeat")
 		hud.post("-- Party defeated.")
 		mode = Mode.BUSY
 		if not smoke_test:

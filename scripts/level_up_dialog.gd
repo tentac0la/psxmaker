@@ -71,7 +71,7 @@ func confirm() -> void:
 	var choice_id: String = _choice_ids[_choice.selected] if not _choice_ids.is_empty() else ""
 	var stat: String = _asi_ids[_asi.selected] if _asi.visible else ""
 	unit.level_up(choice_id, stat)
-	Audio.sfx("level_up")
+	Audio.slot("level_up")
 	visible = false
 	done.emit()
 

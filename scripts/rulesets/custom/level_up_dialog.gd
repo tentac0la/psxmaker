@@ -20,7 +20,7 @@ func _ready() -> void:
 	_body = UIKit.label(col, "", 11)
 	_advance = UIKit.button(col, "Gain a level", func():
 		if (Rules.ruleset as RulesetCustom).advance(unit):
-			Audio.sfx("level_up")
+			Audio.slot("level_up")
 		open(unit), 160)
 	for kind in ["stat_points", "skill_ranks", "picks"]:
 		var row := HBoxContainer.new()

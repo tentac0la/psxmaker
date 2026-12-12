@@ -13,6 +13,8 @@ var _next := 0
 var _music_a: AudioStreamPlayer
 var _music_b: AudioStreamPlayer
 var _music_id := ""
+var _shuffle := false       # title / menu shuffle running (menu_music)
+var _shuffling_now := false
 
 
 func _ready() -> void:
@@ -37,6 +39,7 @@ func _ready() -> void:
 	for m in [_music_a, _music_b]:
 		m.bus = "Music"
 		add_child(m)
+		m.finished.connect(_on_music_finished)
 
 
 func sfx(id: String, volume_db := 0.0) -> void:
@@ -54,7 +57,64 @@ func sfx(id: String, volume_db := 0.0) -> void:
 	p.play()
 
 
+## Plays a named moment (combat_start, door, menu...) through GameState.sfx_slot.
+func slot(name: String, volume_db := 0.0) -> void:
+	var id: String = GameState.sfx_slot(name)
+	if id != "":
+		sfx(id, volume_db)
+
+
+## Title / menu music. data/audio.json "menu_shuffle": true plays a random credited track (its file is
+## listed in a data/assets.json pack) and moves to another random one when it ends, never the same twice
+## in a row. Otherwise (or with no credited tracks) plays `fallback`.
+func menu_music(fallback := "explore") -> void:
+	var pool := shuffle_pool()
+	if not bool(table.get("menu_shuffle", false)) or pool.is_empty():
+		music(fallback)
+		return
+	if _shuffle:
+		return   # already shuffling: keep the current track going
+	_shuffle = true
+	_next_shuffle()
+
+
+## Music ids whose file is credited in data/assets.json "packs" (a pack's "files" key).
+func shuffle_pool() -> Array:
+	var credited := {}
+	var packs = GameState.load_json("res://data/assets.json").get("packs", {})
+	if packs is Dictionary:
+		for k in packs:
+			if packs[k] is Dictionary and packs[k].get("files") is Dictionary:
+				for f in packs[k]["files"]:
+					credited[str(f)] = true
+	var out: Array = []
+	for id in table.get("music", {}):
+		var d = table["music"][id]
+		if d is Dictionary and credited.has(str(d.get("file", ""))) and ResourceLoader.exists(str(d.get("file", ""))):
+			out.append(str(id))
+	out.sort()
+	return out
+
+
+func _next_shuffle() -> void:
+	var pool := shuffle_pool()
+	if pool.size() > 1:
+		pool.erase(_music_id)
+	if pool.is_empty():
+		return
+	_shuffling_now = true
+	music(str(pool[randi() % pool.size()]))
+	_shuffling_now = false
+
+
+func _on_music_finished() -> void:
+	if _shuffle:
+		_next_shuffle()
+
+
 func music(id: String, fade := 1.0) -> void:
+	if not _shuffling_now:
+		_shuffle = false
 	if id == _music_id:
 		return
 	var path := str(table.get("music", {}).get(id, {}).get("file", ""))
@@ -68,7 +128,7 @@ func music(id: String, fade := 1.0) -> void:
 		tw.tween_property(out, "volume_db", -40.0, fade)
 		tw.tween_callback(out.stop)
 	if stream:
-		var loop: bool = bool(table["music"][id].get("loop", true))
+		var loop: bool = bool(table["music"][id].get("loop", true)) and not _shuffle
 		if stream is AudioStreamWAV:
 			(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
 			if loop and (stream as AudioStreamWAV).loop_end <= 0:

@@ -390,6 +390,16 @@ static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
 		for key in ["music", "combat_music", "credits_music"]:
 			if ad.has(key) and not tracks.has(str(ad[key])) and not str(ad[key]) in NON_TRACKS:
 				p.append("adventures.json %s: %s '%s' is not a track in data/audio.json music" % [aid, key, ad[key]])
+		var sl = ad.get("sfx", {})
+		var sfx_ids: Dictionary = Audio.table.get("sfx", {})
+		if not sl is Dictionary:
+			p.append("adventures.json %s: sfx must be an object {slot: sfx id}" % aid)
+		else:
+			for slot in sl:
+				if not GameState.SFX_SLOTS.has(str(slot)):
+					p.append("adventures.json %s: sfx slot '%s' unknown (%s)" % [aid, slot, ", ".join(GameState.SFX_SLOTS.keys())])
+				elif str(sl[slot]) != "" and not sfx_ids.has(str(sl[slot])):
+					p.append("adventures.json %s: sfx %s '%s' not in data/audio.json sfx" % [aid, slot, sl[slot]])
 		var rm = ad.get("room_music", {})
 		if not rm is Dictionary:
 			continue

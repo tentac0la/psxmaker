@@ -122,7 +122,7 @@ func open_door(main, quiet := false) -> void:
 	if _body:
 		_body.queue_free()
 		_body = null
-	Audio.sfx("door")
+	Audio.slot("door")
 	var tw := create_tween()
 	tw.tween_property(_visual, "rotation_degrees:y", 95.0, 0.35).set_trans(Tween.TRANS_SINE)
 	if data.has("set_on_open"):
@@ -196,7 +196,7 @@ func open_container(main) -> void:
 	if used:
 		return
 	used = true
-	Audio.sfx("chest")
+	Audio.slot("chest")
 	if contents.has("gold"):
 		Audio.sfx("coin")
 	if contents.is_empty():
