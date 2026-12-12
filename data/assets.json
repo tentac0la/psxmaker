@@ -852,7 +852,7 @@
 			"imported": "2026-12-11",
 			"files": {
 				"res://audio/sfx/ui_ken_move.ogg": "Interface Sounds/click_002.ogg",
-				"res://audio/sfx/ui_ken_confirm.ogg": "Interface Sounds/confirmation_001.ogg",
+				"res://audio/sfx/ui_ken_confirm.ogg": "Interface Sounds/click_001.ogg",
 				"res://audio/sfx/ui_ken_open.ogg": "Interface Sounds/open_001.ogg",
 				"res://audio/sfx/ui_ken_close.ogg": "Interface Sounds/close_001.ogg",
 				"res://audio/sfx/ui_ken_error.ogg": "Interface Sounds/error_006.ogg",
