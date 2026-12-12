@@ -449,6 +449,8 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": false, "crit": false, "damage": 0, "combat": self, "roll": roll_info})
 		return
 	Audio.sfx("crit" if crit else str(ab.get("hit_sfx", "hit")))
+	if str(ab.get("animation", "")) != "":   # data/animations.json (scripts/battle_anim.gd)
+		BattleAnim.play(main, str(ab["animation"]), target.global_position)
 	var dmg := Dice.roll(dmg_expr)
 	if ab.get("weapon", false) and user.status_value("savage_attacker") and not user.turn_flags.has("savage"):
 		user.turn_flags["savage"] = true

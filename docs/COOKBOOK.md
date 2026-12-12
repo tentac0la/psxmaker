@@ -20,9 +20,24 @@ comes from the same look.
 **Add a companion to an adventure.** Story › Adventures › your adventure › Companions (joins at the start)
 or Roster (waits at camp). Companions need their own `abilities` and `hp` in their unit entry.
 
+**The database tabs: Story › Units, Items, Statuses, Shops, Classes, Animations.** Each has a source picker
+(5e, or a data system that has that file), a search box and a form that saves to the file the entry came from.
+**New** makes an empty entry (a system's ids get its prefix), **Copy** duplicates the selected one. Numbers have a
+tick box: unticked = not in the file (the game's default). Lists of ids (abilities, passives) take
+comma-separated ids, ▾ adds one; loot and shop stock are rows of item + number. Anything the form has no widget
+for is under *Other fields* as JSON, kept as it is unless you edit it. Units link to Story › Abilities (▾ per
+ability) and, for a system, to Story › Systems. Faction, group and dialogue belong to the placed unit (PSX Room ›
+Unit › Inspector), not to the database entry. Classes edits 5e `data/classes.json`; a data system's classes stay
+in Story › Systems.
+
+**A hit animation.** Story › Animations › New: a `sheet` (a PNG flipbook, `frames` across; `frame` [w, h] for a
+grid) or a `sprite` from `data/sprites.json`, `fps`, `scale`, a screen `flash` colour, camera `shake`, and `sfx`
+played on frame `sfx_frame`; ▶ Preview plays it. Then Story › Abilities › *Hit animation* (writes
+`"animation": "<id>"` on the ability): it plays on the target whenever that ability hits.
+
 ## Items, shops, money
 
-**Change a price or add stock.** Prices: `price` on the item in `data/items.json` (or the system's
+**Change a price or add stock.** Story › Items (price) and Story › Shops (stock, sell ratio), or by hand: `price` on the item in `data/items.json` (or the system's
 `items.json`). Stock: `data/shops.json` (`-1` = unlimited); `sell_ratio` is what the shop pays back.
 
 **Make a new item.** Copy an entry in `items.json`, new id, set `slot` (weapon, armor, accessory...) and

@@ -10,6 +10,7 @@ const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
 const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
 const Events := preload("res://addons/psx_dialogue/event_editor.gd")
+const DbTabs := preload("res://addons/psx_dialogue/db_tabs.gd")
 
 var panel: TabContainer
 var dialogue: Control
@@ -20,6 +21,7 @@ var systems: Control
 var campaigns: Control
 var abilities: Control
 var events: Control
+var db_tabs: Array = []   # Units, Items, Statuses, Shops, Classes, Animations (db_editor.gd)
 
 
 func _enter_tree() -> void:
@@ -41,7 +43,8 @@ func _enter_tree() -> void:
 	abilities.name = "Abilities"
 	events = Events.new()
 	events.name = "Events"
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events]:
+	db_tabs = DbTabs.make_all(self)
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events] + db_tabs:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -69,7 +72,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events]:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events] + db_tabs:
 				ed.refresh_files()
 
 
@@ -99,6 +102,14 @@ func _open_for_shot(spec: String) -> void:
 			systems.open_system(bits[1])
 		"ability":   # "ability:<system id or 5e>:<ability id>"
 			show_ability("" if bits[1] == "5e" else bits[1], bits[2] if bits.size() > 2 else "")
+		"tab":   # "tab:<Tab name>[:<entry id>]" (Events, Units, Items, Statuses, Shops, Classes, Animations)
+			var t: Control = panel.get_node_or_null(bits[1])
+			if t:
+				panel.current_tab = panel.get_tab_idx_from_control(t)
+				if bits.size() > 2 and t.has_method("open_entry"):
+					t.open_entry("", bits[2])
+				elif bits.size() > 2 and t.has_method("_open"):
+					t._open(bits[2])
 		"adventure":
 			panel.current_tab = 3
 			adventures.sel = bits[1]
@@ -110,6 +121,11 @@ func _open_for_shot(spec: String) -> void:
 
 
 ## Story > Abilities with one ability open (the Systems form's "Edit in Story > Abilities").
+func show_system(id: String) -> void:
+	panel.current_tab = panel.get_tab_idx_from_control(systems)
+	systems.open_system(id)
+
+
 func show_ability(src: String, id: String) -> void:
 	panel.current_tab = panel.get_tab_idx_from_control(abilities)
 	abilities.open_ability(src, id)
@@ -152,6 +168,8 @@ func _system_selftest() -> void:
 	var fails: Array = systems.selftest()
 	fails.append_array(abilities.selftest())
 	fails.append_array(await events.selftest())
+	for t in db_tabs:
+		fails.append_array(await t.selftest())
 	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
 	get_tree().quit()
 

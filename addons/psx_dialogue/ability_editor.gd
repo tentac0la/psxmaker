@@ -173,6 +173,11 @@ func _show() -> void:
 	if ab.has("anim") and not anims.has(str(ab["anim"])):
 		anims.append(str(ab["anim"]))
 	_option(r, anims, str(ab.get("anim", "slash")), func(v): _put(ab, "anim", str(v)))
+	r = _row("Hit animation")
+	var fx: Array = GameData.table("animations").keys().filter(func(k): return not str(k).begins_with("_"))
+	fx.sort()
+	_option(r, [""] + fx, str(ab.get("animation", "")), func(v): _put(ab, "animation", str(v)), ["(none)"] + fx)
+	_hint(r, "data/animations.json, played on the target when it hits (Story › Animations)")
 
 	r = _row("Menu group")
 	_suggest_field(r, str(ab.get("group", "")), _groups(), "blank = Attack / Magic / Abilities by kind", func(t): _put(ab, "group", t.strip_edges()))

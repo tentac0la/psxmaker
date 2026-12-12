@@ -1,0 +1,3 @@
+{
+	"_doc": "Battle animations (scripts/battle_anim.gd, Story > Animations). id -> {sheet: res:// flipbook PNG, frames: count across (or frame: [w, h] for a grid), or sprite: a data/sprites.json id; fps, scale (1 = 0.02 m per pixel), flash: screen flash colour, shake: camera shake in metres, sfx: data/audio.json sfx id, sfx_frame: frame it plays on}. An ability's \"animation\": \"<id>\" plays one on the target when it hits."
+}
