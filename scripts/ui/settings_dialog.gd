@@ -64,7 +64,7 @@ func _ready() -> void:
 		_row_label(l)
 		var b := UIKit.button(row, Controls.key_name(action), _start_rebind.bind(action), 120)
 		_key_buttons[action] = b
-	UIKit.label(kcol, "Gamepad: stick = cursor, A select, B cancel, X sneak, Y end turn, shoulders rotate, D-pad abilities, Start menu.", 11)
+	UIKit.label(kcol, "Gamepad: stick = cursor, A select, B cancel, X sneak, Y end turn, shoulders rotate, D-pad abilities, right stick click ability wheel, Start menu.", 11)
 
 	_note = UIKit.label(col, "", 11)
 	UIKit.button(col, "Done", func(): visible = false; closed.emit())

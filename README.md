@@ -534,7 +534,7 @@ All 12 SRD classes, levels 1-10, each with its SRD subclass from level 3: Barbar
 - Test any class through the whole demo: `godot --headless --path . --quit-after 90000 -- --smoke --player-class monk`.
 
 ## Ability wheel and hotbars
-Each character has a 6-slot hotbar, shown in combat and exploration as the wheel in the bottom-left. Keys 1-6 go clockwise from the top; click a slot to select it. Blue rim = bonus action; the number at the rim = slot level, uses or pool left; dim = can't use now. Pick which 6 abilities go on it in the Party tab ("Hotbar"); it's locked during combat, so the choice is made before the fight. The AI is not limited to the hotbar. The log sits top center, newest line brightest.
+Each character has a 6-slot hotbar, shown in combat and exploration as the wheel in the bottom-left. Keys 1-6 go clockwise from the top; click a slot to select it. Blue rim = bonus action; the number at the rim = slot level, uses or pool left; dim = can't use now. Pick which 6 abilities go on it in the Party tab ("Hotbar"); it's locked during combat, so the choice is made before the fight. The AI is not limited to the hotbar. The log sits top center, newest line brightest. A system can swap the wheel for a big popup `radial` wheel or a `command` menu (`ability_menu`, see docs/COOKBOOK.md); both list all of the character's abilities, and keys 1-6 still use the hotbar.
 
 Props: only plainly boxy furniture (cabinets, shelves, chests, tables, beds) folds into boxes by default; everything else from LPC is a billboard. For real 3D props, Kenney's CC0 mini-dungeon (×1.9) and survival (×2.8) kits are imported: tables, chairs, barrels, chests, pots, banners, columns, tents, campfires, bedrolls, workbenches, crates, signposts, rocks, trees.
 

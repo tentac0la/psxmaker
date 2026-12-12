@@ -374,6 +374,13 @@ func can_level_up(u) -> bool:
 	return u.cls != "" and gs != null and u.level < level_cap() and int(gs.party_xp) >= xp_for_level(u.level + 1)
 
 
+## Which ability menu the HUD shows: "radial" (big popup wheel), "command" (stacked command menu) or "" (the
+## small hotbar wheel). Default: data/rules.json "ability_menu". Data systems: system.json "ui": {"ability_menu"}.
+const ABILITY_MENUS := ["", "radial", "command"]
+func ability_menu() -> String:
+	return str(data.get("ability_menu", ""))
+
+
 ## An extra line under the turn status in the HUD (Lancer: heat / structure / stress). "" = none.
 func hud_line(_u) -> String:
 	return ""

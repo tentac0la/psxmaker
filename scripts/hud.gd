@@ -9,7 +9,12 @@ var _order: Label
 var _log: RichTextLabel
 var _help: Label
 var _hover: Label
-var _wheel: AbilityWheel
+var _wheel: AbilityWheel            # the small hotbar wheel: the menu when the system names none
+var _radial: AbilityRadial          # ability_menu "radial"
+var _radial_btn: Button
+var _command: AbilityCommand        # ability_menu "command"
+var _menu_style := ""
+var _root: Control
 var _fade: ColorRect
 var _lines: Array = []
 var _bar_key := ""   # unit + abilities; rebuild the bar when either changes
@@ -57,6 +62,7 @@ func _ready() -> void:
 	_wheel = AbilityWheel.new()
 	_wheel.position = Vector2(6, 480 - _wheel.size.y - 4)
 	root.add_child(_wheel)
+	_root = root
 
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
@@ -113,7 +119,9 @@ func refresh(main) -> void:
 			if o.alive:
 				lines.append(("> " if o == u else "  ") + o.display_name)
 		_order.text = "\n".join(lines)
-		_help.text = "Click: move | 1-6: ability | RMB: cancel | Space: end turn | Esc: menu (items) | Q/E"
+		_help.text = {"radial": "Click: move | %s: ability wheel | 1-6: ability | RMB: cancel | Space: end turn | Q/E" % Controls.key_name("ability_menu"),
+			"command": "Click: move | Arrows: commands | 1-6: ability | RMB: cancel | Space: end turn | Q/E"}.get(_menu_style,
+			"Click: move | 1-6: ability | RMB: cancel | Space: end turn | Esc: menu (items) | Q/E")
 		_set_bar(main.acting_unit(), main)
 	else:
 		var leader: Unit = main.leader()
@@ -183,9 +191,96 @@ func _draw_unit_labels(main) -> void:
 		l.position = cam.unproject_position(u.global_position + Vector3(0, 1.7, 0)) * scale - Vector2(45, 12)
 
 
+## The system's ability menu: "radial", "command" or "" (the small wheel). `-- --ability-menu <style>` overrides it.
+func menu_style() -> String:
+	var args := OS.get_cmdline_user_args()
+	var at := args.find("--ability-menu")
+	if at >= 0 and at + 1 < args.size():
+		return args[at + 1]
+	return Rules.ruleset.ability_menu()
+
+
+func _use_style(style: String, main) -> void:
+	_menu_style = style
+	if style == "radial" and _radial == null:
+		_radial = AbilityRadial.new()
+		_radial_btn = _radial.make_open_button(_root)
+		_root.add_child(_radial)
+		_root.move_child(_radial, _fade.get_index())   # over the HUD, under the fade
+		_radial.picked.connect(main.select_ability)
+	if style == "command" and _command == null:
+		_command = AbilityCommand.new()
+		_root.add_child(_command)
+		_root.move_child(_command, _fade.get_index())
+		_command.picked.connect(main.select_ability)
+		_command.items_pressed.connect(func(): if not main.busy: main.pause_menu.open(PauseMenu.TAB_INVENTORY))
+		_command.end_turn_pressed.connect(main._player_end_turn)
+	_wheel.visible = style not in ["radial", "command"]
+	if _radial:
+		_radial_btn.visible = style == "radial"
+		if style != "radial":
+			_radial.close()
+	if _command:
+		_command.visible = style == "command"
+
+
+## The ability_menu action: open (or close) the radial wheel. False when the system has no radial menu.
+func toggle_ability_menu() -> bool:
+	if _menu_style != "radial" or _radial == null:
+		return false
+	if _radial.is_open():
+		_radial.close()
+	else:
+		_radial.open()
+	return true
+
+
+## One row per ability for the radial / command menus.
+func menu_entries(u: Unit, main) -> Array:
+	var out: Array = []
+	var bar := u.hotbar()
+	var in_fight: bool = main.in_combat()
+	for ab_id in u.abilities:
+		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
+		var reason := u.use_block_reason(ab_id, in_fight)
+		var cost := str({"bonus": "Bonus action", "free": "Free", "full": "Action + bonus"}.get(str(ab.get("cost", "action")), "Action"))
+		if int(ab.get("slot", 0)) > 0:
+			cost += " · level %d slot" % int(ab["slot"])
+		if float(ab.get("range", 1.5)) > 0.0:
+			cost += " · %s m" % str(snappedf(float(ab.get("range", 1.5)), 0.1))
+		out.append({"id": ab_id, "name": str(ab.get("name", ab_id)), "desc": str(ab.get("desc", "")), "cost": cost,
+			"usable": reason == "", "reason": reason, "tag": _tag(u, ab_id, ab), "bonus": str(ab.get("cost", "action")) == "bonus",
+			"hotkey": bar.find(ab_id) + 1, "icon": AbilityFx.icon(ab), "group": AbilityCommand.group_of(ab)})
+	return out
+
+
+func _tag(u: Unit, ab_id: String, ab: Dictionary) -> String:
+	if ab.has("consumes"):
+		return "x%d" % GameState.count(str(ab["consumes"]))
+	if int(ab.get("slot", 0)) > 0:
+		return "L%d" % int(ab["slot"])
+	if ab.has("pool"):
+		return "%d" % int(u.uses.get(str(ab["pool"]), 0))
+	if int(ab.get("uses", 0)) > 0:
+		return "%d" % int(u.uses.get(ab_id, 0))
+	return ""
+
+
 func _set_bar(u: Unit, main) -> void:
 	if _wheel.picked.get_connections().is_empty():
 		_wheel.picked.connect(main.select_ability)
+	var style := menu_style()
+	if style != _menu_style or (style == "radial" and _radial == null) or (style == "command" and _command == null):
+		_use_style(style, main)
+	if style in ["radial", "command"]:
+		var entries: Array = menu_entries(u, main) if u != null else []
+		if style == "radial":
+			_radial.set_entries(entries, main.selected_ability)
+			if entries.is_empty():
+				_radial.close()
+		else:
+			_command.set_entries(entries, main.selected_ability)
+		return
 	if u == null:
 		_wheel.set_slots([], [], [], [], "")
 		return

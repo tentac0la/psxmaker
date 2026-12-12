@@ -108,6 +108,21 @@ hit is rolled when it lands. The animation the user plays is still `"anim"` (`sl
 
 The data check names any icon, sprite or sound id that doesn't resolve.
 
+**Pick a system's ability menu.** Three looks for choosing an ability in a fight:
+- *(not set)*: the small six-slot wheel in the lower left (keys 1-6).
+- `"radial"`: a big see-through wheel in the middle of the screen, one slice per ability with its icon (or a
+  coloured disc with its initials); the slice under the pointer shows its name, cost and description, or why it
+  can't be used. Open it with **R** (gamepad: right stick click) or the button in the lower left; pick with the
+  mouse, a tap, the stick + A, arrows + Enter or 1-9; Esc / right click / B closes it.
+- `"command"`: a command menu in the lower left: Attack, Magic, Abilities (or each ability's `"group"`), Items,
+  Other (End turn). Up/Down move, Right/Enter open a list or use the ability, Left/Backspace go back (D-pad the same).
+
+Data systems: Story › Systems › Meta › *ability menu* (writes `"ui": {"ability_menu": "radial"}` in
+`system.json`). 5e: `"ability_menu": "radial"` in `data/rules.json`. Try one without changing data:
+`godot --path . -- --shot combat --ability-menu command` (or add `--ability-menu <style>` to any run).
+
+**Group abilities in the command menu.** `"group": "Songs"` on the ability (Story › Abilities › Menu group).
+
 ## Checking your work
 
 **The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.

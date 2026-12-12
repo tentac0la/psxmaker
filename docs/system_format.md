@@ -41,10 +41,18 @@ Shipped examples: `data/systems/24xx/` (24XX re-expressed, runs the `24xx_dereli
 | `icon` | string | `res://` PNG (or `"sheet:name"` from `data/icons.json`); shown by the ability menus |
 | `sfx` | string | `data/audio.json` sfx id played on use (replaces the animation's sound) |
 | `hit_sfx` | string | sfx id played on a hit or heal (replaces `hit`; crits still play `crit`) |
+| `group` | string | the command menu's list it goes in (default: Attack for `weapon`, Magic for spells, else Abilities) |
 | `projectile` | object | `{"sprite": res:// PNG or data/sprites.json id, "speed": m/s (12), "arc": m (0), "scale": 1}`; the hit resolves when it lands |
 
 Code: `scripts/ability_fx.gd`. The validator checks that files, sprite ids and sfx ids exist. Edit them in **Story > Abilities** (the Systems form's
 abilities table links there).
+
+## ui (optional)
+| Field | Type | Notes |
+|---|---|---|
+| `ability_menu` | enum `radial` \| `command` | the combat ability menu (see `docs/COOKBOOK.md`); absent = the small hotbar wheel. 5e: `data/rules.json` `"ability_menu"` |
+
+Code: `scripts/ui/ability_radial.gd`, `scripts/ui/ability_command.gd`, chosen in `Hud._set_bar` via `Ruleset.ability_menu()`.
 
 ---
 
