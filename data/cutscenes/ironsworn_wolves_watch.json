@@ -1,5 +1,5 @@
 {
-	"_doc": "Ironsworn ford: coming up the north bank by the wolves. Face Danger is rolled without asking; a miss means the wolves come at you (their dialogue opens).",
+	"_doc": "Ironsworn ford: coming up the north bank, the camera finds the wolves and their dialogue opens, where you Face Danger (strong hit passes and marks the vow, weak hit costs spirit, miss starts the fight).",
 	"when": "!wolves_passed and !wolves_hostile",
 	"once_flag": "ironsworn_wolves_watched",
 	"steps": [
@@ -9,18 +9,7 @@
 			"time": 0.5
 		},
 		{
-			"check": {
-				"skill": "face_danger",
-				"who": "best"
-			},
-			"success": {
-				"set": {
-					"wolves_passed": true
-				}
-			},
-			"failure": {
-				"say": "ironsworn_wolves"
-			}
+			"say": "ironsworn_wolves"
 		},
 		{
 			"camera": "leader",
