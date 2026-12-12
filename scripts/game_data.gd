@@ -73,3 +73,36 @@ static func file_ids(dir: String, ext: String) -> PackedStringArray:
 static func enum_hint(property: Dictionary, options: PackedStringArray, allow_custom := false) -> void:
 	property["hint"] = PROPERTY_HINT_ENUM_SUGGESTION if allow_custom else PROPERTY_HINT_ENUM
 	property["hint_string"] = ",".join(options)
+
+
+## Adventures (adventures.json ids) whose "rooms" list (or start "room") includes room `rid`; playtest buttons use it.
+static func adventures_with_room(rid: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var advs := table("adventures")
+	for a in advs:
+		if advs[a] is Dictionary and not str(a).begins_with("_") and (rid in advs[a].get("rooms", []) or str(advs[a].get("room", "")) == rid):
+			out.append(str(a))
+	return out
+
+
+## Spawn point names in a room scene (SpawnPoint "spawn_name"; "start" when the default is left unsaved).
+static func room_spawns(rid: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var t := FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)
+	for m in RegEx.create_from_string("spawn_name = \"([^\"]+)\"").search_all(t):
+		if not m.get_string(1) in out:
+			out.append(m.get_string(1))
+	if not "start" in out:
+		out.insert(0, "start")
+	return out
+
+
+## Unit groups placed in rooms (UnitSpawn "group").
+static func room_groups() -> PackedStringArray:
+	var seen := {}
+	for rid in file_ids("res://rooms", "tscn"):
+		for m in RegEx.create_from_string("(?m)^group = \"([^\"]+)\"").search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			seen[m.get_string(1)] = true
+	var out := PackedStringArray(seen.keys())
+	out.sort()
+	return out

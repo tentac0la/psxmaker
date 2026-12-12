@@ -14,6 +14,7 @@ var group_tag := ""          # e.g. "bandits": dialogue can turn a whole group h
 var hostile_flag := ""       # flag set when this unit turns hostile (persists in saves)
 var ai_role := "aggressive"  # see ai_controller.gd
 var dialogue_id := ""
+var event_id := ""   # data/events id run when talked to (scripts/event_runner.gd)
 var _near: NearMarker         # "talk to me" marker while the leader is close (main._update_near_markers)
 var sight_radius := 6.0
 

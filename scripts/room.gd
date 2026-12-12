@@ -19,6 +19,8 @@ const GEOMETRY := "Geometry"
 @export var sun_energy := 0.9
 @export var sun_color := Color.WHITE
 @export var background := Color("#101018")
+## data/events ids: "enter" events run on arrival, "condition" events when their "if" holds here.
+@export var events: PackedStringArray = []
 
 var room_id := ""
 var spawns: Dictionary = {}       # name -> Vector3
@@ -27,6 +29,7 @@ var unit_defs: Array = []
 var surface_defs: Array = []
 var interactable_defs: Array = []
 var cutscene_triggers: Array = []  # [{pos, radius, cutscene}]
+var event_triggers: Array = []     # [{pos, radius, event}] from EventTrigger markers
 
 var nav_region: NavigationRegion3D
 var _units: Node3D
@@ -84,6 +87,8 @@ func build() -> void:
 			exits.append(m.to_def(room_id))
 		elif m is CutsceneTrigger:
 			cutscene_triggers.append(m.to_def(room_id))
+		elif m is EventTrigger:
+			event_triggers.append(m.to_def(room_id))
 	_build_exit_markers()
 
 	# Rooms saved from the editor already carry a baked navmesh (the PSX Room plugin
@@ -119,6 +124,9 @@ func spawn_contents(main) -> void:
 		u.ai_role = str(d.get("role", GameState.units_db.get(d["id"], {}).get("role", "aggressive")))
 		u.group_tag = d.get("group", "")
 		u.dialogue_id = d.get("dialogue", "")
+		u.event_id = str(d.get("event", ""))
+		if u.event_id != "" and u.dialogue_id == "":
+			u.dialogue_id = "@event"   # talkable; main._talk runs the event
 		if udef.has("noir_resident"):
 			u.dialogue_id = "noir_resident"
 		u.hostile_flag = d.get("hostile_flag", "")
@@ -143,6 +151,8 @@ func spawn_contents(main) -> void:
 		var it := Interactable.new()
 		it.setup(d["uid"], d["kind"], str(d.get("prop", "")))
 		it.set_meta("dialogue", str(d.get("dialogue", "")))
+		if str(d.get("event", "")) != "":
+			it.set_meta("event", str(d["event"]))
 		_interactables.add_child(it)
 		it.global_position = d["pos"]
 		it.rotation.y = float(d.get("yaw", 0.0))

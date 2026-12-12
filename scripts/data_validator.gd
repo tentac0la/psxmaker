@@ -345,6 +345,7 @@ static func validate() -> Array:
 	_check_companion_classes(advs)
 	_check_cutscene_cameras(room_ids)
 	_check_condition_flags(room_ids)
+	_check_events(room_ids, p)
 	return p
 
 
@@ -469,6 +470,82 @@ static func _check_cutscene_cameras(room_ids: Array) -> void:
 				warnings.append("cutscene %s: camera '%s' is not 'leader' or a unit/node in %s" % [f, who, "a room that plays it" if rooms.size() < room_ids.size() else "any room"])
 
 
+## data/events/<id>.json (scripts/event_runner.gd): trigger, commands and every id they name; rooms' and
+## markers' event ids (Room "events", UnitSpawn / InteractableSpawn / EventTrigger "event") must exist.
+static func _check_events(room_ids: Array, p: Array) -> void:
+	var ids := GameData.file_ids("res://data/events", "json")
+	var room_text := {}
+	for rid in room_ids:
+		room_text[rid] = FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)
+		var t: String = room_text[rid]
+		for m in RegEx.create_from_string("(?m)^event = \"([^\"]*)\"").search_all(t):
+			if m.get_string(1) != "" and not m.get_string(1) in ids:
+				p.append("rooms/%s.tscn: event '%s' not in data/events" % [rid, m.get_string(1)])
+		for m in RegEx.create_from_string("(?m)^events = PackedStringArray\\(([^)]*)\\)").search_all(t):
+			for e in m.get_string(1).split(",", false):
+				var eid := e.strip_edges().trim_prefix("\"").trim_suffix("\"")
+				if eid != "" and not eid in ids:
+					p.append("rooms/%s.tscn: events lists '%s', not in data/events" % [rid, eid])
+	for id in ids:
+		var ev := GameState.load_json("res://data/events/%s.json" % id)
+		if not str(ev.get("trigger", "interact")) in ["interact", "enter", "condition"]:
+			p.append("events/%s: trigger must be interact, enter or condition" % id)
+		if str(ev.get("trigger", "")) == "condition" and str(ev.get("if", "")) == "":
+			p.append("events/%s: a condition event needs an \"if\"" % id)
+		var cmds = ev.get("commands", [])
+		if not cmds is Array:
+			p.append("events/%s: commands must be a list" % id)
+			continue
+		_check_event_commands(id, cmds, room_text, p)
+
+
+static func _check_event_commands(id: String, cmds: Array, room_text: Dictionary, p: Array) -> void:
+	var sfx: Dictionary = Audio.table.get("sfx", {})
+	var music: Dictionary = Audio.table.get("music", {})
+	for c in cmds:
+		if not c is Dictionary:
+			p.append("events/%s: a command is not an object" % id)
+			continue
+		var cmd := str(c.get("cmd", ""))
+		var where := "events/%s: %s" % [id, cmd]
+		match cmd:
+			"dialogue":
+				if not FileAccess.file_exists("res://data/dialogue/%s.json" % c.get("id", "")):
+					p.append("%s '%s' not in data/dialogue" % [where, c.get("id", "")])
+			"cutscene":
+				if not FileAccess.file_exists("res://data/cutscenes/%s.json" % c.get("id", "")):
+					p.append("%s '%s' not in data/cutscenes" % [where, c.get("id", "")])
+			"give_item", "take_item":
+				if str(c.get("item", "")) != "gold" and GameState.item(str(c.get("item", ""))).is_empty():
+					p.append("%s: item '%s' unknown" % [where, c.get("item", "")])
+			"sfx":
+				if not sfx.has(str(c.get("id", ""))):
+					p.append("%s '%s' not in data/audio.json sfx" % [where, c.get("id", "")])
+			"music":
+				if not music.has(str(c.get("id", ""))):
+					p.append("%s '%s' not in data/audio.json music" % [where, c.get("id", "")])
+			"travel":
+				var r := str(c.get("room", ""))
+				if not room_text.has(r):
+					p.append("%s: room '%s' not in rooms/" % [where, r])
+				elif str(c.get("spawn", "start")) != "start" and not ('spawn_name = "%s"' % c.get("spawn", "")) in str(room_text[r]):
+					p.append("%s: room %s has no spawn '%s'" % [where, r, c.get("spawn", "")])
+			"combat":
+				var g := str(c.get("group", ""))
+				if g == "" or not room_text.values().any(func(t): return ('group = "%s"' % g) in str(t)):
+					p.append("%s: group '%s' is on no unit in any room" % [where, g])
+			"choice":
+				for o in c.get("options", []):
+					_check_event_commands(id, o.get("commands", []) if o is Dictionary else [], room_text, p)
+			"if":
+				_check_event_commands(id, c.get("then", []), room_text, p)
+				_check_event_commands(id, c.get("else", []), room_text, p)
+			"text", "set_flag", "add_flag", "give_gold", "heal_party", "wait", "fade_out", "fade_in", "end_adventure":
+				pass
+			_:
+				p.append("events/%s: unknown command '%s'" % [id, cmd])
+
+
 ## Conditions (dialogue "if"/"advantage_if", cutscene "when", unit "confront") that read a flag nothing sets (warn).
 static func _check_condition_flags(room_ids: Array) -> void:
 	var set_names := {}
@@ -530,8 +607,11 @@ static func _collect_flags(v, where: String, set_names: Dictionary, conds: Array
 					if x is Array:
 						for fk in x:
 							set_names[str(fk)] = true
+				"cond":
+					if x is String and where.begins_with("events"):
+						conds.append([where.trim_suffix(".json"), x])
 				"if", "advantage_if", "when", "confront":
-					if x is String and where.begins_with("dialogue") or x is String and where.begins_with("cutscenes") or x is String and str(k) == "confront":
+					if x is String and where.begins_with("dialogue") or x is String and where.begins_with("cutscenes") or x is String and where.begins_with("events") or x is String and str(k) == "confront":
 						conds.append([where.trim_suffix(".json"), x])
 			_collect_flags(x, where, set_names, conds)
 

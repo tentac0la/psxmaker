@@ -45,6 +45,7 @@ var active := false
 ## Generated dialogues (a stub file with "generated": "<kind>") are built from it.
 var context: Dictionary = {}
 var last_check: Dictionary = {}
+var last_choice: Dictionary = {}   # the choice picked last (scripts/event_runner.gd reads its "_option")
 var _nodes: Dictionary = {}
 var _pending_events: Array = []
 
@@ -177,6 +178,7 @@ func _show(node_id: String) -> void:
 
 
 func _on_choice(choice: Dictionary) -> void:
+	last_choice = choice
 	_apply_set(choice.get("set", {}))
 	_apply_add(choice.get("add", {}))
 	GameState.approve(choice.get("approve", {}))

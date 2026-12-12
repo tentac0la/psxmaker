@@ -9,6 +9,7 @@ const Adventures := preload("res://addons/psx_dialogue/adventure_editor.gd")
 const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
 const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
+const Events := preload("res://addons/psx_dialogue/event_editor.gd")
 
 var panel: TabContainer
 var dialogue: Control
@@ -18,6 +19,7 @@ var adventures: Control
 var systems: Control
 var campaigns: Control
 var abilities: Control
+var events: Control
 
 
 func _enter_tree() -> void:
@@ -37,7 +39,9 @@ func _enter_tree() -> void:
 	campaigns.name = "Campaigns"
 	abilities = Abilities.new()
 	abilities.name = "Abilities"
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities]:
+	events = Events.new()
+	events.name = "Events"
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events]:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -65,7 +69,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities]:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events]:
 				ed.refresh_files()
 
 
@@ -147,6 +151,7 @@ func _system_selftest() -> void:
 	await get_tree().create_timer(0.5).timeout
 	var fails: Array = systems.selftest()
 	fails.append_array(abilities.selftest())
+	fails.append_array(await events.selftest())
 	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
 	get_tree().quit()
 

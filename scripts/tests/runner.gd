@@ -10,6 +10,7 @@ const Main := preload("res://scripts/main.gd")
 
 const TESTS := {
 	"--campaign-test": "res://scripts/tests/campaign_test.gd",        # -- --campaign-test
+	"--event-test": "res://scripts/tests/event_test.gd",              # -- --event-test
 	"--isle-test": "res://scripts/tests/isle_test.gd",                # -- --adventure island --isle-test clan
 	"--hunt-test": "res://scripts/tests/pbta_hunt_test.gd",           # -- --adventure pbta_hunters --hunt-test
 	"--pbta-pack-smoke": "res://scripts/tests/pbta_pack_smoke.gd",    # -- --adventure pbta_hunters --pbta-pack-smoke
