@@ -418,6 +418,7 @@ func _smoke_phase1() -> void:
 	w1.global_position = main.party[0].global_position + Vector3(1, 0, 0)
 	w2.global_position = main.party[0].global_position + Vector3(-1, 0, 0)
 	var pack: Dictionary = main.combat.attack_advantage(w1, GameState.abilities_db["wolf_bite"], main.party[0])
+	var in_melee: Dictionary = main.combat.attack_advantage(main.party[0], GameState.abilities_db["fire_bolt"], w1)   # 5e: ranged with an enemy adjacent
 	var fan: Unit = mons["cult_fanatic"]
 	fan.has_action = true
 	var hold_ok: bool = fan.can_use("hold_person")
@@ -425,8 +426,8 @@ func _smoke_phase1() -> void:
 	fan.spend("hold_person")
 	fan.has_action = true
 	var hold_after: bool = fan.can_use("hold_person")
-	ok.call("monsters", mon_bad.is_empty() and mons.size() >= 30 and mons["zombie"].hp == zhp and pack.get("adv", false) and hold_ok and not hold_after,
-		"%d spawned bad=%s zombie %d->%d pack=%s hold %s->%s" % [mons.size(), mon_bad, zhp, mons["zombie"].hp, pack.get("adv", false), hold_ok, hold_after])
+	ok.call("monsters", mon_bad.is_empty() and mons.size() >= 30 and mons["zombie"].hp == zhp and pack.get("adv", false) and hold_ok and not hold_after and in_melee["dis"],
+		"%d spawned bad=%s zombie %d->%d pack=%s hold %s->%s ranged-in-melee %s" % [mons.size(), mon_bad, zhp, mons["zombie"].hp, pack.get("adv", false), hold_ok, hold_after, in_melee["why"]])
 	for mu in mons.values():
 		main.room._units.remove_child(mu)
 		mu.free()

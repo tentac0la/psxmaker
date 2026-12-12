@@ -1638,8 +1638,9 @@ func _ability_hover(u: Unit) -> void:
 	var t = _pick_object()
 	if t is Unit and ab.get("type") == "attack":
 		var mods := combat.attack_mods(u, ab, t)
+		var notes: Array = mods["notes"] + combat.attack_advantage(u, ab, t)["why"]
 		hud.set_hover("%s -> %s: %d%% to hit%s%s" % [ab.get("name"), t.display_name,
-			roundi(combat.hit_chance(u, ab, t) * 100), "" if mods["notes"].is_empty() else " (" + ", ".join(mods["notes"]) + ")",
+			roundi(combat.hit_chance(u, ab, t) * 100), "" if notes.is_empty() else " (" + ", ".join(notes) + ")",
 			"" if in_combat() else " (starts combat)"])
 	elif t is Interactable:
 		rings.append([t.global_position, t.radius(), Color("#ff6a3f")])

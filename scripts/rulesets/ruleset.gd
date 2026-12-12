@@ -313,6 +313,13 @@ func attack_roll(_user, _ability: Dictionary, _target, adv: bool, dis: bool, bon
 	return {"roll": int(r["roll"]), "total": total, "hit": total >= target_defense, "crit": false}
 
 
+## Extra advantage/disadvantage sources this ruleset adds to an attack roll, as short reasons for the
+## preview and log: {"adv": ["..."], "dis": ["..."]}. `units` = every unit in the fight. Called from
+## Combat.attack_advantage. 5e: a ranged attack with a conscious enemy within 5 ft has disadvantage.
+func attack_advantage_sources(_user, _ability: Dictionary, _target, _units: Array) -> Dictionary:
+	return {"adv": [], "dis": []}
+
+
 ## Chance (0..1) that attack_roll hits. Used by the AI and the hit preview.
 func hit_chance(bonus: int, target_defense: int, _adv: bool, _dis: bool) -> float:
 	return clampf((21.0 - (target_defense - bonus)) / 20.0, 0.0, 1.0)

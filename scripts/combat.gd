@@ -249,6 +249,14 @@ func attack_mods(user: Unit, ability: Dictionary, target: Unit, from := Vector3.
 func attack_advantage(user: Unit, ability: Dictionary, target: Unit) -> Dictionary:
 	var adv := false
 	var dis := false
+	var src: Dictionary = Rules.ruleset.attack_advantage_sources(user, ability, target, main.all_units())
+	var why: Array = []   # ruleset reasons, shown in the hit preview and the attack log
+	if not src["adv"].is_empty():
+		adv = true
+		why.append_array(src["adv"].map(func(r): return "adv: " + str(r)))
+	if not src["dis"].is_empty():
+		dis = true
+		why.append_array(src["dis"].map(func(r): return "dis: " + str(r)))
 	var melee := float(ability.get("range", 1.5)) <= 2.0
 	var aa = target.status_value("attackers_advantage")
 	if aa == "all" or (aa == "melee" and melee):
@@ -266,7 +274,7 @@ func attack_advantage(user: Unit, ability: Dictionary, target: Unit) -> Dictiona
 	if user.status_value("attack_disadvantage"):
 		dis = true
 	var ctx := Rules.emit_sync("attack_advantage", {"user": user, "ability": ability, "target": target, "adv": adv, "dis": dis})
-	return {"adv": ctx["adv"], "dis": ctx["dis"]}
+	return {"adv": ctx["adv"], "dis": ctx["dis"], "why": why}
 
 
 func hit_chance(user: Unit, ability: Dictionary, target: Unit, from := Vector3.INF) -> float:
@@ -441,8 +449,8 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		crit = bool(r["crit"])
 		hit = bool(r["hit"])
 		var tag := " (adv)" if a["adv"] and not a["dis"] else (" (dis)" if a["dis"] and not a["adv"] else "")
-		if not m["notes"].is_empty():
-			tag += " [" + ", ".join(m["notes"]) + "]"
+		if not m["notes"].is_empty() or not a["why"].is_empty():
+			tag += " [" + ", ".join(m["notes"] + a["why"]) + "]"
 		text = "%d (%s)%s" % [total, "nat %d" % roll if crit else str(roll), tag]
 		if r.has("note"):   # ruleset detail (BRP: success level, parry/dodge)
 			text += " " + str(r["note"])
