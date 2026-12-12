@@ -288,7 +288,21 @@ func _smoke_phase1() -> void:
 	Controls.rebind("rotate_left", KEY_R)
 	var r_rot := ev.is_action("rotate_left")
 	Controls.rebind("rotate_left", KEY_Q)
-	ok.call("controls", q_rot and not r_rot and InputMap.has_action("cursor_left"), "Q=%s after-rebind=%s" % [q_rot, r_rot])
+	# reveal on demand: nothing marked until the reveal key / eye toggle, then on-screen usable things are
+	var marked := func() -> int:
+		main._update_reveal()
+		return main.room.get_interactables().filter(func(i): return i._reveal != null and i._reveal.visible).size() \
+			+ main.room.get_units().filter(func(u): return u._reveal != null and u._reveal.visible).size()
+	var mode0 = main.mode
+	main.mode = Main.Mode.EXPLORE
+	var off_n: int = marked.call()
+	main.reveal_toggled = true
+	var on_n: int = marked.call()
+	main.reveal_toggled = false
+	var off2: int = marked.call()
+	main.mode = mode0
+	ok.call("controls", q_rot and not r_rot and InputMap.has_action("cursor_left") and InputMap.has_action("reveal") and off_n == 0 and on_n > 0 and off2 == 0,
+		"Q=%s after-rebind=%s reveal off/on/off=%d/%d/%d" % [q_rot, r_rot, off_n, on_n, off2])
 	# settings
 	Settings.set_value("text_speed", 0.0)
 	Settings.set_value("wobble", false)

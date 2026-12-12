@@ -155,6 +155,8 @@ func _ready() -> void:
 		elif "camp" in args:
 			room.get_units().map(func(u): u.faction = "neutral")   # let the camp start in room_a
 			start_camp()
+		elif "reveal" in args:   # -- --shot reveal: the reveal key held (usable things highlighted)
+			reveal_toggled = true
 		for arg in args:
 			if arg.begins_with("room="):
 				GameState.set_flag("seen_watchpost_intro")
@@ -547,35 +549,32 @@ func _process(delta: float) -> void:
 		Mode.EXPLORE:
 			_explore_process(delta)
 			_explore_hover()
-			_update_near_markers()
 		Mode.COMBAT:
 			_combat_hover()
+	_update_reveal()
 	hud.refresh(self)
 
 
-const NEAR_RANGE := 2.6   # metres from the leader at which things you can use light up
+var reveal_toggled := false   # touch bar eye button: reveal stays on until pressed again
 
 
-## Light up interactables and characters you can talk to that are close to the party leader.
-func _update_near_markers() -> void:
-	var l := leader()
-	if l == null:
-		return
-	var p := l.global_position
+## True while usable things should be highlighted: the reveal key held (Left Alt) or the eye toggle on.
+func reveal_on() -> bool:
+	return (reveal_toggled or Input.is_action_pressed("reveal")) and mode in [Mode.EXPLORE, Mode.COMBAT] \
+		and not Dialogue.active
+
+
+## BG3-style reveal: while reveal_on(), every usable interactable (closed door, unopened chest, detected
+## trap, sign / talk prop) and every neutral character with dialogue that is on screen gets a soft glow and
+## its name, at any distance. Nothing is marked otherwise.
+func _update_reveal() -> void:
+	var on := reveal_on()
+	var cam: Camera3D = camera_rig.camera if camera_rig else null
 	for it in room.get_interactables():
-		(it as Interactable).set_near(it.global_position.distance_to(p) <= NEAR_RANGE + (it as Interactable).radius())
+		(it as Interactable).set_revealed(on and cam != null and cam.is_position_in_frustum(it.global_position))
 	for u in room.get_units():
-		var talk: bool = u.faction == "neutral" and u.dialogue_id != "" and u.hp > 0
-		u.set_near(talk and u.global_position.distance_to(p) <= NEAR_RANGE)
-
-
-func _clear_near_markers() -> void:
-	if room == null:
-		return
-	for it in room.get_interactables():
-		(it as Interactable).set_near(false)
-	for u in room.get_units():
-		u.set_near(false)
+		var talk: bool = u.faction == "neutral" and u.dialogue_id != "" and u.hp > 0 and u.visible
+		u.set_revealed(on and talk and cam != null and cam.is_position_in_frustum(u.global_position))
 
 
 ## Play a dialogue as soon as the game is back in exploration (e.g. after a clash ends a fight).
@@ -795,7 +794,6 @@ func _npc_wander(delta: float) -> void:
 func start_combat(surprised: Array = []) -> void:
 	if mode == Mode.COMBAT:
 		return
-	_clear_near_markers()
 	mode = Mode.COMBAT
 	_pending_talk = null
 	selected_ability = ""
@@ -1295,6 +1293,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif not busy:
 			pause_menu.open(PauseMenu.TAB_PARTY)
 			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("reveal_toggle"):
+		reveal_toggled = not reveal_toggled
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("party") and not busy:
 		pause_menu.open(PauseMenu.TAB_PARTY)
 		get_viewport().set_input_as_handled()
