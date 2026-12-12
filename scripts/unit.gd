@@ -445,6 +445,10 @@ func use_block_reason(ability_id: String, in_combat := true) -> String:
 	if int(ab.get("uses", 0)) > 0 and int(uses.get(ability_id, 0)) <= 0:
 		return "used up until you rest"
 	if not in_combat:
+		if int(ab.get("slot", 0)) > 0 and _innate(ability_id) == 0:
+			return "used up today"
+		if int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0 and free_slot(int(ab["slot"])) == 0:
+			return "no level %d spell slot left" % int(ab["slot"])
 		return ""
 	if can_use(ability_id):
 		return ""

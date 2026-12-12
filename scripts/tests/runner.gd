@@ -375,8 +375,11 @@ func _smoke_phase1() -> void:
 	wiz.has_action = true
 	await main.combat.perform_ability(wiz, "magic_missile", sentry if sentry.alive else archer)
 	var used1: int = wiz.slots_used[0]
+	for i in wiz.slots_used.size():
+		wiz.slots_used[i] = wiz.slots_max[i]   # out of slots: blocked in and out of combat (menus grey it out)
+	var no_slot: bool = not wiz.can_use("magic_missile") and wiz.use_block_reason("magic_missile", false) != ""
 	wiz.long_rest()
-	ok.call("spell slots", used1 == used0 + 1 and wiz.slots_used[0] == 0, "L1 used %d -> %d -> rest %d (%s)" % [used0, used1, wiz.slots_used[0], wiz.slots_text()])
+	ok.call("spell slots", used1 == used0 + 1 and no_slot and wiz.slots_used[0] == 0, "L1 used %d -> %d, empty blocked=%s -> rest %d (%s)" % [used0, used1, no_slot, wiz.slots_used[0], wiz.slots_text()])
 	main.combat.abort()
 	# finish the main.room with AI on both sides -> quest complete, approval line
 	GameState.add_flag("approval_cleric", 2)

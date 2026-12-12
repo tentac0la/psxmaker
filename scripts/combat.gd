@@ -331,6 +331,9 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 	if active and not user.can_use(ability_id):
 		main.hud.post("%s can't use %s now." % [user.display_name, ab_name])
 		return
+	if not active and user.use_block_reason(ability_id, false) != "":   # exploring: slots and per-rest uses still apply
+		main.hud.post("%s can't use %s: %s." % [user.display_name, ab_name, user.use_block_reason(ability_id, false)])
+		return
 	if active:
 		user.spend(ability_id)
 	else:
