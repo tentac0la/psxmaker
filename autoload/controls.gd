@@ -23,6 +23,7 @@ const DEFAULTS := {
 	"ability_4":     [KEY_4], "ability_5": [KEY_5], "ability_6": [KEY_6],
 	"ability_prev":  ["joy:13"],
 	"ability_next":  ["joy:14"],
+	"ability_menu":  [KEY_R, "joy:8"],   # opens the radial ability wheel (systems with "ability_menu": "radial")
 	"quicksave":     [KEY_F5],
 	"quickload":     [KEY_F9],
 	"dev":           [KEY_F1],
@@ -32,7 +33,7 @@ const DEFAULTS := {
 }
 ## Shown in Settings -> Controls (others are fixed).
 const REBINDABLE := ["menu", "party", "inventory", "journal", "end_turn", "rotate_left", "rotate_right",
-	"next_leader", "sneak", "ability_1", "ability_2", "ability_3", "ability_4", "ability_5", "ability_6", "quicksave", "quickload"]
+	"next_leader", "sneak", "ability_1", "ability_2", "ability_3", "ability_4", "ability_5", "ability_6", "ability_menu", "quicksave", "quickload"]
 const CURSOR_SPEED := 420.0
 
 

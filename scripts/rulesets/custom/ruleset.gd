@@ -937,6 +937,11 @@ func defense_label() -> String:
 	return "Armor" if armor_mode() != "target" else "Defense"
 
 
+func ability_menu() -> String:
+	var ui = sys().get("ui", {})
+	return str(ui.get("ability_menu", "")) if ui is Dictionary else ""
+
+
 func hud_line(u) -> String:
 	if _eng:
 		return _eng.hud_line(u)

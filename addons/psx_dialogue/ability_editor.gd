@@ -2,7 +2,7 @@
 extends StoryBase
 ## Story > Abilities: browse the abilities of 5e (data/abilities.json) and of each data system
 ## (data/systems/<id>/abilities.json) and edit their name, description, range, damage and presentation:
-## icon, use / hit sound (▶ preview), projectile, animation and menu group (scripts/ability_fx.gd).
+## icon, use / hit sound (▶ preview), projectile, animation and command-menu group (scripts/ability_fx.gd).
 ## Saves back to the file the ability came from; other fields are kept as they are.
 
 const CORE := "res://data/abilities.json"
@@ -174,6 +174,10 @@ func _show() -> void:
 		anims.append(str(ab["anim"]))
 	_option(r, anims, str(ab.get("anim", "slash")), func(v): _put(ab, "anim", str(v)))
 
+	r = _row("Menu group")
+	_suggest_field(r, str(ab.get("group", "")), _groups(), "blank = Attack / Magic / Abilities by kind", func(t): _put(ab, "group", t.strip_edges()))
+	_hint(_form, "The command menu lists abilities under their group. Blank: weapon attacks under Attack, spells under Magic, the rest under Abilities.")
+
 	_heading(_form, "Icon")
 	_hint(_form, "A PNG in the project. The ability menus show it; without one they draw a disc with the initials.")
 	_picture_field(ab, "icon", ab.get("icon", ""), func(p): _put(ab, "icon", p))
@@ -202,6 +206,17 @@ func _show() -> void:
 	_label(r, "Scale")
 	_spin(r, float(pj.get("scale", 1.0)), 0.1, 10.0, 0.1, func(v): set_pj.call("scale", v))
 	_btn(_form, "Remove projectile", func(): _put(ab, "projectile", {}); _show())
+
+
+## Groups already used in this file, for the ▾ menu.
+func _groups() -> Array:
+	var seen := {}
+	for k in data:
+		if data[k] is Dictionary and str(data[k].get("group", "")) != "":
+			seen[str(data[k]["group"])] = true
+	var out := seen.keys()
+	out.sort()
+	return out
 
 
 func _row(text: String) -> HBoxContainer:

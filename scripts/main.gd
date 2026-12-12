@@ -205,6 +205,20 @@ func _ready() -> void:
 			pause_menu.open(PauseMenu.TAB_PARTY)
 			await get_tree().process_frame
 			pause_menu._level_dialog.open(party[0])
+		if "combat" in args:   # -- --shot combat [--ability-menu radial|command]: a fight with the ability menu open
+			GameState.set_flag("seen_watchpost_intro")
+			await load_room("room_b", "start")
+			room.get_units().map(func(u): u.faction = "enemy")   # the bandits here talk first; skip to the fight
+			start_combat()
+			for i in 1800:
+				if combat.current and combat.current.faction == "party" and not combat.is_ai_controlled(combat.current) and not busy:
+					break
+				await get_tree().process_frame
+			await get_tree().create_timer(0.5, false).timeout
+			if hud.toggle_ability_menu():
+				hud._radial._set_hover(0)
+			elif hud._command:
+				hud._command.open_first_list()
 		if "check" in args:
 			await load_room("room_b", "start")
 			_talk(room.get_units().filter(func(u): return u.dialogue_id != "")[0])
@@ -1246,6 +1260,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_rig.zoom(1.0)
 	elif event.is_action_pressed("cancel"):
 		_cancel_ability()
+	elif event.is_action_pressed("ability_menu"):
+		hud.toggle_ability_menu()
 	elif event.is_action_pressed("ability_next") or event.is_action_pressed("ability_prev"):
 		_cycle_ability(1 if event.is_action_pressed("ability_next") else -1)
 	elif event.is_action_pressed("select"):

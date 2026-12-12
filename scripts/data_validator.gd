@@ -51,6 +51,12 @@ static func validate() -> Array:
 		if d.has("consumes"):
 			need_item.call(d["consumes"], "ability " + a)
 		_check_ability_presentation(a, d, sp, p)
+	if str(Rules.data.get("ability_menu", "")) not in Ruleset.ABILITY_MENUS:
+		p.append("rules.json: ability_menu '%s' is not one of radial, command" % Rules.data["ability_menu"])
+	for sys_id in RulesetCustom.system_ids():
+		var ui = GameState.load_json("res://data/systems/%s/system.json" % sys_id).get("ui", {})
+		if ui is Dictionary and str(ui.get("ability_menu", "")) not in Ruleset.ABILITY_MENUS:
+			p.append("data/systems/%s/system.json: ui.ability_menu '%s' is not one of radial, command" % [sys_id, ui["ability_menu"]])
 	if not ResourceLoader.exists(Ruleset.path_for(str(Rules.data.get("ruleset", "dnd5e")))):
 		p.append("rules.json: ruleset '%s' has no %s" % [Rules.data.get("ruleset", ""), Ruleset.path_for(str(Rules.data.get("ruleset", "")))])
 	for reg_id in Ruleset.ids():   # registry: data/rulesets/<id>/ruleset.json -> script

@@ -19,6 +19,20 @@ static func _meta_section(ed: PsxSystemEditor) -> void:
 	te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	te.text_changed.connect(func(): ed.data["help"] = te.text; ed._changed())
 	hr.add_child(te)
+	# the combat ability menu: "" = the small hotbar wheel, radial = big popup wheel, command = stacked command menu
+	var ur := ed._row(ed._form, "ability menu")
+	var ui: Dictionary = ed.data.get("ui", {}) if ed.data.get("ui", {}) is Dictionary else {}
+	ed._option(ur, ["", "radial", "command"], str(ui.get("ability_menu", "")), func(v):
+		var u2: Dictionary = ed.data.get("ui", {}) if ed.data.get("ui", {}) is Dictionary else {}
+		if str(v) == "":
+			u2.erase("ability_menu")
+		else:
+			u2["ability_menu"] = str(v)
+		if u2.is_empty():
+			ed.data.erase("ui")
+		else:
+			ed.data["ui"] = u2
+		ed._changed(), ["(small wheel)", "radial (big popup wheel)", "command (command menu)"])
 
 
 static func _checks_section(ed: PsxSystemEditor) -> void:

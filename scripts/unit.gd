@@ -437,6 +437,33 @@ func can_use(ability_id: String) -> bool:
 	return has_action
 
 
+## Why can_use is false, in a few words for the ability menus ("" = usable). in_combat=false checks only
+## per-rest uses, like the hotbar does while exploring.
+func use_block_reason(ability_id: String, in_combat := true) -> String:
+	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
+	if int(ab.get("uses", 0)) > 0 and int(uses.get(ability_id, 0)) <= 0:
+		return "used up until you rest"
+	if not in_combat:
+		return ""
+	if can_use(ability_id):
+		return ""
+	if ab.has("pool") and int(uses.get(str(ab["pool"]), 0)) < int(ab.get("pool_cost", 1)):
+		return "not enough %s" % str(ab["pool"]).replace("_", " ")
+	if ab.has("requires_status") and not all_status_ids().has(str(ab["requires_status"])):
+		var st := str(ab["requires_status"])
+		return "needs %s" % str(GameState.statuses_db.get(st, {}).get("name", st))
+	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) == 0:
+		return "used up today"
+	if int(ab.get("slot", 0)) > 0 and _innate(ability_id) < 0 and free_slot(int(ab["slot"])) == 0:
+		return "no level %d spell slot left" % int(ab["slot"])
+	if not Rules.ruleset.can_use_ability(self, ability_id, ab):
+		return "not now"
+	match str(ab.get("cost", "action")):
+		"bonus": return "bonus action used"
+		"full": return "needs action and bonus action"
+	return "action used"
+
+
 func spend(ability_id: String) -> void:
 	var ab: Dictionary = GameState.abilities_db.get(ability_id, {})
 	match str(ab.get("cost", "action")):
