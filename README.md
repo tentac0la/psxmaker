@@ -25,6 +25,7 @@ Open the folder in Godot 4.6.x and press Play (F5): you start at the title scree
 | 1-4: use an ability out of combat. Hitting someone starts the fight, and whoever you hit is surprised (loses their first turn). Dropping the chandelier or igniting oil works too. | |
 | Tab: switch leader | Space: end turn · Right-click/Esc: cancel ability |
 | F5 save · F9 load · F12 screenshot | Q/E rotate camera · Wheel zoom (both modes) |
+| Hold Left Alt (pad: left-stick click; touch: eye button toggles): highlight every usable door, chest, detected trap, sign and talkable character on screen, with names | Same in combat |
 | Esc: pause menu · C: party · I: inventory | Esc (no ability selected): menu. Using an item there costs the current unit's action |
 
 ## What's in the slice
@@ -49,7 +50,7 @@ Open the folder in Godot 4.6.x and press Play (F5): you start at the title scree
 | Cutscenes | `data/cutscenes/*.json` | Steps: camera, move, face, anim, line, say, wait, fade, set, sfx, music, cinematic. Trigger with a Cutscene node in a room or a dialogue event `{"type": "cutscene", "id": ...}` |
 | Data validator | `scripts/data_validator.gd` | Cross-checks every JSON reference. Debug builds print problems at startup; F1 -> Validate |
 | Audio | `autoload/audio.gd`, `data/audio.json` | Buses Master/Music/SFX/UI. Placeholder SFX are synthesized; give an id a `file` to replace it. Music crossfades per room (`music` on the room root), combat, camp |
-| Input + gamepad | `autoload/controls.gd` | Everything is a named action; rebind in Settings -> Controls. Pad: stick = cursor, A select, B cancel, X sneak, Y end turn, LB/RB rotate, D-pad cycles abilities, Start menu, Back next leader |
+| Input + gamepad | `autoload/controls.gd` | Everything is a named action; rebind in Settings -> Controls. Pad: stick = cursor, A select, B cancel, X sneak, Y end turn, LB/RB rotate, D-pad cycles abilities, Start menu, Back next leader, left-stick click reveal |
 | Title, saves, settings, credits | `scenes/title.tscn`, `autoload/settings.gd`, `scripts/ui/` | 6 slots + autosave (room entry) + quicksave (F5/F9), versioned with migration and .bak backups. Settings persist (volumes, fullscreen, text speed, wobble/dither comfort toggles, shove rule, keys). Credits include sprite authors, SRD notice placeholder, Godot license |
 
 Rooms also carry their mood: select a room's root node to set music, ambient color/energy, sun color/energy and background.

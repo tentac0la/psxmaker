@@ -19,6 +19,8 @@ const DEFAULTS := {
 	"zoom_out":      ["mouse:5"],
 	"next_leader":   [KEY_TAB, "joy:4"],
 	"sneak":         [KEY_Z, "joy:2"],
+	"reveal":        [KEY_ALT, "joy:7"],   # hold: highlight everything usable on screen (Tab is next_leader)
+	"reveal_toggle": [],                   # touch bar eye button: reveal on/off
 	"ability_1":     [KEY_1], "ability_2": [KEY_2], "ability_3": [KEY_3],
 	"ability_4":     [KEY_4], "ability_5": [KEY_5], "ability_6": [KEY_6],
 	"ability_prev":  ["joy:13"],
@@ -33,7 +35,7 @@ const DEFAULTS := {
 }
 ## Shown in Settings -> Controls (others are fixed).
 const REBINDABLE := ["menu", "party", "inventory", "journal", "end_turn", "rotate_left", "rotate_right",
-	"next_leader", "sneak", "ability_1", "ability_2", "ability_3", "ability_4", "ability_5", "ability_6", "ability_menu", "quicksave", "quickload"]
+	"next_leader", "sneak", "reveal", "ability_1", "ability_2", "ability_3", "ability_4", "ability_5", "ability_6", "ability_menu", "quicksave", "quickload"]
 const CURSOR_SPEED := 420.0
 
 

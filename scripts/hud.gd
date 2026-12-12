@@ -129,7 +129,7 @@ func refresh(main) -> void:
 		if main.party.any(func(u): return u.can_level_up()):
 			_status.text += "   [Level up available - press C]"
 		_order.text = ""
-		_help.text = "Click: move/talk/attack | 1-6: ability | Tab: leader | Esc menu · C party · I items | F5/F9"
+		_help.text = "Click: move/talk/attack | 1-6: ability | Tab: leader | %s: show usable | Esc menu · C party · I items" % Controls.key_name("reveal")
 		_set_bar(main.acting_unit(), main)
 
 

@@ -15,7 +15,7 @@ var hostile_flag := ""       # flag set when this unit turns hostile (persists i
 var ai_role := "aggressive"  # see ai_controller.gd
 var dialogue_id := ""
 var event_id := ""   # data/events id run when talked to (scripts/event_runner.gd)
-var _near: NearMarker         # "talk to me" marker while the leader is close (main._update_near_markers)
+var _reveal: RevealMarker     # "talk to me" highlight while the reveal key is held (main._update_reveal)
 var sight_radius := 6.0
 
 # Effective stats = base (units.json) + equipment + statuses. Never set these
@@ -1016,9 +1016,9 @@ func _build_ring() -> void:
 	add_child(_ring)
 
 
-func set_near(on: bool) -> void:
-	if on and _near == null:
-		_near = NearMarker.new(0.55, 2.2)
-		add_child(_near)
-	if _near:
-		_near.visible = on
+func set_revealed(on: bool) -> void:
+	if on and _reveal == null:
+		_reveal = RevealMarker.new(0.55, 2.3, "")
+		add_child(_reveal)
+	if _reveal:
+		_reveal.visible = on

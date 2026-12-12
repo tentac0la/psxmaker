@@ -25,7 +25,8 @@ const LEFT := [
 ]
 const RIGHT := [
 	["Turn  R", "rotate_right", "pill", GRAY, 0.5, 0.12, 0.84, 0.15],
-	["Next", "next_leader", "pill", YELLOW, 0.5, 0.36, 0.6, 0.13],
+	["Next", "next_leader", "pill", YELLOW, 0.36, 0.36, 0.46, 0.13],
+	["", "reveal_toggle", "round", GRAY, 0.83, 0.36, 0.17, 0.17],   # open-eye icon: highlight usable things
 	["A\nEnd turn", "end_turn", "round", BLUE, 0.62, 0.74, 0.5, 0.5],
 	["B\nBack", "cancel", "round", GREEN, 0.28, 1.12, 0.36, 0.36],
 	["Start", "menu", "round", RED, 0.66, 1.42, 0.26, 0.26],
@@ -60,6 +61,13 @@ func _bar(defs: Array) -> Control:
 		b.set_meta("def", d)
 		var action: String = d[1]
 		b.pressed.connect(func(): _send(action))
+		if action == "reveal_toggle":
+			b.tooltip_text = "Show usable things"
+			b.toggle_mode = true
+			var eye := EyeIcon.new()
+			eye.set_anchors_preset(Control.PRESET_FULL_RECT)
+			eye.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(eye)
 		root.add_child(b)
 	return root
 
@@ -124,3 +132,20 @@ func _style(b: Button, col: Color, round: bool, size: Vector2) -> void:
 	b.add_theme_color_override("font_color", Color.WHITE)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color(1, 1, 1, 0.8))
+
+
+## Open eye drawn with lines (no icon font needed): almond outline and an iris.
+class EyeIcon extends Control:
+	func _draw() -> void:
+		var c := size / 2.0
+		var w := minf(size.x, size.y) * 0.36
+		var pts := PackedVector2Array()
+		for i in 25:
+			var t := float(i) / 24.0 * TAU
+			pts.append(c + Vector2(cos(t) * w, sin(t) * w * 0.55))
+		draw_polyline(pts, Color.WHITE, 2.0, true)
+		draw_circle(c, w * 0.32, Color.WHITE)
+		draw_circle(c, w * 0.14, Color(0.15, 0.15, 0.2))
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_RESIZED:
+			queue_redraw()
