@@ -19,7 +19,7 @@ static func panel(parent: Node, size: Vector2, border := Color("#73a6ff")) -> VB
 	var p := PanelContainer.new()
 	p.custom_minimum_size = size
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.03, 0.06, 0.2, 0.94)   # N64 menu blue (see ui/n64_theme.tres)
+	st.bg_color = Color(0.02, 0.04, 0.14, 0.8)   # N64 menu blue (see ui/n64_theme.tres)
 	st.border_color = border
 	st.set_border_width_all(3)
 	st.set_corner_radius_all(10)
