@@ -794,6 +794,10 @@ func _statuses_section() -> void:
 	_Content._statuses_section(self)
 
 
+func ability_saved_outside(system_id: String, id: String, rec: Dictionary) -> void:
+	_Content.ability_saved_outside(self, system_id, id, rec)
+
+
 ## gm_moves: what a threat ability's "gm_move" means; a hit may move a tracker. Then per-skill outcomes (PbtA moves).
 func _gm_moves_section() -> void:
 	_Content._gm_moves_section(self)

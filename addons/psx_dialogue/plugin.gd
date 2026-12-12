@@ -1,6 +1,6 @@
 @tool
 extends EditorPlugin
-## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests, Adventures, Campaigns and Systems editors.
+## Adds a "Story" screen next to 2D / 3D / Script: Dialogue, Cutscenes, Quests, Adventures, Campaigns, Systems and Abilities editors.
 
 const Dialogue := preload("res://addons/psx_dialogue/dialogue_editor.gd")
 const Cutscenes := preload("res://addons/psx_dialogue/cutscene_editor.gd")
@@ -8,6 +8,7 @@ const Quests := preload("res://addons/psx_dialogue/quest_editor.gd")
 const Adventures := preload("res://addons/psx_dialogue/adventure_editor.gd")
 const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
 const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
+const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
 
 var panel: TabContainer
 var dialogue: Control
@@ -16,6 +17,7 @@ var quests: Control
 var adventures: Control
 var systems: Control
 var campaigns: Control
+var abilities: Control
 
 
 func _enter_tree() -> void:
@@ -33,7 +35,9 @@ func _enter_tree() -> void:
 	systems.name = "Systems"
 	campaigns = Campaigns.new()
 	campaigns.name = "Campaigns"
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns]:
+	abilities = Abilities.new()
+	abilities.name = "Abilities"
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities]:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -61,7 +65,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns]:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities]:
 				ed.refresh_files()
 
 
@@ -89,6 +93,8 @@ func _open_for_shot(spec: String) -> void:
 		"system":
 			panel.current_tab = 4
 			systems.open_system(bits[1])
+		"ability":   # "ability:<system id or 5e>:<ability id>"
+			show_ability("" if bits[1] == "5e" else bits[1], bits[2] if bits.size() > 2 else "")
 		"adventure":
 			panel.current_tab = 3
 			adventures.sel = bits[1]
@@ -97,6 +103,12 @@ func _open_for_shot(spec: String) -> void:
 			dialogue.open_file(bits[0])
 			if bits.size() > 1:
 				dialogue.select_line(bits[1])
+
+
+## Story > Abilities with one ability open (the Systems form's "Edit in Story > Abilities").
+func show_ability(src: String, id: String) -> void:
+	panel.current_tab = panel.get_tab_idx_from_control(abilities)
+	abilities.open_ability(src, id)
 
 
 func _selftest() -> void:
@@ -134,6 +146,7 @@ func _selftest() -> void:
 func _system_selftest() -> void:
 	await get_tree().create_timer(0.5).timeout
 	var fails: Array = systems.selftest()
+	fails.append_array(abilities.selftest())
 	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
 	get_tree().quit()
 

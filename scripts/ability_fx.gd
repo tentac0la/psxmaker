@@ -1,3 +1,4 @@
+@tool
 class_name AbilityFx
 ## Optional presentation fields of an ability (data/abilities.json, data/systems/<id>/abilities.json):
 ##   "icon": "res://...png" (or an icon-sheet ref "sheet:name", data/icons.json)
