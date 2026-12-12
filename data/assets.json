@@ -863,6 +863,18 @@
 				"res://audio/sfx/sfx_ken_dice.ogg": "Casino Audio/dice-throw-1.ogg",
 				"res://audio/sfx/sfx_ken_spotted.ogg": "Digital Audio/zapThreeToneUp.ogg"
 			}
+		},
+		"astro_denticle_orch_hits": {
+			"source": "https://freesound.org/people/astro_denticle/packs/44108",
+			"authors": [
+				"astro_denticle"
+			],
+			"license": "CC0 (sampled from public domain/CC0 recordings)",
+			"note": "Eb Orch Hit Sym 5 Op.67 - I [Beethoven] stab 03, from a CC0 recording by the Davis High School Symphony Orchestra (Musopen).",
+			"imported": "2026-12-12",
+			"files": {
+				"res://audio/sfx/orchestra_hit.ogg": "822414__astro_denticle__eb-orch-hit-sym-5-op.wav"
+			}
 		}
 	}
 }
