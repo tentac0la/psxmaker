@@ -887,7 +887,8 @@ func set_highlight(mode: String) -> void:
 
 
 ## Turn toward a point and play a one-shot animation (slash / spellcast / shoot).
-func act(anim: String, toward: Vector3) -> void:
+## sound: an sfx id to play instead of the animation's own (an ability's "sfx"); "" = the default.
+func act(anim: String, toward: Vector3, sound := "") -> void:
 	var d := toward - global_position
 	d.y = 0
 	if d.length() > 0.01:
@@ -899,6 +900,9 @@ func act(anim: String, toward: Vector3) -> void:
 		var tw := create_tween()
 		tw.tween_property(_model, "position", facing * 0.5, 0.12)
 		tw.tween_property(_model, "position", Vector3.ZERO, 0.2)
+	if sound != "":
+		Audio.sfx(sound)
+		return
 	match anim:
 		"slash", "thrust": Audio.sfx("swing")
 		"spellcast": Audio.sfx("cast")

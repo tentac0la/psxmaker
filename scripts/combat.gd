@@ -339,8 +339,10 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 		user.consume(str(ab["consumes"]))
 	Rules.emit_sync("ability_used", {"user": user, "ability_id": ability_id, "ability": ab, "target": target, "combat": self})
 	var tpos := user.global_position if (ab.get("aoe_center", "") == "self" or float(ab.get("range", 1)) == 0.0) else target_position(target)
-	user.act(str(ab.get("anim", "slash")), tpos if tpos != user.global_position else user.global_position + user.facing)
+	user.act(str(ab.get("anim", "slash")), tpos if tpos != user.global_position else user.global_position + user.facing, str(ab.get("sfx", "")))
 	await get_tree().create_timer(0.3, false).timeout   # let the wind-up play before the hit
+	if ab.has("projectile") and tpos != user.global_position and is_instance_valid(user):
+		await AbilityFx.fly(main.world, ab, user.global_position, tpos, GameState.sprites_db)   # lands, then the hit resolves
 	if not is_instance_valid(user) or (typeof(target) == TYPE_OBJECT and not is_instance_valid(target)):
 		return   # room changed mid-swing (load, retreat)
 
@@ -361,6 +363,8 @@ func perform_ability(user: Unit, ability_id: String, target) -> void:
 			var targets: Array = aoe_targets(user, ab, tpos) if ab.has("aoe_radius") else ([target] if target is Unit else [])
 			for t in targets:
 				var amt := Dice.roll(damage_expr(user, ab, "amount")) + user.heal_bonus
+				if ab.has("hit_sfx"):
+					Audio.sfx(str(ab["hit_sfx"]))
 				if t.alive:
 					t.heal(amt)
 				else:
@@ -443,7 +447,7 @@ func _resolve_hit(user: Unit, ab: Dictionary, ab_name: String, target: Unit) -> 
 		main.hud.post("%s %s -> %s: %s MISS" % [user.display_name, ab_name, target.display_name, text])
 		Rules.emit_sync("attack_resolved", {"user": user, "ability": ab, "target": target, "hit": false, "crit": false, "damage": 0, "combat": self, "roll": roll_info})
 		return
-	Audio.sfx("crit" if crit else "hit")
+	Audio.sfx("crit" if crit else str(ab.get("hit_sfx", "hit")))
 	var dmg := Dice.roll(dmg_expr)
 	if ab.get("weapon", false) and user.status_value("savage_attacker") and not user.turn_flags.has("savage"):
 		user.turn_flags["savage"] = true

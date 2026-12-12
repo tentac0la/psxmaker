@@ -50,6 +50,7 @@ static func validate() -> Array:
 			p.append("ability %s: unknown surface '%s'" % [a, d["surface"]])
 		if d.has("consumes"):
 			need_item.call(d["consumes"], "ability " + a)
+		_check_ability_presentation(a, d, sp, p)
 	if not ResourceLoader.exists(Ruleset.path_for(str(Rules.data.get("ruleset", "dnd5e")))):
 		p.append("rules.json: ruleset '%s' has no %s" % [Rules.data.get("ruleset", ""), Ruleset.path_for(str(Rules.data.get("ruleset", "")))])
 	for reg_id in Ruleset.ids():   # registry: data/rulesets/<id>/ruleset.json -> script
@@ -343,6 +344,37 @@ static func validate() -> Array:
 
 ## adventures.json music / combat_music / credits_music / room_music name data/audio.json "music" tracks;
 ## room_music keys are rooms of that adventure.
+## An ability's optional "icon", "sfx", "hit_sfx" and "projectile" (scripts/ability_fx.gd) must resolve.
+static func _check_ability_presentation(a: String, d: Dictionary, sprites: Dictionary, p: Array) -> void:
+	var sfx: Dictionary = Audio.table.get("sfx", {})
+	for k in ["sfx", "hit_sfx"]:
+		if d.has(k) and not sfx.has(str(d[k])):
+			p.append("ability %s: %s '%s' not in data/audio.json sfx" % [a, k, d[k]])
+	if d.has("icon"):
+		var ic := str(d["icon"])
+		if ic.begins_with("res://"):
+			if not ResourceLoader.exists(ic):
+				p.append("ability %s: icon file '%s' doesn't exist" % [a, ic])
+		elif GameState.icon(ic) == null:
+			p.append("ability %s: icon '%s' is neither a res:// file nor an icon in data/icons.json" % [a, ic])
+	if d.has("projectile"):
+		var pj = d["projectile"]
+		if not pj is Dictionary:
+			p.append("ability %s: projectile must be an object {sprite, speed, arc, scale}" % a)
+			return
+		var spr := str(pj.get("sprite", ""))
+		if spr.begins_with("res://"):
+			if not ResourceLoader.exists(spr):
+				p.append("ability %s: projectile sprite file '%s' doesn't exist" % [a, spr])
+		elif not sprites.has(spr):
+			p.append("ability %s: projectile sprite '%s' is neither a res:// file nor a data/sprites.json id" % [a, spr])
+		for k in ["speed", "arc", "scale"]:
+			if pj.has(k) and not (pj[k] is float or pj[k] is int):
+				p.append("ability %s: projectile %s must be a number" % [a, k])
+		if pj.has("speed") and float(pj["speed"]) <= 0.0:
+			p.append("ability %s: projectile speed must be above 0" % a)
+
+
 static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
 	var tracks: Dictionary = GameState.load_json("res://data/audio.json").get("music", {})
 	for aid in advs:
