@@ -290,8 +290,7 @@ func _set_bar(u: Unit, main) -> void:
 	var bonus: Array = []
 	for ab_id in ids:
 		var ab: Dictionary = GameState.abilities_db.get(ab_id, {})
-		usable.append(u.can_use(ab_id) if main.in_combat() else \
-			not (int(ab.get("uses", 0)) > 0 and int(u.uses.get(ab_id, 0)) <= 0))
+		usable.append(u.can_use(ab_id) if main.in_combat() else u.use_block_reason(ab_id, false) == "")
 		bonus.append(str(ab.get("cost", "action")) == "bonus")
 		var t := ""
 		if ab.has("consumes"):
