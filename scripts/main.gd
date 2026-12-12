@@ -726,8 +726,7 @@ func _check_sight() -> void:
 					and combat.has_los(e.global_position, combat.aim(p))
 			if ctx["detected"]:
 				hud.post("%s spotted %s!" % [e.display_name, p.display_name])
-				Audio.slot("spotted")
-				set_sneaking(false)
+				set_sneaking(false)   # no "spotted" sting here: start_combat plays the combat_start slot, as every battle does
 				var amb := int(e.base.get("ambush_dc", 0))   # hidden attackers (awakened trees): low passive Perception = Surprised
 				var caught: Array = party.filter(func(m): return m.alive and amb > 0 and 10 + m.check_bonus("perception") < amb)
 				if not caught.is_empty():
