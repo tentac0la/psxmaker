@@ -288,3 +288,20 @@ func validate(p: Array) -> void:
 	for t in tables():
 		if not FileAccess.file_exists("res://data/%s.json" % t):
 			p.append("ruleset %s: table data/%s.json is missing" % [id, t])
+
+
+## SRD: a ranged attack roll has Disadvantage while a hostile enemy who can see you and isn't
+## Incapacitated is within 5 feet. Ranged = range over melee reach (Combat's 2.0 m line).
+func attack_advantage_sources(user, ability: Dictionary, _target, units: Array) -> Dictionary:
+	var out := {"adv": [], "dis": []}
+	if float(ability.get("range", 1.5)) <= 2.0 or ability.has("save") or ability.get("auto_hit", false):
+		return out
+	for o in units:
+		if o == user or not o.alive or o.faction == "neutral" or o.party_side() == user.party_side():
+			continue
+		if o.status_value("skip_turn"):
+			continue   # Incapacitated (stunned, asleep, held...) doesn't threaten
+		if MoveRules.flat_dist(o.global_position, user.global_position) <= 1.6 + 0.4:
+			out["dis"].append("%s in melee" % o.display_name)
+			break
+	return out
