@@ -81,15 +81,20 @@ func assets_of(u) -> Array:
 
 
 ## +adds from the unit's assets (list entries' "adds": {move or ability id: n}).
-func adds(u, what: String) -> int:
-	if u == null or what == "":
+## An "adds" key may name the move ("strike") or the ability ("ironsworn_strike"); either counts once.
+func adds(u, what: String, ability_id := "") -> int:
+	if u == null or (what == "" and ability_id == ""):
 		return 0
 	var lid := str(cfg().get("asset_list", "assets"))
+	var keys: Array = [what, r.system_id() + "_" + what, ability_id]
 	var n := 0
 	for a in assets_of(u):
 		var ad = r.list_entry(lid, a).get("adds", {})
 		if ad is Dictionary:
-			n += int(ad.get(what, 0))
+			for k in keys:
+				if k != "" and k != r.system_id() + "_" and ad.has(k):
+					n += int(ad[k])
+					break
 	return n
 
 
@@ -247,7 +252,7 @@ func initiative(u) -> int:
 func attack_bonus(user, ab: Dictionary) -> int:
 	if not user.party_side():
 		return 0
-	return r.stat_value(user, str(ab.get("stat", "iron"))) + adds(user, str(ab.get("move", "")))
+	return r.stat_value(user, str(ab.get("stat", "iron"))) + adds(user, str(ab.get("move", "")), str(ab.get("id", "")))
 
 
 func attack_roll(user, ab: Dictionary, target) -> Dictionary:
