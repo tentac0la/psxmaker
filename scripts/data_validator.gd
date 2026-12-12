@@ -346,7 +346,32 @@ static func validate() -> Array:
 	_check_cutscene_cameras(room_ids)
 	_check_condition_flags(room_ids)
 	_check_events(room_ids, p)
+	_check_animations(p)
 	return p
+
+
+## data/animations.json (scripts/battle_anim.gd): a sheet file or a sprites.json id, numbers, sfx id.
+static func _check_animations(p: Array) -> void:
+	var anims := GameState.load_json("res://data/animations.json")
+	var sprites := GameState.load_json("res://data/sprites.json")
+	for id in anims:
+		if str(id).begins_with("_"):
+			continue
+		var e = anims[id]
+		if not e is Dictionary:
+			p.append("animations.json %s: must be an object" % id)
+			continue
+		if e.has("sheet") and not ResourceLoader.exists(str(e["sheet"])):
+			p.append("animations.json %s: sheet '%s' doesn't exist" % [id, e["sheet"]])
+		if e.has("sprite") and not sprites.has(str(e["sprite"])):
+			p.append("animations.json %s: sprite '%s' not in data/sprites.json" % [id, e["sprite"]])
+		if not e.has("sheet") and not e.has("sprite"):
+			p.append("animations.json %s: needs a sheet or a sprite" % id)
+		if e.has("sfx") and not Audio.table.get("sfx", {}).has(str(e["sfx"])):
+			p.append("animations.json %s: sfx '%s' not in data/audio.json sfx" % [id, e["sfx"]])
+		for k in ["frames", "fps", "scale", "shake", "sfx_frame"]:
+			if e.has(k) and not (e[k] is float or e[k] is int):
+				p.append("animations.json %s: %s must be a number" % [id, k])
 
 
 ## adventures.json music / combat_music / credits_music / room_music name data/audio.json "music" tracks;
@@ -357,6 +382,8 @@ static func _check_ability_presentation(a: String, d: Dictionary, sprites: Dicti
 	for k in ["sfx", "hit_sfx"]:
 		if d.has(k) and not sfx.has(str(d[k])):
 			p.append("ability %s: %s '%s' not in data/audio.json sfx" % [a, k, d[k]])
+	if d.has("animation") and not GameState.load_json("res://data/animations.json").has(str(d["animation"])):
+		p.append("ability %s: animation '%s' not in data/animations.json" % [a, d["animation"]])
 	if d.has("icon"):
 		var ic := str(d["icon"])
 		if ic.begins_with("res://"):
