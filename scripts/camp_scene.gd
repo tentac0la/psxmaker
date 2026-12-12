@@ -95,7 +95,8 @@ func play(main) -> void:
 	main.sun.light_energy = saved_sun
 	main.sun.light_color = saved_sun_col
 	Audio.music(GameState.explore_music(main.room.room_id, main.room.music))
-	_rig.target = saved_target
+	# the party screen may have benched (freed) whoever the camera followed
+	_rig.target = saved_target if is_instance_valid(saved_target) and not saved_target.is_queued_for_deletion() else main.leader()
 	_rig.snap_to_target()
 	_rig.camera.size = saved_zoom
 	main.hud.set_cinematic(false)
