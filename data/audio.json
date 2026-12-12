@@ -79,6 +79,12 @@
 		"ui_error": {
 			"file": "res://audio/sfx/ui_ken_error.ogg",
 			"bus": "UI"
+		},
+		"orchestra_hit_minor": {
+			"file": "res://audio/sfx/orchestra_hit_minor.ogg"
+		},
+		"orchestra_hit_major": {
+			"file": "res://audio/sfx/orchestra_hit_major.ogg"
 		}
 	},
 	"music": {

@@ -863,6 +863,19 @@
 				"res://audio/sfx/sfx_ken_dice.ogg": "Casino Audio/dice-throw-1.ogg",
 				"res://audio/sfx/sfx_ken_spotted.ogg": "Digital Audio/zapThreeToneUp.ogg"
 			}
+		},
+		"astro_denticle_orchestra_hits": {
+			"source": "https://freesound.org/people/astro_denticle/packs/44108",
+			"authors": [
+				"astro_denticle"
+			],
+			"license": "CC0 1.0",
+			"note": "Chopped from public-domain/CC0 recordings (Janáček Sinfonietta, European Archive; Beethoven Symphony no. 5, Davis High School Symphony Orchestra via Musopen).",
+			"imported": "2026-12-12",
+			"files": {
+				"res://audio/sfx/orchestra_hit_minor.ogg": "822402__astro_denticle__gm-orch-hit-sinfonietta-op.wav",
+				"res://audio/sfx/orchestra_hit_major.ogg": "822414__astro_denticle__eb-orch-hit-sym-5-op.wav"
+			}
 		}
 	}
 }
