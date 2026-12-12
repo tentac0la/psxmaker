@@ -527,9 +527,32 @@ func _smoke_phase1() -> void:
 	main.set_companions(before.filter(func(c): return c != "player"))
 	await main.get_tree().process_frame
 	var back: Unit = main.party.filter(func(u): return u.unit_id == out_id)[0] if main.party.any(func(u): return u.unit_id == out_id) else null
+	# party screen at camp while a companion leads (that leader is benched: the camp must not keep the freed node)
+	main.pause_menu.close()   # still open from the journal check (pauses the tree)
+	main.leader_index = 1
+	main.camera_rig.target = main.leader()
+	main.start_camp()
+	await main.get_tree().process_frame
+	if main.active_camp:
+		main.active_camp.want_party = true
+	var camp_guard := 0
+	while main.mode == Main.Mode.BUSY and camp_guard < 6000:
+		if Dialogue.active:
+			Dialogue._end()   # skip the camp talk: this checks the party screen
+		if main.party_menu.visible:
+			main.party_menu._picked = pick
+			main.party_menu._confirm()
+		await main.get_tree().process_frame
+		camp_guard += 1
+	var camp_swap_ok: bool = main.mode != Main.Mode.BUSY and is_instance_valid(main.camera_rig.target) \
+		and main.party.slice(1).map(func(u): return u.unit_id) == pick
+	main.set_companions(before.filter(func(c): return c != "player"))
+	await main.get_tree().process_frame
+	swapped_ok = swapped_ok and camp_swap_ok
+	back = main.party.filter(func(u): return u.unit_id == out_id)[0] if main.party.any(func(u): return u.unit_id == out_id) else null
 	var hidden_before: bool = not Rules.eval("quest_watch == 99") or GameState.get_flag("quest_watch") == 99
 	var rec: String = GameState.recruit("warlock") if not "warlock" in GameState.roster else "camp"
 	ok.call("recruitment", swapped_ok and back != null and back.hp == out_hp and GameState.party_ids() == before and rec == "camp" \
 		and "warlock" in GameState.roster and hidden_before,
-		"swap %s -> %s, %s hp %d, recruit=%s" % [before, pick, out_id, out_hp, rec])
+		"swap %s -> %s, %s hp %d, recruit=%s, camp swap %s" % [before, pick, out_id, out_hp, rec, camp_swap_ok])
 	main.pause_menu.close()

@@ -1892,6 +1892,7 @@ func set_companions(ids: Array) -> void:
 	_ensure_leader_alive()
 	camera_rig.target = leader()
 	_update_highlights()
+	hud.refresh(self)   # portraits/hotbar still pointed at the benched units
 
 
 func load_json_adv() -> Dictionary:
