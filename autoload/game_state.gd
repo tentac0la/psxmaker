@@ -19,6 +19,7 @@ var pending_load := ""       # set by the title screen: main loads this slot on 
 var flags: Dictionary = {}
 var current_room: String = "room_a"
 var start_spawn := "start"
+var skip_intro := false   # a test build that starts in a room (PSX Room > Export): no adventure intro card
 var adventure := ""             # adventures.json id this game started from ("" = start.json alone)
 var next_adventure := ""
 var campaign := ""              # campaigns.json id while a campaign runs ("" = a lone adventure)

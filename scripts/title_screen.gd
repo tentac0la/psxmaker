@@ -20,6 +20,16 @@ func _ready() -> void:
 	if PackCli.wants(args):   # headless pack export/import/test (scripts/pack_cli.gd)
 		_pack_cli.call_deferred(args)
 		return
+	if FileAccess.file_exists("res://test_start.json") and not "--smoke" in args:   # a test build from PSX Room > Export
+		var ts = JSON.parse_string(FileAccess.get_file_as_string("res://test_start.json"))
+		if ts is Dictionary and str(ts.get("room", "")) != "":
+			if str(ts.get("adventure", "")) != "":
+				GameState.reset(str(ts["adventure"]))
+			GameState.current_room = str(ts["room"])
+			GameState.start_spawn = str(ts.get("spawn", "start"))
+			GameState.skip_intro = true
+			get_tree().change_scene_to_file.call_deferred(GAME)
+			return
 	var title_shot := "--shot" in args and "title" in args   # -- --shot title: screenshot this screen
 	if not title_shot and ("--smoke" in args or "--shot" in args or "--isle-test" in args or "--fitd-test" in args or "--adventure" in args or "--campaign" in args or "--campaign-test" in args or "--room" in args or "--event" in args or "--event-test" in args):
 		get_tree().change_scene_to_file.call_deferred(GAME)

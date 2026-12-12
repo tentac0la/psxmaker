@@ -9,6 +9,9 @@
 *.exe
 *.x86_64
 *.dmg
+*.apk
+*.aab
+/test_start.json
 
 # Local test output
 screenshot.png

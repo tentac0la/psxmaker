@@ -15,6 +15,7 @@ var _props_filter: LineEdit
 var _tex_list: ItemList
 var _tex_filter: LineEdit
 var _imp: Dictionary = {}   # Import tab controls
+var _toolbar: Control       # ▶ Playtest / ⇪ Export in the 3D toolbar (playtest_export.gd)
 
 
 func _enter_tree() -> void:
@@ -72,6 +73,8 @@ func _enter_tree() -> void:
 	_build_import_tab()
 	EditorInterface.get_resource_filesystem().filesystem_changed.connect(_refresh_palettes)
 	add_control_to_dock(DOCK_SLOT_RIGHT_BL, tabs)   # own panel under the Inspector
+	_toolbar = preload("res://addons/psx_room_tools/playtest_export.gd").new()
+	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, _toolbar)
 	if OS.get_environment("PSX_PANEL_TAB") != "":   # screenshots/docs: open on a given tab
 		tabs.current_tab = int(OS.get_environment("PSX_PANEL_TAB"))
 		_refresh_palettes.call_deferred()
@@ -117,6 +120,9 @@ func _exit_tree() -> void:
 			fs.filesystem_changed.disconnect(_refresh_palettes)
 		remove_control_from_docks(tabs)
 		tabs.queue_free()
+	if _toolbar:
+		remove_control_from_container(CONTAINER_SPATIAL_EDITOR_MENU, _toolbar)
+		_toolbar.queue_free()
 
 
 ## Called by the editor right before saving: keep the room's navmesh in sync with its blocks.
@@ -397,6 +403,8 @@ func _selftest() -> void:
 	EditorInterface.save_scene()
 	await get_tree().create_timer(1.0).timeout
 	print("[selftest] saved")
+	print("[selftest] playtest: room=%s args=%s presets=%s out=%s" % [_toolbar.open_room(), _toolbar.playtest_args(_toolbar.open_room(), "start", ""),
+		",".join(_toolbar.preset_names()), _toolbar.out_path("Web")])
 	get_tree().quit()
 
 

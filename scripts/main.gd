@@ -113,8 +113,9 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
-		if not playtest:
+		if not playtest and not GameState.skip_intro:
 			await _adventure_intro()
+		GameState.skip_intro = false
 	var ev_at := OS.get_cmdline_user_args().find("--event")   # Events editor's Run from here: -- --event id [--event-from n]
 	if ev_at >= 0 and ev_at + 1 < OS.get_cmdline_user_args().size():
 		var from_at := OS.get_cmdline_user_args().find("--event-from")
