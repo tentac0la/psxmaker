@@ -182,6 +182,27 @@ the Android SDK and a keystore set in Editor Settings (never commit a keystore).
 this room** makes a build that skips the title and starts in the open room (it adds `test_start.json` to that
 build only). From a terminal: `godot --headless --path . --export-release "Web" build/web/index.html`.
 
+### What each Test / Run button launches
+
+Each button runs `scenes/main.tscn` with these user args (the console prints them as `[playtest] ...`). The
+Cutscenes, Dialogue and Events buttons find the **owning adventure** with `PlaytestLaunch`
+(`addons/psx_dialogue/playtest_launch.gd`): rooms whose scene names the id (a cutscene trigger, a talk prop,
+a unit's dialogue, an event), rooms placing a unit whose `units.json` "dialogue" is the id, adventures.json
+entries naming it, then an adventure id prefix (`24xx_derelict_beacon` → `24xx_derelict`). A room that no
+adventure lists is the 5e demo (no `--adventure`). When several adventures match you get a small picker.
+
+| Button | Command |
+|---|---|
+| Story › Cutscenes **▶ Test** | `-- [--adventure A] [--room R --spawn S] --cutscene <id>` |
+| Story › Dialogue **▶ Test** | `-- [--adventure A] [--room R --spawn S] --talk <id>` (`--dialogue <id>` works too) |
+| Story › Events **Run from here** | `-- [--adventure A] --room <test room> --spawn <test spawn> --event <id> --event-from <n>`; with no test room picked, the owning room as above |
+| Story › Systems **▶ Test in game** | `-- --adventure <picked adventure> --system <system id>` |
+| Story › Adventures **▶ Play** | `-- --adventure <id>` |
+| PSX Room **▶ Playtest this room** (Alt+F6) | `-- [--adventure A] --room <open room> --spawn <picked spawn>` (picker when several adventures or spawns) |
+
+The adventure brings its ruleset, system, party, level and items; `--cutscene`, `--talk` and `--event` skip
+its intro card.
+
 ## Checking your work
 
 **The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.

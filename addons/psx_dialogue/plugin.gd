@@ -132,6 +132,11 @@ func show_ability(src: String, id: String) -> void:
 
 
 func _selftest() -> void:
+	# Test in game: launches land in the owning adventure + room (PlaytestLaunch), not the 5e demo
+	var pl_cut := PlaytestLaunch.args_for(PlaytestLaunch.candidates("heist_cat_watch")[0], "--cutscene heist_cat_watch")
+	var pl_talk := PlaytestLaunch.args_for(PlaytestLaunch.candidates("merchant")[0], "--talk merchant")
+	var pl_ok := pl_cut.begins_with("-- --adventure mouse_heist --room ") and pl_talk == "-- --room room_a --spawn start --talk merchant"
+	print("[dlg-selftest] playtest launch: %s (%s | %s)" % ["PASS" if pl_ok else "FAIL", pl_cut, pl_talk])
 	await dialogue.selftest_steps()
 	# cutscenes: make one, add steps, reorder, save, read back
 	await get_tree().create_timer(0.5).timeout

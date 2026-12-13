@@ -113,7 +113,8 @@ func _ready() -> void:
 		await load_saved_game(slot)
 	else:
 		await load_room(GameState.current_room, GameState.start_spawn)
-		if not playtest and not GameState.skip_intro:
+		var testing_one := ["--cutscene", "--talk", "--dialogue", "--event"].any(func(f): return f in OS.get_cmdline_user_args())
+		if not playtest and not testing_one and not GameState.skip_intro:   # editor Test buttons skip the intro card
 			await _adventure_intro()
 		GameState.skip_intro = false
 	var ev_at := OS.get_cmdline_user_args().find("--event")   # Events editor's Run from here: -- --event id [--event-from n]
@@ -124,7 +125,9 @@ func _ready() -> void:
 	var cut_at := OS.get_cmdline_user_args().find("--cutscene")   # Cutscene editor's Test button
 	if cut_at >= 0 and cut_at + 1 < OS.get_cmdline_user_args().size():
 		await cutscenes.play(OS.get_cmdline_user_args()[cut_at + 1])
-	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button
+	var talk_at := OS.get_cmdline_user_args().find("--talk")   # Dialogue editor's Test button (--dialogue = same)
+	if talk_at < 0:
+		talk_at = OS.get_cmdline_user_args().find("--dialogue")
 	if talk_at >= 0 and talk_at + 1 < OS.get_cmdline_user_args().size():
 		_queued_dialogue = OS.get_cmdline_user_args()[talk_at + 1]
 	if tests.start(self):   # scripts/tests/runner.gd: --smoke and every --*-test flag
