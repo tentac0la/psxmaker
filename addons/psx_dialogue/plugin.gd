@@ -11,6 +11,7 @@ const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
 const Events := preload("res://addons/psx_dialogue/event_editor.gd")
 const StagedQuests := preload("res://addons/psx_dialogue/staged_quest_editor.gd")
+const CampaignGenEd := preload("res://addons/psx_dialogue/campaign_gen_editor.gd")
 const DbTabs := preload("res://addons/psx_dialogue/db_tabs.gd")
 
 var panel: TabContainer
@@ -24,6 +25,7 @@ var campaigns: Control
 var abilities: Control
 var events: Control
 var staged_quests: Control
+var generator: Control   # Story > Generator (campaign_gen_editor.gd)
 var db_tabs: Array = []   # Units, Items, Statuses, Shops, Classes, Animations (db_editor.gd)
 
 
@@ -48,8 +50,10 @@ func _enter_tree() -> void:
 	events.name = "Events"
 	staged_quests = StagedQuests.new()
 	staged_quests.name = "Quests"
+	generator = CampaignGenEd.new()
+	generator.name = "Generator"
 	db_tabs = DbTabs.make_all(self)
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests, generator] + db_tabs:
 		ed.plugin = self
 		panel.add_child(ed)
 	root = VBoxContainer.new()
@@ -76,7 +80,7 @@ func _tab_buttons() -> Control:
 	var group := ButtonGroup.new()
 	var buttons := {}
 	var sections := [
-		["Story", [dialogue, cutscenes, events, staged_quests, quests, adventures, campaigns]],
+		["Story", [dialogue, cutscenes, events, staged_quests, quests, adventures, campaigns, generator]],
 		["Rules", [systems, abilities]],
 		["Database", db_tabs],
 	]
@@ -115,7 +119,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		root.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests, generator] + db_tabs:
 				ed.refresh_files()
 
 

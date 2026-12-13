@@ -1,0 +1,11 @@
+{
+	"_format": 1,
+	"_doc": "Sound palettes for generated cultures (docs/WORLDGEN_GUIDE.md). A culture's names are built from its onsets + vowels + codas in 'patterns' (O onset, V vowel, C coda). These are invented phoneme sets, not taken from any real language or people. Add a palette to add a sound; the generator assigns palettes to regions by seed. 'values', 'taboos', 'hospitality' are [PLACEHOLDER] slots for the owner.",
+	"palettes": {
+		"soft": {"onsets": ["l", "m", "n", "s", "v", "th", "el", "ir"], "vowels": ["a", "e", "i", "ae", "ia", "ei"], "codas": ["", "n", "l", "s", "th"], "patterns": ["OVC", "OVOV", "VOVC", "OVOVC"], "_example": true},
+		"hard": {"onsets": ["k", "g", "d", "br", "dr", "kr", "t", "gr"], "vowels": ["a", "o", "u", "au"], "codas": ["k", "g", "rn", "d", "x", "m"], "patterns": ["OVC", "OVOVC", "OVC OVC"], "_example": true},
+		"flowing": {"onsets": ["r", "y", "h", "w", "z", "sh", "q"], "vowels": ["a", "o", "i", "u", "oa", "ai"], "codas": ["", "", "r", "sh", "n"], "patterns": ["OVOV", "OVOVOV", "VOVC"], "_example": true},
+		"clipped": {"onsets": ["p", "t", "f", "st", "sk", "b", "j"], "vowels": ["e", "i", "y", "o"], "codas": ["t", "p", "ck", "st", "f", ""], "patterns": ["OVC", "OVCOVC", "OV"], "_example": true}
+	},
+	"culture_fields": {"values": "[PLACEHOLDER]", "taboos": "[PLACEHOLDER]", "hospitality": "[PLACEHOLDER]"}
+}
