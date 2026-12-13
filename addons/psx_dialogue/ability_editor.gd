@@ -249,6 +249,13 @@ func _picture_field(_ab: Dictionary, what: String, current, on_pick: Callable, i
 	_btn(h, "…", func():
 		_file_cb = func(p): e.text = p; show_thumb.call(p); on_pick.call(p)
 		_file_dlg.popup_file_dialog()).tooltip_text = "Pick a PNG"
+	if what == "icon":
+		_btn(h, "Library", func():
+			var dlg := IconPicker.new()
+			add_child(dlg)
+			dlg.picked.connect(func(ref): e.text = ref; show_thumb.call(ref); on_pick.call(ref))
+			dlg.close_requested.connect(dlg.queue_free)
+			dlg.open()).tooltip_text = "Pick a symbol from the bundled icon library (game-icons.net)"
 	h.add_child(thumb)
 
 
