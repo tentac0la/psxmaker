@@ -294,8 +294,8 @@ func selftest() -> Array:
 	if str(back.get("fire_bolt", {}).get("sfx", "")) != "cast" or not back.get("fire_bolt", {}).get("projectile", {}) is Dictionary:
 		fails.append("abilities: fields not saved: %s" % str(back.get("fire_bolt", {})))
 	var old: Dictionary = JSON.parse_string(before)
-	back["fire_bolt"].erase("sfx")
-	back["fire_bolt"].erase("projectile")
+	# fire_bolt already has a projectile in the core file, so compare everything else.
+	back["fire_bolt"] = old.get("fire_bolt", {})
 	if JSON.stringify(back, "", true) != JSON.stringify(old, "", true):
 		fails.append("abilities: saving changed other abilities")
 	if not sources().size() > 1:
