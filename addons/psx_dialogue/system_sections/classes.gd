@@ -48,6 +48,23 @@ static func _advancement_section(ed: PsxSystemEditor) -> void:
 	ed._hint(ed._form, "Grants are spent on the level-up screen (party menu). A milestone dialogue event {\"type\": \"ruleset\", \"advance\": true} gives everyone a level.")
 
 
+## G6: the class's sample unit (same id) written straight to the system's units.json, so the Problems entry
+## "has no sample unit" can be fixed from here. Units › that system then edits it.
+static func _create_sample_unit(ed: PsxSystemEditor, c: Dictionary) -> void:
+	var cid := str(c.get("id", ""))
+	var path := "res://data/systems/%s/units.json" % ed.sid
+	var units: Dictionary = ed.read_json(path) if FileAccess.file_exists(path) else {}
+	if units.has(cid):
+		return
+	var rec := {"name": str(c.get("name", cid)), "class": cid, "ruleset": "custom", "system": ed.sid, "kind": "character", "level": 1}
+	units[cid] = rec
+	ed.write_json(path, units)
+	if not ed._content.has("units"):
+		ed._content["units"] = {}
+	ed._content["units"][cid] = rec
+	ed._changed(true)
+
+
 static func _classes_section(ed: PsxSystemEditor) -> void:
 	ed._heading(ed._form, "Classes")
 	var hpf := str(ed.get_field("harm.hp_field", "hp"))
@@ -77,6 +94,10 @@ static func _classes_section(ed: PsxSystemEditor) -> void:
 			arr.insert(i + 1, d)
 			ed._changed(true))
 		ed._btn(r, "✕", func(): arr.remove_at(i); ed._changed(true))
+		var cid := str(c.get("id", ""))
+		if cid != "" and not ed._content.get("units", {}).has(cid):
+			ed._btn(r, "Create sample unit", func(): _create_sample_unit(ed, c)).tooltip_text = \
+				"Adds a starting unit '%s' to data/systems/%s/units.json (edit it in Story › Units)" % [cid, ed.sid]
 		ed._text(ed._row(box, "desc"), c, "desc")
 		ed._id_list(ed._row(box, "skills"), c, "skills", skills)
 		var lv := ed._sub(ed._sub(c, "levels"), "1")
