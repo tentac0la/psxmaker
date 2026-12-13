@@ -140,6 +140,21 @@ func save() -> void:
 		_status.text = "Saved " + path_for(source).trim_prefix("res://")
 
 
+## A new unit in a system's file gets that system's ruleset/system keys (I4), taken from a sibling unit,
+## so it no longer has to be copied (with its hidden fields) to get them. Files whose units carry no such
+## keys (the system is implied by the file) stay as they are.
+func _stamp_system(e: Dictionary) -> void:
+	var best: Dictionary = {}
+	for k in data:
+		var u = data[k]
+		if u is Dictionary and (u.has("system") or (u.has("ruleset") and not best.has("ruleset"))):
+			best = u
+			if u.has("system"):
+				break
+	for key in ["ruleset", "system"]:
+		if best.has(key):
+			e[key] = str(best[key])
+
 func _changed(relist := false) -> void:
 	_changed_soon()
 	if relist:
@@ -154,6 +169,8 @@ func _new_entry(copy: bool) -> void:
 		id += "_2"
 	var e: Dictionary = data[sel].duplicate(true) if copy and data.has(sel) else {}
 	e["name"] = id.trim_prefix(source + "_").replace("_", " ").capitalize() if not copy else str(e.get("name", id))
+	if not copy and table == "units" and source != "":
+		_stamp_system(e)
 	data[id] = e
 	sel = id
 	_new_name.text = ""
