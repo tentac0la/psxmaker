@@ -151,7 +151,7 @@ func _show() -> void:
 	for c in _form.get_children():
 		c.queue_free()
 	if file_id == "":
-		_hint(_form, "Pick an event on the left, or make one.")
+		_empty_state(_form, "Pick an event on the left, or make one.")
 		return
 	_heading(_form, "Event: " + file_id)
 	var r := HBoxContainer.new()

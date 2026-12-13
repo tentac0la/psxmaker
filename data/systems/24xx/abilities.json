@@ -9,7 +9,8 @@
 		"uses": "melee",
 		"range": 1.6,
 		"damage": "1d3",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"24xx_shoot": {
 		"name": "Shoot",
@@ -19,7 +20,8 @@
 		"uses": "ranged",
 		"range": 10,
 		"damage": "1d3",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"24xx_help": {
 		"name": "Help",
@@ -30,7 +32,8 @@
 		"effects": {
 			"status": "24xx_helped",
 			"rounds": 2
-		}
+		},
+		"icon": "gi:lorc/angel-wings"
 	},
 	"24xx_patch": {
 		"name": "Patch up",
@@ -40,7 +43,8 @@
 		"range": 2,
 		"amount": "1d4+1",
 		"uses": 2,
-		"animation": "fx_magic_holy_32"
+		"animation": "fx_magic_holy_32",
+		"icon": "gi:zeromancer/heart-plus"
 	},
 	"24xx_brace": {
 		"name": "Brace",
@@ -51,7 +55,8 @@
 		"effects": {
 			"status": "24xx_covered",
 			"rounds": 2
-		}
+		},
+		"icon": "gi:lorc/angel-wings"
 	},
 	"24xx_derelict_zap": {
 		"name": "Zap",
@@ -59,7 +64,8 @@
 		"type": "attack",
 		"range": 8,
 		"damage": "1d4",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"24xx_derelict_pinch": {
 		"name": "Pinch",
@@ -69,7 +75,8 @@
 		"damage": "1d4",
 		"apply_status": "24xx_rattled",
 		"status_rounds": 1,
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"24xx_derelict_slam": {
 		"name": "Slam",
@@ -77,7 +84,8 @@
 		"type": "attack",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"24xx_derelict_overload": {
 		"name": "Overload",
@@ -93,6 +101,7 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	}
 }

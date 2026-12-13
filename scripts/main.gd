@@ -477,7 +477,8 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	environment.background_color = room.background
 	sun.light_energy = room.sun_energy
 	sun.light_color = room.sun_color
-	hud.post("Entered %s." % id)
+	if room.display_name != "":
+		hud.post(room.display_name)
 	if not smoke_test and positions.is_empty():
 		GameState.save_game(party, "auto")   # autosave on entering a room
 	Audio.music(GameState.explore_music(id, room.music))

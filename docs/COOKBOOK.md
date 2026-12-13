@@ -203,7 +203,11 @@ music track, then another when it ends (never the same twice running). Only trac
 **Import art or sound packs.** PSX Room dock › Import tab: it copies the files and records the credit.
 
 **Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme
-editor). The animated menu background: `shaders/ps2_bg.gdshader`. Phone buttons: `scripts/ui/touch_bar.gd`.
+editor). Shared colours and the one panel style: `UIKit` constants and `UIKit.panel_style()` (`scripts/ui/ui_kit.gd`).
+The animated menu background: `shaders/ps2_bg.gdshader` (haze) under `scripts/ui/menu_backdrop.gd`. The game's title,
+subtitle, the scrolling diagonal wordmark (text, angle, speed, opacity) and the title-screen parade (which
+`data/sprites.json` heroes and creatures walk on, how often, how often two of them meet) are in `data/menu.json`.
+Phone buttons: `scripts/ui/touch_bar.gd`.
 
 ## Abilities: icons, sounds, projectiles
 

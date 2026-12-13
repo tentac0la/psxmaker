@@ -27,7 +27,7 @@ const RIGHT := [
 	["Turn  R", "rotate_right", "pill", GRAY, 0.5, 0.12, 0.84, 0.15],
 	["Next", "next_leader", "pill", YELLOW, 0.36, 0.36, 0.46, 0.13],
 	["", "reveal_toggle", "round", GRAY, 0.83, 0.36, 0.17, 0.17],   # open-eye icon: highlight usable things
-	["A\nEnd turn", "end_turn", "round", BLUE, 0.62, 0.74, 0.5, 0.5],
+	["A\nSkills", "ability_menu", "round", BLUE, 0.62, 0.74, 0.5, 0.5],   # in a fight: "A End turn" (see _process)
 	["B\nBack", "cancel", "round", GREEN, 0.28, 1.12, 0.36, 0.36],
 	["Start", "menu", "round", RED, 0.66, 1.42, 0.26, 0.26],
 	["Save", "quicksave", "pill", GRAY, 0.2, 1.8, 0.3, 0.13],
@@ -37,6 +37,9 @@ const RIGHT := [
 
 var _left: Control
 var _right: Control
+var _a: Button          # the big A: Skills while exploring, End turn in a fight
+var _next: Button
+var _fight := true   # forces the first _process to set the explore labels
 
 
 func _ready() -> void:
@@ -60,7 +63,13 @@ func _bar(defs: Array) -> Control:
 		b.focus_mode = Control.FOCUS_NONE
 		b.set_meta("def", d)
 		var action: String = d[1]
-		b.pressed.connect(func(): _send(action))
+		b.pressed.connect(func(): _send(str(b.get_meta("action", action))))
+		if action == "ability_menu":
+			_a = b
+		elif action == "next_leader":
+			_next = b
+		elif action == "dev" and not (OS.has_feature("editor") or "--dev" in OS.get_cmdline_user_args()):
+			b.visible = false   # dev tools are for the editor / --dev builds only
 		if action == "reveal_toggle":
 			b.tooltip_text = "Show usable things"
 			b.toggle_mode = true
@@ -70,6 +79,18 @@ func _bar(defs: Array) -> Control:
 			b.add_child(eye)
 		root.add_child(b)
 	return root
+
+
+func _process(_d: float) -> void:
+	var m := get_parent()
+	var fight: bool = m != null and m.has_method("in_combat") and m.in_combat()
+	if fight == _fight or _a == null:
+		return
+	_fight = fight
+	_a.text = "A\nEnd turn" if fight else "A\nSkills"
+	_a.set_meta("action", "end_turn" if fight else "ability_menu")
+	if _next:
+		_next.text = "Next" if fight else "Leader"
 
 
 func _send(action: String) -> void:

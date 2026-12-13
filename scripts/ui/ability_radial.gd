@@ -25,7 +25,8 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
-	_font = ThemeDB.fallback_font
+	var th := ThemeDB.get_project_theme()
+	_font = th.default_font if th and th.default_font else ThemeDB.fallback_font   # the menu theme font, like every other menu
 
 
 ## The small button that stays in the corner while the wheel is closed (mouse and touch open it here).

@@ -10,6 +10,7 @@
 		"damage": "1d8",
 		"apply_status": "pbta_drained",
 		"status_rounds": 2,
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	}
 }

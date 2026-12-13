@@ -1,11 +1,30 @@
 class_name UIKit
-## Small helpers so every screen looks the same. Replace with a Theme resource later.
+## Small helpers so every screen looks the same (with ui/n64_theme.tres).
 
-## PS2-style animated menu backdrop (shaders/ps2_bg.gdshader) on a full-screen ColorRect.
-static func backdrop(r: ColorRect) -> void:
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/ps2_bg.gdshader")
-	r.material = m
+## Palette: one set of colours for every menu.
+const NAVY := Color(0.02, 0.04, 0.14)       # panel body
+const EDGE := Color("#73a6ff")              # panel border (menus, dialogue)
+const GOLD := Color("#e8d27a")              # titles, section heads; panel border for rewards (level-up, loot)
+const HELP := Color("#b8c4e0")              # secondary text: hints, notes
+
+
+## The one panel style: translucent N64 navy with a rounded light-blue (or `border`) edge.
+static func panel_style(border := EDGE, alpha := 0.88, margin := 10) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(NAVY, alpha)
+	st.border_color = border
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(10)
+	st.set_content_margin_all(margin)
+	return st
+
+## Menu backdrop (PS2 haze + scrolling diagonal wordmark, scripts/ui/menu_backdrop.gd) inside a full-screen ColorRect.
+## `parade`: characters walk on now and then (title screen).
+static func backdrop(r: ColorRect, parade := false) -> MenuBackdrop:
+	var b := MenuBackdrop.new()
+	b.parade = parade
+	r.add_child(b)
+	return b
 
 
 static func panel(parent: Node, size: Vector2, border := Color("#73a6ff")) -> VBoxContainer:
@@ -19,7 +38,7 @@ static func panel(parent: Node, size: Vector2, border := Color("#73a6ff")) -> VB
 	var p := PanelContainer.new()
 	p.custom_minimum_size = size
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.02, 0.04, 0.14, 0.8)   # N64 menu blue (see ui/n64_theme.tres)
+	st.bg_color = Color(0.02, 0.04, 0.14, 0.95)   # N64 menu blue; near-opaque so a modal never shows the screen under it (see ui/n64_theme.tres)
 	st.border_color = border
 	st.set_border_width_all(3)
 	st.set_corner_radius_all(10)

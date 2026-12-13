@@ -150,7 +150,9 @@ func _show(node_id: String) -> void:
 	_portrait_img.texture = pr["texture"]
 	# One rule for every game: a portrait only when there's a picture (drawn art or the speaker's sprite face).
 	# Narration and talking objects show the text alone.
-	_portrait.visible = pr["texture"] != null
+	# ...and not when the speaker already stands on stage as a big figure (one face, not two)
+	var on_stage := _stage.values().any(func(v): return str(v).split(":")[0] == str(pr["id"]))
+	_portrait.visible = pr["texture"] != null and not on_stage
 	_light_stage(str(pr["id"]))
 
 	for c in _choices.get_children():
@@ -362,6 +364,10 @@ func _add_button(label: String, cb: Callable) -> void:
 	b.custom_minimum_size.y = 0
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long choices wrap inside the box (wide N64 font)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if label == "[Continue]":   # a small "next" pill in the corner, not a bar across the whole box
+		b.text = "Continue  ›"
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 	b.pressed.connect(cb)
 	_choices.add_child(b)
 

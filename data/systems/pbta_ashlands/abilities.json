@@ -8,6 +8,7 @@
 		"type": "attack",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:delapouite/vines"
 	}
 }

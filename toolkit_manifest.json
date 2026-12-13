@@ -15,6 +15,7 @@
 		"export_presets.cfg",
 		"data/rules.json",
 		"data/start.json",
+		"data/menu.json",
 		"data/audio.json",
 		"data/assets.json",
 		"data/icons.json",

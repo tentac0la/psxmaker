@@ -22,6 +22,37 @@ Not captured: credits (the screen is a CanvasLayer opened from the title; the he
 the `clash`/`ult` cinematic (timed out under Xvfb), and the 24XX/Ironsworn creators (the 5e/BRP/FitD/PbtA/FU/
 Cairn/Lancer ones were). Sound was not audible in this environment; sound notes come from reading the code.
 
+## Status after the first fix pass (December 2026)
+
+The owner changed direction on two points after this audit: the menu font is now **Russo One** (OFL, a heavy
+squared face in the spirit of the Mega Man Legends 64 start menu) instead of Titan One, and the menu backdrop
+gains a **diagonally scrolling wordmark** plus a title-screen **parade** (heroes and creatures from
+`data/sprites.json` walk on, use an ability or take a hit, and walk off; all set in `data/menu.json`,
+`scripts/ui/menu_backdrop.gd`). Mentions of Titan One below describe the screens as they were audited.
+
+Fixed in that pass (numbers refer to the top-15 list at the end):
+
+| # | Fix | Where |
+|---|-----|-------|
+| 1 | Modals are near-opaque (95 %) over a dim; level-up dim raised | `UIKit.panel`, `level_up_dialog.gd` |
+| 2 | Radial wheel uses the theme font | `ability_radial.gd` |
+| 3 | One panel style (`UIKit.panel_style`, palette constants `NAVY/EDGE/GOLD/HELP`): pause, shop, level-up (gold = reward), command menu, HUD pills | `ui_kit.gd` and callers |
+| 4 | Themed tabs, sliders, checkboxes (no more blue bar behind "Fullscreen"), item-list selection, disabled buttons keep the blue silhouette | `ui/n64_theme.tres` |
+| 5 | Party name tags only in a fight or while the reveal key is held; tags that would overlap stack upward; tags hide under dialogue | `hud.gd` |
+| 6 | Hint line shortened, right-aligned and clipped; hidden on touch, under dialogue and when paused | `hud.gd` |
+| 7 | "Entered room_a." gone: a room shows its new `display_name` (Inspector) on arrival, or nothing. The creator's companion tools were already editor-only (the audit ran from the editor binary) | `room.gd`, `main.gd` |
+| 8 | Touch pad: A = Skills while exploring, End turn in a fight; Next reads Leader outside fights; Dev only in editor / `--dev` | `touch_bar.gd` |
+| 9 | Every ability has a game-icons.net icon (271 abilities across the 5e table, data systems and rulesets; Shove and Disengage too), so the wheel no longer shows two "SH" | `data/**/abilities.json`, shove/reactions modules |
+| 12 | Status line and hover line stack (no overlap); status and turn order sit in small pills; the combat log has a backing and fades after 5 s | `hud.gd` |
+| 14 | Title menu is a narrow 300 px column (long adventure/campaign names clip), so the parade shows either side | `title_screen.gd` |
+| 15 (part) | Story editor: help text 12 px at 82 % (was 11 px at 65 %); empty form panes show a centred prompt | `story_base.gd`, `dialogue_editor.gd`, db/event/system editors |
+| also | Dialogue: no small portrait when the speaker already stands on stage; "Continue ›" is a small corner pill | `dialogue_manager.gd` |
+| also | FitD creator: "Skirmish **, Wreck *" instead of a dictionary dump | `fitd_creator.gd` |
+
+Still open: 10 (type scale as theme variations), 11 (BRP/FitD creators in the shared frame), 13 (level-up
+banner), the rest of 15 (grouping the 16 Story tabs; left alone while the forms work is in flight), item icons in
+inventory/shop, party-tab stat grid, shop list fill, and the taste items.
+
 ---
 
 ## 1. Title — `audit/title.png`

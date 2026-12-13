@@ -9,7 +9,8 @@
 		"damage": "2",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER]",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/claw-slashes"
 	},
 	"fitd_feed": {
 		"name": "Feed",
@@ -20,7 +21,8 @@
 		"anim": "slash",
 		"desc": "[PLACEHOLDER]",
 		"fitd_feed": true,
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"fitd_blade_cut": {
 		"name": "Fine Blade",
@@ -31,7 +33,8 @@
 		"anim": "slash",
 		"desc": "[PLACEHOLDER]",
 		"fitd_effect": 1,
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"fitd_pistol_shot": {
 		"name": "Pistol",
@@ -41,7 +44,8 @@
 		"damage": "2",
 		"anim": "shoot",
 		"desc": "[PLACEHOLDER]",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"fitd_blood_bolt": {
 		"name": "Blood Bolt",
@@ -58,7 +62,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"fitd_mesmerize": {
 		"name": "Mesmerize",
@@ -75,7 +80,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"fitd_terrify": {
 		"name": "Terrify",
@@ -92,7 +98,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"fitd_mist_step": {
 		"name": "Mist Step",
@@ -104,7 +111,8 @@
 			"status": "fitd_mist",
 			"rounds": 2
 		},
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"icon": "gi:darkzaitzev/running-ninja"
 	},
 	"fitd_drink_vial": {
 		"name": "Drink Vitae",
@@ -117,7 +125,8 @@
 			"status": "fitd_vitae",
 			"rounds": 1
 		},
-		"desc": "Clears 2 stress at the start of the next round."
+		"desc": "Clears 2 stress at the start of the next round.",
+		"icon": "gi:lorc/aura"
 	},
 	"fitd_gm_bite": {
 		"name": "Bite",
@@ -128,7 +137,8 @@
 		"damage": "1",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:skoll/fangs"
 	},
 	"fitd_gm_strike": {
 		"name": "Hunter's Blades",
@@ -139,7 +149,8 @@
 		"damage": "2",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/target-arrows"
 	},
 	"fitd_gm_bolt": {
 		"name": "Crossbow",
@@ -150,7 +161,8 @@
 		"damage": "2",
 		"anim": "shoot",
 		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:delapouite/bow-arrow"
 	},
 	"fitd_gm_sunfire": {
 		"name": "Sunfire",
@@ -166,7 +178,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/sun-radiations"
 	},
 	"fitd_gm_smite": {
 		"name": "Holy Smite",
@@ -177,6 +190,7 @@
 		"damage": "3",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/sun-radiations"
 	}
 }

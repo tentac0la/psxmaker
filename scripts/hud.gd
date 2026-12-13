@@ -32,9 +32,22 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
-	_status = _label(root, Vector2(6, 4), 13)
+	var top := VBoxContainer.new()   # status + hover stack, so a multi-line status never runs into the hover line
+	top.position = Vector2(6, 4)
+	top.add_theme_constant_override("separation", 1)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(top)
+	_status = _label(top, Vector2.ZERO, 12)
+	var pill := UIKit.panel_style(UIKit.EDGE, 0.7, 3)   # a small translucent pill like the rest of the HUD
+	pill.set_border_width_all(1)
+	pill.set_corner_radius_all(6)
+	pill.content_margin_left = 6
+	pill.content_margin_right = 6
+	_status.add_theme_stylebox_override("normal", pill)
 	_order = _label(root, Vector2(470, 4), 11)
-	_hover = _label(root, Vector2(6, 22), 11)
+	var opill: StyleBoxFlat = pill.duplicate()
+	_order.add_theme_stylebox_override("normal", opill)
+	_hover = _label(top, Vector2.ZERO, 11)
 	_hover.add_theme_color_override("font_color", Color("#9fe8ff"))
 	_log = RichTextLabel.new()   # top center: newest line brightest
 	_log.bbcode_enabled = true
@@ -42,13 +55,19 @@ func _ready() -> void:
 	_log.scroll_active = false
 	_log.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_log.position = Vector2(150, 46)   # under the status lines, between them and the turn order
-	_log.size = Vector2(320, 80)
+	_log.size = Vector2(320, 0)   # fit_content grows it with the lines
 	_log.add_theme_font_size_override("normal_font_size", 10)
 	_log.add_theme_constant_override("outline_size", 3)
 	_log.add_theme_color_override("font_outline_color", Color.BLACK)
+	var lpill := UIKit.panel_style(Color(0, 0, 0, 0), 0.45, 4)
+	lpill.set_border_width_all(0)
+	_log.add_theme_stylebox_override("normal", lpill)
 	root.add_child(_log)
 	_help = _label(root, Vector2(128, 462), 10)
-	_help.add_theme_color_override("font_color", Color("#aaaaaa"))
+	_help.add_theme_color_override("font_color", UIKit.HELP)
+	_help.size = Vector2(640 - 128 - 6, 14)
+	_help.clip_text = true   # never runs off the right edge
+	_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	_name_root = Control.new()
 	_name_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,6 +90,9 @@ func _ready() -> void:
 	root.add_child(_fade)
 
 
+var _log_fade: Tween
+
+
 func post(text: String) -> void:
 	print(text)
 	_lines.append(text)
@@ -82,6 +104,14 @@ func post(text: String) -> void:
 			var a := 0.45 + 0.55 * float(i + 1) / _lines.size()
 			out.append("[center][color=#%s]%s[/color][/center]" % [Color(1, 1, 1, a).to_html(true), str(_lines[i]).replace("[", "[lb]")])
 		_log.text = "".join(out)
+		# the log sits over the playfield: show it, then let it fade after a few quiet seconds
+		if _log_fade:
+			_log_fade.kill()
+		_log.modulate.a = 1.0
+		if not _log.is_inside_tree():
+			return
+		_log_fade = _log.create_tween()
+		_log_fade.tween_property(_log, "modulate:a", 0.0, 0.8).set_delay(5.0)
 
 
 ## Cutscenes: hide everything except the fade overlay.
@@ -103,11 +133,16 @@ func fade(to_black: bool, time := 0.25) -> void:
 
 func refresh(main) -> void:
 	_draw_unit_labels(main)
+	# keyboard/mouse hints: not on touch screens, not under dialogue or a menu
+	_help.visible = not (main.touch_bar and main.touch_bar.visible) and not Dialogue.active and not get_tree().paused
+	_order.visible = _order.text != ""
+	_log.visible = _log.text != ""
+	_name_root.visible = not Dialogue.active   # name tags would print over the dialogue box
 	_refresh_party(main)
 	var c: Combat = main.combat
 	if main.in_combat() and c.active and c.current:
 		var u := c.current
-		_status.text = "Round %d - %s's turn | Move %.1fm | Action: %s | Bonus: %s" % [c.round_num, u.display_name,
+		_status.text = "Round %d · %s · Move %.1fm · Action %s · Bonus %s" % [c.round_num, u.display_name,
 			u.movement_left, "ready" if u.has_action else "used", "ready" if u.has_bonus else "used"]
 		if not u.slots_max.is_empty():
 			_status.text += "\nSlots: " + u.slots_text()
@@ -117,19 +152,19 @@ func refresh(main) -> void:
 		var lines: Array = []
 		for o in c.order:
 			if o.alive:
-				lines.append(("> " if o == u else "  ") + o.display_name)
+				lines.append(("› " if o == u else "  ") + o.display_name)
 		_order.text = "\n".join(lines)
-		_help.text = {"radial": "Click: move | %s: ability wheel | 1-6: ability | RMB: cancel | Space: end turn | Q/E" % Controls.key_name("ability_menu"),
-			"command": "Click: move | Arrows: commands | 1-6: ability | RMB: cancel | Space: end turn | Q/E"}.get(_menu_style,
-			"Click: move | 1-6: ability | RMB: cancel | Space: end turn | Esc: menu (items) | Q/E")
+		_help.text = {"radial": "%s: abilities · 1-6 · RMB cancel · Space end turn" % Controls.key_name("ability_menu"),
+			"command": "Arrows: commands · 1-6 · RMB cancel · Space end turn"}.get(_menu_style,
+			"1-6: ability · RMB cancel · Space end turn · Esc menu")
 		_set_bar(main.acting_unit(), main)
 	else:
 		var leader: Unit = main.leader()
-		_status.text = "Explore | Leader: %s%s" % [leader.display_name if leader else "-", "  [SNEAKING]" if main.sneaking else ""]
+		_status.text = "%s%s" % [leader.display_name if leader else "-", "  · Sneaking" if main.sneaking else ""]
 		if main.party.any(func(u): return u.can_level_up()):
 			_status.text += "   [Level up available - press C]"
 		_order.text = ""
-		_help.text = "Click: move/talk/attack | 1-6: ability | Tab: leader | %s: show usable | Esc menu · C party · I items" % Controls.key_name("reveal")
+		_help.text = "Tab leader · %s show usable · Esc menu · C party · I items" % Controls.key_name("reveal")
 		_set_bar(main.acting_unit(), main)
 
 
@@ -166,6 +201,9 @@ func _draw_unit_labels(main) -> void:
 	var units: Array = main.all_units()
 	var cam: Camera3D = main.camera_rig.camera
 	var scale: Vector2 = main.game_rect().size / Vector2(main.subviewport.size)
+	# exploring: party tags only while the reveal key is held (the portraits show HP); in a fight everyone is tagged
+	var party_tags: bool = main.in_combat() or main.reveal_on()
+	var placed: Array = []   # Rect2s already used this frame, so bunched-up tags stack instead of overprinting
 	while _name_labels.size() < units.size():
 		var l := _label(_name_root, Vector2.ZERO, 9)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -180,6 +218,9 @@ func _draw_unit_labels(main) -> void:
 		if u.base.has("model") and u.faction == "neutral":   # still pretending to be scenery (awakened trees)
 			l.visible = false
 			continue
+		if u.faction == "party" and not party_tags:
+			l.visible = false
+			continue
 		l.visible = true
 		l.text = u.label_text()
 		var col := Color("#9fd0ff")
@@ -188,7 +229,19 @@ func _draw_unit_labels(main) -> void:
 		elif u.faction == "neutral":
 			col = Color("#e8e0a0")
 		l.add_theme_color_override("font_color", col)
-		l.position = cam.unproject_position(u.global_position + Vector3(0, 1.7, 0)) * scale - Vector2(45, 12)
+		var pos: Vector2 = cam.unproject_position(u.global_position + Vector3(0, 1.7, 0)) * scale - Vector2(45, 12)
+		var w := minf(90.0, l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 4.0)
+		var r := Rect2(pos + Vector2(45 - w / 2.0, 0), Vector2(w, 11))
+		for k in 6:   # nudge up past any tag it would overlap
+			var hit := false
+			for o in placed:
+				if r.intersects(o):
+					r.position.y = o.position.y - 11.0
+					hit = true
+			if not hit:
+				break
+		placed.append(r)
+		l.position = Vector2(pos.x, r.position.y)
 
 
 ## The system's ability menu: "radial" (default), "command" or "wheel" (the old small wheel). `-- --ability-menu <style>` overrides it.

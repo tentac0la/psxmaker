@@ -8,7 +8,8 @@
 		"range": 1.6,
 		"weapon": true,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"shoes_throw": {
 		"name": "Throw",
@@ -17,6 +18,7 @@
 		"range": 8,
 		"weapon": true,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	}
 }

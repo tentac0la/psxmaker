@@ -10,7 +10,7 @@ const REACH_PAD := 0.1
 
 
 func register() -> void:
-	GameState.abilities_db["disengage"] = {"name": "Disengage", "anim": "idle", "type": "self", "cost": "action", "range": 0,
+	GameState.abilities_db["disengage"] = {"name": "Disengage", "icon": "gi:felbrigg/dodge", "anim": "idle", "type": "self", "cost": "action", "range": 0,
 		"effects": {"status": "disengaged", "rounds": 1}, "_doc": "Added by the reactions module."}
 	rules.hook("unit_abilities", _on_unit_abilities)
 	rules.hook("before_move", _on_before_move)

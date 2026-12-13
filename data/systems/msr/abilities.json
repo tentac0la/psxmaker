@@ -11,7 +11,8 @@
 		"desc": "[PLACEHOLDER]",
 		"harm": 1,
 		"stunt": "super_strength",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"msr_shockwave": {
 		"name": "Shockwave",
@@ -26,7 +27,8 @@
 		"friendly_fire": false,
 		"uses": 1,
 		"stunt": "super_strength",
-		"animation": "fx_hit_spark_white_32"
+		"animation": "fx_hit_spark_white_32",
+		"icon": "gi:lorc/lightning-arc"
 	},
 	"msr_arc_bolt": {
 		"name": "Arc Bolt",
@@ -41,7 +43,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"msr_overload": {
 		"name": "Overload",
@@ -60,7 +63,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"msr_hundred_fists": {
 		"name": "Hundred Fists",
@@ -72,7 +76,8 @@
 		"desc": "[PLACEHOLDER]",
 		"swings": 2,
 		"stunt": "super_speed",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"msr_slipstream": {
 		"name": "Slipstream",
@@ -86,7 +91,8 @@
 			"rounds": 2
 		},
 		"ai": "opener",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"icon": "gi:lorc/aura"
 	},
 	"msr_mind_spike": {
 		"name": "Mind Spike",
@@ -103,7 +109,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/crystal-ball"
 	},
 	"msr_tk_shove": {
 		"name": "Telekinetic Shove",
@@ -118,7 +125,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/spider-web"
 	},
 	"msr_rally": {
 		"name": "Rally",
@@ -130,7 +138,8 @@
 			"heal": "3"
 		},
 		"desc": "[PLACEHOLDER] Clears 3 stress from an ally.",
-		"animation": "fx_magic_holy_32"
+		"animation": "fx_magic_holy_32",
+		"icon": "gi:zeromancer/heart-plus"
 	},
 	"msr_punch": {
 		"name": "Punch",
@@ -140,7 +149,8 @@
 		"range": 1.6,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"msr_pistol": {
 		"name": "Pistol",
@@ -150,7 +160,8 @@
 		"range": 12,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"msr_laser": {
 		"name": "Laser",
@@ -160,7 +171,8 @@
 		"range": 12,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"msr_power_fist": {
 		"name": "Power Fist",
@@ -171,6 +183,7 @@
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
 		"harm": 1,
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	}
 }

@@ -185,7 +185,7 @@ func _show() -> void:
 	for c in _form.get_children():
 		c.queue_free()
 	if sel == "" or not data.has(sel) or not data[sel] is Dictionary:
-		_hint(_form, "Pick an entry on the left, or make one.")
+		_empty_state(_form, "Pick an entry on the left, or make one.")
 		return
 	var e: Dictionary = data[sel]
 	_head = _heading(_form, "%s  (%s)" % [str(e.get("name", sel)), sel])

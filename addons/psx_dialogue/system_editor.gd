@@ -447,7 +447,7 @@ func _show() -> void:
 		c.queue_free()
 	_odds = null
 	if sid == "" or data.is_empty():
-		_hint(_form, "Pick a system on the left, or make one: type a name under the list, then New (blank) or Copy (duplicate the selected one). Nothing is opened until you choose, so edits never land in the wrong system.")
+		_empty_state(_form, "Pick a system on the left, or make one: type a name under the list, then New (blank) or Copy (duplicate the selected one). Nothing is opened until you choose, so edits never land in the wrong system.")
 		return
 	var top := HBoxContainer.new()
 	_form.add_child(top)
