@@ -33,12 +33,17 @@ static func make_all(plugin) -> Array:
 		["armor", "json", "armour stats"], ["mods", "json", "stat changes while equipped"], ["use", "json", "what using it does"],
 		["ability", "ref:abilities", "ability it grants"], ["passives", "refs:statuses"], ["icon", "text", "res://...png or sheet:name"],
 	], "5e: data/items.json; a system's in data/systems/<id>/items.json.")
+	items.make_extra = func(form: VBoxContainer, e: Dictionary): _item_extra(items, form, e)
 	out.append(items)
 
 	var statuses := Db.new()
 	statuses.name = "Statuses"
-	statuses.setup("statuses", "Statuses", [["name", "text"], ["desc", "long"], ["mods", "json", "stat changes while it lasts"]],
-		"5e: data/statuses.json; a system's in data/systems/<id>/statuses.json. Rule flags (advantage, skip_turn...) are under Other fields.")
+	statuses.setup("statuses", "Statuses", [["name", "text"], ["desc", "long"], ["mods", "json", "stat changes while it lasts"],
+		["skip_turn", "bool", "the unit loses its turns"], ["attack_disadvantage", "bool", "its attacks roll with disadvantage"],
+		["attackers_advantage", "enum:all|melee", "attacks against it roll with advantage"],
+		["ranged_attackers_disadvantage", "bool", "ranged attacks against it roll with disadvantage"],
+		["break_on_damage", "bool", "ends when the unit takes damage"], ["resist", "json", "damage types it resists, e.g. [\"fire\"]"]],
+		"5e: data/statuses.json; a system's in data/systems/<id>/statuses.json. Rarer rule flags are under Other fields.")
 	out.append(statuses)
 
 	var shops := Db.new()
@@ -77,6 +82,36 @@ static func make_all(plugin) -> Array:
 	anims.make_extra = func(form: VBoxContainer, e: Dictionary): _anim_preview(anims, form, e)
 	out.append(anims)
 	return out
+
+
+## Items: an icon preview and the bundled icon Library (G7; the Abilities tab already had one).
+static func _item_extra(ed, form: VBoxContainer, e: Dictionary) -> void:
+	var r := HBoxContainer.new()
+	form.add_child(r)
+	var l := Label.new()
+	l.text = "Icon library"
+	l.custom_minimum_size.x = 130
+	r.add_child(l)
+	var thumb := TextureRect.new()
+	thumb.custom_minimum_size = Vector2(40, 40)
+	thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	thumb.texture = AbilityFx.icon({"icon": str(e.get("icon", ""))})
+	r.add_child(thumb)
+	var b := Button.new()
+	b.text = "Library"
+	b.tooltip_text = "Pick a symbol from the bundled icon library (game-icons.net); fills Icon"
+	b.pressed.connect(func():
+		var dlg := IconPicker.new()
+		ed.add_child(dlg)
+		dlg.picked.connect(func(ref):
+			e["icon"] = str(ref)
+			ed._changed()
+			ed._show())
+		dlg.close_requested.connect(dlg.queue_free)
+		dlg.open())
+	r.add_child(b)
 
 
 static func _unit_extra(ed, plugin, form: VBoxContainer, e: Dictionary) -> void:
