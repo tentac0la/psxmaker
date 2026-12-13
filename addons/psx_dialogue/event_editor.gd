@@ -10,7 +10,7 @@ const Runner := preload("res://scripts/event_runner.gd")
 const ARGS := {
 	"dialogue": [["id", "dialogue", ""]],
 	"text": [["speaker", "text", ""], ["text", "long", ""]],
-	"choice": [["text", "text", ""]],
+	"choice": [["text", "text", "", "Prompt (optional)"]],
 	"if": [["cond", "cond", ""]],
 	"set_flag": [["flag", "flag", ""], ["value", "value", true]],
 	"add_flag": [["flag", "flag", ""], ["amount", "int", 1]],
@@ -339,6 +339,10 @@ func _move(cmds: Array, i: int, d: int) -> void:
 func _arg_widget(row: HBoxContainer, c: Dictionary, a: Array) -> void:
 	var key: String = a[0]
 	var kind: String = a[1]
+	if a.size() > 3:  # optional visible label for fields whose key alone is unclear
+		var lab := Label.new()
+		lab.text = str(a[3])
+		row.add_child(lab)
 	match kind:
 		"text", "long":
 			var e := LineEdit.new()

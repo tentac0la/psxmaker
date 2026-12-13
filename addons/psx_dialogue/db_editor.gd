@@ -161,6 +161,9 @@ func _new_entry(copy: bool) -> void:
 	_show()
 
 
+var _head: Label
+
+
 func _show() -> void:
 	for c in _form.get_children():
 		c.queue_free()
@@ -168,7 +171,7 @@ func _show() -> void:
 		_hint(_form, "Pick an entry on the left, or make one.")
 		return
 	var e: Dictionary = data[sel]
-	_heading(_form, "%s  (%s)" % [str(e.get("name", sel)), sel])
+	_head = _heading(_form, "%s  (%s)" % [str(e.get("name", sel)), sel])
 	var known := {}
 	for f in fields:
 		known[str(f[0])] = true
@@ -201,6 +204,8 @@ func _put(e: Dictionary, key: String, v) -> void:
 		e.erase(key)
 	else:
 		e[key] = v
+	if key == "name" and is_instance_valid(_head):
+		_head.text = "%s  (%s)" % [str(e.get("name", sel)), sel]
 	_changed(key == "name")
 
 

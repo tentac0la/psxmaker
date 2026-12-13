@@ -318,8 +318,10 @@ func _validate() -> void:
 				problems.append("%s: unknown unit_id '%s'" % [m.name, m.unit_id])
 			if m.dialogue != "" and not FileAccess.file_exists("res://data/dialogue/%s.json" % m.dialogue):
 				problems.append("%s: missing dialogue file '%s'" % [m.name, m.dialogue])
-			if m.faction == "neutral" and m.dialogue == "" and m.group == "":
-				problems.append("%s: neutral with no dialogue or group (can never turn hostile except by attack)" % m.name)
+			if m.event != "" and not FileAccess.file_exists("res://data/events/%s.json" % m.event):
+				problems.append("%s: missing event file '%s'" % [m.name, m.event])
+			if m.faction == "neutral" and m.dialogue == "" and m.event == "" and m.group == "":
+				problems.append("%s: neutral with no dialogue, event or group (can never turn hostile except by attack)" % m.name)
 		elif m is InteractableSpawn and not kinds.has(m.kind):
 			problems.append("%s: unknown kind '%s'" % [m.name, m.kind])
 		elif m is SurfaceSpawn and not surfaces.has(m.surface_type):
