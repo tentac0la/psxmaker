@@ -1027,6 +1027,9 @@ func selftest() -> Array:
 	set_field("advancement.xp", [10, 30])
 	set_field("advancement.level_cap", 3)
 	set_field("classes.0.desc", "A test hero.")
+	set_field("classes.0.levels.2", {"features": [{"id": "grit", "name": "Grit", "desc": "test", "skill": "act",
+		"effects": [{"when": "check", "skill": "act", "do": "bonus", "n": 1}]}]}, true)
+	expect.call(not problem_list.any(func(m): return m.contains("grit")), "class feature effects flagged")
 	add_record("backgrounds", {"id": "farmer", "name": "Farmer", "skill": "act", "desc": ""})
 	# creator steps (format 3): a list, then one step of each kind that needs fields
 	add_record("lists", {"id": "knacks", "name": "Knacks", "kind": "abilities", "entries": [{"id": "lucky", "name": "Lucky", "skill": "act"}, {"id": "brave", "name": "Brave"}]})

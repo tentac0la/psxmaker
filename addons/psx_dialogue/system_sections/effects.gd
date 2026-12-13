@@ -7,13 +7,14 @@ const _FX := preload("res://scripts/rulesets/custom/effects.gd")
 
 
 ## Effects of one pick `d` (its "effects" array), indented under the pick's row.
-static func effects_rows(ed: PsxSystemEditor, d: Dictionary, label := "    effects") -> void:
+static func effects_rows(ed: PsxSystemEditor, d: Dictionary, label := "    effects", parent: Control = null) -> void:
+	var at: Control = parent if parent != null else ed._form
 	var arr: Array = d["effects"] if d.get("effects", null) is Array else []
 	for i in arr.size():
 		if not arr[i] is Dictionary:
 			continue
 		var fx: Dictionary = arr[i]
-		var r := ed._row(ed._form, label if i == 0 else "")
+		var r := ed._row(at, label if i == 0 else "")
 		if fx.get("when", "") is Array:
 			ed._label(r, "when " + ", ".join(fx["when"]))
 		else:
@@ -43,7 +44,7 @@ static func effects_rows(ed: PsxSystemEditor, d: Dictionary, label := "    effec
 			if arr.is_empty():
 				d.erase("effects")
 			ed._changed(true))
-	var add := ed._row(ed._form, label if arr.is_empty() else "")
+	var add := ed._row(at, label if arr.is_empty() else "")
 	ed._btn(add, "+ effect", func():
 		arr.append({"when": "check", "do": "bonus", "n": 1})
 		d["effects"] = arr
