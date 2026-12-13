@@ -3,6 +3,7 @@
 PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDScript**. Read `README.md` for the full system list.
 
 ## Ground rules
+- **Claude authors no content.** Names, places, story, dialogue, descriptions, flavour text, cultures, plot and quest skeletons, line banks, example entries and art come either from an openly licensed source (CC0 / CC BY / CC BY-SA / OFL, verified on the source's page and credited in `data/assets.json` or the adventure's `credit`) and are then combined procedurally, or are left as `[PLACEHOLDER]` for the owner to write. Code, data structure (field names, empty tables, slots) and documentation are fine. List every unspecified decision under "Choices I made" in the PR body.
 - **Data first.** Content lives in `data/*.json` and `rooms/*.tscn`. Prefer a JSON field over new code.
 - **Game-system rules go through the ruleset** (`Rules.ruleset`, `scripts/rulesets/`; editor tools: `Ruleset.active()`). Don't hard-code 5e math (d20, AC, saves, proficiency, skills) in shared code; add a `Ruleset` method and implement it in `scripts/rulesets/dnd5e/ruleset.gd`. 5e table checks go in `RulesetDnd5e.validate`.
 - **Optional rules are modules** in `scripts/modules/<id>/module.gd` (extend `RuleModule`), switched on in `data/rules.json`, and load only if the active ruleset's `supports_module(id)` says so. Hook events are documented at the top of `autoload/rules.gd`.
