@@ -56,11 +56,14 @@ static func sources(rs: RulesetCustom, u) -> Array:
 	var rp = u.rs.get("picks", [])
 	if rp is Array:
 		ids.append_array(rp)
+	var want := {}
+	for x in ids:
+		want[str(x)] = true
 	for l in rs._list("lists"):
 		if not l is Dictionary:
 			continue
 		for e in l.get("entries", []):
-			if e is Dictionary and str(e.get("id", "")) in ids.map(func(x): return str(x)) and not seen.has(str(e["id"])):
+			if e is Dictionary and want.has(str(e.get("id", ""))) and not seen.has(str(e["id"])):
 				seen[str(e["id"])] = true
 				out.append(_src(e))
 				var ups = u.rs.get("upgrades", {}).get(str(e["id"]), []) if u.rs.get("upgrades", {}) is Dictionary else []
