@@ -143,9 +143,9 @@ func check_bonus(u, what: String) -> int:
 		return 0
 	if "|" in what:
 		var parts := what.split("|")
-		return _value(u, parts[1]) + adds(u, parts[0]) + adds(u, parts[2]) + _prepared(u)
+		return _value(u, parts[1]) + adds(u, parts[0]) + adds(u, parts[2]) + _prepared(u) + CustomEffects.bonus(r, u, what)
 	var st := move_stat(u, what)
-	return _value(u, st) + adds(u, what) + _prepared(u)
+	return _value(u, st) + adds(u, what) + _prepared(u) + CustomEffects.bonus(r, u, what)
 
 
 # --- Rolls --------------------------------------------------------------------------------------------

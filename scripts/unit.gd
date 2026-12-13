@@ -865,6 +865,8 @@ func take_damage(amount: int, element := "") -> int:
 			if GameState.statuses_db.get(st["id"], {}).get("break_on_damage", false):
 				remove_status(st["id"])
 	update_label()
+	if amount > 0:
+		Rules.ruleset.on_harm_taken(self, amount)
 	if hp <= 0 and Rules.ruleset.on_zero_hp(self, maxi(amount - hp_before, 0)):
 		update_label()   # the ruleset kept it standing (Lancer structure damage refills hp)
 	elif hp <= 0:

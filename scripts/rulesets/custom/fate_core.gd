@@ -372,7 +372,7 @@ func check_label(what: String) -> String:
 
 func check_bonus(u, what: String) -> int:
 	var ap := approach_for(what)
-	return rating(u, ap) + stunt_bonus(u, ap)
+	return rating(u, ap) + stunt_bonus(u, ap) + CustomEffects.bonus(r, u, what)
 
 
 func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:

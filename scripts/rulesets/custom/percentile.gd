@@ -220,7 +220,7 @@ func check_bonus(u, what: String) -> int:
 	var st := what.trim_prefix("save_")
 	if st in characteristics() or stat_map().has(st):
 		return characteristic(u, st) * int(_num("characteristic_roll_mult", 5))
-	return skill_pct(u, what)
+	return skill_pct(u, what) + CustomEffects.bonus(r, u, what)
 
 
 func roll_die() -> Dictionary:

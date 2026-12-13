@@ -240,6 +240,46 @@ Named lists that `picks`/`gear` steps and level-up picks choose from:
 - An entry grants: `abilities` (ids, added to the unit through `Unit.rs["abilities"]`), `items` (`{id: n}` added to the
   party inventory), `skill` (trained, `Unit.rs["skills"]`), `status` (a lasting passive; creator only, not level-up).
 
+## effects (on any pick, optional)
+Structured effects that make a pick's card text do something, run by one interpreter
+(`scripts/rulesets/custom/effects.gd`) for every custom family. A pick is: a `lists` entry the unit took,
+a FitD special (`fitd.playbooks.<id>.specials.<id>`), a Fate stunt (`fate_core.stunts[]`), a class feature
+(`classes[].levels.<n>.features[]`, up to the unit's level). Picks whose record lives outside system.json
+(Lancer talents and systems, statuses, items, abilities) get theirs from the top-level map
+`"pick_effects": {"<id>": [effects]}` (abilities already use `"effects"` for their own on-use block).
+
+`"effects": [{"when": trigger, "if"?: condition, "do": result, ...params}]`
+
+| when | fires |
+|---|---|
+| `check` | any check (narrow with `"skill"` / `"move"`: an id or a list) |
+| `strong_hit` / `weak_hit` / `miss` | the check's (or attack roll's) outcome: critical/success, partial, fail/fumble |
+| `attack` | the unit attacks (bonus/advantage: before the roll; other results after) |
+| `hit` / `kill` | the unit's attack hit / dropped the target |
+| `take_harm` | the unit lost hp |
+| `rest` | a long rest |
+| `turn_start` / `combat_start` | the unit's turn begins / a fight begins |
+| `always` | with bonus/extra_die/advantage/disadvantage: every check (narrowed by skill/move) |
+
+`when` may be a list (`["strong_hit", "weak_hit"]` = "on a hit").
+
+| do | params | does |
+|---|---|---|
+| `bonus` | `n` | +n to the roll, in the family's own units (dice for pools, % for percentile) |
+| `extra_die` | `n` | +n dice (pool families); elsewhere the same as bonus |
+| `reroll` | | once per check, on a miss: roll again and keep the new result |
+| `advantage` / `disadvantage` | | the family's advantage |
+| `resource` | `resource`, `n` | +-n of a meter (`momentum`, `supply`...), `hp`, `xp` (party XP), or a number in the unit's rules state (`stress`, `fp`) |
+| `status` | `status`, `rounds`, `to` | apply a status to `self` (default) or the `target` |
+| `damage` | `n` or `dice`, | extra damage to the target (hit/kill/attack) |
+| `set_flag` | `flag`, `value` | set a story flag (default true) |
+
+`"if"` is a condition (`ironsworn_supply > 0`). Each applied effect is posted to the log as
+"Wayfinder: +1 momentum". The validator checks triggers, results, resource/status ids and skill/move ids.
+Dialogue and event conditions can test picks with `has_pick_<id>` (a living party member has it), so a
+narrative-only pick can still unlock a choice. The form edits effects under each list entry, FitD
+special and Fate stunt, plus the "Pick effects" section.
+
 ## creator (format 3: ordered steps)
 `{"steps": [step, ...]}`. The creator (`scenes/custom_creator.tscn`, `scripts/rulesets/custom/creator.gd`; its state
 and checks are `CustomCreator`, `scripts/rulesets/custom/creator_model.gd`) draws one tab per step, in order; steps

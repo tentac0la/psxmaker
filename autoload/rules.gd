@@ -17,6 +17,8 @@ extends Node
 ##   ability_used(ctx)     ctx.user, ctx.ability_id, ctx.ability, ctx.target, ctx.combat (after the cost is spent, before it resolves)
 ##   ai_turn(ctx)          ctx.unit, ctx.combat (an AI unit's turn, after its openers; async ok)
 ##   combat_end(ctx)       ctx.combat, ctx.party_alive (a fight just ended)
+##   combat_start(ctx)     ctx.combat, ctx.units (turn order, after initiative)
+##   turn_start(ctx)       ctx.unit, ctx.combat (before a unit acts)
 ## Handlers receive one Dictionary they may modify. Async handlers are awaited in order.
 
 signal flag_changed(flag_name: String, value)
@@ -226,6 +228,11 @@ func _value(n: String):
 		var want := n.substr(12)
 		for u in GameState.party_ref:
 			if is_instance_valid(u) and str(u.cls) == want:
+				return true
+		return false
+	if n.begins_with("has_pick_"):   # has_pick_wayfinder: a living party member has that pick (custom ruleset effects)
+		for u in GameState.party_ref:
+			if is_instance_valid(u) and ruleset.has_pick(u, n.substr(9)):
 				return true
 		return false
 	if n.begins_with("has_"):   # has_watch_key: the party carries at least one

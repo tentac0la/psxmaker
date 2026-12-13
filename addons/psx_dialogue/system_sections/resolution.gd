@@ -1,5 +1,6 @@
 @tool
 extends RefCounted
+const _Effects := preload("res://addons/psx_dialogue/system_sections/effects.gd")
 ## Systems editor: resolution, opposed rolls, family sections, bands and their odds.
 ## Split out of addons/psx_dialogue/system_editor.gd: static functions taking the PsxSystemEditor as `ed`;
 ## %s keeps a forward with the same signature for each.
@@ -156,6 +157,7 @@ static func _fitd_section(ed: PsxSystemEditor) -> void:
 	for k in ["playbooks", "crews"]:
 		row = ed._row(ed._form, k)
 		ed._label(row, ", ".join(ed._sub(c, k).keys().filter(func(x): return not str(x).begins_with("_"))) + "  (edit in system.json)")
+	_Effects.fitd_specials(ed, c)
 
 
 ## family fate_core: the "fate_core" section (docs/system_format.md, "Fate Core"). The approaches are the stats.
@@ -188,6 +190,7 @@ static func _fate_core_section(ed: PsxSystemEditor) -> void:
 	ed._hint(ed._form, "Stunts: +bonus to an ability naming the stunt, or (checks) to any roll of these approaches.")
 	ed._records(ed._form, c["stunts"], [{"k": "id"}, {"k": "name"}, {"k": "approaches", "t": "ids", "o": ed._ids("stats")}, {"k": "bonus", "t": "int", "d": 2},
 		{"k": "checks", "t": "bool"}, {"k": "desc"}], {"id": "", "name": "", "approaches": [], "bonus": 2, "checks": false})
+	_Effects.fate_stunts(ed, c["stunts"])
 	ed._hint(ed._form, "Archetypes (the creator): sample unit, stress, stunts, aspects, abilities, and the order the approach array fills.")
 	var st_ids: Array = c["stunts"].map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
 	ed._records(ed._form, c["archetypes"], [{"k": "id"}, {"k": "name"}, {"k": "unit", "t": "enum", "o": [""] + ed._content_ids("units")},

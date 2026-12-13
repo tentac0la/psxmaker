@@ -68,7 +68,7 @@ use their own stat or skill ids), a DC, and which lines success / failure go to.
 
 **Make something happen once.** Set a flag in the line (`set: {"door_open": true}`) and hide the choice
 or line later with a condition (`if: "!door_open"`). Conditions: `flag`, `!flag`, `a and b`, `a or b`,
-`gold >= 50`, `has_<item id>`. Unlock something after a fight with `<room id>_cleared`.
+`gold >= 50`, `has_<item id>`, `has_pick_<pick id>` (a party member took that asset/stunt/special; custom systems). Unlock something after a fight with `<room id>_cleared`.
 
 **A speech when you walk into a room.** Make a cutscene (Story › Cutscenes) whose steps `say` a dialogue,
 and put a Cutscene marker at the room's arrival spot (PSX Room dock › Build › Cutscene).

@@ -274,6 +274,16 @@ func after_check(_u, _what: String, _r: Dictionary) -> void:
 	pass
 
 
+## Does the unit have this pick (custom ruleset effects language)? Conditions: has_pick_<id>. Default: no.
+func has_pick(_u, _id: String) -> bool:
+	return false
+
+
+## The unit just took `amount` harm (after soak). Custom: "take_harm" effects. Default: nothing.
+func on_harm_taken(_u, _amount: int) -> void:
+	pass
+
+
 ## Saving throw / resistance roll against an effect.
 func saving_throw(u, stat: String, dc: int, advantage := false) -> Dictionary:
 	return check(u, stat, dc, advantage)

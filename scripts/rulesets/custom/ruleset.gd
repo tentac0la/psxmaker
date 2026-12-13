@@ -164,6 +164,7 @@ static func normalized(raw: Dictionary) -> Dictionary:
 
 ## Editor (Story > Systems): use an unsaved system dict (raw, format 1 or 2) as system `sid`.
 func set_system_data(sid: String, raw: Dictionary) -> void:
+	CustomEffects._any.clear()
 	_cache[sid] = normalized(raw)
 	_mc.clear()
 
@@ -581,6 +582,7 @@ func set_meter(u, rid: String, v: int) -> void:
 
 
 func on_long_rest(u) -> void:
+	CustomEffects.fire(self, u, "rest")
 	if _eng:
 		_eng.on_long_rest(u)
 		return
@@ -636,7 +638,8 @@ func _result_dict(r: Dictionary, dc: int) -> Dictionary:
 
 
 func check(u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:
-	return _Resolution.check(self, u, what, dc, advantage, disadvantage)
+	return CustomEffects.run_check(self, u, what, advantage, disadvantage,
+		func(a: bool, d: bool) -> Dictionary: return _Resolution.check(self, u, what, dc, a, d))
 
 
 func _check(u, what: String, dc: int, advantage: bool, disadvantage: bool, invoke: Array) -> Dictionary:
@@ -652,11 +655,27 @@ func _xp_on_fail(u, result: String) -> void:
 ## A coroutine (the fate_core family opens its roll screen): the dialogue box awaits it. Callers that can't
 ## await (tests) use check_def_sync, which every other family runs.
 func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
-	return await _Resolution.check_def(self, u, c, dc, advantage)
+	var what := str(c.get("skill", ""))
+	var r: Dictionary = await _Resolution.check_def(self, u, c, dc, advantage or CustomEffects.adv(self, u, what) > 0)
+	CustomEffects.after_roll(self, u, what, r)
+	return r
 
 
 func check_def_sync(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
-	return _Resolution.check_def_sync(self, u, c, dc, advantage)
+	var what := str(c.get("skill", ""))
+	var r := _Resolution.check_def_sync(self, u, c, dc, advantage or CustomEffects.adv(self, u, what) > 0)
+	CustomEffects.after_roll(self, u, what, r)
+	return r
+
+
+## Effects language (scripts/rulesets/custom/effects.gd): does the unit have this pick?
+func has_pick(u, id: String) -> bool:
+	return u != null and CustomEffects.has_pick(self, u, id)
+
+
+func on_harm_taken(u, amount: int) -> void:
+	if amount > 0:
+		CustomEffects.fire(self, u, "take_harm")
 
 
 func stat_save(u, stat: String, dc: int) -> bool:

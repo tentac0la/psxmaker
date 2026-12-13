@@ -316,7 +316,7 @@ func check_bonus(u, what: String) -> int:
 	var k := what.trim_prefix("save_")
 	if k in HASE or k in STAT_HASE:
 		return hase_value(u, k)
-	return 2 * int(info.get("triggers", {}).get(what, 0))
+	return 2 * int(info.get("triggers", {}).get(what, 0)) + (CustomEffects.bonus(owner_rs, u, what) if owner_rs else 0)
 
 
 ## How many difficulty dice a dialogue DC means (negative = accuracy). DC 10 is a plain roll.
