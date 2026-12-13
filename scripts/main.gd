@@ -89,6 +89,7 @@ func _ready() -> void:
 		var q: Dictionary = GameState.quests_db.get(qid, {})
 		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
 		hud.post("%s: %s" % [tag, q.get("name", qid)]))
+	GameState.quest_announce.connect(func(_qid, text): hud.post(text))
 	var camp_at := OS.get_cmdline_user_args().find("--campaign")   # play a campaign: -- --campaign sampler [--chapter <adventure>]
 	if camp_at >= 0 and camp_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
 		var ch_at := OS.get_cmdline_user_args().find("--chapter")

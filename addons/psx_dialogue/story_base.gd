@@ -150,6 +150,13 @@ func known_flags() -> Array:
 			seen[str(q[qid]["flag"])] = true
 	for f in GameData.table("start").get("flags", {}):
 		seen[f] = true
+	for qid in GameData.file_ids("res://data/quests", "json"):   # staged quests: quest_<id> (stage number / 99 / -1)
+		seen["quest_" + qid] = true
+	for fid in GameData.table("factions"):   # faction affinity: faction_<id>
+		if not str(fid).begins_with("_"):
+			seen["faction_" + str(fid)] = true
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		seen[rid + "_cleared"] = true
 	var out := seen.keys()
 	out.sort()
 	return out

@@ -20,11 +20,14 @@ extends Node
 ##   {"cmd": "travel", "room": "r", "spawn": "s", "text": ""}
 ##   {"cmd": "wait", "seconds": 1.0}                       {"cmd": "fade_out", "time": 0.4} / {"cmd": "fade_in"}
 ##   {"cmd": "end_adventure", "title": "...", "text": "..."}
+##   {"cmd": "quest_start", "quest": "<id>"}                {"cmd": "quest_advance", "quest": "<id>", "stage": ""}
+##   {"cmd": "quest_complete", "quest": "<id>"}             {"cmd": "quest_fail", "quest": "<id>"}
+##     (staged quests, data/quests/<id>.json; quest_advance with no stage finishes the current one)
 
 const DIR := "res://data/events"
 const COMMANDS := ["dialogue", "text", "choice", "if", "set_flag", "add_flag", "give_item", "take_item",
 	"give_gold", "heal_party", "combat", "cutscene", "sfx", "music", "travel", "wait", "fade_out", "fade_in",
-	"end_adventure"]
+	"end_adventure", "quest_start", "quest_advance", "quest_complete", "quest_fail"]
 
 signal event_finished(id: String)
 
@@ -164,5 +167,13 @@ func _do(c: Dictionary) -> void:
 		"end_adventure":
 			_stop = true
 			await main._on_dialogue_event({"type": "end_adventure", "title": str(c.get("title", "The End")), "text": str(c.get("text", ""))})
+		"quest_start":
+			QuestBook.start(GameState, str(c.get("quest", "")))
+		"quest_advance":
+			QuestBook.advance(GameState, str(c.get("quest", "")), str(c.get("stage", "")))
+		"quest_complete":
+			QuestBook.complete(GameState, str(c.get("quest", "")))
+		"quest_fail":
+			QuestBook.fail(GameState, str(c.get("quest", "")))
 		var other:
 			push_warning("Unknown event command '%s'" % other)

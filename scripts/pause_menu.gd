@@ -261,6 +261,9 @@ func _refresh_journal() -> void:
 			done.append(line + ("  [color=#7aff8a](done)[/color]" if st == 99 else "  [color=#ff7a7a](failed)[/color]"))
 		else:
 			active.append(line)
+	var staged := QuestBook.journal(GameState)
+	active.append_array(staged[0])
+	done.append_array(staged[1])
 	var t := NoirStory.journal() if GameState.adventure == "noir_case" else ""
 	var watch = GameState.adventures().get(GameState.adventure, {}).get("watch_flags", {})
 	if watch is Dictionary:

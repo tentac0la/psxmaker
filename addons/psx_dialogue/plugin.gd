@@ -10,6 +10,7 @@ const Systems := preload("res://addons/psx_dialogue/system_editor.gd")
 const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
 const Events := preload("res://addons/psx_dialogue/event_editor.gd")
+const StagedQuests := preload("res://addons/psx_dialogue/staged_quest_editor.gd")
 const DbTabs := preload("res://addons/psx_dialogue/db_tabs.gd")
 
 var panel: TabContainer
@@ -21,6 +22,7 @@ var systems: Control
 var campaigns: Control
 var abilities: Control
 var events: Control
+var staged_quests: Control
 var db_tabs: Array = []   # Units, Items, Statuses, Shops, Classes, Animations (db_editor.gd)
 
 
@@ -32,7 +34,7 @@ func _enter_tree() -> void:
 	cutscenes = Cutscenes.new()
 	cutscenes.name = "Cutscenes"
 	quests = Quests.new()
-	quests.name = "Quests"
+	quests.name = "Flag quests"
 	adventures = Adventures.new()
 	adventures.name = "Adventures"
 	systems = Systems.new()
@@ -43,8 +45,10 @@ func _enter_tree() -> void:
 	abilities.name = "Abilities"
 	events = Events.new()
 	events.name = "Events"
+	staged_quests = StagedQuests.new()
+	staged_quests.name = "Quests"
 	db_tabs = DbTabs.make_all(self)
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events] + db_tabs:
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
 		ed.plugin = self
 		panel.add_child(ed)
 	EditorInterface.get_editor_main_screen().add_child(panel)
@@ -72,7 +76,7 @@ func _make_visible(visible: bool) -> void:
 	if panel:
 		panel.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events] + db_tabs:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
 				ed.refresh_files()
 
 
@@ -173,6 +177,9 @@ func _system_selftest() -> void:
 	var fails: Array = systems.selftest()
 	fails.append_array(abilities.selftest())
 	fails.append_array(await events.selftest())
+	var sq: String = staged_quests.selftest()
+	if sq != "ok":
+		fails.append("staged quests: " + sq)
 	for t in db_tabs:
 		fails.append_array(await t.selftest())
 	print("[system-selftest] OK" if fails.is_empty() else "[system-selftest] FAIL: " + " | ".join(fails))
