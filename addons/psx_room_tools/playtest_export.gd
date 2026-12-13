@@ -103,12 +103,7 @@ func playtest_open_room() -> void:
 func _run(room: String, spawn: String, adventure: String) -> void:
 	if EditorInterface.get_edited_scene_root() and EditorInterface.get_edited_scene_root().scene_file_path != "":
 		EditorInterface.save_scene()
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, playtest_args(room, spawn, adventure))
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	await PlaytestLaunch.play_with_args("res://scenes/main.tscn", playtest_args(room, spawn, adventure))
 
 
 # --- Export -----------------------------------------------------------------------------------

@@ -382,12 +382,7 @@ func play(from_adv: String) -> void:
 	if sel == "":
 		return
 	save()
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, "-- --campaign %s%s" % [sel, (" --chapter " + from_adv) if from_adv != "" else ""])
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	await PlaytestLaunch.play_with_args("res://scenes/main.tscn", "-- --campaign %s%s" % [sel, (" --chapter " + from_adv) if from_adv != "" else ""])
 
 
 ## godot --headless --editor --path . -- --psx-campaign-selftest: build, edit, check and save a campaign through the

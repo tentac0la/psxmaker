@@ -129,10 +129,23 @@ static func launch_candidates(host: Control, cs: Array, action: String) -> void:
 
 ## Runs scenes/main.tscn with these user args for one launch, then restores the project's run args.
 static func run(args: String) -> void:
+	print("[playtest] ", args)
+	await play_with_args("res://scenes/main.tscn", args)
+
+
+## Plays `scene` with `args` as editor/run/main_run_args for one launch, then restores the setting and
+## project.godot's original text (setting and restoring the key reorders [gui] and leaves a stray diff, I7).
+static func play_with_args(scene: String, args: String) -> void:
 	var key := "editor/run/main_run_args"
+	var text := FileAccess.get_file_as_string("res://project.godot")
 	var old := str(ProjectSettings.get_setting(key, ""))
 	ProjectSettings.set_setting(key, args)
-	print("[playtest] ", args)
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
+	EditorInterface.play_custom_scene(scene)
 	await Engine.get_main_loop().create_timer(3.0).timeout
 	ProjectSettings.set_setting(key, old)
+	ProjectSettings.save()
+	if text != "" and FileAccess.get_file_as_string("res://project.godot") != text:
+		var f := FileAccess.open("res://project.godot", FileAccess.WRITE)
+		if f:
+			f.store_string(text)
+			f.close()
