@@ -50,7 +50,7 @@ abilities table links there).
 ## ui (optional)
 | Field | Type | Notes |
 |---|---|---|
-| `ability_menu` | enum `radial` \| `command` | the combat ability menu (see `docs/COOKBOOK.md`); absent = the small hotbar wheel. 5e: `data/rules.json` `"ability_menu"` |
+| `ability_menu` | enum `radial` \| `command` \| `wheel` | the combat ability menu (see `docs/COOKBOOK.md`); absent = `radial` (the big wheel); `wheel` = the old small hotbar wheel. 5e: `data/rules.json` `"ability_menu"` |
 
 Code: `scripts/ui/ability_radial.gd`, `scripts/ui/ability_command.gd`, chosen in `Hud._set_bar` via `Ruleset.ability_menu()`.
 
