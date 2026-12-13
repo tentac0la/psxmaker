@@ -4,7 +4,19 @@ A rough, runnable base for a PS1-style tactical RPG: BG3/DOS2-style free movemen
 billboard sprites, rotating isometric camera, and a visual-novel dialogue layer.
 System architecture, TTRPG mechanics, demo adventures, and Creative Commons asset curation by tentac0la. GDScript implementation was written in collaboration with Claude and reviewed for modularity and clean data separation. PRs and idiomatic GDScript improvements from Godot veterans are very welcome!"
 
-**Docs:** `docs/COOKBOOK.md` (how do I…?), `docs/DEVELOPER.md` (working in GDScript / JSON directly), `docs/system_format.md` (data-driven systems).
+**Start here:** `docs/QUICKSTART.md` (zero to a first room, NPC, fight, playtest and export).
+
+**Module overview.** The toolkit is the engine (`autoload/`, `scripts/`, `ui/`, `scenes/`, `shaders/`), the
+editors (`addons/psx_room_tools` = PSX Room dock, `addons/psx_dialogue` = Story screen: Dialogue, Cutscenes,
+Quests, Flag quests, Adventures, Campaigns, Systems, Abilities, Events and the Units / Items / Statuses / Shops /
+Factions / Classes / Animations database tabs), tools (`tools/`: room builders, asset importer, new project,
+demo content, data upgrade) and a content library (5e SRD tables, data-driven rule systems in
+`data/systems/`, art, audio). The adventures that ship with it are demos: `toolkit_manifest.json` lists what is
+engine, library, demo and example, and `tools/demo_content.gd` removes the demos. Data files are versioned
+(`scripts/data_formats.gd`, `CHANGELOG.md`). Story systems: staged quests (`data/quests/`), factions with
+affinity and shop prices (`data/factions.json`), a world map room template, RPG Maker-style events.
+
+**Docs:** `docs/QUICKSTART.md`, `docs/COOKBOOK.md` (how do I…?), `docs/DEVELOPER.md` (working in GDScript / JSON directly), `docs/system_format.md` (data-driven systems).
 The form-based walkthrough is the "Tutorial: building Cairn in the Systems form" doc.
 
 ## Getting the code
@@ -496,11 +508,15 @@ Notes:
 - Equipment can change how the creator-made character looks: add `"visual": {"armor": "plate", "colors": {"armor": "#9aa0b0"}}` to an item in items.json.
 
 ## Writing dialogue, cutscenes and quests (Story screen)
-Click **Story** at the top of the Godot editor (next to 2D / 3D / Script). It has three tabs: Dialogue, Cutscenes, Quests.
+Click **Story** at the top of the Godot editor (next to 2D / 3D / Script). Its tabs include Dialogue, Cutscenes, Quests, Flag quests, Adventures, Events and the database tabs.
 
 **Cutscenes:** a list of steps played top to bottom: lines of dialogue, a whole conversation, camera moves (look at a character, zoom, turn), walks, turns, animations, pauses, fades, cinematic mode, flags, sounds, music. Add steps from the dropdown, reorder with the arrows, and click Test in game. Plays-once flag and an optional condition at the top. Characters are picked from the units placed in your rooms.
 
-**Quests:** name, stage flag, journal text per stage (1, 2, 3..., done, failed), and optional automatic moves ("when room_c_cleared, go to done"). A quest moves when its flag is set from anywhere.
+**Quests:** staged quests in `data/quests/<id>.json`: stages with journal text, objectives that tick from conditions, rewards on each stage and on completion, start / fail conditions; events start, advance, complete or fail them (COOKBOOK › Quests).
+
+**Flag quests:** the older format (`data/quests.json`): name, stage flag, journal text per stage (1, 2, 3..., done, failed), and optional automatic moves ("when room_c_cleared, go to done"). A quest moves when its flag is set from anywhere.
+
+**Factions:** `data/factions.json` (Story › Factions): affinity flags `faction_<id>`, members by allegiance, hostility and shop prices (COOKBOOK › Factions and prices).
 
 **Dialogue:**
 - **Left:** your conversations. Type a name and click **New** to start one.

@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Lancer units (merged into units.json by GameData.content). Pilots: class = pilot class (scripts/rulesets/custom/lancer.gd class_table), stats = HASE on STR/DEX/INT/CON. Enemies: lancer.npc names a system.json lancer.npc_classes entry; weapons are listed in abilities.",
 	"ln_pilot_everest": {
 		"name": "Anvil",

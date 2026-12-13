@@ -385,6 +385,16 @@ static func validate() -> Array:
 			if step.has("say") and not FileAccess.file_exists("res://data/dialogue/%s.json" % step["say"]):
 				p.append("cutscene %s: dialogue '%s' missing" % [f, step["say"]])
 	warnings = []
+	# data formats (scripts/data_formats.gd): newer than this toolkit = problem; older = upgraded on load (warning)
+	for fst in DataFormats.stale():
+		if int(fst[1]) > int(fst[2]):
+			p.append("%s: data format %d is newer than this toolkit's %d" % fst)
+		else:
+			warnings.append("%s: data format %d (current %d): upgraded on load; Story › Adventures › Upgrade data files saves it" % fst)
+	var man := GameState.load_json("res://toolkit_manifest.json") if FileAccess.file_exists("res://toolkit_manifest.json") else {}
+	for ex in man.get("examples", []):   # toolkit_manifest.json examples (deleting them is fine: a warning)
+		if not FileAccess.file_exists("res://" + str(ex).split(" ")[0]):
+			warnings.append("toolkit_manifest.json: example '%s' is gone; remove it from the list" % ex)
 	_check_adventure_music(advs, p)
 	_check_companion_classes(advs)
 	_check_cutscene_cameras(room_ids)

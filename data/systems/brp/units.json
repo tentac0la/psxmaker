@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "BRP sample characters (one per professional archetype) and a small creature pool, merged into units_db. \"ruleset\": \"brp\" marks a BRP stat block. stats: STR CON SIZ INT POW DEX APP. skills: full percentages (missing = the skill's base). armor: points subtracted from each hit. parry: the skill used to parry (else Dodge). Story text is [PLACEHOLDER].",
 	"brp_soldier": {
 		"name": "Soldier",

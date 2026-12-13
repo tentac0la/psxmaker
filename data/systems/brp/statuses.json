@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "BRP statuses, merged into statuses_db.",
 	"brp_warded": {
 		"name": "Warded",

@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "mods: stat deltas while active (hp ac speed str dex con int wis cha = score bonus; hit dmg spell_dmg attacks crit). on_turn_start: {heal|damage: dice, element}. resist: elements halved. skip_turn: loses turns. break_on_damage: removed when hurt. attackers_advantage: 'melee' (prone) / 'all' (asleep, stunned). ranged_attackers_disadvantage: true (prone). attack_disadvantage: own attacks at disadvantage. extra_damage_taken: dice added to hits against the bearer. stand_cost: movement spent at turn start to get up (prone). self_advantage: 'melee'|'spell'|'all' (own attacks). attackers_disadvantage: 'all' (Dodge). unarmored_defense: stat added to 10+DEX AC with no armor. save_advantage: stat. save mod: + to all saves. sneak_attack: dice or {level: dice}, once per turn with advantage or an ally next to the target. bonus_vs_wounded: dice once per turn vs hurt targets. conditional_rider: {needs: [status ids], dice}. evasion, sculpt_spells, savage_attacker: true. on_kill_temp_hp: stat. grants: abilities while active. resist 'physical' = weapon damage. hp_per_level, initiative mods.",
 	"regen": {
 		"name": "Regeneration",

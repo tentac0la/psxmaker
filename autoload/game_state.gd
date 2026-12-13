@@ -252,7 +252,7 @@ func load_json(path: String) -> Dictionary:
 		return {}
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary:
-		return parsed
+		return DataFormats.migrate(DataFormats.kind_of(path), parsed)   # older data formats upgrade on load
 	push_error("Bad JSON in " + path)
 	return {}
 

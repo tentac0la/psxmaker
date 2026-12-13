@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "fitd gear. load: how heavy (sheet). fitd: {armor n (harm reductions per fight), bonus_die [actions], effect_up [actions]}.",
 	"fitd_blade": {
 		"name": "Fine Blade",

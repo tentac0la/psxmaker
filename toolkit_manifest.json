@@ -1,0 +1,88 @@
+{
+	"_doc": "What is toolkit and what is bundled demo content. tools/demo_content.gd reads this: list (default) shows the demo files, --apply removes them (rooms, their dialogue/cutscenes/events, the adventures.json and campaigns.json entries) and keeps everything still used by non-demo content. Library = rules content you can build on (5e SRD tables, data systems, art, audio): kept. Examples = small labelled samples of a feature (EXAMPLE in the file); safe to delete by hand.",
+	"format": 1,
+	"engine": [
+		"autoload/",
+		"scripts/",
+		"addons/",
+		"shaders/",
+		"ui/",
+		"scenes/",
+		"tools/",
+		"rooms/camp.tscn",
+		"rooms/world_map_template.tscn",
+		"project.godot",
+		"export_presets.cfg",
+		"data/rules.json",
+		"data/start.json",
+		"data/audio.json",
+		"data/assets.json",
+		"data/icons.json",
+		"data/sprites.json",
+		"data/appearance.json",
+		"data/portraits.json",
+		"data/surfaces.json",
+		"data/interactables.json",
+		"data/props.json",
+		"data/lpc_characters.json",
+		"data/animations.json",
+		"data/factions.json",
+		"data/shops.json"
+	],
+	"library": [
+		"data/units.json",
+		"data/items.json",
+		"data/abilities.json",
+		"data/statuses.json",
+		"data/classes.json",
+		"data/spell_lists.json",
+		"data/feats.json",
+		"data/backgrounds.json",
+		"data/deities.json",
+		"data/clashes.json",
+		"data/rulesets/",
+		"data/systems/",
+		"art/",
+		"audio/"
+	],
+	"demo_adventures": [
+		"island",
+		"brp_horror",
+		"pbta_hunters",
+		"pbta_capes",
+		"pbta_neon",
+		"pbta_ashlands",
+		"pbta_hearth",
+		"shoes_demo",
+		"mouse_heist",
+		"ironsworn",
+		"fitd_vampires",
+		"majestic",
+		"lancer",
+		"24xx_derelict",
+		"noir_case",
+		"fu_tot",
+		"cairn_feast"
+	],
+	"demo_rooms": [
+		"room_a",
+		"room_b",
+		"room_c"
+	],
+	"demo_campaigns": [
+		"sampler"
+	],
+	"demo_code": [
+		"scripts/noir/",
+		"data/noir/",
+		"scripts/tests/",
+		"tools/build_*_rooms.gd"
+	],
+	"examples": [
+		"data/quests/example_quest.json",
+		"data/events/example_quest_event.json",
+		"data/factions.json example_guild",
+		"data/animations.json example_hit",
+		"tools/build_world_map_template.gd"
+	]
+}

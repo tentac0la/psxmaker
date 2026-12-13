@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Campaigns: adventures (adventures.json) chained into chapters, edited in Story > Campaigns. Fields: name, desc (context blurb), credit, start (adventure id), ending {title, text}, carry {party, companions, level, xp, gold, items, flags} (README 'Campaigns'), chapters: [{adventure, title, intro, carry? (overrides when entering this chapter), next: [{to: adventure id or \"end\", if: condition, label, choice?: true (player picks among true choice options)}]}]. Run one: godot --path . -- --campaign <id> [--chapter <adventure id>].",
 	"sampler": {
 		"name": "Sampler: Cheese, Stars and Bones",

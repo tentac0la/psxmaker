@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Temple of Tot: entering the idol chamber, Giles Fishburne makes his offer (deal, duel or fight).",
 	"once_flag": "tot_giles_seen",
 	"steps": [

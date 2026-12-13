@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "PbtA actions shared by every pack (moves as tactical actions). move: the move id rolled (the pack's moves; its stat). CLASS = the playbook damage die. gm_move: on a monster ability, the GM move it stands for (pack gm_moves). piercing N ignores N armor.",
 	"pbta_hack_and_slash": {
 		"name": "Strike",

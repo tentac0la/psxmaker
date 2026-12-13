@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "BRP items, merged into items_db. use.ruleset: handled by Ruleset.item_use (BRP: sanity restore). [PLACEHOLDER] descriptions.",
 	"brp_first_aid_kit": {
 		"name": "First Aid Kit",

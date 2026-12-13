@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Mouse heist: walking near the owl. Sneak is rolled without asking; a miss means the owl notices you (its dialogue opens).",
 	"when": "!heist_owl_calm and !heist_owl_skipped and !owl_hostile",
 	"once_flag": "heist_owl_watched",

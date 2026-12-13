@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Extra starting points (title screen: 'New: <name>'), edited in Story > Adventures. Each entry's fields override start.json (room, spawn, flags, gold, inventory, companions, roster) and can add level (the party starts at that level). rooms: played with this adventure's party when you press F6 on them. credit: shown on the Credits screen. Run one directly: godot --path . -- --adventure <id>.",
 	"island": {
 		"name": "Island of Trials",

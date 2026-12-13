@@ -36,9 +36,7 @@ static func load_all() -> Dictionary:
 
 ## Upgrades an older quest file in memory (DataFormats calls the same step when saving files).
 static func migrate(d: Dictionary) -> Dictionary:
-	if not d.has("format"):
-		d["format"] = FORMAT
-	return d
+	return DataFormats.migrate("quest", d)
 
 
 static func flag(qid: String) -> String:

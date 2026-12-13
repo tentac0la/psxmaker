@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Lancer weapons, systems and actions (merged into the shared abilities table; ids ln_*). cost: action = a quick action (Skirmish), bonus = the second quick action (quick tech, systems), full = both, free. Lancer keys read by scripts/rulesets/custom/lancer.gd: mount (main/heavy/aux), heat (dice of heat the user takes), tech (rolled with tech attack vs E-Defense), accuracy (+/- d6s), reliable (damage on a miss). Text is this project's own.",
 	"ln_w_assault_rifle": {"name": "Assault Rifle", "type": "attack", "weapon": true, "cost": "action", "mount": "main", "range": 15.0, "damage": "1d6", "element": "kinetic", "reliable": 2, "anim": "shoot", "desc": "Main rifle. Range 10. 1d6 kinetic, reliable 2."},
 	"ln_w_tactical_blade": {"name": "Tactical Blade", "type": "attack", "weapon": true, "cost": "action", "mount": "main", "range": 1.6, "damage": "1d6+1", "element": "kinetic", "accuracy": 1, "anim": "slash", "desc": "Main melee. Threat 1. 1d6+1 kinetic, accurate."},
