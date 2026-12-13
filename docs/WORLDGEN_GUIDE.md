@@ -1,0 +1,56 @@
+# Campaign generator: guide for authors
+
+Story > **Generator** builds the skeleton of a larger 5e campaign **once**, from a seed and a few settings.
+Everything it makes is ordinary data (`data/campaigns/<id>/world.json`, an `adventures.json` entry `gen_<id>`)
+that you then edit in the normal forms. Code: `scripts/worldgen/campaign_gen.gd`.
+
+## Principles
+
+- **Not AI-driven.** Output = authored tables + seeded randomness + rules. Same settings + seed = same campaign.
+  No language model, no invented prose: any text the tables cannot fill is a `[PLACEHOLDER]` slot, and every
+  generated entry carries `"draft": true` until you touch it.
+- **Cultures come from ecology and social structure**, never from real peoples. A culture is a sound palette
+  (invented phonemes) plus picks for kinship (clan / household / guild / lineage), authority (council / lord /
+  temple / merchant houses / elders) and attitude to outsiders; a region adds terrain, climate, resources and
+  subsistence. Values, taboos and hospitality customs are yours to write.
+- **No culture is "the evil one"**, and monsters are not stand-ins for peoples. Conflict comes from factions,
+  scarcity and ambition, which every culture has.
+- **No real names.** Don't add real ethnic, national or place names, or real-world census name lists, to the tables.
+- **You write the flavour.** The repo ships neutral structure and a few entries marked `_example`.
+
+## Tables
+
+| File | What it holds |
+|---|---|
+| `data/worldgen/tables.json` | `defaults` (settings), `map_sizes`, `terrains` (climate, resources, subsistence, travel cost, map colour), `kinship`, `authority`, `outsiders`, `town_sizes` (weight, shop count, population), `town_roles` (role ← resources), `town_name_suffix` |
+| `data/worldgen/cultures.json` | `palettes`: `onsets`, `vowels`, `codas`, `patterns` (O = onset, V = vowel, C = coda, space = word break) |
+
+### Add a culture sound
+Add a palette to `cultures.json` `palettes`. Keep it internally consistent (a small set of onsets and vowels
+gives a recognisable sound). The generator assigns palettes to cultures in id order, cycling.
+
+### Add a terrain
+Add an entry to `tables.json` `terrains` with `climate`, `resources`, `subsistence`, `travel` (1 easy .. 3 hard)
+and a `color` for the preview map. Resources that appear in `town_roles` let towns take that role.
+
+## Settings (Story > Generator)
+seed, map size (small / medium / large, or an explicit region count), culture variety, towns per region,
+faction count, intrigue level, plots, quests per town, sidequest density, economy volatility, danger, starting
+level. **Preview (dry run)** shows counts and a map without writing; **Generate campaign…** asks, then writes;
+**Regenerate with same seed** reruns the last written settings.
+
+## Output (`world.json`)
+`settings`, `grid`, `cultures`, `regions` (culture, terrain, climate, resources, subsistence, grid `cell`,
+danger), `routes` (from, to, travel `cost`, `open`), `towns` (region, size, role, population), `start`
+(region and town). The adventure `gen_<id>` starts at the roadside camp (`rooms/camp.tscn`). The data validator
+checks that every reference in `world.json` resolves.
+
+## Not yet built
+Phase 1 (settings, form, preview, regions/routes/towns/cultures written as data) is done. Still to build:
+2. World map: WorldMapNode markers per region/town on a generated placeholder map room (via a builder script, not hand-edited .tscn).
+3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
+4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
+5. Factions with goals, resources, rivalries and secrets, written into `factions.json`; their conflicts as quest hooks.
+6. Plots from plot-skeleton tables (hook, complication, reveal, confrontation, resolution) and quests from quest-shape tables, using the quest/event/dialogue formats; line banks keyed by beat and role with `{npc}`, `{town}`, `{item}`, `{faction}` slots; an "Author pass" view listing generated text by status; quest interiors from builder-made room templates.
+7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.
+8. A `--worldgen-test` (the name `--campaign-test` is already taken by campaigns.json) that generates a fixed-seed campaign, validates it and plays camp → first town → first quest; COOKBOOK recipes.
