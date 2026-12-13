@@ -61,7 +61,7 @@ system (ids must start with `<id>_`). A unit needs `appearance` (LPC look) or `s
 Portraits: narration has none; a speaker's `portrait` is a unit id (its sprite face); no picture = text only.
 
 **Conditions** (`if`, `confront`, cutscene `when`): `flag`, `!flag`, `a and not b`, `gold >= 50`,
-`has_<item>`, `party_class_<id>`. No arithmetic. `<room id>_cleared` is set when a room's enemies are
+`has_<item>`, `has_pick_<id>` (custom ruleset: a party member has that pick), `party_class_<id>`. No arithmetic. `<room id>_cleared` is set when a room's enemies are
 beaten; use it to unlock things after a fight rather than a flag set in dialogue.
 
 **Events** (`data/events/<id>.json`): `trigger` (interact / enter / condition), `if`, `once`, `commands`

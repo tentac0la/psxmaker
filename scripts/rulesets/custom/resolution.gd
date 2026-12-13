@@ -226,6 +226,7 @@ static func unit_mod(rs: RulesetCustom, u, what: String, invoke: Array = []) -> 
 		if (tid == what or tid in invoke or bool(t.get("auto", false))) and has_tag(rs, u, tid):
 			m += int(t.get("roll_mod", 0))
 	m += wound_mod(rs, u)
+	m += CustomEffects.bonus(rs, u, what)
 	return _cap(rs, m)
 
 

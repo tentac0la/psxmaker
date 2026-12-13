@@ -256,7 +256,7 @@ func check_def(u, c: Dictionary, dc: int, advantage := false) -> Dictionary:
 func _resolve(u, what: String, learn: String, dc: int, adv: bool, dis: bool, learnable: bool) -> Dictionary:
 	var keys := keys_for(what, learn)
 	var sk := match_skill(u, keys) if not is_monster(u) else {"name": "Threat", "level": dice_for(u, keys), "tags": []}
-	var level := int(sk["level"])
+	var level := int(sk["level"]) + CustomEffects.bonus(r, u, what)
 	var n := clampi(level + (1 if adv and not dis else 0) - (1 if dis and not adv else 0), 1, max_level() + 1)
 	var rolls := _roll_dice(n)
 	if r.force_sixes and learnable:

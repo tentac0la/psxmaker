@@ -101,6 +101,13 @@ static func effect_dc(rs: RulesetCustom, _u) -> int:
 
 
 static func attach(rs: RulesetCustom, rules_node: Node) -> void:
+	rules_node.hook("attack_resolved", func(ctx): CustomEffects.on_attack(rs, ctx))
+	rules_node.hook("attack_mods", func(ctx): CustomEffects.on_attack_mods(rs, ctx))
+	rules_node.hook("attack_advantage", func(ctx): CustomEffects.on_attack_advantage(rs, ctx))
+	rules_node.hook("turn_start", func(ctx): CustomEffects.fire(rs, ctx.get("unit"), "turn_start"))
+	rules_node.hook("combat_start", func(ctx):
+		for u in ctx.get("units", []):
+			CustomEffects.fire(rs, u, "combat_start"))
 	if rs._eng:
 		rs._eng.attach(rules_node)
 		return

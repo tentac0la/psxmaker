@@ -185,7 +185,7 @@ func check_bonus(u, what: String) -> int:
 		return int(u.base.get("threat", {}).get("tier", 1))
 	if what in stats():
 		return rating(u, what)
-	return dots(u, what) + bonus_dice(u, what) - harm_penalty(u)
+	return dots(u, what) + bonus_dice(u, what) - harm_penalty(u) + (CustomEffects.bonus(owner_rs, u, what) if owner_rs else 0)
 
 
 # --- Specials, crew and gear: data-driven effects -------------------------------------------

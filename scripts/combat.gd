@@ -33,6 +33,7 @@ func start(participants: Array, surprised_units: Array = []) -> void:
 	Audio.slot("combat_start")
 	main.hud.post("-- Combat! Initiative: " + ", ".join(order.map(func(u): return "%s %d" % [u.display_name, rolls[u]])))
 	turn_index = -1
+	Rules.emit_sync("combat_start", {"units": order.duplicate(), "combat": self})
 	_next_turn()
 
 
@@ -118,6 +119,7 @@ func _next_turn() -> void:
 		if not _check_end():
 			_next_turn()
 		return
+	Rules.emit_sync("turn_start", {"unit": current, "combat": self})
 	main.on_turn_started(current)
 	if is_ai_controlled(current):
 		await ai.take_turn(current, self)

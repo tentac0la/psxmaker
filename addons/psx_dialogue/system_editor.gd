@@ -20,13 +20,13 @@ const RESULTS := ["critical", "success", "partial", "fail", "fumble"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory"]
 ## Saved key order: the top level, then any record's known fields in this order, then the rest A-Z.
 const TOP_ORDER := ["_doc", "format", "meta", "stats", "skills", "tags", "resolution", "opposed", "learning", "challenge", "oracles", "percentile", "fate_core", "fitd", "lancer", "modules", "band_on", "bands", "difficulty",
-	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "creator", "text", "ui", "renames", "help"]
+	"resources", "harm", "combat", "gm_moves", "trackers", "tracker_flag_prefix", "advancement", "classes", "backgrounds", "lists", "pick_effects", "creator", "text", "ui", "renames", "help"]
 const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", "max", "max_dc", "mod", "default", "start",
 	"role", "refresh", "who", "hud", "spend", "on", "effect", "cost", "amount", "stat", "roll_mod", "auto", "text", "desc",
 	"version", "author", "licence", "credit", "source_url", "family", "die", "dice", "direction", "max_steps", "success_on",
 	"min_dice", "advantage", "base_target", "modifiers", "trained", "rank", "gear_field", "statuses", "mode", "ladder",
 	"hint", "opposed", "hp", "base_hp", "skill", "skills", "equipment", "preset", "levels", "abilities", "picks",
-	"type", "title", "tab", "help", "required", "kind", "entries", "options", "items", "status"]
+	"type", "title", "tab", "help", "required", "kind", "entries", "options", "items", "status", "when", "if", "do", "n", "resource", "rounds", "to", "flag", "value", "effects"]
 
 var sid := ""
 var data: Dictionary = {}

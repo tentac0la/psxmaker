@@ -53,6 +53,7 @@ static func _checks_section(ed: PsxSystemEditor) -> void:
 
 static func _misc_section(ed: PsxSystemEditor) -> void:
 	ed._lists_section()
+	preload("res://addons/psx_dialogue/system_sections/effects.gd").pick_effects_section(ed)
 	ed._steps_section()
 	ed._heading(ed._form, "Text")
 	var tx := ed._sub(ed.data, "text")

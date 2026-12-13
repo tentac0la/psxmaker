@@ -275,6 +275,7 @@ static func validate_data(rs: RulesetCustom, sid: String, raw: Dictionary, p: Ar
 	if cr is Dictionary and not cr.has("steps"):
 		RulesetCustom._enum(p, w, "creator.mode", cr.get("mode", "array"), ["array", "point_buy"])
 	_validate_lists(rs, w, s, p, ab, it, st, ids)
+	_validate_effects(rs, sid, w, s, p, ab, it, st, ids)
 	_validate_steps(rs, w, s, p, ids)
 	if adv is Dictionary and str(adv.get("pick_list", "")) != "" and RulesetCustom._find_in(s, "lists", str(adv["pick_list"])).is_empty():
 		p.append("%s: advancement.pick_list '%s' is not a list" % [w, adv["pick_list"]])
@@ -462,3 +463,61 @@ static func _validate_steps(rs: RulesetCustom, w: String, s: Dictionary, p: Arra
 					for f in fields:
 						if not f is Dictionary or str(f.get("id", "")) == "":
 							p.append("%s.fields: each field needs an id" % sw)
+
+
+## The effects language (scripts/rulesets/custom/effects.gd) on every pick this system defines: list entries,
+## class features, FitD specials, Fate stunts, its statuses (Lancer talents), abilities' "pick_effects",
+## items' "effects" (when an array).
+static func _validate_effects(rs: RulesetCustom, sid: String, w: String, s: Dictionary, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, ids: PackedStringArray) -> void:
+	var known := {"resources": ["hp", "xp"], "statuses": st.keys(), "checks": []}
+	for r in s.get("resources", []):
+		if r is Dictionary:
+			known["resources"].append(str(r.get("id", "")))
+	if s.has("fitd"):
+		known["resources"].append_array(["stress", "xp"])
+	if s.has("fate_core"):
+		known["resources"].append("fp")
+	if s.has("lancer"):
+		known["resources"].append_array(["heat", "stress", "structure"])
+	if not ids.is_empty():
+		var ck: Array = Array(ids) + ["attack"]
+		for aid in ab:
+			ck.append(str(aid))
+			ck.append(str(aid).trim_prefix(sid + "_"))
+		known["checks"] = ck
+	var L = s.get("lists", [])
+	for l in (L if L is Array else []):
+		if l is Dictionary:
+			for e in l.get("entries", []):
+				if e is Dictionary:
+					p.append_array(CustomEffects.validate("%s: lists.%s.%s" % [w, l.get("id", ""), e.get("id", "")], e.get("effects", null), known))
+	var C = s.get("classes", [])
+	for c in (C.values() if C is Dictionary else C if C is Array else []):
+		var lvs = c.get("levels", {}) if c is Dictionary else {}
+		if lvs is Dictionary:
+			for lv in lvs:
+				var L2 = lvs[lv]
+				for ft in (L2.get("features", []) if L2 is Dictionary else []):
+					if ft is Dictionary:
+						p.append_array(CustomEffects.validate("%s: classes.%s.levels.%s.%s" % [w, c.get("id", ""), lv, ft.get("name", "")], ft.get("effects", null), known))
+	var pbs = s.get("fitd", {}).get("playbooks", {}) if s.get("fitd", {}) is Dictionary else {}
+	for pid in (pbs if pbs is Dictionary else {}):
+		var sps = pbs[pid].get("specials", {}) if pbs[pid] is Dictionary else {}
+		for spid in (sps if sps is Dictionary else {}):
+			p.append_array(CustomEffects.validate("%s: fitd.playbooks.%s.specials.%s" % [w, pid, spid], sps[spid].get("effects", null) if sps[spid] is Dictionary else null, known))
+	var fc = s.get("fate_core", {})
+	for stt in (fc.get("stunts", []) if fc is Dictionary else []):
+		if stt is Dictionary:
+			p.append_array(CustomEffects.validate("%s: fate_core.stunts.%s" % [w, stt.get("id", "")], stt.get("effects", null), known))
+	var pe = s.get("pick_effects", {})
+	if not pe is Dictionary:
+		p.append("%s: pick_effects must be an object {id: [effects]}" % w)
+		pe = {}
+	var lt = s.get("lancer", {}).get("talents", {}) if s.get("lancer", {}) is Dictionary else {}
+	for k in pe:
+		if str(k).begins_with("_"):
+			continue
+		if not (st.has(k) or ab.has(k) or it.has(k) or (lt is Dictionary and lt.has(k))):
+			p.append("%s: pick_effects.%s is not a status, ability, item or talent" % [w, k])
+		p.append_array(CustomEffects.validate("%s: pick_effects.%s" % [w, k], pe[k], known))
+

@@ -1,5 +1,6 @@
 @tool
 extends RefCounted
+const _Effects := preload("res://addons/psx_dialogue/system_sections/effects.gd")
 ## Systems editor: classes, backgrounds, lists and advancement.
 ## Split out of addons/psx_dialogue/system_editor.gd: static functions taking the PsxSystemEditor as `ed`;
 ## %s keeps a forward with the same signature for each.
@@ -184,6 +185,7 @@ static func _lists_section(ed: PsxSystemEditor) -> void:
 			if ed._family() == "challenge":
 				ed._label(er2, "adds")
 				_adds_field(ed, er2, e)
+			_Effects.effects_rows(ed, e)
 		ed._btn(ed._form, "  + entry", func(): ents.append({"id": "entry_%d" % (ents.size() + 1), "name": ""}); ed._changed(true))
 	ed._btn(ed._form, "+ list", func(): arr.append({"id": "list_%d" % (arr.size() + 1), "name": "", "kind": "abilities", "entries": []}); ed._changed(true))
 
