@@ -37,7 +37,7 @@
 		},
 		"model": "kenney_space_astronauta",
 		"scale": 1.4,
-		"speed": 6.0,
+		"speed": 6,
 		"sight": 10
 	},
 	"ln_pilot_nelson": {
@@ -113,7 +113,7 @@
 		},
 		"model": "kenney_space_astronauta",
 		"scale": 1.4,
-		"speed": 9.0,
+		"speed": 9,
 		"sight": 10
 	},
 	"ln_pilot_goblin": {
@@ -195,7 +195,7 @@
 			"ln_w_npc_claws"
 		],
 		"model": "kenney_space_alien",
-		"scale": 2.0,
+		"scale": 2,
 		"role": "aggressive",
 		"sight": 10,
 		"xp": 30,

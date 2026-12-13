@@ -226,7 +226,9 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER]",
-		"stats": {},
+		"stats": {
+
+		},
 		"confront": "!fitd_gate_open"
 	},
 	"fitd_hunter": {
@@ -248,7 +250,9 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER] A gang: their scale reduces your effect.",
-		"stats": {},
+		"stats": {
+
+		},
 		"confront": "!fitd_gate_open"
 	},
 	"fitd_crossbow": {
@@ -270,7 +274,9 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER]",
-		"stats": {}
+		"stats": {
+
+		}
 	},
 	"fitd_sun_priest": {
 		"name": "Sun-Priest",
@@ -293,7 +299,9 @@
 			]
 		},
 		"desc": "[PLACEHOLDER]",
-		"stats": {}
+		"stats": {
+
+		}
 	},
 	"fitd_ghoul": {
 		"name": "Ghoul Servant",
@@ -314,7 +322,9 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER]",
-		"stats": {}
+		"stats": {
+
+		}
 	},
 	"fitd_inquisitor": {
 		"name": "Inquisitor",
@@ -335,7 +345,9 @@
 			"weakness": []
 		},
 		"desc": "[PLACEHOLDER] Armored: -1 effect.",
-		"stats": {}
+		"stats": {
+
+		}
 	},
 	"fitd_patron": {
 		"name": "[PLACEHOLDER] Patron",
@@ -346,6 +358,8 @@
 		"color": "#8a6aa0",
 		"npc": true,
 		"desc": "[PLACEHOLDER] Who hires the crew.",
-		"stats": {}
+		"stats": {
+
+		}
 	}
 }

@@ -1851,7 +1851,9 @@
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Stone Giant), CR 7; not simulated: Stone Camouflage",
-		"ai": {},
+		"ai": {
+
+		},
 		"ambush_dc": 15
 	},
 	"treant": {

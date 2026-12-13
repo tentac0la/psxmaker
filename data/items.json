@@ -30,7 +30,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "slow"
 		},
 		"desc": "1d8 piercing. Ammunition, heavy, two handed",
@@ -248,7 +248,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 6.0,
+			"range": 6,
 			"mastery": "vex"
 		},
 		"desc": "1d4 piercing. Finesse, thrown",
@@ -381,7 +381,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 9.0,
+			"range": 9,
 			"mastery": "vex"
 		},
 		"desc": "1d6 piercing. Ammunition, light, loading",
@@ -419,7 +419,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "push"
 		},
 		"desc": "1d10 piercing. Ammunition, heavy, loading, two handed",
@@ -485,7 +485,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "slow"
 		},
 		"desc": "1d8 piercing. Ammunition, loading, two handed",
@@ -584,7 +584,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 12.0,
+			"range": 12,
 			"mastery": "slow"
 		},
 		"desc": "1d12 piercing. Ammunition, loading, two handed",
@@ -634,7 +634,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 9.0,
+			"range": 9,
 			"mastery": "vex"
 		},
 		"desc": "1d10 piercing. Ammunition, loading",
@@ -753,7 +753,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "vex"
 		},
 		"desc": "1d6 piercing. Ammunition, two handed",
@@ -804,7 +804,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 9.0,
+			"range": 9,
 			"mastery": "slow"
 		},
 		"desc": "1d4 piercing. Ammunition",
@@ -1060,7 +1060,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "slow",
 			"magic": 1
 		},
@@ -1080,7 +1080,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "vex",
 			"magic": 1
 		},
@@ -1101,7 +1101,7 @@
 			],
 			"martial": false,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "slow",
 			"magic": 1
 		},
@@ -1140,7 +1140,7 @@
 			],
 			"martial": true,
 			"ranged": true,
-			"range": 24.0,
+			"range": 24,
 			"mastery": "slow",
 			"magic": 2
 		},
