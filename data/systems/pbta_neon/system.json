@@ -6,7 +6,7 @@
 		"version": "1.0",
 		"author": "psxmaker, after Sage LaTorra and Adam Koebel (Dungeon World SRD)",
 		"licence": "CC BY 3.0",
-		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); names and text are original.",
+		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); drive and gear text quoted from the Dungeon World SRD (CC BY 3.0, https://acodispo.github.io/Dungeon-World-HTML-SRD); other names and text are original.",
 		"source_url": "data/rulesets/pbta/LICENSE.md",
 		"desc": "Crews pull jobs in a city that is always watching. Clocks count down to trouble."
 	},
@@ -296,7 +296,7 @@
 						{
 							"id": "d2",
 							"name": "Protect the crew",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Defend those weaker than you."
 						}
 					]
 				},
@@ -307,7 +307,7 @@
 						{
 							"id": "g1",
 							"name": "Stim",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -315,7 +315,7 @@
 						{
 							"id": "g2",
 							"name": "Patches x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -361,7 +361,7 @@
 						{
 							"id": "d1",
 							"name": "Never get caught",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Avoid detection or infiltrate a location."
 						},
 						{
 							"id": "d2",
@@ -377,7 +377,7 @@
 						{
 							"id": "g1",
 							"name": "Stim",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -385,7 +385,7 @@
 						{
 							"id": "g2",
 							"name": "Patches x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -447,7 +447,7 @@
 						{
 							"id": "g1",
 							"name": "Stim",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -455,7 +455,7 @@
 						{
 							"id": "g2",
 							"name": "Patches x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -518,7 +518,7 @@
 						{
 							"id": "g1",
 							"name": "Stim",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -526,7 +526,7 @@
 						{
 							"id": "g2",
 							"name": "Patches x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}

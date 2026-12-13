@@ -6,7 +6,7 @@
 		"version": "1.0",
 		"author": "psxmaker, after Sage LaTorra and Adam Koebel (Dungeon World SRD)",
 		"licence": "CC BY 3.0",
-		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); names and text are original.",
+		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); drive and gear text quoted from the Dungeon World SRD (CC BY 3.0, https://acodispo.github.io/Dungeon-World-HTML-SRD); other names and text are original.",
 		"source_url": "data/rulesets/pbta/LICENSE.md",
 		"desc": "Hunt the thing that preys on a small town: find clues, learn its weakness, end it."
 	},
@@ -322,12 +322,12 @@
 						{
 							"id": "d1",
 							"name": "Protect the weak",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Defend those weaker than you."
 						},
 						{
 							"id": "d2",
 							"name": "Beat a worthy foe",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Defeat a worthy opponent."
 						}
 					]
 				},
@@ -338,7 +338,7 @@
 						{
 							"id": "g1",
 							"name": "Healing draught",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -346,7 +346,7 @@
 						{
 							"id": "g2",
 							"name": "Bandages x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -395,12 +395,12 @@
 						{
 							"id": "d1",
 							"name": "Face the unnatural",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Endanger yourself to combat an unnatural threat."
 						},
 						{
 							"id": "d2",
 							"name": "Help a wild thing",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Help an animal or spirit of the wild."
 						}
 					]
 				},
@@ -411,7 +411,7 @@
 						{
 							"id": "g1",
 							"name": "Poultice",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you carefully treat someone’s wounds with poultices and herbs, heal them of 7 damage and expend a use.",
 							"items": {
 								"pbta_poultice": 1
 							}
@@ -419,7 +419,7 @@
 						{
 							"id": "g2",
 							"name": "Bandages x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -468,12 +468,12 @@
 						{
 							"id": "d1",
 							"name": "Leap without a plan",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Leap into danger without a plan."
 						},
 						{
 							"id": "d2",
 							"name": "Go unseen",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Avoid detection or infiltrate a location."
 						}
 					]
 				},
@@ -484,7 +484,7 @@
 						{
 							"id": "g1",
 							"name": "Healing draught",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you drink an entire healing potion, heal yourself of 10 damage or remove one debility, your choice.",
 							"items": {
 								"pbta_healing_draught": 1
 							}
@@ -492,7 +492,7 @@
 						{
 							"id": "g2",
 							"name": "Bandages x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
@@ -538,12 +538,12 @@
 						{
 							"id": "d1",
 							"name": "Magic for others",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Use magic to directly aid another."
 						},
 						{
 							"id": "d2",
 							"name": "Solve a magical mystery",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Discover something about a magical mystery."
 						}
 					]
 				},
@@ -612,12 +612,12 @@
 						{
 							"id": "d1",
 							"name": "Risk yourself to heal",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Endanger yourself to heal another."
 						},
 						{
 							"id": "d2",
 							"name": "Keep the precepts",
-							"desc": "[PLACEHOLDER]"
+							"desc": "Endanger yourself following the precepts of your church or god."
 						}
 					]
 				},
@@ -636,7 +636,7 @@
 						{
 							"id": "bandages",
 							"name": "Bandages x2",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you have a few minutes to bandage someone else’s wounds, heal them of 4 damage and expend a use.",
 							"items": {
 								"pbta_bandages": 2
 							}
