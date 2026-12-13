@@ -162,7 +162,9 @@
 		"sprite": "m_thug",
 		"role": "aggressive",
 		"sight": 6,
-		"stats": {}
+		"stats": {
+
+		}
 	},
 	"ironsworn_raider_chief": {
 		"name": "Raider chief",
@@ -178,7 +180,9 @@
 		"sprite": "m_thug",
 		"role": "aggressive",
 		"sight": 6,
-		"stats": {},
+		"stats": {
+
+		},
 		"scale": 1.15
 	},
 	"ironsworn_wolf": {
@@ -195,7 +199,9 @@
 		"sprite": "lpc_wolf",
 		"role": "aggressive",
 		"sight": 6,
-		"stats": {},
+		"stats": {
+
+		},
 		"scale": 0.8
 	},
 	"ironsworn_elder": {
@@ -203,7 +209,9 @@
 		"hp": 5,
 		"ac": 0,
 		"speed": 0,
-		"stats": {},
+		"stats": {
+
+		},
 		"sprite": "m_priest",
 		"role": "cautious",
 		"abilities": []

@@ -19,7 +19,7 @@
 		"stat": "edge",
 		"harm": 1,
 		"damage": "1",
-		"range": 8.0,
+		"range": 8,
 		"anim": "shoot",
 		"type": "attack",
 		"id": "ironsworn_shoot",

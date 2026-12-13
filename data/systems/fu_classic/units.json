@@ -16,7 +16,9 @@
 			"edge": "Lucky",
 			"flaw": "Reckless"
 		},
-		"equipment": {},
+		"equipment": {
+
+		},
 		"rs": {
 			"text": {
 				"concept": "Runaway apprentice",
@@ -43,7 +45,9 @@
 			"edge": "Bull whip",
 			"flaw": "Afraid of heights"
 		},
-		"equipment": {},
+		"equipment": {
+
+		},
 		"abilities": [
 			"fu_classic_whip",
 			"fu_classic_fight"
@@ -78,7 +82,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"hp": 4
 	},
@@ -96,7 +100,9 @@
 			"edge": "Boxer",
 			"flaw": "Ugly as sin"
 		},
-		"equipment": {},
+		"equipment": {
+
+		},
 		"abilities": [
 			"fu_classic_fight"
 		],
@@ -130,7 +136,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"hp": 4
 	},
@@ -148,7 +154,9 @@
 			"edge": "Witty",
 			"flaw": "Curious"
 		},
-		"equipment": {},
+		"equipment": {
+
+		},
 		"abilities": [
 			"fu_classic_throw",
 			"fu_classic_fight"
@@ -183,7 +191,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"hp": 4
 	},
@@ -201,7 +209,9 @@
 			"edge": "Underestimated",
 			"flaw": "Young"
 		},
-		"equipment": {},
+		"equipment": {
+
+		},
 		"abilities": [
 			"fu_classic_throw",
 			"fu_classic_fight"
@@ -236,7 +246,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		},
 		"hp": 4
 	},

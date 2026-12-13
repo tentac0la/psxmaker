@@ -6,7 +6,7 @@
 		"gm_move": "embarrass",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 8.0,
+		"range": 8,
 		"damage": "1d8",
 		"apply_status": "pbta_drained",
 		"status_rounds": 2,

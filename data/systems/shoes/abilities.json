@@ -14,7 +14,7 @@
 		"name": "Throw",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 8.0,
+		"range": 8,
 		"weapon": true,
 		"damage": "1d6",
 		"animation": "fx_hit_spark_24"

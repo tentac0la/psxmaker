@@ -64,7 +64,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		}
 	},
 	"cairn_ff_poacher": {
@@ -111,7 +111,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		}
 	},
 	"cairn_ff_hedge_witch": {
@@ -157,7 +157,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		}
 	},
 	"cairn_ff_flies": {
@@ -324,7 +324,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		}
 	},
 	"cairn_ff_antonia": {
@@ -365,7 +365,7 @@
 			"ears": "none",
 			"horns": "none",
 			"tail": "none",
-			"scale": 1.0
+			"scale": 1
 		}
 	}
 }
