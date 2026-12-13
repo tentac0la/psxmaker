@@ -11,9 +11,11 @@ const Campaigns := preload("res://addons/psx_dialogue/campaign_editor.gd")
 const Abilities := preload("res://addons/psx_dialogue/ability_editor.gd")
 const Events := preload("res://addons/psx_dialogue/event_editor.gd")
 const StagedQuests := preload("res://addons/psx_dialogue/staged_quest_editor.gd")
+const CampaignGenEd := preload("res://addons/psx_dialogue/campaign_gen_editor.gd")
 const DbTabs := preload("res://addons/psx_dialogue/db_tabs.gd")
 
 var panel: TabContainer
+var root: VBoxContainer   # tab buttons (wrapping, grouped) above `panel`, whose own tab strip is hidden (L1)
 var dialogue: Control
 var cutscenes: Control
 var quests: Control
@@ -23,6 +25,7 @@ var campaigns: Control
 var abilities: Control
 var events: Control
 var staged_quests: Control
+var generator: Control   # Story > Generator (campaign_gen_editor.gd)
 var db_tabs: Array = []   # Units, Items, Statuses, Shops, Classes, Animations (db_editor.gd)
 
 
@@ -47,11 +50,18 @@ func _enter_tree() -> void:
 	events.name = "Events"
 	staged_quests = StagedQuests.new()
 	staged_quests.name = "Quests"
+	generator = CampaignGenEd.new()
+	generator.name = "Generator"
 	db_tabs = DbTabs.make_all(self)
-	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
+	for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests, generator] + db_tabs:
 		ed.plugin = self
 		panel.add_child(ed)
-	EditorInterface.get_editor_main_screen().add_child(panel)
+	root = VBoxContainer.new()
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(_tab_buttons())
+	panel.tabs_visible = false
+	root.add_child(panel)
+	EditorInterface.get_editor_main_screen().add_child(root)
 	_make_visible(false)
 	if OS.get_environment("PSX_OPEN_DIALOGUE") != "":   # screenshots/docs
 		_open_for_shot.call_deferred(OS.get_environment("PSX_OPEN_DIALOGUE"))
@@ -63,9 +73,42 @@ func _enter_tree() -> void:
 		_campaign_selftest.call_deferred()
 
 
+## The tab strip had 16 tabs in one row and scrolled off at narrow widths. This wraps them over as many
+## rows as needed, in three labelled groups. Tab order (and so panel.current_tab indices) is unchanged.
+func _tab_buttons() -> Control:
+	var flow := HFlowContainer.new()
+	var group := ButtonGroup.new()
+	var buttons := {}
+	var sections := [
+		["Story", [dialogue, cutscenes, events, staged_quests, quests, adventures, campaigns, generator]],
+		["Rules", [systems, abilities]],
+		["Database", db_tabs],
+	]
+	for sec in sections:
+		var l := Label.new()
+		l.text = "  %s:" % sec[0]
+		l.modulate = Color(1, 1, 1, 0.6)
+		flow.add_child(l)
+		for ed in sec[1]:
+			var b := Button.new()
+			b.text = str(ed.name)
+			b.toggle_mode = true
+			b.button_group = group
+			b.pressed.connect(func(): panel.current_tab = panel.get_tab_idx_from_control(ed))
+			flow.add_child(b)
+			buttons[ed] = b
+	var sync := func(_i = 0):
+		var cur := panel.get_current_tab_control()
+		for ed in buttons:   # set every button: set_pressed_no_signal skips the ButtonGroup's unpressing
+			buttons[ed].set_pressed_no_signal(ed == cur)
+	panel.tab_changed.connect(sync)
+	sync.call_deferred()
+	return flow
+
+
 func _exit_tree() -> void:
-	if panel:
-		panel.queue_free()
+	if root:
+		root.queue_free()
 
 
 func _has_main_screen() -> bool:
@@ -74,9 +117,9 @@ func _has_main_screen() -> bool:
 
 func _make_visible(visible: bool) -> void:
 	if panel:
-		panel.visible = visible
+		root.visible = visible
 		if visible:
-			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests] + db_tabs:
+			for ed in [dialogue, cutscenes, quests, adventures, systems, campaigns, abilities, events, staged_quests, generator] + db_tabs:
 				ed.refresh_files()
 
 

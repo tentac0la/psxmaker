@@ -18,7 +18,7 @@
 		"anim": "shoot",
 		"type": "attack",
 		"uses": "ranged",
-		"range": 10.0,
+		"range": 10,
 		"damage": "1d3",
 		"animation": "fx_hit_spark_24",
 		"icon": "gi:lorc/arrow-flights"
@@ -28,7 +28,7 @@
 		"anim": "spellcast",
 		"type": "buff",
 		"cost": "bonus",
-		"range": 4.0,
+		"range": 4,
 		"effects": {
 			"status": "24xx_helped",
 			"rounds": 2
@@ -40,7 +40,7 @@
 		"skill": "fix",
 		"anim": "spellcast",
 		"type": "heal",
-		"range": 2.0,
+		"range": 2,
 		"amount": "1d4+1",
 		"uses": 2,
 		"animation": "fx_magic_holy_32",
@@ -62,7 +62,7 @@
 		"name": "Zap",
 		"anim": "shoot",
 		"type": "attack",
-		"range": 8.0,
+		"range": 8,
 		"damage": "1d4",
 		"animation": "fx_hit_spark_24",
 		"icon": "gi:lorc/arrow-flights"
@@ -92,7 +92,7 @@
 		"skill": "fix",
 		"anim": "spellcast",
 		"type": "attack",
-		"range": 8.0,
+		"range": 8,
 		"damage": "1d6",
 		"uses": 2,
 		"apply_status": "24xx_rattled",

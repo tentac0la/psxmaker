@@ -16,7 +16,7 @@
 		"type": "attack",
 		"skill": "edge",
 		"anim": "shoot",
-		"range": 8.0,
+		"range": 8,
 		"damage": "1d3",
 		"animation": "fx_hit_spark_24",
 		"icon": "gi:lorc/arrow-flights"
@@ -26,7 +26,7 @@
 		"type": "attack",
 		"skill": "edge",
 		"anim": "slash",
-		"range": 3.0,
+		"range": 3,
 		"damage": "1d4",
 		"apply_status": "fu_classic_off_balance",
 		"status_rounds": 1,
@@ -46,7 +46,7 @@
 		"name": "Spray of bullets",
 		"type": "attack",
 		"anim": "shoot",
-		"range": 9.0,
+		"range": 9,
 		"damage": "1d4",
 		"animation": "fx_hit_spark_24",
 		"icon": "gi:lorc/crystal-ball"
@@ -55,7 +55,7 @@
 		"name": "Stick grenade",
 		"type": "attack",
 		"anim": "shoot",
-		"range": 8.0,
+		"range": 8,
 		"damage": "1d6",
 		"animation": "fx_hit_spark_24",
 		"icon": "gi:lorc/fireball"
@@ -64,7 +64,7 @@
 		"name": "Stone club",
 		"type": "attack",
 		"anim": "slash",
-		"range": 2.0,
+		"range": 2,
 		"damage": "1d6",
 		"animation": "fx_hit_spark_32_a",
 		"icon": "gi:lorc/spiked-mace"

@@ -625,5 +625,30 @@
 			"opacity": 0.8
 		},
 		"desc": "[PLACEHOLDER] An occult investigator, a cold locket, and a bargain in the dark."
+	},
+	"gen_example": {
+		"name": "[PLACEHOLDER] Generated campaign example",
+		"desc": "[PLACEHOLDER] Generated from seed 42. The party camps by the road on the way to Fyf to find work.",
+		"room": "gen_example_map",
+		"spawn": "start",
+		"level": 1,
+		"world_map": "gen_example_map",
+		"rooms": [
+			"gen_example_map",
+			"gen_example_fyf",
+			"gen_example_behold",
+			"gen_example_iqo",
+			"gen_example_shuhoazoagate",
+			"gen_example_owinstead",
+			"gen_example_dram_bramhold",
+			"gen_example_dorngate",
+			"gen_example_brag_dudford",
+			"gen_example_grug_tuxhold"
+		],
+		"flags": {
+			"chapter": 1,
+			"campaign_gen": "example"
+		},
+		"generated": "res://data/campaigns/example/world.json"
 	}
 }

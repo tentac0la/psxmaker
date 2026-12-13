@@ -1,0 +1,50 @@
+{
+	"_format": 1,
+	"_doc": "Campaign generator tables (scripts/worldgen/campaign_gen.gd, docs/WORLDGEN_GUIDE.md). Neutral structure: the generator picks from these lists with a seeded RNG; nothing is invented. 'desc' fields are [PLACEHOLDER] slots for the owner to write. Entries marked _example are EXAMPLE content.",
+	"defaults": {
+		"seed": 1234,
+		"map_size": "medium",
+		"regions": 0,
+		"cultures": 3,
+		"town_density": 2,
+		"factions": 4,
+		"intrigue": 1,
+		"plots": 2,
+		"quests_per_town": 2,
+		"sidequest_density": 1,
+		"economy_volatility": 1,
+		"danger": 1,
+		"start_level": 1
+	},
+	"map_sizes": {
+		"small": {"regions": 4, "grid": 3},
+		"medium": {"regions": 7, "grid": 4},
+		"large": {"regions": 11, "grid": 5}
+	},
+	"terrains": {
+		"highland": {"climate": ["cold", "temperate"], "resources": ["ore", "stone", "wool"], "subsistence": ["mining", "herding"], "travel": 3, "color": "#8a7d6b", "desc": "[PLACEHOLDER]"},
+		"forest": {"climate": ["temperate", "wet"], "resources": ["timber", "game", "herbs"], "subsistence": ["hunting", "farming"], "travel": 2, "color": "#3f6b3a", "desc": "[PLACEHOLDER]"},
+		"plains": {"climate": ["temperate", "dry"], "resources": ["grain", "horses", "wool"], "subsistence": ["farming", "herding"], "travel": 1, "color": "#b5a55a", "desc": "[PLACEHOLDER]"},
+		"coast": {"climate": ["temperate", "wet"], "resources": ["fish", "salt", "pearls"], "subsistence": ["fishing", "trade"], "travel": 1, "color": "#4b7f9c", "desc": "[PLACEHOLDER]"},
+		"marsh": {"climate": ["wet", "warm"], "resources": ["reeds", "herbs", "peat"], "subsistence": ["fishing", "gathering"], "travel": 3, "color": "#55704f", "desc": "[PLACEHOLDER]"},
+		"desert": {"climate": ["dry", "warm"], "resources": ["glass", "spice", "salt"], "subsistence": ["trade", "herding"], "travel": 3, "color": "#c9a46a", "desc": "[PLACEHOLDER]"}
+	},
+	"kinship": ["clan", "household", "guild", "lineage"],
+	"authority": ["council", "lord", "temple", "merchant houses", "elders"],
+	"outsiders": ["welcoming", "cautious", "transactional", "ceremonial"],
+	"town_sizes": {
+		"hamlet": {"weight": 4, "shops": 1, "pop": [50, 200]},
+		"village": {"weight": 3, "shops": 2, "pop": [200, 900]},
+		"town": {"weight": 2, "shops": 3, "pop": [900, 5000]},
+		"city": {"weight": 1, "shops": 5, "pop": [5000, 25000]}
+	},
+	"town_roles": {
+		"mining": ["ore", "stone"],
+		"port": ["fish", "salt", "pearls"],
+		"market": ["grain", "horses", "spice"],
+		"timber": ["timber", "game"],
+		"shrine": ["herbs"],
+		"waystation": []
+	},
+	"town_name_suffix": ["", "", "", "hold", "ford", "mere", "stead", "gate"]
+}

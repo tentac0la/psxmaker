@@ -330,6 +330,8 @@ static func validate() -> Array:
 		for adv_item in ad.get("inventory", {}):
 			if not GameState.items_db.has(str(adv_item)):
 				p.append("adventures.json %s: unknown item '%s'" % [aid, adv_item])
+		if ad.has("generated"):   # campaign generator output (scripts/worldgen/campaign_gen.gd)
+			p.append_array(CampaignGen.validate(str(ad["generated"]), "adventures.json %s" % aid))
 	for cid in start.get("companions", []) + start.get("roster", []):
 		if not GameState.units_db.has(str(cid)):
 			p.append("start.json: companion '%s' not in units.json" % cid)
