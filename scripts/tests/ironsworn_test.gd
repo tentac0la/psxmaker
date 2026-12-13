@@ -85,6 +85,7 @@ func _rules_check(rs: RulesetCustom) -> void:
 			var want := before + (1 if r["tier"] == "success" else (-1 if r["tier"] == "fail" else 0))
 			mom_ok = mom_ok and rs.meter(hero, "momentum") == clampi(want, -6, 10)
 	say("rules: tiers %s %s, momentum %s" % [tiers.keys(), "PASS" if tiers.size() == 3 else "FAIL", "PASS" if mom_ok else "FAIL"])
+	_effects_check(rs, hero)
 	var p := rs.hit_chance(2, 0, false, false)
 	say("rules: hit chance +2 = %.3f %s" % [p, "PASS" if absf(p - 4.01 / 6.0) < 0.001 else "FAIL"])
 	var strike: Dictionary = hero.ability("ironsworn_strike")
@@ -107,3 +108,23 @@ func _rules_check(rs: RulesetCustom) -> void:
 	var eft := rs.attack_roll(hero, hero.ability("ironsworn_end_the_fight"), wolf, false, false, 0, 0)
 	say("rules: end the fight on a full track %s %s" % [eft["tier"], "PASS" if eft.get("end_fight", false) else "FAIL"])
 	wolf.queue_free()
+
+
+## Effects language (scripts/rulesets/custom/effects.gd): Wayfinder's +1 momentum on an Undertake a Journey
+## strong hit (on top of the family's +1), Hawk's +1 on the roll, has_pick_<id>.
+func _effects_check(rs: RulesetCustom, hero) -> void:
+	var ok := true
+	var strong := 0
+	for i in 60:
+		var before: int = rs.meter(hero, "momentum")
+		var r := rs.check(hero, "undertake_a_journey", 0)
+		if r["burned"]:
+			continue
+		var want := before + (2 if r["tier"] == "success" else (-1 if r["tier"] == "fail" else 0))
+		strong += int(r["tier"] == "success")
+		ok = ok and rs.meter(hero, "momentum") == clampi(want, -6, 10)
+		rs.set_meter(hero, "momentum", 2)
+	var hawk := CustomEffects.bonus(rs, hero, "undertake_a_journey") == 1 and CustomEffects.bonus(rs, hero, "face_danger") == 0
+	var has := Rules.eval("has_pick_wayfinder") and not Rules.eval("has_pick_sway")
+	say("rules: effects wayfinder momentum %s (%d strong), hawk bonus %s, has_pick %s" % [
+		"PASS" if ok and strong > 0 else "FAIL", strong, "PASS" if hawk else "FAIL", "PASS" if has else "FAIL"])

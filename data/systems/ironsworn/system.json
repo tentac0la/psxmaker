@@ -3303,7 +3303,16 @@
 					"adds": {
 						"undertake_a_journey": 1,
 						"gather_information": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "strong_hit",
+							"move": "undertake_a_journey",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "herbalist",
@@ -3321,7 +3330,20 @@
 					"adds": {
 						"heal": 1,
 						"ironsworn_heal": 1
-					}
+					},
+					"effects": [
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": "heal",
+							"if": "ironsworn_supply > 0",
+							"do": "resource",
+							"resource": "health",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "ritualist",
@@ -3335,7 +3357,19 @@
 					],
 					"adds": {
 						"ironsworn_secure_advantage": 1
-					}
+					},
+					"effects": [
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": "secure_an_advantage",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "lorekeeper",
@@ -3349,7 +3383,28 @@
 					],
 					"adds": {
 						"gather_information": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "check",
+							"move": "secure_an_advantage",
+							"do": "bonus",
+							"n": 1
+						},
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": [
+								"secure_an_advantage",
+								"gather_information"
+							],
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "veteran",
@@ -3394,7 +3449,19 @@
 					],
 					"adds": {
 						"ironsworn_shoot": 1
-					}
+					},
+					"effects": [
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": "secure_an_advantage",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "swordmaster",
@@ -3422,7 +3489,22 @@
 					],
 					"adds": {
 						"clash": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "check",
+							"move": "face_danger",
+							"do": "bonus",
+							"n": 1
+						},
+						{
+							"when": "strong_hit",
+							"move": "clash",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "long_arm",
@@ -3439,7 +3521,22 @@
 					],
 					"adds": {
 						"ironsworn_strike": 1
-					}
+					},
+					"effects": [
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": [
+								"strike",
+								"clash"
+							],
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "hawk",
@@ -3453,7 +3550,18 @@
 					],
 					"adds": {
 						"gather_information": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "check",
+							"move": [
+								"undertake_a_journey",
+								"resupply"
+							],
+							"do": "bonus",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "hound",
@@ -3467,7 +3575,25 @@
 					],
 					"adds": {
 						"ironsworn_strike": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "check",
+							"move": "gather_information",
+							"do": "bonus",
+							"n": 1
+						},
+						{
+							"when": [
+								"strong_hit",
+								"weak_hit"
+							],
+							"move": "gather_information",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						}
+					]
 				},
 				{
 					"id": "ward",
@@ -3515,7 +3641,14 @@
 					],
 					"adds": {
 						"compel": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "miss",
+							"move": "compel",
+							"do": "reroll"
+						}
+					]
 				}
 			]
 		}
