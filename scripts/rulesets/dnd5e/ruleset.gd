@@ -305,3 +305,8 @@ func attack_advantage_sources(user, ability: Dictionary, _target, units: Array) 
 			out["dis"].append("%s in melee" % o.display_name)
 			break
 	return out
+
+
+## Shop prices: the buyer's Charisma modifier.
+func price_modifier(u) -> int:
+	return int(u.mod_for("cha")) if u != null else 0

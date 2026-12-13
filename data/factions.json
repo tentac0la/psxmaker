@@ -1,0 +1,16 @@
+{
+	"_doc": "Factions (scripts/factions.gd). Affinity is the number flag faction_<id> (unset = default_affinity); test it in conditions (\"faction_<id> >= 10\"), change it with dialogue \"add\" or the event command Add to flag. Members (units.json \"allegiance\", or a placed unit's Inspector Allegiance) turn hostile below hostile_below. price_mod: shop price change by standing (hostile / neutral / friendly), e.g. 0.25 = +25%. EXAMPLE entry below; text is placeholder.",
+	"_format": 1,
+	"example_guild": {
+		"name": "[PLACEHOLDER] Example faction",
+		"_example": "EXAMPLE content (toolkit sample); safe to delete.",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0.0,
+			"friendly": -0.1
+		}
+	}
+}

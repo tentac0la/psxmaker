@@ -90,6 +90,7 @@ func _ready() -> void:
 		var tag := "Quest complete" if stage == 99 else ("Quest failed" if stage == -1 else ("New quest" if stage == 1 else "Quest updated"))
 		hud.post("%s: %s" % [tag, q.get("name", qid)]))
 	GameState.quest_announce.connect(func(_qid, text): hud.post(text))
+	Rules.flag_changed.connect(_on_faction_flag)
 	var camp_at := OS.get_cmdline_user_args().find("--campaign")   # play a campaign: -- --campaign sampler [--chapter <adventure>]
 	if camp_at >= 0 and camp_at + 1 < OS.get_cmdline_user_args().size() and GameState.pending_load == "":
 		var ch_at := OS.get_cmdline_user_args().find("--chapter")
@@ -1518,6 +1519,25 @@ func explore_ability_on(u: Unit, ab_id: String, target) -> void:
 		set_sneaking(false)
 	if room.get_units().any(func(e): return e.faction == "enemy"):
 		start_combat(provoked)
+
+
+## A faction's affinity dropped below its hostile_below: its neutral members in this room turn on the party.
+func _on_faction_flag(flag_name: String, _value) -> void:
+	if not flag_name.begins_with(Factions.PREFIX) or room == null:
+		return
+	var fid := flag_name.substr(Factions.PREFIX.length())
+	if not Factions.is_hostile(fid):
+		return
+	var turned := false
+	for u in room.get_units():
+		if u.alive and u.allegiance == fid and u.faction == "neutral":
+			_turn_hostile(u)
+			turned = true
+	if turned:
+		hud.post("%s turns hostile." % str(Factions.def(fid).get("name", fid)))
+		get_tree().create_timer(0.3).timeout.connect(func():
+			if mode == Mode.EXPLORE and not combat.active and room.get_units().any(func(e): return e.faction == "enemy" and e.alive):
+				start_combat([]))
 
 
 func _turn_hostile(e: Unit) -> void:

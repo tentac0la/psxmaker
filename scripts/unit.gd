@@ -10,6 +10,7 @@ var unit_id := ""            # key in units.json
 var uid := ""                # unique per room, used for persistence
 var display_name := ""
 var faction := "party"       # party | enemy | neutral
+var allegiance := ""         # story faction id (data/factions.json); "" = none
 var group_tag := ""          # e.g. "bandits": dialogue can turn a whole group hostile
 var hostile_flag := ""       # flag set when this unit turns hostile (persists in saves)
 var ai_role := "aggressive"  # see ai_controller.gd

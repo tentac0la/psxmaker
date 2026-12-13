@@ -232,5 +232,9 @@ func _value(n: String):
 		return GameState.count(n.substr(4)) > 0
 	if n.begins_with("with_"):   # with_ranger: that companion is travelling with the player
 		return n.substr(5) in GameState.party_ids()
+	if n.begins_with("faction_") and not GameState.flags.has(n):   # faction affinity: unset = its default_affinity
+		var fd = GameState.factions_db.get(n.substr(8), null)
+		if fd is Dictionary:
+			return int(fd.get("default_affinity", 0))
 	var v = GameState.flags.get(n, false)
 	return v
