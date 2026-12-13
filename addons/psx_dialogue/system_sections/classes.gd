@@ -77,6 +77,7 @@ static func _classes_section(ed: PsxSystemEditor) -> void:
 					eq[slot] = str(v)
 				ed._changed(), ["(none)"] + items)
 		_class_picks(ed, box, c)
+		_class_features(ed, box, c)
 		box.add_child(HSeparator.new())
 	ed._btn(ed._form, "+ class", func():
 		arr.append({"id": ed.sid + "_class_%d" % (arr.size() + 1), "name": "", "desc": "", hpf: 6, "skills": [], "equipment": {},
@@ -142,6 +143,55 @@ static func _class_picks(ed: PsxSystemEditor, box: VBoxContainer, c: Dictionary)
 			ed._items_field(orow2, o, "items")
 		ed._btn(box, "    + option", func(): opts.append({"id": "opt_%d" % (opts.size() + 1), "name": "", "desc": ""}); ed._changed(true))
 	ed._btn(box, "+ pick", func(): picks.append({"id": "pick_%d" % (picks.size() + 1), "label": "", "options": []}); ed._changed(true))
+
+
+## A class's features per level: classes[].levels.<n>.features[] = {id, name, desc, abilities, items, skill, effects}.
+## Grants are added when the unit reaches that level (level 1: when the character is made); effects run from then on.
+static func _class_features(ed: PsxSystemEditor, box: VBoxContainer, c: Dictionary) -> void:
+	var lvs := ed._sub(c, "levels")
+	var cap := maxi(1, int(ed.get_field("advancement.level_cap", 1)))
+	for k in lvs.keys():
+		if str(k).is_valid_int():
+			cap = maxi(cap, int(k))
+	ed._label(box, "Features (per level: what the class gains when it reaches that level):")
+	for l in range(1, cap + 1):
+		var lvd = lvs.get(str(l), {})
+		var has := false
+		if lvd is Dictionary and lvd.get("features", []) is Array:
+			has = not lvd.get("features", []).is_empty()
+		var lr := ed._row(box, "  level %d" % l)
+		ed._btn(lr, "+ feature", func():
+			var lv := ed._sub(lvs, str(l))
+			var fs: Array = lv["features"] if lv.get("features", null) is Array else []
+			fs.append({"id": "feature_%d_%d" % [l, fs.size() + 1], "name": "", "desc": ""})
+			lv["features"] = fs
+			ed._changed(true))
+		if not has:
+			continue
+		var fs: Array = lvs[str(l)]["features"]
+		for j in fs.size():
+			if not fs[j] is Dictionary:
+				continue
+			var f: Dictionary = fs[j]
+			var fr := ed._row(box, "    feature")
+			ed._text(fr, f, "id", "id", true)
+			ed._text(fr, f, "name", "name", true)
+			ed._text(fr, f, "desc", "description")
+			ed._btn(fr, "✕", func():
+				fs.remove_at(j)
+				if fs.is_empty():
+					lvs[str(l)].erase("features")
+				ed._changed(true))
+			var gr := ed._row(box, "      grants")
+			ed._label(gr, "abilities")
+			ed._id_list(gr, f, "abilities", ed._content_ids("abilities"))
+			ed._label(gr, "items")
+			ed._items_field(gr, f, "items")
+			ed._label(gr, "skill")
+			ed._enum(gr, f, "skill", [""] + ed.check_ids(), "")
+			if str(f.get("skill", "x")) == "":
+				f.erase("skill")
+			_Effects.effects_rows(ed, f, "      effects", box)
 
 
 static func _lists_section(ed: PsxSystemEditor) -> void:

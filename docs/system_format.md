@@ -233,6 +233,12 @@ Format 1 wrote both as objects keyed by id (`{id: {...}}`); the ruleset turns ei
 Custom stats live in `Unit.rs["stats"]`, not in the engine's six scores.
 Each class should have a sample unit with the same id (test runs and companions).
 
+**Class features**: `levels.<n>.features: [{"id", "name", "desc", "abilities"?, "items"?, "skill"?, "effects"?}]`.
+A feature's grants (abilities, a trained skill, items into the party inventory) are added when the unit reaches
+level n (level 1: when the character is made); its `effects` run from that level on. The Systems form edits them
+under each class ("Features", one "+ feature" per level up to the level cap), with the same Effects sub-editor
+as list entries. (Story › Classes is 5e `data/classes.json`; its `levels` stay a JSON field.)
+
 ## lists (array, optional)
 Named lists that `picks`/`gear` steps and level-up picks choose from:
 `{"id", "name", "kind", "entries": [{"id", "name", "desc", "abilities"?, "items"?, "skill"?, "status"?}]}`.
@@ -278,7 +284,7 @@ a FitD special (`fitd.playbooks.<id>.specials.<id>`), a Fate stunt (`fate_core.s
 "Wayfinder: +1 momentum". The validator checks triggers, results, resource/status ids and skill/move ids.
 Dialogue and event conditions can test picks with `has_pick_<id>` (a living party member has it), so a
 narrative-only pick can still unlock a choice. The form edits effects under each list entry, FitD
-special and Fate stunt, plus the "Pick effects" section.
+special, Fate stunt and class feature, plus the "Pick effects" section.
 
 ## creator (format 3: ordered steps)
 `{"steps": [step, ...]}`. The creator (`scenes/custom_creator.tscn`, `scripts/rulesets/custom/creator.gd`; its state

@@ -100,6 +100,7 @@ static func advance(rs: RulesetCustom, u) -> bool:
 	if u.level >= level_cap(rs):
 		return false
 	u.level += 1
+	grant_features(rs, u, u.level)
 	var g := unspent(rs, u).duplicate()
 	var pl = _adv(rs).get("per_level", {})
 	if pl is Dictionary:
@@ -111,6 +112,22 @@ static func advance(rs: RulesetCustom, u) -> bool:
 	u.recalc_stats()
 	u.heal(u.max_hp - old_max)
 	return true
+
+
+## Grants of the unit's class features at `level` (classes[].levels.<n>.features[]: abilities, skill, items).
+static func grant_features(rs: RulesetCustom, u, level: int) -> void:
+	var lv = u.class_def().get("levels", {}).get(str(level), {}) if u.has_method("class_def") else {}
+	var fs = lv.get("features", []) if lv is Dictionary else []
+	if not fs is Array:
+		return
+	var gs = rs._gs()
+	for f in fs:
+		if not f is Dictionary:
+			continue
+		RulesetCustom.grant_entry(u.rs, f)
+		if gs and f.get("items", {}) is Dictionary:
+			for iid in f["items"]:
+				gs.add_item(str(iid), int(f["items"][iid]))
 
 
 ## The most ranks a skill may have: advancement.max_rank, or (rank_cap "stat") the value of the skill's stat
@@ -251,6 +268,18 @@ static func creator_finish(rs: RulesetCustom, def: Dictionary, picks: Dictionary
 				def["abilities"] = def.get("abilities", []) + o["abilities"]
 			if o.has("items"):
 				def["start_items"] = o["items"].duplicate()
+	var lv1 = rs.class_table().get(str(def.get("class", "")), {}).get("levels", {}).get("1", {})
+	for f in (lv1.get("features", []) if lv1 is Dictionary and lv1.get("features", []) is Array else []):
+		if f is Dictionary:
+			if str(f.get("skill", "")) != "" and not str(f["skill"]) in skills_now:
+				skills_now.append(str(f["skill"]))
+			if f.get("abilities", []) is Array and not f.get("abilities", []).is_empty():
+				def["abilities"] = def.get("abilities", []) + f["abilities"]
+			if f.get("items", {}) is Dictionary and not f.get("items", {}).is_empty():
+				var si: Dictionary = def.get("start_items", {})
+				for iid in f["items"]:
+					si[iid] = int(si.get(iid, 0)) + int(f["items"][iid])
+				def["start_items"] = si
 	def["skills"] = skills_now
 	if not def.has("stats") and not rs._list("stats").is_empty():
 		var st := {}
