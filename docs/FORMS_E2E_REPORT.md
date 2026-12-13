@@ -83,11 +83,11 @@ Size: S = under an hour, M = a few hours, L = a day or more.
 | B5 | Dialogue › **Roll a skill check** lists the skills of `rules.json`'s ruleset (5e: Acrobatics…). A conversation for a custom-system adventure can't pick `occult`. After adding `"ruleset": "custom", "system": "noir"` to the file by hand, the dropdown shows *Endure* for a stored `occult`: `_ruleset()` ignores `system`. Touching the dropdown then silently changes the skill. | Resolve the ruleset and system from the owning adventure (PlaytestLaunch already finds it), and call `use_system`. See G2. | M |
 | B6 | **New adventure** copies `start.json`'s 5e companions (fighter, ranger, wizard, cleric) even for a custom-ruleset adventure. Nothing warns about it; I removed them through the party grid. | Start with no companions, or clear the ones that don't match when the Ruleset changes. | S |
 | B7 | The Adventures **Problems** pane lists about 20 false "unknown item" errors (system items such as `brp_tonic` and `noir_coffee`), while the validator says 0 problems. It checks inventories against the 5e items only. ([12](e2e/12_adventures.png)) | Use `GameData.content("items")`. | S |
-| B8 | PSX Room › **Validate**: says "Unit1: neutral with no dialogue or group" for a unit that has an `event`. It also doesn't check `event` ids: the den reported "Room looks good" while both of its events were still missing. | Count `event` as talkable, and check it against `data/events`. | S |
+| B8 | (fixed in #118) PSX Room › **Validate**: says "Unit1: neutral with no dialogue or group" for a unit that has an `event`. It also doesn't check `event` ids: the den reported "Room looks good" while both of its events were still missing. | Count `event` as talkable, and check it against `data/events`. | S |
 | B9 | Units › **Copy** from the noir Resident carries its hidden `"generated": "noir_resident"` (only visible in *Other fields* JSON). Rooms leave such spots empty for the noir case generator, so the copied Client, Informant, Cop and Demon **silently never spawned**. I found this from the playthrough, not from any form or the validator. | Drop `generated` on Copy, or have the validator warn when a room outside the noir case places a generated unit. | S |
-| B10 | Saving any database tab rewrites every float in the file (`2.0` → `2`, `0.0` → `0`). That gives large unrelated diffs in `animations.json` and `factions.json`. | Write with `_intify` consistently on load and save, or keep the original text for untouched entries. | S |
-| B11 | The Units heading stays "Detective (noir_occultist)" after the Name is changed (a stale heading on copies). ([06](e2e/06_units.png)) | Redraw the heading on Name change. | S |
-| B12 | (pre-existing, also on `main`) `--psx-system-selftest` fails: "abilities: saving changed other abilities". | Investigate the ability editor's save normalisation. | S |
+| B10 | (fixed in #130) Saving any database tab rewrites every float in the file (`2.0` → `2`, `0.0` → `0`). That gives large unrelated diffs in `animations.json` and `factions.json`. | Write with `_intify` consistently on load and save, or keep the original text for untouched entries. | S |
+| B11 | (fixed in #118) The Units heading stays "Detective (noir_occultist)" after the Name is changed (a stale heading on copies). ([06](e2e/06_units.png)) | Redraw the heading on Name change. | S |
+| B12 | (fixed in #119) (pre-existing, also on `main`) `--psx-system-selftest` fails: "abilities: saving changed other abilities". | Investigate the ability editor's save normalisation. | S |
 
 ### Gaps (no control for something a person needs)
 
@@ -97,10 +97,10 @@ Size: S = under an hour, M = a few hours, L = a day or more.
 | G2 | **Dialogue: no ruleset/system setting** (see B5). | Set `ruleset` and `system` in the file's data, then `check.skill = occult`. | Infer it from the adventure, with an override dropdown next to Folder. | M |
 | G3 | **Abilities tab can't create an ability** (no New/Copy). Its fields are split: type, check, damage-from-weapon, status and rounds live in the Systems › Abilities grid; icon, animation, projectile, sounds, description and group live in the Abilities tab. | Added the row in Systems, saved, then edited it in Abilities. | New/Copy in Abilities, plus the type, check and status fields there. | M |
 | G4 | **PSX Room dock edits nothing it places.** Unit id, side, role, group, dialogue, event and allegiance, exit target, spawn name and cutscene id are all Inspector-only. Every block, marker and prop lands at the camera centre (the drop point), so a person drags each one. | Set the Inspector properties and positions on the selected node. | A small "Selected" panel in the dock with the 3–5 key fields per marker type (with dropdowns for ids), and "place at clicked point". | M |
-| G5 | The PSX Room dock has **no Save**; you save with Ctrl+S. New room always adds a `Start` spawn at the origin, even where it isn't used (den). | `EditorInterface.save_scene()`. | A Save button next to Validate (validate and save); a "first spawn name" field on New room. | S |
-| G6 | A class's **sample unit**: Systems Problems says it is missing, but you can't create it from there. In Units, `class`/`kind`/`ruleset`/`system` exist only in *Other fields* JSON. | Copied the Detective, then edited the `class` in Other fields JSON. | A "Create sample unit" button on the class row. | S |
-| G7 | Statuses tab shows only name, desc and mods (hit/ac/skip turn are in the Systems grid; rule flags only in JSON). The Items tab's Icon is a plain text box with no **Library** picker (Abilities has one). | Typed the `gi:` id. | Reuse `_picture_field` with Library for items; add the rule-flag checkboxes. | S |
-| G8 | Quests › **Then go to** lists the stage ids as they were when the form was drawn; renamed or new stage ids appear only after a redraw. | Redrew the form. | Redraw the dropdowns when an Id field loses focus. | S |
+| G5 | (fixed in #120, part) The PSX Room dock has **no Save**; you save with Ctrl+S. New room always adds a `Start` spawn at the origin, even where it isn't used (den). | `EditorInterface.save_scene()`. | A Save button next to Validate (validate and save); a "first spawn name" field on New room. | S |
+| G6 | (fixed in #129) A class's **sample unit**: Systems Problems says it is missing, but you can't create it from there. In Units, `class`/`kind`/`ruleset`/`system` exist only in *Other fields* JSON. | Copied the Detective, then edited the `class` in Other fields JSON. | A "Create sample unit" button on the class row. | S |
+| G7 | (fixed in #125) Statuses tab shows only name, desc and mods (hit/ac/skip turn are in the Systems grid; rule flags only in JSON). The Items tab's Icon is a plain text box with no **Library** picker (Abilities has one). | Typed the `gi:` id. | Reuse `_picture_field` with Library for items; add the rule-flag checkboxes. | S |
+| G8 | (fixed in #122) Quests › **Then go to** lists the stage ids as they were when the form was drawn; renamed or new stage ids appear only after a redraw. | Redrew the form. | Redraw the dropdowns when an Id field loses focus. | S |
 
 ### Inefficiencies
 
@@ -109,20 +109,20 @@ Size: S = under an hour, M = a few hours, L = a day or more.
 | I1 | Content just added in the Systems form (a status, an ability) isn't offered in that form's own dropdowns (ability → status, Pick effects → add pick) until **Save + switch away and back**. | Refresh `_content` from `pack_content` on `_changed(true)`. | S |
 | I2 | Dropdowns list **every system's** ids: the status dropdown has 122 entries and Pick effects about 600. The Adventures party grid shows about 70 companions from all systems, and *Its rooms* about 60 rooms. ([12](e2e/12_adventures.png)) | Filter by the open system (prefix or `system` field); for adventures, filter by ruleset/system and a room search box. | S |
 | I3 | Abilities, items and statuses are each editable in **three places** (the Systems content grids, the database tabs and the Abilities tab), each with a different subset of fields. | One editor per kind, with the others linking to it ("Edit in…" already exists one way). | M |
-| I4 | Units: the only practical way to get `ruleset`/`system`/`kind` onto a system unit is to **Copy** an existing one, which also copies hidden fields (B9). | Set those keys on New when the source is a system. | S |
+| I4 | (fixed in #123) Units: the only practical way to get `ruleset`/`system`/`kind` onto a system unit is to **Copy** an existing one, which also copies hidden fields (B9). | Set those keys on New when the source is a system. | S |
 | I5 | Dialogue check: about 12 actions. Pass → `+ new line...` jumps to the new line, so you navigate back to set Fail. | Stay on the choice, and offer "write it now" as a link. | S |
-| I6 | Room Validate is a modal popup; each save needs Validate → close → Ctrl+S. | Show problems in the dock and validate on save. | S |
-| I7 | Pressing any ▶ rewrites `project.godot` (the `[gui]` section is moved when `main_run_args` is set and restored), which leaves a stray diff. | Pass args with `EditorInterface.play_custom_scene` plus a temp file, or restore the original text. | S |
+| I6 | (fixed in #120) Room Validate is a modal popup; each save needs Validate → close → Ctrl+S. | Show problems in the dock and validate on save. | S |
+| I7 | (fixed in #124, part) Pressing any ▶ rewrites `project.godot` (the `[gui]` section is moved when `main_run_args` is set and restored), which leaves a stray diff. | Pass args with `EditorInterface.play_custom_scene` plus a temp file, or restore the original text. | S |
 
 ### Layout problems
 
 | # | Issue | Screenshot | Suggested fix | Size |
 |---|---|---|---|---|
-| L1 | The Story tab strip has 16 tabs in one row. At 1600 px with the PSX Room dock open, Dialogue…Adventures scroll off to the left. | [07](e2e/07_abilities.png), [10](e2e/10_events.png) | Group into two rows or sections (Rules / Content / Story), or use a left-hand list. | M |
+| L1 | (fixed in #127) The Story tab strip has 16 tabs in one row. At 1600 px with the PSX Room dock open, Dialogue…Adventures scroll off to the left. | [07](e2e/07_abilities.png), [10](e2e/10_events.png) | Group into two rows or sections (Rules / Content / Story), or use a left-hand list. | M |
 | L2 | The Systems form is wider than its panel: the Stats/Skills `desc`/`text` columns are cut off with no horizontal scroll, and the help text overflows. | [01](e2e/01_systems.png) | Wrap long text columns (expand fill + `custom_minimum_size`), and let the form scroll horizontally. | S |
 | L3 | The Adventures left pane is filled by the false Problems list (B7), and the party grid is a wall of dropdowns (I2). | [12](e2e/12_adventures.png) | Fix B7/I2; collapse Problems to a count. | S |
-| L4 | In the 3D view, room marker labels overlap: long `[PLACEHOLDER]` unit names at one height make a pile of text, and units without sprites draw as magenta capsules. | [den](e2e/room_noir_occ_den.png) | Shorten labels to the id, offset them per marker, and show the sprite or a neutral capsule. | S |
-| L5 | The Events **Choice** row shows an unlabeled empty "text" box (the prompt) next to the options. | [10](e2e/10_events.png) | Label it "Prompt (optional)". | S |
+| L4 | (fixed in #126) In the 3D view, room marker labels overlap: long `[PLACEHOLDER]` unit names at one height make a pile of text, and units without sprites draw as magenta capsules. | [den](e2e/room_noir_occ_den.png) | Shorten labels to the id, offset them per marker, and show the sprite or a neutral capsule. | S |
+| L5 | (fixed in #118) The Events **Choice** row shows an unlabeled empty "text" box (the prompt) next to the options. | [10](e2e/10_events.png) | Label it "Prompt (optional)". | S |
 
 ## Top 10 fixes (ranked)
 
@@ -148,3 +148,20 @@ Size: S = under an hour, M = a few hours, L = a day or more.
   `data/cutscenes/occ_intro.json`, `rooms/noir_occ_{office,street,den}.tscn`.
 - Test: `scripts/tests/occ_test.gd`, registered in `scripts/tests/runner.gd` as `--occ-test`.
 - Screenshots: `docs/e2e/*.png` (editor at 1600×1000, halved).
+
+## Remaining items (second follow-up)
+
+The other Bugs, Gaps, Inefficiencies and Layout items (everything outside the top 10) were fixed in small PRs:
+B8, B11, L5 (#118); B12 (#119); G5, I6 (#120); G8 (#122); I4 (#123); I7 for most launchers (#124); G7 (#125);
+L4 (#126); L1 (#127); G6 (#129); B10 (#130).
+
+Left, and why:
+
+- **I5** (Dialogue check: Pass → new line jumps away), **L2** (Systems form wider than its panel) and the rest of **I7**
+  (the Adventures ▶ and Systems ▶ launchers): they live in `dialogue_editor.gd`, `system_editor.gd` and
+  `adventure_editor.gd`, which the top-10 PR #117 changes heavily and which was still open. For I7, those two launchers only
+  need to call `PlaytestLaunch.play_with_args` (#124) once #117 is in.
+- **L3** (Adventures left pane): its fixes are B7 and I2, which are in #117; the "collapse Problems to a count" part waits for it.
+- **G5**: the Save button is in (#120); a "first spawn name" field on New room was not added, because Validate requires a
+  spawn named `start`.
+
