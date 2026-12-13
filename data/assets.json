@@ -832,15 +832,15 @@
 				"res://audio/music/battle_hallow_quest.ogg": "Hallow Quest_2.ogg"
 			}
 		},
-		"titan_one_font": {
-			"source": "https://fonts.google.com/specimen/Titan+One",
+		"russo_one_font": {
+			"source": "https://fonts.google.com/specimen/Russo+One",
 			"authors": [
-				"Rodrigo Fuenzalida"
+				"Jovanny Lemonad"
 			],
 			"license": "OFL-1.1",
 			"imported": "2026-12-11",
 			"files": {
-				"res://art/fonts/TitanOne-Regular.ttf": "ofl/titanone/TitanOne-Regular.ttf"
+				"res://art/fonts/RussoOne-Regular.ttf": "ofl/russoone/RussoOne-Regular.ttf"
 			}
 		},
 		"kenney_sfx": {

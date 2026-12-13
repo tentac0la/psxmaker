@@ -34,7 +34,7 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var th := ThemeDB.get_project_theme()
-	_font = th.default_font if th and th.default_font else ThemeDB.fallback_font   # the menu theme's font (Titan One)
+	_font = th.default_font if th and th.default_font else ThemeDB.fallback_font   # the menu theme font (Russo One)
 
 
 ## The group an ability is listed under.
@@ -277,16 +277,32 @@ func _draw() -> void:
 			Color("#ff9a8a") if bad else Color(1, 1, 1, 0.85))
 
 
+static var _box: StyleBoxFlat
+static var _st_cur: StyleBoxFlat
+static var _st_sel: StyleBoxFlat
+
+
 func _panel(r: Rect2) -> void:
-	draw_rect(r, Color(0.05, 0.06, 0.12, 0.82))
-	draw_rect(r, Color(0.55, 0.62, 0.85, 0.7), false, 1.5)
+	if _box == null:   # the shared menu panel (UIKit.panel_style), slimmer edge for this small menu
+		_box = UIKit.panel_style(UIKit.EDGE, 0.85, 0)
+		_box.set_border_width_all(2)
+		_box.set_corner_radius_all(6)
+		_st_cur = StyleBoxFlat.new()   # cursor row: the theme's blue button with a gold edge (like focused buttons)
+		_st_cur.bg_color = Color(0.13, 0.28, 0.75)
+		_st_cur.border_color = Color(1, 0.84, 0.15)
+		_st_cur.set_border_width_all(1)
+		_st_cur.set_corner_radius_all(4)
+		_st_sel = _st_cur.duplicate()
+		_st_sel.bg_color = Color(0.09, 0.2, 0.55, 0.8)
+		_st_sel.border_color = Color(0, 0, 0, 0)
+	draw_style_box(_box, r.grow(1.0))
 
 
 func _row(r: Rect2, text: String, icon, tag: String, cursor: bool, sel: bool, ok: bool) -> void:
 	if cursor:
-		draw_rect(r, Color(0.72, 0.57, 0.16, 0.85))
+		draw_style_box(_st_cur, r)
 	elif sel:
-		draw_rect(r, Color(0.45, 0.36, 0.12, 0.6))
+		draw_style_box(_st_sel, r)
 	var col := Color.WHITE if ok else Color(1, 1, 1, 0.35)
 	var x := r.position.x + 4.0
 	if cursor:

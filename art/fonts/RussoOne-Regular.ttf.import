@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bobxaduibw84g"
-path="res://.godot/imported/TitanOne-Regular.ttf-7fc209c3347d09c07d3a53b90b629c7c.fontdata"
+uid="uid://bqbuqaceahref"
+path="res://.godot/imported/RussoOne-Regular.ttf-ce52799e153150086add7b30e0d25245.fontdata"
 
 [deps]
 
-source_file="res://art/fonts/TitanOne-Regular.ttf"
-dest_files=["res://.godot/imported/TitanOne-Regular.ttf-7fc209c3347d09c07d3a53b90b629c7c.fontdata"]
+source_file="res://art/fonts/RussoOne-Regular.ttf"
+dest_files=["res://.godot/imported/RussoOne-Regular.ttf-ce52799e153150086add7b30e0d25245.fontdata"]
 
 [params]
 

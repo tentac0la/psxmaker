@@ -1,0 +1,46 @@
+{
+	"_doc": "Title screen and menu backdrop (scripts/ui/menu_backdrop.gd). wordmark: text tiled in diagonal rows that scroll (empty = off); angle in degrees, speed in px/s, alpha 0..1. parade: sprites.json ids that now and then walk on along the bottom, use an ability or take a hit, and walk off; every = [min, max] seconds between visits; pair_chance = how often a hero and a creature meet (one strikes, the other takes the hit).",
+	"title": "PSX TACTICS",
+	"subtitle": "[PLACEHOLDER] working title",
+	"backdrop": {
+		"wordmark": "PSX TACTICS",
+		"angle": -18,
+		"speed": 14,
+		"alpha": 0.06,
+		"parade": {
+			"every": [
+				3,
+				7
+			],
+			"pair_chance": 0.4,
+			"heroes": [
+				"fighter",
+				"ranger",
+				"wizard",
+				"cleric",
+				"barbarian",
+				"bard",
+				"druid",
+				"monk",
+				"paladin",
+				"rogue",
+				"sorcerer",
+				"warlock"
+			],
+			"creatures": [
+				"m_goblin",
+				"m_orc",
+				"m_skeleton",
+				"m_zombie",
+				"m_kobold",
+				"m_gnoll",
+				"lpc_wolf",
+				"lpc_bat",
+				"lpc_spider",
+				"lpc_ghost",
+				"m_lizardfolk",
+				"m_minotaur"
+			]
+		}
+	}
+}

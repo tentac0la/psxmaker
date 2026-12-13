@@ -7,7 +7,8 @@
 		"anim": "slash",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:skoll/fangs"
 	},
 	"cairn_ff_dagger": {
 		"name": "Dagger",
@@ -15,7 +16,8 @@
 		"anim": "slash",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/plain-dagger"
 	},
 	"cairn_ff_sting": {
 		"name": "Sting",
@@ -23,7 +25,8 @@
 		"anim": "slash",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"cairn_ff_sword": {
 		"name": "Rusted sword",
@@ -31,7 +34,8 @@
 		"anim": "slash",
 		"range": 1.6,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"cairn_ff_wand": {
 		"name": "Wand of the Fly",
@@ -39,7 +43,8 @@
 		"anim": "shoot",
 		"range": 8.0,
 		"damage": "1d8",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"cairn_ff_fire_bolt": {
 		"name": "Fire bolt",
@@ -47,6 +52,7 @@
 		"anim": "shoot",
 		"range": 10.0,
 		"damage": "1d6",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/fire-ray"
 	}
 }

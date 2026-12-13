@@ -8,7 +8,8 @@
 		"range": 1.6,
 		"anim": "slash",
 		"uses": "melee",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"noir_hex_bolt": {
 		"name": "Hex Bolt",

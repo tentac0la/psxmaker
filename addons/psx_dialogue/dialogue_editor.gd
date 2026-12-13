@@ -1001,8 +1001,8 @@ func _hint(parent: Control, text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", 11)
-	l.modulate = Color(1, 1, 1, 0.65)
+	l.add_theme_font_size_override("font_size", 12)
+	l.modulate = Color(1, 1, 1, 0.82)   # readable grey on the editor's dark grey (was 11 px at 65 %)
 	if parent is HBoxContainer:   # beside a field: take the leftover width, or autowrap squeezes it to one letter per line
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		l.custom_minimum_size.x = 160

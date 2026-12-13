@@ -13,7 +13,8 @@
 		"reliable": 2,
 		"anim": "shoot",
 		"desc": "Main rifle. Range 10. 1d6 kinetic, reliable 2.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_tactical_blade": {
 		"name": "Tactical Blade",
@@ -27,7 +28,8 @@
 		"accuracy": 1,
 		"anim": "slash",
 		"desc": "Main melee. Threat 1. 1d6+1 kinetic, accurate.",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"ln_w_missile_rack": {
 		"name": "Missile Rack",
@@ -43,7 +45,8 @@
 		"heat": "1",
 		"anim": "shoot",
 		"desc": "Main launcher. Range 8, blast 1. 1d3+1 explosive, 1 heat to the user.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/magic-swirl"
 	},
 	"ln_w_heavy_cannon": {
 		"name": "Heavy Cannon",
@@ -58,7 +61,8 @@
 		"accuracy": -1,
 		"anim": "shoot",
 		"desc": "Heavy cannon. Range 8. 1d6+3 kinetic, inaccurate, 2 heat to the user.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_war_pike": {
 		"name": "War Pike",
@@ -72,7 +76,8 @@
 		"accuracy": 1,
 		"anim": "thrust",
 		"desc": "Main melee. Threat 2. 1d8 kinetic, accurate.",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_shotgun": {
 		"name": "Shotgun",
@@ -86,7 +91,8 @@
 		"reliable": 1,
 		"anim": "shoot",
 		"desc": "Main CQB. Range 5. 1d6+1 kinetic, reliable 1.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_pistol": {
 		"name": "Pistol",
@@ -100,7 +106,8 @@
 		"reliable": 1,
 		"anim": "shoot",
 		"desc": "Auxiliary CQB. Range 5. 1d3+1 kinetic, reliable 1.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_marker_rifle": {
 		"name": "Marker Rifle",
@@ -116,7 +123,8 @@
 		"status_rounds": 2,
 		"anim": "shoot",
 		"desc": "Main rifle. Range 10. 1d3+1 energy, accurate; a hit locks on to the target.",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/target-arrows"
 	},
 	"ln_w_npc_smg": {
 		"name": "Burst SMG",
@@ -127,7 +135,8 @@
 		"damage": "1d3+1",
 		"element": "kinetic",
 		"anim": "shoot",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_npc_rifle": {
 		"name": "Battle Rifle",
@@ -138,7 +147,8 @@
 		"damage": "1d6+1",
 		"element": "kinetic",
 		"anim": "shoot",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_npc_claws": {
 		"name": "Ripper Claws",
@@ -149,7 +159,8 @@
 		"damage": "1d6+3",
 		"element": "kinetic",
 		"anim": "slash",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/claw-slashes"
 	},
 	"ln_w_npc_longrifle": {
 		"name": "Long Rifle",
@@ -161,7 +172,8 @@
 		"element": "kinetic",
 		"accuracy": 1,
 		"anim": "shoot",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_w_npc_breaker": {
 		"name": "Breaker Charge",
@@ -174,14 +186,16 @@
 		"aoe_radius": 1.5,
 		"heat": "2",
 		"anim": "shoot",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_barrage": {
 		"name": "Barrage",
 		"type": "special",
 		"cost": "full",
 		"range": 15.0,
-		"desc": "Full action: fire every mounted weapon that can reach the target."
+		"desc": "Full action: fire every mounted weapon that can reach the target.",
+		"icon": "gi:lorc/crossed-swords"
 	},
 	"ln_overcharge": {
 		"name": "Overcharge",
@@ -190,14 +204,16 @@
 		"effects": {
 			"restore_action": true
 		},
-		"desc": "Once per turn: take heat (1, then 1d3, 1d6, 1d6+4 as the fight goes on) for another quick action."
+		"desc": "Once per turn: take heat (1, then 1d3, 1d6, 1d6+4 as the fight goes on) for another quick action.",
+		"icon": "gi:lorc/aura"
 	},
 	"ln_stabilize": {
 		"name": "Stabilize",
 		"type": "special",
 		"cost": "full",
 		"range": 0.0,
-		"desc": "Full action: vent all heat, shake off Impaired, and patch HP equal to your repair capacity once per fight."
+		"desc": "Full action: vent all heat, shake off Impaired, and patch HP equal to your repair capacity once per fight.",
+		"icon": "gi:lorc/broadsword"
 	},
 	"ln_lock_on": {
 		"name": "Lock On",
@@ -216,7 +232,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_s_scrambler": {
 		"name": "Scrambler (Invade)",
@@ -232,7 +249,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_s_puppet_hack": {
 		"name": "Puppet Hack",
@@ -251,7 +269,8 @@
 		"projectile": {
 			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
 			"scale": 0.5
-		}
+		},
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"ln_s_repair_drone": {
 		"name": "Repair Drone",
@@ -262,7 +281,8 @@
 		"uses": 2,
 		"anim": "spellcast",
 		"desc": "Quick action, 2 per full repair: an ally in range regains 1d6+2 HP.",
-		"animation": "fx_magic_holy_32"
+		"animation": "fx_magic_holy_32",
+		"icon": "gi:zeromancer/heart-plus"
 	},
 	"ln_s_projected_shield": {
 		"name": "Projected Shield",
@@ -275,7 +295,8 @@
 			"rounds": 2
 		},
 		"anim": "spellcast",
-		"desc": "Quick action, once per full repair: an ally resists kinetic, explosive and energy damage until its next turn ends."
+		"desc": "Quick action, once per full repair: an ally resists kinetic, explosive and energy damage until its next turn ends.",
+		"icon": "gi:sbed/shield"
 	},
 	"ln_core_overdrive": {
 		"name": "Core: Overdrive",
@@ -287,7 +308,8 @@
 			"rounds": 3
 		},
 		"ai": "opener",
-		"desc": "Core power, once per full repair: +2 to attacks and +3 m speed for 3 rounds."
+		"desc": "Core power, once per full repair: +2 to attacks and +3 m speed for 3 rounds.",
+		"icon": "gi:lorc/aura"
 	},
 	"ln_core_momentum": {
 		"name": "Core: Momentum",
@@ -299,7 +321,8 @@
 			"rounds": 3
 		},
 		"ai": "opener",
-		"desc": "Core power: +3 Evasion and +2 damage for 3 rounds."
+		"desc": "Core power: +3 Evasion and +2 damage for 3 rounds.",
+		"icon": "gi:lorc/aura"
 	},
 	"ln_core_veil": {
 		"name": "Core: Veil",
@@ -311,7 +334,8 @@
 			"rounds": 3
 		},
 		"ai": "opener",
-		"desc": "Core power: +4 Evasion; ranged attacks against you get difficulty, for 3 rounds."
+		"desc": "Core power: +4 Evasion; ranged attacks against you get difficulty, for 3 rounds.",
+		"icon": "gi:lorc/aura"
 	},
 	"ln_core_uplink": {
 		"name": "Core: Uplink",
@@ -323,6 +347,7 @@
 			"rounds": 3
 		},
 		"ai": "opener",
-		"desc": "Core power: +3 tech attack and +1 to attacks for 3 rounds."
+		"desc": "Core power: +3 tech attack and +1 to attacks for 3 rounds.",
+		"icon": "gi:lorc/aura"
 	}
 }

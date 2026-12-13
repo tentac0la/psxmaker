@@ -35,32 +35,32 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred(GAME)
 		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = Color("#0c0c14")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg_mat := ShaderMaterial.new()
-	bg_mat.shader = load("res://shaders/ps2_bg.gdshader")   # PS2-style drifting haze and light pillars
-	bg.material = bg_mat
+	var bg := MenuBackdrop.new()   # PS2 haze, scrolling wordmark and the parade (data/menu.json)
+	bg.parade = true
 	add_child(bg)
+	var menu_cfg := MenuBackdrop.load_config()
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 8)
+	col.add_theme_constant_override("separation", 6)
+	col.custom_minimum_size.x = 300   # a narrow console-style column; the parade walks either side of it
 	center.add_child(col)
-	var t := UIKit.title(col, "PSX TACTICS", 44)
+	var t := UIKit.title(col, str(menu_cfg.get("title", "PSX TACTICS")), 44)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var sub := UIKit.label(col, "[PLACEHOLDER] working title", 12)
+	var sub := UIKit.label(col, str(menu_cfg.get("subtitle", "")), 12)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(Control.new())
 	var latest := GameState.latest_slot()
-	var cont := UIKit.button(col, "Continue", func(): _start(latest), 220)
+	var cont := UIKit.button(col, "Continue", func(): _start(latest), 300)
 	cont.disabled = latest == ""
 	var advs := GameState.adventures()
 	var adv_ids: Array = advs.keys().filter(func(k): return not str(k).begins_with("_"))
 	# adventure picker: the main story (start.json) first, then adventures.json entries, each with its ruleset
 	_adv = OptionButton.new()
-	_adv.custom_minimum_size.x = 220
+	_adv.custom_minimum_size.x = 300
+	_adv.fit_to_longest_item = false   # long names clip instead of widening the whole menu
+	_adv.clip_text = true
 	_adv.add_theme_font_size_override("font_size", 12)
 	_adv_ids = [""]
 	_adv.add_item("Main story  [%s]" % Ruleset.name_for(Rules.ruleset_id_for("")))
@@ -74,7 +74,7 @@ func _ready() -> void:
 	# the picked adventure's set-up in a line or three (adventures.json "desc")
 	var blurb := UIKit.label(col, "", 11)
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	blurb.custom_minimum_size = Vector2(360, 0)
+	blurb.custom_minimum_size = Vector2(300, 0)
 	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	blurb.add_theme_color_override("font_color", Color("#c8c0a8"))
 	var show_blurb := func(i: int) -> void:
@@ -83,12 +83,12 @@ func _ready() -> void:
 		blurb.visible = blurb.text != ""
 	_adv.item_selected.connect(show_blurb)
 	show_blurb.call(0)
-	UIKit.button(col, "New game", func(): _new_game(str(_adv_ids[_adv.selected])), 220)
+	UIKit.button(col, "New game", func(): _new_game(str(_adv_ids[_adv.selected])), 300)
 	_campaigns_ui(col)
-	UIKit.button(col, "Load", func(): _load.open("load"), 220).disabled = latest == ""
-	UIKit.button(col, "Settings", func(): _settings.open(), 220)
-	UIKit.button(col, "Credits", func(): _credits.open(), 220)
-	UIKit.button(col, "Quit", func(): get_tree().quit(), 220)
+	UIKit.button(col, "Load", func(): _load.open("load"), 300).disabled = latest == ""
+	UIKit.button(col, "Settings", func(): _settings.open(), 300)
+	UIKit.button(col, "Credits", func(): _credits.open(), 300)
+	UIKit.button(col, "Quit", func(): get_tree().quit(), 300)
 	_load = SaveLoadDialog.new()
 	add_child(_load)
 	_load.picked.connect(_start)
@@ -131,7 +131,9 @@ func _campaigns_ui(col: VBoxContainer) -> void:
 	col.add_child(HSeparator.new())
 	UIKit.label(col, "Campaigns", 12)
 	_camp = OptionButton.new()
-	_camp.custom_minimum_size.x = 220
+	_camp.custom_minimum_size.x = 300
+	_camp.fit_to_longest_item = false
+	_camp.clip_text = true
 	_camp.add_theme_font_size_override("font_size", 12)
 	_camp_ids = []
 	for cid in camps:
@@ -140,15 +142,15 @@ func _campaigns_ui(col: VBoxContainer) -> void:
 	col.add_child(_camp)
 	_camp_blurb = UIKit.label(col, "", 11)
 	_camp_blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_camp_blurb.custom_minimum_size.x = 220
+	_camp_blurb.custom_minimum_size.x = 300
 	var row := HBoxContainer.new()
 	col.add_child(row)
-	UIKit.button(row, "New campaign", func(): _new_campaign(str(_camp_ids[_camp.selected])), 108)
+	UIKit.button(row, "New campaign", func(): _new_campaign(str(_camp_ids[_camp.selected])), 146)
 	var cont_cb := func():
 		var s := campaign_slot(str(_camp_ids[_camp.selected]))
 		if s != "":
 			_start(s)
-	_camp_cont = UIKit.button(row, "Continue", cont_cb, 108)
+	_camp_cont = UIKit.button(row, "Continue", cont_cb, 146)
 	_camp.item_selected.connect(func(_i): _show_campaign())
 	_camp.select(0)
 	_show_campaign()

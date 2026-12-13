@@ -11,7 +11,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "slashing",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"brp_short_sword": {
 		"name": "Short Sword",
@@ -23,7 +24,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "piercing",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"brp_quarterstaff": {
 		"name": "Quarterstaff",
@@ -35,7 +37,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "bludgeoning",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/broadsword"
 	},
 	"brp_dagger": {
 		"name": "Dagger",
@@ -47,7 +50,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "piercing",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/plain-dagger"
 	},
 	"brp_bow": {
 		"name": "Self Bow",
@@ -59,7 +63,8 @@
 		"db": false,
 		"weapon": true,
 		"element": "piercing",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:delapouite/bow-arrow"
 	},
 	"brp_fist": {
 		"name": "Fist",
@@ -71,7 +76,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "bludgeoning",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/fist"
 	},
 	"brp_bite": {
 		"name": "Bite",
@@ -83,7 +89,8 @@
 		"db": true,
 		"weapon": true,
 		"element": "piercing",
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:skoll/fangs"
 	},
 	"brp_first_aid": {
 		"name": "First Aid",
@@ -93,7 +100,8 @@
 		"amount": "1d3",
 		"skill": "first_aid",
 		"uses": 3,
-		"animation": "fx_magic_holy_32"
+		"animation": "fx_magic_holy_32",
+		"icon": "gi:lorc/angel-wings"
 	},
 	"brp_spell_heal": {
 		"name": "Heal (spell)",
@@ -104,7 +112,8 @@
 		"uses": 2,
 		"power": true,
 		"_doc": "BRP magic: Heal. Per-rest uses stand in for power points.",
-		"animation": "fx_magic_holy_32"
+		"animation": "fx_magic_holy_32",
+		"icon": "gi:zeromancer/heart-plus"
 	},
 	"brp_spell_ward": {
 		"name": "Protection (spell)",
@@ -116,7 +125,8 @@
 		"effects": {
 			"status": "brp_warded",
 			"rounds": 3
-		}
+		},
+		"icon": "gi:delapouite/spell-book"
 	},
 	"brp_throw_holy_water": {
 		"name": "Holy Water",
@@ -128,6 +138,7 @@
 		"db": false,
 		"element": "radiant",
 		"consumes": "brp_holy_water",
-		"animation": "fx_hit_spark_24"
+		"animation": "fx_hit_spark_24",
+		"icon": "gi:lorc/sun-radiations"
 	}
 }

@@ -13,6 +13,8 @@ extends Node3D
 const GEOMETRY := "Geometry"
 
 ## Mood per room (set on the room's root node in the Inspector). See the dev guide's lighting recipes.
+## Shown to the player on arrival ("The Watchpost"). Empty = no arrival line (the room id is never shown).
+@export var display_name := ""
 @export var music := ""
 @export var ambient_color := Color("#8088a0")
 @export var ambient_energy := 0.6

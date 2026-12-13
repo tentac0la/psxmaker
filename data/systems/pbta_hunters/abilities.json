@@ -9,6 +9,7 @@
 		"range": 1.6,
 		"damage": "1d8+5",
 		"piercing": 1,
-		"animation": "fx_hit_spark_32_a"
+		"animation": "fx_hit_spark_32_a",
+		"icon": "gi:lorc/target-arrows"
 	}
 }

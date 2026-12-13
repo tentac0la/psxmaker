@@ -302,6 +302,13 @@ static func validate() -> Array:
 				p.append("item %s: visual %s '%s' is not in data/appearance.json options" % [iid, k, itm["visual"][k]])
 	# start room + travel events + portraits
 	var start: Dictionary = GameState.load_json("res://data/start.json")
+	# menu.json: the title parade names sprites.json ids
+	var parade: Dictionary = MenuBackdrop.load_config().get("backdrop", {}).get("parade", {})
+	var all_sprites := GameState.load_json("res://data/sprites.json")
+	for side in ["heroes", "creatures"]:
+		for sid in parade.get(side, []):
+			if not all_sprites.has(str(sid)):
+				p.append("menu.json: parade %s '%s' not in data/sprites.json" % [side, sid])
 	# campaigns.json: chapters name real adventures, options name chapters, conditions parse, carry rules are sane,
 	# every chapter is reachable and every reachable chapter can reach the end
 	p.append_array(Campaign.validate_all(GameState.adventures(), it))

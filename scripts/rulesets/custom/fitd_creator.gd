@@ -139,7 +139,9 @@ func pick_playbook(pid: String) -> void:
 	var pb: Dictionary = rs.class_table().get(pid, {})
 	dots = pb.get("dots", {}).duplicate()
 	if _info:
-		_info.text = "%s\nStarting dots: %s\nXP: %s" % [pb.get("desc", ""), pb.get("dots", {}), pb.get("xp", "")]
+		var dots: Dictionary = pb.get("dots", {})
+		var parts: Array = dots.keys().map(func(k): return "%s %s" % [str(k).capitalize(), "*".repeat(int(dots[k]))])
+		_info.text = "%s\nStarting dots: %s\nXP: %s" % [pb.get("desc", ""), ", ".join(parts), pb.get("xp", "")]
 	if _special_pick:
 		_special_pick.clear()
 		for sid in pb.get("specials", {}):

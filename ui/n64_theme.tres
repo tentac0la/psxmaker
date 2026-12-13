@@ -1,6 +1,6 @@
-[gd_resource type="Theme" load_steps=7 format=3]
+[gd_resource type="Theme" load_steps=15 format=3]
 
-[ext_resource type="FontFile" path="res://art/fonts/TitanOne-Regular.ttf" id="1"]
+[ext_resource type="FontFile" path="res://art/fonts/RussoOne-Regular.ttf" id="1"]
 
 [sub_resource type="StyleBoxFlat" id="btn_normal"]
 content_margin_left = 10.0
@@ -55,12 +55,12 @@ content_margin_left = 10.0
 content_margin_top = 4.0
 content_margin_right = 10.0
 content_margin_bottom = 6.0
-bg_color = Color(0.22, 0.24, 0.32, 1)
+bg_color = Color(0.13, 0.28, 0.75, 0.35)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
-border_color = Color(0.1, 0.11, 0.16, 1)
+border_color = Color(0.05, 0.09, 0.3, 0.6)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -82,6 +82,120 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="tab_sel"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13, 0.28, 0.75, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 0
+border_color = Color(1, 0.84, 0.15, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="tab_unsel"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.1, 0.3, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 0
+border_color = Color(0.05, 0.09, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="tab_hover"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.16, 0.33, 0.85, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 0
+border_color = Color(0.05, 0.09, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="tab_panel"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.04, 0.14, 0.8)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.65, 1, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="slider_rail"]
+content_margin_left = 0.0
+content_margin_top = 5.0
+content_margin_right = 0.0
+content_margin_bottom = 5.0
+bg_color = Color(0.02, 0.05, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.09, 0.3, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+content_margin_left = 0.0
+content_margin_top = 5.0
+content_margin_right = 0.0
+content_margin_bottom = 5.0
+bg_color = Color(0.22, 0.42, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.09, 0.3, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="list_sel"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.13, 0.28, 0.75, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.15, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 13
@@ -100,3 +214,37 @@ RichTextLabel/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
 RichTextLabel/constants/outline_size = 3
 PanelContainer/styles/panel = SubResource("panel")
 Panel/styles/panel = SubResource("panel")
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.45)
+TabContainer/styles/tab_selected = SubResource("tab_sel")
+TabContainer/styles/tab_unselected = SubResource("tab_unsel")
+TabContainer/styles/tab_hovered = SubResource("tab_hover")
+TabContainer/styles/tab_focus = SubResource("empty")
+TabContainer/styles/panel = SubResource("tab_panel")
+TabContainer/colors/font_selected_color = Color(1, 1, 1, 1)
+TabContainer/colors/font_unselected_color = Color(0.65, 0.75, 1, 1)
+TabContainer/colors/font_hovered_color = Color(1, 0.93, 0.4, 1)
+TabContainer/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
+TabContainer/constants/outline_size = 4
+TabBar/styles/tab_selected = SubResource("tab_sel")
+TabBar/styles/tab_unselected = SubResource("tab_unsel")
+TabBar/styles/tab_hovered = SubResource("tab_hover")
+TabBar/styles/tab_focus = SubResource("empty")
+TabBar/colors/font_selected_color = Color(1, 1, 1, 1)
+TabBar/colors/font_unselected_color = Color(0.65, 0.75, 1, 1)
+TabBar/colors/font_hovered_color = Color(1, 0.93, 0.4, 1)
+TabBar/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
+TabBar/constants/outline_size = 4
+HSlider/styles/slider = SubResource("slider_rail")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+ItemList/styles/selected = SubResource("list_sel")
+ItemList/styles/selected_focus = SubResource("list_sel")
+ItemList/styles/panel = SubResource("empty")
+CheckBox/styles/normal = SubResource("empty")
+CheckBox/styles/hover = SubResource("empty")
+CheckBox/styles/pressed = SubResource("empty")
+CheckBox/styles/hover_pressed = SubResource("empty")
+CheckBox/styles/focus = SubResource("empty")
+CheckBox/colors/font_hover_color = Color(1, 0.93, 0.4, 1)
+CheckBox/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
+CheckBox/constants/outline_size = 4

@@ -164,12 +164,7 @@ func _build() -> void:
 	panel.offset_top = 20
 	panel.offset_right = -24
 	panel.offset_bottom = -20
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#14141c")
-	style.border_color = Color("#3a9a8a")
-	style.set_border_width_all(2)
-	style.set_content_margin_all(10)
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", UIKit.panel_style(UIKit.EDGE, 0.88, 10))
 	add_child(panel)
 
 	var col := VBoxContainer.new()

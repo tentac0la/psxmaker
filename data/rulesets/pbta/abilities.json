@@ -9,7 +9,8 @@
 		"stat": "str",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "CLASS"
+		"damage": "CLASS",
+		"icon": "gi:lorc/fist"
 	},
 	"pbta_volley": {
 		"name": "Shoot",
@@ -19,7 +20,8 @@
 		"stat": "dex",
 		"weapon": true,
 		"range": 12.0,
-		"damage": "CLASS"
+		"damage": "CLASS",
+		"icon": "gi:delapouite/bow-arrow"
 	},
 	"pbta_called_shot": {
 		"name": "Called Shot",
@@ -32,7 +34,8 @@
 		"damage": "CLASS",
 		"uses": 2,
 		"apply_status": "pbta_hobbled",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"pbta_backstab": {
 		"name": "Backstab",
@@ -44,7 +47,8 @@
 		"range": 1.6,
 		"damage": "CLASS",
 		"extra_damage": "1d6",
-		"uses": 2
+		"uses": 2,
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_defend": {
 		"name": "Defend",
@@ -56,7 +60,8 @@
 		"effects": {
 			"status": "pbta_defended",
 			"rounds": 1
-		}
+		},
+		"icon": "gi:sbed/shield"
 	},
 	"pbta_blast": {
 		"name": "Blast",
@@ -66,7 +71,8 @@
 		"stat": "int",
 		"range": 12.0,
 		"damage": "2d4",
-		"element": "force"
+		"element": "force",
+		"icon": "gi:lorc/crystal-ball"
 	},
 	"pbta_sleep": {
 		"name": "Daze",
@@ -80,7 +86,8 @@
 		"friendly_fire": false,
 		"apply_status": "asleep",
 		"status_rounds": 2,
-		"uses": 1
+		"uses": 1,
+		"icon": "gi:lorc/sleepy"
 	},
 	"pbta_vanish": {
 		"name": "Vanish",
@@ -91,7 +98,8 @@
 		"effects": {
 			"status": "pbta_invisible",
 			"rounds": 3
-		}
+		},
+		"icon": "gi:lorc/angel-wings"
 	},
 	"pbta_mend": {
 		"name": "Mend",
@@ -99,7 +107,8 @@
 		"type": "heal",
 		"range": 6.0,
 		"amount": "1d8",
-		"uses": 3
+		"uses": 3,
+		"icon": "gi:zeromancer/heart-plus"
 	},
 	"pbta_bless": {
 		"name": "Rally",
@@ -111,7 +120,8 @@
 		"effects": {
 			"status": "pbta_blessed",
 			"rounds": 3
-		}
+		},
+		"icon": "gi:lorc/angel-wings"
 	},
 	"pbta_turn_undead": {
 		"name": "Turn Undead",
@@ -127,7 +137,8 @@
 		"element": "radiant",
 		"apply_status": "pbta_turned",
 		"status_rounds": 1,
-		"uses": 1
+		"uses": 1,
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_harm_d4": {
 		"name": "Inflict harm",
@@ -135,7 +146,8 @@
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
-		"damage": "1d4"
+		"damage": "1d4",
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_harm_d6": {
 		"name": "Inflict harm",
@@ -143,7 +155,8 @@
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_harm_d8": {
 		"name": "Inflict harm",
@@ -152,7 +165,8 @@
 		"type": "attack",
 		"range": 1.6,
 		"damage": "1d8",
-		"piercing": 1
+		"piercing": 1,
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_harm_d10": {
 		"name": "Inflict harm",
@@ -161,7 +175,8 @@
 		"type": "attack",
 		"range": 1.6,
 		"damage": "1d10",
-		"piercing": 1
+		"piercing": 1,
+		"icon": "gi:lorc/broadsword"
 	},
 	"pbta_shoot_d6": {
 		"name": "Open fire",
@@ -169,7 +184,8 @@
 		"anim": "shoot",
 		"type": "attack",
 		"range": 10.0,
-		"damage": "1d6"
+		"damage": "1d6",
+		"icon": "gi:lorc/arrow-flights"
 	},
 	"pbta_separate": {
 		"name": "Separate them",
@@ -179,6 +195,7 @@
 		"range": 1.6,
 		"damage": "1d4",
 		"apply_status": "pbta_hobbled",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"icon": "gi:lorc/broadsword"
 	}
 }
