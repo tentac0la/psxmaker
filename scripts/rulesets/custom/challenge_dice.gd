@@ -192,7 +192,10 @@ func check(u, what: String, dc: int, advantage := false, disadvantage := false) 
 			elif res == "fail":
 				r.set_meter(u, mid, r.meter(u, mid) + _i("momentum_on_miss", -1))
 		r._xp_on_fail(u, res)
-	return _dict(d, bonus, score, ch, res, dc, burned)
+	var out := _dict(d, bonus, score, ch, res, dc, burned)
+	if burned:
+		out["spent_id"] = momentum_id()
+	return out
 
 
 func _dict(d: int, bonus: int, score: int, ch: Array, res: String, dc: int, burned: bool) -> Dictionary:
@@ -266,7 +269,7 @@ func attack_roll(user, ab: Dictionary, target) -> Dictionary:
 		var rr := check(user, "%s|%s|%s" % [mv, str(ab.get("stat", "iron")), str(ab.get("id", ""))], 0)
 		var tier := str(rr["tier"])
 		return {"roll": int(rr["roll"]), "total": int(rr["total"]), "hit": tier != "fail", "crit": false, "tier": tier, "result": tier,
-			"harm": int(ab.get("harm", 1)) + (1 if tier == "success" else 0),
+			"harm": int(ab.get("harm", 1)) + (1 if tier == "success" else 0), "burned": rr.get("burned", false), "spent_id": rr.get("spent_id", ""),
 			"note": "%s vs %s %s%s" % [ab.get("name", "Strike"), "/".join(rr["challenge"].map(func(c): return str(c))), TIER_WORD[tier].to_upper(),
 				" (%+d momentum)" % _i("momentum_on_miss", -1) if tier == "fail" and momentum_id() != "" else ""]}
 	var harm := int(rank_of(user).get("harm", 2))

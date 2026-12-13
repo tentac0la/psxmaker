@@ -286,7 +286,7 @@ static func _result_dict(rs: RulesetCustom, r: Dictionary, dc: int) -> Dictionar
 		branch = res
 	return {"total": int(r["value"]), "roll": int(r["value"]), "rolls": r["rolls"], "bonus": int(r["mod"]), "dc": dc,
 		"success": RulesetCustom.RANK.get(res, 1) >= 2, "tier": res, "result": res, "label": str(b.get("label", res.to_upper())),
-		"branch": branch, "edge": str(r.get("spent", "")) != "", "spent": str(r.get("spent", ""))}
+		"branch": branch, "edge": str(r.get("spent", "")) != "", "spent": str(r.get("spent", "")), "spent_id": str(r.get("spent_id", ""))}
 
 
 static func check(rs: RulesetCustom, u, what: String, dc: int, advantage := false, disadvantage := false) -> Dictionary:

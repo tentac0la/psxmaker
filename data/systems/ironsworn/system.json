@@ -3311,6 +3311,14 @@
 							"do": "resource",
 							"resource": "momentum",
 							"n": 1
+						},
+						{
+							"when": "burn",
+							"spent": "momentum",
+							"move": "undertake_a_journey",
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
 						}
 					]
 				},
@@ -3418,7 +3426,33 @@
 					],
 					"adds": {
 						"strike": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "burn",
+							"spent": "momentum",
+							"move": [
+								"strike",
+								"clash",
+								"battle"
+							],
+							"do": "resource",
+							"resource": "momentum",
+							"n": 1
+						},
+						{
+							"when": "burn",
+							"spent": "momentum",
+							"move": [
+								"strike",
+								"clash",
+								"battle"
+							],
+							"do": "status",
+							"status": "ironsworn_prepared",
+							"rounds": 3
+						}
+					]
 				},
 				{
 					"id": "shadow_kin",
@@ -3432,7 +3466,21 @@
 					],
 					"adds": {
 						"face_danger": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "taken",
+							"do": "stat",
+							"stat": "heart",
+							"n": -1
+						},
+						{
+							"when": "taken",
+							"do": "stat",
+							"stat": "shadow",
+							"n": 2
+						}
+					]
 				},
 				{
 					"id": "archer",
@@ -3475,7 +3523,31 @@
 					],
 					"adds": {
 						"ironsworn_strike": 1
-					}
+					},
+					"effects": [
+						{
+							"when": "burn",
+							"spent": "momentum",
+							"move": [
+								"strike",
+								"clash"
+							],
+							"do": "damage",
+							"n": 2,
+							"to": "target"
+						},
+						{
+							"when": "burn",
+							"spent": "momentum",
+							"move": [
+								"strike",
+								"clash"
+							],
+							"do": "status",
+							"status": "ironsworn_prepared",
+							"rounds": 3
+						}
+					]
 				},
 				{
 					"id": "shield_bearer",
