@@ -150,4 +150,23 @@ func _effects_check(rs: RulesetCustom, hero) -> void:
 	var st_ok: bool = rs.stat_value(hero, "heart") == maxi(h0 - 1, 0) and rs.stat_value(hero, "shadow") == mini(s0 + 2, 4)
 	hero.rs = keep
 	hero.recalc_stats()
+	# advancement.purchase: 3 XP for a new asset, 2 XP for an upgrade; Wayfinder's 2nd ability adds +1 to Secure an Advantage
+	var xp0: int = GameState.party_xp
+	var keep2: Dictionary = hero.rs.duplicate(true)
+	GameState.party_xp = int(hero.rs.get("xp_spent", 0)) + 5
+	var buys: Array = rs.purchases(hero)
+	var has_new := buys.any(func(b): return b[0] == "new")
+	var b0 := CustomEffects.bonus(rs, hero, "secure_an_advantage")
+	var bought := rs.buy(hero, "upgrade", "wayfinder", 0)
+	var b1 := CustomEffects.bonus(rs, hero, "secure_an_advantage")
+	var dlg = load("res://scripts/rulesets/custom/level_up_dialog.gd").new()
+	main.add_child(dlg)
+	dlg.open(hero)
+	var ui_ok: bool = dlg._rows["buy"][0].visible == (rs.xp_available(hero) >= 2)
+	dlg.queue_free()
+	var buy_ok: bool = has_new and bought and b1 == b0 + 1 and rs.xp_available(hero) == 3 and hero.can_level_up()
+	hero.rs = keep2
+	GameState.party_xp = xp0
+	hero.recalc_stats()
+	say("rules: asset purchase %s, upgrade dialog %s" % ["PASS" if buy_ok else "FAIL", "PASS" if ui_ok else "FAIL"])
 	say("rules: effects burn %s (%d burns), shadow-kin stat once %s" % ["PASS" if burn_ok and burns > 0 else "FAIL", burns, "PASS" if st_ok else "FAIL"])

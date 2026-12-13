@@ -457,27 +457,37 @@
 			{
 				"id": "troublesome",
 				"ticks": 12,
-				"harm": 1
+				"harm": 1,
+				"xp": 1,
+				"xp_weak": 0
 			},
 			{
 				"id": "dangerous",
 				"ticks": 8,
-				"harm": 2
+				"harm": 2,
+				"xp": 2,
+				"xp_weak": 1
 			},
 			{
 				"id": "formidable",
 				"ticks": 4,
-				"harm": 3
+				"harm": 3,
+				"xp": 3,
+				"xp_weak": 2
 			},
 			{
 				"id": "extreme",
 				"ticks": 2,
-				"harm": 4
+				"harm": 4,
+				"xp": 4,
+				"xp_weak": 3
 			},
 			{
 				"id": "epic",
 				"ticks": 1,
-				"harm": 5
+				"harm": 5,
+				"xp": 5,
+				"xp_weak": 4
 			}
 		],
 		"save_map": {
@@ -3202,7 +3212,12 @@
 	],
 	"trackers": {},
 	"advancement": {
-		"mode": "none"
+		"mode": "none",
+		"purchase": {
+			"list": "assets",
+			"new": 3,
+			"upgrade": 2
+		}
 	},
 	"classes": [
 		{
@@ -3320,6 +3335,45 @@
 							"resource": "momentum",
 							"n": 1
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Secure an Advantage or Gather Information by carefully surveying the landscape or scouting ahead, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": [
+										"secure_an_advantage",
+										"gather_information"
+									],
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": [
+										"secure_an_advantage",
+										"gather_information"
+									],
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Swear an Iron Vow to safely guide someone on a perilous journey, you may reroll any dice. When you Fulfill Your Vow and mark experience, take +1 experience.",
+							"effects": [
+								{
+									"when": "miss",
+									"move": "swear_an_iron_vow",
+									"do": "reroll"
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3351,6 +3405,38 @@
 							"resource": "health",
 							"n": 1
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Heal a companion, ally, or other character, and score a hit, take +1 spirit or +1 momentum.",
+							"effects": [
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "heal",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Make Camp and choose the option to partake, you can create a restorative meal. If you do, you and your companions take +1 health. Any allies who choose to partake also take +1 health, and do not suffer -supply.",
+							"effects": [
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "make_camp",
+									"do": "resource",
+									"resource": "health",
+									"n": 1
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3376,6 +3462,14 @@
 							"do": "resource",
 							"resource": "momentum",
 							"n": 1
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you perform a ritual, you may suffer -1 supply and add +1 (decide before rolling)."
+						},
+						{
+							"desc": "When you tattoo the essence of a new ritual onto your skin, envision the mark you create. You may then purchase and upgrade that ritual asset for 1 fewer experience."
 						}
 					]
 				},
@@ -3411,6 +3505,29 @@
 							"do": "resource",
 							"resource": "momentum",
 							"n": 1
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you learn of a site or object holding lost knowledge, and Swear an Iron Vow to recover it for the archive, reroll any dice. When you Fulfill Your Vow and mark experience, take +1 experience.",
+							"effects": [
+								{
+									"when": "miss",
+									"move": "swear_an_iron_vow",
+									"do": "reroll"
+								}
+							]
+						},
+						{
+							"desc": "One time only, you may browse the archive’s forbidden depths. If you do, raise your wits by 1 and roll an action die. On 1-3, you must also mark corrupted or Face Desolation (ignoring momentum).",
+							"effects": [
+								{
+									"when": "taken",
+									"do": "stat",
+									"stat": "wits",
+									"n": 1
+								}
+							]
 						}
 					]
 				},
@@ -3452,6 +3569,56 @@
 							"status": "ironsworn_prepared",
 							"rounds": 3
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Swear an Iron Vow to someone who fought beside you, or Forge a Bond with them, add +2 and take +2 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": [
+										"swear_an_iron_vow",
+										"forge_a_bond"
+									],
+									"do": "bonus",
+									"n": 2
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": [
+										"swear_an_iron_vow",
+										"forge_a_bond"
+									],
+									"do": "resource",
+									"resource": "momentum",
+									"n": 2
+								}
+							]
+						},
+						{
+							"desc": "When you Resupply by looting the dead on a field of battle, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "resupply",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "resupply",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3479,6 +3646,14 @@
 							"do": "stat",
 							"stat": "shadow",
 							"n": 2
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "You are attuned to the realms of shadow: When you perform a ritual, add +1."
+						},
+						{
+							"desc": "You know the sly ways of death: When you Face Death, you may roll +shadow (instead of +heart). On a weak hit, if you choose to undertake a deathbound quest, you may roll +shadow (instead of +heart) and reroll any dice as you Swear an Iron Vow. When you Fulfill Your Vow on that quest and and mark experience, take +2 experience."
 						}
 					]
 				},
@@ -3508,6 +3683,32 @@
 							"do": "resource",
 							"resource": "momentum",
 							"n": 1
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "Once per fight, when you Strike or Clash, you may take extra shots and suffer -1 supply (decide before rolling). When you do, reroll any dice. On a hit, inflict +2 harm and take +1 momentum."
+						},
+						{
+							"desc": "When you Resupply by hunting, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "resupply",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "resupply",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
 						}
 					]
 				},
@@ -3547,6 +3748,41 @@
 							"status": "ironsworn_prepared",
 							"rounds": 3
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Clash and score a strong hit, add +1 if you immediately follow with a Strike.",
+							"effects": [
+								{
+									"when": "strong_hit",
+									"move": "clash",
+									"do": "status",
+									"status": "ironsworn_prepared",
+									"rounds": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Swear an Iron Vow by kneeling and grasping your sword’s blade, add +1 and take +1 momentum on a hit. If you let the edge draw blood from your hands, Endure Harm (1 harm) in exchange for an additional +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "swear_an_iron_vow",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "swear_an_iron_vow",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3575,6 +3811,32 @@
 							"do": "resource",
 							"resource": "momentum",
 							"n": 1
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you paint your shield with a meaningful symbol, envision what you create. Then, if you Endure Stress as you face off against a fearsome foe, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "endure_stress",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "endure_stress",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When forced to Endure Harm in a fight, you may instead sacrifice your shield and ignore all harm. If you do, the shield is destroyed. Once per fight, you also take initiative when you sacrifice your shield to avoid harm."
 						}
 					]
 				},
@@ -3608,6 +3870,41 @@
 							"resource": "momentum",
 							"n": 1
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Secure an Advantage +edge using your staff to disarm, trip, shove, or stun your foe, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "secure_an_advantage",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "secure_an_advantage",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Undertake a Journey and score a strong hit, or if you accompany an ally who scores a strong hit on that move, your staff provides support and comfort in your travels; take +1 momentum.",
+							"effects": [
+								{
+									"when": "strong_hit",
+									"move": "undertake_a_journey",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3632,6 +3929,43 @@
 							],
 							"do": "bonus",
 							"n": 1
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Secure an Advantage +edge using your hawk to harass and distract your foes, add +1 and take +1 momentum on a hit.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "secure_an_advantage",
+									"do": "bonus",
+									"n": 1
+								},
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": "secure_an_advantage",
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Face Danger +wits to detect an approaching threat, or when you Enter the Fray +wits against an ambush, add +2.",
+							"effects": [
+								{
+									"when": "check",
+									"move": [
+										"face_danger",
+										"enter_the_fray"
+									],
+									"do": "bonus",
+									"n": 2
+								}
+							]
 						}
 					]
 				},
@@ -3665,6 +3999,37 @@
 							"resource": "momentum",
 							"n": 1
 						}
+					],
+					"upgrades": [
+						{
+							"desc": "When you Strike or Clash alongside your hound and score a hit, inflict +1 harm or take +1 momentum.",
+							"effects": [
+								{
+									"when": [
+										"strong_hit",
+										"weak_hit"
+									],
+									"move": [
+										"strike",
+										"clash"
+									],
+									"do": "resource",
+									"resource": "momentum",
+									"n": 1
+								}
+							]
+						},
+						{
+							"desc": "When you Endure Stress in the company of your hound, add +1.",
+							"effects": [
+								{
+									"when": "check",
+									"move": "endure_stress",
+									"do": "bonus",
+									"n": 1
+								}
+							]
+						}
 					]
 				},
 				{
@@ -3682,7 +4047,15 @@
 					],
 					"adds": {
 						"clash": 1
-					}
+					},
+					"upgrades": [
+						{
+							"desc": "As above, and improve the effect of your ward (+2 momentum, +2 harm, and ‘almost certain’)."
+						},
+						{
+							"desc": "When you perform this ritual, add +1 and take +1 momentum on a hit."
+						}
+					]
 				},
 				{
 					"id": "lightbearer",
@@ -3699,7 +4072,15 @@
 					],
 					"adds": {
 						"face_danger": 1
-					}
+					},
+					"upgrades": [
+						{
+							"desc": "You may use your light to Strike or Clash against a dark-dwelling foe. Choose the amount of light to unleash, and roll +light (instead of +iron or +edge). Suffer -light equal to that amount. On a hit, your harm is 1+your unleashed light."
+						},
+						{
+							"desc": "When you perform this ritual, add +1 and take +1 momentum on a hit."
+						}
+					]
 				},
 				{
 					"id": "sway",
@@ -3719,6 +4100,14 @@
 							"when": "miss",
 							"move": "compel",
 							"do": "reroll"
+						}
+					],
+					"upgrades": [
+						{
+							"desc": "As above, and if you score a strong hit when you Compel, you may also reroll any dice (one time only) when you Gather Information from this person."
+						},
+						{
+							"desc": "When you perform this ritual, add +1 and take +1 momentum on a hit."
 						}
 					]
 				}

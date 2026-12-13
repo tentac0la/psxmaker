@@ -1096,6 +1096,18 @@ func rank_cap(u, skill_id: String) -> int:
 
 
 ## Spend one grant: kind stat_points (what = stat id), skill_ranks (skill id), picks (entry id of advancement.pick_list).
+func purchases(u) -> Array:
+	return _Advancement.purchases(self, u)
+
+
+func buy(u, kind: String, eid: String, idx := -1) -> bool:
+	return _Advancement.buy(self, u, kind, eid, idx)
+
+
+func xp_available(u) -> int:
+	return _Advancement.xp_available(self, u)
+
+
 func spend_grant(u, kind: String, what: String) -> bool:
 	return _Advancement.spend_grant(self, u, kind, what)
 

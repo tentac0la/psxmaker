@@ -63,6 +63,13 @@ static func sources(rs: RulesetCustom, u) -> Array:
 			if e is Dictionary and str(e.get("id", "")) in ids.map(func(x): return str(x)) and not seen.has(str(e["id"])):
 				seen[str(e["id"])] = true
 				out.append(_src(e))
+				var ups = u.rs.get("upgrades", {}).get(str(e["id"]), []) if u.rs.get("upgrades", {}) is Dictionary else []
+				var upl = e.get("upgrades", [])
+				for ui in (ups if ups is Array and upl is Array else []):
+					if int(ui) >= 0 and int(ui) < upl.size() and upl[int(ui)] is Dictionary:
+						var us: Dictionary = upl[int(ui)]
+						out.append({"id": "%s#up%d" % [e["id"], int(ui)], "name": str(e.get("name", e["id"])),
+							"effects": us.get("effects", []) if us.get("effects", []) is Array else []})
 	var f := rs.family()
 	if f == "fitd" and rs._fd:
 		var pb: Dictionary = rs._fd.playbook_of(u)
