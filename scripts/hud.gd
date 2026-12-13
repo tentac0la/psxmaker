@@ -191,7 +191,7 @@ func _draw_unit_labels(main) -> void:
 		l.position = cam.unproject_position(u.global_position + Vector3(0, 1.7, 0)) * scale - Vector2(45, 12)
 
 
-## The system's ability menu: "radial", "command" or "" (the small wheel). `-- --ability-menu <style>` overrides it.
+## The system's ability menu: "radial" (default), "command" or "wheel" (the old small wheel). `-- --ability-menu <style>` overrides it.
 func menu_style() -> String:
 	var args := OS.get_cmdline_user_args()
 	var at := args.find("--ability-menu")

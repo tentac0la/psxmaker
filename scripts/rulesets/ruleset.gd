@@ -395,7 +395,7 @@ func can_level_up(u) -> bool:
 ## small hotbar wheel). Default: data/rules.json "ability_menu". Data systems: system.json "ui": {"ability_menu"}.
 const ABILITY_MENUS := ["", "radial", "command"]
 func ability_menu() -> String:
-	return str(data.get("ability_menu", ""))
+	return str(data.get("ability_menu", "radial"))   # "radial" (default), "command", or "wheel" for the old small wheel
 
 
 ## An extra line under the turn status in the HUD (Lancer: heat / structure / stress). "" = none.

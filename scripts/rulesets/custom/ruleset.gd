@@ -966,7 +966,7 @@ func defense_label() -> String:
 
 func ability_menu() -> String:
 	var ui = sys().get("ui", {})
-	return str(ui.get("ability_menu", "")) if ui is Dictionary else ""
+	return str(ui.get("ability_menu", "radial")) if ui is Dictionary else "radial"   # "wheel" = the old small wheel
 
 
 func hud_line(u) -> String:
