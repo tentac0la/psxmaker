@@ -60,9 +60,14 @@ func _enter_tree() -> void:
 	_header("Check")
 	_grid([
 		["Validate", _validate],
+		["Save", _save_room],
 		["Bake navmesh", _bake],
 		["Refresh previews", _refresh_previews],
 	])
+	_problems = Label.new()
+	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_problems.add_theme_font_size_override("font_size", 11)
+	dock.add_child(_problems)
 	var help := Label.new()
 	help.text = "Tips:\n• F6 plays the open room.\n• Ctrl+D duplicates, W/E/R move/rotate/scale,\n  orange handles resize blocks.\n• Turn on grid snap (Y) in the 3D toolbar.\n• Unit node name = save id. Name them\n  before you ship."
 	help.add_theme_font_size_override("font_size", 11)
@@ -295,6 +300,19 @@ func _refresh_previews() -> void:
 				m.refresh_preview()
 
 
+var _problems: Label
+
+
+## Validate, then save the open room (Ctrl+S still works; this keeps the check in the same click).
+func _save_room() -> void:
+	if _room_root() == null:
+		return
+	_validate()
+	EditorInterface.save_scene()
+	print("[PSX Room] saved")
+
+
+## Problems are shown in the dock (no modal popup), so Validate -> fix -> Save needs no dialog closing.
 func _validate() -> void:
 	var root := _room_root()
 	if root == null:
@@ -344,7 +362,11 @@ func _validate() -> void:
 		problems.append("No 'Geometry' NavigationRegion3D.")
 	elif geo.find_children("*", "CSGShape3D", true, false).is_empty():
 		problems.append("Geometry has no blocks (nothing to walk on).")
-	_popup("Room looks good." if problems.is_empty() else "Problems:\n• " + "\n• ".join(problems))
+	var text := "Room looks good." if problems.is_empty() else "Problems:\n• " + "\n• ".join(problems)
+	print("[PSX Room] ", text)
+	if is_instance_valid(_problems):
+		_problems.text = text
+		_problems.modulate = Color(0.7, 1, 0.7) if problems.is_empty() else Color(1, 0.75, 0.6)
 
 
 func _popup(text: String) -> void:
