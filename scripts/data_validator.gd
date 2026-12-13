@@ -127,6 +127,35 @@ static func validate() -> Array:
 		if not s.begins_with("_"):
 			for k in GameState.shops_db[s].get("stock", {}):
 				need_item.call(k, "shop " + s)
+	for s in GameState.shops_db:
+		if s.begins_with("_"):
+			continue
+		for k in GameState.shops_db[s].get("prices", {}):
+			need_item.call(k, "shop %s prices" % s)
+		var sf := str(GameState.shops_db[s].get("faction", ""))
+		if sf != "" and not GameState.factions_db.get(sf, null) is Dictionary:
+			p.append("shop %s: faction '%s' not in data/factions.json" % [s, sf])
+	# factions: numbers, members
+	for fid in GameState.factions_db:
+		var fd = GameState.factions_db[fid]
+		if str(fid).begins_with("_"):
+			continue
+		if not fd is Dictionary:
+			p.append("factions.json %s: must be an object" % fid)
+			continue
+		if fd.has("hostile_below") and fd.has("friendly_above") and int(fd["hostile_below"]) > int(fd["friendly_above"]):
+			p.append("factions.json %s: hostile_below is above friendly_above" % fid)
+		if not fd.get("price_mod", {}) is Dictionary:
+			p.append("factions.json %s: price_mod must be {hostile, neutral, friendly}" % fid)
+	for uid in GameState.units_db:
+		var al := str(GameState.units_db[uid].get("allegiance", "")) if GameState.units_db[uid] is Dictionary else ""
+		if al != "" and not GameState.factions_db.get(al, null) is Dictionary:
+			p.append("unit %s: allegiance '%s' not in data/factions.json" % [uid, al])
+	var al_rx := RegEx.create_from_string("allegiance = \"([^\"]+)\"")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		for m in al_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			if not GameState.factions_db.get(m.get_string(1), null) is Dictionary:
+				p.append("room %s: a unit's allegiance '%s' not in data/factions.json" % [rid, m.get_string(1)])
 	for k in GameState.load_json("res://data/start.json").get("inventory", {}):
 		need_item.call(k, "start inventory")
 	for k in inter:

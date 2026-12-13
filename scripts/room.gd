@@ -132,6 +132,9 @@ func spawn_contents(main) -> void:
 		u.hostile_flag = d.get("hostile_flag", "")
 		if u.hostile_flag != "" and GameState.get_flag(u.hostile_flag):
 			u.faction = "enemy"
+		u.allegiance = str(d.get("allegiance", "")) if str(d.get("allegiance", "")) != "" else str(udef.get("allegiance", ""))
+		if u.faction == "neutral" and Factions.is_hostile(u.allegiance):   # its faction hates the party
+			u.faction = "enemy"
 		if GameState.get_flag("surrendered_" + u.uid):
 			u.faction = "neutral"
 			u.statuses.append({"id": "surrendered", "rounds": 999})

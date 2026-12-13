@@ -20,7 +20,8 @@ static func make_all(plugin) -> Array:
 		["resists", "json", "[\"fire\"]"], ["immune", "json"], ["vulnerable", "json"],
 		["loot", "map:items", "dropped when beaten"], ["sprite", "ref:sprites", "data/sprites.json sheet (or use appearance)"],
 		["appearance", "json", "LPC layers and colours"], ["color", "color", "placeholder colour"], ["scale", "float"],
-	], "5e: data/units.json; a system's in data/systems/<id>/units.json. Faction, group, AI role override and dialogue are set where a unit is placed (PSX Room › Unit, Inspector).")
+		["allegiance", "ref:factions", "story faction (Story › Factions); a placed unit's Allegiance overrides it"],
+	], "5e: data/units.json; a system's in data/systems/<id>/units.json. Side (enemy/neutral), group, AI role override and dialogue are set where a unit is placed (PSX Room › Unit, Inspector).")
 	units.make_extra = func(form: VBoxContainer, e: Dictionary): _unit_extra(units, plugin, form, e)
 	out.append(units)
 
@@ -43,9 +44,19 @@ static func make_all(plugin) -> Array:
 	var shops := Db.new()
 	shops.name = "Shops"
 	shops.setup("shops", "Shops", [["name", "text"], ["sell_ratio", "float", "what the shop pays, as a fraction of price"],
-		["stock", "map:items", "quantity, -1 = unlimited (prices come from the item)"]],
-		"data/shops.json. Open a shop from dialogue: event open_shop.")
+		["stock", "map:items", "quantity, -1 = unlimited (prices come from the item)"],
+		["prices", "map:items", "optional base price per item (else the item's price)"],
+		["faction", "ref:factions", "shopkeeper's faction: its standing changes prices (rules.json prices)"]],
+		"data/shops.json. Open a shop from dialogue: event open_shop. Final price = base × (buyer's bargaining stat + faction standing), capped; hover an item in the shop for the breakdown.")
 	out.append(shops)
+
+	var factions := Db.new()
+	factions.name = "Factions"
+	factions.setup("factions", "Factions", [["name", "text"], ["default_affinity", "int", "affinity before anything changes it"],
+		["hostile_below", "int", "members turn hostile below this"], ["friendly_above", "int", "friendly above this"],
+		["price_mod", "json", "{\"hostile\": 0.25, \"neutral\": 0, \"friendly\": -0.1} shop price change by standing"]],
+		"data/factions.json. Affinity is the flag faction_<id>: test it in conditions (faction_<id> >= 10), change it with dialogue \"add\" or the event command Add to flag. Members: a unit's Allegiance (Units tab or a placed unit's Inspector). Attacking a member costs rules.json factions.attack_penalty.", true)
+	out.append(factions)
 
 	var classes := Db.new()
 	classes.name = "Classes"

@@ -489,6 +489,12 @@ func class_summary(c: Dictionary) -> String:
 	return str(c.get("desc", ""))
 
 
+## The buyer's bargaining modifier for shop prices (Factions.price): 0 = none. 5e: the CHA modifier;
+## data systems: system.json "prices": {"stat": "<stat id>"}.
+func price_modifier(_u) -> int:
+	return 0
+
+
 ## Ruleset-owned screens: "creator" (a scene), "level_up" and "spellbook" (node scripts with
 ## open(unit) and a `done` signal). "" = this ruleset has none (the menu hides the button).
 func ui_path(_kind: String) -> String:

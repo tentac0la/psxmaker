@@ -1,7 +1,8 @@
 class_name ShopMenu
 extends CanvasLayer
 ## Buy/sell screen. Opened by the dialogue event {"type": "open_shop", "shop": "<id in shops.json>"}.
-## Prices come from items.json "price"; the merchant pays price * sell_ratio.
+## Prices: the shop's "prices" entry or items.json "price"; the merchant pays price * sell_ratio. Both are
+## adjusted by Factions.price (buyer's bargaining stat, the shop's "faction" standing); hover an item for the breakdown.
 
 signal closed
 
@@ -50,12 +51,35 @@ func shop() -> Dictionary:
 	return GameState.shops_db.get(shop_id, {})
 
 
+## Shop base price: the shop's "prices" {item: price} entry, else the item's price.
+func base_price(id: String) -> int:
+	return int(shop().get("prices", {}).get(id, GameState.item(id).get("price", 0)))
+
+
+func _buyer():
+	return main.leader() if main and main.has_method("leader") else null
+
+
+## Final prices go through Factions.price (buyer's bargaining stat + shopkeeper faction, capped).
+func buy_quote(id: String) -> Dictionary:
+	return Factions.price(base_price(id), _buyer(), str(shop().get("faction", "")))
+
+
+func sell_quote(id: String) -> Dictionary:
+	return Factions.price(int(floor(int(GameState.item(id).get("price", 0)) * float(shop().get("sell_ratio", 0.5)))), _buyer(), str(shop().get("faction", "")), true)
+
+
 func buy_price(id: String) -> int:
-	return int(GameState.item(id).get("price", 0))
+	return int(buy_quote(id)["price"])
 
 
 func sell_price(id: String) -> int:
-	return int(floor(buy_price(id) * float(shop().get("sell_ratio", 0.5))))
+	return int(sell_quote(id)["price"])
+
+
+static func _tip(base: int, q: Dictionary) -> String:
+	var parts: Array = q.get("parts", [])
+	return "Base %dg%s -> %dg" % [base, ("\n" + "\n".join(parts)) if not parts.is_empty() else " (no modifiers)", int(q["price"])]
 
 
 ## Returns "" on success or a reason.
@@ -97,11 +121,14 @@ func refresh() -> void:
 			continue
 		_stock_list.add_item("%s  %dg  %s" % [GameState.item_name(id), buy_price(id), "" if q < 0 else "(x%d)" % q], GameState.item_icon(id))
 		_stock_list.set_item_metadata(_stock_list.item_count - 1, id)
+		_stock_list.set_item_tooltip(_stock_list.item_count - 1, _tip(base_price(id), buy_quote(id)))
 	_bag_list.clear()
 	for id in GameState.inventory:
 		var sellable := GameState.item(id).has("price")
 		_bag_list.add_item("%s x%d  %s" % [GameState.item_name(id), GameState.count(id), "%dg" % sell_price(id) if sellable else "-"], GameState.item_icon(id))
 		_bag_list.set_item_metadata(_bag_list.item_count - 1, id)
+		if sellable:
+			_bag_list.set_item_tooltip(_bag_list.item_count - 1, _tip(int(floor(int(GameState.item(id).get("price", 0)) * float(shop().get("sell_ratio", 0.5)))), sell_quote(id)))
 	_buy_btn.disabled = _stock_list.get_selected_items().is_empty()
 	_sell_btn.disabled = _bag_list.get_selected_items().is_empty()
 	_info.text = ""

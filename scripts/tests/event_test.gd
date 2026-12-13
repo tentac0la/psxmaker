@@ -49,6 +49,17 @@ func run(m) -> void:
 	await main.events.run_data({"commands": [{"cmd": "quest_advance", "quest": "example_quest"}]}, "evtest_q2")
 	ok("quest completed with rewards", QuestBook.status(GameState, "example_quest") == 99 and GameState.gold == g1 + 15)
 	ok("journal lists it", QuestBook.journal(GameState)[1].size() >= 1)
+	# factions (data/factions.json example_guild): default affinity, add, standing, prices
+	ok("faction default", Rules.eval("faction_example_guild == 0") and Factions.standing("example_guild") == "neutral")
+	await main.events.run_data({"commands": [{"cmd": "add_flag", "flag": "faction_example_guild", "amount": -11}]}, "evtest_f")
+	ok("faction hostile", Factions.standing("example_guild") == "hostile" and Rules.eval("faction_example_guild < -10"))
+	var q1 := Factions.price(100, null, "example_guild")
+	ok("price hostile +25%", int(q1["price"]) == 125 and (q1["parts"] as Array).size() == 1)
+	GameState.set_flag("faction_example_guild", 50)
+	ok("price friendly -10%, sell +10%", int(Factions.price(100, null, "example_guild")["price"]) == 90 and int(Factions.price(50, null, "example_guild", true)["price"]) == 55)
+	var lead = main.leader()
+	var cm: int = Rules.ruleset.price_modifier(lead)
+	ok("price CHA", int(Factions.price(100, lead, "")["price"]) == clampi(roundi(100 * (1.0 - 0.05 * cm)), 50, 200))
 	print("[event] RESULT checks=%d/%d" % [passed, total])
 	main.get_tree().quit()
 

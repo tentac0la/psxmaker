@@ -23,6 +23,9 @@ extends RoomMarker
 @export var event := ""
 ## Only appears while this condition is true, e.g. "quest_watch == 99 and not warlock_met". Empty = always.
 @export var when := ""
+## Story faction (data/factions.json) this character belongs to; empty = the unit's own "allegiance" in units.json.
+## Attacking it lowers that faction's affinity; while the faction is hostile, a neutral member spawns hostile.
+@export var allegiance := ""
 ## Metres this unit strolls around its spot while the party explores (idle wandering). -1 = the unit's own
 ## "wander" from units.json (default 0), 0 = stands still. Stops when the party comes to talk or a fight starts.
 @export var wander := -1.0
@@ -36,11 +39,13 @@ func _validate_property(property: Dictionary) -> void:
 			GameData.enum_hint(property, GameData.file_ids("res://data/dialogue", "json"), true)
 		"event":
 			GameData.enum_hint(property, GameData.file_ids("res://data/events", "json"), true)
+		"allegiance":
+			GameData.enum_hint(property, PackedStringArray([""] + Array(GameData.keys("factions"))))
 
 
 func to_def(room_id: String) -> Dictionary:
 	return {"uid": _uid(room_id), "id": unit_id, "pos": global_position, "faction": faction, "role": role,
-		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue, "event": event, "when": when, "wander": wander}
+		"group": group, "hostile_flag": hostile_flag, "dialogue": dialogue, "event": event, "when": when, "wander": wander, "allegiance": allegiance}
 
 
 func _build_preview(root: Node3D) -> void:

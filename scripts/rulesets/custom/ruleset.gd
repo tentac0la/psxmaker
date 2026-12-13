@@ -487,6 +487,12 @@ func stat_value(u, sid: String) -> int:
 	return _Resolution.stat_value(self, u, sid)
 
 
+## Shop prices: system.json "prices": {"stat": "<stat id>"} (the stat's value is the modifier); none = 0.
+func price_modifier(u) -> int:
+	var st := str(sys().get("prices", {}).get("stat", ""))
+	return stat_value(u, st) if st != "" and u != null else 0
+
+
 func has_tag(u, tid: String) -> bool:
 	return _Resolution.has_tag(self, u, tid)
 

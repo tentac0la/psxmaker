@@ -54,7 +54,10 @@
 			"mode": "bg3",
 			"_modes": "bg3 = bonus action, push scales with STR. 5e = costs the action, flat 1.5 m push."
 		},
-		"clash": {"enabled": false, "_doc": "Off: the 5e demo no longer uses clash scenes. The module (scripts/modules/clash) stays for other content."},
+		"clash": {
+			"enabled": false,
+			"_doc": "Off: the 5e demo no longer uses clash scenes. The module (scripts/modules/clash) stays for other content."
+		},
 		"terrain": {
 			"enabled": true,
 			"high_ground_bonus": 2,
@@ -87,5 +90,16 @@
 			"friendly": 4,
 			"devoted": 10
 		}
+	},
+	"prices": {
+		"_doc": "Shop prices (Factions.price): mult = 1 - stat_step * buyer's price modifier (5e: CHA mod; data systems: system.json prices.stat) + the shopkeeper faction's price_mod[standing], clamped to min_mult..max_mult. Selling inverts both parts.",
+		"stat_step": 0.05,
+		"stat_label": "Charisma",
+		"min_mult": 0.5,
+		"max_mult": 2.0
+	},
+	"factions": {
+		"_doc": "attack_penalty: affinity lost each time a party member attacks a faction member.",
+		"attack_penalty": 5
 	}
 }

@@ -60,6 +60,7 @@ var deities_db: Dictionary = {}
 var assets_db: Dictionary = {}
 var player_def: Dictionary = {}   # the creator-made protagonist (units_db["player"] while set)
 var quests_db: Dictionary = {}
+var factions_db: Dictionary = {}  # data/factions.json (scripts/factions.gd)
 var quest_files: Dictionary = {}  # data/quests/<id>.json (staged quests, scripts/quest_book.gd)
 var quest_log: Dictionary = {}    # quest id -> {"stage": int index, "objectives": [bool...]}; saved
 var _quest_guard := false
@@ -87,6 +88,7 @@ func _ready() -> void:
 	assets_db = load_json("res://data/assets.json")
 	quests_db = load_json("res://data/quests.json")
 	quest_files = QuestBook.load_all()
+	factions_db = load_json("res://data/factions.json")
 	inventory_changed.connect(_auto_quests)
 	_merge_ruleset_content()
 	reset()
@@ -408,7 +410,10 @@ func should_leave(who: String) -> bool:
 
 ## Adds to a numeric flag (approval, counters...).
 func add_flag(flag_name: String, amount := 1) -> void:
-	set_flag(flag_name, int(flags.get(flag_name, 0)) + amount)
+	var base := int(flags.get(flag_name, 0))
+	if not flags.has(flag_name) and flag_name.begins_with("faction_"):   # unset faction affinity starts at its default
+		base = int(factions_db.get(flag_name.substr(8), {}).get("default_affinity", 0))
+	set_flag(flag_name, base + amount)
 	if flag_name.begins_with("approval_"):
 		approval_changed.emit(flag_name.substr(9), amount)
 
