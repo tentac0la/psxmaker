@@ -125,7 +125,12 @@ func help_action() -> bool:
 
 # --- Systems ----------------------------------------------------------------------------
 
+static var _ids_cache := PackedStringArray()
+
+
 static func system_ids() -> PackedStringArray:
+	if not _ids_cache.is_empty() and not Engine.is_editor_hint():   # the editor can add systems; the game can't
+		return _ids_cache
 	var out := PackedStringArray()
 	var da := DirAccess.open(SYS_DIR)
 	if da:
@@ -133,6 +138,7 @@ static func system_ids() -> PackedStringArray:
 			if FileAccess.file_exists(SYS_DIR + d + "/system.json"):
 				out.append(d)
 	out.sort()
+	_ids_cache = out
 	return out
 
 
@@ -140,6 +146,7 @@ func load_system(sid: String) -> Dictionary:
 	if not _cache.has(sid):
 		_cache[sid] = normalized(GameData.table("systems/%s/system" % sid))
 		_mc.clear()
+		_ct_cache.clear()
 	return _cache[sid]
 
 
@@ -167,6 +174,7 @@ func set_system_data(sid: String, raw: Dictionary) -> void:
 	CustomEffects._any.clear()
 	_cache[sid] = normalized(raw)
 	_mc.clear()
+	_ct_cache.clear()
 
 
 ## Tests' system_override, --system <id>, the adventure's "system", else the first system.
@@ -265,7 +273,18 @@ func after_check(u, what: String, res: Dictionary) -> void:
 	super(u, what, res)
 
 
+var _ct_cache := {}   # system id -> class_table(): it merges every system's classes (and builds FitD/Lancer
+                     # helpers), and Unit.class_def() calls it on every check, so AI turns crawled without it
+
+
 func class_table() -> Dictionary:
+	var sid := system_id()
+	if not _ct_cache.has(sid):
+		_ct_cache[sid] = _class_table_uncached()
+	return _ct_cache[sid]
+
+
+func _class_table_uncached() -> Dictionary:
 	if _eng:
 		return _eng.class_table()
 	if _fc:

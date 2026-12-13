@@ -9,6 +9,8 @@ const GAME := "res://scenes/main.tscn"
 const TITLE := "res://scenes/title.tscn"
 
 var rs: CustomPercentile
+var _rows := {}          # skill id -> {label, name, prof}
+var _rows_prof := "\u0000"
 var stats: Dictionary = {}
 var prof := ""
 var alloc: Dictionary = {}        # skill -> points spent
@@ -149,18 +151,26 @@ func _refresh() -> void:
 	_derived.text = "HP %d   SAN %d   Damage bonus %s" % [hp, mini(int(stats.get("pow", 10)) * 5, 99), "computed in play"]
 	var left := pools()
 	_points.text = "Profession points left %d   Personal points (INT x10) left %d" % [left["profession"], left["personal"]]
-	for c in _skills_box.get_children():
-		c.queue_free()
-	var ids: Array = rs.skill_table().keys()
-	ids.sort_custom(func(a, b): return (str(int(not is_prof_skill(a))) + a) < (str(int(not is_prof_skill(b))) + b))   # profession skills first
-	for sk in ids:
-		if sk == "bite":
-			continue
-		var row := HBoxContainer.new()
-		_skills_box.add_child(row)
-		UIKit.button(row, "-", change.bind(sk, -1), 28)
-		UIKit.button(row, "+", change.bind(sk, 1), 28)
-		UIKit.label(row, "%s%s  %d%%" % ["* " if is_prof_skill(sk) else "  ", rs.check_label(sk), rs.base_for(stats, sk) + int(alloc.get(sk, 0))])
+	# Rows are built once per profession and only their numbers change afterwards: rebuilding ~60
+	# rows of buttons on every +/- click made the creator lag.
+	if _rows_prof != prof or _rows.is_empty():
+		for c in _skills_box.get_children():
+			c.queue_free()
+		_rows.clear()
+		_rows_prof = prof
+		var ids: Array = rs.skill_table().keys()
+		ids.sort_custom(func(a, b): return (str(int(not is_prof_skill(a))) + a) < (str(int(not is_prof_skill(b))) + b))   # profession skills first
+		for sk in ids:
+			if sk == "bite":
+				continue
+			var row := HBoxContainer.new()
+			_skills_box.add_child(row)
+			UIKit.button(row, "-", change.bind(sk, -1), 28)
+			UIKit.button(row, "+", change.bind(sk, 1), 28)
+			_rows[sk] = {"label": UIKit.label(row, ""), "name": rs.check_label(sk), "prof": is_prof_skill(sk)}
+	for sk in _rows:
+		var r: Dictionary = _rows[sk]
+		(r["label"] as Label).text = "%s%s  %d%%" % ["* " if r["prof"] else "  ", r["name"], rs.base_for(stats, sk) + int(alloc.get(sk, 0))]
 
 
 func build() -> Dictionary:
