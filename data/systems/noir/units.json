@@ -47,5 +47,148 @@
 				"hands": 2
 			}
 		}
+	},
+	"noir_occultist": {
+		"name": "Occult Investigator",
+		"class": "noir_occultist",
+		"ruleset": "custom",
+		"system": "noir",
+		"kind": "character",
+		"level": 1,
+		"speed": 9,
+		"color": "#b8a888",
+		"equipment": {
+			"weapon": "noir_knuckles"
+		},
+		"rs": {
+			"stats": {
+				"hands": 3,
+				"head": 3,
+				"heart": 3,
+				"hide": 3
+			},
+			"text": {
+				"vice": "Black coffee"
+			}
+		},
+		"abilities": [
+			"noir_punch",
+			"noir_hex_bolt"
+		]
+	},
+	"noir_client": {
+		"name": "[PLACEHOLDER] Client",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 4,
+		"speed": 7,
+		"abilities": [
+			"noir_punch"
+		],
+		"role": "hold",
+		"sight": 6,
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"hands": 2,
+				"head": 2,
+				"heart": 2,
+				"hide": 2
+			}
+		}
+	},
+	"noir_informant": {
+		"name": "[PLACEHOLDER] Informant",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 4,
+		"speed": 7,
+		"abilities": [
+			"noir_punch"
+		],
+		"role": "hold",
+		"sight": 6,
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"hands": 2,
+				"head": 2,
+				"heart": 2,
+				"hide": 2
+			}
+		}
+	},
+	"noir_cop": {
+		"name": "[PLACEHOLDER] Cop",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 6,
+		"speed": 7,
+		"abilities": [
+			"noir_punch"
+		],
+		"role": "hold",
+		"sight": 6,
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"hands": 2,
+				"head": 2,
+				"heart": 2,
+				"hide": 2
+			}
+		}
+	},
+	"noir_demon": {
+		"name": "[PLACEHOLDER] Demon",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 9,
+		"speed": 7,
+		"abilities": [
+			"noir_punch",
+			"noir_hex_bolt"
+		],
+		"role": "aggressive",
+		"sight": 6,
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"hands": 2,
+				"head": 2,
+				"heart": 2,
+				"hide": 2
+			}
+		},
+		"allegiance": "hidden_court",
+		"xp": 50
+	},
+	"noir_thrall": {
+		"name": "[PLACEHOLDER] Thrall",
+		"ruleset": "custom",
+		"system": "noir",
+		"threat": 1,
+		"hp": 4,
+		"speed": 7,
+		"abilities": [
+			"noir_punch"
+		],
+		"role": "trickster",
+		"sight": 6,
+		"wander": 1.5,
+		"rs": {
+			"stats": {
+				"hands": 2,
+				"head": 2,
+				"heart": 2,
+				"hide": 2
+			}
+		},
+		"allegiance": "hidden_court",
+		"xp": 10
 	}
 }

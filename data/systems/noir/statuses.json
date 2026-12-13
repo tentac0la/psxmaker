@@ -27,5 +27,19 @@
 			"hit": -1
 		},
 		"desc": "Too tired: one step down."
+	},
+	"noir_hexed": {
+		"name": "Hexed",
+		"desc": "[PLACEHOLDER] A curse sours every roll.",
+		"mods": {
+			"hit": -1
+		}
+	},
+	"noir_warded": {
+		"name": "Warded",
+		"desc": "[PLACEHOLDER] Chalk sigils turn aside the first blow.",
+		"mods": {
+			"ac": 1
+		}
 	}
 }

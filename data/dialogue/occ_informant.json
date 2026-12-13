@@ -1,0 +1,41 @@
+{
+	"format": 1,
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "[PLACEHOLDER] Informant",
+			"text": "[PLACEHOLDER] The Informant eyes the street before answering.",
+			"choices": [
+				{
+					"text": "[Occult] [PLACEHOLDER] Ask about the mark on the door",
+					"check": {
+						"skill": "occult",
+						"dc": 8
+					},
+					"success": "line_1",
+					"failure": "line_2"
+				},
+				{
+					"text": "[PLACEHOLDER] Leave",
+					"next": ""
+				}
+			]
+		},
+		"line_1": {
+			"speaker": "[PLACEHOLDER] Informant",
+			"portrait": "",
+			"text": "[PLACEHOLDER] The tip: where the thing is kept, and who keeps it.",
+			"set": {
+				"occ_tip": true
+			}
+		},
+		"line_2": {
+			"speaker": "[PLACEHOLDER] Informant",
+			"portrait": "",
+			"text": "[PLACEHOLDER] A shrug. Come back when you know what you're looking at."
+		}
+	},
+	"folder": "Occult noir (CC boilerplate)",
+	"ruleset": "custom",
+	"system": "noir"
+}

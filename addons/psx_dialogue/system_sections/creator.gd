@@ -84,7 +84,7 @@ static func _step_fields(ed: PsxSystemEditor, box: VBoxContainer, st: Dictionary
 					ed._int(r, st, "max", 5, -99, 99)
 					ed._check(r, st, "spend_all", "must spend all")
 					ed._hint(box, "Cost table (empty = 1 point per step above min):")
-					if not st.get("cost", []) is Array:
+					if not st.get("cost") is Array:
 						st["cost"] = []
 					ed._records(box, st["cost"], [{"k": "value", "t": "int"}, {"k": "cost", "t": "int"}], {"value": 0, "cost": 0})
 				"roll":

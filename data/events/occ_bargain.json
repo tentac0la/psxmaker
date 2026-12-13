@@ -1,0 +1,51 @@
+{
+	"format": 1,
+	"trigger": "interact",
+	"commands": [
+		{
+			"cmd": "text",
+			"speaker": "[PLACEHOLDER] Demon",
+			"text": "[PLACEHOLDER] The Demon names its price."
+		},
+		{
+			"cmd": "choice",
+			"text": "",
+			"options": [
+				{
+					"text": "[PLACEHOLDER] Make the bargain",
+					"commands": [
+						{
+							"cmd": "add_flag",
+							"flag": "faction_hidden_court",
+							"amount": 5
+						},
+						{
+							"cmd": "set_flag",
+							"flag": "occ_bargained",
+							"value": true
+						},
+						{
+							"cmd": "text",
+							"speaker": "[PLACEHOLDER] Demon",
+							"text": "[PLACEHOLDER] Done. Take it."
+						}
+					]
+				},
+				{
+					"text": "[PLACEHOLDER] Refuse",
+					"commands": [
+						{
+							"cmd": "text",
+							"speaker": "[PLACEHOLDER] Demon",
+							"text": "[PLACEHOLDER] Then we do this the old way."
+						},
+						{
+							"cmd": "combat",
+							"group": "den"
+						}
+					]
+				}
+			]
+		}
+	]
+}

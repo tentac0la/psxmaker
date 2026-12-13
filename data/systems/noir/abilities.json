@@ -9,5 +9,26 @@
 		"anim": "slash",
 		"uses": "melee",
 		"animation": "fx_hit_spark_32_a"
+	},
+	"noir_hex_bolt": {
+		"name": "Hex Bolt",
+		"type": "attack",
+		"anim": "slash",
+		"range": 8,
+		"weapon": false,
+		"damage": "1d6",
+		"skill": "occult",
+		"status_rounds": 2,
+		"apply_status": "noir_hexed",
+		"desc": "[PLACEHOLDER] A spat word and a burst of green fire; the target's luck curdles.",
+		"group": "Occult",
+		"icon": "gi:lorc/cursed-star",
+		"animation": "noir_hex_burst",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"speed": 14,
+			"arc": 0.5
+		},
+		"sfx": "cast"
 	}
 }

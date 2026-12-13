@@ -1,0 +1,28 @@
+{
+	"format": 1,
+	"trigger": "interact",
+	"commands": [
+		{
+			"cmd": "if",
+			"cond": "quest_occ_case == 0",
+			"then": [
+				{
+					"cmd": "text",
+					"speaker": "[PLACEHOLDER] Client",
+					"text": "[PLACEHOLDER] Find it. Please."
+				},
+				{
+					"cmd": "quest_start",
+					"quest": "occ_case"
+				}
+			],
+			"else": [
+				{
+					"cmd": "text",
+					"speaker": "[PLACEHOLDER] Client",
+					"text": "[PLACEHOLDER] Any news?"
+				}
+			]
+		}
+	]
+}

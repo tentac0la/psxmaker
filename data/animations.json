@@ -15,14 +15,14 @@
 		"sheet": "res://art/vfx/free_pixel_effects/explosion-fire-32-a.png",
 		"frames": 8,
 		"fps": 12,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): explosion"
 	},
 	"fx_explosion_fire_32_b": {
 		"sheet": "res://art/vfx/free_pixel_effects/explosion-fire-32-b.png",
 		"frames": 8,
 		"fps": 12,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): explosion"
 	},
 	"fx_explosion_fire_48_a": {
@@ -57,7 +57,7 @@
 		"sheet": "res://art/vfx/free_pixel_effects/explosion-frost-32.png",
 		"frames": 8,
 		"fps": 12,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): explosion"
 	},
 	"fx_explosion_frost_48": {
@@ -99,28 +99,28 @@
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-16.png",
 		"frames": 6,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_24": {
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-24.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_32_a": {
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-32-a.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_32_b": {
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-32-b.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_48": {
@@ -134,14 +134,14 @@
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-arcane-32.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_fire_24": {
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-fire-24.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_fire_48": {
@@ -155,21 +155,21 @@
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-frost-32.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_hit_spark_white_32": {
 		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-white-32.png",
 		"frames": 8,
 		"fps": 15,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): hit spark"
 	},
 	"fx_magic_arcane_32": {
 		"sheet": "res://art/vfx/free_pixel_effects/magic-arcane-32.png",
 		"frames": 12,
 		"fps": 12,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): magic"
 	},
 	"fx_magic_arcane_48": {
@@ -197,7 +197,7 @@
 		"sheet": "res://art/vfx/free_pixel_effects/magic-holy-32.png",
 		"frames": 12,
 		"fps": 12,
-		"scale": 2.0,
+		"scale": 2,
 		"_library": "Free Pixel Effects (cs5475, CC0): magic"
 	},
 	"fx_magic_holy_48": {
@@ -220,5 +220,14 @@
 		"fps": 12,
 		"scale": 1.5,
 		"_library": "Free Pixel Effects (cs5475, CC0): magic"
+	},
+	"noir_hex_burst": {
+		"sheet": "res://art/vfx/free_pixel_effects/hit-spark-32-a.png",
+		"frames": 8,
+		"fps": 16,
+		"scale": 2,
+		"_library": "Free Pixel Effects (cs5475, CC0): hit spark",
+		"name": "noir_hex_burst",
+		"sfx": "hit"
 	}
 }

@@ -23,6 +23,7 @@ const TESTS := {
 	"--fitd-test": "res://scripts/tests/fitd_test.gd",                # -- --adventure fitd_vampires --fitd-test
 	"--custom-test": "res://scripts/tests/custom_test.gd",            # -- --adventure 24xx_derelict --custom-test
 	"--reach-test": "res://scripts/tests/reach_test.gd",              # -- --adventure <id> --reach-test <room>,<room>
+	"--occ-test": "res://scripts/tests/occ_test.gd",                  # -- --adventure occ_noir --occ-test bargain|fight
 	"--brp-test": "res://scripts/tests/brp_adventure_test.gd",        # -- --adventure brp_horror --brp-test
 }
 
