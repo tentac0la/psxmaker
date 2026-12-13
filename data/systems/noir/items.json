@@ -21,5 +21,15 @@
 		"slot": "consumable",
 		"price": 2,
 		"desc": "Twenty."
+	},
+	"noir_cursed_locket": {
+		"name": "[PLACEHOLDER] Cursed locket",
+		"desc": "[PLACEHOLDER] Cold to the touch. Someone wants it back.",
+		"slot": "accessory",
+		"price": 40,
+		"passives": [
+			"noir_warded"
+		],
+		"icon": "gi:delapouite/heart-necklace"
 	}
 }

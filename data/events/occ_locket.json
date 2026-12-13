@@ -1,0 +1,33 @@
+{
+	"format": 1,
+	"trigger": "interact",
+	"commands": [
+		{
+			"cmd": "if",
+			"cond": "occ_bargained or noir_occ_den_cleared",
+			"then": [
+				{
+					"cmd": "give_item",
+					"item": "noir_cursed_locket",
+					"count": 1
+				},
+				{
+					"cmd": "quest_complete",
+					"quest": "occ_case"
+				},
+				{
+					"cmd": "end_adventure",
+					"title": "[PLACEHOLDER] Case closed",
+					"text": "[PLACEHOLDER] Epilogue."
+				}
+			],
+			"else": [
+				{
+					"cmd": "text",
+					"speaker": "",
+					"text": "[PLACEHOLDER] Something stops your hand."
+				}
+			]
+		}
+	]
+}

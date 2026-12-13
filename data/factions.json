@@ -9,8 +9,19 @@
 		"friendly_above": 10,
 		"price_mod": {
 			"hostile": 0.25,
-			"neutral": 0.0,
+			"neutral": 0,
 			"friendly": -0.1
+		}
+	},
+	"hidden_court": {
+		"name": "[PLACEHOLDER] The Hidden Court",
+		"default_affinity": 0,
+		"hostile_below": -5,
+		"friendly_above": 5,
+		"price_mod": {
+			"friendly": -0.2,
+			"hostile": 0.5,
+			"neutral": 0.1
 		}
 	}
 }

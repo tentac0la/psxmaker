@@ -1,0 +1,52 @@
+{
+	"format": 1,
+	"name": "[PLACEHOLDER] The Cold Locket",
+	"desc": "[PLACEHOLDER] A client wants a cursed heirloom found before something else finds it.",
+	"start_if": "",
+	"stages": [
+		{
+			"id": "hired",
+			"text": "[PLACEHOLDER] Ask around on the street.",
+			"objectives": [
+				{
+					"text": "Find someone who knows",
+					"done_if": "occ_tip"
+				}
+			],
+			"on_complete": {
+				"next_stage": "den"
+			}
+		},
+		{
+			"id": "den",
+			"text": "[PLACEHOLDER] Something waits below the street.",
+			"objectives": [
+				{
+					"text": "Deal with what waits in the den",
+					"done_if": "occ_bargained or noir_occ_den_cleared"
+				}
+			],
+			"on_complete": {
+				"next_stage": "locket"
+			}
+		},
+		{
+			"id": "locket",
+			"text": "[PLACEHOLDER] Take the locket.",
+			"objectives": [
+				{
+					"text": "Take the locket from the altar",
+					"done_if": ""
+				}
+			],
+			"on_complete": {
+				"next_stage": ""
+			}
+		}
+	],
+	"fail_if": "",
+	"rewards": {
+		"gold": 25,
+		"xp": 100
+	}
+}

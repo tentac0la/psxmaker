@@ -116,9 +116,21 @@
 			"name": "Reflex",
 			"stat": "hands",
 			"text": "Duck, catch, react before you think."
+		},
+		{
+			"id": "occult",
+			"name": "Occult",
+			"stat": "head",
+			"text": "[PLACEHOLDER] Lore of the hidden city: wards, names, old bargains."
 		}
 	],
-	"tags": [],
+	"tags": [
+		{
+			"id": "marked",
+			"name": "Marked by the Other Side",
+			"roll_mod": 1
+		}
+	],
 	"resolution": {
 		"family": "sum",
 		"die": 6,
@@ -227,6 +239,19 @@
 			"who": "party",
 			"hud": true,
 			"spend": []
+		},
+		{
+			"id": "favours",
+			"name": "Favours",
+			"min": 0,
+			"max": 3,
+			"start": 1,
+			"role": "meter",
+			"refresh": "long_rest",
+			"who": "party",
+			"hud": true,
+			"spend": [],
+			"at_zero": ""
 		}
 	],
 	"harm": {
@@ -256,12 +281,10 @@
 		"enemy_attack": "roll",
 		"help_action": false,
 		"initiative_skill": "reflex",
-		"on_partial_attack": {
-
-		},
 		"party_attack": "roll",
 		"turn_order": "party_first"
 	},
+	"gm_moves": [],
 	"trackers": {
 
 	},
@@ -294,6 +317,28 @@
 				}
 			},
 			"picks": []
+		},
+		{
+			"id": "noir_occultist",
+			"name": "Occult Investigator",
+			"desc": "[PLACEHOLDER] A hard-bitten investigator for hire who knows the hidden side of the city.",
+			"base_hp": 4,
+			"skills": [
+				"occult",
+				"read"
+			],
+			"equipment": {
+
+			},
+			"levels": {
+				"1": {
+					"abilities": [
+						"noir_punch",
+						"noir_hex_bolt"
+					]
+				}
+			},
+			"picks": []
 		}
 	],
 	"backgrounds": [
@@ -317,9 +362,26 @@
 			"desc": "You worked the crime desk until the paper folded.",
 			"skill": "talk",
 			"items": []
+		},
+		{
+			"id": "hedge_witch",
+			"name": "Hedge practitioner",
+			"desc": "[PLACEHOLDER] You learned the old ways the hard way.",
+			"skill": "occult",
+			"items": []
 		}
 	],
 	"lists": [],
+	"pick_effects": {
+		"noir_hex_bolt": [
+			{
+				"skill": "occult",
+				"when": "check",
+				"do": "bonus",
+				"n": 1
+			}
+		]
+	},
 	"creator": {
 		"steps": [
 			{
@@ -341,6 +403,7 @@
 				"id": "attributes",
 				"min": 1,
 				"max": 5,
+				"cost": [],
 				"mode": "point_buy",
 				"type": "stats",
 				"title": "Attributes",
@@ -385,6 +448,9 @@
 	"text": {
 		"bonus_word": "step",
 		"keep_text": true
+	},
+	"ui": {
+		"ability_menu": "command"
 	},
 	"help": "Roll 2d6 and add the skill: its attribute, plus ranks, plus 1 if trained. Meet the difficulty and you succeed; a 2 always fails and a 12 always succeeds. Some checks are passive: no roll, your skill + 6 against the difficulty, and a skill may speak up on its own.\n\nYou have Health and Morale; run either out and you're done. Hunger, coffee and smokes run down as the day goes and cost you on your rolls. Brood at the window to steady yourself. Each case you close is a milestone: one more skill rank, up to the skill's attribute."
 }

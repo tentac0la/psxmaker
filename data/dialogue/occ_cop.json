@@ -1,0 +1,11 @@
+{
+	"format": 1,
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "[PLACEHOLDER] Cop",
+			"text": "[PLACEHOLDER] The Cop doesn't want to know what you saw."
+		}
+	},
+	"folder": "Occult noir (CC boilerplate)"
+}

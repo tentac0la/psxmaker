@@ -239,7 +239,9 @@
 			"chapter": 1
 		},
 		"gold": 0,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"shoes_friend"
 		],
@@ -266,7 +268,9 @@
 			"adventure_mouse_heist": true
 		},
 		"gold": 0,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"shoes_mouse_brie",
 			"shoes_mouse_nib"
@@ -552,7 +556,9 @@
 			"adventure_cairn_feast": true
 		},
 		"gold": 10,
-		"inventory": {},
+		"inventory": {
+
+		},
 		"companions": [
 			"cairn_ff_sellsword",
 			"cairn_ff_poacher",
@@ -577,5 +583,47 @@
 		},
 		"credits_music": "remembrance",
 		"combat_music": "battle_hallow_quest"
+	},
+	"occ_noir": {
+		"name": "[PLACEHOLDER] Occult Noir (boilerplate)",
+		"room": "noir_occ_office",
+		"spawn": "start",
+		"level": 1,
+		"companions": [
+			"noir_detective"
+		],
+		"roster": [],
+		"gold": 15,
+		"inventory": {
+			"noir_coffee": 1,
+			"noir_cigarettes": 1
+		},
+		"flags": {
+			"chapter": 1,
+			"adventure_occ_noir": true
+		},
+		"rooms": [
+			"noir_occ_den",
+			"noir_occ_office",
+			"noir_occ_street"
+		],
+		"credit": "Original boilerplate for psxmaker (CC BY 4.0); all story text is [PLACEHOLDER]. Genre themes only: occult detective / wizard-for-hire noir. Art and audio: see CREDITS.",
+		"ruleset": "custom",
+		"system": "noir",
+		"music": "depths",
+		"combat_music": "battle_spookmix",
+		"credits_music": "remembrance",
+		"room_music": {
+			"noir_occ_den": "reckoning"
+		},
+		"sfx": {
+			"combat_start": "orchestra_hit_major",
+			"spotted": "crash"
+		},
+		"reveal": {
+			"color": "#7cff9a",
+			"opacity": 0.8
+		},
+		"desc": "[PLACEHOLDER] An occult investigator, a cold locket, and a bargain in the dark."
 	}
 }

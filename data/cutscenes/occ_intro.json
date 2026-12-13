@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"once_flag": "seen_occ_intro",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"line": {
+				"speaker": "",
+				"text": "[PLACEHOLDER] Narration: rain, neon, the office."
+			}
+		},
+		{
+			"line": {
+				"speaker": "[PLACEHOLDER] Investigator",
+				"text": "[PLACEHOLDER] The entry speech: who you are and why the city needs you."
+			}
+		},
+		{
+			"cinematic": false
+		}
+	]
+}
