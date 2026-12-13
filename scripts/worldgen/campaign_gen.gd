@@ -185,6 +185,22 @@ static func preview_image(camp: Dictionary, px := 48) -> Image:
 	return img
 
 
+## Generated room ids (tools/build_campaign_rooms.gd builds them; run_room_builder() launches it).
+static func map_room(cid: String) -> String:
+	return "gen_%s_map" % cid
+
+
+static func town_room(cid: String, town_id: String) -> String:
+	return "gen_%s_%s" % [cid, town_id.trim_prefix("t_")]
+
+
+## Runs the room builder in a separate headless Godot (it needs its own SceneTree). Returns the exit code.
+static func run_room_builder(cid: String) -> int:
+	var out: Array = []
+	return OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"),
+		"res://tools/build_campaign_rooms.tscn", "--", _id(cid)], out, true)
+
+
 ## Writes the campaign as normal data. Returns the files written.
 static func write(camp: Dictionary, id: String) -> Array:
 	id = _id(id)
@@ -197,7 +213,8 @@ static func write(camp: Dictionary, id: String) -> Array:
 	var start_town: String = camp.get("towns", {}).get(camp.get("start", {}).get("town", ""), {}).get("name", "")
 	advs["gen_" + id] = {"name": "[PLACEHOLDER] Generated campaign %s" % id,
 		"desc": "[PLACEHOLDER] Generated from seed %s. The party camps by the road on the way to %s to find work." % [str(s.get("seed", "")), start_town],
-		"room": "camp", "spawn": "start", "level": int(s.get("start_level", 1)),
+		"room": map_room(id), "spawn": "start", "level": int(s.get("start_level", 1)), "world_map": map_room(id),
+		"rooms": [map_room(id)] + camp.get("towns", {}).keys().map(func(t): return town_room(id, t)),
 		"flags": {"chapter": 1, "campaign_gen": id}, "generated": "res://data/campaigns/%s/world.json" % id}
 	_write_json(ADVENTURES, advs)
 	return [world_path, ADVENTURES]
@@ -226,6 +243,10 @@ static func validate(path: String, where: String) -> Array:
 	for r in w.get("routes", []):
 		if not regions.has(str(r.get("from", ""))) or not regions.has(str(r.get("to", ""))):
 			p.append("%s: route %s -> %s names an unknown region" % [path, r.get("from", ""), r.get("to", "")])
+	var cid := path.get_base_dir().get_file()
+	for tid in w.get("towns", {}):
+		if not FileAccess.file_exists("res://rooms/%s.tscn" % town_room(cid, tid)):
+			p.append("%s: town %s has no room rooms/%s.tscn (run tools/build_campaign_rooms.tscn -- %s)" % [path, tid, town_room(cid, tid), cid])
 	if not w.get("towns", {}).has(str(w.get("start", {}).get("town", ""))):
 		p.append("%s: start town '%s' doesn't exist" % [path, w.get("start", {}).get("town", "")])
 	return p

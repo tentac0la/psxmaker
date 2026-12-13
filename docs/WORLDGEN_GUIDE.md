@@ -42,12 +42,25 @@ level. **Preview (dry run)** shows counts and a map without writing; **Generate 
 ## Output (`world.json`)
 `settings`, `grid`, `cultures`, `regions` (culture, terrain, climate, resources, subsistence, grid `cell`,
 danger), `routes` (from, to, travel `cost`, `open`), `towns` (region, size, role, population), `start`
-(region and town). The adventure `gen_<id>` starts at the roadside camp (`rooms/camp.tscn`). The data validator
-checks that every reference in `world.json` resolves.
+(region and town). The data validator checks that every reference in `world.json` resolves and that every
+town has its room.
+
+## Rooms (world map and towns)
+`tools/build_campaign_rooms.tscn -- <id>` (run automatically after **Generate campaign…**, or by hand:
+`godot --headless --path . res://tools/build_campaign_rooms.tscn -- <id>`) builds:
+- `rooms/gen_<id>_map.tscn`: the world map. One flat tile per region in its terrain colour, a WorldMapNode per
+  town labelled "Town (Region)" that travels to the town's room, an `at_<town>` spawn by each node, and `start`
+  by the start town. Abstract placeholder art: texture the tiles or replace them with your own map image.
+- `rooms/gen_<id>_<town>.tscn`: one placeholder town square per town, with an exit back to the map.
+
+The adventure `gen_<id>` uses the map as its `world_map` and starts on it (phase 7 moves the start to the camp).
+These rooms are rebuilt (overwritten) when you regenerate; don't hand-edit them while the campaign is still
+being regenerated. Once you're happy with the generated campaign, edit them in the PSX Room dock like any room.
+Route travel costs are in `world.json` `routes` but are not yet charged when you travel.
 
 ## Not yet built
-Phase 1 (settings, form, preview, regions/routes/towns/cultures written as data) is done. Still to build:
-2. World map: WorldMapNode markers per region/town on a generated placeholder map room (via a builder script, not hand-edited .tscn).
+Phases 1 (settings, form, preview, regions/routes/towns/cultures as data) and 2 (world map and town rooms) are done. Still to build:
+2b. Charging route travel cost (time / rations / gold) when moving between regions on the map.
 3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
 5. Factions with goals, resources, rivalries and secrets, written into `factions.json`; their conflicts as quest hooks.
