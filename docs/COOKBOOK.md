@@ -94,6 +94,71 @@ Or select the room's root node › Inspector › `events` for on-entering and co
 event; ▶ on a command runs it from there (from that command's top-level step). In code / tests:
 `main.events.run("<id>")`; `godot --headless --path . -- --event-test`.
 
+## Quests
+
+**Make a quest with stages.** Story › Quests › New. Each stage has journal text, objectives and *Then go to*
+(the next stage, or complete the quest). An objective ticks when its *done if* condition holds (`has_key`,
+`room_b_cleared`, `faction_guild >= 10`, any flag) and stays ticked; when all are ticked the stage's *On
+complete* gives gold / XP / items / flags and the quest moves on. *Starts when* (optional) starts it by itself;
+*Fails when* fails it. Rewards are given when it completes. Saved to `data/quests/<id>.json`; the format is at
+the top of `scripts/quest_book.gd`.
+
+**Move a quest from an event.** Story › Events commands *Start quest*, *Advance quest stage* (no stage =
+finish the current one; a stage id = jump there), *Complete quest*, *Fail quest*. A stage without objectives
+waits for *Advance*.
+
+**Test a quest in a condition.** `quest_<id>`: 0 not started, 1, 2… the stage number, 99 done, -1 failed
+(`quest_example_quest == 2`). The pause menu Journal shows the current stage with [x] / [ ] objectives.
+Example: `data/quests/example_quest.json` + `data/events/example_quest_event.json`. The older flag-number
+quests are on Story › Flag quests (`data/quests.json`).
+
+## Factions and prices
+
+**Add a faction.** Story › Factions › New: name, default affinity, *hostile below*, *friendly above*, price_mod
+(`{"hostile": 0.25, "neutral": 0, "friendly": -0.1}`). Example: `example_guild`.
+
+**Put someone in a faction.** Story › Units › Allegiance (every copy of that unit), or the placed unit's
+Inspector › Allegiance (just that one; wins over the unit's).
+
+**Change or test affinity.** It is the number flag `faction_<id>` (unset = its default). Dialogue:
+`"add": {"faction_guild": -5}`; events: *Add to flag*; conditions: `faction_guild >= 10`. Attacking a member
+costs `rules.json` › `factions.attack_penalty` (5). Below *hostile below*, neutral members turn hostile at once
+and spawn hostile later.
+
+**Shop prices.** Base price = the shop's `prices` entry (Story › Shops) or the item's price. Final price
+= base × (1 − 0.05 × the buyer's bargaining modifier + the shop faction's price_mod for its standing), kept
+within 0.5×–2× (`rules.json` › `prices`); selling inverts both parts. 5e: the leader's CHA modifier; a data
+system: `system.json` `"prices": {"stat": "<stat id>"}`; otherwise none. Set the shopkeeper's faction with
+Story › Shops › faction. Hover an item in the shop to see the breakdown. One function: `Factions.price`.
+
+## World map
+
+**Make a world map.** `godot --headless --path . res://tools/build_world_map_template.tscn -- my_world` builds
+`rooms/my_world.tscn` from the template: a flat plane (select *MapPlane*, set its texture to your map image),
+a start spawn and two placeholder nodes. Edit it in the PSX Room dock: Build › **Map node** adds a travel point
+(label, to room, to spawn, optional *adventure*, *unlock if*). Walking the party onto a node travels; a locked
+node stays hidden until its condition holds when the map loads. Keep spawns 1.8 m from nodes.
+
+**Use it.** Story › Adventures › World map: pick the room. An exit, a map node or a *Travel* command to room
+`@world_map` goes to the adventure's map. A node with another *adventure* switches to it (same ruleset; party,
+flags and items carry over).
+
+## Toolkit, demos and versions
+
+**What can I delete?** `toolkit_manifest.json`: engine (code, editors, camp, world map template), library
+(5e tables, rule systems, art, audio), demos (the bundled adventures and their rooms), examples (labelled
+EXAMPLE). `godot --headless --path . -s tools/demo_content.gd` lists the demo files; `-- --apply` removes them
+and keeps whatever your own content still uses. Commit first.
+
+**Start a blank project.** Story › Adventures › **New blank project content** (`tools/new_project.tscn`): one
+adventure, one room, a Guard with dialogue, two Bandits to fight. See `docs/QUICKSTART.md`.
+
+**Data formats.** Each data file has a format number (`"_format"` in id tables, `"format"` in dialogue, events,
+cutscenes, quests). Older files are upgraded when loaded; Story › Adventures › **Upgrade data files** (or
+`godot --headless --path . -s tools/upgrade_data.gd`) saves the upgrade; `-- --check` lists stale files. A file
+newer than the toolkit is a validator problem. Changes are listed in `CHANGELOG.md` (its top says how to add a
+format step: `scripts/data_formats.gd`).
+
 ## Rules
 
 **Tweak a data-driven system** (everything but 5e). Story › Systems, pick it: dice, difficulty, harm,

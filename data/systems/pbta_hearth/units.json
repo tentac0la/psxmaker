@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Pack hearth: one sample character per playbook, and the threats.",
 	"pbta_hearth_gardener": {
 		"name": "[PLACEHOLDER] Gardener",

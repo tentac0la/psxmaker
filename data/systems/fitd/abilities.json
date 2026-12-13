@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "fitd actions as tactical abilities. action = the action rolled; damage = shown effect (ticks are worked out from effect level); fitd_effect: +effect; tags (blood...) meet a threat's weakness; fitd_feed: success clears harm and stress; no_harm: only the status. gm_move: a threat's GM move (harm level).",
 	"fitd_claws": {
 		"name": "Claws",

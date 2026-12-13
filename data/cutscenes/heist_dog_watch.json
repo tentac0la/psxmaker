@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Mouse heist: walking near the dog. Sneak is rolled without asking; a miss means the dog notices you (its dialogue opens).",
 	"when": "!heist_dog_calm and !heist_dog_skipped and !dog_hostile",
 	"once_flag": "heist_dog_watched",

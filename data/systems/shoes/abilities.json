@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Shoes actions. The attack uses the unit's best combat-tagged skill (or its threat); damage comes from the margin, so 'damage' is only a placeholder.",
 	"shoes_strike": {
 		"name": "Strike",

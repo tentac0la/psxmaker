@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Placeholder intro for the Watchpost. Shows camera moves, single lines, a flag, and music.",
 	"once_flag": "seen_watchpost_intro",
 	"steps": [

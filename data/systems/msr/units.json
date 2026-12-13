@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Majestic heroes (one sample per archetype) and the threat pool. 'msr' blocks: see scripts/rulesets/majestic/ruleset.gd. Merged into units at boot (GameState._merge_ruleset_content).",
 	"msr_bulwark": {
 		"name": "Bulwark",

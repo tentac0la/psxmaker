@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Derelict: the dock console (Know). Full: mapped. Partial: mapped, but the log pings the ship (alarm +1).",
 	"folder": "Derelict (24XX)",
 	"ruleset": "custom",

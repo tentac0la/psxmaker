@@ -9,7 +9,7 @@ static func table(file: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return d if d is Dictionary else {}
+	return DataFormats.migrate(DataFormats.kind_of(path), d) if d is Dictionary else {}
 
 
 ## Content-pack files for a table: data/rulesets/<id>/<file>.json, data/rulesets/<id>/packs/<pack>/<file>.json

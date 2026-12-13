@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "PbtA gear shared by every pack (Dungeon World SRD equipment, CC-BY 3.0). Damage comes from the playbook; weapons add mods.dmg, armor adds mods.ac (armor soaks damage).",
 	"pbta_heavy_weapon": {
 		"name": "Heavy weapon",

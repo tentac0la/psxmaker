@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "BRP weapon attacks (merged into abilities_db). \"skill\": the BRP skill rolled; \"db\": add the wielder's damage bonus (melee, thrown). [PLACEHOLDER] names only.",
 	"brp_broadsword": {
 		"name": "Broadsword",

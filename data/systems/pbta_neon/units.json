@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Pack neon: one sample character per playbook, and the threats.",
 	"pbta_neon_muscle": {
 		"name": "[PLACEHOLDER] Muscle",

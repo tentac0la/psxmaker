@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Lancer conditions, talents and core powers (merged into the shared statuses table). ln_* keys read by the Lancer ruleset: ln_tech_bonus, ln_crit_bonus.",
 	"ln_impaired": {"name": "Impaired", "attack_disadvantage": true, "desc": "Difficulty on attacks, checks and saves."},
 	"ln_stunned": {"name": "Stunned", "skip_turn": true, "attackers_advantage": "all", "desc": "No actions; attacks against it get accuracy."},

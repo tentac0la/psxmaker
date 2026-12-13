@@ -34,6 +34,9 @@ every PR. Dice are real: run combat changes several times.
 | `scripts/rulesets/custom/ruleset.gd` | the data-driven ruleset that reads `data/systems/<id>/system.json`; its logic lives in static helpers beside it (`resolution.gd`, `combat_rules.gd`, `harm.gd`, `dialogue_events.gd`, `advancement.gd`, `validation.gd`) behind same-signature forwards |
 | `scripts/modules/<id>/module.gd` | optional rules (shove, stealth, terrain, reactions, weapon mastery, clash) |
 | `scripts/data_validator.gd` | every cross-file reference check; runs at boot |
+| `scripts/quest_book.gd`, `scripts/factions.gd` | staged quests (`data/quests/<id>.json`), factions / affinity / shop price formula |
+| `scripts/data_formats.gd` | data format numbers and upgrade steps (`CHANGELOG.md` policy) |
+| `toolkit_manifest.json`, `tools/demo_content.gd`, `tools/new_project.gd` | engine vs demo content; remove demos; blank starter |
 | `addons/psx_dialogue/` | Story screen (dialogue, adventures, systems, cutscenes...) |
 | `addons/psx_room_tools/` | PSX Room dock (rooms, props, paint, import) |
 | `tools/build_*_rooms.gd` | scripts that generate an adventure's rooms |

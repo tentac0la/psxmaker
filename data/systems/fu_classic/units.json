@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "FU Classic sample hero (the class's sample unit). tags: the descriptor slots of system.json.",
 	"fu_classic_hero": {
 		"name": "Wren",

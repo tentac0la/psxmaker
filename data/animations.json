@@ -1,3 +1,14 @@
 {
-	"_doc": "Battle animations (scripts/battle_anim.gd, Story > Animations). id -> {sheet: res:// flipbook PNG, frames: count across (or frame: [w, h] for a grid), or sprite: a data/sprites.json id; fps, scale (1 = 0.02 m per pixel), flash: screen flash colour, shake: camera shake in metres, sfx: data/audio.json sfx id, sfx_frame: frame it plays on}. An ability's \"animation\": \"<id>\" plays one on the target when it hits."
+	"_format": 1,
+	"_doc": "Battle animations (scripts/battle_anim.gd, Story > Animations). id -> {sheet: res:// flipbook PNG, frames: count across (or frame: [w, h] for a grid), or sprite: a data/sprites.json id; fps, scale (1 = 0.02 m per pixel), flash: screen flash colour, shake: camera shake in metres, sfx: data/audio.json sfx id, sfx_frame: frame it plays on}. An ability's \"animation\": \"<id>\" plays one on the target when it hits.",
+	"example_hit": {
+		"_example": "EXAMPLE content (toolkit sample): a battle animation using a creature sheet as placeholder art. Give an ability \"animation\": \"example_hit\" (Story > Abilities > Hit animation) to see it; safe to delete.",
+		"sprite": "lpc_bat",
+		"fps": 12,
+		"scale": 1,
+		"flash": "#ffffff",
+		"shake": 0.05,
+		"sfx": "hit",
+		"sfx_frame": 0
+	}
 }

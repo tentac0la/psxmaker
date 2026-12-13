@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "stock: item -> quantity (-1 = unlimited). sell_ratio: what the merchant pays for your items, as a fraction of price. Stock changes are saved.",
 	"traveling_merchant": {
 		"name": "Traveling Merchant",

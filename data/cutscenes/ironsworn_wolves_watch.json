@@ -1,4 +1,5 @@
 {
+	"format": 1,
 	"_doc": "Ironsworn ford: coming up the north bank, the camera finds the wolves and their dialogue opens, where you Face Danger (strong hit passes and marks the vow, weak hit costs spirit, miss starts the fight).",
 	"when": "!wolves_passed and !wolves_hostile",
 	"once_flag": "ironsworn_wolves_watched",

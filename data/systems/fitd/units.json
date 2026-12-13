@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "fitd sample characters (one per playbook) and threats. PCs: actions (dots), specials, vice; hp = free harm boxes (5). Threats: hp = their clock; threat.harm = harm level their GM moves inflict; scale (gangs) and armor reduce a PC's effect; weakness = PC ability tags that get +1 effect.",
 	"fitd_reaver": {
 		"name": "Varga",

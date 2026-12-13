@@ -40,6 +40,15 @@ func _ready() -> void:
 	nr.add_child(_new_name)
 	_btn(nr, "New", _new_adventure)
 	_hint(left, "Each adventure gets a 'New: <name>' button on the title screen. The main story is data/start.json.")
+	var up := _btn(left, "Upgrade data files", func():
+		var msgs := DataFormats.upgrade_all()
+		if plugin:
+			EditorInterface.get_resource_filesystem().scan()
+		refresh_files()
+		_status.text = "Data formats: %d file(s) upgraded." % msgs.size() if not msgs.is_empty() else "Data formats: all current.")
+	up.tooltip_text = "Saves every data file in the current data format (scripts/data_formats.gd). Older files\nalready load fine (they are upgraded in memory); this writes the upgrade. See CHANGELOG.md."
+	var bp := _btn(left, "New blank project content", _new_blank_project)
+	bp.tooltip_text = "Makes a minimal working adventure (one room, one NPC with dialogue, one fight) with placeholder\ncontent, named after the box above (default: starter). Runs tools/new_project.tscn. Existing files are kept."
 	_heading(left, "Problems")
 	_problems = RichTextLabel.new()
 	_problems.bbcode_enabled = true
@@ -48,6 +57,26 @@ func _ready() -> void:
 	left.add_child(_problems)
 	_status = _hint(left, "")
 	refresh_files()
+
+
+## Runs tools/new_project.tscn in a headless Godot (rooms need a scene tree), then reloads.
+func _new_blank_project() -> void:
+	if _save_timer and not _save_timer.is_stopped():
+		save()
+	var id := AssetImporter.slug(_new_name.text) if _new_name.text != "" else "starter"
+	var out: Array = []
+	OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "res://tools/new_project.tscn", "--", id], out, true)
+	var line := "\n".join(out).split("\n")
+	var msg := "New blank project content: done."
+	for l in line:
+		if "[new-project]" in l:
+			msg = l
+	if plugin:
+		EditorInterface.get_resource_filesystem().scan()
+	sel = id
+	_new_name.text = ""
+	refresh_files()
+	_status.text = msg
 
 
 func refresh_files() -> void:

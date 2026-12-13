@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Ironsworn overlay on abilities.json. move: the Ironsworn move this ability rolls (datasworn.json id or end_the_fight); stat: the stat rolled (party). harm: harm on a hit (+1 on a strong hit). damage: AI hint only (same as harm). Resolved by RulesetIronsworn.resolve_hit, not the d20 path.",
 	"ironsworn_strike": {
 		"name": "Strike",

@@ -1,4 +1,5 @@
 {
+	"_format": 1,
 	"_doc": "Majestic pack abilities: 'approach' is the skill rolled (Fate approach), 'stunt' (optional) is a pack stunt that adds +2 to this action, 'harm' adds shifts of stress on a hit. 'damage' is only the AI's estimate.",
 	"msr_haymaker": {
 		"name": "Haymaker",
