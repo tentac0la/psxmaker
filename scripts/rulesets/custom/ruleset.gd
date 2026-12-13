@@ -627,6 +627,7 @@ func roll_for(u, mod: int, target := 0, keep_adv := 0) -> Dictionary:
 				r = _better(r, r2)
 			r["rolls"] = all_rolls
 			r["spent"] = str(res.get("name", res["id"]))
+			r["spent_id"] = str(res["id"])
 			return r
 	return r
 
@@ -891,6 +892,7 @@ func recalc(u, m: Dictionary) -> void:
 	u.ac = armor + (int(h.get("defense_base", 0)) if armor_mode() == "target" else 0)
 	if _ch:
 		_ch.recalc(u, m)
+	CustomEffects.apply_taken(self, u)
 
 
 # --- Trackers and dialogue events ---------------------------------------------------------------------

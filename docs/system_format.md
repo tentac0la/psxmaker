@@ -266,6 +266,8 @@ a FitD special (`fitd.playbooks.<id>.specials.<id>`), a Fate stunt (`fate_core.s
 | `rest` | a long rest |
 | `turn_start` / `combat_start` | the unit's turn begins / a fight begins |
 | `always` | with bonus/extra_die/advantage/disadvantage: every check (narrowed by skill/move) |
+| `burn` | the unit spent or reset a resource to change a roll: Ironsworn burning momentum, a meter's `spend`. `"spent": "<resource id>"` narrows it to that resource; skill/move narrow it to the check that was changed. Fires after the reset, with the attack's target |
+| `taken` | once, the first time the unit has the pick (when it is taken, or on the next load for a sample unit). Recorded in `Unit.rs["taken"]` (`"<pick id>#<effect index>"`), so a load never applies it again |
 
 `when` may be a list (`["strong_hit", "weak_hit"]` = "on a hit").
 
@@ -277,8 +279,9 @@ a FitD special (`fitd.playbooks.<id>.specials.<id>`), a Fate stunt (`fate_core.s
 | `advantage` / `disadvantage` | | the family's advantage |
 | `resource` | `resource`, `n` | +-n of a meter (`momentum`, `supply`...), `hp`, `xp` (party XP), or a number in the unit's rules state (`stress`, `fp`) |
 | `status` | `status`, `rounds`, `to` | apply a status to `self` (default) or the `target` |
-| `damage` | `n` or `dice`, | extra damage to the target (hit/kill/attack) |
+| `damage` | `n` or `dice`, | extra damage to the target (hit/kill/attack/burn); challenge family: n is harm (x the threat's rank ticks) |
 | `set_flag` | `flag`, `value` | set a story flag (default true) |
+| `stat` | `stat`, `n` | a permanent +n/-n to a system stat (into `Unit.rs["stats"]`, kept within the stat's min/max); only on `taken` |
 
 `"if"` is a condition (`ironsworn_supply > 0`). Each applied effect is posted to the log as
 "Wayfinder: +1 momentum". The validator checks triggers, results, resource/status ids and skill/move ids.

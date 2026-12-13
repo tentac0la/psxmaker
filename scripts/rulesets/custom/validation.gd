@@ -469,7 +469,10 @@ static func _validate_steps(rs: RulesetCustom, w: String, s: Dictionary, p: Arra
 ## class features, FitD specials, Fate stunts, its statuses (Lancer talents), abilities' "pick_effects",
 ## items' "effects" (when an array).
 static func _validate_effects(rs: RulesetCustom, sid: String, w: String, s: Dictionary, p: Array, ab: Dictionary, it: Dictionary, st: Dictionary, ids: PackedStringArray) -> void:
-	var known := {"resources": ["hp", "xp"], "statuses": st.keys(), "checks": []}
+	var known := {"resources": ["hp", "xp"], "statuses": st.keys(), "checks": [], "stats": []}
+	for x in s.get("stats", []):
+		if x is Dictionary:
+			known["stats"].append(str(x.get("id", "")))
 	for r in s.get("resources", []):
 		if r is Dictionary:
 			known["resources"].append(str(r.get("id", "")))

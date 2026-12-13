@@ -36,8 +36,15 @@ static func effects_rows(ed: PsxSystemEditor, d: Dictionary, label := "    effec
 				ed._text(r, fx, "flag", "flag", true)
 			"damage":
 				ed._text(r, fx, "dice", "dice (1d6)")
+			"stat":
+				ed._enum(r, fx, "stat", ed._ids("stats"), "")
 		if str(fx.get("do", "")) in ["status", "damage", "resource"]:
 			ed._enum(r, fx, "to", ["self", "target"], "self")
+		if "burn" in (fx["when"] if fx.get("when", "") is Array else [fx.get("when", "")]):
+			ed._label(r, "spent")
+			ed._enum(r, fx, "spent", [""] + ed._ids("resources") + _extra_resources(ed), "")
+			if str(fx.get("spent", "x")) == "":
+				fx.erase("spent")
 		ed._text(r, fx, "if", "if (condition)")
 		ed._btn(r, "✕", func():
 			arr.remove_at(i)

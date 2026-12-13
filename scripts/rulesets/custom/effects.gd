@@ -14,11 +14,16 @@ extends RefCounted
 ## if: a Rules.eval condition (flags), e.g. "ironsworn_supply > 0".
 ## do: see RESULTS. Params: "n" (amount, default 1), "resource", "status", "rounds" (default 1),
 ##   "to" ("self" | "target"), "dice" (damage), "flag", "value".
+## burn: the unit spent or reset a resource to change a roll (Ironsworn burning momentum, a meter's "spend");
+##   "spent" (a resource id, optional) narrows it; "skill"/"move" narrow it to the check that was changed.
+## taken: once, the first time the unit has the pick (recalc). Its results are recorded in Unit.rs["taken"]
+##   ("<pick id>#<effect index>") so they are never applied again (after a load either).
+## stat (result, on taken): a permanent +n/-n to a system stat ("stat"), kept within the stat's min/max.
 ## Every applied effect is posted to the log as "<pick name>: <what it did>".
 
 const TRIGGERS := ["check", "strong_hit", "weak_hit", "miss", "attack", "hit", "kill", "take_harm", "rest",
-	"turn_start", "combat_start", "always"]
-const RESULTS := ["bonus", "extra_die", "reroll", "resource", "status", "damage", "advantage", "disadvantage", "set_flag"]
+	"turn_start", "combat_start", "always", "burn", "taken"]
+const RESULTS := ["bonus", "extra_die", "reroll", "resource", "status", "damage", "advantage", "disadvantage", "set_flag", "stat"]
 ## Results applied before a roll (they change the roll itself) and the triggers they may sit on.
 const PRE := ["bonus", "extra_die", "advantage", "disadvantage", "reroll"]
 const PRE_TRIGGERS := ["check", "attack", "always", "miss"]
@@ -237,6 +242,38 @@ static func after_roll(rs: RulesetCustom, u, what: String, res: Dictionary, targ
 	for m in matching(rs, u, ["check", outcome(res)], what):
 		if not str(m[1].get("do", "")) in PRE:
 			apply(rs, m[0], m[1], u, target)
+	var spent := str(res.get("spent_id", ""))
+	if spent != "":
+		burn(rs, u, spent, what, target)
+
+
+## The unit spent/reset resource `rid` to change the roll of `what` (Ironsworn: burned momentum).
+static func burn(rs: RulesetCustom, u, rid: String, what := "", target = null) -> void:
+	for m in matching(rs, u, ["burn"], what):
+		var fx: Dictionary = m[1]
+		if str(fx.get("do", "")) in PRE or (fx.has("spent") and str(fx["spent"]) != rid):
+			continue
+		apply(rs, m[0], fx, u, target)
+
+
+## "taken" effects not applied yet (stat changes and other one-time results); called from recalc.
+static func apply_taken(rs: RulesetCustom, u) -> void:
+	if u == null or not any(rs):
+		return
+	var done: Array = u.rs.get("taken", [])
+	for s in sources(rs, u):
+		var fxs: Array = s["effects"]
+		for i in fxs.size():
+			var fx = fxs[i]
+			if not fx is Dictionary or not "taken" in _whens(fx):
+				continue
+			var key := "%s#%d" % [s["id"], i]
+			if key in done:
+				continue
+			done.append(key)
+			u.rs["taken"] = done
+			if _matches(rs, fx, "taken", ""):
+				apply(rs, s, fx, u)
 
 
 # --- Other triggers --------------------------------------------------------------------------------
@@ -296,9 +333,20 @@ static func apply(rs: RulesetCustom, src: Dictionary, fx: Dictionary, u, target 
 			if who != null and who.alive:
 				who.add_status(str(fx.get("status", "")), int(fx.get("rounds", 1)))
 				_post(rs, "%s: %s %s" % [name, who.display_name, str(fx.get("status", ""))])
+		"stat":
+			var sid := str(fx.get("stat", ""))
+			var st := rs._find("stats", sid)
+			if who != null and not st.is_empty():
+				var own: Dictionary = who.rs.get("stats", {})
+				var v := clampi(rs.stat_value(who, sid) + n, int(st.get("min", -99)), int(st.get("max", 99)))
+				own[sid] = v
+				who.rs["stats"] = own
+				_post(rs, "%s: %s %+d (now %d)" % [name, str(st.get("name", sid)), n, v])
 		"damage":
 			if target != null and target.alive:
 				var d := Dice.roll(str(fx["dice"])) if fx.has("dice") else n
+				if rs._ch and target.has_method("party_side") and not target.party_side():
+					d *= int(rs._ch.rank_of(target).get("ticks", 1))   # challenge family: harm is ticks x rank
 				var took: int = target.take_damage(d)
 				_post(rs, "%s: +%d damage to %s" % [name, took, target.display_name])
 		"set_flag":
@@ -383,6 +431,14 @@ static func validate(where: String, fxs, ids: Dictionary) -> Array:
 			var ks: Array = ids.get("statuses", [])
 			if sid == "" or (not ks.is_empty() and not sid in ks):
 				p.append("%s: unknown status '%s'" % [w, sid])
+		if d == "stat":
+			var ks2: Array = ids.get("stats", [])
+			if str(fx.get("stat", "")) == "" or (not ks2.is_empty() and not str(fx["stat"]) in ks2):
+				p.append("%s: unknown stat '%s'" % [w, fx.get("stat", "")])
+			if _whens(fx) != ["taken"]:
+				p.append(w + ": stat is a one-time change, so when must be taken")
+		if fx.has("spent") and not "burn" in _whens(fx):
+			p.append(w + ": spent only narrows the burn trigger")
 		if d == "set_flag" and str(fx.get("flag", "")) == "":
 			p.append(w + ": set_flag needs \"flag\"")
 		if d == "damage" and fx.has("dice") and not str(fx["dice"]).replace(" ", "").is_valid_int() and \

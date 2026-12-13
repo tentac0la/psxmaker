@@ -128,3 +128,26 @@ func _effects_check(rs: RulesetCustom, hero) -> void:
 	var has := Rules.eval("has_pick_wayfinder") and not Rules.eval("has_pick_sway")
 	say("rules: effects wayfinder momentum %s (%d strong), hawk bonus %s, has_pick %s" % [
 		"PASS" if ok and strong > 0 else "FAIL", strong, "PASS" if hawk else "FAIL", "PASS" if has else "FAIL"])
+	# burn: Wayfinder takes +1 momentum after the reset (2 reset + 1 strong + 1 Wayfinder strong + 1 burn = 5)
+	var burns := 0
+	var burn_ok := true
+	for i in 40:
+		rs.set_meter(hero, "momentum", 10)
+		var r := rs.check(hero, "undertake_a_journey", 0)
+		if r["burned"] and r["tier"] == "success":
+			burns += 1
+			burn_ok = burn_ok and rs.meter(hero, "momentum") == 5
+	rs.set_meter(hero, "momentum", 2)
+	# taken + stat: Shadow-Kin lowers heart by 1 and raises shadow by 2 (max 4), once
+	var keep: Dictionary = hero.rs.duplicate(true)
+	var h0: int = rs.stat_value(hero, "heart")
+	var s0: int = rs.stat_value(hero, "shadow")
+	var picks: Array = hero.rs.get("picks", []).duplicate()
+	picks.append("shadow_kin")
+	hero.rs["picks"] = picks
+	hero.recalc_stats()
+	hero.recalc_stats()
+	var st_ok: bool = rs.stat_value(hero, "heart") == maxi(h0 - 1, 0) and rs.stat_value(hero, "shadow") == mini(s0 + 2, 4)
+	hero.rs = keep
+	hero.recalc_stats()
+	say("rules: effects burn %s (%d burns), shadow-kin stat once %s" % ["PASS" if burn_ok and burns > 0 else "FAIL", burns, "PASS" if st_ok else "FAIL"])

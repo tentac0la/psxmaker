@@ -129,7 +129,7 @@ static func attack_roll(rs: RulesetCustom, user, ability: Dictionary, target, ad
 	var r := rs.roll_for(user, mod, tgt, a if km else 0)
 	var t2 := rs.result_of(int(r["value"]))
 	var sk := attack_skill(rs, ability)
-	var res := {"roll": int(r["value"]), "total": int(r["value"]), "hit": RulesetCustom.RANK.get(t2, 1) >= 2, "crit": t2 == "critical", "tier": t2, "rolls": r["rolls"],
+	var res := {"roll": int(r["value"]), "total": int(r["value"]), "hit": RulesetCustom.RANK.get(t2, 1) >= 2, "crit": t2 == "critical", "tier": t2, "rolls": r["rolls"], "spent_id": str(r.get("spent_id", "")),
 		"note": "%s %s%s" % [rs.check_label(sk), rs.band_for(int(r["value"])).get("label", t2), " (%s)" % r["spent"] if r["spent"] != "" else ""]}
 	# a skill's own outcome for this result (PbtA moves): skills[].on_partial / on_fail / ...
 	var eff = rs._find("skills", sk).get("on_" + t2, {})
