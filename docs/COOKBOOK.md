@@ -168,6 +168,20 @@ classes, creator steps. ▶ Test in game tries it. Reference: `docs/system_forma
 `scripts/rulesets/dnd5e/ruleset.gd`. Optional rules (shove, stealth, terrain...) switch on and off in
 `data/rules.json` › `modules`.
 
+## Give a pick a rule (custom systems)
+A pick (list entry, class feature, upgrade, FitD special, Fate stunt) can carry `effects`, so its card text does
+something in play. Story › Systems > the pick > "+ effect", or in `system.json`:
+1. Read the card text and find its trigger: "When you X ... on a hit" = `"when": ["strong_hit", "weak_hit"], "move": "x"`;
+   "add +1" = `"when": "check"`, `"do": "bonus"`; "if you burn momentum" = `"when": "burn", "spent": "momentum"`;
+   "one time only, raise your wits by 1" = `"when": "taken", "do": "stat", "stat": "wits", "n": 1`.
+2. Write one effect per clause: `{"when": "strong_hit", "move": "undertake_a_journey", "do": "resource", "resource": "momentum", "n": 1}`.
+3. Leave fictional qualifiers ("using your shield") and choices with no result type as text: test the pick in
+   dialogue with `has_pick_<id>` instead.
+4. Boot (`--quit-after 300`): the validator names unknown triggers, results, moves and resources.
+5. Abilities bought later go in the entry's `upgrades` (`[{"desc", "effects"}]`) with `advancement.purchase` for
+   their XP cost; per-level class gains go in `classes[].levels.<n>.features`.
+Full tables: `docs/system_format.md` "effects".
+
 ## Sound, music, art
 
 **Swap a sound effect.** Put the file in `audio/sfx/`, point the id at it in `data/audio.json` › `sfx`

@@ -238,7 +238,7 @@ Each class should have a sample unit with the same id (test runs and companions)
 A feature's grants (abilities, a trained skill, items into the party inventory) are added when the unit reaches
 level n (level 1: when the character is made); its `effects` run from that level on. The Systems form edits them
 under each class ("Features", one "+ feature" per level up to the level cap), with the same Effects sub-editor
-as list entries. (Story › Classes is 5e `data/classes.json`; its `levels` stay a JSON field.)
+as list entries. (Recipe: COOKBOOK "Give a pick a rule". Story › Classes is 5e `data/classes.json`; its `levels` stay a JSON field.)
 
 ## lists (array, optional)
 Named lists that `picks`/`gear` steps and level-up picks choose from:

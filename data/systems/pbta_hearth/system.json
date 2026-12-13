@@ -6,7 +6,7 @@
 		"version": "1.0",
 		"author": "psxmaker, after Sage LaTorra and Adam Koebel (Dungeon World SRD)",
 		"licence": "CC BY 3.0",
-		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); names and text are original.",
+		"credit": "Mechanics from the Dungeon World SRD by Sage LaTorra and Adam Koebel (CC BY 3.0); drive and gear text quoted from the Dungeon World SRD (CC BY 3.0, https://acodispo.github.io/Dungeon-World-HTML-SRD); other names and text are original.",
 		"source_url": "data/rulesets/pbta/LICENSE.md",
 		"desc": "Small village, small troubles. Mostly talking, making and helping; rarely a fight."
 	},
@@ -305,7 +305,7 @@
 						{
 							"id": "g2",
 							"name": "Herbs",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you carefully treat someone’s wounds with poultices and herbs, heal them of 7 damage and expend a use.",
 							"items": {
 								"pbta_poultice": 1
 							}
@@ -375,7 +375,7 @@
 						{
 							"id": "g2",
 							"name": "Herbs",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you carefully treat someone’s wounds with poultices and herbs, heal them of 7 damage and expend a use.",
 							"items": {
 								"pbta_poultice": 1
 							}
@@ -446,7 +446,7 @@
 						{
 							"id": "g2",
 							"name": "Herbs",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you carefully treat someone’s wounds with poultices and herbs, heal them of 7 damage and expend a use.",
 							"items": {
 								"pbta_poultice": 1
 							}
@@ -514,7 +514,7 @@
 						{
 							"id": "g2",
 							"name": "Herbs",
-							"desc": "[PLACEHOLDER]",
+							"desc": "When you carefully treat someone’s wounds with poultices and herbs, heal them of 7 damage and expend a use.",
 							"items": {
 								"pbta_poultice": 1
 							}
