@@ -247,6 +247,7 @@ func _show() -> void:
 
 	_music_section(a)
 	_sound_section(a)
+	_reveal_section(a)
 
 	_heading(_form, "Description and credit")
 	var ds := LineEdit.new()
@@ -271,6 +272,44 @@ func _show() -> void:
 
 
 ## Music: explore / battle / credits tracks, per-room overrides, each with a preview button.
+## Highlight: how usable things look while the reveal key is held (adventures.json "reveal").
+func _reveal_section(a: Dictionary) -> void:
+	_heading(_form, "Highlight (reveal key)")
+	_hint(_form, "How usable things look while the player holds the reveal key (or the eye button). Unset = default.")
+	var cur: Dictionary = RevealMarker.DEFAULTS.duplicate()
+	if a.get("reveal", {}) is Dictionary:
+		cur.merge(a.get("reveal", {}), true)
+	var set_key := func(k: String, v):
+		var r: Dictionary = a.get("reveal", {}).duplicate() if a.get("reveal", {}) is Dictionary else {}
+		if v == RevealMarker.DEFAULTS[k]:
+			r.erase(k)
+		else:
+			r[k] = v
+		_put(a, "reveal", r if not r.is_empty() else "")
+	var h := HBoxContainer.new()
+	_form.add_child(h)
+	_label(h, "Colour")
+	var cp := ColorPickerButton.new()
+	cp.color = Color.from_string(str(cur["color"]), Color.WHITE)
+	cp.custom_minimum_size = Vector2(60, 24)
+	cp.edit_alpha = false
+	cp.color_changed.connect(func(c: Color): set_key.call("color", "#" + c.to_html(false)))
+	h.add_child(cp)
+	_label(h, "Opacity")
+	_spin(h, float(cur["opacity"]), 0.05, 1.0, 0.05, func(v): set_key.call("opacity", snappedf(v, 0.01)))
+	_label(h, "Size")
+	_spin(h, float(cur["size"]), 0.2, 3.0, 0.1, func(v): set_key.call("size", snappedf(v, 0.01)))
+	var h2 := HBoxContainer.new()
+	_form.add_child(h2)
+	for k in [["glow", "Glow under it"], ["labels", "Name above it"], ["pulse", "Pulse"]]:
+		var cb := CheckBox.new()
+		cb.text = k[1]
+		cb.button_pressed = bool(cur[k[0]])
+		var key: String = k[0]
+		cb.toggled.connect(func(on): set_key.call(key, on))
+		h2.add_child(cb)
+
+
 func _music_section(a: Dictionary) -> void:
 	_heading(_form, "Music")
 	_hint(_form, "Tracks from data/audio.json \"music\". Blank = the game's default (explore / combat theme / title music).")

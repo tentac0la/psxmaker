@@ -8,7 +8,8 @@
 		"range": 1.6,
 		"damage": "2",
 		"anim": "slash",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fitd_feed": {
 		"name": "Feed",
@@ -18,7 +19,8 @@
 		"damage": "1",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER]",
-		"fitd_feed": true
+		"fitd_feed": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fitd_blade_cut": {
 		"name": "Fine Blade",
@@ -28,7 +30,8 @@
 		"damage": "2",
 		"anim": "slash",
 		"desc": "[PLACEHOLDER]",
-		"fitd_effect": 1
+		"fitd_effect": 1,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fitd_pistol_shot": {
 		"name": "Pistol",
@@ -37,7 +40,8 @@
 		"range": 10.0,
 		"damage": "2",
 		"anim": "shoot",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"animation": "fx_hit_spark_24"
 	},
 	"fitd_blood_bolt": {
 		"name": "Blood Bolt",
@@ -49,7 +53,12 @@
 		"desc": "[PLACEHOLDER]",
 		"tags": [
 			"blood"
-		]
+		],
+		"animation": "fx_hit_spark_white_32",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
+			"scale": 0.5
+		}
 	},
 	"fitd_mesmerize": {
 		"name": "Mesmerize",
@@ -61,7 +70,12 @@
 		"desc": "[PLACEHOLDER]",
 		"no_harm": true,
 		"apply_status": "fitd_entranced",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"fitd_terrify": {
 		"name": "Terrify",
@@ -73,7 +87,12 @@
 		"desc": "[PLACEHOLDER]",
 		"no_harm": true,
 		"apply_status": "fitd_terrified",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"fitd_mist_step": {
 		"name": "Mist Step",
@@ -108,7 +127,8 @@
 		"range": 1.6,
 		"damage": "1",
 		"anim": "slash",
-		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fitd_gm_strike": {
 		"name": "Hunter's Blades",
@@ -118,7 +138,8 @@
 		"range": 1.6,
 		"damage": "2",
 		"anim": "slash",
-		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fitd_gm_bolt": {
 		"name": "Crossbow",
@@ -128,7 +149,8 @@
 		"range": 10.0,
 		"damage": "2",
 		"anim": "shoot",
-		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
+		"animation": "fx_hit_spark_24"
 	},
 	"fitd_gm_sunfire": {
 		"name": "Sunfire",
@@ -139,7 +161,12 @@
 		"damage": "2",
 		"anim": "spellcast",
 		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
-		"resist": "resolve"
+		"resist": "resolve",
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"fitd_gm_smite": {
 		"name": "Holy Smite",
@@ -149,6 +176,7 @@
 		"range": 1.6,
 		"damage": "3",
 		"anim": "slash",
-		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist."
+		"desc": "[PLACEHOLDER] GM move: inflicts harm; the PC may resist.",
+		"animation": "fx_hit_spark_32_a"
 	}
 }

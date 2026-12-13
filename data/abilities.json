@@ -9,7 +9,8 @@
 		"weapon": true,
 		"range": 1.6,
 		"damage": "1+MOD",
-		"uses": "melee"
+		"uses": "melee",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"dagger": {
 		"name": "Dagger",
@@ -18,7 +19,8 @@
 		"stat": "dex",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "1d4+MOD"
+		"damage": "1d4+MOD",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"bow": {
 		"name": "Shortbow",
@@ -28,7 +30,8 @@
 		"weapon": true,
 		"range": 14.0,
 		"damage": "1d6+MOD",
-		"uses": "ranged"
+		"uses": "ranged",
+		"animation": "fx_hit_spark_24"
 	},
 	"second_wind": {
 		"name": "Second Wind",
@@ -63,7 +66,12 @@
 		"damage": "0",
 		"apply_status": "marked",
 		"status_rounds": 3,
-		"ai": "mark"
+		"ai": "mark",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"volley": {
 		"name": "Volley",
@@ -78,7 +86,8 @@
 		"save": {
 			"stat": "dex",
 			"half": true
-		}
+		},
+		"animation": "fx_hit_spark_24"
 	},
 	"fire_bolt": {
 		"name": "Fire Bolt",
@@ -95,7 +104,12 @@
 		"can_target_ground": true,
 		"surface": "fire",
 		"surface_radius": 1.0,
-		"surface_rounds": 2
+		"surface_rounds": 2,
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"magic_missile": {
 		"name": "Magic Missile",
@@ -105,7 +119,12 @@
 		"slot": 1,
 		"range": 12.0,
 		"damage": "3d4+3",
-		"element": "force"
+		"element": "force",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"sleep": {
 		"name": "Sleep",
@@ -122,7 +141,12 @@
 			"half": false
 		},
 		"apply_status": "asleep",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"burning_hands": {
 		"name": "Burning Hands",
@@ -141,7 +165,12 @@
 		"surface": "fire",
 		"surface_radius": 1.5,
 		"surface_rounds": 2,
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"ray_of_frost": {
 		"name": "Ray of Frost",
@@ -155,7 +184,12 @@
 		},
 		"element": "cold",
 		"apply_status": "slowed",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_explosion_frost_32",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_02.png",
+			"scale": 0.5
+		}
 	},
 	"fireball": {
 		"name": "Fireball",
@@ -174,7 +208,12 @@
 		"surface": "fire",
 		"surface_radius": 3.0,
 		"surface_rounds": 2,
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"haste": {
 		"name": "Haste",
@@ -201,6 +240,11 @@
 		"save": {
 			"stat": "dex",
 			"half": false
+		},
+		"animation": "fx_magic_holy_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/light_01.png",
+			"scale": 0.5
 		}
 	},
 	"channel_divinity": {
@@ -211,7 +255,8 @@
 		"range": 0,
 		"amount": "2d8+MOD",
 		"aoe_radius": 4.0,
-		"aoe_center": "self"
+		"aoe_center": "self",
+		"animation": "fx_magic_holy_32"
 	},
 	"bless": {
 		"name": "Bless",
@@ -252,7 +297,8 @@
 			"stat": "con",
 			"half": true
 		},
-		"element": "radiant"
+		"element": "radiant",
+		"animation": "fx_magic_holy_48"
 	},
 	"mass_heal": {
 		"name": "Mass Heal",
@@ -262,7 +308,8 @@
 		"range": 0,
 		"amount": "3d8+MOD",
 		"aoe_radius": 6.0,
-		"aoe_center": "self"
+		"aoe_center": "self",
+		"animation": "fx_magic_holy_32"
 	},
 	"heal": {
 		"name": "Heal",
@@ -270,7 +317,8 @@
 		"type": "heal",
 		"slot": 1,
 		"range": 9.0,
-		"amount": "1d8+MOD"
+		"amount": "1d8+MOD",
+		"animation": "fx_magic_holy_32"
 	},
 	"throw_firebomb": {
 		"name": "Firebomb",
@@ -287,7 +335,8 @@
 		"surface_rounds": 2,
 		"apply_status": "burning",
 		"status_rounds": 2,
-		"consumes": "firebomb"
+		"consumes": "firebomb",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"shortsword": {
 		"name": "Shortsword",
@@ -296,7 +345,8 @@
 		"stat": "dex",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "1d6+MOD"
+		"damage": "1d6+MOD",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"unarmed_strike": {
 		"name": "Unarmed Strike",
@@ -308,7 +358,8 @@
 		"damage": "1d6+MOD",
 		"scale": {
 			"5": "1d8+MOD"
-		}
+		},
+		"animation": "fx_hit_spark_32_a"
 	},
 	"martial_arts": {
 		"name": "Martial Arts (bonus strike)",
@@ -322,7 +373,8 @@
 		"damage": "1d6+MOD",
 		"scale": {
 			"5": "1d8+MOD"
-		}
+		},
+		"animation": "fx_hit_spark_32_a"
 	},
 	"flurry_of_blows": {
 		"name": "Flurry of Blows",
@@ -337,7 +389,8 @@
 		"damage": "1d6+MOD",
 		"scale": {
 			"5": "1d8+MOD"
-		}
+		},
+		"animation": "fx_hit_spark_32_a"
 	},
 	"open_hand_flurry": {
 		"name": "Flurry of Blows (Open Hand)",
@@ -355,7 +408,8 @@
 		},
 		"apply_status": "prone",
 		"status_rounds": 1,
-		"status_save": "dex"
+		"status_save": "dex",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"patient_defense": {
 		"name": "Patient Defense",
@@ -393,7 +447,8 @@
 		"damage": "1d8+MOD",
 		"apply_status": "stunned",
 		"status_rounds": 1,
-		"status_save": "con"
+		"status_save": "con",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"wholeness_of_body": {
 		"name": "Wholeness of Body",
@@ -472,7 +527,8 @@
 		"cost": "bonus",
 		"pool": "lay_on_hands",
 		"range": 1.6,
-		"amount": "2d6+LEVEL"
+		"amount": "2d6+LEVEL",
+		"animation": "fx_magic_holy_32"
 	},
 	"divine_smite": {
 		"name": "Divine Smite",
@@ -485,7 +541,8 @@
 		"range": 1.6,
 		"damage": "1d8+MOD",
 		"extra_damage": "2d8",
-		"element": "radiant"
+		"element": "radiant",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"blinding_smite": {
 		"name": "Blinding Smite",
@@ -501,7 +558,8 @@
 		"element": "radiant",
 		"apply_status": "blinded",
 		"status_rounds": 2,
-		"status_save": "con"
+		"status_save": "con",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"sacred_weapon": {
 		"name": "Sacred Weapon",
@@ -538,7 +596,12 @@
 		"range": 18.0,
 		"damage": "0",
 		"apply_status": "unnerved",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"wild_shape": {
 		"name": "Wild Shape",
@@ -561,7 +624,8 @@
 		"stat": "wis",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "2d6+MOD"
+		"damage": "2d6+MOD",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"lands_aid": {
 		"name": "Land's Aid",
@@ -580,7 +644,12 @@
 			"stat": "con",
 			"half": true
 		},
-		"element": "necrotic"
+		"element": "necrotic",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"innate_sorcery": {
 		"name": "Innate Sorcery",
@@ -614,7 +683,8 @@
 		"stat": "cha",
 		"weapon": true,
 		"range": 1.6,
-		"damage": "1d8+MOD"
+		"damage": "1d8+MOD",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"fiendish_vigor": {
 		"name": "Fiendish Vigor",
@@ -634,7 +704,8 @@
 		"range": 0,
 		"amount": "LEVELd2+LEVEL",
 		"aoe_radius": 9.0,
-		"aoe_center": "self"
+		"aoe_center": "self",
+		"animation": "fx_magic_holy_32"
 	},
 	"tireless": {
 		"name": "Tireless",
@@ -658,7 +729,8 @@
 		"weapon": true,
 		"swings": 1,
 		"range": 1.6,
-		"damage": "1d8+MOD"
+		"damage": "1d8+MOD",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"vicious_mockery": {
 		"name": "Vicious Mockery",
@@ -676,7 +748,12 @@
 			"half": false
 		},
 		"apply_status": "unnerved",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"healing_word": {
 		"name": "Healing Word",
@@ -685,7 +762,8 @@
 		"cost": "bonus",
 		"slot": 1,
 		"range": 18.0,
-		"amount": "2d4+MOD"
+		"amount": "2d4+MOD",
+		"animation": "fx_magic_holy_32"
 	},
 	"dissonant_whispers": {
 		"name": "Dissonant Whispers",
@@ -701,7 +779,12 @@
 			"half": true
 		},
 		"apply_status": "frightened",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"thunderwave": {
 		"name": "Thunderwave",
@@ -718,7 +801,8 @@
 		"save": {
 			"stat": "con",
 			"half": true
-		}
+		},
+		"animation": "fx_hit_spark_white_32"
 	},
 	"shatter": {
 		"name": "Shatter",
@@ -734,7 +818,12 @@
 			"stat": "con",
 			"half": true
 		},
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_hit_spark_white_32",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
+			"scale": 0.5
+		}
 	},
 	"hold_person": {
 		"name": "Hold Person",
@@ -749,7 +838,12 @@
 			"half": false
 		},
 		"apply_status": "paralyzed",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"hypnotic_pattern": {
 		"name": "Hypnotic Pattern",
@@ -767,7 +861,12 @@
 		},
 		"apply_status": "asleep",
 		"status_rounds": 2,
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"mass_cure_wounds": {
 		"name": "Mass Cure Wounds",
@@ -776,7 +875,8 @@
 		"slot": 5,
 		"range": 18.0,
 		"amount": "5d8+MOD",
-		"aoe_radius": 4.0
+		"aoe_radius": 4.0,
+		"animation": "fx_magic_holy_32"
 	},
 	"guiding_bolt": {
 		"name": "Guiding Bolt",
@@ -788,7 +888,12 @@
 		"damage": "4d6",
 		"element": "radiant",
 		"apply_status": "outlined",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_magic_holy_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/light_01.png",
+			"scale": 0.5
+		}
 	},
 	"spiritual_weapon": {
 		"name": "Spiritual Weapon",
@@ -799,7 +904,12 @@
 		"slot": 2,
 		"range": 18.0,
 		"damage": "1d8+MOD",
-		"element": "force"
+		"element": "force",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"produce_flame": {
 		"name": "Produce Flame",
@@ -812,7 +922,12 @@
 			"5": "2d8"
 		},
 		"element": "fire",
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"entangle": {
 		"name": "Entangle",
@@ -830,7 +945,12 @@
 		},
 		"apply_status": "restrained",
 		"status_rounds": 2,
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"moonbeam": {
 		"name": "Moonbeam",
@@ -846,7 +966,12 @@
 			"stat": "con",
 			"half": true
 		},
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_magic_holy_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/light_01.png",
+			"scale": 0.5
+		}
 	},
 	"call_lightning": {
 		"name": "Call Lightning",
@@ -862,7 +987,12 @@
 			"stat": "dex",
 			"half": true
 		},
-		"can_target_ground": true
+		"can_target_ground": true,
+		"animation": "fx_hit_spark_white_32",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
+			"scale": 0.5
+		}
 	},
 	"chromatic_orb": {
 		"name": "Chromatic Orb",
@@ -872,7 +1002,12 @@
 		"slot": 1,
 		"range": 27.0,
 		"damage": "3d8",
-		"element": "fire"
+		"element": "fire",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"shocking_grasp": {
 		"name": "Shocking Grasp",
@@ -884,7 +1019,8 @@
 		"scale": {
 			"5": "2d8"
 		},
-		"element": "lightning"
+		"element": "lightning",
+		"animation": "fx_hit_spark_white_32"
 	},
 	"scorching_ray": {
 		"name": "Scorching Ray",
@@ -895,7 +1031,12 @@
 		"swings": 3,
 		"range": 36.0,
 		"damage": "2d6",
-		"element": "fire"
+		"element": "fire",
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"cone_of_cold": {
 		"name": "Cone of Cold",
@@ -912,7 +1053,8 @@
 		"save": {
 			"stat": "con",
 			"half": true
-		}
+		},
+		"animation": "fx_explosion_frost_32"
 	},
 	"eldritch_blast": {
 		"name": "Eldritch Blast",
@@ -925,7 +1067,12 @@
 		"swings_scale": {
 			"5": 2
 		},
-		"element": "force"
+		"element": "force",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"hex": {
 		"name": "Hex",
@@ -938,7 +1085,12 @@
 		"damage": "0",
 		"apply_status": "hexed",
 		"status_rounds": 10,
-		"ai": "mark"
+		"ai": "mark",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"flame_strike": {
 		"name": "Flame Strike",
@@ -957,7 +1109,12 @@
 		"can_target_ground": true,
 		"surface": "fire",
 		"surface_radius": 2.0,
-		"surface_rounds": 2
+		"surface_rounds": 2,
+		"animation": "fx_magic_fire_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/flame_01.png",
+			"scale": 0.5
+		}
 	},
 	"ensnaring_strike": {
 		"name": "Ensnaring Strike",
@@ -973,7 +1130,8 @@
 		"extra_damage": "1d6",
 		"apply_status": "restrained",
 		"status_rounds": 2,
-		"status_save": "str"
+		"status_save": "str",
+		"animation": "fx_hit_spark_24"
 	},
 	"conjure_barrage": {
 		"name": "Conjure Barrage",
@@ -989,7 +1147,8 @@
 		"save": {
 			"stat": "dex",
 			"half": true
-		}
+		},
+		"animation": "fx_hit_spark_24"
 	},
 	"aid": {
 		"name": "Aid",
@@ -1010,7 +1169,8 @@
 		"damage": "1d6+2+1d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"goblin_shortbow": {
 		"name": "Shortbow",
@@ -1020,7 +1180,8 @@
 		"damage": "1d6+2+1d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"goblin_boss_scimitar": {
 		"name": "Scimitar",
@@ -1030,7 +1191,8 @@
 		"damage": "1d6+2+1d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"goblin_boss_shortbow": {
 		"name": "Shortbow",
@@ -1040,7 +1202,8 @@
 		"damage": "1d6+2+1d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"hobgoblin_longsword": {
 		"name": "Longsword",
@@ -1050,7 +1213,8 @@
 		"damage": "2d10+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"hobgoblin_longbow": {
 		"name": "Longbow",
@@ -1060,7 +1224,8 @@
 		"damage": "1d8+1+3d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"orc_greataxe": {
 		"name": "Greataxe",
@@ -1070,7 +1235,8 @@
 		"damage": "1d12+3",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"orc_javelin": {
 		"name": "Javelin",
@@ -1080,7 +1246,8 @@
 		"damage": "1d6+3",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"bugbear_grab": {
 		"name": "Grab",
@@ -1090,7 +1257,8 @@
 		"damage": "2d6+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"bugbear_light_hammer": {
 		"name": "Light Hammer",
@@ -1100,7 +1268,8 @@
 		"damage": "3d4+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"gnoll_rend": {
 		"name": "Rend",
@@ -1110,7 +1279,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"gnoll_bone_bow": {
 		"name": "Bone Bow",
@@ -1120,7 +1290,8 @@
 		"damage": "1d10+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"kobold_dagger": {
 		"name": "Dagger",
@@ -1130,7 +1301,8 @@
 		"damage": "1d4+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"kobold_sling": {
 		"name": "Sling",
@@ -1140,7 +1312,8 @@
 		"damage": "1d4+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"lizardfolk_bite": {
 		"name": "Bite",
@@ -1150,7 +1323,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"lizardfolk_heavy_club": {
 		"name": "Heavy Club",
@@ -1160,7 +1334,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"lizardfolk_javelin": {
 		"name": "Javelin",
@@ -1170,7 +1345,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"lizardfolk_spiked_shield": {
 		"name": "Spiked Shield",
@@ -1180,7 +1356,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"skeleton_shortsword": {
 		"name": "Shortsword",
@@ -1190,7 +1367,8 @@
 		"damage": "1d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"skeleton_shortbow": {
 		"name": "Shortbow",
@@ -1200,7 +1378,8 @@
 		"damage": "1d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"zombie_slam": {
 		"name": "Slam",
@@ -1210,7 +1389,8 @@
 		"damage": "1d8+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghoul_bite": {
 		"name": "Bite",
@@ -1221,7 +1401,8 @@
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
 		"weapon": true,
-		"swings": 2
+		"swings": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghoul_claw": {
 		"name": "Claw",
@@ -1235,7 +1416,8 @@
 		"apply_status": "paralyzed",
 		"status_rounds": 2,
 		"status_save": "con",
-		"dc": 10
+		"dc": 10,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghast_bite": {
 		"name": "Bite",
@@ -1245,7 +1427,8 @@
 		"damage": "1d8+3+2d8",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghast_claw": {
 		"name": "Claw",
@@ -1259,7 +1442,8 @@
 		"apply_status": "paralyzed",
 		"status_rounds": 2,
 		"status_save": "con",
-		"dc": 10
+		"dc": 10,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"wight_necrotic_sword": {
 		"name": "Necrotic Sword",
@@ -1269,7 +1453,8 @@
 		"damage": "1d8+2+1d8",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"wight_necrotic_bow": {
 		"name": "Necrotic Bow",
@@ -1279,7 +1464,8 @@
 		"damage": "1d8+2+1d8",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"wight_life_drain": {
 		"name": "Life Drain",
@@ -1294,7 +1480,8 @@
 			"half": false
 		},
 		"dc": 13,
-		"stat": "spell"
+		"stat": "spell",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"vampire_spawn_claw": {
 		"name": "Claw",
@@ -1304,7 +1491,8 @@
 		"damage": "2d4+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"vampire_spawn_bite": {
 		"name": "Bite",
@@ -1320,7 +1508,8 @@
 		"dc": 14,
 		"stat": "spell",
 		"apply_status": "restrained",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"specter_life_drain": {
 		"name": "Life Drain",
@@ -1331,7 +1520,8 @@
 		"_srd": "SRD 5.2.1",
 		"element": "necrotic",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghost_withering_touch": {
 		"name": "Withering Touch",
@@ -1343,7 +1533,8 @@
 		"element": "necrotic",
 		"attack_bonus": 5,
 		"weapon": true,
-		"swings": 2
+		"swings": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ghost_horrific_visage": {
 		"name": "Horrific Visage",
@@ -1362,7 +1553,8 @@
 		"aoe_radius": 9.5,
 		"can_target_ground": true,
 		"apply_status": "frightened",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"minotaur_greataxe": {
 		"name": "Greataxe",
@@ -1372,7 +1564,8 @@
 		"damage": "2d12+4",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"minotaur_gore": {
 		"name": "Gore",
@@ -1382,7 +1575,8 @@
 		"damage": "2d8+4",
 		"_srd": "SRD 5.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"troll_rend": {
 		"name": "Rend",
@@ -1393,7 +1587,8 @@
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 7,
 		"weapon": true,
-		"swings": 3
+		"swings": 3,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ogre_greatclub": {
 		"name": "Greatclub",
@@ -1403,7 +1598,8 @@
 		"damage": "2d8+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ogre_javelin": {
 		"name": "Javelin",
@@ -1413,7 +1609,8 @@
 		"damage": "2d6+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"werewolf_bite": {
 		"name": "Bite",
@@ -1423,7 +1620,8 @@
 		"damage": "2d8+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"werewolf_scratch": {
 		"name": "Scratch",
@@ -1433,7 +1631,8 @@
 		"damage": "2d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"werewolf_longbow": {
 		"name": "Longbow",
@@ -1443,7 +1642,8 @@
 		"damage": "2d8+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"cultist_ritual_sickle": {
 		"name": "Ritual Sickle",
@@ -1453,7 +1653,8 @@
 		"damage": "1d4+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"cult_fanatic_pact_blade": {
 		"name": "Pact Blade",
@@ -1463,7 +1664,8 @@
 		"damage": "1d8+2+2d6",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"guard_spear": {
 		"name": "Spear",
@@ -1473,7 +1675,8 @@
 		"damage": "1d6+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"guard_captain_javelin": {
 		"name": "Javelin",
@@ -1483,7 +1686,8 @@
 		"damage": "3d6+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"guard_captain_longsword": {
 		"name": "Longsword",
@@ -1493,7 +1697,8 @@
 		"damage": "2d10+4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"knight_greatsword": {
 		"name": "Greatsword",
@@ -1503,7 +1708,8 @@
 		"damage": "2d6+3+1d8",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"knight_heavy_crossbow": {
 		"name": "Heavy Crossbow",
@@ -1513,7 +1719,8 @@
 		"damage": "2d10+1d8",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 2,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"thug_mace": {
 		"name": "Mace",
@@ -1523,7 +1730,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"thug_heavy_crossbow": {
 		"name": "Heavy Crossbow",
@@ -1533,7 +1741,8 @@
 		"damage": "1d10+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"thug_boss_warhammer": {
 		"name": "Warhammer",
@@ -1543,7 +1752,8 @@
 		"damage": "2d8+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"thug_boss_heavy_crossbow": {
 		"name": "Heavy Crossbow",
@@ -1553,7 +1763,8 @@
 		"damage": "2d10+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"scout_shortsword": {
 		"name": "Shortsword",
@@ -1563,7 +1774,8 @@
 		"damage": "1d6+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"scout_longbow": {
 		"name": "Longbow",
@@ -1573,7 +1785,8 @@
 		"damage": "1d8+2",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"spy_shortsword": {
 		"name": "Shortsword",
@@ -1583,7 +1796,8 @@
 		"damage": "1d6+2+2d6",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"spy_hand_crossbow": {
 		"name": "Hand Crossbow",
@@ -1593,7 +1807,8 @@
 		"damage": "1d6+2+2d6",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"veteran_greatsword": {
 		"name": "Greatsword",
@@ -1603,7 +1818,8 @@
 		"damage": "2d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"veteran_heavy_crossbow": {
 		"name": "Heavy Crossbow",
@@ -1613,7 +1829,8 @@
 		"damage": "2d10+1",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 3,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"berserker_greataxe": {
 		"name": "Greataxe",
@@ -1623,7 +1840,8 @@
 		"damage": "1d12+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"priest_mace": {
 		"name": "Mace",
@@ -1633,7 +1851,8 @@
 		"damage": "1d6+3+2d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"priest_radiant_flame": {
 		"name": "Radiant Flame",
@@ -1644,7 +1863,8 @@
 		"_srd": "SRD 5.2.1",
 		"element": "radiant",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"acolyte_mace": {
 		"name": "Mace",
@@ -1654,7 +1874,8 @@
 		"damage": "1d6+2+1d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"acolyte_radiant_flame": {
 		"name": "Radiant Flame",
@@ -1665,7 +1886,8 @@
 		"_srd": "SRD 5.2.1",
 		"element": "radiant",
 		"attack_bonus": 4,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"wolf_bite": {
 		"name": "Bite",
@@ -1677,7 +1899,8 @@
 		"attack_bonus": 4,
 		"weapon": true,
 		"apply_status": "prone",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"dire_wolf_bite": {
 		"name": "Bite",
@@ -1689,7 +1912,8 @@
 		"attack_bonus": 5,
 		"weapon": true,
 		"apply_status": "prone",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"giant_spider_bite": {
 		"name": "Bite",
@@ -1699,7 +1923,8 @@
 		"damage": "1d8+3+2d6",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"giant_spider_web": {
 		"name": "Web",
@@ -1716,7 +1941,8 @@
 		"stat": "spell",
 		"uses": 1,
 		"apply_status": "restrained",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"giant_wolf_spider_bite": {
 		"name": "Bite",
@@ -1726,7 +1952,8 @@
 		"damage": "1d4+3+2d4",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"giant_bat_bite": {
 		"name": "Bite",
@@ -1736,7 +1963,8 @@
 		"damage": "1d6+3",
 		"_srd": "SRD 5.2.1",
 		"attack_bonus": 5,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"awakened_tree_slam": {
 		"name": "Slam",
@@ -1747,7 +1975,8 @@
 		"_srd": "SRD 5.1",
 		"element": "bludgeoning",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"dryad_club": {
 		"name": "Club (Shillelagh)",
@@ -1758,7 +1987,8 @@
 		"_srd": "SRD 5.1",
 		"element": "bludgeoning",
 		"attack_bonus": 6,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"dryad_fey_charm": {
 		"name": "Fey Charm",
@@ -1775,7 +2005,12 @@
 		"stat": "spell",
 		"apply_status": "charmed",
 		"status_rounds": 10,
-		"status_save": "wis"
+		"status_save": "wis",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"stone_giant_greatclub": {
 		"name": "Greatclub",
@@ -1787,7 +2022,8 @@
 		"element": "bludgeoning",
 		"attack_bonus": 9,
 		"weapon": true,
-		"swings": 2
+		"swings": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"stone_giant_rock": {
 		"name": "Rock",
@@ -1798,7 +2034,8 @@
 		"_srd": "SRD 5.1",
 		"element": "bludgeoning",
 		"attack_bonus": 9,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"treant_slam": {
 		"name": "Slam",
@@ -1810,7 +2047,8 @@
 		"element": "bludgeoning",
 		"attack_bonus": 10,
 		"weapon": true,
-		"swings": 2
+		"swings": 2,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"treant_rock": {
 		"name": "Rock",
@@ -1821,7 +2059,8 @@
 		"_srd": "SRD 5.1",
 		"element": "bludgeoning",
 		"attack_bonus": 10,
-		"weapon": true
+		"weapon": true,
+		"animation": "fx_hit_spark_24"
 	},
 	"animate_trees": {
 		"name": "Animate Trees",

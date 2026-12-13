@@ -9,14 +9,32 @@ var _label: Label3D
 var _t := 0.0
 
 const TINT := Color(0.75, 0.9, 1.0)
+## Per-adventure look (adventures.json "reveal", Story > Adventures > Highlight):
+##   {"color": "#bfe6ff", "opacity": 0.7, "glow": true, "labels": true, "pulse": true, "size": 1.0}
+const DEFAULTS := {"color": "#bfe6ff", "opacity": 0.7, "glow": true, "labels": true, "pulse": true, "size": 1.0}
+
+var _style := {}
+
+
+static func style() -> Dictionary:
+	var out := DEFAULTS.duplicate()
+	var gs = Engine.get_main_loop().root.get_node_or_null("GameState") if Engine.get_main_loop() is SceneTree else null
+	var r = gs.adventure_data().get("reveal", {}) if gs else {}
+	if r is Dictionary:
+		out.merge(r, true)
+	return out
 
 
 func _init(radius := 0.6, height := 1.6, text := "") -> void:
+	_style = style()
+	var tint := Color.from_string(str(_style["color"]), TINT)
+	var alpha := clampf(float(_style["opacity"]), 0.05, 1.0)
+	radius *= maxf(0.2, float(_style["size"]))
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.no_depth_test = true
-	mat.albedo_color = Color(TINT, 0.7)
+	mat.albedo_color = Color(tint, alpha)
 	mat.albedo_texture = _soft_texture()
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE * radius * 2.4
@@ -25,6 +43,7 @@ func _init(radius := 0.6, height := 1.6, text := "") -> void:
 	_disc.material_override = mat
 	_disc.position.y = 0.05
 	_disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_disc.visible = bool(_style["glow"])
 	add_child(_disc)
 	_label = Label3D.new()
 	_label.text = text
@@ -34,9 +53,10 @@ func _init(radius := 0.6, height := 1.6, text := "") -> void:
 	_label.pixel_size = 0.012
 	_label.font_size = 20
 	_label.outline_size = 6
-	_label.modulate = Color(TINT, 0.85)
+	_label.modulate = Color(tint, minf(1.0, alpha + 0.15))
 	_label.outline_modulate = Color(0, 0, 0, 0.6)
 	_label.position.y = height
+	_label.visible = bool(_style["labels"])
 	add_child(_label)
 	visible = false
 
@@ -65,7 +85,8 @@ func set_text(text: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if not visible:
+	if not visible or not bool(_style.get("pulse", true)):
 		return
 	_t += delta
-	(_disc.material_override as StandardMaterial3D).albedo_color.a = 0.6 + 0.1 * sin(_t * 3.0)
+	var a := clampf(float(_style["opacity"]), 0.05, 1.0)
+	(_disc.material_override as StandardMaterial3D).albedo_color.a = a * (0.86 + 0.14 * sin(_t * 3.0))
