@@ -93,7 +93,8 @@ func generate_now() -> Array:
 	var camp := preview()
 	var files := CampaignGen.write(camp, _id_edit.text)
 	_last = settings.duplicate(true)
-	_status.text = "Wrote: " + ", ".join(files)
+	var code := CampaignGen.run_room_builder(_id_edit.text)
+	_status.text = "Wrote: %s. Rooms (world map + one per town): %s" % [", ".join(files), "built" if code == 0 else "builder failed (exit %d); run tools/build_campaign_rooms.tscn -- <id>" % code]
 	EditorInterface.get_resource_filesystem().scan()
 	return files
 
