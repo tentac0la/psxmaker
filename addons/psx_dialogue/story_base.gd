@@ -25,9 +25,17 @@ func _changed_soon() -> void:
 
 
 static func write_json(path: String, data: Dictionary) -> void:
+	stamp_format(path, data)
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(AssetImporter._intify(data), "\t", false) + "\n")
 	f.close()
+
+
+## A versioned data file written without its format key (a new file) gets the current one (scripts/data_formats.gd).
+static func stamp_format(path: String, data: Dictionary) -> void:
+	var kind := DataFormats.kind_of(path)
+	if kind != "" and not data.has(DataFormats.key_for(kind)):
+		data[DataFormats.key_for(kind)] = DataFormats.CURRENT[kind]
 
 
 static func read_json(path: String) -> Dictionary:

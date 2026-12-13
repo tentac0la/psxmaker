@@ -22,7 +22,7 @@ static func _meta_section(ed: PsxSystemEditor) -> void:
 	# the combat ability menu: "" = the small hotbar wheel, radial = big popup wheel, command = stacked command menu
 	var ur := ed._row(ed._form, "ability menu")
 	var ui: Dictionary = ed.data.get("ui", {}) if ed.data.get("ui", {}) is Dictionary else {}
-	ed._option(ur, ["", "command", "wheel"], str(ui.get("ability_menu", "")), func(v):
+	ed._option(ur, ["", "radial", "command"], str(ui.get("ability_menu", "")), func(v):
 		var u2: Dictionary = ed.data.get("ui", {}) if ed.data.get("ui", {}) is Dictionary else {}
 		if str(v) == "":
 			u2.erase("ability_menu")

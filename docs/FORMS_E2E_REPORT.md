@@ -126,6 +126,8 @@ Size: S = under an hour, M = a few hours, L = a day or more.
 
 ## Top 10 fixes (ranked)
 
+**Status: all ten fixed in the follow-up PR** (see "Follow-up fixes" below).
+
 1. **B2** Ability menu dropdown saves the wrong value or an invalid `wheel`. (S)
 2. **G1** System picker on Adventures. Without it, a custom-system adventure can't be made in the forms. (S)
 3. **B5 + G2** Dialogue skill checks use the adventure's system skills. (M)
@@ -136,6 +138,19 @@ Size: S = under an hour, M = a few hours, L = a day or more.
 8. **B7** Adventures Problems: stop the false unknown-item errors. (S)
 9. **B3 + B4** Keep `_format`/`format` on save and new files. (S)
 10. **I1 + I2** Fresh, system-filtered dropdowns. (S)
+
+## Follow-up fixes
+
+1. B2: the ability menu values are now `""`, `radial` and `command`, matching their labels.
+2. G1: Adventures has a **System** dropdown when Ruleset is custom. Problems flags a custom adventure with no system.
+3. B5/G2: Dialogue gets a **Rules** dropdown next to Folder. *Auto* uses the ruleset and system of the adventure that plays the conversation, so check skills are that system's. A file can override it.
+4. B9: Units › Copy drops `generated`. The validator flags a generator stub placed outside the noir case's rooms.
+5. G4: PSX Room › Build has a **Selected** panel with the key fields of a unit, exit, spawn point, cutscene or object (id dropdowns), plus x/z position, all undoable. A **Place where I click** option puts the next Floor/Unit/Exit… at the clicked floor point.
+6. G3/I3: Story › Abilities has **New/Copy**, and for a system it also shows Type, Check, weapon damage, Applies status and rounds. A new ability also appears in Systems › Abilities.
+7. B6: changing an adventure's Ruleset or System drops companions that don't fit it, so the 5e party goes.
+8. B7: Adventures Problems checks items against every system's items.
+9. B3/B4: the Systems content save keeps `_format`/`_doc`. New Story files get their `format` stamped on write.
+10. I1/I2: Systems dropdowns include rows added but not saved yet (a new id redraws the form when you leave it). They list this system's ids first plus the shared 5e ones, never another system's. Adventures › The party shows only companions of the adventure's rules, and Its rooms is filtered (default: the system's prefix; ticked rooms always show).
 
 ## Fixed in passing
 

@@ -22,6 +22,9 @@ var sel := ""
 
 var _files: Tree   # conversations grouped by their "folder" field (editor-only; the game ignores it)
 var _folder_edit: LineEdit
+var _rules_pick: OptionButton
+var _rs_cache := {}   # rules spec -> Ruleset (cleared when files are re-read)
+var _inferred = null   # "<ruleset>" or "custom:<system>" from the adventure that uses this file ("" = rules.json); null = not looked up yet
 var _new_name: LineEdit
 var _problems: RichTextLabel
 var _lines: ItemList
@@ -84,6 +87,14 @@ func _ready() -> void:
 	_folder_edit.text_submitted.connect(func(_t): _set_folder())
 	_folder_edit.focus_exited.connect(_set_folder)
 	fr.add_child(_folder_edit)
+	var rr := HBoxContainer.new()
+	mid.add_child(rr)
+	_label(rr, "Rules")
+	_rules_pick = OptionButton.new()
+	_rules_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rules_pick.tooltip_text = "Whose skills a check can roll. Normally the adventure that uses this conversation decides."
+	_rules_pick.item_selected.connect(func(i): _set_rules(str(_rules_pick.get_item_metadata(i))))
+	rr.add_child(_rules_pick)
 	_lines = ItemList.new()
 	_lines.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_lines.item_selected.connect(func(i): select_line(_lines.get_item_metadata(i)))
@@ -108,6 +119,7 @@ func _ready() -> void:
 # --- Files -------------------------------------------------------------------------------
 
 func refresh_files() -> void:
+	_rs_cache.clear()
 	if _files == null:
 		return
 	_files.clear()
@@ -171,6 +183,8 @@ func open_file(id: String) -> void:
 	_title.text = "Lines in \"%s\"" % id
 	if _folder_edit:
 		_folder_edit.text = str(data.get("folder", ""))
+	_inferred = null   # looked up when a check needs it (it scans the rooms)
+	_fill_rules_pick()
 	_refresh_lines()
 	_show_line()
 
@@ -194,6 +208,7 @@ func save() -> void:
 	_save_timer.stop()
 	if file_id == "":
 		return
+	StoryBase.stamp_format(DIR + file_id + ".json", data)
 	var f := FileAccess.open(DIR + file_id + ".json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(AssetImporter._intify(data), "\t", false) + "\n")
 	f.close()
@@ -217,9 +232,76 @@ func _changed(relist := false) -> void:
 ## The ruleset this dialogue's checks use: its own "ruleset" field (dialogues for another system's
 ## adventure), else the active one in rules.json.
 func _ruleset() -> Ruleset:
-	if data.has("ruleset") and Ruleset.exists(str(data["ruleset"])):
-		return Ruleset.create(GameData.table("rules"), str(data["ruleset"]))
-	return Ruleset.active()
+	var spec := _rules_spec()
+	if _rs_cache.has(spec):
+		return _rs_cache[spec]
+	var bits := spec.split(":")
+	var r: Ruleset
+	if spec == "" or not Ruleset.exists(bits[0]):
+		r = Ruleset.active()
+	else:
+		r = Ruleset.create(GameData.table("rules"), bits[0])
+		if bits.size() > 1 and r.has_method("use_system"):
+			r.use_system(bits[1])
+	_rs_cache[spec] = r
+	return r
+
+
+## The file's own "ruleset"/"system", else the adventure's that uses it.
+func _rules_spec() -> String:
+	if _inferred == null:
+		_inferred = infer_rules(file_id)
+		_fill_rules_pick()
+	if data.has("ruleset"):
+		var rs := str(data["ruleset"])
+		return rs + (":" + str(data["system"]) if data.has("system") else ("" if rs != "custom" or str(_inferred).split(":")[0] != "custom" else ":" + str(_inferred).split(":")[1]))
+	return str(_inferred)
+
+
+## Rules of the first adventure that plays this conversation (its rooms' units/objects, or a mention in the adventure).
+static func infer_rules(id: String) -> String:
+	var advs := GameData.table("adventures")
+	for c in PlaytestLaunch.candidates(id):
+		var a = advs.get(c["adventure"], null)
+		if a is Dictionary:
+			var rs := str(a.get("ruleset", ""))
+			if rs == "custom" and str(a.get("system", "")) != "":
+				return "custom:" + str(a["system"])
+			return rs
+	return ""
+
+
+func _fill_rules_pick() -> void:
+	if _rules_pick == null:
+		return
+	_rules_pick.clear()
+	var auto_label: String = "Auto (from the adventure that uses it)" if _inferred == null else \
+		("Auto: " + (_inferred if _inferred != "" else "rules.json (no adventure uses it yet)"))
+	var opts: Array = [["", auto_label]]
+	for rid in Ruleset.ids():
+		if rid == "custom":
+			for sid in RulesetCustom.system_ids():
+				opts.append(["custom:" + sid, "System: " + sid])
+		else:
+			opts.append([rid, Ruleset.name_for(rid)])
+	var cur := (str(data.get("ruleset", "")) + (":" + str(data["system"]) if data.has("system") else "")) if data.has("ruleset") else ""
+	for o in opts:
+		_rules_pick.add_item(o[1])
+		_rules_pick.set_item_metadata(_rules_pick.item_count - 1, o[0])
+		if o[0] == cur:
+			_rules_pick.select(_rules_pick.item_count - 1)
+
+
+func _set_rules(spec: String) -> void:
+	data.erase("ruleset")
+	data.erase("system")
+	if spec != "":
+		var bits := spec.split(":")
+		data["ruleset"] = bits[0]
+		if bits.size() > 1:
+			data["system"] = bits[1]
+	_changed()
+	_show_line()
 
 
 func nodes() -> Dictionary:

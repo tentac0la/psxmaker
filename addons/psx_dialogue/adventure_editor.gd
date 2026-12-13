@@ -13,6 +13,7 @@ var _list: ItemList
 var _new_name: LineEdit
 var _form: VBoxContainer
 var _problems: RichTextLabel
+var _room_filter := ""   # Its rooms: the filter typed (blank: the adventure's system prefix)
 
 
 func _ready() -> void:
@@ -30,7 +31,7 @@ func _ready() -> void:
 	_heading(left, "Adventures")
 	_list = ItemList.new()
 	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_list.item_selected.connect(func(i): sel = _list.get_item_metadata(i); _show())
+	_list.item_selected.connect(func(i): sel = _list.get_item_metadata(i); _room_filter = ""; _show())
 	left.add_child(_list)
 	var nr := HBoxContainer.new()
 	left.add_child(nr)
@@ -120,6 +121,7 @@ func _new_adventure() -> void:
 			"level": 1, "companions": start.get("companions", []).duplicate(), "roster": [], "gold": 0,
 			"inventory": {}, "flags": {}, "rooms": [], "credit": ""}
 	sel = id
+	_room_filter = ""
 	_new_name.text = ""
 	_changed(true)
 	_show()
@@ -143,8 +145,9 @@ func _show() -> void:
 	var rooms: Array = Array(GameData.file_ids("res://rooms/", "tscn")).filter(func(r): return r != "camp" and not str(r).begins_with("selftest"))
 	var units: Dictionary = GameData.content("units")
 	var a_rs := str(a.get("ruleset", ""))
-	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and (units[k].has("class") \
-		or (a_rs != "" and str(units[k].get("ruleset", "")) == a_rs and str(units[k].get("kind", "")) == "character")))
+	var a_sys := str(a.get("system", "")) if a_rs == "custom" else ""
+	var companions: Array = units.keys().filter(func(k): return units[k] is Dictionary and _fits(units[k], str(k), a_rs, a_sys) \
+		and (units[k].has("class") or str(units[k].get("kind", "")) == "character"))
 
 	var top := HBoxContainer.new()
 	_form.add_child(top)
@@ -176,8 +179,12 @@ func _show() -> void:
 	_form.add_child(rr)
 	_label(rr, "Ruleset")
 	var rids: Array = [""] + Array(Ruleset.ids())
-	_option(rr, rids, rid, func(v): _put(a, "ruleset", v),
+	_option(rr, rids, rid, func(v): _set_ruleset(a, str(v)),
 		["(rules.json)"] + Array(Ruleset.ids()).map(func(i): return Ruleset.name_for(i)))
+	if rid == "custom":
+		_label(rr, "System")
+		var sids: Array = [""] + Array(RulesetCustom.system_ids())
+		_option(rr, sids, str(a.get("system", "")), func(v): _set_system(a, str(v)), ["(pick one)"] + Array(RulesetCustom.system_ids()))
 
 	_heading(_form, "The party")
 	_hint(_form, "Travelling: up to 3 companions besides the player. At camp: recruited, waiting to be picked.")
@@ -229,10 +236,22 @@ func _show() -> void:
 
 	_heading(_form, "Its rooms")
 	_hint(_form, "Ticked rooms are played with this adventure's party and level when you press F6 on them.")
+	var rf := HBoxContainer.new()
+	_form.add_child(rf)
+	_label(rf, "Show rooms matching")
+	var rfe := LineEdit.new()
+	rfe.text = _default_room_filter(a)
+	rfe.placeholder_text = "blank = all rooms"
+	rfe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rfe.text_submitted.connect(func(t): _room_filter = t if t != "" else " "; _show())
+	rf.add_child(rfe)
+	var rq := rfe.text.strip_edges().to_lower()
 	var rg := GridContainer.new()
 	rg.columns = 4
 	_form.add_child(rg)
 	for room in rooms:
+		if rq != "" and not rq in str(room).to_lower() and not room in a.get("rooms", []):
+			continue
 		var cb := CheckBox.new()
 		cb.text = room
 		cb.button_pressed = room in a.get("rooms", [])
@@ -417,6 +436,54 @@ func _move(a: Dictionary, c: String, to: String) -> void:
 	_refresh_problems()
 
 
+## Does a unit belong with this adventure's rules? 5e (blank or dnd5e): units without a ruleset. A custom
+## system: that system's units (their "system", or the id prefix the validator requires).
+static func _fits(u: Dictionary, id: String, rs: String, sys: String) -> bool:
+	var urs := str(u.get("ruleset", ""))
+	if rs in ["", "dnd5e"]:
+		return urs in ["", "dnd5e"]
+	if rs == "custom":
+		return sys != "" and (str(u.get("system", "")) == sys or id.begins_with(sys + "_"))
+	return urs == rs
+
+
+func _default_room_filter(a: Dictionary) -> String:
+	if _room_filter != "":
+		return _room_filter.strip_edges()
+	var sys := str(a.get("system", ""))
+	return sys + "_" if sys != "" else ""
+
+
+## Changing the rules drops companions that don't fit them (a new adventure starts with start.json's 5e party).
+func _set_ruleset(a: Dictionary, rid: String) -> void:
+	a["ruleset"] = rid
+	if rid != "custom":
+		a.erase("system")
+	_drop_unfit(a)
+	_room_filter = ""
+	_changed()
+	_show()
+
+
+func _set_system(a: Dictionary, sys: String) -> void:
+	if sys == "":
+		a.erase("system")
+	else:
+		a["system"] = sys
+	_drop_unfit(a)
+	_room_filter = ""
+	_changed()
+	_show()
+
+
+func _drop_unfit(a: Dictionary) -> void:
+	var units: Dictionary = GameData.content("units")
+	var rs := str(a.get("ruleset", ""))
+	var sys := str(a.get("system", ""))
+	for k in ["companions", "roster"]:
+		a[k] = Array(a.get(k, [])).filter(func(c): return units.has(c) and units[c] is Dictionary and _fits(units[c], str(c), rs, sys))
+
+
 func _refresh_problems() -> void:
 	if _problems == null:
 		return
@@ -428,10 +495,12 @@ func _refresh_problems() -> void:
 		var a: Dictionary = data[aid]
 		if str(a.get("room", "")) not in rooms:
 			out.append("%s: start room '%s' doesn't exist" % [aid, a.get("room", "")])
+		if str(a.get("ruleset", "")) == "custom" and str(a.get("system", "")) == "":
+			out.append("%s: custom ruleset but no System picked" % aid)
 		if a.get("companions", []).size() > 3:
 			out.append("%s: %d companions travel; only 3 fit (the rest wait at camp)" % [aid, a["companions"].size()])
 		for it in a.get("inventory", {}):
-			if not GameData.table("items").has(it):
+			if not GameData.content("items").has(it):
 				out.append("%s: unknown item '%s'" % [aid, it])
 	_problems.text = "None." if out.is_empty() else "• " + "\n• ".join(out)
 

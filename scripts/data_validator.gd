@@ -156,6 +156,16 @@ static func validate() -> Array:
 		for m in al_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
 			if not GameState.factions_db.get(m.get_string(1), null) is Dictionary:
 				p.append("room %s: a unit's allegiance '%s' not in data/factions.json" % [rid, m.get_string(1)])
+	# generator stubs ("generated": "noir_resident") only spawn in the noir case's rooms; elsewhere the spot stays empty
+	var case_rooms: Array = GameState.load_json("res://data/adventures.json").get("noir_case", {}).get("rooms", [])
+	var uid_rx := RegEx.create_from_string("unit_id = \"([^\"]+)\"")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		if rid in case_rooms:
+			continue
+		for m in uid_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			var ud = GameState.units_db.get(m.get_string(1), {})
+			if ud is Dictionary and str(ud.get("generated", "")) != "":
+				p.append("room %s: unit '%s' is a generator stub (\"generated\": \"%s\") and never spawns here; remove that field (Units › Other fields)" % [rid, m.get_string(1), ud["generated"]])
 	for k in GameState.load_json("res://data/start.json").get("inventory", {}):
 		need_item.call(k, "start inventory")
 	for k in inter:

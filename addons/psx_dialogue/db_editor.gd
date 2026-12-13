@@ -153,6 +153,7 @@ func _new_entry(copy: bool) -> void:
 	while data.has(id):
 		id += "_2"
 	var e: Dictionary = data[sel].duplicate(true) if copy and data.has(sel) else {}
+	e.erase("generated")   # a generator's stub (noir residents): a copy is a real unit, or rooms leave its spot empty
 	e["name"] = id.trim_prefix(source + "_").replace("_", " ").capitalize() if not copy else str(e.get("name", id))
 	data[id] = e
 	sel = id
