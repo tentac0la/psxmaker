@@ -379,9 +379,5 @@ func _test() -> void:
 	if file_id == "":
 		return
 	save()
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, "-- --cutscene " + file_id)
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	# in the adventure + room whose CutsceneTrigger (or adventures.json entry) names it (PlaytestLaunch)
+	PlaytestLaunch.launch(self, file_id, "--cutscene " + file_id)

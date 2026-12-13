@@ -975,14 +975,9 @@ func _test() -> void:
 	if file_id == "":
 		return
 	save()
-	# Play the game straight into this conversation (main.gd reads "--talk <id>"). The run
-	# arguments are a project setting, so set them for this one launch and put them back.
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, "-- --talk " + file_id)
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	# Play the game straight into this conversation (main.gd reads "--talk <id>"), in the adventure and
+	# room where it is used: a talk prop / unit naming it, or a unit whose units.json "dialogue" is it.
+	PlaytestLaunch.launch(self, file_id, "--talk " + file_id)
 
 
 # --- Small UI helpers -------------------------------------------------------------------------

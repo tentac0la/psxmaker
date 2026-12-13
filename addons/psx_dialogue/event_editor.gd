@@ -420,23 +420,21 @@ func _preview(kind: String, id: String) -> void:
 
 
 ## Runs the game straight into the test room (or the adventure start) and runs this event from top-level
-## command `from`. The adventure is the first that lists the room in adventures.json "rooms".
+## command `from`, in each adventure that lists the room (a picker when several; PlaytestLaunch).
 func playtest(from: int) -> void:
 	if file_id == "":
 		return
 	save()
-	var args := "-- --event %s --event-from %d" % [file_id, from]
-	if _test_room != "":
-		var advs := GameData.adventures_with_room(_test_room)
-		if not advs.is_empty():
-			args += " --adventure " + advs[0]
-		args += " --room %s --spawn %s" % [_test_room, _test_spawn]
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, args)
-	EditorInterface.play_custom_scene("res://scenes/main.tscn")
-	await get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	var action := "--event %s --event-from %d" % [file_id, from]
+	if _test_room == "":   # no test room picked: where rooms / adventures reference the event
+		PlaytestLaunch.launch(self, file_id, action)
+		return
+	var cs: Array = []
+	for a in GameData.adventures_with_room(_test_room):
+		cs.append({"adventure": a, "room": _test_room, "spawn": _test_spawn})
+	if cs.is_empty():
+		cs.append({"adventure": "", "room": _test_room, "spawn": _test_spawn})
+	PlaytestLaunch.launch_candidates(self, cs, action)
 
 
 ## --psx-system-selftest: make an event with every command (branches nested), render it, save, read back,
