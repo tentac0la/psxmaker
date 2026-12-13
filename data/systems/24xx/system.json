@@ -6,7 +6,7 @@
 		"version": "1.0",
 		"author": "Jason Tocci",
 		"licence": "CC BY 4.0",
-		"credit": "24XX rules are CC BY Jason Tocci",
+		"credit": "24XX rules are CC BY Jason Tocci. Medic and Tech descriptions quoted from the 24XX SRD v1.4 (CC BY 4.0, https://24xx-srd.carrd.co/).",
 		"source_url": "https://jasontocci.itch.io/24xx",
 		"desc": "24XX SRD core with the Derelict pack, as data."
 	},
@@ -239,7 +239,7 @@
 			"id": "24xx_derelict_tech",
 			"name": "Tech",
 			"base_hp": 5,
-			"desc": "[PLACEHOLDER] Talks to machines.",
+			"desc": "Tech: Skilled in Hacking (d8), Electronics (d8). Take repair tools and a custom computer (bulky).",
 			"skills": [
 				"fix",
 				"know"
@@ -296,7 +296,7 @@
 			"id": "24xx_derelict_medic",
 			"name": "Medic",
 			"base_hp": 6,
-			"desc": "[PLACEHOLDER] Keeps the crew breathing.",
+			"desc": "Medic: Skilled in Medicine (d8), Electronics (d8). Take a medkit and cyber-surgery tools (bulky).",
 			"skills": [
 				"know",
 				"endure"
