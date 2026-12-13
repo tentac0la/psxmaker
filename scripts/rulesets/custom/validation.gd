@@ -494,6 +494,18 @@ static func _validate_effects(rs: RulesetCustom, sid: String, w: String, s: Dict
 			for e in l.get("entries", []):
 				if e is Dictionary:
 					p.append_array(CustomEffects.validate("%s: lists.%s.%s" % [w, l.get("id", ""), e.get("id", "")], e.get("effects", null), known))
+					var upl = e.get("upgrades", [])
+					if not upl is Array:
+						p.append("%s: lists.%s.%s.upgrades must be an array" % [w, l.get("id", ""), e.get("id", "")])
+						continue
+					for ui in upl.size():
+						if upl[ui] is Dictionary:
+							p.append_array(CustomEffects.validate("%s: lists.%s.%s.upgrades[%d]" % [w, l.get("id", ""), e.get("id", ""), ui], upl[ui].get("effects", null), known))
+	var pc = s.get("advancement", {}).get("purchase", null) if s.get("advancement", {}) is Dictionary else null
+	if pc != null:
+		var lids: Array = (L if L is Array else []).map(func(x): return str(x.get("id", "")) if x is Dictionary else "")
+		if not pc is Dictionary or not str(pc.get("list", "")) in lids:
+			p.append("%s: advancement.purchase.list must name a lists id" % w)
 	var C = s.get("classes", [])
 	for c in (C.values() if C is Dictionary else C if C is Array else []):
 		var lvs = c.get("levels", {}) if c is Dictionary else {}

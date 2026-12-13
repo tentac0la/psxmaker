@@ -219,6 +219,7 @@ move, and on a hit `track` (a `trackers` id) moves by `add`.
 | `per_level` | object `{"stat_points", "skill_ranks", "picks"}` | grants each new level adds to `Unit.rs["unspent"]` |
 | `pick_list` | string | the `lists` id level-up picks come from (required when `per_level.picks` > 0) |
 | `max_rank` | int | the highest skill rank a level-up rank can reach (default 99) |
+| `purchase` | object `{"list", "new", "upgrade"}` | XP purchases (Ironsworn's Advance: "spend 3 experience to add a new asset, or 2 experience to upgrade an asset"): every unit marks the party XP and spends its own share (available = party XP - `Unit.rs["xp_spent"]`) on a `list` entry it lacks (`new` XP) or one of an owned entry's `upgrades` (`upgrade` XP), on the level-up screen. Works with any `mode` |
 | `xp_on_fail` | int | a party member's failed or fumbled roll (checks and attacks) adds this to the party XP (PbtA: mark XP on a miss); works with any `mode` |
 
 The level-up dialog (`scripts/rulesets/custom/level_up_dialog.gd`, the ruleset's `ui_path("level_up")`) gains the level
@@ -243,6 +244,9 @@ as list entries. (Story › Classes is 5e `data/classes.json`; its `levels` stay
 Named lists that `picks`/`gear` steps and level-up picks choose from:
 `{"id", "name", "kind", "entries": [{"id", "name", "desc", "abilities"?, "items"?, "skill"?, "status"?}]}`.
 - `kind`: `abilities` \| `items` \| `statuses` \| `text` (a hint; `text` entries are also written on the sheet as gear).
+- `upgrades` (optional): `[{"name"?, "desc", "abilities"?, "skill"?, "effects"?}]`, abilities bought later with XP
+  (`advancement.purchase`). Marked upgrades are kept in `Unit.rs["upgrades"]` `{entry id: [index, ...]}`; their
+  grants are added when bought and their effects run like the entry's own (Ironsworn assets: abilities 2 and 3).
 - An entry grants: `abilities` (ids, added to the unit through `Unit.rs["abilities"]`), `items` (`{id: n}` added to the
   party inventory), `skill` (trained, `Unit.rs["skills"]`), `status` (a lasting passive; creator only, not level-up).
 
@@ -398,7 +402,7 @@ difficulty (`vs 2d10`), the dc is unused.
 | `action_die`, `challenge_die`, `challenge_dice`, `score_cap` | int | 6, 10, 2, 10 |
 | `momentum`, `momentum_reset`, `momentum_on_strong`, `momentum_on_miss` | string, int | the momentum resource id ("" = none) and its changes |
 | `track_boxes`, `ticks_per_box` | int | progress tracks: 10 boxes of 4 ticks; a progress roll is the filled boxes vs the challenge dice |
-| `ranks` | array `{"id", "ticks", "harm"}` | ticks one harm marks on a threat of this rank, and the harm the threat deals |
+| `ranks` | array `{"id", "ticks", "harm", "xp"?, "xp_weak"?}` | ticks one harm marks on a threat of this rank, and the harm the threat deals; `xp` / `xp_weak`: party XP a vow of this rank marks on a strong / weak hit of its progress roll (Fulfill Your Vow) |
 | `default_rank` | string | rank of a unit or vow that names none |
 | `prepared_status` | string | status id worth +1 on the next roll (Secure an Advantage) |
 | `clash_stats`, `clash_check` | array, string | a threat's attack: the target rolls `clash_check` with its best of these stats |

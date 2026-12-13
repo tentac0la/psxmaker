@@ -31,6 +31,8 @@ static func can_level_up(rs: RulesetCustom, u) -> bool:
 		return rs._fc.can_level_up(u)
 	if has_unspent(rs, u):
 		return true   # grants left to spend (the level-up dialog)
+	if not purchases(rs, u).is_empty():
+		return true   # advancement.purchase: XP buys a new pick or an upgrade
 	if str(rs._sec("advancement").get("mode", "none")) != "xp":
 		return false
 	return xp_reached(rs, u)
@@ -112,6 +114,84 @@ static func advance(rs: RulesetCustom, u) -> bool:
 	u.recalc_stats()
 	u.heal(u.max_hp - old_max)
 	return true
+
+
+# --- Purchases (advancement.purchase: Ironsworn's Advance move) ------------------------------------------
+## advancement.purchase = {"list": <lists id>, "new": cost, "upgrade": cost}. Party XP is marked by every member;
+## each unit spends its own share: available = party XP - Unit.rs["xp_spent"].
+
+static func purchase_cfg(rs: RulesetCustom) -> Dictionary:
+	var p = _adv(rs).get("purchase", {})
+	return p if p is Dictionary else {}
+
+
+static func xp_available(rs: RulesetCustom, u) -> int:
+	var gs = rs._gs()
+	return (int(gs.party_xp) if gs else 0) - int(u.rs.get("xp_spent", 0))
+
+
+## Upgrades the unit has marked: {entry id: [upgrade index, ...]}.
+static func upgrades_of(u) -> Dictionary:
+	var g = u.rs.get("upgrades", {})
+	return g if g is Dictionary else {}
+
+
+## What the unit can buy now: [[kind ("new" | "upgrade"), entry id, upgrade index (-1 for new), label, cost]].
+static func purchases(rs: RulesetCustom, u) -> Array:
+	var out: Array = []
+	var pc := purchase_cfg(rs)
+	if pc.is_empty() or u == null:
+		return out
+	var xp := xp_available(rs, u)
+	var owned: Array = []
+	for k in ["assets", "picks"]:
+		var bk = u.base.get(k, [])
+		if bk is Array:
+			owned.append_array(bk.map(func(x): return str(x)))
+	var rp = u.rs.get("picks", [])
+	if rp is Array:
+		owned.append_array(rp.map(func(x): return str(x)))
+	var ups := upgrades_of(u)
+	for e in pick_list(rs, str(pc.get("list", ""))).get("entries", []):
+		if not e is Dictionary:
+			continue
+		var eid := str(e.get("id", ""))
+		if not eid in owned:
+			if xp >= int(pc.get("new", 3)):
+				out.append(["new", eid, -1, "%s (%d XP)" % [e.get("name", eid), int(pc.get("new", 3))], int(pc.get("new", 3))])
+			continue
+		var upl = e.get("upgrades", [])
+		for i in (upl.size() if upl is Array else 0):
+			if not i in ups.get(eid, []) and xp >= int(pc.get("upgrade", 2)):
+				var up: Dictionary = upl[i] if upl[i] is Dictionary else {}
+				out.append(["upgrade", eid, i, "%s: %s (%d XP)" % [e.get("name", eid), str(up.get("name", "ability %d" % (i + 2))), int(pc.get("upgrade", 2))], int(pc.get("upgrade", 2))])
+	return out
+
+
+## Buy one purchase (an entry of purchases()). Returns true if it was bought.
+static func buy(rs: RulesetCustom, u, kind: String, eid: String, idx := -1) -> bool:
+	for p in purchases(rs, u):
+		if str(p[0]) != kind or str(p[1]) != eid or int(p[2]) != idx:
+			continue
+		var e := list_entry(rs, str(purchase_cfg(rs).get("list", "")), eid)
+		if kind == "new":
+			var taken: Array = u.rs.get("picks", [])
+			taken.append(eid)
+			u.rs["picks"] = taken
+			RulesetCustom.grant_entry(u.rs, e)
+		else:
+			var ups := upgrades_of(u)
+			var l: Array = ups.get(eid, [])
+			l.append(idx)
+			ups[eid] = l
+			u.rs["upgrades"] = ups
+			var up = e.get("upgrades", [])[idx]
+			if up is Dictionary:
+				RulesetCustom.grant_entry(u.rs, up)
+		u.rs["xp_spent"] = int(u.rs.get("xp_spent", 0)) + int(p[4])
+		u.recalc_stats()
+		return true
+	return false
 
 
 ## Grants of the unit's class features at `level` (classes[].levels.<n>.features[]: abilities, skill, items).

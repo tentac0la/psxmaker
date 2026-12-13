@@ -31,6 +31,19 @@ func _ready() -> void:
 		row.add_child(ob)
 		UIKit.button(row, "Spend", func(): _spend(kind), 70)
 		_rows[kind] = [row, ob]
+	var brow := HBoxContainer.new()   # advancement.purchase: spend XP on a new pick or an upgrade
+	col.add_child(brow)
+	UIKit.label(brow, "Spend XP").custom_minimum_size.x = 90
+	var bob := OptionButton.new()
+	bob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	brow.add_child(bob)
+	UIKit.button(brow, "Buy", func():
+		if bob.selected >= 0:
+			var p: Array = bob.get_item_metadata(bob.selected)
+			if (Rules.ruleset as RulesetCustom).buy(unit, str(p[0]), str(p[1]), int(p[2])):
+				Audio.slot("level_up")
+			open(unit), 70)
+	_rows["buy"] = [brow, bob]
 	UIKit.button(col, "Close", func(): visible = false; done.emit(), 70)
 
 
@@ -41,7 +54,15 @@ func open(u) -> void:
 	_title.text = "%s - level %d" % [u.display_name, u.level]
 	_body.text = "\n".join(rs.sheet_lines(u))
 	_advance.visible = rs.xp_reached(u)
+	var buys: Array = rs.purchases(u)
+	_rows["buy"][0].visible = not buys.is_empty()
+	_rows["buy"][1].clear()
+	for p in buys:
+		_rows["buy"][1].add_item("%s - %d XP left" % [p[3], rs.xp_available(u)])
+		_rows["buy"][1].set_item_metadata(_rows["buy"][1].item_count - 1, p)
 	for kind in _rows:
+		if kind == "buy":
+			continue
 		var row: HBoxContainer = _rows[kind][0]
 		var ob: OptionButton = _rows[kind][1]
 		row.visible = int(g.get(kind, 0)) > 0

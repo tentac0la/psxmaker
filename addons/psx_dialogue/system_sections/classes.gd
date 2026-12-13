@@ -12,6 +12,22 @@ static func _advancement_section(ed: PsxSystemEditor) -> void:
 	ed._enum(r, a, "mode", ["none", "xp", "milestone"], "none", true)
 	ed._label(r, "party XP per failed roll")
 	ed._int(r, a, "xp_on_fail", 0, 0, 99)
+	var pr := ed._row(ed._form, "XP purchases")
+	var pc: Dictionary = a["purchase"] if a.get("purchase", null) is Dictionary else {}
+	ed._label(pr, "list")
+	ed._option(pr, [""] + ed._ids("lists"), str(pc.get("list", "")), func(v):
+		if str(v) == "":
+			a.erase("purchase")
+		else:
+			pc["list"] = str(v)
+			a["purchase"] = pc
+		ed._changed(true), ["(none)"] + ed._ids("lists"))
+	if not pc.is_empty():
+		ed._label(pr, "new pick XP")
+		ed._int(pr, pc, "new", 3, 0, 99)
+		ed._label(pr, "upgrade XP")
+		ed._int(pr, pc, "upgrade", 2, 0, 99)
+	ed._hint(ed._form, "XP purchases (Ironsworn's Advance): each unit spends its share of the party XP on a new entry of that list or one of an owned entry's upgrades (level-up screen).")
 	if str(a.get("mode", "none")) == "none":
 		return
 	ed._label(r, "level cap")
@@ -236,8 +252,30 @@ static func _lists_section(ed: PsxSystemEditor) -> void:
 				ed._label(er2, "adds")
 				_adds_field(ed, er2, e)
 			_Effects.effects_rows(ed, e)
+			_upgrades_rows(ed, e)
 		ed._btn(ed._form, "  + entry", func(): ents.append({"id": "entry_%d" % (ents.size() + 1), "name": ""}); ed._changed(true))
 	ed._btn(ed._form, "+ list", func(): arr.append({"id": "list_%d" % (arr.size() + 1), "name": "", "kind": "abilities", "entries": []}); ed._changed(true))
+
+
+## A list entry's upgrades (bought with XP, advancement.purchase): [{desc, abilities?, skill?, effects?}].
+static func _upgrades_rows(ed: PsxSystemEditor, e: Dictionary) -> void:
+	var upl: Array = e["upgrades"] if e.get("upgrades", null) is Array else []
+	for i in upl.size():
+		if not upl[i] is Dictionary:
+			continue
+		var up: Dictionary = upl[i]
+		var r := ed._row(ed._form, "    upgrade %d" % (i + 2))
+		ed._text(r, up, "desc", "description")
+		ed._btn(r, "✕", func():
+			upl.remove_at(i)
+			if upl.is_empty():
+				e.erase("upgrades")
+			ed._changed(true))
+		_Effects.effects_rows(ed, up, "      effects")
+	ed._btn(ed._row(ed._form, ""), "+ upgrade", func():
+		upl.append({"desc": ""})
+		e["upgrades"] = upl
+		ed._changed(true))
 
 
 ## A list entry's "adds" {move or ability id: n} (challenge family) as "strike:1, clash:1".

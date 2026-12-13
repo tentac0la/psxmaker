@@ -355,6 +355,11 @@ func dialogue_event(ev: Dictionary, party: Array) -> Array:
 			var pr := progress_roll(track_ticks(str(ev["vow"])))
 			var t: String = TIER_WORD[str(pr["tier"])]
 			gs.set_flag(str(ev["vow"]) + "_result", t)
+			var rk2 := rank(str(gs.flags.get("%s%s_rank" % [pre, ev["vow"]], cfg().get("default_rank", "dangerous"))))
+			var xp := int(rk2.get("xp", 0)) if t == "strong" else (int(rk2.get("xp_weak", 0)) if t == "weak" else 0)
+			if xp > 0:   # ranks[].xp / xp_weak: Fulfill Your Vow marks experience
+				gs.party_xp += xp
+				out.append("Experience +%d" % xp)
 			out.append("%s: progress %d vs %s: %s" % [check_label_any(str(ev.get("move", "fulfill_your_vow"))), int(pr["total"]),
 				"/".join(pr["challenge"].map(func(c): return str(c))), t.to_upper()])
 		"oracle":   # {"tables": [ids], "flag": name}

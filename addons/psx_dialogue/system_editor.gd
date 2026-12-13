@@ -26,7 +26,7 @@ const FIELD_ORDER := ["_doc", "id", "name", "label", "result", "values", "min", 
 	"version", "author", "licence", "credit", "source_url", "family", "die", "dice", "direction", "max_steps", "success_on",
 	"min_dice", "advantage", "base_target", "modifiers", "trained", "rank", "gear_field", "statuses", "mode", "ladder",
 	"hint", "opposed", "hp", "base_hp", "skill", "skills", "equipment", "preset", "levels", "abilities", "picks",
-	"type", "title", "tab", "help", "required", "kind", "entries", "options", "items", "status", "when", "spent", "if", "do", "n", "resource", "rounds", "to", "flag", "value", "effects"]
+	"type", "title", "tab", "help", "required", "kind", "entries", "options", "items", "status", "when", "spent", "if", "do", "n", "resource", "rounds", "to", "flag", "value", "effects", "upgrades", "purchase", "new", "upgrade"]
 
 var sid := ""
 var data: Dictionary = {}
