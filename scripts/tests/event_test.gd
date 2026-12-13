@@ -60,6 +60,14 @@ func run(m) -> void:
 	var lead = main.leader()
 	var cm: int = Rules.ruleset.price_modifier(lead)
 	ok("price CHA", int(Factions.price(100, lead, "")["price"]) == clampi(roundi(100 * (1.0 - 0.05 * cm)), 50, 200))
+	# world map template (tools/build_world_map_template.gd): load it, follow a node to the other node's spawn
+	await main.take_exit({"to_room": "world_map_template", "to_spawn": "start"})
+	var nodes: Array = main.room.exits.filter(func(x): return x.get("map_node", false))
+	ok("world map nodes", GameState.current_room == "world_map_template" and nodes.size() == 2)
+	if nodes.size() > 0:
+		await main.take_exit(nodes[0])
+	ok("world map travel", GameState.current_room == "world_map_template" and main.leader().global_position.distance_to(main.room.spawns.get("at_b", Vector3.ZERO)) < 2.5)
+	ok("@world_map fallback", main.resolve_room("@world_map") == str(GameState.adventure_data().get("world_map", GameState.current_room)))
 	print("[event] RESULT checks=%d/%d" % [passed, total])
 	main.get_tree().quit()
 

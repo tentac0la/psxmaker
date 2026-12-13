@@ -54,6 +54,7 @@ func _enter_tree() -> void:
 		["Object", func(): _add_marker(InteractableSpawn.new(), "Object")],
 		["Spawn point", func(): _add_marker(SpawnPoint.new(), "Spawn")],
 		["Exit", func(): _add_marker(RoomExit.new(), "Exit")],
+		["Map node", func(): _add_marker(WorldMapNode.new(), "MapNode")],
 		["Cutscene", func(): _add_marker(CutsceneTrigger.new(), "Cutscene")],
 	])
 	_header("Check")
@@ -325,7 +326,9 @@ func _validate() -> void:
 			problems.append("%s: unknown surface '%s'" % [m.name, m.surface_type])
 		elif m is RoomExit:
 			var target: String = ROOM_DIR + m.to_room + ".tscn"
-			if m.to_room == "" or not FileAccess.file_exists(target):
+			if m.to_room == "@world_map":
+				pass
+			elif m.to_room == "" or not FileAccess.file_exists(target):
 				problems.append("%s: target room '%s' doesn't exist" % [m.name, m.to_room])
 			else:
 				var other: Node = load(target).instantiate()

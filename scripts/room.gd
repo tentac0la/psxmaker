@@ -84,7 +84,10 @@ func build() -> void:
 		elif m is SpawnPoint:
 			spawns[m.spawn_name] = m.global_position
 		elif m is RoomExit:
-			exits.append(m.to_def(room_id))
+			var xd: Dictionary = m.to_def(room_id)
+			if str(xd.get("unlock_if", "")) != "" and not Rules.eval(str(xd["unlock_if"])):
+				continue   # a locked world map node: hidden until its condition holds
+			exits.append(xd)
 		elif m is CutsceneTrigger:
 			cutscene_triggers.append(m.to_def(room_id))
 		elif m is EventTrigger:

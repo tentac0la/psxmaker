@@ -663,7 +663,7 @@ func _explore_process(delta: float) -> void:
 			continue
 		var gathered := party.all(func(u): return not u.alive or MoveRules.flat_dist(u.global_position, lead.global_position) <= GATHER_RANGE)
 		if gathered:
-			load_room(ex["to_room"], ex["to_spawn"])
+			take_exit(ex)
 			return
 		elif _gather_msg_cooldown <= 0.0:
 			hud.post("Gather your party before venturing forth.")
@@ -671,6 +671,22 @@ func _explore_process(delta: float) -> void:
 
 	_check_sight()
 	Rules.emit_sync("explore_tick", {"main": self})
+
+
+## Follows an exit or world map node: "@world_map" = the adventure's "world_map" room; a node's "adventure"
+## switches the current adventure first (same ruleset; party, flags and inventory carry over).
+func take_exit(ex: Dictionary) -> void:
+	var adv := str(ex.get("adventure", ""))
+	if adv != "" and adv != GameState.adventure and GameState.adventures().has(adv):
+		GameState.adventure = adv
+	await load_room(resolve_room(str(ex.get("to_room", ""))), str(ex.get("to_spawn", "start")))
+
+
+## "@world_map" -> the current adventure's world_map room id (else unchanged).
+func resolve_room(rid: String) -> String:
+	if rid == "@world_map":
+		return str(GameState.adventure_data().get("world_map", GameState.current_room))
+	return rid
 
 
 ## Party option 1 from the design: one controller, followers trail the leader.
@@ -1027,7 +1043,7 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 		"travel":   # {"type": "travel", "room": "room_b", "spawn": "from_a", "text": "Next morning..."}
 			if ev.has("text"):
 				await chapter_card(str(ev.get("title", "")), str(ev["text"]))
-			await load_room(str(ev.get("room", GameState.current_room)), str(ev.get("spawn", "start")))
+			await load_room(resolve_room(str(ev.get("room", GameState.current_room))), str(ev.get("spawn", "start")))
 		"end_adventure":   # {"type": "end_adventure", "title": "The End", "text": "..."}: card, autosave, credits, title
 			for k in ev.get("set", {}):
 				GameState.set_flag(k, ev["set"][k])

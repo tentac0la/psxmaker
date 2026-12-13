@@ -403,6 +403,7 @@ func _opts(kind: String) -> Array:
 			out = Array(GameData.file_ids("res://data/cutscenes", "json"))
 		"room":
 			out = Array(GameData.file_ids("res://rooms", "tscn"))
+			out.append("@world_map")
 		"item":
 			out = GameData.content("items").keys().filter(func(k): return not str(k).begins_with("_"))
 			out.append("gold")
