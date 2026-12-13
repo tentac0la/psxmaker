@@ -7,7 +7,7 @@ const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_do
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 ## Condition names the game provides itself (autoload/rules.gd _value) and prefixes it resolves.
 const BUILTIN_NAMES := ["gold", "party_xp", "party_level", "party_passive_perception"]
-const BUILTIN_PREFIXES := ["party_class_", "has_", "with_"]
+const BUILTIN_PREFIXES := ["party_class_", "has_", "with_", "quest_", "faction_"]
 const NON_TRACKS := ["dungeon"]   # room music values that mean "use the adventure's track"
 
 ## Soft findings from the last validate(): printed, but not counted as problems.
@@ -334,6 +334,11 @@ static func validate() -> Array:
 	for q in GameState.quests_db:
 		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":
 			p.append("quest %s: no flag" % q)
+	for qid in GameState.quest_files:   # staged quests (data/quests/<id>.json)
+		for m in QuestBook.problems(qid, GameState.quest_files[qid], GameState.items_db):
+			p.append("quests/" + str(m))
+		if GameState.quests_db.values().any(func(lq): return lq is Dictionary and str(lq.get("flag", "")) == QuestBook.flag(qid)):
+			p.append("quests/%s: flag %s is also a quests.json quest's flag" % [qid, QuestBook.flag(qid)])
 	# cutscenes
 	for f in GameData.file_ids("res://data/cutscenes", "json"):
 		var cs := GameState.load_json("res://data/cutscenes/%s.json" % f)
@@ -567,6 +572,12 @@ static func _check_event_commands(id: String, cmds: Array, room_text: Dictionary
 			"if":
 				_check_event_commands(id, c.get("then", []), room_text, p)
 				_check_event_commands(id, c.get("else", []), room_text, p)
+			"quest_start", "quest_advance", "quest_complete", "quest_fail":
+				var qd: Dictionary = GameState.quest_files.get(str(c.get("quest", "")), {})
+				if qd.is_empty():
+					p.append("%s: quest '%s' not in data/quests" % [where, c.get("quest", "")])
+				elif str(c.get("stage", "")) != "" and QuestBook.stage_index(qd, str(c["stage"])) < 0:
+					p.append("%s: quest %s has no stage '%s'" % [where, c.get("quest", ""), c["stage"]])
 			"text", "set_flag", "add_flag", "give_gold", "heal_party", "wait", "fade_out", "fade_in", "end_adventure":
 				pass
 			_:
@@ -636,6 +647,9 @@ static func _collect_flags(v, where: String, set_names: Dictionary, conds: Array
 							set_names[str(fk)] = true
 				"cond":
 					if x is String and where.begins_with("events"):
+						conds.append([where.trim_suffix(".json"), x])
+				"done_if", "start_if", "fail_if":
+					if x is String and x != "":
 						conds.append([where.trim_suffix(".json"), x])
 				"if", "advantage_if", "when", "confront":
 					if x is String and where.begins_with("dialogue") or x is String and where.begins_with("cutscenes") or x is String and where.begins_with("events") or x is String and str(k) == "confront":

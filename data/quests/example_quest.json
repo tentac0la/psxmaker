@@ -1,0 +1,41 @@
+{
+	"format": 1,
+	"_example": "EXAMPLE content (toolkit sample): a staged quest. Started by data/events/example_quest_event.json; safe to delete.",
+	"name": "[PLACEHOLDER] Example quest",
+	"desc": "[PLACEHOLDER] A worked example of a staged quest.",
+	"start_if": "",
+	"stages": [
+		{
+			"id": "talk",
+			"text": "[PLACEHOLDER] Talk to the Guard.",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER] Speak with the Guard",
+					"done_if": "example_talked_to_guard"
+				}
+			],
+			"on_complete": {
+				"next_stage": "fight",
+				"gold": 5
+			}
+		},
+		{
+			"id": "fight",
+			"text": "[PLACEHOLDER] Clear the room.",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER] Win the fight",
+					"done_if": "example_fight_won"
+				}
+			],
+			"on_complete": {
+				"next_stage": ""
+			}
+		}
+	],
+	"fail_if": "example_quest_abandoned",
+	"rewards": {
+		"gold": 10,
+		"xp": 50
+	}
+}

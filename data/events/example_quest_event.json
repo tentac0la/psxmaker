@@ -1,0 +1,35 @@
+{
+	"format": 1,
+	"_example": "EXAMPLE content (toolkit sample): an interact event that starts the example quest and moves it on. Attach it to a unit or object (Inspector > event).",
+	"trigger": "interact",
+	"once": false,
+	"commands": [
+		{
+			"cmd": "if",
+			"cond": "quest_example_quest == 0",
+			"then": [
+				{
+					"cmd": "text",
+					"speaker": "Guard",
+					"text": "[PLACEHOLDER] I have a task for you."
+				},
+				{
+					"cmd": "quest_start",
+					"quest": "example_quest"
+				}
+			],
+			"else": [
+				{
+					"cmd": "set_flag",
+					"flag": "example_talked_to_guard",
+					"value": true
+				},
+				{
+					"cmd": "text",
+					"speaker": "Guard",
+					"text": "[PLACEHOLDER] Good. Now clear the room."
+				}
+			]
+		}
+	]
+}

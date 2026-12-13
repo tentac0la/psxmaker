@@ -27,13 +27,18 @@ const ARGS := {
 	"fade_out": [["time", "float", 0.4]],
 	"fade_in": [["time", "float", 0.4]],
 	"end_adventure": [["title", "text", "The End"], ["text", "long", ""]],
+	"quest_start": [["quest", "quest", ""]],
+	"quest_advance": [["quest", "quest", ""], ["stage", "qstage", ""]],
+	"quest_complete": [["quest", "quest", ""]],
+	"quest_fail": [["quest", "quest", ""]],
 }
 const LABELS := {
 	"dialogue": "Show dialogue", "text": "Show text", "choice": "Choice", "if": "If / else", "set_flag": "Set flag",
 	"add_flag": "Add to flag", "give_item": "Give item", "take_item": "Take item", "give_gold": "Give gold",
 	"heal_party": "Heal party", "combat": "Start combat", "cutscene": "Play cutscene", "sfx": "Play sound",
 	"music": "Change music", "travel": "Travel", "wait": "Wait", "fade_out": "Fade out", "fade_in": "Fade in",
-	"end_adventure": "End adventure",
+	"end_adventure": "End adventure", "quest_start": "Start quest", "quest_advance": "Advance quest stage",
+	"quest_complete": "Complete quest", "quest_fail": "Fail quest",
 }
 
 var file_id := ""
@@ -361,6 +366,12 @@ func _arg_widget(row: HBoxContainer, c: Dictionary, a: Array) -> void:
 			row.add_child(e)
 		"cond", "flag":
 			_suggest_field(row, str(c.get(key, "")), _opts("flag"), key, func(t): c[key] = t; _changed(), kind == "cond")
+		"qstage":
+			var stg: Array = [""]
+			for st in read_json("res://data/quests/%s.json" % str(c.get("quest", ""))).get("stages", []):
+				stg.append(str(st.get("id", "")))
+			var qb := _option(row, stg, str(c.get(key, "")), func(v): c[key] = str(v); _changed(), ["(next stage)"] + stg.slice(1))
+			qb.tooltip_text = "Empty: finish the current stage (its on_complete runs). A stage id: jump there."
 		"spawn":
 			var sp := Array(GameData.room_spawns(str(c.get("room", ""))))
 			_option(row, sp, str(c.get(key, "start")), func(v): c[key] = str(v); _changed())
@@ -371,6 +382,9 @@ func _arg_widget(row: HBoxContainer, c: Dictionary, a: Array) -> void:
 				_changed()
 				if kind == "room":
 					c["spawn"] = "start"
+					_show()
+				if kind == "quest" and c.has("stage"):
+					c["stage"] = ""
 					_show(), ["(pick %s)" % kind] + ids)
 			ob.tooltip_text = key
 			if kind == "sfx" or kind == "music":
@@ -400,6 +414,8 @@ func _opts(kind: String) -> Array:
 			out = GameData.table("audio").get("music", {}).keys()
 		"flag":
 			out = known_flags()
+		"quest":
+			out = Array(GameData.file_ids("res://data/quests", "json"))
 	out.sort()
 	_opts_cache[kind] = out
 	return out

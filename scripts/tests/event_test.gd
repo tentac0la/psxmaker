@@ -40,6 +40,15 @@ func run(m) -> void:
 	ok("if then", GameState.count(item) == have0 + 2 and not GameState.get_flag("evtest_else"))
 	ok("once flag", GameState.get_flag("event_done_evtest") == true)
 	ok("back to explore", main.mode == main.Mode.EXPLORE and main.events.running == "")
+	# staged quests (data/quests/example_quest.json): start, objective ticks, next stage, rewards
+	var g1: int = GameState.gold
+	await main.events.run_data({"commands": [{"cmd": "quest_start", "quest": "example_quest"}]}, "evtest_q")
+	ok("quest started", QuestBook.status(GameState, "example_quest") == 1)
+	GameState.set_flag("example_talked_to_guard")
+	ok("stage advanced by objective", QuestBook.status(GameState, "example_quest") == 2 and GameState.gold == g1 + 5)
+	await main.events.run_data({"commands": [{"cmd": "quest_advance", "quest": "example_quest"}]}, "evtest_q2")
+	ok("quest completed with rewards", QuestBook.status(GameState, "example_quest") == 99 and GameState.gold == g1 + 15)
+	ok("journal lists it", QuestBook.journal(GameState)[1].size() >= 1)
 	print("[event] RESULT checks=%d/%d" % [passed, total])
 	main.get_tree().quit()
 
