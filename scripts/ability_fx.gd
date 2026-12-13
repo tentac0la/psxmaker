@@ -19,8 +19,28 @@ static func icon(ab: Dictionary) -> Texture2D:
 		return null
 	if ref.begins_with("res://"):
 		return load(ref) as Texture2D if ResourceLoader.exists(ref) else null
-	var gs = Engine.get_main_loop().root.get_node_or_null("GameState") if Engine.get_main_loop() is SceneTree else null
-	return gs.icon(ref) if gs else null
+	return sheet_icon(ref)
+
+
+## "<sheet>:<name or index>" from data/icons.json (e.g. "gi:lorc/fire-ray"). Works in the editor too.
+static func sheet_icon(ref: String) -> Texture2D:
+	var at := ref.find(":")
+	if at < 0:
+		return null
+	var sh = GameData.table("icons").get(ref.left(at), {})
+	if not sh is Dictionary:
+		return null
+	var name := ref.substr(at + 1)
+	var idx: int = int(sh.get("names", {}).get(name, int(name) if name.is_valid_int() else -1))
+	var path := str(sh.get("texture", ""))
+	if idx < 0 or not ResourceLoader.exists(path):
+		return null
+	var sz: int = int(sh["size"][0])
+	var cols: int = int(sh.get("columns", 1))
+	var t := AtlasTexture.new()
+	t.atlas = load(path)
+	t.region = Rect2((idx % cols) * sz, (idx / cols) * sz, sz, sz)
+	return t
 
 
 ## "Fire Bolt" -> "FB", "Shove" -> "SH".

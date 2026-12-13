@@ -876,6 +876,35 @@
 				"res://audio/sfx/orchestra_hit_minor.ogg": "822402__astro_denticle__gm-orch-hit-sinfonietta-op.wav",
 				"res://audio/sfx/orchestra_hit_major.ogg": "822414__astro_denticle__eb-orch-hit-sym-5-op.wav"
 			}
+		},
+		"game_icons": {
+			"source": "https://game-icons.net (https://github.com/game-icons/icons)",
+			"authors": [
+				"Lorc",
+				"Delapouite",
+				"John Colburn",
+				"Felbrigg",
+				"John Redman",
+				"Carl Olsen",
+				"Sbed",
+				"PriorBlue",
+				"Willdabeast",
+				"Viscious Speed",
+				"Lord Berandas",
+				"Irongamer",
+				"HeavenlyDog",
+				"Lucas",
+				"Faithtoken",
+				"Skoll",
+				"and other contributors (see art/icons/LICENSE-game-icons.txt)"
+			],
+			"license": "CC BY 3.0",
+			"note": "Rasterised to 48 px, white on transparent, one atlas.",
+			"imported": "2026-12-13",
+			"files": {
+				"res://art/icons/game_icons_48.png": "all icons/*/*.svg",
+				"res://art/icons/LICENSE-game-icons.txt": "license.txt"
+			}
 		}
 	}
 }

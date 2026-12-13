@@ -33,7 +33,8 @@ var _font: Font
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_font = ThemeDB.fallback_font
+	var th := ThemeDB.get_project_theme()
+	_font = th.default_font if th and th.default_font else ThemeDB.fallback_font   # the menu theme's font (Titan One)
 
 
 ## The group an ability is listed under.
@@ -289,7 +290,7 @@ func _row(r: Rect2, text: String, icon, tag: String, cursor: bool, sel: bool, ok
 	var col := Color.WHITE if ok else Color(1, 1, 1, 0.35)
 	var x := r.position.x + 4.0
 	if cursor:
-		draw_string(_font, Vector2(r.position.x - 1.0, r.position.y + 12.5), "▶", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+		draw_string(ThemeDB.fallback_font, Vector2(r.position.x - 1.0, r.position.y + 12.5), "▶", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 		x += 6.0
 	if icon is Texture2D:
 		draw_texture_rect(icon, Rect2(x, r.position.y + 1.0, ROW - 2.0, ROW - 2.0), false, Color(1, 1, 1, col.a))
