@@ -10,7 +10,8 @@
 		"range": 1.6,
 		"anim": "slash",
 		"type": "attack",
-		"id": "ironsworn_strike"
+		"id": "ironsworn_strike",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ironsworn_shoot": {
 		"name": "Strike (ranged)",
@@ -21,7 +22,8 @@
 		"range": 8.0,
 		"anim": "shoot",
 		"type": "attack",
-		"id": "ironsworn_shoot"
+		"id": "ironsworn_shoot",
+		"animation": "fx_hit_spark_24"
 	},
 	"ironsworn_end_the_fight": {
 		"name": "End the Fight",
@@ -31,7 +33,8 @@
 		"range": 1.6,
 		"anim": "slash",
 		"type": "attack",
-		"id": "ironsworn_end_the_fight"
+		"id": "ironsworn_end_the_fight",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ironsworn_secure_advantage": {
 		"name": "Secure an Advantage",
@@ -52,7 +55,8 @@
 		"amount": "1",
 		"range": 1.6,
 		"anim": "spellcast",
-		"id": "ironsworn_heal"
+		"id": "ironsworn_heal",
+		"animation": "fx_magic_holy_32"
 	},
 	"ironsworn_threat_strike": {
 		"name": "Attack",
@@ -61,7 +65,8 @@
 		"range": 1.6,
 		"anim": "slash",
 		"type": "attack",
-		"id": "ironsworn_threat_strike"
+		"id": "ironsworn_threat_strike",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"ironsworn_threat_bite": {
 		"name": "Bite",
@@ -70,6 +75,7 @@
 		"range": 1.6,
 		"anim": "slash",
 		"type": "attack",
-		"id": "ironsworn_threat_bite"
+		"id": "ironsworn_threat_bite",
+		"animation": "fx_hit_spark_32_a"
 	}
 }

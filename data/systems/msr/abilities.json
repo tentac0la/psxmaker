@@ -10,7 +10,8 @@
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
 		"harm": 1,
-		"stunt": "super_strength"
+		"stunt": "super_strength",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"msr_shockwave": {
 		"name": "Shockwave",
@@ -24,7 +25,8 @@
 		"aoe_center": "self",
 		"friendly_fire": false,
 		"uses": 1,
-		"stunt": "super_strength"
+		"stunt": "super_strength",
+		"animation": "fx_hit_spark_white_32"
 	},
 	"msr_arc_bolt": {
 		"name": "Arc Bolt",
@@ -34,7 +36,12 @@
 		"range": 12.0,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"stunt": "energy_blast"
+		"stunt": "energy_blast",
+		"animation": "fx_hit_spark_white_32",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/spark_04.png",
+			"scale": 0.5
+		}
 	},
 	"msr_overload": {
 		"name": "Overload",
@@ -48,7 +55,12 @@
 		"friendly_fire": false,
 		"uses": 1,
 		"can_target_ground": true,
-		"stunt": "energy_blast"
+		"stunt": "energy_blast",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"msr_hundred_fists": {
 		"name": "Hundred Fists",
@@ -59,7 +71,8 @@
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
 		"swings": 2,
-		"stunt": "super_speed"
+		"stunt": "super_speed",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"msr_slipstream": {
 		"name": "Slipstream",
@@ -85,7 +98,12 @@
 		"desc": "[PLACEHOLDER]",
 		"apply_status": "msr_dazed",
 		"status_rounds": 1,
-		"stunt": "telepathy"
+		"stunt": "telepathy",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"msr_tk_shove": {
 		"name": "Telekinetic Shove",
@@ -95,7 +113,12 @@
 		"range": 8.0,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"stunt": "telekinesis"
+		"stunt": "telekinesis",
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	},
 	"msr_rally": {
 		"name": "Rally",
@@ -106,7 +129,8 @@
 		"effects": {
 			"heal": "3"
 		},
-		"desc": "[PLACEHOLDER] Clears 3 stress from an ally."
+		"desc": "[PLACEHOLDER] Clears 3 stress from an ally.",
+		"animation": "fx_magic_holy_32"
 	},
 	"msr_punch": {
 		"name": "Punch",
@@ -115,7 +139,8 @@
 		"approach": "forceful",
 		"range": 1.6,
 		"damage": "2",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"msr_pistol": {
 		"name": "Pistol",
@@ -124,7 +149,8 @@
 		"approach": "careful",
 		"range": 12.0,
 		"damage": "2",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"animation": "fx_hit_spark_24"
 	},
 	"msr_laser": {
 		"name": "Laser",
@@ -133,7 +159,8 @@
 		"approach": "careful",
 		"range": 12.0,
 		"damage": "2",
-		"desc": "[PLACEHOLDER]"
+		"desc": "[PLACEHOLDER]",
+		"animation": "fx_hit_spark_24"
 	},
 	"msr_power_fist": {
 		"name": "Power Fist",
@@ -143,6 +170,7 @@
 		"range": 1.6,
 		"damage": "2",
 		"desc": "[PLACEHOLDER]",
-		"harm": 1
+		"harm": 1,
+		"animation": "fx_hit_spark_32_a"
 	}
 }

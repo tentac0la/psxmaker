@@ -6,41 +6,47 @@
 		"type": "attack",
 		"anim": "slash",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"cairn_ff_dagger": {
 		"name": "Dagger",
 		"type": "attack",
 		"anim": "slash",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"cairn_ff_sting": {
 		"name": "Sting",
 		"type": "attack",
 		"anim": "slash",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"cairn_ff_sword": {
 		"name": "Rusted sword",
 		"type": "attack",
 		"anim": "slash",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"cairn_ff_wand": {
 		"name": "Wand of the Fly",
 		"type": "attack",
 		"anim": "shoot",
 		"range": 8.0,
-		"damage": "1d8"
+		"damage": "1d8",
+		"animation": "fx_hit_spark_24"
 	},
 	"cairn_ff_fire_bolt": {
 		"name": "Fire bolt",
 		"type": "attack",
 		"anim": "shoot",
 		"range": 10.0,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_24"
 	}
 }

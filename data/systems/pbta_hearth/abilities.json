@@ -9,6 +9,7 @@
 		"range": 1.6,
 		"damage": "1d4",
 		"apply_status": "pbta_hobbled",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_hit_spark_32_a"
 	}
 }

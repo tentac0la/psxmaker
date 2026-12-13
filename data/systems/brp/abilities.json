@@ -10,7 +10,8 @@
 		"skill": "melee_weapon",
 		"db": true,
 		"weapon": true,
-		"element": "slashing"
+		"element": "slashing",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_short_sword": {
 		"name": "Short Sword",
@@ -21,7 +22,8 @@
 		"skill": "melee_weapon",
 		"db": true,
 		"weapon": true,
-		"element": "piercing"
+		"element": "piercing",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_quarterstaff": {
 		"name": "Quarterstaff",
@@ -32,7 +34,8 @@
 		"skill": "melee_weapon",
 		"db": true,
 		"weapon": true,
-		"element": "bludgeoning"
+		"element": "bludgeoning",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_dagger": {
 		"name": "Dagger",
@@ -43,7 +46,8 @@
 		"skill": "melee_weapon",
 		"db": true,
 		"weapon": true,
-		"element": "piercing"
+		"element": "piercing",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_bow": {
 		"name": "Self Bow",
@@ -54,7 +58,8 @@
 		"skill": "missile_weapon",
 		"db": false,
 		"weapon": true,
-		"element": "piercing"
+		"element": "piercing",
+		"animation": "fx_hit_spark_24"
 	},
 	"brp_fist": {
 		"name": "Fist",
@@ -65,7 +70,8 @@
 		"skill": "brawl",
 		"db": true,
 		"weapon": true,
-		"element": "bludgeoning"
+		"element": "bludgeoning",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_bite": {
 		"name": "Bite",
@@ -76,7 +82,8 @@
 		"skill": "bite",
 		"db": true,
 		"weapon": true,
-		"element": "piercing"
+		"element": "piercing",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"brp_first_aid": {
 		"name": "First Aid",
@@ -85,7 +92,8 @@
 		"range": 1.7,
 		"amount": "1d3",
 		"skill": "first_aid",
-		"uses": 3
+		"uses": 3,
+		"animation": "fx_magic_holy_32"
 	},
 	"brp_spell_heal": {
 		"name": "Heal (spell)",
@@ -95,7 +103,8 @@
 		"amount": "1d6",
 		"uses": 2,
 		"power": true,
-		"_doc": "BRP magic: Heal. Per-rest uses stand in for power points."
+		"_doc": "BRP magic: Heal. Per-rest uses stand in for power points.",
+		"animation": "fx_magic_holy_32"
 	},
 	"brp_spell_ward": {
 		"name": "Protection (spell)",
@@ -118,6 +127,7 @@
 		"skill": "throw",
 		"db": false,
 		"element": "radiant",
-		"consumes": "brp_holy_water"
+		"consumes": "brp_holy_water",
+		"animation": "fx_hit_spark_24"
 	}
 }

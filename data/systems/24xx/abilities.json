@@ -8,7 +8,8 @@
 		"type": "attack",
 		"uses": "melee",
 		"range": 1.6,
-		"damage": "1d3"
+		"damage": "1d3",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"24xx_shoot": {
 		"name": "Shoot",
@@ -17,7 +18,8 @@
 		"type": "attack",
 		"uses": "ranged",
 		"range": 10.0,
-		"damage": "1d3"
+		"damage": "1d3",
+		"animation": "fx_hit_spark_24"
 	},
 	"24xx_help": {
 		"name": "Help",
@@ -37,7 +39,8 @@
 		"type": "heal",
 		"range": 2.0,
 		"amount": "1d4+1",
-		"uses": 2
+		"uses": 2,
+		"animation": "fx_magic_holy_32"
 	},
 	"24xx_brace": {
 		"name": "Brace",
@@ -55,7 +58,8 @@
 		"anim": "shoot",
 		"type": "attack",
 		"range": 8.0,
-		"damage": "1d4"
+		"damage": "1d4",
+		"animation": "fx_hit_spark_24"
 	},
 	"24xx_derelict_pinch": {
 		"name": "Pinch",
@@ -64,14 +68,16 @@
 		"range": 1.6,
 		"damage": "1d4",
 		"apply_status": "24xx_rattled",
-		"status_rounds": 1
+		"status_rounds": 1,
+		"animation": "fx_hit_spark_32_a"
 	},
 	"24xx_derelict_slam": {
 		"name": "Slam",
 		"anim": "slash",
 		"type": "attack",
 		"range": 1.6,
-		"damage": "1d6"
+		"damage": "1d6",
+		"animation": "fx_hit_spark_32_a"
 	},
 	"24xx_derelict_overload": {
 		"name": "Overload",
@@ -82,6 +88,11 @@
 		"damage": "1d6",
 		"uses": 2,
 		"apply_status": "24xx_rattled",
-		"status_rounds": 2
+		"status_rounds": 2,
+		"animation": "fx_magic_arcane_48",
+		"projectile": {
+			"sprite": "res://art/vfx/kenney_particles/magic_01.png",
+			"scale": 0.5
+		}
 	}
 }
