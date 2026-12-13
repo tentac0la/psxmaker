@@ -15,6 +15,7 @@ var _src: OptionButton
 var _filter: LineEdit
 var _list: ItemList
 var _form: VBoxContainer
+var _new_name: LineEdit
 var _file_dlg: EditorFileDialog
 var _file_cb: Callable
 var _player: AudioStreamPlayer
@@ -44,7 +45,15 @@ func _ready() -> void:
 	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list.item_selected.connect(func(i): sel = str(_list.get_item_metadata(i)); _show())
 	left.add_child(_list)
-	_hint(left, "5e abilities live in data/abilities.json; a data system's in data/systems/<id>/abilities.json. Other fields (type, save, effects...) stay as they are: edit them in the JSON or, for a system, in Story > Systems.")
+	var nr := HBoxContainer.new()
+	left.add_child(nr)
+	_new_name = LineEdit.new()
+	_new_name.placeholder_text = "new_ability"
+	_new_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nr.add_child(_new_name)
+	_btn(nr, "New", func(): new_ability(_new_name.text, false))
+	_btn(nr, "Copy", func(): new_ability(_new_name.text, true)).tooltip_text = "New ability copied from the selected one"
+	_hint(left, "5e abilities live in data/abilities.json; a data system's in data/systems/<id>/abilities.json. A system's type, check and status are here too; other fields (save, effects...) stay as they are (JSON, or Story > Systems).")
 	_status = _hint(left, "")
 	_file_dlg = EditorFileDialog.new()
 	_file_dlg.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
@@ -91,6 +100,26 @@ func open_source(src: String, keep := "") -> void:
 			_src.select(i)
 	_relist()
 	_show()
+
+
+## New (or copied) ability in the open source; a system's ids get its "<system>_" prefix.
+func new_ability(name: String, copy: bool) -> String:
+	var id := AssetImporter.slug(name if name.strip_edges() != "" else "new_ability")
+	if source != "" and not id.begins_with(source + "_"):
+		id = source + "_" + id
+	while data.has(id):
+		id += "_2"
+	var ab: Dictionary = data[sel].duplicate(true) if copy and data.has(sel) else \
+		{"type": "attack", "anim": "slash", "range": 1.6, "weapon": true}
+	ab["name"] = str(ab.get("name", "")) + " (copy)" if copy else id.trim_prefix(source + "_").replace("_", " ").capitalize()
+	data[id] = ab
+	sel = id
+	if _new_name:
+		_new_name.text = ""
+	save()
+	_relist()
+	_show()
+	return id
 
 
 ## Open an ability from elsewhere (the Systems form's link).
@@ -158,6 +187,24 @@ func _show() -> void:
 	de.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	de.text_changed.connect(func(): _put(ab, "desc", de.text))
 	_form.add_child(de)
+	if source != "":   # a system's rules fields (also in Story › Systems › Abilities)
+		var rs := RulesetCustom.new()
+		rs.use_system(source)
+		r = _row("Type")
+		_option(r, ["attack", "heal", "buff", "self"], str(ab.get("type", "attack")), func(v): _put(ab, "type", str(v)))
+		_label(r, "Check")
+		var checks: Array = [""] + Array(rs.check_ids())
+		_option(r, checks, str(ab.get("skill", "")), func(v): _put(ab, "skill", str(v)), ["(none)"] + checks.slice(1))
+		var wc := CheckBox.new()
+		wc.text = "Uses the weapon's damage"
+		wc.button_pressed = bool(ab.get("weapon", false))
+		wc.toggled.connect(func(on): _put(ab, "weapon", on))
+		r.add_child(wc)
+		r = _row("Applies status")
+		var sts: Array = [""] + read_json("res://data/systems/%s/statuses.json" % source).keys().filter(func(k): return not str(k).begins_with("_"))
+		_option(r, sts, str(ab.get("apply_status", "")), func(v): _put(ab, "apply_status", str(v)), ["(none)"] + sts.slice(1))
+		_label(r, "rounds")
+		_spin(r, int(ab.get("status_rounds", 0)), 0, 99, 1, func(v): _put(ab, "status_rounds", int(v) if v > 0 else null))
 	r = _row("Range (m, 0 = self)")
 	_spin(r, float(ab.get("range", 1.5)), 0.0, 100.0, 0.1, func(v): _put(ab, "range", v))
 	r = _row("Damage / heal dice")

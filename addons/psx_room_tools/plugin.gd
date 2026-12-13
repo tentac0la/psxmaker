@@ -57,6 +57,14 @@ func _enter_tree() -> void:
 		["Map node", func(): _add_marker(WorldMapNode.new(), "MapNode")],
 		["Cutscene", func(): _add_marker(CutsceneTrigger.new(), "Cutscene")],
 	])
+	_place_click = CheckBox.new()
+	_place_click.text = "Place where I click (else: centre of the view)"
+	_place_click.tooltip_text = "Press Floor, Unit, Exit... then click the spot in the 3D view. Esc cancels."
+	dock.add_child(_place_click)
+	_header("Selected")
+	var sp := preload("res://addons/psx_room_tools/selected_panel.gd").new()
+	sp.plugin = self
+	dock.add_child(sp)
 	_header("Check")
 	_grid([
 		["Validate", _validate],
@@ -153,12 +161,52 @@ func _grid(buttons: Array) -> void:
 		var btn := Button.new()
 		btn.text = b[0]
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.pressed.connect(b[1])
+		btn.pressed.connect(_arm.bind(b[1], b[0]))
 		g.add_child(btn)
 	dock.add_child(g)
 
 
 # --- Adding nodes ------------------------------------------------------------------------
+
+var _place_click: CheckBox
+var _pending := Callable()   # "Place where I click": what the next click in the 3D view adds
+var _click_pos = null        # Vector3 while that click is being placed
+
+
+## Geometry/Contents buttons: add now, or (Place where I click) wait for a click in the 3D view.
+func _arm(action: Callable, what: String) -> void:
+	if _place_click == null or not _place_click.button_pressed or what in ["Validate", "Bake navmesh", "Refresh previews"]:
+		action.call()
+		return
+	if _room_root() == null:
+		return
+	_pending = action
+	set_input_event_forwarding_always_enabled()
+	EditorInterface.get_editor_toaster().push_toast("Click in the 3D view to place the %s (Esc cancels)." % what.to_lower())
+
+
+func _forward_3d_gui_input(cam: Camera3D, event: InputEvent) -> int:
+	if not _pending.is_valid():
+		return EditorPlugin.AFTER_GUI_INPUT_PASS
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		_pending = Callable()
+		return EditorPlugin.AFTER_GUI_INPUT_STOP
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		place_at_screen(cam, event.position)
+		return EditorPlugin.AFTER_GUI_INPUT_STOP
+	return EditorPlugin.AFTER_GUI_INPUT_PASS
+
+
+## Run the pending add at the floor point (y = 0) under a screen position.
+func place_at_screen(cam: Camera3D, at: Vector2) -> void:
+	var o := cam.project_ray_origin(at)
+	var d := cam.project_ray_normal(at)
+	var p := o if absf(d.y) < 0.001 else o + d * (-o.y / d.y)
+	_click_pos = Vector3(snappedf(p.x, SNAP), 0, snappedf(p.z, SNAP))
+	var act := _pending
+	_pending = Callable()
+	act.call()
+	_click_pos = null
 
 func _room_root() -> Room:
 	var root := EditorInterface.get_edited_scene_root()
@@ -170,6 +218,8 @@ func _room_root() -> Room:
 
 ## Point on the floor plane (y = 0) under the center of the 3D view, snapped.
 func _drop_point() -> Vector3:
+	if _click_pos != null:
+		return _click_pos
 	var vp := EditorInterface.get_editor_viewport_3d(0)
 	var cam := vp.get_camera_3d() if vp else null
 	if cam == null:

@@ -432,11 +432,27 @@ func _meters() -> Array:
 	return _arr("resources").filter(func(r): return r is Dictionary and str(r.get("role", "meter")) != "hp").map(func(r): return str(r.get("id", "")))
 
 
+## Ids of one content kind for dropdowns: this system's (including rows added but not saved yet) and the shared
+## 5e ones, never another system's ("<other>_..." ids). This system's come first.
 func _content_ids(t: String, filt := Callable()) -> Array:
-	var d: Dictionary = _content.get(t, {})
-	var out: Array = d.keys().filter(func(k): return not str(k).begins_with("_") and (not filt.is_valid() or filt.call(d[k])))
-	out.sort()
-	return out
+	var d: Dictionary = (_content.get(t, {}) as Dictionary).duplicate()
+	for rec in pack_content.get(t, []):
+		if rec is Dictionary and str(rec.get("id", "")).strip_edges() != "":
+			d[str(rec["id"])] = rec
+	var others: Array = Array(RulesetCustom.system_ids()).filter(func(x): return x != sid).map(func(x): return str(x) + "_")
+	var own: Array = []
+	var shared: Array = []
+	for k in d.keys():
+		var ks := str(k)
+		if ks.begins_with("_") or (filt.is_valid() and not filt.call(d[k])):
+			continue
+		if sid != "" and ks.begins_with(sid + "_"):
+			own.append(ks)
+		elif not others.any(func(pre): return ks.begins_with(pre)):
+			shared.append(ks)
+	own.sort()
+	shared.sort()
+	return own + shared
 
 
 # --- Form ----------------------------------------------------------------------------------------
@@ -624,7 +640,10 @@ func _records(parent: Control, arr: Array, cols: Array, template: Dictionary, re
 				"ids":
 					_id_list(cell, rec, k, c["o"])
 				_:
-					_text(cell, rec, k, str(c.get("ph", "")), k in ["id", "name"])
+					var le := _text(cell, rec, k, str(c.get("ph", "")), k in ["id", "name"])
+					if k == "id":   # a new id shows up in this form's dropdowns once typed
+						le.text_submitted.connect(func(_t): _changed(true))
+						le.focus_exited.connect(func(): _changed(true))
 		var tools := HBoxContainer.new()
 		g.add_child(tools)
 		_btn(tools, "↑", func():

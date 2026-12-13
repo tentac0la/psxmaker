@@ -37,8 +37,9 @@ static func save_content(ed: PsxSystemEditor) -> void:
 		var out := {}
 		var path := _content_path(ed, kind)
 		var old := StoryBase.read_json(path) if FileAccess.file_exists(path) else {}
-		if old.has("_doc"):
-			out["_doc"] = old["_doc"]
+		for k in old:   # _format, _doc...: keep the file's own header keys
+			if str(k).begins_with("_"):
+				out[k] = old[k]
 		for rec in ed.pack_content.get(kind, []):
 			var id := str(rec.get("id", "")).strip_edges()
 			if id == "":
@@ -179,6 +180,8 @@ static func ability_saved_outside(ed: PsxSystemEditor, system_id: String, id: St
 	if system_id != ed.sid or not ed.pack_content.has("abilities"):
 		return
 	var clean := JSON.stringify(ed.pack_content["abilities"]) == str(ed._content_snap.get("abilities", ""))
+	if not ed.pack_content["abilities"].any(func(r): return str(r.get("id", "")) == id):
+		ed.pack_content["abilities"].append({"id": id})   # made in Story › Abilities (New / Copy)
 	for r in ed.pack_content["abilities"]:
 		if str(r.get("id", "")) == id:
 			for k in r.keys():
