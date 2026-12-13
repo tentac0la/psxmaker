@@ -61,7 +61,7 @@ func _build_preview(root: Node3D) -> void:
 		s.pixel_size = 1.6 / fs.y
 		s.position.y = 1.6 / 2.0
 	else:
-		s.texture = Placeholder.character_texture(Color(str(data.get("color", "#ff00ff"))))
+		s.texture = Placeholder.character_texture(Color(str(data.get("color", "#9a9a9a"))))   # neutral grey, not magenta, when no sprite/colour
 		s.pixel_size = 0.05
 		s.position.y = 0.6
 	s.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
@@ -70,7 +70,9 @@ func _build_preview(root: Node3D) -> void:
 	root.add_child(s)
 	if faction == "enemy":
 		_disc(root, float(data.get("sight", 6.0)), Color("#ff4f4f"), 0.08)   # sight radius
-	var tag := "%s (%s)" % [data.get("name", unit_id), role]
-	if dialogue != "":
+	# Short tag (the unit id, not its possibly long "[PLACEHOLDER] ..." name), staggered per marker so
+	# neighbours' labels don't pile up at one height (L4).
+	var tag := "%s (%s)" % [unit_id, role]
+	if dialogue != "" or event != "":
 		tag += " [talk]"
-	_text(root, tag, 1.8, Color("#ff9a9a") if faction == "enemy" else Color("#e8e0a0"))
+	_text(root, tag, 1.8 + float(absi(hash(str(name))) % 4) * 0.25, Color("#ff9a9a") if faction == "enemy" else Color("#e8e0a0"))
