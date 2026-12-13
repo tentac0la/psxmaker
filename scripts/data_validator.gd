@@ -349,7 +349,7 @@ static func validate() -> Array:
 			if ev.get("type", "") in ["open_door", "disarm_trap", "spring_trap"] and ev.has("uid"):   # uid = "<room id>_<node name>"
 				if not room_ids.any(func(rid): return str(ev["uid"]).begins_with(str(rid) + "_")):
 					p.append("dialogue %s/%s: %s uid '%s' doesn't start with a room id" % [f, nid, ev["type"], ev["uid"]])
-			if ev.get("type", "") == "travel" and not FileAccess.file_exists("res://rooms/%s.tscn" % ev.get("room", "")):
+			if ev.get("type", "") == "travel" and str(ev.get("room", "")) != "@world_map" and not FileAccess.file_exists("res://rooms/%s.tscn" % ev.get("room", "")):
 				p.append("dialogue %s/%s: travel to unknown room '%s'" % [f, nid, ev.get("room", "")])
 			var specs: Array = [str(nd.get("portrait", ""))]
 			if nd.get("stage", {}) is Dictionary:
@@ -359,6 +359,16 @@ static func validate() -> Array:
 					p.append("dialogue %s/%s: portrait '%s' unknown (add art/portraits/%s/ or an entry in data/portraits.json)" % [f, nid, psp, psp.split(":")[0]])
 				elif ":" in psp and not Portraits.expressions(psp.split(":")[0]).has(psp.split(":")[1]) and DirAccess.dir_exists_absolute(Portraits.DIR + psp.split(":")[0]):
 					p.append("dialogue %s/%s: no %s.png in art/portraits/%s/" % [f, nid, psp.split(":")[1], psp.split(":")[0]])
+	# world maps: adventures.json "world_map" names a room; WorldMapNode targets exist
+	for a in advs:
+		var wm := str(advs[a].get("world_map", "")) if advs[a] is Dictionary else ""
+		if wm != "" and not FileAccess.file_exists("res://rooms/%s.tscn" % wm):
+			p.append("adventure %s: world_map room '%s' not in rooms/" % [a, wm])
+	var wm_adv := RegEx.create_from_string("\\nadventure = \"([^\"]+)\"")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		for m in wm_adv.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			if not advs.has(m.get_string(1)):
+				p.append("room %s: world map node adventure '%s' not in adventures.json" % [rid, m.get_string(1)])
 	# quests
 	for q in GameState.quests_db:
 		if not q.begins_with("_") and str(GameState.quests_db[q].get("flag", "")) == "":
@@ -587,7 +597,9 @@ static func _check_event_commands(id: String, cmds: Array, room_text: Dictionary
 					p.append("%s '%s' not in data/audio.json music" % [where, c.get("id", "")])
 			"travel":
 				var r := str(c.get("room", ""))
-				if not room_text.has(r):
+				if r == "@world_map":
+					pass
+				elif not room_text.has(r):
 					p.append("%s: room '%s' not in rooms/" % [where, r])
 				elif str(c.get("spawn", "start")) != "start" and not ('spawn_name = "%s"' % c.get("spawn", "")) in str(room_text[r]):
 					p.append("%s: room %s has no spawn '%s'" % [where, r, c.get("spawn", "")])
