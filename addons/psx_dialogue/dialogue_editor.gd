@@ -1033,6 +1033,7 @@ func selftest_steps() -> void:
 		save()
 		var after = JSON.parse_string(FileAccess.get_file_as_string(DIR + id + ".json"))
 		print("[dlg-selftest] round trip %s: %s" % [id, "same" if JSON.stringify(before) == JSON.stringify(after) else "CHANGED"])
+		await get_tree().process_frame   # let queue_free()d forms go; ~100 files ran out of memory otherwise
 	_new_name.text = "selftest_talk"
 	_new_file()
 	nodes()["start"]["speaker"] = "Guard"

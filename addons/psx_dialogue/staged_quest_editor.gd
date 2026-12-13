@@ -153,7 +153,14 @@ func _show() -> void:
 		var st: Dictionary = stages[si]
 		_heading(_form, "Stage %d" % (si + 1))
 		var r := _row("Id")
-		_text(r, st, "id", "stage id")
+		var id_edit := _text(r, st, "id", "stage id")
+		# Redraw once the id is done, so the "Then go to" dropdowns list renamed/new ids (G8).
+		var old_id := str(st.get("id", ""))
+		var redraw := func(_t = null):
+			if str(st.get("id", "")) != old_id:
+				_show.call_deferred()
+		id_edit.focus_exited.connect(redraw)
+		id_edit.text_submitted.connect(redraw)
 		_btn(r, "▲", func(): _move(stages, si, -1))
 		_btn(r, "▼", func(): _move(stages, si, 1))
 		_btn(r, "✕", func(): stages.remove_at(si); _changed(); _show())
