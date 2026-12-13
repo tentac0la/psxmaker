@@ -287,3 +287,14 @@ its intro card.
 **The data check** runs at every start: `[data] 0 problem(s)` means every id, file and reference resolves.
 **Play it**: the title screen's adventure list, or `godot --path . -- --adventure <id>`.
 **Screenshots**: F12 in game. **Full tests** (smoke, per-adventure): see `docs/DEVELOPER.md` §1.
+
+## Effect libraries
+
+**Hit and spell animations.** `data/animations.json` ships 30 ready animations from Free Pixel Effects
+(cs5475, CC0): `fx_hit_spark_*`, `fx_explosion_*` (fire, frost, gold, toxic) and `fx_magic_*` (arcane, fire,
+holy, ice, poison). Pick one in Story › Abilities › Hit animation, or copy an entry in Story › Animations to
+add a flash, shake or sound.
+
+**Projectile sprites.** `art/vfx/kenney_particles/` has Kenney's Particle Pack (CC0) at 64 px: fire, flame,
+magic, spark, star, smoke, light, trace and more. Use one as an ability's projectile sprite (Story › Abilities ›
+Projectile › …).
