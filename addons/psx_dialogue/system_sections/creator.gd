@@ -159,9 +159,4 @@ static func _step_fields(ed: PsxSystemEditor, box: VBoxContainer, st: Dictionary
 ## Run the creator scene with this system (saved first).
 static func preview_creator(ed: PsxSystemEditor) -> void:
 	ed.save()
-	var key := "editor/run/main_run_args"
-	var old := str(ProjectSettings.get_setting(key, ""))
-	ProjectSettings.set_setting(key, "-- --creator-preview --system %s" % ed.sid)
-	EditorInterface.play_custom_scene("res://scenes/custom_creator.tscn")
-	await ed.get_tree().create_timer(3.0).timeout
-	ProjectSettings.set_setting(key, old)
+	await PlaytestLaunch.play_with_args("res://scenes/custom_creator.tscn", "-- --creator-preview --system %s" % ed.sid)
