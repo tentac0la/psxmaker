@@ -147,6 +147,9 @@ static func validate() -> Array:
 			p.append("factions.json %s: hostile_below is above friendly_above" % fid)
 		if not fd.get("price_mod", {}) is Dictionary:
 			p.append("factions.json %s: price_mod must be {hostile, neutral, friendly}" % fid)
+		for o in fd.get("esteem", {}):
+			if not GameState.factions_db.get(o, null) is Dictionary:
+				p.append("factions.json %s: esteem names unknown faction '%s'" % [fid, o])
 	for uid in GameState.units_db:
 		var al := str(GameState.units_db[uid].get("allegiance", "")) if GameState.units_db[uid] is Dictionary else ""
 		if al != "" and not GameState.factions_db.get(al, null) is Dictionary:

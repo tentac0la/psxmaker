@@ -115,12 +115,17 @@ LPC terrain textures already in the project supply grass, sand, marsh and water.
 - **Settlements**: `towns` holds both kinds; `kind` is `town` or `village`, size comes from `settlement_kinds`, `pos` is a map position in grid cells. Villages get the smaller room.
 - **Roads** (`world.json` `roads`): a minimum spanning tree by distance (every settlement reachable) plus edges to each settlement's `road.neighbours` nearest with chance `road.extra_edge_chance[road_density]`. `cost = distance × cost_per_cell × mean terrain travel (+ border_cost when border: true)`. Roads cross borders freely. The world map room draws them as strips (red when crossing a border); the region-level `routes` list is kept for older tools.
 
+## Factions and esteem
+- One `government` per nation, then `factions` more (spread over nations, then a random region) by kind weight from `tables.json` `faction_kinds` (guild, temple, house, outlaws, merchant_league; `rivals` lists clashing kinds).
+- Names: `names.json` `faction` (empty → `[PLACEHOLDER faction N]`). `goal` / `secret`: `tables.json` `faction_goals` / `faction_secrets` (ship EMPTY → `[PLACEHOLDER]`).
+- Esteem (symmetric, -100..100), all constants in `tables.json` `esteem`: `base` + `same_nation` or `bordering_nations` + `rival_kinds` + `shared_road` per road joining the two home regions (capped) + noise ±`intrigue_noise[intrigue]`. Pairs at or below `hook_below` become `conflicts` in world.json: the sidequest hooks.
+- *Generate campaign* writes each faction into `data/factions.json` as `gen_<campaign>_<fid>` with an `esteem` map, so prices (`Factions.price`), dialogue conditions (`faction_gen_<campaign>_f1 >= 10`) and combat hostility use it. `rules.json` `factions.esteem_ripple`: changing affinity with one faction shifts every faction that holds esteem for it by `amount × esteem/100 × ripple` (one level).
+
 ## Not yet built
 Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (world map and town rooms) and nations/biomes/settlement table/road graph are done. Still to build:
 2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
 3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
-5. Factions with goals, resources, rivalries and secrets, written into `factions.json`; their conflicts as quest hooks.
 6. Plots from plot-skeleton tables (hook, complication, reveal, confrontation, resolution) and quests from quest-shape tables, using the quest/event/dialogue formats; line banks keyed by beat and role with `{npc}`, `{town}`, `{item}`, `{faction}` slots; an "Author pass" view listing generated text by status; quest interiors from builder-made room templates.
 7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.
 8. A `--worldgen-test` (the name `--campaign-test` is already taken by campaigns.json) that generates a fixed-seed campaign, validates it and plays camp → first town → first quest; COOKBOOK recipes.
