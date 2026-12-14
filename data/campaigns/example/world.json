@@ -18,34 +18,34 @@
 	},
 	"grid": 3,
 	"cultures": {
-		"stefjist": {
-			"name": "Stefjist",
-			"palette": "clipped",
-			"kinship": "lineage",
-			"authority": "temple",
-			"outsiders": "cautious",
+		"c1": {
+			"name": "[PLACEHOLDER culture 1]",
+			"palette": "",
+			"kinship": "[PLACEHOLDER]",
+			"authority": "[PLACEHOLDER]",
+			"outsiders": "[PLACEHOLDER]",
 			"values": "[PLACEHOLDER]",
 			"taboos": "[PLACEHOLDER]",
 			"hospitality": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"rowu": {
-			"name": "Rowu",
-			"palette": "flowing",
-			"kinship": "lineage",
-			"authority": "merchant houses",
-			"outsiders": "ceremonial",
+		"c2": {
+			"name": "[PLACEHOLDER culture 2]",
+			"palette": "",
+			"kinship": "[PLACEHOLDER]",
+			"authority": "[PLACEHOLDER]",
+			"outsiders": "[PLACEHOLDER]",
 			"values": "[PLACEHOLDER]",
 			"taboos": "[PLACEHOLDER]",
 			"hospitality": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"grukaug": {
-			"name": "Grukaug",
-			"palette": "hard",
-			"kinship": "lineage",
-			"authority": "lord",
-			"outsiders": "ceremonial",
+		"c3": {
+			"name": "[PLACEHOLDER culture 3]",
+			"palette": "",
+			"kinship": "[PLACEHOLDER]",
+			"authority": "[PLACEHOLDER]",
+			"outsiders": "[PLACEHOLDER]",
 			"values": "[PLACEHOLDER]",
 			"taboos": "[PLACEHOLDER]",
 			"hospitality": "[PLACEHOLDER]",
@@ -53,28 +53,9 @@
 		}
 	},
 	"regions": {
-		"r_skyfyt": {
-			"name": "Skyfyt",
-			"culture": "stefjist",
-			"terrain": "desert",
-			"climate": "warm",
-			"resources": [
-				"glass",
-				"spice",
-				"salt"
-			],
-			"subsistence": "herding",
-			"cell": [
-				1,
-				1
-			],
-			"danger": 1,
-			"desc": "[PLACEHOLDER]",
-			"draft": true
-		},
-		"r_zahi": {
-			"name": "Zahi",
-			"culture": "rowu",
+		"r1": {
+			"name": "[PLACEHOLDER region 1]",
+			"culture": "c1",
 			"terrain": "forest",
 			"climate": "wet",
 			"resources": [
@@ -82,159 +63,205 @@
 				"game",
 				"herbs"
 			],
-			"subsistence": "hunting",
+			"subsistence": "farming",
 			"cell": [
 				1,
-				0
-			],
-			"danger": 3,
-			"desc": "[PLACEHOLDER]",
-			"draft": true
-		},
-		"r_kak_gram": {
-			"name": "Kak Gram",
-			"culture": "grukaug",
-			"terrain": "plains",
-			"climate": "dry",
-			"resources": [
-				"grain",
-				"horses",
-				"wool"
-			],
-			"subsistence": "herding",
-			"cell": [
-				0,
 				1
 			],
 			"danger": 3,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"r_kauk": {
-			"name": "Kauk",
-			"culture": "grukaug",
-			"terrain": "marsh",
+		"r2": {
+			"name": "[PLACEHOLDER region 2]",
+			"culture": "c2",
+			"terrain": "coast",
 			"climate": "wet",
 			"resources": [
-				"reeds",
-				"herbs",
-				"peat"
+				"fish",
+				"salt",
+				"pearls"
 			],
-			"subsistence": "gathering",
+			"subsistence": "trade",
+			"cell": [
+				0,
+				1
+			],
+			"danger": 2,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"r3": {
+			"name": "[PLACEHOLDER region 3]",
+			"culture": "c3",
+			"terrain": "forest",
+			"climate": "wet",
+			"resources": [
+				"timber",
+				"game",
+				"herbs"
+			],
+			"subsistence": "farming",
 			"cell": [
 				2,
-				0
+				1
 			],
 			"danger": 1,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"r4": {
+			"name": "[PLACEHOLDER region 4]",
+			"culture": "c3",
+			"terrain": "coast",
+			"climate": "wet",
+			"resources": [
+				"fish",
+				"salt",
+				"pearls"
+			],
+			"subsistence": "trade",
+			"cell": [
+				1,
+				2
+			],
+			"danger": 3,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		}
 	},
 	"routes": [
 		{
-			"from": "r_zahi",
-			"to": "r_kauk",
-			"cost": 5,
-			"open": true
-		},
-		{
-			"from": "r_zahi",
-			"to": "r_skyfyt",
-			"cost": 5,
-			"open": true
-		},
-		{
-			"from": "r_kak_gram",
-			"to": "r_skyfyt",
+			"from": "r1",
+			"to": "r3",
 			"cost": 4,
+			"open": true
+		},
+		{
+			"from": "r1",
+			"to": "r4",
+			"cost": 3,
+			"open": true
+		},
+		{
+			"from": "r2",
+			"to": "r1",
+			"cost": 3,
 			"open": true
 		}
 	],
 	"towns": {
-		"t_fyf": {
-			"name": "Fyf",
-			"region": "r_skyfyt",
+		"t1": {
+			"name": "Wolffall(s)",
+			"region": "r1",
 			"size": "city",
-			"role": "market",
-			"population": 7501,
+			"role": "timber",
+			"population": 5482,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"t_behold": {
-			"name": "Behold",
-			"region": "r_skyfyt",
+		"t2": {
+			"name": "Shieldbrook",
+			"region": "r1",
+			"size": "town",
+			"role": "timber",
+			"population": 2118,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t3": {
+			"name": "Thornhall",
+			"region": "r1",
+			"size": "village",
+			"role": "shrine",
+			"population": 206,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t4": {
+			"name": "Frosthall",
+			"region": "r2",
+			"size": "town",
+			"role": "port",
+			"population": 4160,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t5": {
+			"name": "Ravenhome",
+			"region": "r2",
 			"size": "hamlet",
 			"role": "port",
-			"population": 155,
+			"population": 105,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"t_iqo": {
-			"name": "Iqo",
-			"region": "r_zahi",
-			"size": "hamlet",
-			"role": "timber",
-			"population": 182,
+		"t6": {
+			"name": "Greenhaven",
+			"region": "r2",
+			"size": "city",
+			"role": "port",
+			"population": 7899,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"t_shuhoazoagate": {
-			"name": "Shuhoazoagate",
-			"region": "r_zahi",
-			"size": "hamlet",
-			"role": "timber",
-			"population": 103,
-			"desc": "[PLACEHOLDER]",
-			"draft": true
-		},
-		"t_owinstead": {
-			"name": "Owinstead",
-			"region": "r_zahi",
+		"t7": {
+			"name": "Stormridge",
+			"region": "r3",
 			"size": "hamlet",
 			"role": "timber",
 			"population": 155,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"t_dram_bramhold": {
-			"name": "Dram Bramhold",
-			"region": "r_kak_gram",
-			"size": "village",
-			"role": "waystation",
-			"population": 350,
-			"desc": "[PLACEHOLDER]",
-			"draft": true
-		},
-		"t_dorngate": {
-			"name": "Dorngate",
-			"region": "r_kak_gram",
-			"size": "village",
-			"role": "market",
-			"population": 823,
-			"desc": "[PLACEHOLDER]",
-			"draft": true
-		},
-		"t_brag_dudford": {
-			"name": "Brag Dudford",
-			"region": "r_kauk",
+		"t8": {
+			"name": "Frosthome",
+			"region": "r3",
 			"size": "hamlet",
-			"role": "shrine",
-			"population": 163,
+			"role": "timber",
+			"population": 80,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		},
-		"t_grug_tuxhold": {
-			"name": "Grug Tuxhold",
-			"region": "r_kauk",
+		"t9": {
+			"name": "Bleakhome",
+			"region": "r3",
+			"size": "town",
+			"role": "timber",
+			"population": 1547,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t10": {
+			"name": "Shieldhall",
+			"region": "r4",
+			"size": "village",
+			"role": "port",
+			"population": 854,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t11": {
+			"name": "Grimbridge",
+			"region": "r4",
 			"size": "hamlet",
-			"role": "shrine",
-			"population": 198,
+			"role": "port",
+			"population": 119,
+			"desc": "[PLACEHOLDER]",
+			"draft": true
+		},
+		"t12": {
+			"name": "Wolfhall",
+			"region": "r4",
+			"size": "hamlet",
+			"role": "port",
+			"population": 83,
 			"desc": "[PLACEHOLDER]",
 			"draft": true
 		}
 	},
 	"start": {
-		"region": "r_skyfyt",
-		"town": "t_fyf"
+		"region": "r1",
+		"town": "t1"
 	}
 }
