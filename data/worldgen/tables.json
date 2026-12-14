@@ -14,7 +14,13 @@
 		"sidequest_density": 1,
 		"economy_volatility": 1,
 		"danger": 1,
-		"start_level": 1
+		"start_level": 1,
+		"nations": 3,
+		"nation_table": [],
+		"biomes": {},
+		"road_density": 1,
+		"characters_per_town": 4,
+		"recruitables": 3
 	},
 	"map_sizes": {
 		"small": {
@@ -200,5 +206,53 @@
 			"herbs"
 		],
 		"waystation": []
-	}
+	},
+	"_settings_doc": "nation_table: one {towns, villages} row per nation (empty = derived from town_density, the pre-nations setting). biomes: {biomes.json key: weight} (empty = every key in biome_terrain, weight 1). road_density 0-3 indexes road.extra_edge_chance.",
+	"biome_terrain": {
+		"highland": "highland",
+		"forest": "forest",
+		"plains": "plains",
+		"coast": "coast",
+		"marsh": "marsh",
+		"desert": "desert",
+		"snow_mountain": "highland",
+		"tundra": "plains",
+		"crag": "highland",
+		"cave": "highland",
+		"volcanic": "desert",
+		"temple": "plains",
+		"ruins": "plains",
+		"castle": "plains"
+	},
+	"settlement_kinds": {
+		"town": [
+			"town",
+			"city"
+		],
+		"village": [
+			"hamlet",
+			"village"
+		]
+	},
+	"road": {
+		"extra_edge_chance": [
+			0.0,
+			0.2,
+			0.4,
+			0.7
+		],
+		"neighbours": 3,
+		"cost_per_cell": 1.0,
+		"border_cost": 1
+	},
+	"nation_colors": [
+		"#c04040",
+		"#4060c0",
+		"#c0a030",
+		"#40a060",
+		"#a040a0",
+		"#40a0a0",
+		"#c07030",
+		"#707070"
+	]
 }

@@ -104,7 +104,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 	var cpal: Dictionary = _read(CULTURES).get("palettes", {})
 	var names := _read(NAMES)
 	var s := default_settings()
-	s.merge(settings, true)
+	s.merge(migrate_settings(settings), true)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(s["seed"])
 	var size: Dictionary = t.get("map_sizes", {}).get(str(s["map_size"]), {"regions": 6, "grid": 4})
@@ -129,21 +129,65 @@ static func generate(settings: Dictionary) -> Dictionary:
 		var nb: Vector2i = base + _pick(rng, [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)])
 		if nb.x >= 0 and nb.y >= 0 and nb.x < grid and nb.y < grid and not nb in cells:
 			cells.append(nb)
-	var terr_ids: Array = t["terrains"].keys()
+	# Nations: contiguous groups of regions, grown by a seeded multi-source flood fill.
+	var n_nations: int = clampi(int(s.get("nations", 1)), 1, cells.size())
+	var cell_nation := {}
+	var frontier: Array = []
+	var seeds: Array = cells.duplicate()
+	for i in n_nations:
+		# Spread capitals: each new seed is the cell farthest from the ones already chosen.
+		var best: Vector2i = seeds[rng.randi_range(0, seeds.size() - 1)]
+		if i > 0:
+			var bd := -1
+			for c in seeds:
+				var md := 1 << 20
+				for q in cell_nation:
+					md = mini(md, absi(c.x - q.x) + absi(c.y - q.y))
+				if md > bd:
+					bd = md
+					best = c
+		seeds.erase(best)
+		cell_nation[best] = "n%d" % (i + 1)
+		frontier.append(best)
+	while not frontier.is_empty():
+		var f: Vector2i = frontier.pop_at(rng.randi_range(0, frontier.size() - 1))
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if (f + d) in cells and not cell_nation.has(f + d):
+				cell_nation[f + d] = cell_nation[f]
+				frontier.append(f + d)
+	# Biomes: weighted pick among the allowed data/biomes.json keys; each maps to a terrain rule.
+	var b2t: Dictionary = t.get("biome_terrain", {})
+	var bw := {}
+	var allowed: Dictionary = s.get("biomes", {})
+	for bk in (allowed if not allowed.is_empty() else b2t):
+		var wgt := int(allowed.get(bk, 1)) if not allowed.is_empty() else 1
+		if wgt > 0 and t["terrains"].has(str(b2t.get(bk, bk))):
+			bw[bk] = {"weight": wgt}
+	if bw.is_empty():
+		for tk in t["terrains"]:
+			bw[tk] = {"weight": 1}
 	var regions := {}
 	var cell_region := {}
 	for i in cells.size():
 		var cul: String = cult_ids[i % cult_ids.size()] if i < cult_ids.size() else _pick(rng, cult_ids)
-		var tid: String = _pick(rng, terr_ids)
+		var biome := _weighted(rng, bw)
+		var tid: String = str(b2t.get(biome, biome))
 		var tr: Dictionary = t["terrains"][tid]
 		var rname := _unique_name(rng, cpal.get(cultures[cul]["palette"], {}), used, "region", names)
 		var rid := "r%d" % (i + 1)
 		cell_region[cells[i]] = rid
-		regions[rid] = {"name": rname, "culture": cul, "terrain": tid, "climate": _pick(rng, tr["climate"]),
-			"resources": tr["resources"].duplicate(), "subsistence": _pick(rng, tr["subsistence"]),
+		regions[rid] = {"name": rname, "culture": cul, "nation": cell_nation[cells[i]], "biome": biome, "terrain": tid,
+			"climate": _pick(rng, tr["climate"]), "resources": tr["resources"].duplicate(), "subsistence": _pick(rng, tr["subsistence"]),
 			"cell": [cells[i].x, cells[i].y], "danger": int(s["danger"]) + rng.randi_range(0, 2),
 			"desc": PH, "draft": true}
-	# Routes between grid neighbours; travel cost from both terrains.
+	var nations := {}
+	var ncols: Array = t.get("nation_colors", ["#808080"])
+	for i in n_nations:
+		var nid := "n%d" % (i + 1)
+		var nreg: Array = regions.keys().filter(func(r): return regions[r]["nation"] == nid)
+		nations[nid] = {"name": _unique_name(rng, {}, used, "nation", names), "regions": nreg, "capital": "",
+			"color": ncols[i % ncols.size()], "culture": regions[nreg[0]]["culture"], "government": PH, "desc": PH, "draft": true}
+	# Routes between grid neighbours (region level, kept for older tools); travel cost from both terrains.
 	var routes: Array = []
 	for c in cells:
 		for d in [Vector2i(1, 0), Vector2i(0, 1)]:
@@ -152,34 +196,130 @@ static func generate(settings: Dictionary) -> Dictionary:
 				var b: String = cell_region[c + d]
 				var cost := int(t["terrains"][regions[a]["terrain"]]["travel"]) + int(t["terrains"][regions[b]["terrain"]]["travel"])
 				routes.append({"from": a, "to": b, "cost": cost, "open": true})
-	# Towns: town_density per region (+-1), size by weight, role from the region's resources.
+	# Settlements: per nation, the nation_table row's towns and villages, each in one of the nation's regions.
+	var table: Array = nation_table(s, nations)
+	var kinds: Dictionary = t.get("settlement_kinds", {"town": ["town", "city"], "village": ["hamlet", "village"]})
 	var towns := {}
-	for rid in regions:
-		var reg: Dictionary = regions[rid]
-		var pal: Dictionary = cpal.get(cultures[reg["culture"]]["palette"], {})
-		var count := maxi(1, int(s["town_density"]) + rng.randi_range(-1, 1))
-		for k in count:
-			var sz := _weighted(rng, t["town_sizes"])
-			var role := "waystation"
-			var roles: Array = t["town_roles"].keys()
-			roles.sort()
-			for r in roles:
-				for res in t["town_roles"][r]:
-					if res in reg["resources"] and rng.randf() < 0.5:
-						role = r
-			var tname := _unique_name(rng, pal, used, "town", names)
-			var pop: Array = t["town_sizes"][sz]["pop"]
-			towns["t%d" % (towns.size() + 1)] = {"name": tname, "region": rid, "size": sz, "role": role,
-				"population": rng.randi_range(int(pop[0]), int(pop[1])), "desc": PH, "draft": true}
+	for i in n_nations:
+		var nid := "n%d" % (i + 1)
+		var row: Dictionary = table[i]
+		for kind in ["town", "village"]:
+			for k in int(row.get(kind + "s", 0)):
+				var rid: String = _pick(rng, nations[nid]["regions"])
+				var reg: Dictionary = regions[rid]
+				var sz_table := {}
+				for sz in kinds.get(kind, []):
+					if t["town_sizes"].has(sz):
+						sz_table[sz] = t["town_sizes"][sz]
+				var sz := _weighted(rng, sz_table if not sz_table.is_empty() else t["town_sizes"])
+				var role := "waystation"
+				var roles: Array = t["town_roles"].keys()
+				roles.sort()
+				for r in roles:
+					for res in t["town_roles"][r]:
+						if res in reg["resources"] and rng.randf() < 0.5:
+							role = r
+				var tname := _unique_name(rng, cpal.get(cultures[reg["culture"]]["palette"], {}), used, "town", names)
+				var pop: Array = t["town_sizes"][sz]["pop"]
+				var ttid := "t%d" % (towns.size() + 1)
+				towns[ttid] = {"name": tname, "region": rid, "nation": nid, "kind": kind, "size": sz, "role": role,
+					"pos": [snappedf(reg["cell"][0] + rng.randf_range(0.15, 0.85), 0.01), snappedf(reg["cell"][1] + rng.randf_range(0.15, 0.85), 0.01)],
+					"population": rng.randi_range(int(pop[0]), int(pop[1])), "desc": PH, "draft": true}
+				if kind == "town" and nations[nid]["capital"] == "":
+					nations[nid]["capital"] = ttid
+	var roads := make_roads(rng, towns, regions, t, int(s.get("road_density", 1)))
 	var start_region: String = cell_region[cells[0]]
 	var start_town := ""
 	for tid in towns:
 		if towns[tid]["region"] == start_region:
 			start_town = tid
 			break
-	return {"_format": 1, "_doc": "Generated by scripts/worldgen/campaign_gen.gd. Ordinary data: edit freely. draft: true = not yet touched by the author.",
-		"settings": s, "grid": grid, "cultures": cultures, "regions": regions, "routes": routes, "towns": towns,
-		"start": {"region": start_region, "town": start_town}}
+	if start_town == "" and not towns.is_empty():
+		start_town = towns.keys()[0]
+		start_region = towns[start_town]["region"]
+	return {"_format": 2, "_doc": "Generated by scripts/worldgen/campaign_gen.gd. Ordinary data: edit freely. draft: true = not yet touched by the author.",
+		"settings": s, "grid": grid, "cultures": cultures, "nations": nations, "regions": regions, "routes": routes, "towns": towns,
+		"roads": roads, "start": {"region": start_region, "town": start_town}}
+
+
+## Older settings (before nations): town_density -> one town and town_density villages per nation; fills missing
+## rows with 1 town + 2 villages. Always returns exactly one row per nation.
+static func migrate_settings(s: Dictionary) -> Dictionary:
+	var out := s.duplicate(true)
+	if not out.has("nations"):
+		out["nations"] = 1
+	if not out.has("nation_table") or not out["nation_table"] is Array:
+		out["nation_table"] = []
+	return out
+
+
+static func nation_table(s: Dictionary, nations: Dictionary = {}) -> Array:
+	var n: int = maxi(1, nations.size() if not nations.is_empty() else int(s.get("nations", 1)))
+	var rows: Array = (s.get("nation_table", []) as Array).duplicate(true)
+	var dens := int(s.get("town_density", 2))
+	while rows.size() < n:
+		rows.append({"towns": 1, "villages": maxi(1, dens)})
+	rows.resize(n)
+	return rows
+
+
+## A seeded random nation table (the form's "Randomise" button): 1-3 towns, 1-4 villages each.
+static func random_nation_table(seed_v: int, n: int) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var rows: Array = []
+	for i in n:
+		rows.append({"towns": rng.randi_range(1, 3), "villages": rng.randi_range(1, 4)})
+	return rows
+
+
+## Road graph between settlements: a minimum spanning tree (Prim, by distance) so every settlement is reachable,
+## plus extra edges to each settlement's nearest neighbours with chance road.extra_edge_chance[density].
+## cost = distance * cost_per_cell * mean terrain travel of the two ends (+ border_cost if it crosses nations).
+static func make_roads(rng: RandomNumberGenerator, towns: Dictionary, regions: Dictionary, t: Dictionary, density: int) -> Array:
+	var rd: Dictionary = t.get("road", {})
+	var ids: Array = towns.keys()
+	var roads: Array = []
+	if ids.size() < 2:
+		return roads
+	var have := {}
+	var add := func(a: String, b: String) -> void:
+		var key := a + ">" + b if a < b else b + ">" + a
+		if have.has(key):
+			return
+		have[key] = true
+		var dist := _tpos(towns[a]).distance_to(_tpos(towns[b]))
+		var ta: Dictionary = t["terrains"].get(regions[towns[a]["region"]]["terrain"], {})
+		var tb: Dictionary = t["terrains"].get(regions[towns[b]["region"]]["terrain"], {})
+		var cross: bool = towns[a]["nation"] != towns[b]["nation"]
+		var cost := maxi(1, roundi(dist * float(rd.get("cost_per_cell", 1.0)) * (float(ta.get("travel", 1)) + float(tb.get("travel", 1))) / 2.0)
+			+ (int(rd.get("border_cost", 0)) if cross else 0))
+		roads.append({"from": a, "to": b, "dist": snappedf(dist, 0.01), "cost": cost, "border": cross, "open": true})
+	var inside := {ids[0]: true}
+	while inside.size() < ids.size():
+		var best := [INF, "", ""]
+		for a in inside:
+			for b in ids:
+				if not inside.has(b):
+					var d := _tpos(towns[a]).distance_to(_tpos(towns[b]))
+					if d < best[0]:
+						best = [d, a, b]
+		add.call(best[1], best[2])
+		inside[best[2]] = true
+	var chances: Array = rd.get("extra_edge_chance", [0.0, 0.2, 0.4, 0.7])
+	var chance: float = float(chances[clampi(density, 0, chances.size() - 1)])
+	for a in ids:
+		var near: Array = ids.filter(func(b): return b != a)
+		near.sort_custom(func(x, y): return _tpos(towns[a]).distance_to(_tpos(towns[x])) < _tpos(towns[a]).distance_to(_tpos(towns[y])))
+		for b in near.slice(0, int(rd.get("neighbours", 3))):
+			if rng.randf() < chance:
+				add.call(a, b)
+	return roads
+
+
+static func _tpos(town: Dictionary) -> Vector2:
+	var p: Array = town.get("pos", [0.5, 0.5])
+	return Vector2(float(p[0]), float(p[1]))
 
 
 static func summary(camp: Dictionary) -> String:
@@ -187,26 +327,51 @@ static func summary(camp: Dictionary) -> String:
 	for tid in camp.get("towns", {}):
 		var sz: String = camp["towns"][tid]["size"]
 		sizes[sz] = int(sizes.get(sz, 0)) + 1
-	return "Seed %s: %d culture(s), %d region(s), %d route(s), %d town(s) %s. Start: %s.\nNot generated yet (later phases): shops, economy, factions, plots, quests." % [
-		str(camp.get("settings", {}).get("seed", "?")), camp.get("cultures", {}).size(), camp.get("regions", {}).size(),
-		camp.get("routes", []).size(), camp.get("towns", {}).size(), str(sizes),
+	var kinds := {}
+	for tid in camp.get("towns", {}):
+		var kd: String = str(camp["towns"][tid].get("kind", "town"))
+		kinds[kd] = int(kinds.get(kd, 0)) + 1
+	return "Seed %s: %d nation(s), %d culture(s), %d region(s), %d road(s), %d town(s) + %d village(s) %s. Start: %s.\nNot generated yet (later phases): shops, economy, factions, characters, quests." % [
+		str(camp.get("settings", {}).get("seed", "?")), camp.get("nations", {}).size(), camp.get("cultures", {}).size(), camp.get("regions", {}).size(),
+		camp.get("roads", []).size(), int(kinds.get("town", 0)), int(kinds.get("village", 0)), str(sizes),
 		str(camp.get("towns", {}).get(camp.get("start", {}).get("town", ""), {}).get("name", "?"))]
 
 
-## A small picture of the region grid for the preview (one colour per terrain, lines for routes).
+## A small picture for the preview: regions in their terrain colour, nation borders in the nation colour,
+## roads as grey lines (red if they cross a border), towns as large dots and villages as small ones.
 static func preview_image(camp: Dictionary, px := 48) -> Image:
 	var t := _read(TABLES)
 	var g: int = int(camp.get("grid", 4))
 	var img := Image.create(g * px, g * px, false, Image.FORMAT_RGB8)
 	img.fill(Color("#1c1c22"))
-	for rid in camp.get("regions", {}):
-		var r: Dictionary = camp["regions"][rid]
+	var regs: Dictionary = camp.get("regions", {})
+	var by_cell := {}
+	for rid in regs:
+		by_cell[Vector2i(int(regs[rid]["cell"][0]), int(regs[rid]["cell"][1]))] = rid
+	for rid in regs:
+		var r: Dictionary = regs[rid]
+		var c := Vector2i(int(r["cell"][0]), int(r["cell"][1]))
 		var col := Color(str(t["terrains"].get(r["terrain"], {}).get("color", "#888888")))
-		img.fill_rect(Rect2i(int(r["cell"][0]) * px + 2, int(r["cell"][1]) * px + 2, px - 4, px - 4), col)
-	for tid in camp.get("towns", {}):
-		var r2: Dictionary = camp["regions"][camp["towns"][tid]["region"]]
-		var h := hash(tid)
-		img.fill_rect(Rect2i(int(r2["cell"][0]) * px + 6 + absi(h) % (px - 14), int(r2["cell"][1]) * px + 6 + absi(h / 97) % (px - 14), 3, 3), Color.WHITE)
+		var ncol := Color(str(camp.get("nations", {}).get(str(r.get("nation", "")), {}).get("color", "#000000")))
+		img.fill_rect(Rect2i(c.x * px, c.y * px, px, px), col.lerp(ncol, 0.15))
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var other: String = by_cell.get(c + d, "")
+			if other == "" or regs[other].get("nation", "") != r.get("nation", ""):
+				var rect := Rect2i(c.x * px + (px - 3 if d.x > 0 else 0), c.y * px + (px - 3 if d.y > 0 else 0),
+					3 if d.x != 0 else px, 3 if d.y != 0 else px)
+				img.fill_rect(rect, ncol)
+	var towns: Dictionary = camp.get("towns", {})
+	for rd in camp.get("roads", []):
+		var a := _tpos(towns.get(rd["from"], {})) * px
+		var b := _tpos(towns.get(rd["to"], {})) * px
+		var steps := maxi(1, int(a.distance_to(b)))
+		for k in steps + 1:
+			var q := a.lerp(b, float(k) / steps)
+			img.set_pixelv(Vector2i(clampi(int(q.x), 0, g * px - 1), clampi(int(q.y), 0, g * px - 1)), Color("#d06060") if rd.get("border", false) else Color("#c8c8c8"))
+	for tid in towns:
+		var q := _tpos(towns[tid]) * px
+		var sz := 5 if towns[tid].get("kind", "town") == "town" else 3
+		img.fill_rect(Rect2i(int(q.x) - sz / 2, int(q.y) - sz / 2, sz, sz), Color.WHITE)
 	return img
 
 
@@ -268,6 +433,18 @@ static func validate(path: String, where: String) -> Array:
 	for r in w.get("routes", []):
 		if not regions.has(str(r.get("from", ""))) or not regions.has(str(r.get("to", ""))):
 			p.append("%s: route %s -> %s names an unknown region" % [path, r.get("from", ""), r.get("to", "")])
+	var nations: Dictionary = w.get("nations", {})
+	if not nations.is_empty():
+		for rid in regions:
+			if not nations.has(str(regions[rid].get("nation", ""))):
+				p.append("%s: region %s has unknown nation '%s'" % [path, rid, regions[rid].get("nation", "")])
+		for nid in nations:
+			var cap := str(nations[nid].get("capital", ""))
+			if cap != "" and not w.get("towns", {}).has(cap):
+				p.append("%s: nation %s has unknown capital '%s'" % [path, nid, cap])
+	for r in w.get("roads", []):
+		if not w.get("towns", {}).has(str(r.get("from", ""))) or not w.get("towns", {}).has(str(r.get("to", ""))):
+			p.append("%s: road %s -> %s names an unknown settlement" % [path, r.get("from", ""), r.get("to", "")])
 	var cid := path.get_base_dir().get_file()
 	for tid in w.get("towns", {}):
 		if not FileAccess.file_exists("res://rooms/%s.tscn" % town_room(cid, tid)):

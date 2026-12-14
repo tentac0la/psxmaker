@@ -108,9 +108,16 @@ Town, Castle and Pirate kits (`town_*`, `castle_*`, `pirate_*` props), Quaterniu
 Fantasy RTS (`qrts_*`: houses, temples, markets, ports, docks, farms, windmills, towers, mountains). The
 LPC terrain textures already in the project supply grass, sand, marsh and water.
 
+## Nations, biomes and roads
+- **Settings** (Story > Generator): `nations`, `nation_table` (one `{"towns": N, "villages": N}` row per nation; the form shows an editable grid and a *Randomise table* button), `biomes` (`{data/biomes.json key: weight}`, 0 = not allowed), `road_density` (0-3), `characters_per_town`, `recruitables` (stored for the character phase). Older settings without `nations`/`nation_table` still work: they become one nation whose row is 1 town + `town_density` villages.
+- **Nations** are contiguous groups of regions: capitals are spread apart, then grown by a seeded flood fill. A nation's name comes from `names.json` `nation` (ships empty, so `[PLACEHOLDER nation N]`); `government` and `desc` are `[PLACEHOLDER]`. Colours are `tables.json` `nation_colors`.
+- **Biomes**: each region picks a biome by weight; `tables.json` `biome_terrain` maps every biome key to a terrain rule (climate, resources, subsistence, travel). Rooms are dressed from the region's `biome` (data/biomes.json).
+- **Settlements**: `towns` holds both kinds; `kind` is `town` or `village`, size comes from `settlement_kinds`, `pos` is a map position in grid cells. Villages get the smaller room.
+- **Roads** (`world.json` `roads`): a minimum spanning tree by distance (every settlement reachable) plus edges to each settlement's `road.neighbours` nearest with chance `road.extra_edge_chance[road_density]`. `cost = distance × cost_per_cell × mean terrain travel (+ border_cost when border: true)`. Roads cross borders freely. The world map room draws them as strips (red when crossing a border); the region-level `routes` list is kept for older tools.
+
 ## Not yet built
-Phases 1 (settings, form, preview, regions/routes/towns/cultures as data) and 2 (world map and town rooms) are done. Still to build:
-2b. Charging route travel cost (time / rations / gold) when moving between regions on the map.
+Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (world map and town rooms) and nations/biomes/settlement table/road graph are done. Still to build:
+2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
 3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
 5. Factions with goals, resources, rivalries and secrets, written into `factions.json`; their conflicts as quest hooks.
