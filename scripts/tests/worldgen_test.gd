@@ -77,6 +77,16 @@ func run(m) -> void:
 	ok("first settlement", GameState.current_room == CampaignGen.town_room(ID, start_t))
 	ok("hook done", int(GameState.get_flag("quest_gen_%s_hook" % ID, 0)) == 99)
 	await _shot("town")
+	for i in 3:   # let the navigation map sync before asking it for paths
+		await main.get_tree().physics_frame
+	var lead_pos: Vector3 = main.leader().global_position
+	var reach := true
+	for x in main.room.exits:
+		var p: PackedVector3Array = main.nav_path(lead_pos, x["pos"])
+		var end_d := MoveRules.flat_dist(p[p.size() - 1], x["pos"]) if p.size() > 0 else -1.0
+		print("[worldgen] exit %s: path %d pts, ends %.2f m away (radius %.2f)" % [x["to_room"], p.size(), end_d, float(x["radius"])])
+		reach = reach and p.size() > 0 and end_d <= float(x["radius"])
+	ok("town exit reachable on foot", reach)
 	# 4. Talk to someone.
 	var folk: Array = main.room.get_units().filter(func(u): return u.dialogue_id == "worldgen_npc" and u.faction == "neutral")
 	ok("townsfolk placed", folk.size() >= 3)

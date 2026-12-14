@@ -33,7 +33,7 @@ shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[node name="gen_example_q4" type="Node3D" unique_id=1962936512]
+[node name="gen_example_q4" type="Node3D" unique_id=1246597838]
 script = ExtResource("1_i5dyw")
 music = "explore"
 ambient_color = Color(0.5019608, 0.5647059, 0.4392157, 1)
@@ -44,10 +44,10 @@ background = Color(0.15686275, 0.1882353, 0.21960784, 1)
 events = PackedStringArray()
 title = "The Unlikely Wizard of the Silken Caves"
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=752974860]
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1986323379]
 navigation_mesh = SubResource("NavigationMesh_vxrh4")
 
-[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=538077938]
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=878201128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(8, 0.5, 20)
@@ -57,7 +57,7 @@ color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("3_qqybi")
 
-[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=525428522]
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=1655885891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 20)
@@ -67,7 +67,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_tme0r")
 
-[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=255253644]
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=358373464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 20)
@@ -77,7 +77,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_tme0r")
 
-[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=599837203]
+[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=1558702275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10.2)
 use_collision = true
 size = Vector3(8, 3, 0.4)
@@ -87,7 +87,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_tme0r")
 
-[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=171175945]
+[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=1044057283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.5, 10.2)
 use_collision = true
 size = Vector3(2.5, 3, 0.4)
@@ -97,7 +97,7 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_tme0r")
 
-[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=1246812393]
+[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=1810317118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.5, 10.2)
 use_collision = true
 size = Vector3(2.5, 3, 0.4)
@@ -107,94 +107,94 @@ color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("5_tme0r")
 
-[node name="Scenery0" type="Node3D" parent="Geometry" unique_id=1646650595]
+[node name="Scenery0" type="Node3D" parent="Geometry" unique_id=736999466]
 transform = Transform3D(-0.7461113, 0, 0.66582125, 0, 1, 0, -0.66582125, 0, -0.7461113, -2.7451463, 0, 4.061365)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_1"
 
-[node name="Scenery1" type="Node3D" parent="Geometry" unique_id=55584974]
+[node name="Scenery1" type="Node3D" parent="Geometry" unique_id=1728782268]
 transform = Transform3D(0.9236842, 0, -0.38315475, 0, 1, 0, 0.38315475, 0, 0.9236842, 3.3570817, 0, -8.16293)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_1"
 
-[node name="Scenery2" type="Node3D" parent="Geometry" unique_id=1521158595]
+[node name="Scenery2" type="Node3D" parent="Geometry" unique_id=1575866175]
 transform = Transform3D(0.8168625, 0, -0.5768324, 0, 1, 0, 0.5768324, 0, 0.8168625, -2.8056114, 0, 2.366129)
 script = ExtResource("6_usve5")
 prop = "qnature_grass"
 
-[node name="Scenery3" type="Node3D" parent="Geometry" unique_id=853352645]
+[node name="Scenery3" type="Node3D" parent="Geometry" unique_id=910368028]
 transform = Transform3D(-0.10144443, 0, -0.9948412, 0, 1, 0, 0.9948412, 0, -0.10144443, 3.2740474, 0, -6.812798)
 script = ExtResource("6_usve5")
 prop = "qnature_grass"
 
-[node name="Scenery4" type="Node3D" parent="Geometry" unique_id=1408960098]
+[node name="Scenery4" type="Node3D" parent="Geometry" unique_id=286046777]
 transform = Transform3D(-0.13704337, 0, 0.99056506, 0, 1, 0, -0.99056506, 0, -0.13704337, -2.967081, 0, -3.7425141)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_1"
 
-[node name="Scenery5" type="Node3D" parent="Geometry" unique_id=1753663822]
+[node name="Scenery5" type="Node3D" parent="Geometry" unique_id=378807555]
 transform = Transform3D(-0.6051584, 0, -0.7961051, 0, 1, 0, 0.7961051, 0, -0.6051584, 2.5735316, 0, -0.034067154)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_1"
 
-[node name="Scenery6" type="Node3D" parent="Geometry" unique_id=389146516]
+[node name="Scenery6" type="Node3D" parent="Geometry" unique_id=1719927165]
 transform = Transform3D(-0.36729547, 0, -0.9301043, 0, 1, 0, 0.9301043, 0, -0.36729547, -2.6595001, 0, -4.9582872)
 script = ExtResource("6_usve5")
 prop = "qnature_lilypad"
 
-[node name="Scenery7" type="Node3D" parent="Geometry" unique_id=348712970]
+[node name="Scenery7" type="Node3D" parent="Geometry" unique_id=1431531685]
 transform = Transform3D(0.85926014, 0, -0.51153886, 0, 1, 0, 0.51153886, 0, 0.85926014, 2.7868834, 0, 5.004821)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_dead_1"
 
-[node name="Scenery8" type="Node3D" parent="Geometry" unique_id=743429608]
+[node name="Scenery8" type="Node3D" parent="Geometry" unique_id=619320252]
 transform = Transform3D(0.9278145, 0, -0.3730419, 0, 1, 0, 0.3730419, 0, 0.9278145, -3.0992618, 0, -8.192161)
 script = ExtResource("6_usve5")
 prop = "qnature_grass"
 
-[node name="Scenery9" type="Node3D" parent="Geometry" unique_id=392983701]
+[node name="Scenery9" type="Node3D" parent="Geometry" unique_id=37677898]
 transform = Transform3D(-0.1963122, 0, 0.98054147, 0, 1, 0, -0.98054147, 0, -0.1963122, 2.716666, 0, -7.2237673)
 script = ExtResource("6_usve5")
 prop = "qnature_grass"
 
-[node name="Scenery10" type="Node3D" parent="Geometry" unique_id=1548835988]
+[node name="Scenery10" type="Node3D" parent="Geometry" unique_id=1882692915]
 transform = Transform3D(0.54505545, 0, 0.8384, 0, 1, 0, -0.8384, 0, 0.54505545, -2.750348, 0, 6.148177)
 script = ExtResource("6_usve5")
 prop = "qnature_lilypad"
 
-[node name="Scenery11" type="Node3D" parent="Geometry" unique_id=1313616308]
+[node name="Scenery11" type="Node3D" parent="Geometry" unique_id=216402752]
 transform = Transform3D(-0.06741026, 0, 0.99772537, 0, 1, 0, -0.99772537, 0, -0.06741026, 2.5612588, 0, 0.12373638)
 script = ExtResource("6_usve5")
 prop = "qnature_willow_1"
 
-[node name="Scenery12" type="Node3D" parent="Geometry" unique_id=2042643181]
+[node name="Scenery12" type="Node3D" parent="Geometry" unique_id=666725879]
 transform = Transform3D(0.95873636, 0, -0.2842966, 0, 1, 0, 0.2842966, 0, 0.95873636, -2.498885, 0, -3.9526677)
 script = ExtResource("6_usve5")
 prop = "qnature_rock_moss_1"
 
-[node name="Scenery13" type="Node3D" parent="Geometry" unique_id=1721079547]
+[node name="Scenery13" type="Node3D" parent="Geometry" unique_id=803462353]
 transform = Transform3D(-0.043335974, 0, 0.9990606, 0, 1, 0, -0.9990606, 0, -0.043335974, 3.2633548, 0, 5.2641907)
 script = ExtResource("6_usve5")
 prop = "qnature_grass"
 
-[node name="Foe0" type="Marker3D" parent="." unique_id=1365329569]
+[node name="Foe0" type="Marker3D" parent="." unique_id=1363638204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, -7.5)
 script = ExtResource("7_7e7gh")
 unit_id = "stirge"
 group = "site"
 
-[node name="Foe1" type="Marker3D" parent="." unique_id=1862519924]
+[node name="Foe1" type="Marker3D" parent="." unique_id=1009120374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -7.5)
 script = ExtResource("7_7e7gh")
 unit_id = "lemure"
 group = "site"
 
-[node name="Start" type="Marker3D" parent="." unique_id=2134484762]
+[node name="Start" type="Marker3D" parent="." unique_id=1172947760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.8)
 script = ExtResource("8_daw4d")
 
-[node name="ToMap" type="Marker3D" parent="." unique_id=175551462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6)
+[node name="ToMap" type="Marker3D" parent="." unique_id=107142962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.6)
 script = ExtResource("9_cowa5")
 to_room = "@world_map"
 to_spawn = "at_q4"

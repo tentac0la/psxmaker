@@ -175,7 +175,7 @@ func _build_town(tid: String) -> void:
 	ex.to_spawn = "at_" + tid
 	ex.label = "World map"
 	ex.radius = 1.2
-	_marker("ToMap", ex, Vector3(0, 0, w / 2 + 0.6))
+	_marker("ToMap", ex, Vector3(0, 0, w / 2 - 0.4))   # on the floor: the nav mesh stops short of the wall gap
 
 
 ## The settlement's people (world.json "people" with this town) as neutral UnitSpawns that talk through the
@@ -284,7 +284,7 @@ func _build_wild(rid: String, biome: String, template: String, title: String, fo
 	ex.to_spawn = back_spawn
 	ex.label = "World map"
 	ex.radius = 1.2
-	_marker("ToMap", ex, Vector3(0, 0, hd + 0.6))
+	_marker("ToMap", ex, Vector3(0, 0, hd - 0.4))
 
 
 ## data/biomes.json entry for a terrain id (falls back to "plains", then {}).
