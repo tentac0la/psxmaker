@@ -11,6 +11,7 @@ class_name CampaignGen
 
 const TABLES := "res://data/worldgen/tables.json"
 const CULTURES := "res://data/worldgen/cultures.json"
+const NAMES := "res://data/worldgen/names.json"
 const OUT_DIR := "res://data/campaigns"
 const ADVENTURES := "res://data/adventures.json"
 const PH := "[PLACEHOLDER]"
@@ -25,6 +26,10 @@ static func _read(path: String) -> Dictionary:
 
 static func default_settings() -> Dictionary:
 	return _read(TABLES).get("defaults", {}).duplicate(true)
+
+
+static func _pick_ph(rng: RandomNumberGenerator, arr: Array) -> String:
+	return PH if arr.is_empty() else str(_pick(rng, arr))
 
 
 static func _pick(rng: RandomNumberGenerator, arr: Array):
@@ -59,15 +64,34 @@ static func make_name(rng: RandomNumberGenerator, pal: Dictionary) -> String:
 	return " ".join(words)
 
 
-static func _unique_name(rng: RandomNumberGenerator, pal: Dictionary, used: Dictionary, suffix := "") -> String:
+## A unique name of `kind` ("culture", "region", "town", "person"). Uses the culture's owner-made sound palette
+## if it has one, else the CC-sourced tables in names.json; with no table it returns "[PLACEHOLDER <kind> N]".
+static func _unique_name(rng: RandomNumberGenerator, pal: Dictionary, used: Dictionary, kind: String, names: Dictionary) -> String:
 	for i in 20:
-		var n := make_name(rng, pal) + suffix
-		if not used.has(n) and n.length() >= 3:
+		var n := _table_name(rng, pal, kind, names)
+		if n == "":
+			break
+		if not used.has(n):
 			used[n] = true
 			return n
-	var n2 := "%s %d" % [make_name(rng, pal), used.size()]
-	used[n2] = true
-	return n2
+	var k := int(used.get("#" + kind, 0)) + 1
+	used["#" + kind] = k
+	return "[PLACEHOLDER %s %d]" % [kind, k]
+
+
+static func _table_name(rng: RandomNumberGenerator, pal: Dictionary, kind: String, names: Dictionary) -> String:
+	if not pal.is_empty() and not pal.get("onsets", []).is_empty():
+		return make_name(rng, pal)
+	match kind:
+		"town":
+			var pre: Array = names.get("town_prefix", [])
+			var suf: Array = names.get("town_suffix", [])
+			return "" if pre.is_empty() or suf.is_empty() else str(_pick(rng, pre)) + str(_pick(rng, suf))
+		"person":
+			return str(_pick(rng, names.get("person_given", [])) if not names.get("person_given", []).is_empty() else "")
+		_:
+			var arr: Array = names.get(kind, [])
+			return "" if arr.is_empty() else str(_pick(rng, arr))
 
 
 static func _id(s: String) -> String:
@@ -78,6 +102,7 @@ static func _id(s: String) -> String:
 static func generate(settings: Dictionary) -> Dictionary:
 	var t := _read(TABLES)
 	var cpal: Dictionary = _read(CULTURES).get("palettes", {})
+	var names := _read(NAMES)
 	var s := default_settings()
 	s.merge(settings, true)
 	var rng := RandomNumberGenerator.new()
@@ -91,10 +116,10 @@ static func generate(settings: Dictionary) -> Dictionary:
 	var pal_ids: Array = cpal.keys()
 	pal_ids.sort()
 	for i in clampi(int(s["cultures"]), 1, maxi(n_regions, 1)):
-		var pid: String = pal_ids[i % pal_ids.size()]
-		var cname := _unique_name(rng, cpal[pid], used)
-		cultures[_id(cname)] = {"name": cname, "palette": pid, "kinship": _pick(rng, t["kinship"]),
-			"authority": _pick(rng, t["authority"]), "outsiders": _pick(rng, t["outsiders"]),
+		var pid: String = pal_ids[i % pal_ids.size()] if not pal_ids.is_empty() else ""
+		var cname := _unique_name(rng, cpal.get(pid, {}), used, "culture", names)
+		cultures["c%d" % (i + 1)] = {"name": cname, "palette": pid, "kinship": _pick_ph(rng, t.get("kinship", [])),
+			"authority": _pick_ph(rng, t.get("authority", [])), "outsiders": _pick_ph(rng, t.get("outsiders", [])),
 			"values": PH, "taboos": PH, "hospitality": PH, "draft": true}
 	var cult_ids: Array = cultures.keys()
 	# Regions: grow a connected blob of grid cells from the centre.
@@ -111,8 +136,8 @@ static func generate(settings: Dictionary) -> Dictionary:
 		var cul: String = cult_ids[i % cult_ids.size()] if i < cult_ids.size() else _pick(rng, cult_ids)
 		var tid: String = _pick(rng, terr_ids)
 		var tr: Dictionary = t["terrains"][tid]
-		var rname := _unique_name(rng, cpal[cultures[cul]["palette"]], used)
-		var rid := "r_" + _id(rname)
+		var rname := _unique_name(rng, cpal.get(cultures[cul]["palette"], {}), used, "region", names)
+		var rid := "r%d" % (i + 1)
 		cell_region[cells[i]] = rid
 		regions[rid] = {"name": rname, "culture": cul, "terrain": tid, "climate": _pick(rng, tr["climate"]),
 			"resources": tr["resources"].duplicate(), "subsistence": _pick(rng, tr["subsistence"]),
@@ -131,7 +156,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 	var towns := {}
 	for rid in regions:
 		var reg: Dictionary = regions[rid]
-		var pal: Dictionary = cpal[cultures[reg["culture"]]["palette"]]
+		var pal: Dictionary = cpal.get(cultures[reg["culture"]]["palette"], {})
 		var count := maxi(1, int(s["town_density"]) + rng.randi_range(-1, 1))
 		for k in count:
 			var sz := _weighted(rng, t["town_sizes"])
@@ -142,9 +167,9 @@ static func generate(settings: Dictionary) -> Dictionary:
 				for res in t["town_roles"][r]:
 					if res in reg["resources"] and rng.randf() < 0.5:
 						role = r
-			var tname := _unique_name(rng, pal, used, str(_pick(rng, t["town_name_suffix"])))
+			var tname := _unique_name(rng, pal, used, "town", names)
 			var pop: Array = t["town_sizes"][sz]["pop"]
-			towns["t_" + _id(tname)] = {"name": tname, "region": rid, "size": sz, "role": role,
+			towns["t%d" % (towns.size() + 1)] = {"name": tname, "region": rid, "size": sz, "role": role,
 				"population": rng.randi_range(int(pop[0]), int(pop[1])), "desc": PH, "draft": true}
 	var start_region: String = cell_region[cells[0]]
 	var start_town := ""
@@ -212,7 +237,7 @@ static func write(camp: Dictionary, id: String) -> Array:
 	var s: Dictionary = camp.get("settings", {})
 	var start_town: String = camp.get("towns", {}).get(camp.get("start", {}).get("town", ""), {}).get("name", "")
 	advs["gen_" + id] = {"name": "[PLACEHOLDER] Generated campaign %s" % id,
-		"desc": "[PLACEHOLDER] Generated from seed %s. The party camps by the road on the way to %s to find work." % [str(s.get("seed", "")), start_town],
+		"desc": "[PLACEHOLDER] (seed %s, start town %s)" % [str(s.get("seed", "")), start_town],
 		"room": map_room(id), "spawn": "start", "level": int(s.get("start_level", 1)), "world_map": map_room(id),
 		"rooms": [map_room(id)] + camp.get("towns", {}).keys().map(func(t): return town_room(id, t)),
 		"flags": {"chapter": 1, "campaign_gen": id}, "generated": "res://data/campaigns/%s/world.json" % id}

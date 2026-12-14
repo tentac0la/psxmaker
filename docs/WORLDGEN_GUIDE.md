@@ -16,18 +16,36 @@ that you then edit in the normal forms. Code: `scripts/worldgen/campaign_gen.gd`
 - **No culture is "the evil one"**, and monsters are not stand-ins for peoples. Conflict comes from factions,
   scarcity and ambition, which every culture has.
 - **No real names.** Don't add real ethnic, national or place names, or real-world census name lists, to the tables.
-- **You write the flavour.** The repo ships neutral structure and a few entries marked `_example`.
+- **You write the flavour.** The repo ships neutral structure, CC-licensed tables (credited in `data/assets.json`)
+  and empty tables. Anything without a table becomes `[PLACEHOLDER]` or `[PLACEHOLDER <kind> N]`
+  (e.g. `[PLACEHOLDER region 2]`); fill the table and regenerate, or edit the generated entry.
+- **Regions** come from terrain/ecology (climate, resources, subsistence); **cultures** from social structure
+  (kinship, authority, attitude to outsiders), which you fill in.
+
+## Sources and licences
+| Table | Source | Licence |
+|---|---|---|
+| `names.json` `person_given` (Ironsworn "Ironlander Names" A+B and "Elf Names"), `town_prefix` / `town_suffix` (Ironsworn "Settlement Name: quick name") | Ironsworn oracle tables, Shawn Tomkin / Tomkin Press, <https://tomkinpress.com/pages/licensing>, data via npm `@datasworn/ironsworn-classic` 0.0.10 | CC BY 4.0 |
+
+## Empty tables awaiting the owner
+| Table | Fill with | Effect when empty |
+|---|---|---|
+| `names.json` `region`, `culture` | list of names | `[PLACEHOLDER region N]`, `[PLACEHOLDER culture N]` |
+| `tables.json` `kinship`, `authority`, `outsiders` | list of short labels | culture field = `[PLACEHOLDER]` |
+| `cultures.json` `palettes` | `{"id": {"onsets": [], "vowels": [], "codas": [], "patterns": ["OVC"]}}` | names come from `names.json` |
+| `terrains.*.desc`, culture `values` / `taboos` / `hospitality` | your prose | `[PLACEHOLDER]` |
 
 ## Tables
 
 | File | What it holds |
 |---|---|
-| `data/worldgen/tables.json` | `defaults` (settings), `map_sizes`, `terrains` (climate, resources, subsistence, travel cost, map colour), `kinship`, `authority`, `outsiders`, `town_sizes` (weight, shop count, population), `town_roles` (role ← resources), `town_name_suffix` |
-| `data/worldgen/cultures.json` | `palettes`: `onsets`, `vowels`, `codas`, `patterns` (O = onset, V = vowel, C = coda, space = word break) |
+| `data/worldgen/tables.json` | `defaults` (settings), `map_sizes`, `terrains` (climate, resources, subsistence, travel cost, map colour), `kinship`, `authority`, `outsiders`, `town_sizes` (weight, shop count, population), `town_roles` (role ← resources) |
+| `data/worldgen/cultures.json` | `palettes` (empty; optional, yours): `onsets`, `vowels`, `codas`, `patterns` (O = onset, V = vowel, C = coda, space = word break) |
+| `data/worldgen/names.json` | `person_given`, `town_prefix` + `town_suffix`, `region`, `culture` (CC BY 4.0 Ironsworn tables; empty lists give placeholders) |
 
 ### Add a culture sound
 Add a palette to `cultures.json` `palettes`. Keep it internally consistent (a small set of onsets and vowels
-gives a recognisable sound). The generator assigns palettes to cultures in id order, cycling.
+gives a recognisable sound). The generator assigns palettes to cultures in id order, cycling. Ids are numbered (`c1`, `r1`, `t1`) so renaming never changes room ids.
 
 ### Add a terrain
 Add an entry to `tables.json` `terrains` with `climate`, `resources`, `subsistence`, `travel` (1 easy .. 3 hard)

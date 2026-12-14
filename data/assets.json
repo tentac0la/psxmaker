@@ -1,6 +1,18 @@
 {
 	"_doc": "Imported asset packs (tools/asset_importer.gd): who made them and under what license. files maps each project file to its source file in the pack. Shown on the Credits screen; the data check fails on an imported file with no pack entry.",
 	"packs": {
+		"ironsworn_oracles": {
+			"source": "https://tomkinpress.com/pages/licensing (tables via npm @datasworn/ironsworn-classic 0.0.10)",
+			"authors": [
+				"Shawn Tomkin (Tomkin Press)"
+			],
+			"license": "CC BY 4.0",
+			"credit": "This work is based on Ironsworn, created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).",
+			"imported": "2026-12-14",
+			"files": {
+				"res://data/worldgen/names.json": "json/classic.json oracles/name (ironlander a, b; elf), oracles/settlement/quick_name (prefix, suffix)"
+			}
+		},
 		"cc0_combat_sfx": {
 			"source": "https://opengameart.org/content/150-combat-sound-effects",
 			"authors": [
