@@ -77,6 +77,10 @@ func run(m) -> void:
 	ok("first settlement", GameState.current_room == CampaignGen.town_room(ID, start_t))
 	ok("hook done", int(GameState.get_flag("quest_gen_%s_hook" % ID, 0)) == 99)
 	await _shot("town")
+	var lead_pos: Vector3 = main.leader().global_position
+	ok("town exit reachable on foot", main.room.exits.all(func(x):
+		var p: PackedVector3Array = main.nav_path(lead_pos, x["pos"])
+		return p.size() > 0 and MoveRules.flat_dist(p[p.size() - 1], x["pos"]) <= float(x["radius"])))
 	# 4. Talk to someone.
 	var folk: Array = main.room.get_units().filter(func(u): return u.dialogue_id == "worldgen_npc" and u.faction == "neutral")
 	ok("townsfolk placed", folk.size() >= 3)
