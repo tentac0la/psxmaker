@@ -651,8 +651,14 @@
 			"campaign_gen": "example"
 		},
 		"generated": "res://data/campaigns/example/world.json",
-		"companions": [],
-		"roster": [],
+		"companions": [
+			"gen_example_p56",
+			"gen_example_p57"
+		],
+		"roster": [
+			"gen_example_p56",
+			"gen_example_p57"
+		],
 		"inventory": {
 			"healing_potion": 2
 		},

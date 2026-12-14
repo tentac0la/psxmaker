@@ -20,7 +20,8 @@
 		"biomes": {},
 		"road_density": 1,
 		"characters_per_town": 4,
-		"recruitables": 3
+		"recruitables": 3,
+		"start_companions": 2
 	},
 	"map_sizes": {
 		"small": {
@@ -520,5 +521,424 @@
 			]
 		},
 		"leader_level_bonus": 4
+	},
+	"townsfolk": {
+		"_doc": "Townsfolk (scripts/worldgen/worldgen_people.gd). per_size: roles per settlement size (sites get none); commoners scale with the characters_per_town setting / 4. A quest giver is added per sidequest of the town (at most quest_givers_max; quests are shared round-robin). roles: unit = SRD stat block weights (data/units.json), faction = faction kinds tried in order (the first this nation has; a quest giver takes the quest's giver faction), wander = metres they stroll. Companions (role companion) copy an existing class companion; settings.recruitables per nation, plus settings.start_companions from the start nation who travel with the player from the camp. outfits: per role, a few presets built from data/appearance.json options (shirt/armor/legs/feet lists; cloth1/cloth2/armor_color colour lists; no_hair = hair styles to skip); skin, hair style and hair colour vary by seed.",
+		"per_size": {
+			"hamlet": {
+				"shopkeeper": 1,
+				"guard": 1,
+				"commoner": 1
+			},
+			"village": {
+				"shopkeeper": 1,
+				"guard": 1,
+				"commoner": 2
+			},
+			"town": {
+				"shopkeeper": 1,
+				"innkeeper": 1,
+				"guard": 2,
+				"commoner": 2
+			},
+			"city": {
+				"shopkeeper": 1,
+				"innkeeper": 1,
+				"guard": 2,
+				"commoner": 3
+			}
+		},
+		"quest_givers_max": 3,
+		"start_companions": 2,
+		"roles": {
+			"shopkeeper": {
+				"unit": {
+					"commoner": 1
+				},
+				"faction": [
+					"merchant_league",
+					"guild",
+					"government"
+				],
+				"wander": 0
+			},
+			"innkeeper": {
+				"unit": {
+					"commoner": 1
+				},
+				"faction": [
+					"guild",
+					"government"
+				],
+				"wander": 0
+			},
+			"guard": {
+				"unit": {
+					"guard": 1
+				},
+				"faction": [
+					"government"
+				],
+				"wander": 0
+			},
+			"quest_giver": {
+				"unit": {
+					"commoner": 3,
+					"acolyte": 1,
+					"scout": 1
+				},
+				"faction": [
+					"government"
+				],
+				"wander": 0
+			},
+			"commoner": {
+				"unit": {
+					"commoner": 1
+				},
+				"faction": [
+					"government"
+				],
+				"wander": 2.0
+			},
+			"companion": {
+				"faction": [
+					"government"
+				],
+				"wander": 0
+			}
+		},
+		"outfits": {
+			"shopkeeper": [
+				{
+					"shirt": [
+						"vneck",
+						"longsleeve"
+					],
+					"armor": [
+						"none"
+					],
+					"legs": [
+						"pants",
+						"skirt"
+					],
+					"feet": [
+						"shoes"
+					],
+					"cloth1": [
+						"#e8e0d0",
+						"#c0602a",
+						"#e8c040",
+						"#2a8a7a"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#2a2420"
+					]
+				},
+				{
+					"shirt": [
+						"shortsleeve"
+					],
+					"armor": [
+						"leather"
+					],
+					"legs": [
+						"pants"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#3f7a3a",
+						"#6a3aa8"
+					],
+					"cloth2": [
+						"#2a2420"
+					],
+					"armor_color": [
+						"#c8a060",
+						"#a05a3a"
+					]
+				}
+			],
+			"innkeeper": [
+				{
+					"shirt": [
+						"shortsleeve",
+						"vneck"
+					],
+					"armor": [
+						"none"
+					],
+					"legs": [
+						"pants",
+						"skirt"
+					],
+					"feet": [
+						"shoes"
+					],
+					"cloth1": [
+						"#e8e0d0",
+						"#c0602a"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#2a2420"
+					]
+				}
+			],
+			"guard": [
+				{
+					"shirt": [
+						"longsleeve"
+					],
+					"armor": [
+						"plate"
+					],
+					"legs": [
+						"pants"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#a02a2a",
+						"#3a5ab0",
+						"#3f7a3a"
+					],
+					"cloth2": [
+						"#4a4a55"
+					],
+					"armor_color": [
+						"#c0c0c8",
+						"#5a5a66"
+					]
+				},
+				{
+					"shirt": [
+						"longsleeve"
+					],
+					"armor": [
+						"legion"
+					],
+					"legs": [
+						"pants"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#a02a2a",
+						"#3a5ab0"
+					],
+					"cloth2": [
+						"#2a2420"
+					],
+					"armor_color": [
+						"#c8a060",
+						"#c0c0c8"
+					]
+				},
+				{
+					"shirt": [
+						"longsleeve"
+					],
+					"armor": [
+						"leather"
+					],
+					"legs": [
+						"leggings"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#4a4a55",
+						"#2a2420"
+					],
+					"cloth2": [
+						"#2a2420"
+					],
+					"armor_color": [
+						"#a05a3a",
+						"#c8a060"
+					]
+				}
+			],
+			"quest_giver": [
+				{
+					"shirt": [
+						"longsleeve"
+					],
+					"armor": [
+						"none"
+					],
+					"legs": [
+						"pants",
+						"skirt"
+					],
+					"feet": [
+						"shoes",
+						"boots"
+					],
+					"cloth1": [
+						"#6a3aa8",
+						"#2a8a7a",
+						"#a02a2a",
+						"#3a5ab0"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#e8e0d0"
+					]
+				},
+				{
+					"shirt": [
+						"vneck"
+					],
+					"armor": [
+						"leather"
+					],
+					"legs": [
+						"leggings"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#c0602a",
+						"#e8c040"
+					],
+					"cloth2": [
+						"#2a2420"
+					],
+					"armor_color": [
+						"#a05a3a"
+					]
+				}
+			],
+			"commoner": [
+				{
+					"shirt": [
+						"shortsleeve",
+						"longsleeve"
+					],
+					"armor": [
+						"none"
+					],
+					"legs": [
+						"pants",
+						"shorts",
+						"skirt"
+					],
+					"feet": [
+						"shoes",
+						"sandals"
+					],
+					"cloth1": [
+						"#e8e0d0",
+						"#c0602a",
+						"#3f7a3a",
+						"#e8c040",
+						"#4a4a55"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#2a2420",
+						"#e8e0d0"
+					]
+				},
+				{
+					"shirt": [
+						"vneck"
+					],
+					"armor": [
+						"none"
+					],
+					"legs": [
+						"leggings",
+						"pants"
+					],
+					"feet": [
+						"boots",
+						"sandals"
+					],
+					"cloth1": [
+						"#2a8a7a",
+						"#a02a2a",
+						"#6a3aa8"
+					],
+					"cloth2": [
+						"#2a2420"
+					]
+				}
+			],
+			"companion": [
+				{
+					"shirt": [
+						"longsleeve"
+					],
+					"armor": [
+						"leather",
+						"plate",
+						"none"
+					],
+					"legs": [
+						"pants",
+						"leggings"
+					],
+					"feet": [
+						"boots"
+					],
+					"cloth1": [
+						"#a02a2a",
+						"#3f7a3a",
+						"#3a5ab0",
+						"#6a3aa8",
+						"#c0602a"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#2a2420"
+					]
+				}
+			],
+			"traveller": [
+				{
+					"shirt": [
+						"longsleeve",
+						"shortsleeve"
+					],
+					"armor": [
+						"none",
+						"leather"
+					],
+					"legs": [
+						"pants",
+						"leggings"
+					],
+					"feet": [
+						"boots",
+						"sandals"
+					],
+					"cloth1": [
+						"#e8e0d0",
+						"#c0602a",
+						"#3f7a3a",
+						"#e8c040",
+						"#2a8a7a"
+					],
+					"cloth2": [
+						"#4a4a55",
+						"#2a2420"
+					],
+					"armor_color": [
+						"#a05a3a",
+						"#c8a060"
+					]
+				}
+			]
+		}
 	}
 }

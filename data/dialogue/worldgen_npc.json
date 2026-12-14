@@ -1,0 +1,13 @@
+{
+	"format": 1,
+	"_doc": "Any person of a generated campaign. Built by scripts/worldgen/worldgen_talk.gd from the unit talked to (its units.json 'npc') and data/worldgen/lines.json.",
+	"folder": "Generated campaigns",
+	"generated": "worldgen_npc",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[generated at runtime]"
+		}
+	}
+}

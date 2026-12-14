@@ -70,6 +70,13 @@ var shop_stock: Dictionary = {}   # shop id -> {item: qty}; created on first vis
 
 
 func _ready() -> void:
+	load_content()
+	inventory_changed.connect(_auto_quests)
+	reset()
+
+
+## Reads every data table (again: after a campaign was generated in this run, scripts/tests/worldgen_test.gd).
+func load_content() -> void:
 	units_db = load_json("res://data/units.json")
 	abilities_db = load_json("res://data/abilities.json")
 	surfaces_db = load_json("res://data/surfaces.json")
@@ -89,9 +96,7 @@ func _ready() -> void:
 	quests_db = load_json("res://data/quests.json")
 	quest_files = QuestBook.load_all()
 	factions_db = load_json("res://data/factions.json")
-	inventory_changed.connect(_auto_quests)
 	_merge_ruleset_content()
-	reset()
 
 
 ## New game: clear flags/rooms and load the starting inventory.

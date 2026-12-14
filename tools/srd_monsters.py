@@ -38,6 +38,7 @@ PICK = {
     "thug": ("tough", 24, "m_thug", 1.05, "aggressive"),
     "thug_boss": ("tough-boss", 24, "m_thug", 1.1, "aggressive"),
     "scout": ("scout", 24, "m_scout", 1.0, "ranged"),
+    "commoner": ("commoner", 24, "m_scout", 1.0, "cautious"),
     "spy": ("spy", 24, "m_spy", 1.0, "trickster"),
     "veteran": ("warrior-veteran", 24, "m_veteran", 1.0, "aggressive"),
     "berserker": ("berserker", 24, "m_berserker", 1.05, "aggressive"),

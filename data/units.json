@@ -1851,7 +1851,9 @@
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Stone Giant), CR 7; not simulated: Stone Camouflage",
-		"ai": {},
+		"ai": {
+
+		},
 		"ambush_dc": 15
 	},
 	"treant": {
@@ -1967,7 +1969,7 @@
 			"mimic_bite"
 		],
 		"sprite": "dcss_jelly",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "hold",
 		"sight": 7,
 		"immune": [
@@ -1979,7 +1981,7 @@
 		"name": "Manticore",
 		"hp": 68,
 		"ac": 11,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 17,
 			"dex": 16,
@@ -2008,7 +2010,7 @@
 		"name": "Harpy",
 		"hp": 38,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 12,
 			"dex": 13,
@@ -2024,7 +2026,7 @@
 			"harpy_club"
 		],
 		"sprite": "dcss_harpy",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "trickster",
 		"sight": 7,
 		"passives": [
@@ -2036,7 +2038,7 @@
 		"name": "Owlbear",
 		"hp": 59,
 		"ac": 12,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 20,
 			"dex": 12,
@@ -2064,7 +2066,7 @@
 		"name": "Wyvern",
 		"hp": 110,
 		"ac": 13,
-		"speed": 24.0,
+		"speed": 24,
 		"stats": {
 			"str": 19,
 			"dex": 10,
@@ -2118,7 +2120,7 @@
 		"name": "Ape",
 		"hp": 19,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 16,
 			"dex": 14,
@@ -2134,7 +2136,7 @@
 			"ape_rock"
 		],
 		"sprite": "dcss_black_bear",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -2146,7 +2148,7 @@
 		"name": "Elephant",
 		"hp": 76,
 		"ac": 13,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 22,
 			"dex": 9,
@@ -2162,7 +2164,7 @@
 			"elephant_stomp"
 		],
 		"sprite": "dcss_elephant",
-		"scale": 2.0,
+		"scale": 2,
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Elephant), CR 4; not simulated: Trampling Charge"
@@ -2171,7 +2173,7 @@
 		"name": "Griffon",
 		"hp": 59,
 		"ac": 10,
-		"speed": 24.0,
+		"speed": 24,
 		"stats": {
 			"str": 18,
 			"dex": 15,
@@ -2199,7 +2201,7 @@
 		"name": "Tyrannosaurus Rex",
 		"hp": 136,
 		"ac": 13,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 25,
 			"dex": 10,
@@ -2227,7 +2229,7 @@
 		"name": "Young White Dragon",
 		"hp": 133,
 		"ac": 17,
-		"speed": 24.0,
+		"speed": 24,
 		"stats": {
 			"str": 18,
 			"dex": 10,
@@ -2259,7 +2261,7 @@
 		"name": "Vampire, Vampire Form",
 		"hp": 144,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 18,
 			"dex": 18,
@@ -2276,7 +2278,7 @@
 			"vampire_charm"
 		],
 		"sprite": "dcss_vampire",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -2293,7 +2295,7 @@
 		"name": "Mummy",
 		"hp": 58,
 		"ac": 12,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 16,
 			"dex": 8,
@@ -2309,7 +2311,7 @@
 			"mummy_dreadful_glare"
 		],
 		"sprite": "dcss_bog_body",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -2328,7 +2330,7 @@
 		"name": "Bandit",
 		"hp": 11,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 11,
 			"dex": 12,
@@ -2344,7 +2346,7 @@
 			"srd_bandit_light_crossbow"
 		],
 		"sprite": "dcss_human",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Bandit), CR 0.125"
@@ -2353,7 +2355,7 @@
 		"name": "Bandit Captain",
 		"hp": 65,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 15,
 			"dex": 16,
@@ -2369,7 +2371,7 @@
 			"bandit_captain_dagger"
 		],
 		"sprite": "dcss_human",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -2381,7 +2383,7 @@
 		"name": "Giant Rat",
 		"hp": 7,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 7,
 			"dex": 15,
@@ -2408,7 +2410,7 @@
 		"name": "Giant Centipede",
 		"hp": 4,
 		"ac": 11,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 5,
 			"dex": 14,
@@ -2432,7 +2434,7 @@
 		"name": "Stirge",
 		"hp": 2,
 		"ac": 11,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 4,
 			"dex": 16,
@@ -2456,7 +2458,7 @@
 		"name": "Giant Constrictor Snake",
 		"hp": 60,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 19,
 			"dex": 14,
@@ -2481,7 +2483,7 @@
 		"name": "Wraith",
 		"hp": 67,
 		"ac": 10,
-		"speed": 18.0,
+		"speed": 18,
 		"stats": {
 			"str": 6,
 			"dex": 16,
@@ -2496,7 +2498,7 @@
 			"wraith_life_drain"
 		],
 		"sprite": "dcss_shadow_wraith",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -2517,7 +2519,7 @@
 		"name": "Hell Hound",
 		"hp": 45,
 		"ac": 14,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 17,
 			"dex": 12,
@@ -2533,7 +2535,7 @@
 			"hell_hound_fire_breath"
 		],
 		"sprite": "dcss_hell_hound",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"immune": [
@@ -2548,7 +2550,7 @@
 		"name": "Gargoyle",
 		"hp": 52,
 		"ac": 15,
-		"speed": 18.0,
+		"speed": 18,
 		"stats": {
 			"str": 15,
 			"dex": 11,
@@ -2564,7 +2566,7 @@
 			"gargoyle_claws"
 		],
 		"sprite": "dcss_ushabti",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -2582,7 +2584,7 @@
 		"name": "Swarm of Poisonous Snakes",
 		"hp": 36,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 8,
 			"dex": 18,
@@ -2597,7 +2599,7 @@
 			"swarm_of_poisonous_snakes_bites"
 		],
 		"sprite": "dcss_adder",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -2609,7 +2611,7 @@
 		"name": "Shambling Mound",
 		"hp": 136,
 		"ac": 16,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 18,
 			"dex": 8,
@@ -2643,7 +2645,7 @@
 		"name": "Death Dog",
 		"hp": 39,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 15,
 			"dex": 14,
@@ -2658,7 +2660,7 @@
 			"death_dog_bite"
 		],
 		"sprite": "dcss_hell_hound",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -2685,7 +2687,7 @@
 			"animated_armor_slam"
 		],
 		"sprite": "dcss_phantasmal_warrior",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"immune": [
@@ -2701,7 +2703,7 @@
 		"name": "Air Elemental",
 		"hp": 90,
 		"ac": 10,
-		"speed": 27.0,
+		"speed": 27,
 		"stats": {
 			"str": 14,
 			"dex": 20,
@@ -2736,7 +2738,7 @@
 		"name": "Fire Elemental",
 		"hp": 102,
 		"ac": 10,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 10,
 			"dex": 17,
@@ -2770,7 +2772,7 @@
 		"name": "Water Elemental",
 		"hp": 114,
 		"ac": 12,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 18,
 			"dex": 14,
@@ -2805,7 +2807,7 @@
 		"name": "Earth Elemental",
 		"hp": 126,
 		"ac": 18,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 20,
 			"dex": 8,
@@ -2841,7 +2843,7 @@
 		"name": "Unicorn",
 		"hp": 67,
 		"ac": 10,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 18,
 			"dex": 14,
@@ -2873,7 +2875,7 @@
 		"name": "Crocodile",
 		"hp": 19,
 		"ac": 12,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 15,
 			"dex": 10,
@@ -2897,7 +2899,7 @@
 		"name": "Giant Crab",
 		"hp": 13,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 13,
 			"dex": 15,
@@ -2912,7 +2914,7 @@
 			"giant_crab_claw"
 		],
 		"sprite": "dcss_fire_crab",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Giant Crab), CR 0.125; not simulated: Amphibious"
@@ -2921,7 +2923,7 @@
 		"name": "Shrieker",
 		"hp": 13,
 		"ac": 10,
-		"speed": 0.0,
+		"speed": 0,
 		"stats": {
 			"str": 1,
 			"dex": 1,
@@ -2943,7 +2945,7 @@
 		"name": "Boar",
 		"hp": 11,
 		"ac": 11,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 13,
 			"dex": 11,
@@ -2967,7 +2969,7 @@
 		"name": "Giant Boar",
 		"hp": 42,
 		"ac": 12,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 17,
 			"dex": 10,
@@ -2991,7 +2993,7 @@
 		"name": "Hyena",
 		"hp": 5,
 		"ac": 10,
-		"speed": 15.0,
+		"speed": 15,
 		"stats": {
 			"str": 11,
 			"dex": 13,
@@ -3018,7 +3020,7 @@
 		"name": "Black Bear",
 		"hp": 19,
 		"ac": 11,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 15,
 			"dex": 10,
@@ -3034,7 +3036,7 @@
 			"black_bear_claws"
 		],
 		"sprite": "dcss_black_bear",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"passives": [
@@ -3046,7 +3048,7 @@
 		"name": "Giant Scorpion",
 		"hp": 52,
 		"ac": 14,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 15,
 			"dex": 13,
@@ -3074,7 +3076,7 @@
 		"name": "Poisonous Snake",
 		"hp": 2,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 2,
 			"dex": 16,
@@ -3098,7 +3100,7 @@
 		"name": "Hawk",
 		"hp": 1,
 		"ac": 10,
-		"speed": 18.0,
+		"speed": 18,
 		"stats": {
 			"str": 5,
 			"dex": 16,
@@ -3122,7 +3124,7 @@
 		"name": "Flesh Golem",
 		"hp": 93,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 19,
 			"dex": 9,
@@ -3155,7 +3157,7 @@
 		"name": "Sprite",
 		"hp": 2,
 		"ac": 11,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 3,
 			"dex": 18,
@@ -3181,7 +3183,7 @@
 		"name": "Swarm of Rats",
 		"hp": 24,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 9,
 			"dex": 11,
@@ -3196,7 +3198,7 @@
 			"swarm_of_rats_bites"
 		],
 		"sprite": "dcss_zombie_rat",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -3208,7 +3210,7 @@
 		"name": "Swarm of Bats",
 		"hp": 22,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 5,
 			"dex": 15,
@@ -3223,7 +3225,7 @@
 			"swarm_of_bats_bites"
 		],
 		"sprite": "dcss_bat",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -3235,7 +3237,7 @@
 		"name": "Swarm of Insects",
 		"hp": 22,
 		"ac": 11,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 3,
 			"dex": 13,
@@ -3250,7 +3252,7 @@
 			"swarm_of_insects_bites"
 		],
 		"sprite": "dcss_killer_bee",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -3262,7 +3264,7 @@
 		"name": "Imp",
 		"hp": 10,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 6,
 			"dex": 17,
@@ -3297,7 +3299,7 @@
 		"name": "Saber-Toothed Tiger",
 		"hp": 52,
 		"ac": 10,
-		"speed": 12.0,
+		"speed": 12,
 		"stats": {
 			"str": 18,
 			"dex": 14,
@@ -3322,7 +3324,7 @@
 		"name": "Hezrou",
 		"hp": 136,
 		"ac": 13,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 19,
 			"dex": 17,
@@ -3360,7 +3362,7 @@
 		"name": "Wererat, Hybrid Form",
 		"hp": 33,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 10,
 			"dex": 15,
@@ -3377,7 +3379,7 @@
 			"wererat_hand_crossbow"
 		],
 		"sprite": "dcss_zombie_rat",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "trickster",
 		"sight": 7,
 		"immune": [
@@ -3392,7 +3394,7 @@
 		"name": "Giant Eagle",
 		"hp": 26,
 		"ac": 10,
-		"speed": 24.0,
+		"speed": 24,
 		"stats": {
 			"str": 16,
 			"dex": 17,
@@ -3420,7 +3422,7 @@
 		"name": "Deep Gnome (Svirfneblin)",
 		"hp": 16,
 		"ac": 13,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 15,
 			"dex": 14,
@@ -3445,7 +3447,7 @@
 		"name": "Ochre Jelly",
 		"hp": 45,
 		"ac": 10,
-		"speed": 3.0,
+		"speed": 3,
 		"stats": {
 			"str": 15,
 			"dex": 6,
@@ -3476,7 +3478,7 @@
 		"name": "Black Pudding",
 		"hp": 85,
 		"ac": 10,
-		"speed": 6.0,
+		"speed": 6,
 		"stats": {
 			"str": 16,
 			"dex": 5,
@@ -3506,7 +3508,7 @@
 		"name": "Gray Ooze",
 		"hp": 22,
 		"ac": 10,
-		"speed": 3.0,
+		"speed": 3,
 		"stats": {
 			"str": 12,
 			"dex": 6,
@@ -3535,7 +3537,7 @@
 		"name": "Ice Mephit",
 		"hp": 21,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 7,
 			"dex": 13,
@@ -3568,7 +3570,7 @@
 		"name": "Magma Mephit",
 		"hp": 22,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 8,
 			"dex": 12,
@@ -3600,7 +3602,7 @@
 		"name": "Dust Mephit",
 		"hp": 17,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 5,
 			"dex": 14,
@@ -3631,7 +3633,7 @@
 		"name": "Steam Mephit",
 		"hp": 21,
 		"ac": 10,
-		"speed": 9.0,
+		"speed": 9,
 		"stats": {
 			"str": 5,
 			"dex": 11,
@@ -3675,7 +3677,7 @@
 			"lemure_fist"
 		],
 		"sprite": "dcss_ufetubus",
-		"scale": 1.0,
+		"scale": 1,
 		"role": "aggressive",
 		"sight": 7,
 		"resists": [
@@ -3686,5 +3688,3209 @@
 			"poison"
 		],
 		"srd": "SRD 5.1 (Lemure), CR 0; not simulated: Devil's Sight, Hellish Rejuvenation"
+	},
+	"commoner": {
+		"name": "Commoner",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"sprite": "m_scout",
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Commoner), CR 0; not simulated: Training"
+	},
+	"gen_example_p1": {
+		"name": "Indirra",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#2a7a5a",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p1"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p2": {
+		"name": "Katrin",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "buzzcut",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#8a5a30",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#2a2420",
+				"armor": "#b04040",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p2"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p3": {
+		"name": "Tristan",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "cornrows",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#6a3aa8",
+				"cloth1": "#2a2420",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p3"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p4": {
+		"name": "Vidarna",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#2a7a5a",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p4"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p5": {
+		"name": "Owena",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "shorts",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#e8d070",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#4a6ab0",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p5"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p6": {
+		"name": "Kotama",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bedhead",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "shorts",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#c08a40",
+				"cloth1": "#4a4a55",
+				"cloth2": "#e8e0d0",
+				"armor": "#b04040",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p6"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p7": {
+		"name": "Solana",
+		"hp": 16,
+		"ac": 11,
+		"speed": 9,
+		"stats": {
+			"str": 11,
+			"dex": 14,
+			"con": 12,
+			"int": 11,
+			"wis": 13,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"scout_shortsword",
+			"scout_longbow"
+		],
+		"scale": 1,
+		"role": "ranged",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#c08a40",
+				"cloth1": "#c0602a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p7"
+		},
+		"generated": "example",
+		"stat_block": "scout",
+		"allegiance": "gen_example_f4"
+	},
+	"gen_example_p8": {
+		"name": "Setara",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#2a7a5a",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#e8e0d0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p8"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p9": {
+		"name": "Myrtle",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#6a3aa8",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p9"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p10": {
+		"name": "Tahuta",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#f0f0f0",
+				"cloth1": "#2a2420",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p10"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p11": {
+		"name": "Faraza",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "flat_top_fade",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#2a7a5a",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p11"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p12": {
+		"name": "Elli",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bangs",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#2a1a10",
+				"cloth1": "#2a8a7a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p12"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p13": {
+		"name": "Sidan",
+		"hp": 16,
+		"ac": 11,
+		"speed": 9,
+		"stats": {
+			"str": 11,
+			"dex": 14,
+			"con": 12,
+			"int": 11,
+			"wis": 13,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"scout_shortsword",
+			"scout_longbow"
+		],
+		"scale": 1,
+		"role": "ranged",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "curly_short",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#a02a2a",
+				"cloth1": "#e8c040",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p13"
+		},
+		"generated": "example",
+		"stat_block": "scout",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p14": {
+		"name": "Keyshia",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#2a7a5a",
+				"cloth1": "#c0602a",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p14"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p15": {
+		"name": "Tegan",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#2a7a5a",
+				"cloth1": "#2a2420",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p15"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p16": {
+		"name": "Artiga",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curly_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#a02a2a",
+				"cloth1": "#e8c040",
+				"cloth2": "#e8e0d0",
+				"armor": "#4a6ab0",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p16"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p17": {
+		"name": "Ditani",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "cornrows",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#5a3420",
+				"cloth1": "#a02a2a",
+				"cloth2": "#e8e0d0",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p17"
+		},
+		"generated": "example",
+		"stat_block": "acolyte",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p18": {
+		"name": "Irsia",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#f0f0f0",
+				"cloth1": "#c0602a",
+				"cloth2": "#4a4a55",
+				"armor": "#5a5a66",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p18"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p19": {
+		"name": "Rhoddri",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bedhead",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#2a7a5a",
+				"cloth1": "#c0602a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p19"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p20": {
+		"name": "Ibrahem",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "legion",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#5a3420",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p20"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p21": {
+		"name": "Mila",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "legion",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#c08a40",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p21"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p22": {
+		"name": "Reema",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "none",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#6a3aa8",
+				"cloth1": "#c0602a",
+				"cloth2": "#4a4a55",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p22"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p23": {
+		"name": "Menna",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "shorts",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#f0f0f0",
+				"cloth1": "#4a4a55",
+				"cloth2": "#4a4a55",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p23"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p24": {
+		"name": "Perella",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#5a3420",
+				"cloth1": "#c0602a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p24"
+		},
+		"generated": "example",
+		"stat_block": "acolyte",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p25": {
+		"name": "Kara",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#5a3420",
+				"cloth1": "#e8c040",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p25"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p26": {
+		"name": "Talan",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bob",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#2a1a10",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p26"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p27": {
+		"name": "Aeddon",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "legion",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#a02a2a",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p27"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p28": {
+		"name": "Zura",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "dreadlocks_short",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#8a5a30",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p28"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p29": {
+		"name": "Khulan",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#e8e0d0",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p29"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p30": {
+		"name": "Mayatanay",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#f0f0f0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p30"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p31": {
+		"name": "Razeena",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#5a3420",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p31"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p32": {
+		"name": "Nanda",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curly_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "shorts",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#f0f0f0",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#4a4a55",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p32"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p33": {
+		"name": "Taylah",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#3a5ab0",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#e8e0d0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p33"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f5"
+	},
+	"gen_example_p34": {
+		"name": "Mitunu",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "cornrows",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#3a5ab0",
+				"cloth1": "#c0602a",
+				"cloth2": "#2a2420",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p34"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p35": {
+		"name": "Pearce",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#6a3aa8",
+				"cloth1": "#c0602a",
+				"cloth2": "#4a4a55",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p35"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p36": {
+		"name": "Kione",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#2a7a5a",
+				"cloth1": "#2a2420",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p36"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p37": {
+		"name": "Kalidas",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#a02a2a",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p37"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p38": {
+		"name": "Kinzura",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#3a5ab0",
+				"cloth1": "#2a8a7a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p38"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p39": {
+		"name": "Cadigan",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#5a3420",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p39"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p40": {
+		"name": "Willa",
+		"hp": 16,
+		"ac": 11,
+		"speed": 9,
+		"stats": {
+			"str": 11,
+			"dex": 14,
+			"con": 12,
+			"int": 11,
+			"wis": 13,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"scout_shortsword",
+			"scout_longbow"
+		],
+		"scale": 1,
+		"role": "ranged",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#c08a40",
+				"cloth1": "#a02a2a",
+				"cloth2": "#e8e0d0",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p40"
+		},
+		"generated": "example",
+		"stat_block": "scout",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p41": {
+		"name": "Kenrick",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "flat_top_fade",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#8a5a30",
+				"cloth1": "#2a8a7a",
+				"cloth2": "#e8e0d0",
+				"armor": "#5a5a66",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p41"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f6"
+	},
+	"gen_example_p42": {
+		"name": "Dotani",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "cornrows",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#c08a40",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p42"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p43": {
+		"name": "Gamanna",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#2a1a10",
+				"cloth1": "#3f7a3a",
+				"cloth2": "#4a4a55",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p43"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p44": {
+		"name": "Lucia",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c98e62",
+				"hair": "#5a3420",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p44"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p45": {
+		"name": "Kendi",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a1a10",
+				"cloth1": "#2a8a7a",
+				"cloth2": "#e8e0d0",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p45"
+		},
+		"generated": "example",
+		"stat_block": "acolyte",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p46": {
+		"name": "Jemshida",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "dreadlocks_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#a02a2a",
+				"cloth1": "#2a8a7a",
+				"cloth2": "#2a2420",
+				"armor": "#5a5a66",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p46"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p47": {
+		"name": "Mai",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "hold",
+		"sight": 7,
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#c08a40",
+				"cloth1": "#4a4a55",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p47"
+		},
+		"generated": "example",
+		"stat_block": "guard",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p48": {
+		"name": "Nia",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curly_short",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#8a5a30",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p48"
+		},
+		"generated": "example",
+		"stat_block": "commoner",
+		"wander": 2,
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p49": {
+		"name": "Atani",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bedhead",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#8a5a30",
+				"cloth1": "#c0602a",
+				"cloth2": "#2a2420",
+				"armor": "#a05a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p49"
+		},
+		"generated": "example",
+		"stat_block": "acolyte",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p50": {
+		"name": "Kendalanu",
+		"ac": 10,
+		"speed": 9,
+		"color": "#4a4a5a",
+		"stats": {
+			"str": 8,
+			"dex": 15,
+			"con": 14,
+			"int": 13,
+			"wis": 12,
+			"cha": 10
+		},
+		"class": "rogue",
+		"level": 1,
+		"equipment": {
+			"weapon": "shortsword",
+			"armor": "leather_armor",
+			"ranged": "shortbow"
+		},
+		"skills": [
+			"stealth",
+			"sleight_of_hand"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#f0f0f0",
+				"cloth1": "#c0602a",
+				"cloth2": "#4a4a55",
+				"armor": "#4a6ab0",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p50"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p51": {
+		"name": "Adda",
+		"ac": 10,
+		"speed": 9,
+		"color": "#5a8a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 12,
+			"wis": 15,
+			"cha": 10
+		},
+		"class": "druid",
+		"level": 1,
+		"equipment": {
+			"weapon": "quarterstaff",
+			"armor": "leather_armor",
+			"shield": "shield"
+		},
+		"skills": [
+			"nature",
+			"medicine"
+		],
+		"choices": [
+			"order_magician"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "flat_top_fade",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#2a7a5a",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p51"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p52": {
+		"name": "Jihan",
+		"ac": 10,
+		"speed": 9,
+		"color": "#c93a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		},
+		"class": "sorcerer",
+		"level": 1,
+		"equipment": {
+			"weapon": "dagger",
+			"accessory": "fire_wand"
+		},
+		"skills": [
+			"arcana",
+			"persuasion"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#a02a2a",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p52"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f1"
+	},
+	"gen_example_p53": {
+		"name": "Alban",
+		"ac": 10,
+		"speed": 9,
+		"color": "#d0a040",
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 13,
+			"int": 8,
+			"wis": 14,
+			"cha": 12
+		},
+		"class": "monk",
+		"level": 1,
+		"equipment": {
+			"weapon": "spear"
+		},
+		"skills": [
+			"acrobatics",
+			"stealth"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "cornrows",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#2a1a10",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#2a2420",
+				"armor": "#5a5a66",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p53"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p54": {
+		"name": "Deshi",
+		"ac": 10,
+		"speed": 9,
+		"color": "#8a5ac9",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 14,
+			"int": 16,
+			"wis": 12,
+			"cha": 10
+		},
+		"class": "wizard",
+		"level": 1,
+		"equipment": {
+			"weapon": "quarterstaff",
+			"accessory": "fire_wand"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#3a5ab0",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#5a5a66",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p54"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p55": {
+		"name": "Seleeku",
+		"ac": 10,
+		"speed": 10.5,
+		"color": "#6a2a8a",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 12,
+			"wis": 10,
+			"cha": 15
+		},
+		"class": "warlock",
+		"level": 1,
+		"equipment": {
+			"weapon": "sickle",
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"arcana",
+			"deception"
+		],
+		"choices": [
+			"inv_agonizing"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a26a44",
+				"hair": "#5a3420",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#4a4a55",
+				"armor": "#b04040",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p55"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f2"
+	},
+	"gen_example_p56": {
+		"name": "Abram",
+		"ac": 10,
+		"speed": 9,
+		"color": "#c93a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 12,
+			"cha": 15
+		},
+		"class": "sorcerer",
+		"level": 1,
+		"equipment": {
+			"weapon": "dagger",
+			"accessory": "fire_wand"
+		},
+		"skills": [
+			"arcana",
+			"persuasion"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#3a5ab0",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#ffffff",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p56"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p57": {
+		"name": "Keelan",
+		"ac": 10,
+		"speed": 9,
+		"color": "#5a8a3a",
+		"stats": {
+			"str": 8,
+			"dex": 13,
+			"con": 14,
+			"int": 12,
+			"wis": 15,
+			"cha": 10
+		},
+		"class": "druid",
+		"level": 1,
+		"equipment": {
+			"weapon": "quarterstaff",
+			"armor": "leather_armor",
+			"shield": "shield"
+		},
+		"skills": [
+			"nature",
+			"medicine"
+		],
+		"choices": [
+			"order_magician"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#c08a40",
+				"cloth1": "#3a5ab0",
+				"cloth2": "#2a2420",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p57"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p58": {
+		"name": "Morgan",
+		"ac": 10,
+		"speed": 10.5,
+		"color": "#6a2a8a",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 12,
+			"wis": 10,
+			"cha": 15
+		},
+		"class": "warlock",
+		"level": 1,
+		"equipment": {
+			"weapon": "sickle",
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"arcana",
+			"deception"
+		],
+		"choices": [
+			"inv_agonizing"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "curly_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3420",
+				"hair": "#2a1a10",
+				"cloth1": "#6a3aa8",
+				"cloth2": "#4a4a55",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p58"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p59": {
+		"name": "Dismashk",
+		"ac": 10,
+		"speed": 10.5,
+		"color": "#6a2a8a",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 12,
+			"wis": 10,
+			"cha": 15
+		},
+		"class": "warlock",
+		"level": 1,
+		"equipment": {
+			"weapon": "sickle",
+			"armor": "leather_armor"
+		},
+		"skills": [
+			"arcana",
+			"deception"
+		],
+		"choices": [
+			"inv_agonizing"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "leather",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#f6d6bd",
+				"hair": "#6a3aa8",
+				"cloth1": "#a02a2a",
+				"cloth2": "#4a4a55",
+				"armor": "#c8a060",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"npc": {
+			"campaign": "example",
+			"id": "p59"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f3"
+	},
+	"gen_example_p60": {
+		"name": "Sinosu",
+		"ac": 10,
+		"equipment": {
+			"weapon": "longsword",
+			"armor": "chain_mail",
+			"shield": "shield",
+			"ranged": "light_crossbow"
+		},
+		"speed": 9,
+		"color": "#4a7ac9",
+		"stats": {
+			"str": 16,
+			"dex": 12,
+			"con": 15,
+			"int": 8,
+			"wis": 10,
+			"cha": 12
+		},
+		"class": "fighter",
+		"level": 1,
+		"skills": [
+			"persuasion"
+		],
+		"choices": [
+			"style_dueling"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "leggings",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a4a2e",
+				"hair": "#e8d070",
+				"cloth1": "#a02a2a",
+				"cloth2": "#2a2420",
+				"armor": "#4a6ab0",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"resists": [
+			"poison"
+		],
+		"npc": {
+			"campaign": "example",
+			"id": "p60"
+		},
+		"generated": "example",
+		"allegiance": "gen_example_f3"
 	}
 }

@@ -73,6 +73,8 @@ func start(dialogue_id: String) -> void:
 		return
 	if str(data.get("generated", "")).begins_with("noir_"):
 		data = NoirStory.build(str(data["generated"]), data, context)
+	elif str(data.get("generated", "")).begins_with("worldgen_"):   # generated campaign people (scripts/worldgen/worldgen_talk.gd)
+		data = WorldgenTalk.build(str(data["generated"]), data, context)
 	start_data(data)
 
 

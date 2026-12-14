@@ -424,6 +424,7 @@ static func validate() -> Array:
 	_check_sidequest_sources(p)
 	_check_monster_sprites(p)
 	p.append_array(WorldgenLines.validate())
+	p.append_array(WorldgenPeople.validate_tables())
 	return p
 
 

@@ -144,12 +144,51 @@ func _build_town(tid: String) -> void:
 	_box(w, w, false, true, str(bio.get("wall", CEMENT)))
 	_dress(bio, w, hash(_cid + tid))
 	_spawn("Start", "start", Vector3(0, 0, w / 2 - 2))
+	_place_people(tid, w)
 	var ex := RoomExit.new()
 	ex.to_room = "@world_map"
 	ex.to_spawn = "at_" + tid
 	ex.label = "World map"
 	ex.radius = 1.2
 	_marker("ToMap", ex, Vector3(0, 0, w / 2 + 0.6))
+
+
+## The settlement's people (world.json "people" with this town) as neutral UnitSpawns that talk through the
+## generated dialogue (data/dialogue/worldgen_npc.json). Shop, inn and quest people stand in a row before the
+## buildings, guards flank the way out, companions and commoners fill two columns beside the middle lane.
+func _place_people(tid: String, w: float) -> void:
+	var h := w / 2.0
+	var ppl: Dictionary = _world.get("people", {})
+	var here: Array = ppl.keys().filter(func(pid): return str(ppl[pid].get("town", "")) == tid)
+	here.sort_custom(func(a, b): return int(str(a).substr(1)) < int(str(b).substr(1)))
+	var front: Array = [Vector3(-1.6, 0, -h + 3.8), Vector3(0, 0, -h + 3.8), Vector3(1.6, 0, -h + 3.8)]
+	var mid: Array = []
+	var z := -h + 5.2
+	while z <= h - 3.2:
+		mid.append(Vector3(-1.6, 0, z))
+		mid.append(Vector3(1.6, 0, z))
+		z += 1.4
+	var gates: Array = [Vector3(-1.7, 0, h - 1.0), Vector3(1.7, 0, h - 1.0)]
+	var extra := 0
+	for role in ["shopkeeper", "innkeeper", "quest_giver", "guard", "companion", "commoner"]:
+		for pid in here:
+			if str(ppl[pid].get("role", "")) != role:
+				continue
+			var pos: Vector3
+			if role == "guard" and not gates.is_empty():
+				pos = gates.pop_front()
+			elif role in ["shopkeeper", "innkeeper", "quest_giver"] and not front.is_empty():
+				pos = front.pop_front()
+			elif not mid.is_empty():
+				pos = mid.pop_front()
+			elif not front.is_empty():
+				pos = front.pop_front()
+			else:   # more people than places: a further column (may stand among the scenery)
+				pos = Vector3(-2.8 if extra % 2 == 0 else 2.8, 0, -h + 3.8 + 1.4 * (extra / 2))
+				extra += 1
+			var u := _unit("Npc_" + str(pid), WorldgenPeople.unit_id(_cid, str(pid)), pos, "neutral", "hold")
+			u.dialogue = "worldgen_npc"
+			u.wander = float(ppl[pid].get("wander", 0.0))
 
 
 ## data/biomes.json entry for a terrain id (falls back to "plains", then {}).

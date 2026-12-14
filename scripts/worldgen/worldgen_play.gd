@@ -7,6 +7,7 @@ class_name WorldgenPlay
 ## Text comes from the line banks (WorldgenLines); generated files are named gen_<id>_* and replaced on regenerate.
 
 const EVENTS := "res://data/events"
+const UNITS := "res://data/units.json"
 const DIALOGUE := "res://data/dialogue"
 const CAMP_ROOM := "camp"
 const CAMP_SPAWN := "seat_1"
@@ -30,8 +31,11 @@ static func adventure(camp: Dictionary, id: String, adv: Dictionary) -> void:
 	var start_tid := str(camp.get("start", {}).get("town", ""))
 	adv["room"] = CAMP_ROOM
 	adv["spawn"] = CAMP_SPAWN
-	adv["companions"] = []   # never the demo party: the player's character (plus generated companions, if any)
-	adv["roster"] = []
+	# Never the demo party: the player's character plus the generated companions who start with them.
+	var ppl: Dictionary = camp.get("people", {})
+	var starters: Array = ppl.keys().filter(func(pid): return ppl[pid].get("starts_with_party", false)).map(func(pid): return WorldgenPeople.unit_id(id, pid))
+	adv["companions"] = starters
+	adv["roster"] = starters.duplicate()
 	adv["inventory"] = {"healing_potion": 2}
 	adv["rooms"] = [CAMP_ROOM] + adv.get("rooms", [])
 	adv["start_event"] = "gen_%s_start" % id
@@ -43,6 +47,20 @@ static func adventure(camp: Dictionary, id: String, adv: Dictionary) -> void:
 		"commands": [
 			{"cmd": "text", "text": WorldgenLines.pick("hook", "*", id + "_hook", slots, "→ %s" % slots["town"])},
 			{"cmd": "set_flag", "flag": "quest_gen_%s_hook" % id, "value": 1}]})
+
+
+## Writes every generated person into data/units.json as gen_<id>_<person> (replacing this campaign's earlier ones).
+static func units(camp: Dictionary, id: String) -> void:
+	var uj := CampaignGen._read(UNITS)
+	for k in uj.keys():
+		if str(k).begins_with("gen_%s_" % id):
+			uj.erase(k)
+	var base := uj.duplicate()
+	var ppl: Dictionary = camp.get("people", {})
+	for pid in ppl:
+		var fid := str(ppl[pid].get("faction", ""))
+		uj[WorldgenPeople.unit_id(id, pid)] = WorldgenPeople.unit_def(id, pid, ppl[pid], base, CampaignGen.faction_id(id, fid) if fid != "" else "")
+	CampaignGen._write_json(UNITS, uj)
 
 
 ## Adds the generated quests: the hook (reach the start settlement).
