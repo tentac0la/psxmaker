@@ -1851,9 +1851,7 @@
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Stone Giant), CR 7; not simulated: Stone Camouflage",
-		"ai": {
-
-		},
+		"ai": {},
 		"ambush_dc": 15
 	},
 	"treant": {
@@ -1948,5 +1946,1745 @@
 			"multiattack_2"
 		],
 		"srd": "SRD 5.1 (Lizardfolk), CR 0.5; not simulated: Hold Breath"
+	},
+	"mimic": {
+		"name": "Mimic",
+		"hp": 58,
+		"ac": 11,
+		"speed": 4.5,
+		"stats": {
+			"str": 17,
+			"dex": 12,
+			"con": 15,
+			"int": 5,
+			"wis": 13,
+			"cha": 8
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"mimic_pseudopod",
+			"mimic_bite"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "hold",
+		"sight": 7,
+		"immune": [
+			"acid"
+		],
+		"srd": "SRD 5.1 (Mimic), CR 2; not simulated: Shapechanger, Adhesive (Object Form Only), False Appearance (Object Form Only), Grappler"
+	},
+	"manticore": {
+		"name": "Manticore",
+		"hp": 68,
+		"ac": 11,
+		"speed": 15.0,
+		"stats": {
+			"str": 17,
+			"dex": 16,
+			"con": 17,
+			"int": 7,
+			"wis": 12,
+			"cha": 8
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"manticore_bite",
+			"manticore_claw",
+			"manticore_tail_spike"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "ranged",
+		"sight": 7,
+		"passives": [
+			"multiattack_3"
+		],
+		"srd": "SRD 5.1 (Manticore), CR 3; not simulated: Tail Spike Regrowth"
+	},
+	"harpy": {
+		"name": "Harpy",
+		"hp": 38,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 12,
+			"dex": 13,
+			"con": 12,
+			"int": 7,
+			"wis": 10,
+			"cha": 13
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"harpy_claws",
+			"harpy_club"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "trickster",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Harpy), CR 1"
+	},
+	"owlbear": {
+		"name": "Owlbear",
+		"hp": 59,
+		"ac": 12,
+		"speed": 12.0,
+		"stats": {
+			"str": 20,
+			"dex": 12,
+			"con": 17,
+			"int": 3,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"owlbear_beak",
+			"owlbear_claws"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Owlbear), CR 3; not simulated: Keen Sight and Smell"
+	},
+	"wyvern": {
+		"name": "Wyvern",
+		"hp": 110,
+		"ac": 13,
+		"speed": 24.0,
+		"stats": {
+			"str": 19,
+			"dex": 10,
+			"con": 16,
+			"int": 5,
+			"wis": 12,
+			"cha": 6
+		},
+		"level": 6,
+		"xp": 2300,
+		"abilities": [
+			"wyvern_bite",
+			"wyvern_claws",
+			"wyvern_stinger"
+		],
+		"sprite": "",
+		"scale": 1.8,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Wyvern), CR 6"
+	},
+	"gelatinous_cube": {
+		"name": "Gelatinous Cube",
+		"hp": 84,
+		"ac": 10,
+		"speed": 4.5,
+		"stats": {
+			"str": 14,
+			"dex": 3,
+			"con": 20,
+			"int": 1,
+			"wis": 6,
+			"cha": 1
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"gelatinous_cube_pseudopod",
+			"gelatinous_cube_engulf"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Gelatinous Cube), CR 2; not simulated: Ooze Cube, Transparent"
+	},
+	"ape": {
+		"name": "Ape",
+		"hp": 19,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 16,
+			"dex": 14,
+			"con": 14,
+			"int": 6,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"ape_fist",
+			"ape_rock"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Ape), CR 0.5"
+	},
+	"elephant": {
+		"name": "Elephant",
+		"hp": 76,
+		"ac": 13,
+		"speed": 12.0,
+		"stats": {
+			"str": 22,
+			"dex": 9,
+			"con": 17,
+			"int": 3,
+			"wis": 11,
+			"cha": 6
+		},
+		"level": 4,
+		"xp": 1100,
+		"abilities": [
+			"elephant_gore",
+			"elephant_stomp"
+		],
+		"sprite": "",
+		"scale": 2.0,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Elephant), CR 4; not simulated: Trampling Charge"
+	},
+	"griffon": {
+		"name": "Griffon",
+		"hp": 59,
+		"ac": 10,
+		"speed": 24.0,
+		"stats": {
+			"str": 18,
+			"dex": 15,
+			"con": 16,
+			"int": 2,
+			"wis": 13,
+			"cha": 8
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"griffon_beak",
+			"griffon_claws"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Griffon), CR 2; not simulated: Keen Sight"
+	},
+	"tyrannosaurus_rex": {
+		"name": "Tyrannosaurus Rex",
+		"hp": 136,
+		"ac": 13,
+		"speed": 15.0,
+		"stats": {
+			"str": 25,
+			"dex": 10,
+			"con": 19,
+			"int": 2,
+			"wis": 12,
+			"cha": 9
+		},
+		"level": 8,
+		"xp": 3900,
+		"abilities": [
+			"tyrannosaurus_rex_bite",
+			"tyrannosaurus_rex_tail"
+		],
+		"sprite": "",
+		"scale": 2.4,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Tyrannosaurus Rex), CR 8"
+	},
+	"young_white_dragon": {
+		"name": "Young White Dragon",
+		"hp": 133,
+		"ac": 17,
+		"speed": 24.0,
+		"stats": {
+			"str": 18,
+			"dex": 10,
+			"con": 18,
+			"int": 6,
+			"wis": 11,
+			"cha": 12
+		},
+		"level": 6,
+		"xp": 2300,
+		"abilities": [
+			"young_white_dragon_bite",
+			"young_white_dragon_claw",
+			"young_white_dragon_cold_breath"
+		],
+		"sprite": "",
+		"scale": 1.8,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"cold"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Young White Dragon), CR 6; not simulated: Ice Walk"
+	},
+	"vampire": {
+		"name": "Vampire, Vampire Form",
+		"hp": 144,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 18,
+			"dex": 18,
+			"con": 18,
+			"int": 17,
+			"wis": 15,
+			"cha": 18
+		},
+		"level": 13,
+		"xp": 10000,
+		"abilities": [
+			"vampire_unarmed_strike",
+			"vampire_bite",
+			"vampire_charm"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"necrotic"
+		],
+		"passives": [
+			"regen_10",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Vampire, Vampire Form), CR 13; not simulated: Shapechanger, Legendary Resistance, Misty Escape, Spider Climb, Vampire Weaknesses"
+	},
+	"mummy": {
+		"name": "Mummy",
+		"hp": 58,
+		"ac": 12,
+		"speed": 6.0,
+		"stats": {
+			"str": 16,
+			"dex": 8,
+			"con": 15,
+			"int": 6,
+			"wis": 10,
+			"cha": 12
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"mummy_rotting_fist",
+			"mummy_dreadful_glare"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"vulnerable": [
+			"fire"
+		],
+		"srd": "SRD 5.1 (Mummy), CR 3"
+	},
+	"srd_bandit": {
+		"name": "Bandit",
+		"hp": 11,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 11,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"srd_bandit_scimitar",
+			"srd_bandit_light_crossbow"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Bandit), CR 0.125"
+	},
+	"bandit_captain": {
+		"name": "Bandit Captain",
+		"hp": 65,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 15,
+			"dex": 16,
+			"con": 14,
+			"int": 14,
+			"wis": 11,
+			"cha": 14
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"bandit_captain_scimitar",
+			"bandit_captain_dagger"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_3"
+		],
+		"srd": "SRD 5.1 (Bandit Captain), CR 2"
+	},
+	"giant_rat": {
+		"name": "Giant Rat",
+		"hp": 7,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 7,
+			"dex": 15,
+			"con": 11,
+			"int": 2,
+			"wis": 10,
+			"cha": 4
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"giant_rat_bite"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.1 (Giant Rat), CR 0.125; not simulated: Keen Smell"
+	},
+	"giant_centipede": {
+		"name": "Giant Centipede",
+		"hp": 4,
+		"ac": 11,
+		"speed": 9.0,
+		"stats": {
+			"str": 5,
+			"dex": 14,
+			"con": 12,
+			"int": 1,
+			"wis": 7,
+			"cha": 3
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"giant_centipede_bite"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Giant Centipede), CR 0.25"
+	},
+	"stirge": {
+		"name": "Stirge",
+		"hp": 2,
+		"ac": 11,
+		"speed": 12.0,
+		"stats": {
+			"str": 4,
+			"dex": 16,
+			"con": 11,
+			"int": 2,
+			"wis": 8,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"stirge_blood_drain"
+		],
+		"sprite": "",
+		"scale": 0.5,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Stirge), CR 0.125"
+	},
+	"giant_constrictor_snake": {
+		"name": "Giant Constrictor Snake",
+		"hp": 60,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 19,
+			"dex": 14,
+			"con": 12,
+			"int": 1,
+			"wis": 10,
+			"cha": 3
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"giant_constrictor_snake_bite",
+			"giant_constrictor_snake_constrict"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Giant Constrictor Snake), CR 2"
+	},
+	"wraith": {
+		"name": "Wraith",
+		"hp": 67,
+		"ac": 10,
+		"speed": 18.0,
+		"stats": {
+			"str": 6,
+			"dex": 16,
+			"con": 16,
+			"int": 12,
+			"wis": 14,
+			"cha": 15
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"wraith_life_drain"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"srd": "SRD 5.1 (Wraith), CR 5; not simulated: Incorporeal Movement, Sunlight Sensitivity"
+	},
+	"hell_hound": {
+		"name": "Hell Hound",
+		"hp": 45,
+		"ac": 14,
+		"speed": 15.0,
+		"stats": {
+			"str": 17,
+			"dex": 12,
+			"con": 14,
+			"int": 6,
+			"wis": 13,
+			"cha": 6
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"hell_hound_bite",
+			"hell_hound_fire_breath"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"fire"
+		],
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.1 (Hell Hound), CR 3; not simulated: Keen Hearing and Smell"
+	},
+	"gargoyle": {
+		"name": "Gargoyle",
+		"hp": 52,
+		"ac": 15,
+		"speed": 18.0,
+		"stats": {
+			"str": 15,
+			"dex": 11,
+			"con": 16,
+			"int": 6,
+			"wis": 11,
+			"cha": 7
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"gargoyle_bite",
+			"gargoyle_claws"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Gargoyle), CR 2; not simulated: False Appearance"
+	},
+	"swarm_of_poisonous_snakes": {
+		"name": "Swarm of Poisonous Snakes",
+		"hp": 36,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 8,
+			"dex": 18,
+			"con": 11,
+			"int": 1,
+			"wis": 10,
+			"cha": 3
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"swarm_of_poisonous_snakes_bites"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"srd": "SRD 5.1 (Swarm of Poisonous Snakes), CR 2; not simulated: Swarm"
+	},
+	"shambling_mound": {
+		"name": "Shambling Mound",
+		"hp": 136,
+		"ac": 16,
+		"speed": 6.0,
+		"stats": {
+			"str": 18,
+			"dex": 8,
+			"con": 16,
+			"int": 5,
+			"wis": 10,
+			"cha": 5
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"shambling_mound_slam"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"cold",
+			"fire"
+		],
+		"immune": [
+			"lightning"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Shambling Mound), CR 5; not simulated: Lightning Absorption"
+	},
+	"death_dog": {
+		"name": "Death Dog",
+		"hp": 39,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 14,
+			"int": 3,
+			"wis": 13,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"death_dog_bite"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Death Dog), CR 1; not simulated: Two-Headed"
+	},
+	"animated_armor": {
+		"name": "Animated Armor",
+		"hp": 33,
+		"ac": 18,
+		"speed": 7.5,
+		"stats": {
+			"str": 14,
+			"dex": 11,
+			"con": 13,
+			"int": 1,
+			"wis": 3,
+			"cha": 1
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"animated_armor_slam"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"poison",
+			"psychic"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Animated Armor), CR 1; not simulated: Antimagic Susceptibility, False Appearance"
+	},
+	"air_elemental": {
+		"name": "Air Elemental",
+		"hp": 90,
+		"ac": 10,
+		"speed": 27.0,
+		"stats": {
+			"str": 14,
+			"dex": 20,
+			"con": 14,
+			"int": 6,
+			"wis": 10,
+			"cha": 6
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"air_elemental_slam"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Air Elemental), CR 5; not simulated: Air Form"
+	},
+	"fire_elemental": {
+		"name": "Fire Elemental",
+		"hp": 102,
+		"ac": 10,
+		"speed": 15.0,
+		"stats": {
+			"str": 10,
+			"dex": 17,
+			"con": 16,
+			"int": 6,
+			"wis": 10,
+			"cha": 7
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"fire_elemental_touch"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"immune": [
+			"fire",
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Fire Elemental), CR 5; not simulated: Fire Form, Illumination, Water Susceptibility"
+	},
+	"water_elemental": {
+		"name": "Water Elemental",
+		"hp": 114,
+		"ac": 12,
+		"speed": 9.0,
+		"stats": {
+			"str": 18,
+			"dex": 14,
+			"con": 18,
+			"int": 5,
+			"wis": 10,
+			"cha": 8
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"water_elemental_slam",
+			"water_elemental_whelm"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid"
+		],
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Water Elemental), CR 5; not simulated: Water Form, Freeze"
+	},
+	"earth_elemental": {
+		"name": "Earth Elemental",
+		"hp": 126,
+		"ac": 18,
+		"speed": 9.0,
+		"stats": {
+			"str": 20,
+			"dex": 8,
+			"con": 20,
+			"int": 5,
+			"wis": 10,
+			"cha": 5
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"earth_elemental_slam"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"immune": [
+			"poison"
+		],
+		"vulnerable": [
+			"thunder"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Earth Elemental), CR 5; not simulated: Earth Glide, Siege Monster"
+	},
+	"unicorn": {
+		"name": "Unicorn",
+		"hp": 67,
+		"ac": 10,
+		"speed": 15.0,
+		"stats": {
+			"str": 18,
+			"dex": 14,
+			"con": 15,
+			"int": 11,
+			"wis": 17,
+			"cha": 16
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"unicorn_hooves",
+			"unicorn_horn"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "cautious",
+		"sight": 7,
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"magic_resistance",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Unicorn), CR 5; not simulated: Charge, Innate Spellcasting, Magic Weapons"
+	},
+	"crocodile": {
+		"name": "Crocodile",
+		"hp": 19,
+		"ac": 12,
+		"speed": 6.0,
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 13,
+			"int": 2,
+			"wis": 10,
+			"cha": 5
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"crocodile_bite"
+		],
+		"sprite": "",
+		"scale": 1.2,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Crocodile), CR 0.5; not simulated: Hold Breath"
+	},
+	"giant_crab": {
+		"name": "Giant Crab",
+		"hp": 13,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 13,
+			"dex": 15,
+			"con": 11,
+			"int": 1,
+			"wis": 9,
+			"cha": 3
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"giant_crab_claw"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Giant Crab), CR 0.125; not simulated: Amphibious"
+	},
+	"shrieker": {
+		"name": "Shrieker",
+		"hp": 13,
+		"ac": 10,
+		"speed": 0.0,
+		"stats": {
+			"str": 1,
+			"dex": 1,
+			"con": 10,
+			"int": 1,
+			"wis": 3,
+			"cha": 1
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [],
+		"sprite": "",
+		"scale": 0.8,
+		"role": "hold",
+		"sight": 7,
+		"srd": "SRD 5.1 (Shrieker), CR 0; not simulated: False Appearance"
+	},
+	"boar": {
+		"name": "Boar",
+		"hp": 11,
+		"ac": 11,
+		"speed": 12.0,
+		"stats": {
+			"str": 13,
+			"dex": 11,
+			"con": 12,
+			"int": 2,
+			"wis": 9,
+			"cha": 5
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"boar_tusk"
+		],
+		"sprite": "",
+		"scale": 0.9,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Boar), CR 0.25; not simulated: Charge, Relentless"
+	},
+	"giant_boar": {
+		"name": "Giant Boar",
+		"hp": 42,
+		"ac": 12,
+		"speed": 12.0,
+		"stats": {
+			"str": 17,
+			"dex": 10,
+			"con": 16,
+			"int": 2,
+			"wis": 7,
+			"cha": 5
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"giant_boar_tusk"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Giant Boar), CR 2; not simulated: Charge, Relentless"
+	},
+	"hyena": {
+		"name": "Hyena",
+		"hp": 5,
+		"ac": 10,
+		"speed": 15.0,
+		"stats": {
+			"str": 11,
+			"dex": 13,
+			"con": 12,
+			"int": 2,
+			"wis": 12,
+			"cha": 5
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"hyena_bite"
+		],
+		"sprite": "",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"pack_tactics"
+		],
+		"srd": "SRD 5.1 (Hyena), CR 0"
+	},
+	"black_bear": {
+		"name": "Black Bear",
+		"hp": 19,
+		"ac": 11,
+		"speed": 12.0,
+		"stats": {
+			"str": 15,
+			"dex": 10,
+			"con": 14,
+			"int": 2,
+			"wis": 12,
+			"cha": 7
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"black_bear_bite",
+			"black_bear_claws"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Black Bear), CR 0.5; not simulated: Keen Smell"
+	},
+	"giant_scorpion": {
+		"name": "Giant Scorpion",
+		"hp": 52,
+		"ac": 14,
+		"speed": 12.0,
+		"stats": {
+			"str": 15,
+			"dex": 13,
+			"con": 15,
+			"int": 1,
+			"wis": 9,
+			"cha": 3
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"giant_scorpion_claw",
+			"giant_scorpion_sting"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Giant Scorpion), CR 3"
+	},
+	"poisonous_snake": {
+		"name": "Poisonous Snake",
+		"hp": 2,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 2,
+			"dex": 16,
+			"con": 11,
+			"int": 1,
+			"wis": 10,
+			"cha": 3
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"poisonous_snake_bite"
+		],
+		"sprite": "",
+		"scale": 0.4,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Poisonous Snake), CR 0.125"
+	},
+	"hawk": {
+		"name": "Hawk",
+		"hp": 1,
+		"ac": 10,
+		"speed": 18.0,
+		"stats": {
+			"str": 5,
+			"dex": 16,
+			"con": 8,
+			"int": 2,
+			"wis": 14,
+			"cha": 6
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"hawk_talons"
+		],
+		"sprite": "",
+		"scale": 0.4,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Hawk), CR 0; not simulated: Keen Sight"
+	},
+	"flesh_golem": {
+		"name": "Flesh Golem",
+		"hp": 93,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 19,
+			"dex": 9,
+			"con": 18,
+			"int": 6,
+			"wis": 10,
+			"cha": 5
+		},
+		"level": 5,
+		"xp": 1800,
+		"abilities": [
+			"flesh_golem_slam"
+		],
+		"sprite": "",
+		"scale": 1.3,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"physical",
+			"lightning",
+			"poison"
+		],
+		"passives": [
+			"magic_resistance",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Flesh Golem), CR 5; not simulated: Berserk, Aversion of Fire, Immutable Form, Lightning Absorption, Magic Weapons"
+	},
+	"sprite": {
+		"name": "Sprite",
+		"hp": 2,
+		"ac": 11,
+		"speed": 12.0,
+		"stats": {
+			"str": 3,
+			"dex": 18,
+			"con": 10,
+			"int": 14,
+			"wis": 13,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"sprite_longsword",
+			"sprite_shortbow",
+			"sprite_heart_sight"
+		],
+		"sprite": "",
+		"scale": 0.4,
+		"role": "trickster",
+		"sight": 7,
+		"srd": "SRD 5.1 (Sprite), CR 0.25"
+	},
+	"swarm_of_rats": {
+		"name": "Swarm of Rats",
+		"hp": 24,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 9,
+			"dex": 11,
+			"con": 9,
+			"int": 2,
+			"wis": 10,
+			"cha": 3
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"swarm_of_rats_bites"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"srd": "SRD 5.1 (Swarm of Rats), CR 0.25; not simulated: Keen Smell, Swarm"
+	},
+	"swarm_of_bats": {
+		"name": "Swarm of Bats",
+		"hp": 22,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 5,
+			"dex": 15,
+			"con": 10,
+			"int": 2,
+			"wis": 12,
+			"cha": 4
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"swarm_of_bats_bites"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"srd": "SRD 5.1 (Swarm of Bats), CR 0.25; not simulated: Echolocation, Keen Hearing, Swarm"
+	},
+	"swarm_of_insects": {
+		"name": "Swarm of Insects",
+		"hp": 22,
+		"ac": 11,
+		"speed": 6.0,
+		"stats": {
+			"str": 3,
+			"dex": 13,
+			"con": 10,
+			"int": 1,
+			"wis": 7,
+			"cha": 1
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"swarm_of_insects_bites"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical"
+		],
+		"srd": "SRD 5.1 (Swarm of Insects), CR 0.5; not simulated: Swarm"
+	},
+	"imp": {
+		"name": "Imp",
+		"hp": 10,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 6,
+			"dex": 17,
+			"con": 13,
+			"int": 11,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"imp_sting_bite_in_beast_form"
+		],
+		"sprite": "",
+		"scale": 0.5,
+		"role": "trickster",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"cold"
+		],
+		"immune": [
+			"fire",
+			"poison"
+		],
+		"passives": [
+			"magic_resistance"
+		],
+		"srd": "SRD 5.1 (Imp), CR 1; not simulated: Shapechanger, Devil's Sight"
+	},
+	"saber_toothed_tiger": {
+		"name": "Saber-Toothed Tiger",
+		"hp": 52,
+		"ac": 10,
+		"speed": 12.0,
+		"stats": {
+			"str": 18,
+			"dex": 14,
+			"con": 15,
+			"int": 3,
+			"wis": 12,
+			"cha": 8
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"saber_toothed_tiger_bite",
+			"saber_toothed_tiger_claw"
+		],
+		"sprite": "",
+		"scale": 1.3,
+		"role": "aggressive",
+		"sight": 7,
+		"srd": "SRD 5.1 (Saber-Toothed Tiger), CR 2; not simulated: Keen Smell, Pounce"
+	},
+	"hezrou": {
+		"name": "Hezrou",
+		"hp": 136,
+		"ac": 13,
+		"speed": 9.0,
+		"stats": {
+			"str": 19,
+			"dex": 17,
+			"con": 20,
+			"int": 5,
+			"wis": 12,
+			"cha": 13
+		},
+		"level": 8,
+		"xp": 3900,
+		"abilities": [
+			"hezrou_bite",
+			"hezrou_claws"
+		],
+		"sprite": "",
+		"scale": 1.6,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"physical",
+			"cold",
+			"fire",
+			"lightning"
+		],
+		"immune": [
+			"poison"
+		],
+		"passives": [
+			"magic_resistance",
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Hezrou), CR 8; not simulated: Stench"
+	},
+	"wererat": {
+		"name": "Wererat, Hybrid Form",
+		"hp": 33,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 12,
+			"int": 11,
+			"wis": 10,
+			"cha": 8
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"wererat_bite",
+			"wererat_shortsword",
+			"wererat_hand_crossbow"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "trickster",
+		"sight": 7,
+		"immune": [
+			"physical"
+		],
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Wererat, Hybrid Form), CR 2; not simulated: Shapechanger, Keen Smell"
+	},
+	"giant_eagle": {
+		"name": "Giant Eagle",
+		"hp": 26,
+		"ac": 10,
+		"speed": 24.0,
+		"stats": {
+			"str": 16,
+			"dex": 17,
+			"con": 13,
+			"int": 8,
+			"wis": 14,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"giant_eagle_beak",
+			"giant_eagle_talons"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.1 (Giant Eagle), CR 1; not simulated: Keen Sight"
+	},
+	"deep_gnome": {
+		"name": "Deep Gnome (Svirfneblin)",
+		"hp": 16,
+		"ac": 13,
+		"speed": 6.0,
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 14,
+			"int": 12,
+			"wis": 10,
+			"cha": 9
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"deep_gnome_war_pick",
+			"deep_gnome_poisoned_dart"
+		],
+		"sprite": "",
+		"scale": 0.8,
+		"role": "trickster",
+		"sight": 7,
+		"srd": "SRD 5.1 (Deep Gnome (Svirfneblin)), CR 0.5; not simulated: Stone Camouflage, Gnome Cunning, Innate Spellcasting"
+	},
+	"ochre_jelly": {
+		"name": "Ochre Jelly",
+		"hp": 45,
+		"ac": 10,
+		"speed": 3.0,
+		"stats": {
+			"str": 15,
+			"dex": 6,
+			"con": 14,
+			"int": 2,
+			"wis": 6,
+			"cha": 1
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"ochre_jelly_pseudopod"
+		],
+		"sprite": "",
+		"scale": 1.2,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"acid"
+		],
+		"immune": [
+			"slashing",
+			"lightning"
+		],
+		"srd": "SRD 5.1 (Ochre Jelly), CR 2; not simulated: Amorphous, Spider Climb"
+	},
+	"black_pudding": {
+		"name": "Black Pudding",
+		"hp": 85,
+		"ac": 10,
+		"speed": 6.0,
+		"stats": {
+			"str": 16,
+			"dex": 5,
+			"con": 16,
+			"int": 1,
+			"wis": 6,
+			"cha": 1
+		},
+		"level": 4,
+		"xp": 1100,
+		"abilities": [
+			"black_pudding_pseudopod"
+		],
+		"sprite": "",
+		"scale": 1.4,
+		"role": "aggressive",
+		"sight": 7,
+		"immune": [
+			"slashing",
+			"acid",
+			"cold",
+			"lightning"
+		],
+		"srd": "SRD 5.1 (Black Pudding), CR 4; not simulated: Amorphous, Corrosive Form, Spider Climb"
+	},
+	"gray_ooze": {
+		"name": "Gray Ooze",
+		"hp": 22,
+		"ac": 10,
+		"speed": 3.0,
+		"stats": {
+			"str": 12,
+			"dex": 6,
+			"con": 16,
+			"int": 1,
+			"wis": 6,
+			"cha": 2
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"gray_ooze_pseudopod"
+		],
+		"sprite": "",
+		"scale": 0.8,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"acid",
+			"cold",
+			"fire"
+		],
+		"srd": "SRD 5.1 (Gray Ooze), CR 0.5; not simulated: Amorphous, Corrode Metal, False Appearance"
+	},
+	"ice_mephit": {
+		"name": "Ice Mephit",
+		"hp": 21,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 7,
+			"dex": 13,
+			"con": 10,
+			"int": 9,
+			"wis": 11,
+			"cha": 12
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"ice_mephit_claws",
+			"ice_mephit_frost_breath"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "trickster",
+		"sight": 7,
+		"immune": [
+			"cold",
+			"poison"
+		],
+		"vulnerable": [
+			"bludgeoning",
+			"fire"
+		],
+		"srd": "SRD 5.1 (Ice Mephit), CR 0.5; not simulated: Death Burst, False Appearance, Innate Spellcasting"
+	},
+	"magma_mephit": {
+		"name": "Magma Mephit",
+		"hp": 22,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 8,
+			"dex": 12,
+			"con": 12,
+			"int": 7,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"magma_mephit_claws",
+			"magma_mephit_fire_breath"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "trickster",
+		"sight": 7,
+		"immune": [
+			"fire",
+			"poison"
+		],
+		"vulnerable": [
+			"cold"
+		],
+		"srd": "SRD 5.1 (Magma Mephit), CR 0.5; not simulated: Death Burst, False Appearance, Innate Spellcasting"
+	},
+	"dust_mephit": {
+		"name": "Dust Mephit",
+		"hp": 17,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 5,
+			"dex": 14,
+			"con": 10,
+			"int": 9,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 100,
+		"abilities": [
+			"dust_mephit_claws",
+			"dust_mephit_blinding_breath"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "trickster",
+		"sight": 7,
+		"immune": [
+			"poison"
+		],
+		"vulnerable": [
+			"fire"
+		],
+		"srd": "SRD 5.1 (Dust Mephit), CR 0.5; not simulated: Death Burst, Innate Spellcasting"
+	},
+	"steam_mephit": {
+		"name": "Steam Mephit",
+		"hp": 21,
+		"ac": 10,
+		"speed": 9.0,
+		"stats": {
+			"str": 5,
+			"dex": 11,
+			"con": 10,
+			"int": 11,
+			"wis": 10,
+			"cha": 12
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"steam_mephit_claws",
+			"steam_mephit_steam_breath"
+		],
+		"sprite": "",
+		"scale": 0.6,
+		"role": "trickster",
+		"sight": 7,
+		"immune": [
+			"fire",
+			"poison"
+		],
+		"srd": "SRD 5.1 (Steam Mephit), CR 0.25; not simulated: Death Burst, Innate Spellcasting"
+	},
+	"lemure": {
+		"name": "Lemure",
+		"hp": 13,
+		"ac": 10,
+		"speed": 4.5,
+		"stats": {
+			"str": 10,
+			"dex": 5,
+			"con": 11,
+			"int": 1,
+			"wis": 11,
+			"cha": 3
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"lemure_fist"
+		],
+		"sprite": "",
+		"scale": 1.0,
+		"role": "aggressive",
+		"sight": 7,
+		"resists": [
+			"cold"
+		],
+		"immune": [
+			"fire",
+			"poison"
+		],
+		"srd": "SRD 5.1 (Lemure), CR 0; not simulated: Devil's Sight, Hellish Rejuvenation"
 	}
 }

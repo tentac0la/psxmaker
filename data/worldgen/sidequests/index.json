@@ -65,11 +65,11 @@
 				"monsters": [
 					{
 						"name_in_text": "wild monkeys",
-						"srd_id": ""
+						"srd_id": "ape"
 					},
 					{
 						"name_in_text": "Gravity Monkey",
-						"srd_id": ""
+						"srd_id": "ape"
 					}
 				],
 				"items": [
@@ -323,7 +323,7 @@
 					},
 					{
 						"name_in_text": "actually a mimic",
-						"srd_id": ""
+						"srd_id": "mimic"
 					},
 					{
 						"name_in_text": "20 kobolds led by a priest",
@@ -403,7 +403,7 @@
 					},
 					{
 						"name_in_text": "Stirges",
-						"srd_id": ""
+						"srd_id": "stirge"
 					}
 				],
 				"items": [
@@ -562,11 +562,11 @@
 					},
 					{
 						"name_in_text": "GRAVE ROBBER (BANDIT)",
-						"srd_id": ""
+						"srd_id": "srd_bandit"
 					},
 					{
 						"name_in_text": "GIANT CENTIPEDE",
-						"srd_id": ""
+						"srd_id": "giant_centipede"
 					},
 					{
 						"name_in_text": "BOTH SKELETON KNIGHTS.",
@@ -892,7 +892,7 @@
 				"monsters": [
 					{
 						"name_in_text": "MekaGnomes",
-						"srd_id": ""
+						"srd_id": "deep_gnome"
 					},
 					{
 						"name_in_text": "MekaButterflies",
@@ -900,7 +900,7 @@
 					},
 					{
 						"name_in_text": "a family of giant rats.",
-						"srd_id": ""
+						"srd_id": "giant_rat"
 					}
 				],
 				"items": [],
@@ -1157,11 +1157,11 @@
 					},
 					{
 						"name_in_text": "Rock Elementals",
-						"srd_id": ""
+						"srd_id": "earth_elemental"
 					},
 					{
 						"name_in_text": "two wraiths",
-						"srd_id": ""
+						"srd_id": "wraith"
 					},
 					{
 						"name_in_text": "hidden giant spider",
@@ -1169,7 +1169,7 @@
 					},
 					{
 						"name_in_text": "giant constrictor snake.",
-						"srd_id": ""
+						"srd_id": "giant_constrictor_snake"
 					}
 				],
 				"items": [
@@ -1404,11 +1404,11 @@
 					},
 					{
 						"name_in_text": "7 guard boars.",
-						"srd_id": ""
+						"srd_id": "boar"
 					},
 					{
 						"name_in_text": "7 hell hounds",
-						"srd_id": ""
+						"srd_id": "hell_hound"
 					},
 					{
 						"name_in_text": "The fire demon",
@@ -1545,7 +1545,7 @@
 				"monsters": [
 					{
 						"name_in_text": "a mud mephit or a fire mephit",
-						"srd_id": ""
+						"srd_id": "magma_mephit"
 					},
 					{
 						"name_in_text": "a minotaur holding a sledgehammer",
@@ -2065,11 +2065,11 @@
 					},
 					{
 						"name_in_text": "Falcon.",
-						"srd_id": ""
+						"srd_id": "hawk"
 					},
 					{
 						"name_in_text": "Venomous Snake",
-						"srd_id": ""
+						"srd_id": "poisonous_snake"
 					}
 				],
 				"items": [],
@@ -2372,7 +2372,7 @@
 					},
 					{
 						"name_in_text": "centipede.",
-						"srd_id": ""
+						"srd_id": "giant_centipede"
 					}
 				],
 				"items": [
@@ -2514,7 +2514,7 @@
 				"monsters": [
 					{
 						"name_in_text": "bears and 1d4 hyenas",
-						"srd_id": ""
+						"srd_id": "hyena"
 					},
 					{
 						"name_in_text": "Lion Hawks,",
@@ -2630,15 +2630,15 @@
 					},
 					{
 						"name_in_text": "Beggars (Wererats)",
-						"srd_id": ""
+						"srd_id": "wererat"
 					},
 					{
 						"name_in_text": "Flesh Golems",
-						"srd_id": ""
+						"srd_id": "flesh_golem"
 					},
 					{
 						"name_in_text": "Elvira (Vampire)",
-						"srd_id": ""
+						"srd_id": "vampire"
 					}
 				],
 				"items": [
@@ -3035,15 +3035,15 @@
 					},
 					{
 						"name_in_text": "Manticore ×1.",
-						"srd_id": ""
+						"srd_id": "manticore"
 					},
 					{
 						"name_in_text": "Harpy ×4",
-						"srd_id": ""
+						"srd_id": "harpy"
 					},
 					{
 						"name_in_text": "The chest is a Mimic.",
-						"srd_id": ""
+						"srd_id": "mimic"
 					}
 				],
 				"items": [
@@ -3247,23 +3247,23 @@
 					},
 					{
 						"name_in_text": "4-5 bandits on horses.",
-						"srd_id": ""
+						"srd_id": "srd_bandit"
 					},
 					{
 						"name_in_text": "15 bandits, 1 bandit chief.",
-						"srd_id": ""
+						"srd_id": "bandit_captain"
 					},
 					{
 						"name_in_text": "a shambling mound",
-						"srd_id": ""
+						"srd_id": "shambling_mound"
 					},
 					{
 						"name_in_text": "A herzou",
-						"srd_id": ""
+						"srd_id": "hezrou"
 					},
 					{
 						"name_in_text": "2d6 + 2 death dogs.",
-						"srd_id": ""
+						"srd_id": "death_dog"
 					},
 					{
 						"name_in_text": "2d3 Perytons.",
@@ -3486,7 +3486,7 @@
 				"monsters": [
 					{
 						"name_in_text": "Centipedes",
-						"srd_id": ""
+						"srd_id": "giant_centipede"
 					},
 					{
 						"name_in_text": "Giant Bats",
@@ -3494,7 +3494,7 @@
 					},
 					{
 						"name_in_text": "Gargoyle",
-						"srd_id": ""
+						"srd_id": "gargoyle"
 					},
 					{
 						"name_in_text": "Goblins",
@@ -3506,7 +3506,7 @@
 					},
 					{
 						"name_in_text": "Owlbear",
-						"srd_id": ""
+						"srd_id": "owlbear"
 					},
 					{
 						"name_in_text": "Ghouls",
@@ -3518,15 +3518,15 @@
 					},
 					{
 						"name_in_text": "Wyvern",
-						"srd_id": ""
+						"srd_id": "wyvern"
 					},
 					{
 						"name_in_text": "Harpies",
-						"srd_id": ""
+						"srd_id": "harpy"
 					},
 					{
 						"name_in_text": "Gelatinous Cube",
-						"srd_id": ""
+						"srd_id": "gelatinous_cube"
 					}
 				],
 				"items": [],
@@ -3916,7 +3916,7 @@
 				"monsters": [
 					{
 						"name_in_text": "A scorpion",
-						"srd_id": ""
+						"srd_id": "giant_scorpion"
 					}
 				],
 				"items": [
@@ -4202,7 +4202,7 @@
 				"monsters": [
 					{
 						"name_in_text": "Rock Scorpions",
-						"srd_id": ""
+						"srd_id": "giant_scorpion"
 					},
 					{
 						"name_in_text": "a Wolfbat",
@@ -4518,7 +4518,7 @@
 				"monsters": [
 					{
 						"name_in_text": "1 D6 giant rats",
-						"srd_id": ""
+						"srd_id": "giant_rat"
 					},
 					{
 						"name_in_text": "goblins in swimming trunks",
@@ -4837,7 +4837,7 @@
 				"monsters": [
 					{
 						"name_in_text": "1d6 + 2 swarms of snakes.",
-						"srd_id": ""
+						"srd_id": "swarm_of_poisonous_snakes"
 					},
 					{
 						"name_in_text": "4 ghosts will rise,",
@@ -4849,7 +4849,7 @@
 					},
 					{
 						"name_in_text": "8 mummies",
-						"srd_id": ""
+						"srd_id": "mummy"
 					},
 					{
 						"name_in_text": "an amphisbaena",
@@ -5229,15 +5229,15 @@
 					},
 					{
 						"name_in_text": "1-2 gnomes",
-						"srd_id": ""
+						"srd_id": "deep_gnome"
 					},
 					{
 						"name_in_text": "3-8 giant rats",
-						"srd_id": ""
+						"srd_id": "giant_rat"
 					},
 					{
 						"name_in_text": "1-2 shriekers",
-						"srd_id": ""
+						"srd_id": "shrieker"
 					},
 					{
 						"name_in_text": "1-3 gas spores",
@@ -5245,7 +5245,7 @@
 					},
 					{
 						"name_in_text": "6 bandits",
-						"srd_id": ""
+						"srd_id": "srd_bandit"
 					},
 					{
 						"name_in_text": "2 ear seekers",
@@ -5564,11 +5564,11 @@
 				"monsters": [
 					{
 						"name_in_text": "Two saber-toothed tigers",
-						"srd_id": ""
+						"srd_id": "saber_toothed_tiger"
 					},
 					{
 						"name_in_text": "A griffon",
-						"srd_id": ""
+						"srd_id": "griffon"
 					},
 					{
 						"name_in_text": "Some agressive ice lizards also",
@@ -5625,7 +5625,7 @@
 				"monsters": [
 					{
 						"name_in_text": "releasing three giant rats.",
-						"srd_id": ""
+						"srd_id": "giant_rat"
 					},
 					{
 						"name_in_text": "Aggressive goblin in cell",
@@ -5801,7 +5801,7 @@
 					},
 					{
 						"name_in_text": "d4 Pixies",
-						"srd_id": ""
+						"srd_id": "sprite"
 					}
 				],
 				"items": [
@@ -5917,15 +5917,15 @@
 				"monsters": [
 					{
 						"name_in_text": "Mummy in each of",
-						"srd_id": ""
+						"srd_id": "mummy"
 					},
 					{
 						"name_in_text": "Mimic, appears as a chest",
-						"srd_id": ""
+						"srd_id": "mimic"
 					},
 					{
 						"name_in_text": "5 animated armor",
-						"srd_id": ""
+						"srd_id": "animated_armor"
 					}
 				],
 				"items": [
@@ -6003,7 +6003,7 @@
 					},
 					{
 						"name_in_text": "releases a Lesser Demon,",
-						"srd_id": ""
+						"srd_id": "lemure"
 					}
 				],
 				"items": [],
@@ -6140,11 +6140,11 @@
 				"monsters": [
 					{
 						"name_in_text": "2d4 Lightning bugs",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects"
 					},
 					{
 						"name_in_text": "3d6 Wire Flies",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects"
 					},
 					{
 						"name_in_text": "Metal Muncher",
@@ -6259,7 +6259,7 @@
 				"monsters": [
 					{
 						"name_in_text": "A swarm of baby snakes",
-						"srd_id": ""
+						"srd_id": "swarm_of_poisonous_snakes"
 					},
 					{
 						"name_in_text": "3 teen ghouls",
@@ -6604,11 +6604,11 @@
 				"monsters": [
 					{
 						"name_in_text": "Monkey (ape stat block)",
-						"srd_id": ""
+						"srd_id": "ape"
 					},
 					{
 						"name_in_text": "Leviathan (elephant stat block)",
-						"srd_id": ""
+						"srd_id": "elephant"
 					}
 				],
 				"items": [
@@ -6687,7 +6687,7 @@
 					},
 					{
 						"name_in_text": "Tyrannosaurus (tyrannosaurus stat block)",
-						"srd_id": ""
+						"srd_id": "tyrannosaurus_rex"
 					}
 				],
 				"items": [
@@ -6755,7 +6755,7 @@
 				"monsters": [
 					{
 						"name_in_text": "Dragon (young white dragon stat block)",
-						"srd_id": ""
+						"srd_id": "young_white_dragon"
 					},
 					{
 						"name_in_text": "Frost kobold (kobold stat block)",
@@ -6763,7 +6763,7 @@
 					},
 					{
 						"name_in_text": "Yetipede (giant centipede stat block)",
-						"srd_id": ""
+						"srd_id": "giant_centipede"
 					},
 					{
 						"name_in_text": "Icebreather",
@@ -6862,7 +6862,7 @@
 					},
 					{
 						"name_in_text": "Vulture (griffon stat block)",
-						"srd_id": ""
+						"srd_id": "griffon"
 					}
 				],
 				"items": [
@@ -6958,7 +6958,7 @@
 				"monsters": [
 					{
 						"name_in_text": "Canaries (bat stat block)",
-						"srd_id": ""
+						"srd_id": "giant_bat"
 					},
 					{
 						"name_in_text": "Dwarves (berserker stat block)",
@@ -6966,7 +6966,7 @@
 					},
 					{
 						"name_in_text": "Worm (elephant stat block)",
-						"srd_id": ""
+						"srd_id": "elephant"
 					}
 				],
 				"items": [
@@ -7042,7 +7042,7 @@
 					},
 					{
 						"name_in_text": "Ladybugs (harpy stat block)",
-						"srd_id": ""
+						"srd_id": "harpy"
 					}
 				],
 				"items": [
@@ -7194,7 +7194,7 @@
 					},
 					{
 						"name_in_text": "Mossquitoes (stingbat-like stats)",
-						"srd_id": ""
+						"srd_id": "stirge"
 					}
 				],
 				"items": [
@@ -7257,7 +7257,7 @@
 				"monsters": [
 					{
 						"name_in_text": "Miners (bandit-like stats)",
-						"srd_id": ""
+						"srd_id": "srd_bandit"
 					},
 					{
 						"name_in_text": "Quarrites (goblin-like stats)",
@@ -7354,7 +7354,7 @@
 					},
 					{
 						"name_in_text": "Dracolor (vampire-like stats)",
-						"srd_id": ""
+						"srd_id": "vampire"
 					}
 				],
 				"items": [
