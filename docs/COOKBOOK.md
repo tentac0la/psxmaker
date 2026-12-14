@@ -205,6 +205,12 @@ music track, then another when it ends (never the same twice running). Only trac
 (prop ids with weights; browse them in the dock's Props tab). Regenerate the campaign, or run
 `godot --headless --path . res://tools/build_campaign_rooms.tscn -- <id>`, to see town squares dressed with it.
 
+**Give a creature a sprite, or switch to cardboard cutouts.** `data/sprites.json` has 484 CC0 Dungeon Crawl
+Stone Soup monster tiles as `dcss_<name>` (32 px, one frame, style `cutout`); set a unit's `"sprite"` to one.
+`data/monster_sprites.json` maps SRD monster ids to the closest tile, for generated enemies; edit it to re-skin.
+Adventures › Sprites sets `sprite_style` for the whole adventure: `cutout` makes every sprite a standee that
+keeps its facing, shows a cardboard edge and hops when it moves; `billboard` turns everything to face the camera.
+
 **Import art or sound packs.** PSX Room dock › Import tab: it copies the files and records the credit.
 
 **Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme

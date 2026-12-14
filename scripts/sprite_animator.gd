@@ -6,12 +6,20 @@ extends Sprite3D
 ##
 ## Direction is chosen relative to the camera, so rotating the camera turns sprites.
 ## Row order for 4-direction animations: up (away from camera), left, down (toward), right.
+##
+## Two looks (sprites.json "style", or adventures.json "sprite_style" for every sprite in an adventure):
+##   "billboard" (default): turns on Y to face the camera.
+##   "cutout": a cardboard standee. Keeps its own facing (thin from the side), has a cardboard
+##   edge behind it, and hops and sways instead of needing a walk cycle (single-frame sprites).
 
 signal action_finished
 
 const DIR_ROWS := {"up": 0, "left": 1, "down": 2, "right": 3}
 const HEIGHT_METERS := 1.6      # a 64 px frame is drawn this tall
 const FOOT_PADDING_PX := 2      # empty pixels below the feet in LPC frames
+const CUTOUT_LAYERS := 3        # backing copies that make the cardboard edge
+const CUTOUT_GAP := 0.008       # metres between them
+const CUTOUT_EDGE := Color(0.55, 0.42, 0.28)
 
 var def: Dictionary = {}
 var facing := Vector3(0, 0, 1)  # world-space direction the unit looks
@@ -22,6 +30,9 @@ var _frame_size := Vector2i(64, 64)
 var _action := ""               # one-shot animation playing, "" = none
 var _anim := ""
 var _t := 0.0
+var cutout := false
+var _base_y := 0.0
+var _backs: Array[Sprite3D] = []
 
 
 static func has_sheet(sprite_id: String) -> bool:
@@ -45,6 +56,7 @@ func setup_layered(look: Dictionary) -> void:
 func set_height_scale(s: float) -> void:
 	pixel_size = HEIGHT_METERS * s / _frame_size.y
 	position.y = HEIGHT_METERS * s / 2.0 - FOOT_PADDING_PX * pixel_size
+	_resync()
 
 
 func set_look(look: Dictionary) -> void:
@@ -52,6 +64,7 @@ func set_look(look: Dictionary) -> void:
 	var s := float(look.get("scale", 1.0))   # species height (halfling 0.72, goliath 1.15)
 	pixel_size = HEIGHT_METERS * s / _frame_size.y
 	position.y = HEIGHT_METERS * s / 2.0 - FOOT_PADDING_PX * pixel_size
+	_resync()
 
 
 func _setup_common(tex: Texture2D) -> void:
@@ -63,7 +76,39 @@ func _setup_common(tex: Texture2D) -> void:
 	billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_apply_style()
 	_set_region("idle", 0, "down")
+
+
+## "cutout" or "billboard": the sprite's own style, overridden by the adventure's sprite_style.
+func style() -> String:
+	var adv_style := str(GameState.adventure_data().get("sprite_style", ""))
+	return adv_style if adv_style != "" else str(def.get("style", "billboard"))
+
+
+func _apply_style() -> void:
+	for b in _backs:
+		b.queue_free()
+	_backs.clear()
+	cutout = style() == "cutout"
+	_base_y = position.y
+	if not cutout:
+		billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		return
+	billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	double_sided = true
+	for i in CUTOUT_LAYERS:
+		var b := Sprite3D.new()
+		b.texture = texture
+		b.region_enabled = true
+		b.pixel_size = pixel_size
+		b.texture_filter = texture_filter
+		b.alpha_cut = alpha_cut
+		b.double_sided = true
+		b.modulate = CUTOUT_EDGE.darkened(0.12 * i)
+		b.position = Vector3(0, 0, -CUTOUT_GAP * (i + 1))
+		add_child(b)
+		_backs.append(b)
 
 
 ## Play a one-shot animation (slash, spellcast, shoot...). Falls back to idle if missing.
@@ -108,6 +153,30 @@ func _process(delta: float) -> void:
 			_action = ""
 			action_finished.emit()
 	_set_region(anim, first + f, _direction())
+	if cutout:
+		_cutout_motion()
+
+
+## Faces the unit's direction (front toward where it looks); hops and sways while moving.
+func _cutout_motion() -> void:
+	var cam := get_viewport().get_camera_3d()
+	var dir := facing
+	dir.y = 0
+	if dir.length() < 0.01:
+		dir = Vector3(0, 0, 1)
+	# show the printed side to the camera: flip to the face nearest it
+	if cam and dir.dot(cam.global_position - global_position) < 0:
+		dir = -dir
+	rotation.y = atan2(dir.x, dir.z)
+	var hop := absf(sin(_t * 9.0)) * 0.12 if moving and not downed else 0.0
+	position.y = _base_y + hop
+	rotation.z = sin(_t * 9.0) * 0.08 if moving and not downed else (PI / 2.0 if downed else 0.0)
+
+
+func _resync() -> void:
+	_base_y = position.y
+	for b in _backs:
+		b.pixel_size = pixel_size
 
 
 func _direction() -> String:
@@ -131,3 +200,6 @@ func _set_region(anim: String, frame_i: int, dir: String) -> void:
 		return
 	var row: int = int(a["row"]) + (int(DIR_ROWS[dir]) if int(a.get("dirs", 1)) == 4 else 0)
 	region_rect = Rect2(frame_i * _frame_size.x, row * _frame_size.y, _frame_size.x, _frame_size.y)
+	for b in _backs:
+		b.region_rect = region_rect
+		b.flip_h = flip_h

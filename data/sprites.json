@@ -2721,5 +2721,9201 @@
 				"first": 0
 			}
 		}
+	},
+	"dcss_unseen_horror": {
+		"texture": "res://art/sprites/dcss/unseen_horror.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aberr",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ancient_zyme": {
+		"texture": "res://art/sprites/dcss/ancient_zyme.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_apocalypse_crab": {
+		"texture": "res://art/sprites/dcss/apocalypse_crab.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_lurking_horror": {
+		"texture": "res://art/sprites/dcss/lurking_horror.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_starcursed_mass": {
+		"texture": "res://art/sprites/dcss/starcursed_mass.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tentacled_starspawn": {
+		"texture": "res://art/sprites/dcss/tentacled_starspawn.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_worldbinder": {
+		"texture": "res://art/sprites/dcss/worldbinder.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wretched_star": {
+		"texture": "res://art/sprites/dcss/wretched_star.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "abyss",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_azure_jelly": {
+		"texture": "res://art/sprites/dcss/azure_jelly.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "amorphous",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_death_ooze": {
+		"texture": "res://art/sprites/dcss/death_ooze.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "amorphous",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_jelly": {
+		"texture": "res://art/sprites/dcss/jelly.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "amorphous",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ooze": {
+		"texture": "res://art/sprites/dcss/ooze.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "amorphous",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_adder": {
+		"texture": "res://art/sprites/dcss/adder.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_alligator_snapping_turtle": {
+		"texture": "res://art/sprites/dcss/alligator_snapping_turtle.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_alligator_snapping_turtle_shell": {
+		"texture": "res://art/sprites/dcss/alligator_snapping_turtle_shell.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_anaconda": {
+		"texture": "res://art/sprites/dcss/anaconda.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ball_python": {
+		"texture": "res://art/sprites/dcss/ball_python.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_basilisk": {
+		"texture": "res://art/sprites/dcss/basilisk.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bat": {
+		"texture": "res://art/sprites/dcss/bat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_black_bear": {
+		"texture": "res://art/sprites/dcss/black_bear.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_black_mamba": {
+		"texture": "res://art/sprites/dcss/black_mamba.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_blink_frog": {
+		"texture": "res://art/sprites/dcss/blink_frog.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_boulder_beetle": {
+		"texture": "res://art/sprites/dcss/boulder_beetle.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_brain_worm": {
+		"texture": "res://art/sprites/dcss/brain_worm.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly": {
+		"texture": "res://art/sprites/dcss/butterfly.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly1": {
+		"texture": "res://art/sprites/dcss/butterfly1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly10": {
+		"texture": "res://art/sprites/dcss/butterfly10.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly3": {
+		"texture": "res://art/sprites/dcss/butterfly3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly4": {
+		"texture": "res://art/sprites/dcss/butterfly4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly6": {
+		"texture": "res://art/sprites/dcss/butterfly6.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly7": {
+		"texture": "res://art/sprites/dcss/butterfly7.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly8": {
+		"texture": "res://art/sprites/dcss/butterfly8.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_butterfly9": {
+		"texture": "res://art/sprites/dcss/butterfly9.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_catoblepas": {
+		"texture": "res://art/sprites/dcss/catoblepas.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_caustic_shrike": {
+		"texture": "res://art/sprites/dcss/caustic_shrike.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_death_yak": {
+		"texture": "res://art/sprites/dcss/death_yak.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_elephant": {
+		"texture": "res://art/sprites/dcss/elephant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_elephant_demonic": {
+		"texture": "res://art/sprites/dcss/elephant_demonic.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_elephant_dire": {
+		"texture": "res://art/sprites/dcss/elephant_dire.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_elephant_slug": {
+		"texture": "res://art/sprites/dcss/elephant_slug.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_emperor_scorpion": {
+		"texture": "res://art/sprites/dcss/emperor_scorpion.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_bat": {
+		"texture": "res://art/sprites/dcss/fire_bat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_crab": {
+		"texture": "res://art/sprites/dcss/fire_crab.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ghost_moth": {
+		"texture": "res://art/sprites/dcss/ghost_moth.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_giant_cockroach": {
+		"texture": "res://art/sprites/dcss/giant_cockroach.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_giant_frog": {
+		"texture": "res://art/sprites/dcss/giant_frog.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_giant_leech": {
+		"texture": "res://art/sprites/dcss/giant_leech.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_giant_newt": {
+		"texture": "res://art/sprites/dcss/giant_newt.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hell_hog": {
+		"texture": "res://art/sprites/dcss/hell_hog.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hell_hound": {
+		"texture": "res://art/sprites/dcss/hell_hound.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hog": {
+		"texture": "res://art/sprites/dcss/hog.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_holy_swine": {
+		"texture": "res://art/sprites/dcss/holy_swine.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hound": {
+		"texture": "res://art/sprites/dcss/hound.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ice_beast": {
+		"texture": "res://art/sprites/dcss/ice_beast.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_iguana": {
+		"texture": "res://art/sprites/dcss/iguana.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_jackal": {
+		"texture": "res://art/sprites/dcss/jackal.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_jumping_spider": {
+		"texture": "res://art/sprites/dcss/jumping_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_killer_bee": {
+		"texture": "res://art/sprites/dcss/killer_bee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_mana_viper": {
+		"texture": "res://art/sprites/dcss/mana_viper.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_moth_of_wrath": {
+		"texture": "res://art/sprites/dcss/moth_of_wrath.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orb_spider": {
+		"texture": "res://art/sprites/dcss/orb_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_polar_bear": {
+		"texture": "res://art/sprites/dcss/polar_bear.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_queen_ant": {
+		"texture": "res://art/sprites/dcss/queen_ant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_queen_bee": {
+		"texture": "res://art/sprites/dcss/queen_bee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_quokka": {
+		"texture": "res://art/sprites/dcss/quokka.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_raiju": {
+		"texture": "res://art/sprites/dcss/raiju.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_red_wasp": {
+		"texture": "res://art/sprites/dcss/red_wasp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_redback": {
+		"texture": "res://art/sprites/dcss/redback.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_scorpion": {
+		"texture": "res://art/sprites/dcss/scorpion.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_sea_snake": {
+		"texture": "res://art/sprites/dcss/sea_snake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_sheep": {
+		"texture": "res://art/sprites/dcss/sheep.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shock_serpent": {
+		"texture": "res://art/sprites/dcss/shock_serpent.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_snapping_turtle": {
+		"texture": "res://art/sprites/dcss/snapping_turtle.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_snapping_turtle_shell": {
+		"texture": "res://art/sprites/dcss/snapping_turtle_shell.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_soldier_ant": {
+		"texture": "res://art/sprites/dcss/soldier_ant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spider": {
+		"texture": "res://art/sprites/dcss/spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spiny_frog": {
+		"texture": "res://art/sprites/dcss/spiny_frog.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tarantella": {
+		"texture": "res://art/sprites/dcss/tarantella.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_trapdoor_spider": {
+		"texture": "res://art/sprites/dcss/trapdoor_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vampire_mosquito": {
+		"texture": "res://art/sprites/dcss/vampire_mosquito.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_water_moccasin": {
+		"texture": "res://art/sprites/dcss/water_moccasin.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wolf": {
+		"texture": "res://art/sprites/dcss/wolf.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wolf_spider": {
+		"texture": "res://art/sprites/dcss/wolf_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_worker_ant": {
+		"texture": "res://art/sprites/dcss/worker_ant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_worm": {
+		"texture": "res://art/sprites/dcss/worm.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yak": {
+		"texture": "res://art/sprites/dcss/yak.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yellow_wasp": {
+		"texture": "res://art/sprites/dcss/yellow_wasp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "animals",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_anubis_guard": {
+		"texture": "res://art/sprites/dcss/anubis_guard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_electric_eel": {
+		"texture": "res://art/sprites/dcss/electric_eel.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aquatic",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_kraken_head": {
+		"texture": "res://art/sprites/dcss/kraken_head.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aquatic",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_lava_snake": {
+		"texture": "res://art/sprites/dcss/lava_snake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aquatic",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shark": {
+		"texture": "res://art/sprites/dcss/shark.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aquatic",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_swamp_worm": {
+		"texture": "res://art/sprites/dcss/swamp_worm.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "aquatic",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_big_kobold": {
+		"texture": "res://art/sprites/dcss/big_kobold.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_boggart": {
+		"texture": "res://art/sprites/dcss/boggart.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_cyclops": {
+		"texture": "res://art/sprites/dcss/cyclops.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_death_knight": {
+		"texture": "res://art/sprites/dcss/death_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_dwarf": {
+		"texture": "res://art/sprites/dcss/deep_dwarf.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_annihilator": {
+		"texture": "res://art/sprites/dcss/deep_elf_annihilator.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_blademaster": {
+		"texture": "res://art/sprites/dcss/deep_elf_blademaster.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_conjurer": {
+		"texture": "res://art/sprites/dcss/deep_elf_conjurer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_death_mage": {
+		"texture": "res://art/sprites/dcss/deep_elf_death_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_demonologist": {
+		"texture": "res://art/sprites/dcss/deep_elf_demonologist.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_fighter": {
+		"texture": "res://art/sprites/dcss/deep_elf_fighter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_high_priest": {
+		"texture": "res://art/sprites/dcss/deep_elf_high_priest.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_knight": {
+		"texture": "res://art/sprites/dcss/deep_elf_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_mage": {
+		"texture": "res://art/sprites/dcss/deep_elf_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_master_archer": {
+		"texture": "res://art/sprites/dcss/deep_elf_master_archer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_priest": {
+		"texture": "res://art/sprites/dcss/deep_elf_priest.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_sorcerer": {
+		"texture": "res://art/sprites/dcss/deep_elf_sorcerer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_elf_summoner": {
+		"texture": "res://art/sprites/dcss/deep_elf_summoner.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_troll": {
+		"texture": "res://art/sprites/dcss/deep_troll.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_troll_earth_mage": {
+		"texture": "res://art/sprites/dcss/deep_troll_earth_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deep_troll_shaman": {
+		"texture": "res://art/sprites/dcss/deep_troll_shaman.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large": {
+		"texture": "res://art/sprites/dcss/abomination_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large1": {
+		"texture": "res://art/sprites/dcss/abomination_large1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large2": {
+		"texture": "res://art/sprites/dcss/abomination_large2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large3": {
+		"texture": "res://art/sprites/dcss/abomination_large3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large4": {
+		"texture": "res://art/sprites/dcss/abomination_large4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large5": {
+		"texture": "res://art/sprites/dcss/abomination_large5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_large6": {
+		"texture": "res://art/sprites/dcss/abomination_large6.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_small": {
+		"texture": "res://art/sprites/dcss/abomination_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_abomination_small1": {
+		"texture": "res://art/sprites/dcss/abomination_small1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_balrug": {
+		"texture": "res://art/sprites/dcss/balrug.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_blizzard_demon": {
+		"texture": "res://art/sprites/dcss/blizzard_demon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_blue_devil": {
+		"texture": "res://art/sprites/dcss/blue_devil.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_brimstone_fiend": {
+		"texture": "res://art/sprites/dcss/brimstone_fiend.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_spawn1": {
+		"texture": "res://art/sprites/dcss/chaos_spawn1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_spawn2": {
+		"texture": "res://art/sprites/dcss/chaos_spawn2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_spawn3": {
+		"texture": "res://art/sprites/dcss/chaos_spawn3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_spawn4": {
+		"texture": "res://art/sprites/dcss/chaos_spawn4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_spawn5": {
+		"texture": "res://art/sprites/dcss/chaos_spawn5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_crimson_imp": {
+		"texture": "res://art/sprites/dcss/crimson_imp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_demonic_crawler": {
+		"texture": "res://art/sprites/dcss/demonic_crawler.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_efreet": {
+		"texture": "res://art/sprites/dcss/efreet.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_executioner": {
+		"texture": "res://art/sprites/dcss/executioner.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_green_death": {
+		"texture": "res://art/sprites/dcss/green_death.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hell_beast": {
+		"texture": "res://art/sprites/dcss/hell_beast.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hell_sentinel": {
+		"texture": "res://art/sprites/dcss/hell_sentinel.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hellion": {
+		"texture": "res://art/sprites/dcss/hellion.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hellwing": {
+		"texture": "res://art/sprites/dcss/hellwing.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ice_devil": {
+		"texture": "res://art/sprites/dcss/ice_devil.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_iron_imp": {
+		"texture": "res://art/sprites/dcss/iron_imp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_lorocyproca": {
+		"texture": "res://art/sprites/dcss/lorocyproca.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_neqoxec": {
+		"texture": "res://art/sprites/dcss/neqoxec.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orange_demon": {
+		"texture": "res://art/sprites/dcss/orange_demon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_quasit": {
+		"texture": "res://art/sprites/dcss/quasit.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_rakshasa": {
+		"texture": "res://art/sprites/dcss/rakshasa.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_reaper": {
+		"texture": "res://art/sprites/dcss/reaper.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_red_devil": {
+		"texture": "res://art/sprites/dcss/red_devil.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_rust_devil": {
+		"texture": "res://art/sprites/dcss/rust_devil.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shadow_fiend": {
+		"texture": "res://art/sprites/dcss/shadow_fiend.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shadow_imp": {
+		"texture": "res://art/sprites/dcss/shadow_imp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_sixfirhy": {
+		"texture": "res://art/sprites/dcss/sixfirhy.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_smoke_demon": {
+		"texture": "res://art/sprites/dcss/smoke_demon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_soul_eater": {
+		"texture": "res://art/sprites/dcss/soul_eater.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_sun_demon": {
+		"texture": "res://art/sprites/dcss/sun_demon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tormentor": {
+		"texture": "res://art/sprites/dcss/tormentor.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ufetubus": {
+		"texture": "res://art/sprites/dcss/ufetubus.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_white_imp": {
+		"texture": "res://art/sprites/dcss/white_imp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ynoxinul": {
+		"texture": "res://art/sprites/dcss/ynoxinul.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_black_sun": {
+		"texture": "res://art/sprites/dcss/black_sun.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_blood_saint": {
+		"texture": "res://art/sprites/dcss/blood_saint.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_chaos_champion": {
+		"texture": "res://art/sprites/dcss/chaos_champion.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_corrupter": {
+		"texture": "res://art/sprites/dcss/corrupter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_demonspawn": {
+		"texture": "res://art/sprites/dcss/demonspawn.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_gelid": {
+		"texture": "res://art/sprites/dcss/gelid.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_infernal": {
+		"texture": "res://art/sprites/dcss/infernal.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_monstrous": {
+		"texture": "res://art/sprites/dcss/monstrous.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_putrid": {
+		"texture": "res://art/sprites/dcss/putrid.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_torturous": {
+		"texture": "res://art/sprites/dcss/torturous.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_warmonger": {
+		"texture": "res://art/sprites/dcss/warmonger.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "demonspawn",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_black": {
+		"texture": "res://art/sprites/dcss/draco_base_black.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_brown": {
+		"texture": "res://art/sprites/dcss/draco_base_brown.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_green": {
+		"texture": "res://art/sprites/dcss/draco_base_green.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_mottle": {
+		"texture": "res://art/sprites/dcss/draco_base_mottle.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_pale": {
+		"texture": "res://art/sprites/dcss/draco_base_pale.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_purple": {
+		"texture": "res://art/sprites/dcss/draco_base_purple.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_red": {
+		"texture": "res://art/sprites/dcss/draco_base_red.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_white": {
+		"texture": "res://art/sprites/dcss/draco_base_white.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_base_yellow": {
+		"texture": "res://art/sprites/dcss/draco_base_yellow.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_annihilator": {
+		"texture": "res://art/sprites/dcss/draco_job_annihilator.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_caller": {
+		"texture": "res://art/sprites/dcss/draco_job_caller.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_knight": {
+		"texture": "res://art/sprites/dcss/draco_job_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_monk": {
+		"texture": "res://art/sprites/dcss/draco_job_monk.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_scorcher": {
+		"texture": "res://art/sprites/dcss/draco_job_scorcher.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_shifter": {
+		"texture": "res://art/sprites/dcss/draco_job_shifter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_draco_job_zealot": {
+		"texture": "res://art/sprites/dcss/draco_job_zealot.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "draco",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_golden_dragon": {
+		"texture": "res://art/sprites/dcss/golden_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hydra1": {
+		"texture": "res://art/sprites/dcss/hydra1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hydra2": {
+		"texture": "res://art/sprites/dcss/hydra2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hydra3": {
+		"texture": "res://art/sprites/dcss/hydra3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hydra4": {
+		"texture": "res://art/sprites/dcss/hydra4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hydra5": {
+		"texture": "res://art/sprites/dcss/hydra5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ice_dragon": {
+		"texture": "res://art/sprites/dcss/ice_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_quicksilver_dragon": {
+		"texture": "res://art/sprites/dcss/quicksilver_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shadow_dragon": {
+		"texture": "res://art/sprites/dcss/shadow_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_storm_dragon": {
+		"texture": "res://art/sprites/dcss/storm_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_swamp_dragon": {
+		"texture": "res://art/sprites/dcss/swamp_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wyvern": {
+		"texture": "res://art/sprites/dcss/wyvern.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "dragons",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_dryad": {
+		"texture": "res://art/sprites/dcss/dryad.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_dwarf": {
+		"texture": "res://art/sprites/dcss/dwarf.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_elf": {
+		"texture": "res://art/sprites/dcss/elf.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_entropy_weaver": {
+		"texture": "res://art/sprites/dcss/entropy_weaver.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ettin": {
+		"texture": "res://art/sprites/dcss/ettin.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_eye_of_devastation": {
+		"texture": "res://art/sprites/dcss/eye_of_devastation.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_eye_of_draining": {
+		"texture": "res://art/sprites/dcss/eye_of_draining.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_giant_eyeball": {
+		"texture": "res://art/sprites/dcss/giant_eyeball.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_golden_eye": {
+		"texture": "res://art/sprites/dcss/golden_eye.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_great_orb_of_eyes": {
+		"texture": "res://art/sprites/dcss/great_orb_of_eyes.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shining_eye": {
+		"texture": "res://art/sprites/dcss/shining_eye.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "eyes",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_faun": {
+		"texture": "res://art/sprites/dcss/faun.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_giant": {
+		"texture": "res://art/sprites/dcss/fire_giant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_formicid": {
+		"texture": "res://art/sprites/dcss/formicid.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_frost_giant": {
+		"texture": "res://art/sprites/dcss/frost_giant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_briar_patch": {
+		"texture": "res://art/sprites/dcss/briar_patch.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bush2": {
+		"texture": "res://art/sprites/dcss/bush2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bush3": {
+		"texture": "res://art/sprites/dcss/bush3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bush4": {
+		"texture": "res://art/sprites/dcss/bush4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_deathcap": {
+		"texture": "res://art/sprites/dcss/deathcap.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_plant_crypt": {
+		"texture": "res://art/sprites/dcss/plant_crypt.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_plant_demonic": {
+		"texture": "res://art/sprites/dcss/plant_demonic.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_thorn_hunter": {
+		"texture": "res://art/sprites/dcss/thorn_hunter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_treant": {
+		"texture": "res://art/sprites/dcss/treant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vine_stalker": {
+		"texture": "res://art/sprites/dcss/vine_stalker.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wandering_mushroom": {
+		"texture": "res://art/sprites/dcss/wandering_mushroom.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "fungi_plants",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_glowing_shapeshifter": {
+		"texture": "res://art/sprites/dcss/glowing_shapeshifter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_gnoll": {
+		"texture": "res://art/sprites/dcss/gnoll.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_gnoll_sergeant": {
+		"texture": "res://art/sprites/dcss/gnoll_sergeant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_gnoll_shaman": {
+		"texture": "res://art/sprites/dcss/gnoll_shaman.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_goblin": {
+		"texture": "res://art/sprites/dcss/goblin.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_greater_naga": {
+		"texture": "res://art/sprites/dcss/greater_naga.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_griffon": {
+		"texture": "res://art/sprites/dcss/griffon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_serpent": {
+		"texture": "res://art/sprites/dcss/guardian_serpent.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_halfling": {
+		"texture": "res://art/sprites/dcss/halfling.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_harpy": {
+		"texture": "res://art/sprites/dcss/harpy.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hell_knight": {
+		"texture": "res://art/sprites/dcss/hell_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hill_giant": {
+		"texture": "res://art/sprites/dcss/hill_giant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hippogriff": {
+		"texture": "res://art/sprites/dcss/hippogriff.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hobgoblin": {
+		"texture": "res://art/sprites/dcss/hobgoblin.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_angel": {
+		"texture": "res://art/sprites/dcss/angel.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "holy",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_apis": {
+		"texture": "res://art/sprites/dcss/apis.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "holy",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_cherub": {
+		"texture": "res://art/sprites/dcss/cherub.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "holy",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_daeva": {
+		"texture": "res://art/sprites/dcss/daeva.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "holy",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ophan": {
+		"texture": "res://art/sprites/dcss/ophan.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "holy",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_human": {
+		"texture": "res://art/sprites/dcss/human.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_iron_troll": {
+		"texture": "res://art/sprites/dcss/iron_troll.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ironbrand_convoker": {
+		"texture": "res://art/sprites/dcss/ironbrand_convoker.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ironheart_preserver": {
+		"texture": "res://art/sprites/dcss/ironheart_preserver.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_juggernaut": {
+		"texture": "res://art/sprites/dcss/juggernaut.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_kobold": {
+		"texture": "res://art/sprites/dcss/kobold.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_kobold_demonologist": {
+		"texture": "res://art/sprites/dcss/kobold_demonologist.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_manticore": {
+		"texture": "res://art/sprites/dcss/manticore.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk": {
+		"texture": "res://art/sprites/dcss/merfolk.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_aquamancer": {
+		"texture": "res://art/sprites/dcss/merfolk_aquamancer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_aquamancer_water": {
+		"texture": "res://art/sprites/dcss/merfolk_aquamancer_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_avatar": {
+		"texture": "res://art/sprites/dcss/merfolk_avatar.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_avatar_water": {
+		"texture": "res://art/sprites/dcss/merfolk_avatar_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_impaler": {
+		"texture": "res://art/sprites/dcss/merfolk_impaler.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_impaler_water": {
+		"texture": "res://art/sprites/dcss/merfolk_impaler_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_javelineer": {
+		"texture": "res://art/sprites/dcss/merfolk_javelineer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_javelineer_water": {
+		"texture": "res://art/sprites/dcss/merfolk_javelineer_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_merfolk_water": {
+		"texture": "res://art/sprites/dcss/merfolk_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_mutant_beast": {
+		"texture": "res://art/sprites/dcss/mutant_beast.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_naga": {
+		"texture": "res://art/sprites/dcss/naga.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_naga_mage": {
+		"texture": "res://art/sprites/dcss/naga_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_naga_ritualist": {
+		"texture": "res://art/sprites/dcss/naga_ritualist.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_naga_sharpshooter": {
+		"texture": "res://art/sprites/dcss/naga_sharpshooter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_naga_warrior": {
+		"texture": "res://art/sprites/dcss/naga_warrior.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_necromancer": {
+		"texture": "res://art/sprites/dcss/necromancer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_air_elemental": {
+		"texture": "res://art/sprites/dcss/air_elemental.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ball_lightning": {
+		"texture": "res://art/sprites/dcss/ball_lightning.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_battlesphere": {
+		"texture": "res://art/sprites/dcss/battlesphere.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_crystal_guardian": {
+		"texture": "res://art/sprites/dcss/crystal_guardian.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_earth_elemental": {
+		"texture": "res://art/sprites/dcss/earth_elemental.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_electric_golem": {
+		"texture": "res://art/sprites/dcss/electric_golem.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_elemental": {
+		"texture": "res://art/sprites/dcss/fire_elemental.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_vortex1": {
+		"texture": "res://art/sprites/dcss/fire_vortex1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_vortex2": {
+		"texture": "res://art/sprites/dcss/fire_vortex2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_vortex3": {
+		"texture": "res://art/sprites/dcss/fire_vortex3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fire_vortex4": {
+		"texture": "res://art/sprites/dcss/fire_vortex4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_flesh_golem": {
+		"texture": "res://art/sprites/dcss/flesh_golem.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fulminant_prism1": {
+		"texture": "res://art/sprites/dcss/fulminant_prism1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fulminant_prism2": {
+		"texture": "res://art/sprites/dcss/fulminant_prism2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fulminant_prism3": {
+		"texture": "res://art/sprites/dcss/fulminant_prism3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_fulminant_prism4": {
+		"texture": "res://art/sprites/dcss/fulminant_prism4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_golem": {
+		"texture": "res://art/sprites/dcss/guardian_golem.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_insubstantial_wisp": {
+		"texture": "res://art/sprites/dcss/insubstantial_wisp.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_iron_elemental": {
+		"texture": "res://art/sprites/dcss/iron_elemental.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_iron_golem": {
+		"texture": "res://art/sprites/dcss/iron_golem.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_maelstrom1": {
+		"texture": "res://art/sprites/dcss/maelstrom1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_maelstrom2": {
+		"texture": "res://art/sprites/dcss/maelstrom2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_maelstrom3": {
+		"texture": "res://art/sprites/dcss/maelstrom3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_maelstrom4": {
+		"texture": "res://art/sprites/dcss/maelstrom4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orb_of_fire": {
+		"texture": "res://art/sprites/dcss/orb_of_fire.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spatial_vortex1": {
+		"texture": "res://art/sprites/dcss/spatial_vortex1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spatial_vortex2": {
+		"texture": "res://art/sprites/dcss/spatial_vortex2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spatial_vortex3": {
+		"texture": "res://art/sprites/dcss/spatial_vortex3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spatial_vortex4": {
+		"texture": "res://art/sprites/dcss/spatial_vortex4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_axe": {
+		"texture": "res://art/sprites/dcss/spectral_axe.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_lbl": {
+		"texture": "res://art/sprites/dcss/spectral_lbl.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_mace": {
+		"texture": "res://art/sprites/dcss/spectral_mace.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_sbl": {
+		"texture": "res://art/sprites/dcss/spectral_sbl.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_spear": {
+		"texture": "res://art/sprites/dcss/spectral_spear.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_staff": {
+		"texture": "res://art/sprites/dcss/spectral_staff.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_whip": {
+		"texture": "res://art/sprites/dcss/spectral_whip.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spellforged_servitor": {
+		"texture": "res://art/sprites/dcss/spellforged_servitor.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_test_spawner": {
+		"texture": "res://art/sprites/dcss/test_spawner.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_toenail_golem": {
+		"texture": "res://art/sprites/dcss/toenail_golem.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_twister1": {
+		"texture": "res://art/sprites/dcss/twister1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_twister2": {
+		"texture": "res://art/sprites/dcss/twister2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_twister3": {
+		"texture": "res://art/sprites/dcss/twister3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_twister4": {
+		"texture": "res://art/sprites/dcss/twister4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ushabti": {
+		"texture": "res://art/sprites/dcss/ushabti.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_water_elemental": {
+		"texture": "res://art/sprites/dcss/water_elemental.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wellspring": {
+		"texture": "res://art/sprites/dcss/wellspring.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "nonliving",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ogre": {
+		"texture": "res://art/sprites/dcss/ogre.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ogre_mage": {
+		"texture": "res://art/sprites/dcss/ogre_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orb_guardian": {
+		"texture": "res://art/sprites/dcss/orb_guardian.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orb_guardian_fetus": {
+		"texture": "res://art/sprites/dcss/orb_guardian_fetus.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc": {
+		"texture": "res://art/sprites/dcss/orc.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_high_priest": {
+		"texture": "res://art/sprites/dcss/orc_high_priest.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_knight": {
+		"texture": "res://art/sprites/dcss/orc_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_priest": {
+		"texture": "res://art/sprites/dcss/orc_priest.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_sorcerer": {
+		"texture": "res://art/sprites/dcss/orc_sorcerer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_warrior": {
+		"texture": "res://art/sprites/dcss/orc_warrior.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orc_wizard": {
+		"texture": "res://art/sprites/dcss/orc_wizard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_salamander": {
+		"texture": "res://art/sprites/dcss/salamander.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_salamander_firebrand": {
+		"texture": "res://art/sprites/dcss/salamander_firebrand.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_salamander_mystic": {
+		"texture": "res://art/sprites/dcss/salamander_mystic.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_salamander_stormcaller": {
+		"texture": "res://art/sprites/dcss/salamander_stormcaller.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_satyr": {
+		"texture": "res://art/sprites/dcss/satyr.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shapeshifter": {
+		"texture": "res://art/sprites/dcss/shapeshifter.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_siren": {
+		"texture": "res://art/sprites/dcss/siren.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_siren_water": {
+		"texture": "res://art/sprites/dcss/siren_water.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_slave_freed": {
+		"texture": "res://art/sprites/dcss/slave_freed.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_sphinx": {
+		"texture": "res://art/sprites/dcss/sphinx.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan": {
+		"texture": "res://art/sprites/dcss/spriggan.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan_air_mage": {
+		"texture": "res://art/sprites/dcss/spriggan_air_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan_berserker": {
+		"texture": "res://art/sprites/dcss/spriggan_berserker.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan_defender": {
+		"texture": "res://art/sprites/dcss/spriggan_defender.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan_druid": {
+		"texture": "res://art/sprites/dcss/spriggan_druid.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spriggan_rider": {
+		"texture": "res://art/sprites/dcss/spriggan_rider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "spriggan",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_block_of_ice": {
+		"texture": "res://art/sprites/dcss/block_of_ice.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_block_of_ice2": {
+		"texture": "res://art/sprites/dcss/block_of_ice2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_dark_vine_statue_base": {
+		"texture": "res://art/sprites/dcss/dark_vine_statue_base.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_firespitter_statue": {
+		"texture": "res://art/sprites/dcss/firespitter_statue.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeclosed_flame1": {
+		"texture": "res://art/sprites/dcss/guardian_eyeclosed_flame1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeclosed_flame2": {
+		"texture": "res://art/sprites/dcss/guardian_eyeclosed_flame2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeclosed_flame3": {
+		"texture": "res://art/sprites/dcss/guardian_eyeclosed_flame3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeclosed_flame4": {
+		"texture": "res://art/sprites/dcss/guardian_eyeclosed_flame4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeopen_flame1": {
+		"texture": "res://art/sprites/dcss/guardian_eyeopen_flame1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeopen_flame2": {
+		"texture": "res://art/sprites/dcss/guardian_eyeopen_flame2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeopen_flame3": {
+		"texture": "res://art/sprites/dcss/guardian_eyeopen_flame3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_guardian_eyeopen_flame4": {
+		"texture": "res://art/sprites/dcss/guardian_eyeopen_flame4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_light_vine_statue_base": {
+		"texture": "res://art/sprites/dcss/light_vine_statue_base.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_obelisk": {
+		"texture": "res://art/sprites/dcss/obelisk.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_orange_crystal_statue": {
+		"texture": "res://art/sprites/dcss/orange_crystal_statue.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_axe": {
+		"texture": "res://art/sprites/dcss/overlay_axe.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_bow": {
+		"texture": "res://art/sprites/dcss/overlay_bow.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_crossbow": {
+		"texture": "res://art/sprites/dcss/overlay_crossbow.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_mace": {
+		"texture": "res://art/sprites/dcss/overlay_mace.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_mage_hat": {
+		"texture": "res://art/sprites/dcss/overlay_mage_hat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_scythe": {
+		"texture": "res://art/sprites/dcss/overlay_scythe.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_sword": {
+		"texture": "res://art/sprites/dcss/overlay_sword.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_overlay_whip": {
+		"texture": "res://art/sprites/dcss/overlay_whip.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_pillar_of_salt": {
+		"texture": "res://art/sprites/dcss/pillar_of_salt.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_statue_base": {
+		"texture": "res://art/sprites/dcss/statue_base.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_training_dummy": {
+		"texture": "res://art/sprites/dcss/training_dummy.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wucad_mu_statue": {
+		"texture": "res://art/sprites/dcss/wucad_mu_statue.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "statues",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_stone_giant": {
+		"texture": "res://art/sprites/dcss/stone_giant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tengu": {
+		"texture": "res://art/sprites/dcss/tengu.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tengu_conjurer": {
+		"texture": "res://art/sprites/dcss/tengu_conjurer.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tengu_reaver": {
+		"texture": "res://art/sprites/dcss/tengu_reaver.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_tengu_warrior": {
+		"texture": "res://art/sprites/dcss/tengu_warrior.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_titan": {
+		"texture": "res://art/sprites/dcss/titan.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_two_headed_ogre": {
+		"texture": "res://art/sprites/dcss/two_headed_ogre.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ancient_lich": {
+		"texture": "res://art/sprites/dcss/ancient_lich.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bog_body": {
+		"texture": "res://art/sprites/dcss/bog_body.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_bone_dragon": {
+		"texture": "res://art/sprites/dcss/bone_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_crawling_corpse": {
+		"texture": "res://art/sprites/dcss/crawling_corpse.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_death_cob": {
+		"texture": "res://art/sprites/dcss/death_cob.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_drowned_soul": {
+		"texture": "res://art/sprites/dcss/drowned_soul.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_eidolon": {
+		"texture": "res://art/sprites/dcss/eidolon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_flayed_ghost": {
+		"texture": "res://art/sprites/dcss/flayed_ghost.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_flying_skull": {
+		"texture": "res://art/sprites/dcss/flying_skull.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ghost": {
+		"texture": "res://art/sprites/dcss/ghost.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_ghoul": {
+		"texture": "res://art/sprites/dcss/ghoul.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_hungry_ghost": {
+		"texture": "res://art/sprites/dcss/hungry_ghost.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_jiangshi": {
+		"texture": "res://art/sprites/dcss/jiangshi.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_lich": {
+		"texture": "res://art/sprites/dcss/lich.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_lost_soul": {
+		"texture": "res://art/sprites/dcss/lost_soul.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_macabre_mass": {
+		"texture": "res://art/sprites/dcss/macabre_mass.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_missing_ghost": {
+		"texture": "res://art/sprites/dcss/missing_ghost.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_necrophage": {
+		"texture": "res://art/sprites/dcss/necrophage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_phantasmal_warrior": {
+		"texture": "res://art/sprites/dcss/phantasmal_warrior.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_phantom": {
+		"texture": "res://art/sprites/dcss/phantom.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_profane_servitor": {
+		"texture": "res://art/sprites/dcss/profane_servitor.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_revenant": {
+		"texture": "res://art/sprites/dcss/revenant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shadow": {
+		"texture": "res://art/sprites/dcss/shadow.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_shadow_wraith": {
+		"texture": "res://art/sprites/dcss/shadow_wraith.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_silent_spectre": {
+		"texture": "res://art/sprites/dcss/silent_spectre.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_ant": {
+		"texture": "res://art/sprites/dcss/simulacrum_ant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_bat": {
+		"texture": "res://art/sprites/dcss/simulacrum_bat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_bee": {
+		"texture": "res://art/sprites/dcss/simulacrum_bee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_centaur": {
+		"texture": "res://art/sprites/dcss/simulacrum_centaur.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_dragon": {
+		"texture": "res://art/sprites/dcss/simulacrum_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_drake": {
+		"texture": "res://art/sprites/dcss/simulacrum_drake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_fish": {
+		"texture": "res://art/sprites/dcss/simulacrum_fish.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_hydra1": {
+		"texture": "res://art/sprites/dcss/simulacrum_hydra1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_hydra2": {
+		"texture": "res://art/sprites/dcss/simulacrum_hydra2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_hydra3": {
+		"texture": "res://art/sprites/dcss/simulacrum_hydra3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_hydra4": {
+		"texture": "res://art/sprites/dcss/simulacrum_hydra4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_hydra5": {
+		"texture": "res://art/sprites/dcss/simulacrum_hydra5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_kraken": {
+		"texture": "res://art/sprites/dcss/simulacrum_kraken.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_large": {
+		"texture": "res://art/sprites/dcss/simulacrum_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_lizard": {
+		"texture": "res://art/sprites/dcss/simulacrum_lizard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_naga": {
+		"texture": "res://art/sprites/dcss/simulacrum_naga.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_quadruped_large": {
+		"texture": "res://art/sprites/dcss/simulacrum_quadruped_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_quadruped_small": {
+		"texture": "res://art/sprites/dcss/simulacrum_quadruped_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_small": {
+		"texture": "res://art/sprites/dcss/simulacrum_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_snake": {
+		"texture": "res://art/sprites/dcss/simulacrum_snake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_simulacrum_spider": {
+		"texture": "res://art/sprites/dcss/simulacrum_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeletal_warrior": {
+		"texture": "res://art/sprites/dcss/skeletal_warrior.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_bat": {
+		"texture": "res://art/sprites/dcss/skeleton_bat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_centaur": {
+		"texture": "res://art/sprites/dcss/skeleton_centaur.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_dragon": {
+		"texture": "res://art/sprites/dcss/skeleton_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_fish": {
+		"texture": "res://art/sprites/dcss/skeleton_fish.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_humanoid_large": {
+		"texture": "res://art/sprites/dcss/skeleton_humanoid_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_humanoid_small": {
+		"texture": "res://art/sprites/dcss/skeleton_humanoid_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_hydra1": {
+		"texture": "res://art/sprites/dcss/skeleton_hydra1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_hydra2": {
+		"texture": "res://art/sprites/dcss/skeleton_hydra2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_hydra3": {
+		"texture": "res://art/sprites/dcss/skeleton_hydra3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_hydra4": {
+		"texture": "res://art/sprites/dcss/skeleton_hydra4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_hydra5": {
+		"texture": "res://art/sprites/dcss/skeleton_hydra5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_naga": {
+		"texture": "res://art/sprites/dcss/skeleton_naga.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_quadruped_large": {
+		"texture": "res://art/sprites/dcss/skeleton_quadruped_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_quadruped_small": {
+		"texture": "res://art/sprites/dcss/skeleton_quadruped_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_snake": {
+		"texture": "res://art/sprites/dcss/skeleton_snake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_skeleton_ugly_thing": {
+		"texture": "res://art/sprites/dcss/skeleton_ugly_thing.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_ant": {
+		"texture": "res://art/sprites/dcss/spectral_ant.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_bat": {
+		"texture": "res://art/sprites/dcss/spectral_bat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_bee": {
+		"texture": "res://art/sprites/dcss/spectral_bee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_centaur": {
+		"texture": "res://art/sprites/dcss/spectral_centaur.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_dragon": {
+		"texture": "res://art/sprites/dcss/spectral_dragon.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_drake": {
+		"texture": "res://art/sprites/dcss/spectral_drake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_fish": {
+		"texture": "res://art/sprites/dcss/spectral_fish.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_hydra1": {
+		"texture": "res://art/sprites/dcss/spectral_hydra1.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_hydra2": {
+		"texture": "res://art/sprites/dcss/spectral_hydra2.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_hydra3": {
+		"texture": "res://art/sprites/dcss/spectral_hydra3.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_hydra4": {
+		"texture": "res://art/sprites/dcss/spectral_hydra4.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_hydra5": {
+		"texture": "res://art/sprites/dcss/spectral_hydra5.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_kraken": {
+		"texture": "res://art/sprites/dcss/spectral_kraken.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_large": {
+		"texture": "res://art/sprites/dcss/spectral_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_lizard": {
+		"texture": "res://art/sprites/dcss/spectral_lizard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_naga": {
+		"texture": "res://art/sprites/dcss/spectral_naga.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_quadruped_large": {
+		"texture": "res://art/sprites/dcss/spectral_quadruped_large.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_quadruped_small": {
+		"texture": "res://art/sprites/dcss/spectral_quadruped_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_small": {
+		"texture": "res://art/sprites/dcss/spectral_small.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_snake": {
+		"texture": "res://art/sprites/dcss/spectral_snake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_spectral_spider": {
+		"texture": "res://art/sprites/dcss/spectral_spider.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vampire": {
+		"texture": "res://art/sprites/dcss/vampire.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vampire_knight": {
+		"texture": "res://art/sprites/dcss/vampire_knight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vampire_mage": {
+		"texture": "res://art/sprites/dcss/vampire_mage.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_wight": {
+		"texture": "res://art/sprites/dcss/wight.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_crab": {
+		"texture": "res://art/sprites/dcss/zombie_crab.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_drake": {
+		"texture": "res://art/sprites/dcss/zombie_drake.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_hound": {
+		"texture": "res://art/sprites/dcss/zombie_hound.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_kraken_head": {
+		"texture": "res://art/sprites/dcss/zombie_kraken_head.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_lizard": {
+		"texture": "res://art/sprites/dcss/zombie_lizard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_octopode": {
+		"texture": "res://art/sprites/dcss/zombie_octopode.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_ogre": {
+		"texture": "res://art/sprites/dcss/zombie_ogre.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_rat": {
+		"texture": "res://art/sprites/dcss/zombie_rat.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_toad": {
+		"texture": "res://art/sprites/dcss/zombie_toad.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_turtle": {
+		"texture": "res://art/sprites/dcss/zombie_turtle.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_zombie_ugly_thing": {
+		"texture": "res://art/sprites/dcss/zombie_ugly_thing.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "undead",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vault_guard": {
+		"texture": "res://art/sprites/dcss/vault_guard.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vault_sentinel": {
+		"texture": "res://art/sprites/dcss/vault_sentinel.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_vault_warden": {
+		"texture": "res://art/sprites/dcss/vault_warden.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_water_nymph": {
+		"texture": "res://art/sprites/dcss/water_nymph.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yaktaur_melee": {
+		"texture": "res://art/sprites/dcss/yaktaur_melee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yaktaur": {
+		"texture": "res://art/sprites/dcss/yaktaur.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yaktaur_captain_melee": {
+		"texture": "res://art/sprites/dcss/yaktaur_captain_melee.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
+	},
+	"dcss_yaktaur_captain": {
+		"texture": "res://art/sprites/dcss/yaktaur_captain.png",
+		"frame": [
+			32,
+			32
+		],
+		"style": "cutout",
+		"category": "misc",
+		"anims": {
+			"idle": {
+				"row": 0,
+				"dirs": 1,
+				"frames": 1,
+				"fps": 1,
+				"loop": true,
+				"first": 0
+			}
+		}
 	}
 }
