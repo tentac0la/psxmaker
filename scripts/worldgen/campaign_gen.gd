@@ -232,7 +232,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 					nations[nid]["capital"] = ttid
 	var roads := make_roads(rng, towns, regions, t, int(s.get("road_density", 1)))
 	var fac := make_factions(rng, s, t, nations, regions, cell_region, towns, roads, used, names)
-	var sq := make_sidequests(rng, s, t, towns, roads, fac["factions"], fac["conflicts"])
+	var sq := make_sidequests(rng, s, t, towns, regions, roads, fac["factions"], fac["conflicts"])
 	var start_region: String = cell_region[cells[0]]
 	var start_town := ""
 	for tid in towns:
@@ -316,7 +316,7 @@ static func make_factions(rng: RandomNumberGenerator, s: Dictionary, t: Dictiona
 ## Sidequests from the CC BY-SA one-page adventure library (data/worldgen/sidequests/index.json), bound to a
 ## generated town, faction(s), quest shape and road destination. Only structure and references are generated;
 ## the source text stays in its file, and stage text is [PLACEHOLDER] for the author's adaptation.
-static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary, towns: Dictionary, roads: Array,
+static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary, towns: Dictionary, regions: Dictionary, roads: Array,
 		facs: Dictionary, conflicts: Array) -> Array:
 	var cfg: Dictionary = t.get("sidequests", {})
 	var shapes := {}
@@ -324,18 +324,29 @@ static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictio
 		if t["quest_shapes"][k] is Dictionary:
 			shapes[k] = t["quest_shapes"][k]
 	var lib: Dictionary = _read(SQ_INDEX).get("entries", {})
+	# Structured entries (status "structured": shape, biomes, level, monsters... already extracted verbatim) come
+	# first; other usable entries (use_status) are the fallback, bound to a weighted quest shape.
+	var structured: Array = []
 	var pool: Array = []
 	for eid in lib:
-		if lib[eid] is Dictionary and str(lib[eid].get("status", "")) in cfg.get("use_status", ["raw"]):
+		if not lib[eid] is Dictionary:
+			continue
+		var st: Dictionary = lib[eid].get("structured", {})
+		if lib[eid].get("status", "") == "structured" and not st.get("shape", []).is_empty() and not st.get("biomes", []).is_empty():
+			structured.append(eid)
+		elif str(lib[eid].get("status", "")) in cfg.get("use_status", ["raw"]) and lib[eid].get("status", "") != "structured":
 			pool.append(eid)
+	structured.sort()
 	pool.sort()
 	var out: Array = []
-	if pool.is_empty() or shapes.is_empty():
+	if (pool.is_empty() and structured.is_empty()) or shapes.is_empty():
 		return out
-	var unused: Array = pool.duplicate()
+	var used_e := {}
+	var lvl := int(s.get("start_level", 1))
 	var dens := int(s.get("sidequest_density", 1))
 	for tid in towns:
 		var town: Dictionary = towns[tid]
+		var biome: String = str(regions.get(town["region"], {}).get("biome", ""))
 		var n := roundi(dens * float(cfg.get("per_size", {}).get(town["size"], 1)))
 		var near: Array = []
 		for rd in roads:
@@ -346,12 +357,33 @@ static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictio
 		var local_conf: Array = conflicts.filter(func(c): return c["region"] == town["region"])
 		var nat_facs: Array = facs.keys().filter(func(f): return facs[f]["nation"] == town["nation"])
 		for k in n:
-			if unused.is_empty():
-				unused = pool.duplicate()
-			var eid: String = unused.pop_at(rng.randi_range(0, unused.size() - 1))
-			var q := {"id": "q%d" % (out.size() + 1), "town": tid, "shape": _weighted(rng, shapes), "source": eid,
-				"source_title": str(lib[eid].get("title", "")), "license": str(lib[eid].get("license", "")),
-				"authors": lib[eid].get("authors", []), "giver_faction": "", "target_faction": "",
+			# Fits: structured, biome matches, level range reaches the party's level band; unused first.
+			var fits: Array = structured.filter(func(e):
+				var st2: Dictionary = lib[e]["structured"]
+				var lv: Array = st2.get("level", [1, 20])
+				return biome in st2["biomes"] and int(lv[0]) <= lvl + int(cfg.get("level_slack", 4)) and int(lv[1]) >= lvl)
+			var fresh: Array = fits.filter(func(e): return not used_e.has(e))
+			var eid := ""
+			if not fresh.is_empty():
+				eid = _pick(rng, fresh)
+			elif not pool.is_empty():
+				var pf: Array = pool.filter(func(e): return not used_e.has(e))
+				eid = _pick(rng, pf if not pf.is_empty() else pool)
+			elif not fits.is_empty():
+				eid = _pick(rng, fits)
+			else:
+				continue
+			used_e[eid] = true
+			var st: Dictionary = lib[eid].get("structured", {})
+			var shp: Array = st.get("shape", []).filter(func(x): return shapes.has(x))
+			var mons: Array = []
+			for m in st.get("monsters", []):
+				if str(m.get("srd_id", "")) != "":
+					mons.append(str(m["srd_id"]))
+			var q := {"id": "q%d" % (out.size() + 1), "town": tid, "shape": _pick(rng, shp) if not shp.is_empty() else _weighted(rng, shapes),
+				"source": eid, "structured": not st.is_empty(), "source_title": str(lib[eid].get("title", "")),
+				"license": str(lib[eid].get("license", "")), "authors": lib[eid].get("authors", []), "monsters": mons,
+				"giver_faction": "", "target_faction": "",
 				"destination": _pick(rng, near) if not near.is_empty() else tid, "text": PH, "draft": true}
 			if not local_conf.is_empty() and rng.randf() < float(cfg.get("conflict_chance", 0.5)):
 				var c: Dictionary = _pick(rng, local_conf)
@@ -361,6 +393,7 @@ static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictio
 			elif not nat_facs.is_empty():
 				q["giver_faction"] = _pick(rng, nat_facs)
 			out.append(q)
+	return out
 	return out
 
 
@@ -564,7 +597,8 @@ static func write(camp: Dictionary, id: String) -> Array:
 		for st in shapes.get(q["shape"], {}).get("stages", ["1", "99", "-1"]):
 			stages[str(st)] = PH
 		qj[qid] = {"name": "%s [adapt: %s]" % [PH, q["source_title"]], "flag": "quest_" + qid, "stages": stages,
-			"source": q["source"], "license": q["license"], "authors": q["authors"], "shape": q["shape"],
+			"source": q["source"], "license": q["license"], "authors": q["authors"], "shape": q["shape"], "monsters": q.get("monsters", []),
+			"credit": "Adapted from \"%s\" by %s (%s), data/worldgen/sidequests/index.json %s" % [q["source_title"], ", ".join(q["authors"]), q["license"], q["source"]],
 			"giver_faction": faction_id(id, q["giver_faction"]) if q["giver_faction"] != "" else "",
 			"target_faction": faction_id(id, q["target_faction"]) if q["target_faction"] != "" else "", "generated": id}
 	_write_json(QUESTS, qj)

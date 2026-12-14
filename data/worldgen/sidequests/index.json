@@ -13,7 +13,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_001.txt",
 			"words": 501,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_002": {
@@ -28,8 +28,67 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_002.txt",
 			"words": 694,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"clear"
+				],
+				"biomes": [
+					"cave",
+					"ruins",
+					"temple"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"puzzle",
+					"comedic"
+				],
+				"hooks": [
+					"Legends say that deep in this dungeon there is an ancient artifact called ‘The Gravity Circle’.",
+					"It allows their holder to control gravity at will."
+				],
+				"npcs": [
+					{
+						"name": "Monkey Boss",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "wild monkeys",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Gravity Monkey",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"The artifact can be formed by combining the four Fragments.",
+					"Purple Fragment"
+				],
+				"rewards": [
+					"- Change gravity of the holder (1d4).",
+					"- Change gravity of an area (1d4).",
+					"- Use it as a Bag of Holding."
+				],
+				"outcomes": [],
+				"sites": [
+					"Third Room The monkeys didn’t like the humming sound of the two portals, so they didn’t delve much deeper intov the dungeon.",
+					"Second Room",
+					"First room",
+					"Fourth room",
+					"Portals",
+					"Rolling boulder"
+				]
+			}
 		},
 		"opdc2024_003": {
 			"title": "Shadows of our Past",
@@ -43,8 +102,80 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_003.txt",
 			"words": 979,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"investigate",
+					"fetch"
+				],
+				"biomes": [
+					"temple",
+					"ruins"
+				],
+				"level": [
+					3,
+					8
+				],
+				"tone": [
+					"puzzle",
+					"time-magic"
+				],
+				"hooks": [
+					"The time mage Mephestino has inadvertently set a blight upon the landscape.",
+					"Anything planted on the landscape goes through its lifecycle within a day’s time, leaving the soil barren and marred by death."
+				],
+				"npcs": [
+					{
+						"name": "Mephestino",
+						"role": "The time mage",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "A massive orc is sitting on the throne,",
+						"srd_id": "orc"
+					},
+					{
+						"name_in_text": "d6 orcs",
+						"srd_id": "orc"
+					},
+					{
+						"name_in_text": "d8+2 goblins",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "releasing a skeleton wearing a crown.",
+						"srd_id": "skeleton"
+					}
+				],
+				"items": [
+					"Altar holding an amber gem.",
+					"Treasure chest, containing a magic item and a trivial amount of coinage."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"01. Entryway",
+					"Two tall onyx statues flank ivory doors.",
+					"Dimly lit by wall sconces.",
+					"08. Frozen Angel",
+					"Unlit room, noticeably colder than the",
+					"09. The Pit",
+					"Complete darkness, silent.",
+					"10. The Orc King",
+					"It reeks of stale blood and smoke.",
+					"03. Pool Room",
+					"04. Goblin Games",
+					"Dimly lit, smelling of sulfur and ash.",
+					"07. Worship Room",
+					"11. The Passage of Time",
+					"Dimly lit passage with heavy stone walls."
+				]
+			}
 		},
 		"opdc2024_004": {
 			"title": "Vicious Cycle",
@@ -58,8 +189,87 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_004.txt",
 			"words": 852,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"negotiate",
+					"investigate"
+				],
+				"biomes": [
+					"forest"
+				],
+				"level": [
+					3,
+					10
+				],
+				"tone": [
+					"hexcrawl",
+					"fey",
+					"dragon"
+				],
+				"hooks": [
+					"You must find Greenheart deep within",
+					"the Grimwreath Woods and convince him to part with his antlers one way"
+				],
+				"npcs": [
+					{
+						"name": "Greenheart",
+						"role": "the mythical stag",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Grondelmere",
+						"role": "a dragon",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Bodvard",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "A bramble wight guards the entrance",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Goblins also hunting Greenheart",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "A troll flees a swarm of bees",
+						"srd_id": "troll"
+					},
+					{
+						"name_in_text": "Sticky webs ... alert the spiders",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "A hound, lost and hungry",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Bodvard still clutches the Sunderhorn to"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"The Shrine of Flame & Glory",
+					"Hall of the Honor Guard",
+					"Bodvard’s Crypt",
+					"Underground Stream",
+					"Connects the natural pool of water",
+					"Recent Excavation",
+					"Fairy Ring"
+				]
+			}
 		},
 		"opdc2024_005": {
 			"title": "Ring of FIre",
@@ -73,8 +283,65 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_005.txt",
 			"words": 234,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"clear",
+					"defend"
+				],
+				"biomes": [
+					"volcanic"
+				],
+				"level": [
+					5,
+					10
+				],
+				"tone": [
+					"aftermath",
+					"treasure-hunt"
+				],
+				"hooks": [
+					"The dragon named “The Cinder Queen” has been slain.",
+					"Now it’s time for loot."
+				],
+				"npcs": [
+					{
+						"name": "Sir Garm",
+						"role": "A ghost",
+						"want": "He asks the party to retrieve his sword so he may be at peace",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "A ghost of Sir Garm",
+						"srd_id": "ghost"
+					},
+					{
+						"name_in_text": "actually a mimic",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "20 kobolds led by a priest",
+						"srd_id": "kobold"
+					}
+				],
+				"items": [
+					"Barrel full of centuries aged fire-",
+					"Sword pinning a skull to"
+				],
+				"rewards": [],
+				"outcomes": [
+					"If successful the Cinder Queen returns as a ghost"
+				],
+				"sites": [
+					"You find narrow steps entering",
+					"Lost in a network of low tunnels",
+					"Small, clawed foot prints are around the rim of the cauldron."
+				]
+			}
 		},
 		"opdc2024_006": {
 			"title": "Sphere of avantarr",
@@ -88,8 +355,73 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_006.txt",
 			"words": 566,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"defend",
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"plains"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"clockwork",
+					"vertical-dungeon"
+				],
+				"hooks": [
+					"it veers towards the town of Grushfold and someone needs to",
+					"stop it (or steer it onto Feldton, no one likes that place)."
+				],
+				"npcs": [
+					{
+						"name": "Avantarr",
+						"role": "the Clockwork King",
+						"want": "Obsessed with preserving the sphere as a monument to his",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Giant Black Widow Spiders",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "Clockwork Skeletons",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Giant Bats",
+						"srd_id": "giant_bat"
+					},
+					{
+						"name_in_text": "Stirges",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Contains an egg sized, finely cut diamond.",
+					"One canister contains a gold sextant.",
+					"One hole contains a scroll of spells.",
+					"Heap of diamond bearings hidden at bottom of the pile."
+				],
+				"rewards": [],
+				"outcomes": [
+					"Untangling it causes the sphere to return to its previous path across the plains.",
+					"Doing 20 hp of damage to the pump stops the sphere,"
+				],
+				"sites": [
+					"5. 9 Giant Bats roosting on the walls.",
+					"9. Locked. Piles of incomprehensible machine parts.",
+					"12. Spare mechanical arms strapped into shelves.",
+					"14. Locked. Leaking oil pipe. Floor and walls slick with oil."
+				]
+			}
 		},
 		"opdc2024_007": {
 			"title": "Circle of Eternum",
@@ -103,8 +435,50 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_007.txt",
 			"words": 365,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch"
+				],
+				"biomes": [
+					"cave",
+					"ruins"
+				],
+				"level": [
+					1,
+					10
+				],
+				"tone": [
+					"puzzle",
+					"labyrinth"
+				],
+				"hooks": [
+					"The labyrinth is rumoured to be the dwelling place of a mythical creature that guards something legendary McGuffin."
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "the labyrinth’s guardian, a powerful beast/construct.",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"The players find the legendary McGuffin in this room."
+				],
+				"rewards": [],
+				"outcomes": [
+					"They are now free to divide the spoils and celebrate their victory."
+				],
+				"sites": [
+					"Entrance (Start)",
+					"The Spiral Hallway (Skill Challenge)",
+					"The Guardian’s Chamber (Combat Challenge)",
+					"The Echo Chamber (Puzzle Challenge)",
+					"The “McGuffin” Room",
+					"Exit (End)"
+				]
+			}
 		},
 		"opdc2024_008": {
 			"title": "That DOESNT Belong in a Museum",
@@ -118,7 +492,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_008.txt",
 			"words": 299,
 			"ocr": false,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_009": {
@@ -133,8 +507,82 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_009.txt",
 			"words": 377,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"deliver",
+					"clear"
+				],
+				"biomes": [
+					"ruins"
+				],
+				"level": [
+					3,
+					8
+				],
+				"tone": [
+					"undead",
+					"tragic"
+				],
+				"hooks": [
+					"A GHOST WANTS THEIR BODY BURIED HERE & IS BEING A NUISANCE",
+					"THEY DEMAND YOU PLACE THEIR BODY IN THE INNERMOST TOMB"
+				],
+				"npcs": [
+					{
+						"name": "Gelavin the pure",
+						"role": "",
+						"want": "",
+						"secret": "THEIR LEADER WAS POSSESSED BY A DEMONIC BONE SPIDER"
+					},
+					{
+						"name": "Helios",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "4 SKELETON",
+						"srd_id": "skeleton"
+					},
+					{
+						"name_in_text": "11 ZOMBIE",
+						"srd_id": "zombie"
+					},
+					{
+						"name_in_text": "GHOUL",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "GRAVE ROBBER (BANDIT)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "GIANT CENTIPEDE",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "BOTH SKELETON KNIGHTS.",
+						"srd_id": "skeleton"
+					},
+					{
+						"name_in_text": "DEMONIC BONE SPIDER",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [
+					"MAJOR REWARD: THE MAGICAL ARTIFACTS CARRIED BY THE KNIGHTS & A REWARD"
+				],
+				"outcomes": [],
+				"sites": [
+					"MAP NAME: TOMB OF THE FORSWORN",
+					"EACH TOMB HAS AN INCOMPLETE"
+				]
+			}
 		},
 		"opdc2024_010": {
 			"title": "The Worms Must Die",
@@ -148,8 +596,81 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_010.txt",
 			"words": 554,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"rescue",
+					"clear"
+				],
+				"biomes": [
+					"cave"
+				],
+				"level": [
+					1,
+					2
+				],
+				"tone": [
+					"sewer",
+					"low-level"
+				],
+				"hooks": [
+					"But now, the mayor's only son is missing. Find the boy",
+					"and kill all worms to score a",
+					"generous reward."
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Three ratfolk:",
+						"want": "oﬀer items they scavenged in exchange for information about their missing friend Marshall;",
+						"secret": ""
+					},
+					{
+						"name": "Marshall",
+						"role": "",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "the mayor's only son",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "WORM [1HD]",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "ROACH [1HD]",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "RATFOLK [2HD]",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Abomination:",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"a +1 sword,",
+					"Potions and an alchemist's journal.",
+					"A small bag of coins and a dagger are"
+				],
+				"rewards": [
+					"generous reward."
+				],
+				"outcomes": [],
+				"sites": [
+					"The rock is fake.",
+					"Logs make creaking noise underfoot."
+				]
+			}
 		},
 		"opdc2024_011": {
 			"title": "Cleric L Ulf",
@@ -163,8 +684,74 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_011.txt",
 			"words": 1058,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"negotiate",
+					"deliver",
+					"clear"
+				],
+				"biomes": [
+					"temple",
+					"plains"
+				],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"curse",
+					"dark-humour"
+				],
+				"hooks": [
+					"Your goals are simple: enter the chapel and deal with the cursed parts of the Cleric, find the offerings box, and take it to negotiate with Baba Haloo (without getting cursed yourself.)"
+				],
+				"npcs": [
+					{
+						"name": "LUIf",
+						"role": "The village cleric",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Baba Haloo",
+						"role": "",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "the figure of a young, Elf boy",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "The Right Hand of LUIEf:",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "The Body of LUIf:",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"At the foot of the altar is a blown glass bowl the size of a wagon wheel"
+				],
+				"rewards": [],
+				"outcomes": [
+					"If the body parts of LUIf are placed upon the altar, the boy will heal them and command the party to take the offering bowl to Baba Haloo to end the curse upon LUIE."
+				],
+				"sites": [
+					"CHAPEL OF THE MOONS",
+					"ALTAR OF THE MOON",
+					"The Chapel of the Moons is a vast, circular room,",
+					"New Moon: The area is bathed mostly in blue light.",
+					"Full Moon: The area is bathed in pale yellow light."
+				]
+			}
 		},
 		"opdc2024_012": {
 			"title": "Return to Moonrain Depths",
@@ -178,8 +765,69 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_012.txt",
 			"words": 1021,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"escort",
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"cave",
+					"temple",
+					"ruins"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"melancholy",
+					"mystery"
+				],
+				"hooks": [
+					"The party may have been hired by Allyn Hart directly to help them reach the depths or by a",
+					"The Depths call out, and someone has to answer!"
+				],
+				"npcs": [
+					{
+						"name": "Allyn Hart",
+						"role": "",
+						"want": "",
+						"secret": "Allyn was once the leader of those"
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "bird-people",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "A scout waiting in ambush.",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "two beasts similar to dogs",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Half hidden at the bottom of the pool is a small golden key."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. The Moonrock",
+					"2. The river of tears",
+					"3. Ablution room",
+					"A small square room with a pool at the center.",
+					"4. Temple lobby",
+					"5. Prayer room",
+					"6. Waterfall contemplation room",
+					"7. Bird-people camp"
+				]
+			}
 		},
 		"opdc2024_013": {
 			"title": "Broken Cycle",
@@ -193,8 +841,77 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_013.txt",
 			"words": 689,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"rescue",
+					"clear"
+				],
+				"biomes": [
+					"cave"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"clockwork",
+					"whimsical"
+				],
+				"hooks": [
+					"The roads around Moonslumber are no longer safe, people and caravans are disappearing.",
+					"Perhaps an expedition into the dried-up underground riverbed would provide some answers, Any volunteers?",
+					"Disappearances began when the dam on the Serene was built"
+				],
+				"npcs": [
+					{
+						"name": "Gearspindle",
+						"role": "a master-craftsman gnome,",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Clang",
+						"role": "the oldest MekaGnome,",
+						"want": "desperately trying to repair gnome malfunctions.",
+						"secret": ""
+					},
+					{
+						"name": "Smokey",
+						"role": "the MekaCat,",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "MekaGnomes",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "MekaButterflies",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "a family of giant rats.",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"2) MekaOil Factory",
+					"4) MekaWorkshop",
+					"6) MekaFlora",
+					"3) Mekamatrix",
+					"5) Prisoner Cave",
+					"7) Gearspindle’s Apartments",
+					"This large cavern is filled with trees, flowers, and butterflies made of rare, precious metals reflecting green, blue, and iridescent hues."
+				]
+			}
 		},
 		"opdc2024_014": {
 			"title": "Outpoast Adventure",
@@ -208,8 +925,67 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_014.txt",
 			"words": 562,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"rescue",
+					"negotiate"
+				],
+				"biomes": [],
+				"level": [
+					1,
+					10
+				],
+				"tone": [
+					"sci-fi",
+					"time-loop"
+				],
+				"hooks": [
+					"Attacked two days ago . . . in distress . . . we have injured . . . request"
+				],
+				"npcs": [
+					{
+						"name": "Jana Baily",
+						"role": "Captain",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Ryan Perra",
+						"role": "Science Oﬃcer",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Darlene Phillips",
+						"role": "Chief Engineer",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Olil Soomi",
+						"role": "The Akari Captain",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [],
+				"items": [],
+				"rewards": [],
+				"outcomes": [
+					"The players stop inital Akari attack."
+				],
+				"sites": [
+					"Airlock & Storage",
+					"Common Area",
+					"Crew Staterooms",
+					"Tachyon Collector",
+					"Engineering",
+					"Control Bridge"
+				]
+			}
 		},
 		"opdc2024_015": {
 			"title": "Temple of the Blighted Swamp",
@@ -223,8 +999,55 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_015.txt",
 			"words": 565,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"escort",
+					"investigate"
+				],
+				"biomes": [
+					"marsh",
+					"temple"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"tragic",
+					"grotesque"
+				],
+				"hooks": [
+					"Harsh gases and rotting decay",
+					"GOAL: a- The Suffering Wretch wants to roam his temple one last time."
+				],
+				"npcs": [
+					{
+						"name": "Suffering Wretch",
+						"role": "gaunt, noxious wastrel,",
+						"want": "The Suffering Wretch wants to roam his temple one last time.",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Chud.",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [
+					"The temple and land cleanse and purify in 1d3 weeks.",
+					"b- If killed, the wretch curses its killer who suffers its fate in 1d3 days unless fulfilling a great regret."
+				],
+				"sites": [
+					"1b. A bloody alcove filled with skulls.",
+					"2b. Bulging pods",
+					"4. Interior rooms"
+				]
+			}
 		},
 		"opdc2024_016": {
 			"title": "Political Play in a Maze Round the Way",
@@ -238,8 +1061,53 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_016.txt",
 			"words": 385,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"negotiate",
+					"investigate"
+				],
+				"biomes": [
+					"castle",
+					"plains"
+				],
+				"level": [
+					1,
+					10
+				],
+				"tone": [
+					"social",
+					"intrigue"
+				],
+				"hooks": [
+					"You are cordially invited to a garden party on the",
+					"1. Discreetly Warn the Lord/ Lady of a Scheme",
+					"Request Patronage or a Political Alliance"
+				],
+				"npcs": [
+					{
+						"name": "Lord & Lady Wexley",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [],
+				"items": [
+					"J. Statue w/ Priceless Pearl in Open Palm",
+					"H. Drops of Blood & Hastily Stashed Ring",
+					"I. Dead Drop: Hidden Pack of Letters/ Ledger"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"A. Greeted by Sharply-dressed Staff",
+					"B. Full Service Bar & Seating, Roll 2x Random",
+					"G. Secret Door to Manor/ Servants' Entrance",
+					"L. Fountain w/ Talking Fish in the Pool"
+				]
+			}
 		},
 		"opdc2024_017": {
 			"title": "Temple of Time",
@@ -253,8 +1121,67 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_017.txt",
 			"words": 731,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"cave",
+					"temple",
+					"highland"
+				],
+				"level": [
+					3,
+					8
+				],
+				"tone": [
+					"time-loop"
+				],
+				"hooks": [
+					"Something sour is in the air. The seasons have been unpredictable and wrong.",
+					"An ancient cave was recently discovered by some miners in the north.",
+					"You were sent north to investigate... to the Temple of Time."
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "Time Elemental",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Rock Elementals",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "two wraiths",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "hidden giant spider",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "giant constrictor snake.",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"The wheelbarrow has TV gold nuggets.",
+					"Under this cairn is a large bag of gold.",
+					"This long-dead skeleton lays next to a beautiful sword."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. Entryway—There is a large sundial and a note.",
+					"2. There are mining tools here.",
+					"4. Through the narrow crevice is a small area with stacked stones.",
+					"6. This little niche before the altar area conceals a giant constrictor snake."
+				]
+			}
 		},
 		"opdc2024_018": {
 			"title": "Baphomet s Baleful Bathhouse",
@@ -268,8 +1195,80 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_018.txt",
 			"words": 574,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"negotiate"
+				],
+				"biomes": [],
+				"level": [
+					5,
+					10
+				],
+				"tone": [
+					"comedic",
+					"planar"
+				],
+				"hooks": [
+					"A teleportation mishap sends the party to this demon-spa-pocket-plane."
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "A fiendish woman",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Baphomet",
+						"role": "The demon lord",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "minotaur from room 4",
+						"srd_id": "minotaur"
+					},
+					{
+						"name_in_text": "horned devil, not relaxed.",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "coal-golem",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "4 angry cultists",
+						"srd_id": "cultist"
+					},
+					{
+						"name_in_text": "ghoul staff member",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "3 skeletons",
+						"srd_id": "skeleton"
+					}
+				],
+				"items": [
+					"two petrified hands"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. Reception.",
+					"3. Massage room.",
+					"6. Staff room.",
+					"4. Steam room.",
+					"7. Sauna.",
+					"2. Swimming pool.",
+					"5. Hottubs."
+				]
+			}
 		},
 		"opdc2024_019": {
 			"title": "Sundial Siphon",
@@ -283,8 +1282,55 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_019.txt",
 			"words": 855,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"cave",
+					"ruins"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"fungal",
+					"clockwork"
+				],
+				"hooks": [
+					"The worn and ancient town sundial finally",
+					"ing a hidden tunnel inside. What lost secrets"
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "Myconids",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "skeletons reanimated by",
+						"srd_id": "skeleton"
+					},
+					{
+						"name_in_text": "fungal abomination!",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. COMPASS ROOM",
+					"5. SIPHONING CHAMBER",
+					"9. TEST CHAMBER",
+					"2. HALLWAY",
+					"6. FORGE"
+				]
+			}
 		},
 		"opdc2024_020": {
 			"title": "The Orc Mine of Great Hammer",
@@ -298,8 +1344,91 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_020.txt",
 			"words": 481,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"fetch"
+				],
+				"biomes": [
+					"highland",
+					"cave"
+				],
+				"level": [
+					3,
+					8
+				],
+				"tone": [
+					"classic"
+				],
+				"hooks": [
+					"The dwarven mine has been abandoned long ago.",
+					"These days, an orc tribe lives here, led by",
+					"They are servants of a fire demon."
+				],
+				"npcs": [
+					{
+						"name": "Grishg",
+						"role": "a great singer of songs.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Shagdog",
+						"role": "a loyal friend.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Ashuak",
+						"role": "a coward.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Maufimbul",
+						"role": "a death dancer.",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "20 orcs",
+						"srd_id": "orc"
+					},
+					{
+						"name_in_text": "7 guard boars.",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "7 hell hounds",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "The fire demon",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Grishg owns the gauntlets of max strength (granting Strength 18);",
+					"Shagdog owns a scroll of wall crush (breaks a wall up to 10 feet thick);",
+					"Maufimbul owns the spear Fur Hunter +1/+3 vs. mammals and a treasure map;"
+				],
+				"rewards": [
+					"Ashuak guards the tribe's treasure: 12 000 gold, 700 silver, 10 gems worth 2730;"
+				],
+				"outcomes": [],
+				"sites": [
+					"Great Hall",
+					"Old kitchens with stone",
+					"Wolfling Stair",
+					"Bone Breaker stair",
+					"Slurry heaps",
+					"Merchant Hall"
+				]
+			}
 		},
 		"opdc2024_021": {
 			"title": "Dig Down to the Future",
@@ -313,8 +1442,48 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_021.txt",
 			"words": 1038,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"defend"
+				],
+				"biomes": [
+					"cave"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"weird-tech",
+					"time-loop"
+				],
+				"hooks": [
+					"The PCs need to stop the Lightning Lizard was becoming empowered by activating the time crystals."
+				],
+				"npcs": [
+					{
+						"name": "Zalimoner",
+						"role": "Male Gnome,",
+						"want": "Zalimoner doesn’t want to get closer due to knowing erasure could happen.",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Large Blue Lightning Lizard,",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"Zalimoner has built a 20-foot wide drill that is in the Drill Platform which requires manpower to wind it."
+				]
+			}
 		},
 		"opdc2024_022": {
 			"title": "Creature Crypt",
@@ -328,8 +1497,74 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_022.txt",
 			"words": 1181,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch"
+				],
+				"biomes": [
+					"ruins",
+					"cave"
+				],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"funhouse",
+					"puzzle"
+				],
+				"hooks": [
+					"Adventurers are offered the chance to raise an ability score and draw from"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "The spirit of a woman dressed in robes",
+						"want": "the PCs must gather the nine brass tokens in the crypt",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "A leprechaun sits on a chair in the center of the room.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "the disgruntled minotaur,",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "a mud mephit or a fire mephit",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "a minotaur holding a sledgehammer",
+						"srd_id": "minotaur"
+					}
+				],
+				"items": [
+					"the goat token",
+					"the centaur token",
+					"the eagle token",
+					"the horse token",
+					"the griffon token"
+				],
+				"rewards": [
+					"the Deck of Just a Few Things"
+				],
+				"outcomes": [],
+				"sites": [
+					"Door opens to a lavish banquet hall, fresh food in abundance, tapestries on the walls.",
+					"4. Bedroom area.",
+					"Six doors are in this room, each with a different realistic nature scene painted on it-"
+				]
+			}
 		},
 		"opdc2024_023": {
 			"title": "The Greatest Evil",
@@ -343,8 +1578,45 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_023.txt",
 			"words": 2265,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"negotiate"
+				],
+				"biomes": [
+					"cave"
+				],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"dream",
+					"allegory"
+				],
+				"hooks": [],
+				"npcs": [
+					{
+						"name": "Peebo",
+						"role": "",
+						"want": "Peebo asks the players to give",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Gribbily Beast",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"brightly lit white room."
+				]
+			}
 		},
 		"opdc2024_024": {
 			"title": "The Sanctuary of Urushan the Summoner",
@@ -358,8 +1630,78 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_024.txt",
 			"words": 545,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"investigate"
+				],
+				"biomes": [
+					"cave",
+					"ruins"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"weird",
+					"wizardly"
+				],
+				"hooks": [
+					"Urushan the Summoner studied for decades to perfect his summoning circle. Unfortunately for him, he succeeded…"
+				],
+				"npcs": [
+					{
+						"name": "Urushan",
+						"role": "the Summoner",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "CAVE BASTARDS",
+						"srd_id": "wolf"
+					},
+					{
+						"name_in_text": "FERAL HOMUNCULI",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Rogue Plasm (as spectre)",
+						"srd_id": "specter"
+					},
+					{
+						"name_in_text": "GELATINOUS TUBE",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"each have a large gemstone (200gp ea.) in their foreheads.",
+					"The altar-ware is worth 400gp.",
+					"Esoteric equipment (500gp) and scattered papers (can be"
+				],
+				"rewards": [
+					"50gp in loose coins is scattered on the oor."
+				],
+				"outcomes": [],
+				"sites": [
+					"1. Main Hall:",
+					"2. Ransacked room: Scrap paper, smashed furniture and debris.",
+					"4. Statue room:",
+					"5. Chapel: Devoted to a god of wizardry.",
+					"6. Latrines: Thankfully empty.",
+					"7. Experiment chamber:",
+					"8. Homunculus pit:",
+					"9. Study:",
+					"10. The Source:",
+					"11. Reagent storage:",
+					"12. Caves:",
+					"13. Treasure room:"
+				]
+			}
 		},
 		"opdc2024_025": {
 			"title": "Tower of Greatsong",
@@ -373,8 +1715,49 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_025.txt",
 			"words": 771,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"crag",
+					"highland",
+					"ruins"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"puzzle",
+					"musical"
+				],
+				"hooks": [
+					"A roaring wind grows louder on the winding approach."
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "the Rilkebeast",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"a scroll case around his neck contains a parchment that reads:"
+				],
+				"rewards": [],
+				"outcomes": [
+					"When the Rilkebeast is defeated, its body turns to ash and a lever to raise the portcullis leading to the exit is revealed on the ashy pediment."
+				],
+				"sites": [
+					"1. Writing on the wall reads: A’storm?",
+					"2. 15 feet above the floor is a ledge with a large crank mechanism.",
+					"A falcon statue faces;the rear-right wall."
+				]
+			}
 		},
 		"opdc2024_026": {
 			"title": "Nature s Path",
@@ -388,7 +1771,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_026.txt",
 			"words": 497,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_027": {
@@ -404,8 +1787,50 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_027.txt",
 			"words": 498,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear"
+				],
+				"biomes": [],
+				"level": [
+					15,
+					20
+				],
+				"tone": [
+					"comedic",
+					"afterlife"
+				],
+				"hooks": [
+					"It is meant to play on the typical starting scenario of clearing spiders from the basement, with a twist."
+				],
+				"npcs": [
+					{
+						"name": "Odin",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "giant spiders",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "the demonic spider queen,",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"Location 3: The subbasements are infested",
+					"Location 5: The pit where the demonic spider queen,"
+				]
+			}
 		},
 		"opdc2024_028": {
 			"title": "The Large Hadron Catastrophe",
@@ -419,8 +1844,62 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_028.txt",
 			"words": 754,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"deliver",
+					"clear"
+				],
+				"biomes": [],
+				"level": [
+					3,
+					8
+				],
+				"tone": [
+					"comedic",
+					"science"
+				],
+				"hooks": [
+					"You’ve been handed a vial of dark matter to throw inside the black hole, which would make it collapse."
+				],
+				"npcs": [
+					{
+						"name": "Eva",
+						"role": "A researcher called Eva",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "the Higgs Boson,",
+						"role": "Their leader,",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "A gang of four free Electrons",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "A Photon warrior",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"a vial of dark matter"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"Totem detector",
+					"LHCb detector",
+					"Alice detector (starting point)",
+					"Atlas east entrance",
+					"Access well"
+				]
+			}
 		},
 		"opdc2024_029": {
 			"title": "Spin the Wheel of Fate",
@@ -434,8 +1913,64 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_029.txt",
 			"words": 369,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"negotiate",
+					"investigate"
+				],
+				"biomes": [],
+				"level": [
+					1,
+					20
+				],
+				"tone": [
+					"planar",
+					"chance"
+				],
+				"hooks": [
+					"Fate lives in her tower in another world."
+				],
+				"npcs": [
+					{
+						"name": "Fate",
+						"role": "",
+						"want": "",
+						"secret": "Chaos."
+					},
+					{
+						"name": "Wilfred",
+						"role": "Fate's servant",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "The Gatekeeper",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "patrolled by ghosts.",
+						"srd_id": "ghost"
+					},
+					{
+						"name_in_text": "animated books",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"2. Fate's garden is exquisite.",
+					"6. The guest rooms.",
+					"3. The Foyer is"
+				]
+			}
 		},
 		"opdc2024_030": {
 			"title": "Reintegration",
@@ -449,8 +1984,29 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_030.txt",
 			"words": 617,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [],
+				"biomes": [],
+				"level": [
+					1,
+					20
+				],
+				"tone": [
+					"non-adventure",
+					"downtime"
+				],
+				"hooks": [
+					"After a long career as adventurers, it’s time to reintegrate to"
+				],
+				"npcs": [],
+				"monsters": [],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"opdc2024_031": {
 			"title": "Eponas Temple",
