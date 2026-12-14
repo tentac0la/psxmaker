@@ -1,6 +1,6 @@
 {
 	"_format": 1,
-	"_doc": "Name tables for the campaign generator. Source: Ironsworn oracle tables by Shawn Tomkin (Tomkin Press), CC BY 4.0 (https://tomkinpress.com/pages/licensing), via the Datasworn package @datasworn/ironsworn-classic 0.0.10. An empty list makes the generator write '[PLACEHOLDER <kind> N]'. Replace or extend freely; keep the credit in data/assets.json.",
+	"_doc": "Name tables for the campaign generator. Source: Ironsworn oracle tables by Shawn Tomkin (Tomkin Press), CC BY 4.0 (https://tomkinpress.com/pages/licensing), via the Datasworn package @datasworn/ironsworn-classic 0.0.10. An empty list makes the generator write '[PLACEHOLDER <kind> N]'. Replace or extend freely; keep the credit in data/assets.json. Empty nation/region/culture/faction tables fall back to tables.json name_generator (a Markov chain over these CC BY names), so generated names are derived only from this licensed corpus.",
 	"credit": "This work is based on Ironsworn, created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).",
 	"person_given": [
 		"Abella",

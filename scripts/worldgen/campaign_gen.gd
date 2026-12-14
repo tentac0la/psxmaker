@@ -94,7 +94,63 @@ static func _table_name(rng: RandomNumberGenerator, pal: Dictionary, kind: Strin
 			return str(_pick(rng, names.get("person_given", [])) if not names.get("person_given", []).is_empty() else "")
 		_:
 			var arr: Array = names.get(kind, [])
-			return "" if arr.is_empty() else str(_pick(rng, arr))
+			if arr.is_empty():
+				var ng: Dictionary = _read(TABLES).get("name_generator", {})
+				return markov_name(rng, _corpus(names, ng), ng) if kind in ng.get("kinds", []) else ""
+			return str(_pick(rng, arr))
+
+
+## Training words for the name generator: the names.json lists named in name_generator.corpus ("town" = all
+## prefix+suffix pairs). Only CC-licensed names go in, so every generated name is derived from them.
+static func _corpus(names: Dictionary, ng: Dictionary) -> Array:
+	var out: Array = []
+	for key in ng.get("corpus", ["person_given"]):
+		if key == "town":
+			for a in names.get("town_prefix", []):
+				for b in names.get("town_suffix", []):
+					out.append(str(a) + str(b))
+		else:
+			out.append_array(names.get(key, []))
+	return out
+
+
+## Seeded character-level Markov chain (order n) over `corpus`; returns a capitalised word of min_len..max_len
+## letters that is not itself in the corpus, or "" if none is found in 30 tries.
+static func markov_name(rng: RandomNumberGenerator, corpus: Array, ng: Dictionary) -> String:
+	var n := int(ng.get("order", 2))
+	var lo := int(ng.get("min_len", 4))
+	var hi := int(ng.get("max_len", 10))
+	var chain := {}
+	var known := {}
+	var letters := RegEx.create_from_string("[^a-z]")
+	for w in corpus:
+		var clean := letters.sub(str(w).to_lower(), "", true)
+		if clean == "":
+			continue
+		var word := "^".repeat(n) + clean + "$"
+		known[clean] = true
+		for i in word.length() - n:
+			var k := word.substr(i, n)
+			if not chain.has(k):
+				chain[k] = []
+			chain[k].append(word[i + n])
+	if chain.is_empty():
+		return ""
+	for attempt in 30:
+		var out := ""
+		var state := "^".repeat(n)
+		while out.length() <= hi:
+			var nxt: Array = chain.get(state, [])
+			if nxt.is_empty():
+				break
+			var c: String = nxt[rng.randi_range(0, nxt.size() - 1)]
+			if c == "$":
+				break
+			out += c
+			state = (state + c).substr(1)
+		if out.length() >= lo and out.length() <= hi and not known.has(out):
+			return out.capitalize()
+	return ""
 
 
 static func _id(s: String) -> String:
@@ -257,7 +313,10 @@ static func make_factions(rng: RandomNumberGenerator, s: Dictionary, t: Dictiona
 	var facs := {}
 	var mk := func(kind: String, nid: String, rid: String) -> void:
 		var fid := "f%d" % (facs.size() + 1)
-		facs[fid] = {"name": _unique_name(rng, {}, used, "faction", names), "kind": kind, "nation": nid, "region": rid,
+		var fname := _unique_name(rng, {}, used, "faction", names)
+		if not fname.begins_with("[PLACEHOLDER"):
+			fname += " " + kind.capitalize()
+		facs[fid] = {"name": fname, "kind": kind, "nation": nid, "region": rid,
 			"goal": _pick_ph(rng, t.get("faction_goals", [])), "secret": _pick_ph(rng, t.get("faction_secrets", [])),
 			"esteem": {}, "desc": PH, "draft": true}
 	for nid in nations:

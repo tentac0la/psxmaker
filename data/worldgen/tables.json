@@ -410,5 +410,21 @@
 				"-1"
 			]
 		}
+	},
+	"name_generator": {
+		"_doc": "Fallback for empty names.json tables (nation, region, culture, faction): a seeded character-level Markov chain trained only on the CC BY 4.0 Ironsworn names in names.json (corpus keys; 'town' = every prefix+suffix pair). Faction names get their kind appended (faction_kinds id, capitalised).",
+		"order": 2,
+		"min_len": 4,
+		"max_len": 10,
+		"corpus": [
+			"person_given",
+			"town"
+		],
+		"kinds": [
+			"nation",
+			"region",
+			"culture",
+			"faction"
+		]
 	}
 }
