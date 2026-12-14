@@ -72,5 +72,464 @@
 			"2": "[PLACEHOLDER]",
 			"99": "[PLACEHOLDER]"
 		}
+	},
+	"gen_example_q1": {
+		"name": "[PLACEHOLDER] [adapt: Large IOUN Collider]",
+		"flag": "quest_gen_example_q1",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"3": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_095",
+		"license": "CC BY-SA",
+		"authors": [
+			"Adam Chafe"
+		],
+		"shape": "investigate",
+		"monsters": [
+			{
+				"unit": "hell_hound",
+				"name": "Flame Hound and Salt Crab",
+				"standin": true,
+				"ability": "produce_flame",
+				"item": ""
+			},
+			{
+				"unit": "sprite",
+				"name": "d4 Pixies",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Large IOUN Collider\" by Adam Chafe (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_095",
+		"giver_faction": "gen_example_f4",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q2": {
+		"name": "[PLACEHOLDER] [adapt: Cleric L Ulf]",
+		"flag": "quest_gen_example_q2",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_011",
+		"license": "CC BY-SA",
+		"authors": [
+			"Dusty Johnson"
+		],
+		"shape": "negotiate",
+		"monsters": [
+			{
+				"unit": "giant_spider",
+				"name": "The Right Hand of LUIEf:",
+				"standin": true,
+				"ability": "",
+				"item": "ring_of_protection"
+			},
+			{
+				"unit": "mummy",
+				"name": "The Body of LUIf:",
+				"standin": true,
+				"ability": "heal",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Cleric L Ulf\" by Dusty Johnson (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_011",
+		"giver_faction": "gen_example_f3",
+		"target_faction": "gen_example_f7",
+		"generated": "example"
+	},
+	"gen_example_q3": {
+		"name": "[PLACEHOLDER] [adapt: Gravity Circle Dungeon]",
+		"flag": "quest_gen_example_q3",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_002",
+		"license": "CC BY-SA",
+		"authors": [
+			"The Dungeon Archive"
+		],
+		"shape": "clear",
+		"monsters": [
+			{
+				"unit": "ape",
+				"name": "wild monkeys",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "ape",
+				"name": "Gravity Monkey",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Gravity Circle Dungeon\" by The Dungeon Archive (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_002",
+		"giver_faction": "gen_example_f3",
+		"target_faction": "gen_example_f7",
+		"generated": "example"
+	},
+	"gen_example_q4": {
+		"name": "[PLACEHOLDER] [adapt: The Unlikely Wizard of the Silken Caves]",
+		"flag": "quest_gen_example_q4",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_099",
+		"license": "CC BY-SA",
+		"authors": [
+			"Zephaniah"
+		],
+		"shape": "rescue",
+		"monsters": [
+			{
+				"unit": "giant_spider",
+				"name": "Giant Spiders forth from it.",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "lemure",
+				"name": "releases a Lesser Demon,",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"The Unlikely Wizard of the Silken Caves\" by Zephaniah (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_099",
+		"giver_faction": "gen_example_f3",
+		"target_faction": "gen_example_f7",
+		"generated": "example"
+	},
+	"gen_example_q5": {
+		"name": "[PLACEHOLDER] [adapt: The Sanctuary of Urushan the Summoner]",
+		"flag": "quest_gen_example_q5",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"3": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_024",
+		"license": "CC BY-SA",
+		"authors": [
+			"Simon Carryer"
+		],
+		"shape": "investigate",
+		"monsters": [
+			{
+				"unit": "wolf",
+				"name": "CAVE BASTARDS",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "giant_rat",
+				"name": "FERAL HOMUNCULI",
+				"standin": true,
+				"ability": "poisonous_snake_bite",
+				"item": ""
+			},
+			{
+				"unit": "specter",
+				"name": "Rogue Plasm (as spectre)",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "gelatinous_cube",
+				"name": "GELATINOUS TUBE",
+				"standin": true,
+				"ability": "gray_ooze_pseudopod",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"The Sanctuary of Urushan the Summoner\" by Simon Carryer (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_024",
+		"giver_faction": "gen_example_f5",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q6": {
+		"name": "[PLACEHOLDER] [adapt: The Orc Mine of Great Hammer]",
+		"flag": "quest_gen_example_q6",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_020",
+		"license": "CC BY-SA",
+		"authors": [
+			"Alex Schroeder"
+		],
+		"shape": "clear",
+		"monsters": [
+			{
+				"unit": "orc",
+				"name": "20 orcs",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "boar",
+				"name": "7 guard boars.",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "hell_hound",
+				"name": "7 hell hounds",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "hezrou",
+				"name": "The fire demon",
+				"standin": true,
+				"ability": "fireball",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"The Orc Mine of Great Hammer\" by Alex Schroeder (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_020",
+		"giver_faction": "gen_example_f2",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q7": {
+		"name": "[PLACEHOLDER] [adapt: Ring of FIre]",
+		"flag": "quest_gen_example_q7",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_005",
+		"license": "CC BY-SA",
+		"authors": [
+			"Jason Cottom"
+		],
+		"shape": "fetch",
+		"monsters": [
+			{
+				"unit": "ghost",
+				"name": "A ghost of Sir Garm",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "mimic",
+				"name": "actually a mimic",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "kobold",
+				"name": "20 kobolds led by a priest",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Ring of FIre\" by Jason Cottom (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_005",
+		"giver_faction": "gen_example_f5",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q8": {
+		"name": "[PLACEHOLDER] [adapt: The Moonlit Door]",
+		"flag": "quest_gen_example_q8",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_064",
+		"license": "CC BY-SA",
+		"authors": [
+			"William Johnson"
+		],
+		"shape": "negotiate",
+		"monsters": [
+			{
+				"unit": "dire_wolf",
+				"name": "one a giant wolf, the ohter an enormous bat.",
+				"standin": true,
+				"ability": "guiding_bolt",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"The Moonlit Door\" by William Johnson (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_064",
+		"giver_faction": "gen_example_f5",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q9": {
+		"name": "[PLACEHOLDER] [adapt: Runes in Ruin]",
+		"flag": "quest_gen_example_q9",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"3": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "1pd2025_09",
+		"license": "CC BY-SA 4.0",
+		"authors": [
+			"Pepijn",
+			"Willem-Jan"
+		],
+		"shape": "investigate",
+		"monsters": [
+			{
+				"unit": "srd_bandit",
+				"name": "Miners (bandit-like stats)",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "goblin",
+				"name": "Quarrites (goblin-like stats)",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "troll",
+				"name": "Forge Troll (troll-like stats)",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			},
+			{
+				"unit": "zombie",
+				"name": "Anvil Draugr (zombie-like stats)",
+				"standin": false,
+				"ability": "",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Runes in Ruin\" by Pepijn, Willem-Jan (CC BY-SA 4.0), data/worldgen/sidequests/index.json 1pd2025_09",
+		"giver_faction": "gen_example_f1",
+		"target_faction": "gen_example_f6",
+		"generated": "example"
+	},
+	"gen_example_q10": {
+		"name": "[PLACEHOLDER] [adapt: Tower of Greatsong]",
+		"flag": "quest_gen_example_q10",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_025",
+		"license": "CC BY-SA",
+		"authors": [
+			"Bradley Barnes"
+		],
+		"shape": "clear",
+		"monsters": [
+			{
+				"unit": "griffon",
+				"name": "the Rilkebeast",
+				"standin": true,
+				"ability": "burning_hands",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"Tower of Greatsong\" by Bradley Barnes (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_025",
+		"giver_faction": "gen_example_f6",
+		"target_faction": "gen_example_f2",
+		"generated": "example"
+	},
+	"gen_example_q11": {
+		"name": "[PLACEHOLDER] [adapt: BBQ at the Aldrich Inn]",
+		"flag": "quest_gen_example_q11",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"2": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_069",
+		"license": "CC BY-SA",
+		"authors": [
+			"Gerald Ghost"
+		],
+		"shape": "fetch",
+		"monsters": [
+			{
+				"unit": "imp",
+				"name": "Three pit demons",
+				"standin": true,
+				"ability": "produce_flame",
+				"item": ""
+			},
+			{
+				"unit": "awakened_tree",
+				"name": "Mesquite Ent",
+				"standin": true,
+				"ability": "entangle",
+				"item": ""
+			},
+			{
+				"unit": "imp",
+				"name": "BBQ Pit Demon",
+				"standin": true,
+				"ability": "produce_flame",
+				"item": ""
+			}
+		],
+		"credit": "Adapted from \"BBQ at the Aldrich Inn\" by Gerald Ghost (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_069",
+		"giver_faction": "gen_example_f3",
+		"target_faction": "",
+		"generated": "example"
+	},
+	"gen_example_q12": {
+		"name": "[PLACEHOLDER] [adapt: Here We Be Monsters]",
+		"flag": "quest_gen_example_q12",
+		"stages": {
+			"1": "[PLACEHOLDER]",
+			"99": "[PLACEHOLDER]",
+			"-1": "[PLACEHOLDER]"
+		},
+		"source": "opdc2024_035",
+		"license": "CC BY-SA",
+		"authors": [
+			"Nate Nall"
+		],
+		"shape": "clear",
+		"monsters": [],
+		"credit": "Adapted from \"Here We Be Monsters\" by Nate Nall (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_035",
+		"giver_faction": "gen_example_f3",
+		"target_faction": "",
+		"generated": "example"
 	}
 }

@@ -470,6 +470,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	_ensure_leader_alive()
 	spawn_allies()
 	camera_rig.target = leader()
+	_frame_room()
 	camera_rig.snap_to_target()
 	_update_highlights()
 	environment.ambient_light_color = room.ambient_color
@@ -477,13 +478,30 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	environment.background_color = room.background
 	sun.light_energy = room.sun_energy
 	sun.light_color = room.sun_color
-	hud.post("Entered %s." % id)
+	hud.post("Entered %s." % (room.title if room.title != "" else id))
 	if not smoke_test and positions.is_empty():
 		GameState.save_game(party, "auto")   # autosave on entering a room
 	Audio.music(GameState.explore_music(id, room.music))
 	await hud.fade(false)
 	mode = Mode.EXPLORE
 	_room_enter_events.call_deferred()
+
+
+var _zoom_before := -1.0   # the player's zoom while an overview room (Room.camera_size) overrides it
+
+
+## Overview rooms (a generated world map): frame the whole room and hold the camera on its centre.
+func _frame_room() -> void:
+	if room.camera_size > 0.0:
+		if _zoom_before < 0.0:
+			_zoom_before = camera_rig.camera.size
+		camera_rig.max_size = maxf(26.0, room.camera_size)
+		camera_rig.camera.size = room.camera_size
+	elif _zoom_before > 0.0:
+		camera_rig.max_size = 26.0
+		camera_rig.camera.size = _zoom_before
+		_zoom_before = -1.0
+	camera_rig.anchor = room.global_position if room.camera_fixed else null
 
 
 ## Room "events": "enter" ones run on arrival (in order), then "condition" ones are checked.

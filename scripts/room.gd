@@ -21,6 +21,12 @@ const GEOMETRY := "Geometry"
 @export var background := Color("#101018")
 ## data/events ids: "enter" events run on arrival, "condition" events when their "if" holds here.
 @export var events: PackedStringArray = []
+## Name shown on entering ("Entered <title>."); empty = the room id.
+@export var title := ""
+## Camera for overview rooms (world maps): ortho size that frames the room (0 = keep the player's zoom), and
+## whether the camera stays on the room's centre instead of following the leader.
+@export var camera_size := 0.0
+@export var camera_fixed := false
 
 var room_id := ""
 var spawns: Dictionary = {}       # name -> Vector3

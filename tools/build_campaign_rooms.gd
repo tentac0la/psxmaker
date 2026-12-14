@@ -6,9 +6,9 @@ extends "res://tools/room_builder_helpers.gd"
 ##                                WorldMapNode per town (label "Town (Region)") and an "at_<town>" spawn by it;
 ##                                "start" spawn by the start town. Tiles use the region's biome ground
 ##                                (data/biomes.json) tinted by terrain colour; or replace the plane with your own map image in the PSX Room dock.
-##   rooms/gen_<id>_<town>.tscn   one small town square per town, dressed from its region's biome
-##                                (ground, walls, buildings, scenery): "start" spawn, exit back to
-##                                the world map (spawn at_<town>).
+##   rooms/gen_<id>_<town>.tscn   one small town square per town (or a clearing per site), dressed from its
+##                                region's biome (ground, walls, buildings, scenery): "start" spawn, exit
+##                                back to the world map (spawn at_<town>). Room "title" = the town's name.
 ## Overwrites these generated rooms each run (regenerate = rebuild); never touches other rooms.
 
 const CELL := 8.0
@@ -67,6 +67,10 @@ func _build_map() -> void:
 	var g: int = int(_world.get("grid", 4))
 	_begin(map_id(_cid))
 	_mood("explore", Color("#8090a0"), 0.6, 0.6, Color("#ffffff"), Color("#202830"))
+	room_root.title = "World map"
+	# The camera frames the whole map (an isometric square needs ~1.06 x its side at 4:3) and stays on its centre.
+	room_root.camera_size = g * CELL * 1.12 + 2.0
+	room_root.camera_fixed = true
 	var half := g * CELL / 2.0
 	_block("MapPlane", Vector3(0, -0.35, 0), Vector3(g * CELL, 0.3, g * CELL), "floor")
 	for side in [["RimN", Vector3(0, 0.25, -half - 0.2), Vector3(g * CELL, 0.5, 0.4)], ["RimS", Vector3(0, 0.25, half + 0.2), Vector3(g * CELL, 0.5, 0.4)],
@@ -130,7 +134,11 @@ func _build_town(tid: String) -> void:
 	var reg: Dictionary = _world["regions"].get(str(town.get("region", "")), {})
 	var bio := biome_for(str(reg.get("biome", reg.get("terrain", ""))))
 	_mood("explore", Color(str(bio.get("ambient", "#a09080"))), 0.7, 0.8, Color("#fff0d0"), Color("#304050"))
-	var w := 10.0 if town["size"] in ["hamlet", "village"] else 14.0
+	room_root.title = str(town["name"])
+	var w := 10.0 if town["size"] in ["hamlet", "village", "site"] else 14.0
+	if str(town.get("kind", "")) == "site":   # a site: the biome's scenery, no buildings
+		bio = bio.duplicate()
+		bio["buildings"] = {}
 	_block("Ground", Vector3(0, -0.25, 0), Vector3(w, 0.5, w), "floor")
 	_tex("Ground", str(bio.get("ground", DIRT)))
 	_box(w, w, false, true, str(bio.get("wall", CEMENT)))

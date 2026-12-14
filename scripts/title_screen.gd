@@ -20,6 +20,9 @@ func _ready() -> void:
 	if PackCli.wants(args):   # headless pack export/import/test (scripts/pack_cli.gd)
 		_pack_cli.call_deferred(args)
 		return
+	if WorldgenCli.wants(args) and not "--worldgen-test" in args:   # headless campaign generator (scripts/worldgen/worldgen_cli.gd)
+		_worldgen_cli.call_deferred(args)
+		return
 	if FileAccess.file_exists("res://test_start.json") and not "--smoke" in args:   # a test build from PSX Room > Export
 		var ts = JSON.parse_string(FileAccess.get_file_as_string("res://test_start.json"))
 		if ts is Dictionary and str(ts.get("room", "")) != "":
@@ -112,6 +115,11 @@ func _ready() -> void:
 func _pack_cli(args: PackedStringArray) -> void:
 	await get_tree().process_frame
 	get_tree().quit(PackCli.run(args))
+
+
+func _worldgen_cli(args: PackedStringArray) -> void:
+	await get_tree().process_frame
+	get_tree().quit(WorldgenCli.run(args))
 
 
 func _shot() -> void:

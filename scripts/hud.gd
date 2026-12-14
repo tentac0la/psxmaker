@@ -158,7 +158,11 @@ func _draw_exit_labels(main) -> void:
 		var p: Vector3 = exits[i]["pos"] + Vector3(0, 0.9, 0)
 		l.visible = not cam.is_position_behind(p)
 		l.text = "→ " + str(exits[i]["label"])
-		l.position = cam.unproject_position(p) * scale - Vector2(80, 10)
+		l.size = Vector2.ZERO   # shrink to the text, then keep the whole label on screen (long map labels)
+		var lw := maxf(160.0, l.get_minimum_size().x)
+		var at := cam.unproject_position(p) * scale - Vector2(lw / 2.0, 10)
+		var area: Vector2 = main.game_rect().size
+		l.position = Vector2(clampf(at.x, 2.0, maxf(2.0, area.x - lw - 2.0)), clampf(at.y, 2.0, maxf(2.0, area.y - 24.0)))
 
 
 func _draw_unit_labels(main) -> void:

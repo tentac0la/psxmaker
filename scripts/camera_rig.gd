@@ -42,13 +42,22 @@ func orbit(degrees: float) -> void:
 	_yaw_target = _yaw
 
 
+var anchor: Variant = null   # Vector3: look here instead of following the target (Room.camera_fixed)
+var max_size := 26.0
+
+
 func zoom(delta: float) -> void:
-	camera.size = clamp(camera.size + delta, 6.0, 26.0)
+	camera.size = clamp(camera.size + delta, 6.0, max_size)
+
+
+func _aim() -> Vector3:
+	if anchor is Vector3:
+		return anchor
+	return target.global_position if target and is_instance_valid(target) else global_position
 
 
 func snap_to_target() -> void:
-	if target:
-		global_position = target.global_position
+	global_position = _aim()
 
 
 func _process(delta: float) -> void:
@@ -58,5 +67,5 @@ func _process(delta: float) -> void:
 			_yaw = fposmod(_yaw, 360.0)
 			_yaw_target = _yaw
 	rotation = Vector3(0, deg_to_rad(_yaw), 0)
-	if target and is_instance_valid(target):
-		global_position = global_position.lerp(target.global_position, min(1.0, 6.0 * delta))
+	if anchor is Vector3 or (target and is_instance_valid(target)):
+		global_position = global_position.lerp(_aim(), min(1.0, 6.0 * delta))

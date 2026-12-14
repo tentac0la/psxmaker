@@ -628,7 +628,7 @@
 	},
 	"gen_example": {
 		"name": "[PLACEHOLDER] Generated campaign example",
-		"desc": "[PLACEHOLDER] (seed 42.0, start town Wolffall(s))",
+		"desc": "[PLACEHOLDER] (seed 42, start town Blackhill)",
 		"room": "gen_example_map",
 		"spawn": "start",
 		"level": 1,
@@ -643,10 +643,7 @@
 			"gen_example_t6",
 			"gen_example_t7",
 			"gen_example_t8",
-			"gen_example_t9",
-			"gen_example_t10",
-			"gen_example_t11",
-			"gen_example_t12"
+			"gen_example_t9"
 		],
 		"flags": {
 			"chapter": 1,
