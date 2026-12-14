@@ -408,6 +408,7 @@ static func validate() -> Array:
 	_check_animations(p)
 	_check_biomes(p)
 	_check_sidequest_sources(p)
+	_check_monster_sprites(p)
 	return p
 
 
@@ -466,6 +467,27 @@ static func _check_sidequest_sources(p: Array) -> void:
 		for sh in st.get("shape", []):
 			if not shapes.has(str(sh)):
 				p.append("worldgen/sidequests %s: unknown quest shape '%s' (worldgen/tables.json quest_shapes)" % [id, sh])
+
+
+## data/monster_sprites.json points at sprites that exist; sprite styles and adventure sprite_style are known values.
+static func _check_monster_sprites(p: Array) -> void:
+	var sprites := GameState.load_json("res://data/sprites.json")
+	var ms := GameState.load_json("res://data/monster_sprites.json")
+	var map: Dictionary = ms.get("map", {})
+	for id in map:
+		if not sprites.has(str(map[id])):
+			p.append("monster_sprites.json %s: sprite '%s' not in data/sprites.json" % [id, map[id]])
+	if str(ms.get("fallback", "")) != "" and not sprites.has(str(ms["fallback"])):
+		p.append("monster_sprites.json: fallback '%s' not in data/sprites.json" % ms["fallback"])
+	for sid in sprites:
+		var d = sprites[sid]
+		if d is Dictionary and str(d.get("style", "billboard")) not in ["billboard", "cutout"]:
+			p.append("sprites.json %s: style must be billboard or cutout" % sid)
+	var advs := GameState.load_json("res://data/adventures.json")
+	for aid in advs:
+		var a = advs[aid]
+		if a is Dictionary and str(a.get("sprite_style", "")) not in ["", "billboard", "cutout"]:
+			p.append("adventures.json %s: sprite_style must be billboard or cutout" % aid)
 
 
 static func _check_animations(p: Array) -> void:

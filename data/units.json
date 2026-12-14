@@ -1966,7 +1966,7 @@
 			"mimic_pseudopod",
 			"mimic_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_jelly",
 		"scale": 1.0,
 		"role": "hold",
 		"sight": 7,
@@ -1995,7 +1995,7 @@
 			"manticore_claw",
 			"manticore_tail_spike"
 		],
-		"sprite": "",
+		"sprite": "dcss_manticore",
 		"scale": 1.4,
 		"role": "ranged",
 		"sight": 7,
@@ -2023,7 +2023,7 @@
 			"harpy_claws",
 			"harpy_club"
 		],
-		"sprite": "",
+		"sprite": "dcss_harpy",
 		"scale": 1.0,
 		"role": "trickster",
 		"sight": 7,
@@ -2051,7 +2051,7 @@
 			"owlbear_beak",
 			"owlbear_claws"
 		],
-		"sprite": "",
+		"sprite": "dcss_black_bear",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -2080,7 +2080,7 @@
 			"wyvern_claws",
 			"wyvern_stinger"
 		],
-		"sprite": "",
+		"sprite": "dcss_wyvern",
 		"scale": 1.8,
 		"role": "aggressive",
 		"sight": 7,
@@ -2108,7 +2108,7 @@
 			"gelatinous_cube_pseudopod",
 			"gelatinous_cube_engulf"
 		],
-		"sprite": "",
+		"sprite": "dcss_jelly",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2133,7 +2133,7 @@
 			"ape_fist",
 			"ape_rock"
 		],
-		"sprite": "",
+		"sprite": "dcss_black_bear",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2161,7 +2161,7 @@
 			"elephant_gore",
 			"elephant_stomp"
 		],
-		"sprite": "",
+		"sprite": "dcss_elephant",
 		"scale": 2.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2186,7 +2186,7 @@
 			"griffon_beak",
 			"griffon_claws"
 		],
-		"sprite": "",
+		"sprite": "dcss_griffon",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -2214,7 +2214,7 @@
 			"tyrannosaurus_rex_bite",
 			"tyrannosaurus_rex_tail"
 		],
-		"sprite": "",
+		"sprite": "dcss_swamp_dragon",
 		"scale": 2.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -2243,7 +2243,7 @@
 			"young_white_dragon_claw",
 			"young_white_dragon_cold_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_ice_dragon",
 		"scale": 1.8,
 		"role": "aggressive",
 		"sight": 7,
@@ -2275,7 +2275,7 @@
 			"vampire_bite",
 			"vampire_charm"
 		],
-		"sprite": "",
+		"sprite": "dcss_vampire",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2308,7 +2308,7 @@
 			"mummy_rotting_fist",
 			"mummy_dreadful_glare"
 		],
-		"sprite": "",
+		"sprite": "dcss_bog_body",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2343,7 +2343,7 @@
 			"srd_bandit_scimitar",
 			"srd_bandit_light_crossbow"
 		],
-		"sprite": "",
+		"sprite": "dcss_human",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2368,7 +2368,7 @@
 			"bandit_captain_scimitar",
 			"bandit_captain_dagger"
 		],
-		"sprite": "",
+		"sprite": "dcss_human",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2395,7 +2395,7 @@
 		"abilities": [
 			"giant_rat_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_zombie_rat",
 		"scale": 0.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2422,7 +2422,7 @@
 		"abilities": [
 			"giant_centipede_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_worm",
 		"scale": 0.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2446,7 +2446,7 @@
 		"abilities": [
 			"stirge_blood_drain"
 		],
-		"sprite": "",
+		"sprite": "dcss_vampire_mosquito",
 		"scale": 0.5,
 		"role": "aggressive",
 		"sight": 7,
@@ -2471,7 +2471,7 @@
 			"giant_constrictor_snake_bite",
 			"giant_constrictor_snake_constrict"
 		],
-		"sprite": "",
+		"sprite": "dcss_anaconda",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2495,7 +2495,7 @@
 		"abilities": [
 			"wraith_life_drain"
 		],
-		"sprite": "",
+		"sprite": "dcss_shadow_wraith",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2532,7 +2532,7 @@
 			"hell_hound_bite",
 			"hell_hound_fire_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_hell_hound",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2563,7 +2563,7 @@
 			"gargoyle_bite",
 			"gargoyle_claws"
 		],
-		"sprite": "",
+		"sprite": "dcss_ushabti",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2596,7 +2596,7 @@
 		"abilities": [
 			"swarm_of_poisonous_snakes_bites"
 		],
-		"sprite": "",
+		"sprite": "dcss_adder",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2623,7 +2623,7 @@
 		"abilities": [
 			"shambling_mound_slam"
 		],
-		"sprite": "",
+		"sprite": "dcss_swamp_worm",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -2657,7 +2657,7 @@
 		"abilities": [
 			"death_dog_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_hell_hound",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2684,7 +2684,7 @@
 		"abilities": [
 			"animated_armor_slam"
 		],
-		"sprite": "",
+		"sprite": "dcss_phantasmal_warrior",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2715,7 +2715,7 @@
 		"abilities": [
 			"air_elemental_slam"
 		],
-		"sprite": "",
+		"sprite": "dcss_air_elemental",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2750,7 +2750,7 @@
 		"abilities": [
 			"fire_elemental_touch"
 		],
-		"sprite": "",
+		"sprite": "dcss_fire_elemental",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2785,7 +2785,7 @@
 			"water_elemental_slam",
 			"water_elemental_whelm"
 		],
-		"sprite": "",
+		"sprite": "dcss_water_elemental",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2819,7 +2819,7 @@
 		"abilities": [
 			"earth_elemental_slam"
 		],
-		"sprite": "",
+		"sprite": "dcss_earth_elemental",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -2856,7 +2856,7 @@
 			"unicorn_hooves",
 			"unicorn_horn"
 		],
-		"sprite": "",
+		"sprite": "dcss_hippogriff",
 		"scale": 1.4,
 		"role": "cautious",
 		"sight": 7,
@@ -2887,7 +2887,7 @@
 		"abilities": [
 			"crocodile_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_alligator_snapping_turtle",
 		"scale": 1.2,
 		"role": "aggressive",
 		"sight": 7,
@@ -2911,7 +2911,7 @@
 		"abilities": [
 			"giant_crab_claw"
 		],
-		"sprite": "",
+		"sprite": "dcss_fire_crab",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -2933,7 +2933,7 @@
 		"level": 1,
 		"xp": 10,
 		"abilities": [],
-		"sprite": "",
+		"sprite": "dcss_deathcap",
 		"scale": 0.8,
 		"role": "hold",
 		"sight": 7,
@@ -2957,7 +2957,7 @@
 		"abilities": [
 			"boar_tusk"
 		],
-		"sprite": "",
+		"sprite": "dcss_hog",
 		"scale": 0.9,
 		"role": "aggressive",
 		"sight": 7,
@@ -2981,7 +2981,7 @@
 		"abilities": [
 			"giant_boar_tusk"
 		],
-		"sprite": "",
+		"sprite": "dcss_hog",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3005,7 +3005,7 @@
 		"abilities": [
 			"hyena_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_jackal",
 		"scale": 0.8,
 		"role": "aggressive",
 		"sight": 7,
@@ -3033,7 +3033,7 @@
 			"black_bear_bite",
 			"black_bear_claws"
 		],
-		"sprite": "",
+		"sprite": "dcss_black_bear",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -3061,7 +3061,7 @@
 			"giant_scorpion_claw",
 			"giant_scorpion_sting"
 		],
-		"sprite": "",
+		"sprite": "dcss_emperor_scorpion",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3088,7 +3088,7 @@
 		"abilities": [
 			"poisonous_snake_bite"
 		],
-		"sprite": "",
+		"sprite": "dcss_adder",
 		"scale": 0.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3112,7 +3112,7 @@
 		"abilities": [
 			"hawk_talons"
 		],
-		"sprite": "",
+		"sprite": "dcss_caustic_shrike",
 		"scale": 0.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3136,7 +3136,7 @@
 		"abilities": [
 			"flesh_golem_slam"
 		],
-		"sprite": "",
+		"sprite": "dcss_flesh_golem",
 		"scale": 1.3,
 		"role": "aggressive",
 		"sight": 7,
@@ -3171,7 +3171,7 @@
 			"sprite_shortbow",
 			"sprite_heart_sight"
 		],
-		"sprite": "",
+		"sprite": "dcss_butterfly",
 		"scale": 0.4,
 		"role": "trickster",
 		"sight": 7,
@@ -3195,7 +3195,7 @@
 		"abilities": [
 			"swarm_of_rats_bites"
 		],
-		"sprite": "",
+		"sprite": "dcss_zombie_rat",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -3222,7 +3222,7 @@
 		"abilities": [
 			"swarm_of_bats_bites"
 		],
-		"sprite": "",
+		"sprite": "dcss_bat",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -3249,7 +3249,7 @@
 		"abilities": [
 			"swarm_of_insects_bites"
 		],
-		"sprite": "",
+		"sprite": "dcss_killer_bee",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
@@ -3276,7 +3276,7 @@
 		"abilities": [
 			"imp_sting_bite_in_beast_form"
 		],
-		"sprite": "",
+		"sprite": "dcss_crimson_imp",
 		"scale": 0.5,
 		"role": "trickster",
 		"sight": 7,
@@ -3312,7 +3312,7 @@
 			"saber_toothed_tiger_bite",
 			"saber_toothed_tiger_claw"
 		],
-		"sprite": "",
+		"sprite": "dcss_hound",
 		"scale": 1.3,
 		"role": "aggressive",
 		"sight": 7,
@@ -3337,7 +3337,7 @@
 			"hezrou_bite",
 			"hezrou_claws"
 		],
-		"sprite": "",
+		"sprite": "dcss_orange_demon",
 		"scale": 1.6,
 		"role": "aggressive",
 		"sight": 7,
@@ -3376,7 +3376,7 @@
 			"wererat_shortsword",
 			"wererat_hand_crossbow"
 		],
-		"sprite": "",
+		"sprite": "dcss_zombie_rat",
 		"scale": 1.0,
 		"role": "trickster",
 		"sight": 7,
@@ -3407,7 +3407,7 @@
 			"giant_eagle_beak",
 			"giant_eagle_talons"
 		],
-		"sprite": "",
+		"sprite": "dcss_hippogriff",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3435,7 +3435,7 @@
 			"deep_gnome_war_pick",
 			"deep_gnome_poisoned_dart"
 		],
-		"sprite": "",
+		"sprite": "dcss_deep_dwarf",
 		"scale": 0.8,
 		"role": "trickster",
 		"sight": 7,
@@ -3459,7 +3459,7 @@
 		"abilities": [
 			"ochre_jelly_pseudopod"
 		],
-		"sprite": "",
+		"sprite": "dcss_azure_jelly",
 		"scale": 1.2,
 		"role": "aggressive",
 		"sight": 7,
@@ -3490,7 +3490,7 @@
 		"abilities": [
 			"black_pudding_pseudopod"
 		],
-		"sprite": "",
+		"sprite": "dcss_death_ooze",
 		"scale": 1.4,
 		"role": "aggressive",
 		"sight": 7,
@@ -3520,7 +3520,7 @@
 		"abilities": [
 			"gray_ooze_pseudopod"
 		],
-		"sprite": "",
+		"sprite": "dcss_ooze",
 		"scale": 0.8,
 		"role": "aggressive",
 		"sight": 7,
@@ -3550,7 +3550,7 @@
 			"ice_mephit_claws",
 			"ice_mephit_frost_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_white_imp",
 		"scale": 0.6,
 		"role": "trickster",
 		"sight": 7,
@@ -3583,7 +3583,7 @@
 			"magma_mephit_claws",
 			"magma_mephit_fire_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_crimson_imp",
 		"scale": 0.6,
 		"role": "trickster",
 		"sight": 7,
@@ -3615,7 +3615,7 @@
 			"dust_mephit_claws",
 			"dust_mephit_blinding_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_shadow_imp",
 		"scale": 0.6,
 		"role": "trickster",
 		"sight": 7,
@@ -3646,7 +3646,7 @@
 			"steam_mephit_claws",
 			"steam_mephit_steam_breath"
 		],
-		"sprite": "",
+		"sprite": "dcss_iron_imp",
 		"scale": 0.6,
 		"role": "trickster",
 		"sight": 7,
@@ -3674,7 +3674,7 @@
 		"abilities": [
 			"lemure_fist"
 		],
-		"sprite": "",
+		"sprite": "dcss_ufetubus",
 		"scale": 1.0,
 		"role": "aggressive",
 		"sight": 7,
