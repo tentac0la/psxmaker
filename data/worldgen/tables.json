@@ -975,5 +975,83 @@
 			"confrontation",
 			"resolution"
 		]
+	},
+	"shops": {
+		"_doc": "One shop per settlement (sites have none), run by its shopkeeper (scripts/worldgen/worldgen_play.gd). Written to data/shops.json as gen_<id>_<town>: name = '<town> <kind>', faction = the shopkeeper's (prices go through Factions.price at base item prices), sell_ratio, stock = always + the settlement role's stock (item -> quantity, -1 = unlimited). kind is a label you can rename.",
+		"sell_ratio": 0.5,
+		"always": {
+			"healing_potion": -1,
+			"antidote": 2
+		},
+		"by_role": {
+			"mining": {
+				"kind": "smith",
+				"stock": {
+					"handaxe": 2,
+					"warhammer": 1,
+					"battleaxe": 1,
+					"longsword": 1,
+					"shield": 2,
+					"chain_shirt": 1,
+					"scale_mail": 1,
+					"chain_mail": 1
+				}
+			},
+			"port": {
+				"kind": "chandler",
+				"stock": {
+					"dagger": 2,
+					"trident": 1,
+					"light_crossbow": 1,
+					"padded_armor": 1,
+					"leather_armor": 1,
+					"firebomb": 2
+				}
+			},
+			"market": {
+				"kind": "trader",
+				"stock": {
+					"shortsword": 1,
+					"rapier": 1,
+					"shortbow": 1,
+					"longbow": 1,
+					"studded_leather_armor": 1,
+					"shield": 1,
+					"elixir_of_haste": 1
+				}
+			},
+			"timber": {
+				"kind": "outfitter",
+				"stock": {
+					"handaxe": 2,
+					"spear": 2,
+					"shortbow": 1,
+					"longbow": 1,
+					"hide_armor": 1,
+					"leather_armor": 1
+				}
+			},
+			"shrine": {
+				"kind": "apothecary",
+				"stock": {
+					"potion_of_greater_healing": 2,
+					"antidote": 3,
+					"mace": 1,
+					"quarterstaff": 1,
+					"shield": 1
+				}
+			},
+			"waystation": {
+				"kind": "provisioner",
+				"stock": {
+					"dagger": 2,
+					"club": 2,
+					"sling": 1,
+					"shortbow": 1,
+					"leather_armor": 1,
+					"firebomb": 1
+				}
+			}
+		}
 	}
 }

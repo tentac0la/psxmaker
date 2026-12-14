@@ -122,6 +122,11 @@ Route travel costs are in `world.json` `routes` but are not yet charged when you
   in the destination region's biome with the entry's SRD monsters (at most `max_monsters`; any above the CR cap for the
   start level swapped for a weaker one of the biome). Clearing the site → stage 2 (`auto` on `<room>_cleared`);
   [Report] to the giver → 99 with XP and gold or an item (`reward`). Stage text: line banks `quest_stage_1/2/99`.
+- **Shops** (`tables.json` `shops`). Every town and village has one shop, run by its shopkeeper ([Trade]):
+  `data/shops.json` `gen_<id>_<town>`, named "<town> <kind>", stocked with `always` plus the settlement role's list
+  (`by_role`: a smith in mining towns, a chandler in ports, a trader in markets, an outfitter in timber towns, an
+  apothecary at shrines, a provisioner at waystations). Prices are the items' base prices through `Factions.price`
+  (the buyer's CHA and the shopkeeper's faction standing). No economy yet.
 - **Main storyline**: `world.json` `main_story` (placeholder beats from `quest_play.main_story_beats`) and quest
   `gen_<id>_main` with one stage per beat. Nothing starts it: that's yours to wire.
 - **Line banks** (`data/worldgen/lines.json`, shipped empty): every generated line comes from a beat × role list with
@@ -182,7 +187,6 @@ LPC terrain textures already in the project supply grass, sand, marsh and water.
 ## Not yet built
 Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (world map and town rooms) and nations/biomes/settlement table/road graph are done. Still to build:
 2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
-3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
 6. (Sidequests are playable, line banks exist, the main story is a slot.) Still to do: plots from plot-skeleton tables filling the main story; shape-specific stages (escort, rescue, negotiate with a site NPC); an "Author pass" view listing generated text by status.
 7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.

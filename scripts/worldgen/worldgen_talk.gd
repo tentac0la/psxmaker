@@ -68,6 +68,9 @@ static func offers(p: Dictionary, uid: String, sl: Dictionary, who: Dictionary, 
 	var cid: String = p["_cid"]
 	var w := world(cid)
 	var role := str(p.get("role", ""))
+	if str(p.get("shop", "")) != "" and GameState.shops_db.has(str(p["shop"])):
+		out.append({"text": "[Trade]", "next": "trade"})
+		nodes["trade"] = who.merged({"text": WorldgenLines.pick("shop_open", role, key, sl), "event": {"type": "open_shop", "shop": str(p["shop"])}})
 	# Sidequests this person gives: offer, reminder, report back (reward).
 	for q in w.get("sidequests", []):
 		if str(q.get("giver", "")) != str(p["_pid"]):

@@ -722,6 +722,7 @@ static func write(camp: Dictionary, id: String) -> Array:
 	var dir := "%s/%s" % [OUT_DIR, id]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var world_path := dir + "/world.json"
+	WorldgenPlay.shops(camp, id)   # data/shops.json; sets the shopkeepers' "shop" before world.json is written
 	_write_json(world_path, camp)
 	var advs := _read(ADVENTURES)
 	var s: Dictionary = camp.get("settings", {})
@@ -771,7 +772,7 @@ static func write(camp: Dictionary, id: String) -> Array:
 	WorldgenPlay.quests(camp, id, qj)
 	_write_json(QUESTS, qj)
 	_remove_stale_rooms(id, advs["gen_" + id]["rooms"])
-	return [world_path, ADVENTURES, FACTIONS, QUESTS, WorldgenPlay.UNITS]
+	return [world_path, ADVENTURES, FACTIONS, QUESTS, WorldgenPlay.UNITS, WorldgenPlay.SHOPS]
 
 
 ## Deletes this campaign's generated rooms that the new world no longer has (fewer settlements after a
@@ -852,6 +853,8 @@ static func validate(path: String, where: String) -> Array:
 			p.append("%s: person %s has unknown class '%s'" % [path, pid, pp["class"]])
 		elif not pp.has("class") and not units.has(str(pp.get("unit", ""))):
 			p.append("%s: person %s has unknown stat block '%s'" % [path, pid, pp.get("unit", "")])
+		if str(pp.get("shop", "")) != "" and not GameData.table("shops").has(str(pp["shop"])):
+			p.append("%s: person %s runs unknown shop '%s' (regenerate)" % [path, pid, pp["shop"]])
 		if not units.has(WorldgenPeople.unit_id(cid, pid)):
 			p.append("%s: person %s has no unit %s in data/units.json (regenerate)" % [path, pid, WorldgenPeople.unit_id(cid, pid)])
 	for q in w.get("sidequests", []):
