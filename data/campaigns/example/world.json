@@ -1343,7 +1343,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t1"
 		},
 		"p2": {
 			"name": "Katrin",
@@ -1623,7 +1624,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t2"
 		},
 		"p10": {
 			"name": "Tahuta",
@@ -1798,7 +1800,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t3"
 		},
 		"p15": {
 			"name": "Tegan",
@@ -1938,7 +1941,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t4"
 		},
 		"p19": {
 			"name": "Rhoddri",
@@ -2218,7 +2222,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t5"
 		},
 		"p27": {
 			"name": "Aeddon",
@@ -2358,7 +2363,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t6"
 		},
 		"p31": {
 			"name": "Razeena",
@@ -2498,7 +2504,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t7"
 		},
 		"p35": {
 			"name": "Pearce",
@@ -2778,7 +2785,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t8"
 		},
 		"p43": {
 			"name": "Gamanna",
@@ -2918,7 +2926,8 @@
 			},
 			"wander": 0,
 			"attitude": 0,
-			"draft": true
+			"draft": true,
+			"shop": "gen_example_t9"
 		},
 		"p47": {
 			"name": "Mai",

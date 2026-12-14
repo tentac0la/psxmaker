@@ -8,6 +8,7 @@ class_name WorldgenPlay
 
 const EVENTS := "res://data/events"
 const UNITS := "res://data/units.json"
+const SHOPS := "res://data/shops.json"
 const DIALOGUE := "res://data/dialogue"
 const CAMP_ROOM := "camp"
 const TEMPLATES := ["clearing", "walled", "pass"]   # wild-place layouts tools/build_campaign_rooms.gd builds
@@ -121,6 +122,34 @@ static func units(camp: Dictionary, id: String) -> void:
 	CampaignGen._write_json(UNITS, uj)
 
 
+## One shop per settlement in data/shops.json (gen_<id>_<town>), run by its shopkeeper: tables.json "shops".
+## Sets the shopkeeper's "shop" in world.json people (written by CampaignGen.write afterwards).
+static func shops(camp: Dictionary, id: String) -> void:
+	var sh: Dictionary = CampaignGen._read(CampaignGen.TABLES).get("shops", {})
+	var sj := CampaignGen._read(SHOPS)
+	for k in sj.keys():
+		if str(k).begins_with("gen_%s_" % id):
+			sj.erase(k)
+	var ppl: Dictionary = camp.get("people", {})
+	for pid in ppl:
+		var p: Dictionary = ppl[pid]
+		if str(p.get("role", "")) != "shopkeeper" or str(p.get("town", "")) == "":
+			continue
+		var town: Dictionary = camp.get("towns", {}).get(str(p["town"]), {})
+		var by: Dictionary = sh.get("by_role", {}).get(str(town.get("role", "")), sh.get("by_role", {}).get("waystation", {}))
+		var stock: Dictionary = sh.get("always", {}).duplicate()
+		stock.merge(by.get("stock", {}), true)
+		var sid := shop_id(id, str(p["town"]))
+		sj[sid] = {"name": "%s %s" % [town.get("name", ""), by.get("kind", "shop")], "sell_ratio": float(sh.get("sell_ratio", 0.5)), "stock": stock,
+			"faction": CampaignGen.faction_id(id, str(p["faction"])) if str(p.get("faction", "")) != "" else "", "generated": id}
+		p["shop"] = sid
+	CampaignGen._write_json(SHOPS, sj)
+
+
+static func shop_id(id: String, tid: String) -> String:
+	return "gen_%s_%s" % [id, tid]
+
+
 ## Adds the generated quests: the hook (reach the start settlement).
 static func quests(camp: Dictionary, id: String, qj: Dictionary) -> void:
 	var start_tid := str(camp.get("start", {}).get("town", ""))
@@ -182,6 +211,14 @@ static func validate_tables() -> Array:
 	for it in qp.get("reward", {}).get("items", {}):
 		if not items.has(str(it)):
 			p.append("worldgen/tables.json quest_play.reward.items: '%s' not in data/items.json" % it)
+	var sh: Dictionary = CampaignGen._read(CampaignGen.TABLES).get("shops", {})
+	for it in sh.get("always", {}):
+		if not items.has(str(it)):
+			p.append("worldgen/tables.json shops.always: '%s' not in data/items.json" % it)
+	for role in sh.get("by_role", {}):
+		for it in sh["by_role"][role].get("stock", {}):
+			if not items.has(str(it)):
+				p.append("worldgen/tables.json shops.by_role.%s: '%s' not in data/items.json" % [role, it])
 	for tp in qp.get("templates", []):
 		if not str(tp) in TEMPLATES:
 			p.append("worldgen/tables.json quest_play.templates: '%s' is not one of %s" % [tp, TEMPLATES])

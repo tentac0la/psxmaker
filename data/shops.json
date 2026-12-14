@@ -26,5 +26,152 @@
 			"cloak_of_protection": 1,
 			"potion_of_greater_healing": 2
 		}
+	},
+	"gen_example_t1": {
+		"name": "Shieldstone apothecary",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 3,
+			"potion_of_greater_healing": 2,
+			"mace": 1,
+			"quarterstaff": 1,
+			"shield": 1
+		},
+		"faction": "gen_example_f1",
+		"generated": "example"
+	},
+	"gen_example_t2": {
+		"name": "Whitemount apothecary",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 3,
+			"potion_of_greater_healing": 2,
+			"mace": 1,
+			"quarterstaff": 1,
+			"shield": 1
+		},
+		"faction": "gen_example_f1",
+		"generated": "example"
+	},
+	"gen_example_t3": {
+		"name": "Frosthope apothecary",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 3,
+			"potion_of_greater_healing": 2,
+			"mace": 1,
+			"quarterstaff": 1,
+			"shield": 1
+		},
+		"faction": "gen_example_f1",
+		"generated": "example"
+	},
+	"gen_example_t4": {
+		"name": "Lowhaven trader",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"shortsword": 1,
+			"rapier": 1,
+			"shortbow": 1,
+			"longbow": 1,
+			"studded_leather_armor": 1,
+			"shield": 1,
+			"elixir_of_haste": 1
+		},
+		"faction": "gen_example_f5",
+		"generated": "example"
+	},
+	"gen_example_t5": {
+		"name": "Bleakmark trader",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"shortsword": 1,
+			"rapier": 1,
+			"shortbow": 1,
+			"longbow": 1,
+			"studded_leather_armor": 1,
+			"shield": 1,
+			"elixir_of_haste": 1
+		},
+		"faction": "gen_example_f5",
+		"generated": "example"
+	},
+	"gen_example_t6": {
+		"name": "Longfall(s) trader",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"shortsword": 1,
+			"rapier": 1,
+			"shortbow": 1,
+			"longbow": 1,
+			"studded_leather_armor": 1,
+			"shield": 1,
+			"elixir_of_haste": 1
+		},
+		"faction": "gen_example_f5",
+		"generated": "example"
+	},
+	"gen_example_t7": {
+		"name": "Blackhill smith",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"handaxe": 2,
+			"warhammer": 1,
+			"battleaxe": 1,
+			"longsword": 1,
+			"shield": 2,
+			"chain_shirt": 1,
+			"scale_mail": 1,
+			"chain_mail": 1
+		},
+		"faction": "gen_example_f3",
+		"generated": "example"
+	},
+	"gen_example_t8": {
+		"name": "Longrock smith",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"handaxe": 2,
+			"warhammer": 1,
+			"battleaxe": 1,
+			"longsword": 1,
+			"shield": 2,
+			"chain_shirt": 1,
+			"scale_mail": 1,
+			"chain_mail": 1
+		},
+		"faction": "gen_example_f3",
+		"generated": "example"
+	},
+	"gen_example_t9": {
+		"name": "Wolfridge smith",
+		"sell_ratio": 0.5,
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 2,
+			"handaxe": 2,
+			"warhammer": 1,
+			"battleaxe": 1,
+			"longsword": 1,
+			"shield": 2,
+			"chain_shirt": 1,
+			"scale_mail": 1,
+			"chain_mail": 1
+		},
+		"faction": "gen_example_f3",
+		"generated": "example"
 	}
 }

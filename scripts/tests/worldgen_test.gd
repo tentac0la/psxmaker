@@ -81,7 +81,27 @@ func run(m) -> void:
 	await _shot("dialogue")
 	await _choose("[Leave]")
 	await _close()
-	# 5. Recruit a companion waiting in a settlement.
+	# 4b. Buy from the shop (its shopkeeper's [Trade]).
+	var keeper: Array = main.room.get_units().filter(func(u): return WorldgenTalk.person_of(u.unit_id).get("role", "") == "shopkeeper")
+	ok("shopkeeper placed", not keeper.is_empty())
+	if not keeper.is_empty():
+		main._talk(keeper[0])
+		await _choose("[Trade]")
+		await _close()
+		for i in 60:
+			if main.shop_menu.visible:
+				break
+			await main.get_tree().process_frame
+		ok("shop opens", main.shop_menu.visible and main.shop_menu.shop_id == WorldgenPlay.shop_id(ID, start_t))
+		await _shot("shop")
+		var g0: int = GameState.gold
+		var p0: int = GameState.count("healing_potion")
+		var res: String = main.shop_menu.buy("healing_potion")
+		ok("buy", res == "" and GameState.count("healing_potion") == p0 + 1 and GameState.gold < g0)
+		main.shop_menu.close()
+		for i in 10:
+			await main.get_tree().process_frame
+		# 5. Recruit a companion waiting in a settlement.
 	var comp: Array = main.room.get_units().filter(func(u): return WorldgenTalk.person_of(u.unit_id).get("role", "") == "companion")
 	if not comp.is_empty():
 		var cid: String = comp[0].unit_id
