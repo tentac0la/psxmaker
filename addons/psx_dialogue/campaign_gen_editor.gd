@@ -18,7 +18,7 @@ var _biome_box: VBoxContainer
 const FIELDS := [
 	["seed", "Seed", 0, 999999999],
 	["regions", "Region count (0 = by map size)", 0, 25],
-	["nations", "Nations", 1, 8],
+	["nations", "Nations (9 = one per government type)", 1, 9],
 	["cultures", "Culture variety (distinct cultures)", 1, 8],
 	["town_density", "Villages per nation (when the table row is empty)", 1, 5],
 	["road_density", "Road density (0-3)", 0, 3],

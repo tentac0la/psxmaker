@@ -168,7 +168,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 	rng.seed = int(s["seed"])
 	var size: Dictionary = t.get("map_sizes", {}).get(str(s["map_size"]), {"regions": 6, "grid": 4})
 	var grid: int = int(size.get("grid", 4))
-	var n_regions: int = clampi(int(s["regions"]) if int(s["regions"]) > 0 else int(size.get("regions", 6)), 1, grid * grid)
+	var n_regions: int = clampi(maxi(int(s["regions"]) if int(s["regions"]) > 0 else int(size.get("regions", 6)), int(s.get("nations", 1))), 1, grid * grid)
 	var used := {}
 	# Cultures: one sound palette + social structure each (built from tables, never from real peoples).
 	var cultures := {}
@@ -246,6 +246,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 		var nreg: Array = regions.keys().filter(func(r): return regions[r]["nation"] == nid)
 		nations[nid] = {"name": _unique_name(rng, {}, used, "nation", names), "regions": nreg, "capital": "",
 			"color": ncols[i % ncols.size()], "culture": regions[nreg[0]]["culture"], "government": PH, "desc": PH, "draft": true}
+	assign_governments(rng, s, t, nations, cultures, cpal, used, names)
 	# Routes between grid neighbours (region level, kept for older tools); travel cost from both terrains.
 	var routes: Array = []
 	for c in cells:
@@ -361,6 +362,7 @@ static func make_factions(rng: RandomNumberGenerator, s: Dictionary, t: Dictiona
 				e += int(er.get("same_nation", 0))
 			elif border.has(a["nation"] + ">" + b["nation"]):
 				e += int(er.get("bordering_nations", 0))
+			e += government_distance(t, nations.get(a["nation"], {}), nations.get(b["nation"], {})) * int(er.get("government_step", 0))
 			if b["kind"] in kinds.get(a["kind"], {}).get("rivals", []) or a["kind"] in kinds.get(b["kind"], {}).get("rivals", []):
 				e += int(er.get("rival_kinds", 0))
 			e += mini(int(er.get("shared_road_cap", 0)), int(rlink.get(a["region"] + ">" + b["region"], 0)) * int(er.get("shared_road", 0)))
@@ -461,11 +463,68 @@ static func faction_id(cid: String, fid: String) -> String:
 	return "gen_%s_%s" % [_id(cid), fid]
 
 
+## Culture alignment: each nation takes a cell of tables.json governments (order x power axis) and gets a leader
+## whose ability scores (from the ruleset's npc_scores) lean on that cell's strengths and away from its weaknesses.
+static func assign_governments(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary, nations: Dictionary,
+		cultures: Dictionary, cpal: Dictionary, used: Dictionary, names: Dictionary) -> void:
+	var g: Dictionary = t.get("governments", {})
+	var cells: Array = []
+	for o in g.get("order", []):
+		for pw in g.get("power", []):
+			cells.append([o, pw])
+	if cells.is_empty():
+		return
+	for i in range(cells.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp = cells[i]
+		cells[i] = cells[j]
+		cells[j] = tmp
+	var rs := Ruleset.active()
+	var all_stats: Array = Array(rs.stats())
+	var nids: Array = nations.keys()
+	for i in nids.size():
+		var nat: Dictionary = nations[nids[i]]
+		var cell: Array = cells[i % cells.size()]
+		var o: String = cell[0]
+		var pw: String = cell[1]
+		nat["alignment"] = {"order": o, "power": pw}
+		nat["government"] = str(g.get("grid", {}).get(o + "_" + pw, PH))
+		var prio: Array = []
+		for st in g.get("stat_priority", {}).get(o, []) + g.get("stat_priority", {}).get(pw, []):
+			if not st in prio and st in all_stats:
+				prio.append(st)
+		var weak: Array = []
+		for st in g.get("weak_stats", {}).get(o, []) + g.get("weak_stats", {}).get(pw, []):
+			if not st in prio and not st in weak and st in all_stats:
+				weak.append(st)
+		var mid: Array = all_stats.filter(func(x): return not x in prio and not x in weak)
+		for k in range(mid.size() - 1, 0, -1):
+			var j := rng.randi_range(0, k)
+			var tmp = mid[k]
+			mid[k] = mid[j]
+			mid[j] = tmp
+		var order: Array = prio + mid + weak
+		var cls_pool: Array = g.get("leader_classes", {}).get(pw, [])
+		nat["leader"] = {"name": _unique_name(rng, cpal.get(cultures.get(nat["culture"], {}).get("palette", ""), {}), used, "person", names),
+			"class": _pick_ph(rng, cls_pool), "level": int(s.get("start_level", 1)) + int(g.get("leader_level_bonus", 0)),
+			"stats": rs.npc_scores(rng, order), "strengths": order.slice(0, 2), "weaknesses": order.slice(order.size() - 1),
+			"desc": PH, "draft": true}
+
+
+## Grid distance between two nations' government cells (0 if either has none).
+static func government_distance(t: Dictionary, a: Dictionary, b: Dictionary) -> int:
+	var g: Dictionary = t.get("governments", {})
+	if not a.has("alignment") or not b.has("alignment"):
+		return 0
+	return absi(g.get("order", []).find(a["alignment"]["order"]) - g.get("order", []).find(b["alignment"]["order"])) \
+		+ absi(g.get("power", []).find(a["alignment"]["power"]) - g.get("power", []).find(b["alignment"]["power"]))
+
+
 ## Older settings (before nations): town_density -> one town and town_density villages per nation; fills missing
 ## rows with 1 town + 2 villages. Always returns exactly one row per nation.
 static func migrate_settings(s: Dictionary) -> Dictionary:
 	var out := s.duplicate(true)
-	if not out.has("nations"):
+	if not out.has("nations") and out.has("town_density"):   # saved before nations existed
 		out["nations"] = 1
 	if not out.has("nation_table") or not out["nation_table"] is Array:
 		out["nation_table"] = []
@@ -696,6 +755,9 @@ static func validate(path: String, where: String) -> Array:
 			var cap := str(nations[nid].get("capital", ""))
 			if cap != "" and not w.get("towns", {}).has(cap):
 				p.append("%s: nation %s has unknown capital '%s'" % [path, nid, cap])
+			var lc := str(nations[nid].get("leader", {}).get("class", ""))
+			if lc != "" and lc != PH and not GameData.table("classes").has(lc):
+				p.append("%s: nation %s leader has unknown class '%s'" % [path, nid, lc])
 	for r in w.get("roads", []):
 		if not w.get("towns", {}).has(str(r.get("from", ""))) or not w.get("towns", {}).has(str(r.get("to", ""))):
 			p.append("%s: road %s -> %s names an unknown settlement" % [path, r.get("from", ""), r.get("to", "")])

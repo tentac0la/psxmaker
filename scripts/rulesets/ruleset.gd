@@ -470,6 +470,15 @@ func creator_scores() -> Dictionary:
 	return {"mode": "array", "array": [10, 10, 10, 10, 10, 10]}
 
 
+## Ability scores for a generated NPC (worldgen leaders): `priority` lists stat ids best-first; stats not listed
+## come after them. Base: every stat 10. Rulesets return {stat id: score}.
+func npc_scores(_rng: RandomNumberGenerator, _priority: Array) -> Dictionary:
+	var out := {}
+	for st in stats():
+		out[st] = 10
+	return out
+
+
 ## Which creator tabs to show: Identity, Origin, Abilities, Skills, Picks, Look.
 func creator_tabs() -> PackedStringArray:
 	return PackedStringArray(["Identity", "Abilities", "Look"])

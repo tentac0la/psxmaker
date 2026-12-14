@@ -40,6 +40,23 @@ func creator_scores() -> Dictionary:
 	return {"mode": "point_buy", "points": 27, "min": 8, "max": 15, "cost": POINT_COST, "extra_skills": 2}
 
 
+## 5e standard array (15, 14, 13, 12, 10, 8) dealt in priority order; unlisted stats are shuffled into the rest.
+func npc_scores(rng: RandomNumberGenerator, priority: Array) -> Dictionary:
+	var order: Array = priority.filter(func(x): return x in STATS)
+	var rest: Array = STATS.filter(func(x): return not x in order)
+	for i in range(rest.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp = rest[i]
+		rest[i] = rest[j]
+		rest[j] = tmp
+	order.append_array(rest)
+	var arr := [15, 14, 13, 12, 10, 8]
+	var out := {}
+	for i in order.size():
+		out[order[i]] = arr[i]
+	return out
+
+
 func creator_tabs() -> PackedStringArray:
 	return PackedStringArray(["Identity", "Origin", "Abilities", "Skills", "Look"])
 
