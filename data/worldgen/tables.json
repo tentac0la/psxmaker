@@ -254,5 +254,72 @@
 		"#40a0a0",
 		"#c07030",
 		"#707070"
-	]
+	],
+	"faction_kinds": {
+		"_doc": "Mechanical faction kinds. government: one per nation. The rest are spread over regions by weight; rivals = kinds whose goals clash (esteem.rival_kinds).",
+		"government": {
+			"per": "nation",
+			"rivals": [
+				"outlaws"
+			]
+		},
+		"guild": {
+			"weight": 3,
+			"rivals": [
+				"merchant_league"
+			]
+		},
+		"temple": {
+			"weight": 2,
+			"rivals": [
+				"outlaws"
+			]
+		},
+		"house": {
+			"weight": 2,
+			"rivals": [
+				"house"
+			]
+		},
+		"outlaws": {
+			"weight": 2,
+			"rivals": [
+				"government",
+				"temple",
+				"merchant_league"
+			]
+		},
+		"merchant_league": {
+			"weight": 2,
+			"rivals": [
+				"guild",
+				"outlaws"
+			]
+		}
+	},
+	"esteem": {
+		"_doc": "Symmetric esteem matrix (-100..100) between generated factions: base + same_nation + rival_kinds + bordering_nations + shared_road (per road joining their home regions, capped) + noise in ±intrigue_noise[intrigue]. Pairs at or below hook_below become conflict hooks for sidequests.",
+		"base": 0,
+		"same_nation": 30,
+		"rival_kinds": -40,
+		"bordering_nations": -15,
+		"shared_road": 10,
+		"shared_road_cap": 30,
+		"intrigue_noise": [
+			5,
+			15,
+			30,
+			50
+		],
+		"hook_below": -40,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0.0,
+			"friendly": -0.1
+		}
+	},
+	"faction_goals": [],
+	"faction_secrets": []
 }

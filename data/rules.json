@@ -99,7 +99,8 @@
 		"max_mult": 2.0
 	},
 	"factions": {
-		"_doc": "attack_penalty: affinity lost each time a party member attacks a faction member.",
-		"attack_penalty": 5
+		"_doc": "attack_penalty: affinity lost each time a party member attacks a faction member. esteem_ripple: when affinity with a faction changes by N, every faction with an 'esteem' entry for it changes by round(N * esteem/100 * esteem_ripple) (generated factions only carry esteem).",
+		"attack_penalty": 5,
+		"esteem_ripple": 0.25
 	}
 }

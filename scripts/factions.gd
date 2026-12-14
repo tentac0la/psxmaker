@@ -26,6 +26,21 @@ static func affinity(id: String) -> int:
 static func add(id: String, amount: int) -> void:
 	if id != "" and amount != 0:
 		GameState.add_flag(PREFIX + id, amount)
+		ripple(id, amount)
+
+
+## Esteem ripple (one level, no chain): factions whose "esteem" names `id` shift by amount * esteem/100 * rules.json
+## factions.esteem_ripple. Only generated factions carry esteem, so hand-made ones are unaffected.
+static func ripple(id: String, amount: int) -> void:
+	var k := float(GameState.load_json("res://data/rules.json").get("factions", {}).get("esteem_ripple", 0.0))
+	if k == 0.0:
+		return
+	for other in table():
+		var od = table()[other]
+		if od is Dictionary and od.get("esteem", {}).has(id):
+			var d := roundi(amount * float(od["esteem"][id]) / 100.0 * k)
+			if d != 0:
+				GameState.add_flag(PREFIX + str(other), d)
 
 
 ## "hostile", "friendly" or "neutral" by the faction's thresholds.
