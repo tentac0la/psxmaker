@@ -66,9 +66,16 @@ faction count, intrigue level, plots, quests per town, sidequest density, econom
 level. **Preview (dry run)** shows counts and a map without writing; **Generate campaign…** asks, then writes;
 **Regenerate with same seed** reruns the last written settings.
 
+## Command line
+`godot --headless --path . -- --worldgen <id> [--seed N] [--nations N] [--map small|medium|large] [--set key=value]`
+does what **Generate campaign…** does (generate, write the data, build the rooms), then validates the world and
+prints a summary ending in "[worldgen] N problem(s)". `--set` sets any other setting (`--set sidequest_density=2`).
+Regenerating removes that campaign's rooms the new world no longer has.
+
 ## Output (`world.json`)
 `settings`, `grid`, `cultures`, `regions` (culture, terrain, climate, resources, subsistence, grid `cell`,
-danger), `routes` (from, to, travel `cost`, `open`), `towns` (region, size, role, population), `start`
+danger), `routes` (from, to, travel `cost`, `open`), `towns` (region, size, role, population; a region with no settlement
+gets a `kind: "site"` entry: a named spot with a small biome room, no townsfolk), `start`
 (region and town). The data validator checks that every reference in `world.json` resolves and that every
 town has its room.
 

@@ -325,19 +325,26 @@
 	"faction_goals": [],
 	"faction_secrets": [],
 	"sidequests": {
-		"_doc": "Sidequests per settlement = round(sidequest_density * per_size[size]). Each draws an unused entry from data/worldgen/sidequests/index.json (status in use_status; CC BY-SA, so anything adapted from it stays CC BY-SA and keeps its credit), a quest shape by weight, a giver faction (from a conflict touching the town's region when there is one, then the town's nation's factions) and a destination along a road. Stage text ships as [PLACEHOLDER]. Structured library entries (status structured, biome matching the town's region, level range within start_level..start_level+level_slack) are drawn first, unused ones before reused; then the use_status pool; their shape and SRD monsters come from the entry.",
+		"_doc": "Sidequests per settlement = round(sidequest_density * per_size[size]). Each draws an unused entry from data/worldgen/sidequests/index.json (status in use_status; CC BY-SA, so anything adapted from it stays CC BY-SA and keeps its credit), a quest shape by weight, a giver faction (from a conflict touching the town's region when there is one, then the town's nation's factions) and a destination along a road. Stage text ships as [PLACEHOLDER]. Structured library entries (status structured, biome matching the town's region, level range within start_level..start_level+level_slack) are drawn first, unused ones before reused; then the use_status pool; their shape and SRD monsters come from the entry. Each source is used once before any is used twice: the draw is among the least-used entries, weighted by fit (structured + biome match + level band; raw entries get fit.raw). A repeat gets a different destination and different SRD monsters of similar CR (worldgen_monsters.gd). Sites (size 'site') get none.",
 		"per_size": {
 			"hamlet": 1,
 			"village": 1,
 			"town": 2,
-			"city": 3
+			"city": 3,
+			"site": 0
 		},
 		"use_status": [
 			"raw",
 			"structured"
 		],
 		"conflict_chance": 0.6,
-		"level_slack": 4
+		"level_slack": 4,
+		"fit": {
+			"structured": 2,
+			"biome": 6,
+			"level": 3,
+			"raw": 1
+		}
 	},
 	"quest_shapes": {
 		"_doc": "Quest-shape structure only (no prose). stages: flag values the quest uses (99 done, -1 failed).",

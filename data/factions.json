@@ -23,5 +23,145 @@
 			"hostile": 0.5,
 			"neutral": 0.1
 		}
+	},
+	"gen_example_f1": {
+		"name": "Woodcrayca Government",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f2": -19,
+			"gen_example_f3": -54,
+			"gen_example_f4": 70,
+			"gen_example_f5": -2,
+			"gen_example_f6": -94,
+			"gen_example_f7": 31
+		},
+		"generated": "example"
+	},
+	"gen_example_f2": {
+		"name": "Wook Government",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": -19,
+			"gen_example_f3": -18,
+			"gen_example_f4": -8,
+			"gen_example_f5": 60,
+			"gen_example_f6": -66,
+			"gen_example_f7": -61
+		},
+		"generated": "example"
+	},
+	"gen_example_f3": {
+		"name": "Swood Government",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": -54,
+			"gen_example_f2": -18,
+			"gen_example_f4": -38,
+			"gen_example_f5": -34,
+			"gen_example_f6": 0,
+			"gen_example_f7": -70
+		},
+		"generated": "example"
+	},
+	"gen_example_f4": {
+		"name": "Stbriff House",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": 70,
+			"gen_example_f2": -8,
+			"gen_example_f3": -38,
+			"gen_example_f5": -4,
+			"gen_example_f6": -60,
+			"gen_example_f7": 74
+		},
+		"generated": "example"
+	},
+	"gen_example_f5": {
+		"name": "Akcairsh Guild",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": -2,
+			"gen_example_f2": 60,
+			"gen_example_f3": -34,
+			"gen_example_f4": -4,
+			"gen_example_f6": -34,
+			"gen_example_f7": -6
+		},
+		"generated": "example"
+	},
+	"gen_example_f6": {
+		"name": "Woormridge Outlaws",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": -94,
+			"gen_example_f2": -66,
+			"gen_example_f3": 0,
+			"gen_example_f4": -60,
+			"gen_example_f5": -34,
+			"gen_example_f7": -37
+		},
+		"generated": "example"
+	},
+	"gen_example_f7": {
+		"name": "Stonefor Outlaws",
+		"default_affinity": 0,
+		"hostile_below": -10,
+		"friendly_above": 10,
+		"price_mod": {
+			"hostile": 0.25,
+			"neutral": 0,
+			"friendly": -0.1
+		},
+		"esteem": {
+			"gen_example_f1": 31,
+			"gen_example_f2": -61,
+			"gen_example_f3": -70,
+			"gen_example_f4": 74,
+			"gen_example_f5": -6,
+			"gen_example_f6": -37
+		},
+		"generated": "example"
 	}
 }
