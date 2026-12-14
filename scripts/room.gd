@@ -98,6 +98,12 @@ func build() -> void:
 			cutscene_triggers.append(m.to_def(room_id))
 		elif m is EventTrigger:
 			event_triggers.append(m.to_def(room_id))
+	# adventures.json "extra_exits": {room id: [{"pos": [x, z], "to_room", "to_spawn", "label", "radius"}]} add exits to
+	# a shared room without editing it (a generated campaign leaves the camp by one).
+	for xd in GameState.adventure_data().get("extra_exits", {}).get(room_id, []):
+		var xp: Array = xd.get("pos", [0, 0])
+		exits.append({"pos": Vector3(float(xp[0]), 0, float(xp[1])), "radius": float(xd.get("radius", 1.0)), "to_room": str(xd.get("to_room", "")),
+			"to_spawn": str(xd.get("to_spawn", "start")), "label": str(xd.get("label", ""))})
 	_build_exit_markers()
 
 	# Rooms saved from the editor already carry a baked navmesh (the PSX Room plugin

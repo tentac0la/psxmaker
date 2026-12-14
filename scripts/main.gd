@@ -118,6 +118,8 @@ func _ready() -> void:
 		var testing_one := ["--cutscene", "--talk", "--dialogue", "--event"].any(func(f): return f in OS.get_cmdline_user_args())
 		if not playtest and not testing_one and not GameState.skip_intro:   # editor Test buttons skip the intro card
 			await _adventure_intro()
+			if not smoke_test:
+				await run_start_event()
 		GameState.skip_intro = false
 	var ev_at := OS.get_cmdline_user_args().find("--event")   # Events editor's Run from here: -- --event id [--event-from n]
 	if ev_at >= 0 and ev_at + 1 < OS.get_cmdline_user_args().size():
@@ -457,6 +459,8 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 			break
 	room.spawn_contents(self)
 	GameState.current_room = id
+	if not GameState.get_flag("visited_" + id):   # "visited_<room id>": the party has been here (quest conditions)
+		GameState.set_flag("visited_" + id)
 
 	var offsets := [Vector3.ZERO, Vector3(-0.8, 0, 0.8), Vector3(0.8, 0, 0.8), Vector3(0, 0, 1.6)]
 	for i in party.size():
@@ -1230,6 +1234,13 @@ func _adventure_intro() -> void:
 	var ad: Dictionary = GameState.adventures().get(GameState.adventure, {})
 	if str(ad.get("desc", "")) != "":
 		await chapter_card(str(ad.get("name", GameState.adventure)), str(ad["desc"]), 6.0)
+
+
+## adventures.json "start_event": a data/events id run once at the start of a new game (after the intro card).
+func run_start_event() -> void:
+	var se := str(GameState.adventure_data().get("start_event", ""))
+	if se != "" and events.can_run(se):
+		await events.run(se)
 
 
 ## Full-screen title card over black: a chapter heading and/or a line ("Three days later...").

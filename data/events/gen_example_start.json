@@ -1,0 +1,17 @@
+{
+	"trigger": "interact",
+	"once": true,
+	"generated": "example",
+	"_doc": "Generated (scripts/worldgen/worldgen_play.gd): the opening hook at the camp. Edit the line in data/worldgen/lines.json 'hook' or here.",
+	"commands": [
+		{
+			"cmd": "text",
+			"text": "[PLACEHOLDER hook/*] (→ Blackhill)"
+		},
+		{
+			"cmd": "set_flag",
+			"flag": "quest_gen_example_hook",
+			"value": 1
+		}
+	]
+}

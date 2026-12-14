@@ -94,6 +94,19 @@ These rooms are rebuilt (overwritten) when you regenerate; don't hand-edit them 
 being regenerated. Once you're happy with the generated campaign, edit them in the PSX Room dock like any room.
 Route travel costs are in `world.json` `routes` but are not yet charged when you travel.
 
+## Playing a generated world
+`scripts/worldgen/worldgen_play.gd` turns the generated world into a playable adventure (written with the rest by
+**Generate campaign…** / `--worldgen`):
+- **Start.** New game → pick "gen_<id>" → the character creator. You play that character (no demo party), starting at
+  the roadside camp (`rooms/camp.tscn`, spawn `seat_1`). The adventure's `start_event` (`data/events/gen_<id>_start.json`)
+  gives the hook line and starts quest `gen_<id>_hook` (reach the start settlement; done on arrival). The camp gets a
+  road out to the world map through the adventure's `extra_exits` (`{room: [{pos, to_room, to_spawn, label}]}`), so the
+  shared camp room is never edited.
+- **Line banks** (`data/worldgen/lines.json`, shipped empty): every generated line comes from a beat × role list with
+  `{npc}`, `{town}`, `{region}`, `{nation}`, `{faction}`, `{item}`, `{quest}`, `{place}`, `{giver}`, `{player}` slots.
+  An empty list gives `[PLACEHOLDER <beat>/<role>]` plus a bracketed pointer (where to go), so the world is playable
+  before you write anything. Write lines, then regenerate (or edit the generated files).
+
 ## Biomes
 `data/biomes.json` says how each kind of place looks. Keys match the terrain ids in `data/worldgen/tables.json`
 (`highland`, `forest`, `plains`, `coast`, `marsh`, `desert`); the extra keys (`snow_mountain`, `tundra`, `crag`,
