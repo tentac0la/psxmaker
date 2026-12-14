@@ -26,6 +26,7 @@ static func plan_quests(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary
 	var lvl := int(s.get("start_level", 1))
 	var cap := maxf(float(qp.get("cr_cap_min", 0.25)), lvl * float(qp.get("cr_cap_per_level", 0.5)))
 	var templates: Array = qp.get("templates", ["clearing"])
+	var budget := maxf(cap, lvl * float(qp.get("cr_budget_per_level", 0.75)))
 	var rw: Dictionary = qp.get("reward", {})
 	var towns: Dictionary = camp.get("towns", {})
 	var grid := float(camp.get("grid", 4))
@@ -37,6 +38,7 @@ static func plan_quests(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary
 		var pos := (dp + Vector2(cos(ang), sin(ang)) * 0.22).clamp(Vector2(0.08, 0.08), Vector2(grid - 0.08, grid - 0.08))
 		var fight: Array = []
 		var taken := {}
+		var spent := 0.0
 		for m in q.get("monsters", []):
 			if fight.size() >= int(qp.get("max_monsters", 3)):
 				break
@@ -46,12 +48,17 @@ static func plan_quests(rng: RandomNumberGenerator, s: Dictionary, t: Dictionary
 			if WorldgenMonsters.cr_of(units[uid]) > cap:
 				uid = WorldgenMonsters.weaker(rng, uid, cap, biome, tags, taken)
 			if uid != "" and not taken.has(uid):
+				var cr := WorldgenMonsters.cr_of(units.get(uid, {}))
+				if not fight.is_empty() and spent + cr > budget:
+					continue
+				spent += cr
 				taken[uid] = true
 				fight.append(uid)
 		if fight.is_empty():
 			for i in int(qp.get("fallback_monsters", 2)):
-				var uid := WorldgenMonsters.weaker(rng, "", cap, biome, tags, taken)
+				var uid := WorldgenMonsters.weaker(rng, "", cap if fight.is_empty() else minf(cap, budget - spent), biome, tags, taken)
 				if uid != "":
+					spent += WorldgenMonsters.cr_of(units.get(uid, {}))
 					taken[uid] = true
 					fight.append(uid)
 		var reward := {"xp": int(rw.get("xp_per_level", 100)) * lvl}
@@ -96,7 +103,8 @@ static func adventure(camp: Dictionary, id: String, adv: Dictionary) -> void:
 	adv["companions"] = starters
 	adv["roster"] = starters.duplicate()
 	adv["inventory"] = {"healing_potion": 2}
-	adv["rooms"] = [CAMP_ROOM] + adv.get("rooms", []) + camp.get("sidequests", []).map(func(q): return quest_room(id, str(q["id"])))
+	adv["rooms"] = [CAMP_ROOM] + adv.get("rooms", []) + camp.get("sidequests", []).map(func(q): return quest_room(id, str(q["id"]))) \
+		+ road_biomes(camp).map(func(b): return WorldgenTravel.road_room(id, b))
 	adv["start_event"] = "gen_%s_start" % id
 	adv["extra_exits"] = {CAMP_ROOM: [{"pos": CAMP_EXIT, "radius": 1.2, "to_room": "@world_map", "to_spawn": "at_" + start_tid,
 		"label": _town_name(camp, start_tid)}]}
@@ -182,6 +190,17 @@ static func quests(camp: Dictionary, id: String, qj: Dictionary) -> void:
 	main_stages["99"] = CampaignGen.PH
 	qj["gen_%s_main" % id] = {"name": "%s main story" % CampaignGen.PH, "flag": "quest_gen_%s_main" % id, "stages": main_stages, "generated": id,
 		"_doc": "The main storyline slot (world.json main_story). Nothing sets the flag yet: start it from a dialogue or event."}
+
+
+## Biomes that get a road-encounter room: every region's biome.
+static func road_biomes(camp: Dictionary) -> Array:
+	var out: Array = []
+	for rid in camp.get("regions", {}):
+		var b := str(camp["regions"][rid].get("biome", "plains"))
+		if not b in out:
+			out.append(b)
+	out.sort()
+	return out
 
 
 ## Room id of a sidequest's site.

@@ -656,7 +656,11 @@
 			"gen_example_q9",
 			"gen_example_q10",
 			"gen_example_q11",
-			"gen_example_q12"
+			"gen_example_q12",
+			"gen_example_road_castle",
+			"gen_example_road_crag",
+			"gen_example_road_highland",
+			"gen_example_road_marsh"
 		],
 		"flags": {
 			"chapter": 1,

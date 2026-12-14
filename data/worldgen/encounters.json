@@ -1,0 +1,5792 @@
+{
+	"_format": 1,
+	"_doc": "Road encounters for generated campaigns (scripts/worldgen/worldgen_encounters.gd, worldgen_travel.gd). Settings (edit): tiers = per danger tier the CR band of the monsters and the group size (dice); chance = per tier, the chance that a road leg on the world map has an encounter; peaceful = per tier, the share of encounters that are travellers; tier = how a leg's tier is worked out (region danger + danger_offset + (party level - 1) / levels_per_tier, clamped); weights = entry weights for biome-tagged and fallback monsters; min_tagged = below this many tagged monsters a biome also gets untagged ones; travellers = traveller roles (labels) and weights; rumour_chance = chance a traveller has a rumour pointing at a sidequest; biome_tags = your own monster -> [biome] additions to the tags read from the sidequest library. tables = GENERATED from the settings: run godot --headless --path . -- --worldgen-encounters after editing.",
+	"tiers": {
+		"0": {
+			"cr": [
+				0.125,
+				0.25
+			],
+			"count": "1d2"
+		},
+		"1": {
+			"cr": [
+				0.25,
+				0.5
+			],
+			"count": "1"
+		},
+		"2": {
+			"cr": [
+				0.5,
+				1
+			],
+			"count": "1"
+		},
+		"3": {
+			"cr": [
+				1,
+				2
+			],
+			"count": "1d2"
+		}
+	},
+	"chance": [
+		0.25,
+		0.35,
+		0.45,
+		0.55
+	],
+	"peaceful": [
+		0.6,
+		0.5,
+		0.4,
+		0.3
+	],
+	"tier": {
+		"danger_offset": -2,
+		"levels_per_tier": 3
+	},
+	"weights": {
+		"tagged": 3,
+		"untagged": 1
+	},
+	"min_tagged": 3,
+	"travellers": {
+		"pilgrim": 2,
+		"merchant": 3,
+		"courier": 2,
+		"farmer": 2,
+		"refugee": 1,
+		"scholar": 1,
+		"envoy": 1
+	},
+	"rumour_chance": 0.6,
+	"biome_tags": {
+
+	},
+	"tables": {
+		"castle": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_rat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cult_fanatic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gargoyle",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gelatinous_cube",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ogre",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"cave": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_rat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "poisonous_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "srd_bandit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "steam_mephit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "stirge",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "boar",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "deep_gnome",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "lizardfolk",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "steam_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bugbear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "deep_gnome",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "lizardfolk",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "berserker",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bugbear",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gelatinous_cube",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_constrictor_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ochre_jelly",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wererat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"coast": {
+			"0": [
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cult_fanatic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wererat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "ghast",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "priest",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"crag": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "ghast",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "priest",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"desert": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dryad",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dryad",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_constrictor_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_poisonous_snakes",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wererat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"forest": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "poisonous_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "srd_bandit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_eagle",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "imp",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "awakened_tree",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bandit_captain",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "berserker",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_eagle",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "imp",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"highland": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "sprite",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "srd_bandit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "boar",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "sprite",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bandit_captain",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "berserker",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_constrictor_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "saber_toothed_tiger",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"marsh": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "stirge",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "ghast",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "priest",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"plains": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "acolyte",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "srd_bandit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "stirge",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "acolyte",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "hobgoblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gnoll",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "hobgoblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "imp",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "thug",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "awakened_tree",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bandit_captain",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "imp",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"ruins": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "acolyte",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_rat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "poisonous_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "sprite",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "srd_bandit",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "acolyte",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "deep_gnome",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_bat",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "hobgoblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "sprite",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "zombie",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bugbear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "deep_gnome",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "hobgoblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "swarm_of_insects",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "berserker",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "bugbear",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cult_fanatic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gargoyle",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gelatinous_cube",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ghoul",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "mimic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ochre_jelly",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ogre",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "specter",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wererat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"snow_mountain": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "crocodile",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "griffon",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "saber_toothed_tiger",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "ghast",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "priest",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"temple": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cultist",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ape",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "gray_ooze",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "orc",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "scout",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "cult_fanatic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "dire_wolf",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_constrictor_snake",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "harpy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ochre_jelly",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"tundra": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_crab",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "guard",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_centipede",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_wolf_spider",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_bats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "swarm_of_rats",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "ice_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "death_dog",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "ghast",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "giant_boar",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "priest",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		},
+		"volcanic": {
+			"0": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "giant_rat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "kobold",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"1": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "goblin",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "skeleton",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"2": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "magma_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "black_bear",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "dust_mephit",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "goblin_boss",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_chief",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "lizardfolk_wounded",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 1,
+					"hostile": [
+						{
+							"unit": "spy",
+							"count": "1"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			],
+			"3": [
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "animated_armor",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "mimic",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 3,
+					"hostile": [
+						{
+							"unit": "wererat",
+							"count": "1d2"
+						}
+					]
+				},
+				{
+					"weight": 2,
+					"peaceful": "pilgrim"
+				},
+				{
+					"weight": 3,
+					"peaceful": "merchant"
+				},
+				{
+					"weight": 2,
+					"peaceful": "courier"
+				},
+				{
+					"weight": 2,
+					"peaceful": "farmer"
+				},
+				{
+					"weight": 1,
+					"peaceful": "refugee"
+				},
+				{
+					"weight": 1,
+					"peaceful": "scholar"
+				},
+				{
+					"weight": 1,
+					"peaceful": "envoy"
+				}
+			]
+		}
+	}
+}

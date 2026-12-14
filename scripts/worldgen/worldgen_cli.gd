@@ -2,11 +2,12 @@ class_name WorldgenCli
 ## Headless campaign generator (the title screen runs it and quits). Same path as Story > Generator's
 ## "Generate campaign…": generate, write the data, build the rooms, then validate and print a summary.
 ##   godot --headless --path . -- --worldgen <id> [--seed N] [--nations N] [--map small|medium|large]
+##   godot --headless --path . -- --worldgen-encounters   (rebuilds data/worldgen/encounters.json "tables")
 ## Any other setting from tables.json "defaults" can be given as --set key=value (ints where they parse).
 
 
 static func wants(args: PackedStringArray) -> bool:
-	return "--worldgen" in args
+	return "--worldgen" in args or "--worldgen-encounters" in args
 
 
 static func _arg(args: PackedStringArray, flag: String, dflt := "") -> String:
@@ -40,6 +41,13 @@ static func generate(id: String, settings: Dictionary) -> Dictionary:
 
 
 static func run(args: PackedStringArray) -> int:
+	if "--worldgen-encounters" in args:   # rebuild data/worldgen/encounters.json "tables" from its settings
+		var n := WorldgenEncounters.build()
+		var probs := WorldgenEncounters.validate()
+		print("[worldgen] encounters.json: %d hostile entries; %d problem(s)" % [n, probs.size()])
+		for pr in probs:
+			print("[worldgen] problem: " + str(pr))
+		return 0 if probs.is_empty() else 1
 	var id := _arg(args, "--worldgen")
 	if id == "" or id.begins_with("--"):
 		print("[worldgen] usage: --worldgen <id> [--seed N] [--nations N] [--map small|medium|large] [--set key=value]")

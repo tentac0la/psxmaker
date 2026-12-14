@@ -127,6 +127,17 @@ Route travel costs are in `world.json` `routes` but are not yet charged when you
   (`by_role`: a smith in mining towns, a chandler in ports, a trader in markets, an outfitter in timber towns, an
   apothecary at shrines, a provisioner at waystations). Prices are the items' base prices through `Factions.price`
   (the buyer's CHA and the shopkeeper's faction standing). No economy yet.
+- **Road encounters** (`data/worldgen/encounters.json`, `scripts/worldgen/worldgen_encounters.gd`, `worldgen_travel.gd`).
+  Each trip along the world map from one settlement or site to another rolls once: `chance[tier]` of an encounter,
+  `peaceful[tier]` of those are travellers. The tier is the destination region's danger + `tier.danger_offset` +
+  (party level − 1) / `tier.levels_per_tier`. Hostile entries are SRD monster groups (`{"unit", "count": dice}`) whose
+  CR fits the tier's band and that are tagged with the biome (tags come from the sidequest library, plus your own
+  `biome_tags`); `tables` is generated from these settings by `godot --headless --path . -- --worldgen-encounters`.
+  A hit loads the biome's road room (`gen_<id>_road_<biome>`, the `pass` template with `foe_1..8` and `traveller` spawns):
+  hostile groups attack at once (cutout sprites); a traveller (pilgrim, merchant, courier, farmer, refugee, scholar,
+  envoy: `travellers`) is a person of a culture at either end of the road, rolled like townsfolk, who only talks
+  (line banks `encounter_peaceful`, `greeting/traveller`) and may have a [Rumour] pointing at a sidequest not yet
+  taken. "Continue" goes on to where you were going.
 - **Main storyline**: `world.json` `main_story` (placeholder beats from `quest_play.main_story_beats`) and quest
   `gen_<id>_main` with one stage per beat. Nothing starts it: that's yours to wire.
 - **Line banks** (`data/worldgen/lines.json`, shipped empty): every generated line comes from a beat × role list with

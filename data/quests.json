@@ -331,7 +331,7 @@
 		"name": "The Orc Mine of Great Hammer",
 		"flag": "quest_gen_example_q6",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Orc Mine of Great Hammer by Bleakmark; defeat Orc, Boar, Skeleton)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Orc Mine of Great Hammer by Bleakmark; defeat Orc, Boar)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kara in Lowhaven)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -393,7 +393,7 @@
 		"name": "Ring of FIre",
 		"flag": "quest_gen_example_q7",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to Ring of FIre by Lowhaven; defeat Wolf, Cultist, Kobold)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Ring of FIre by Lowhaven; defeat Giant Centipede, Skeleton, Kobold)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Khulan in Bleakmark)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -440,7 +440,7 @@
 		"giver": "gen_example_p29",
 		"reward": {
 			"xp": 100,
-			"item": "healing_potion"
+			"gold": 16
 		},
 		"site_room": "gen_example_q7"
 	},
@@ -448,7 +448,7 @@
 		"name": "The Moonlit Door",
 		"flag": "quest_gen_example_q8",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Moonlit Door by Bleakmark; defeat Giant Bat)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Moonlit Door by Bleakmark; defeat Giant Rat)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Taylah in Longfall(s))",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -481,7 +481,7 @@
 		"giver": "gen_example_p33",
 		"reward": {
 			"xp": 100,
-			"item": "potion_of_greater_healing"
+			"item": "healing_potion"
 		},
 		"site_room": "gen_example_q8"
 	},
@@ -489,7 +489,7 @@
 		"name": "Runes in Ruin",
 		"flag": "quest_gen_example_q9",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to Runes in Ruin by Wolfridge; defeat Bandit, Goblin Warrior, Magma Mephit)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Runes in Ruin by Wolfridge; defeat Bandit, Goblin Warrior, Zombie)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Willa in Blackhill)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -544,7 +544,7 @@
 		"giver": "gen_example_p40",
 		"reward": {
 			"xp": 100,
-			"gold": 18
+			"gold": 17
 		},
 		"site_room": "gen_example_q9"
 	},
@@ -552,7 +552,7 @@
 		"name": "Tower of Greatsong",
 		"flag": "quest_gen_example_q10",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to Tower of Greatsong by Longfall(s); defeat Giant Bat)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Tower of Greatsong by Longfall(s); defeat Giant Rat)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kenrick in Blackhill)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -585,7 +585,7 @@
 		"giver": "gen_example_p41",
 		"reward": {
 			"xp": 100,
-			"item": "studded_leather_armor"
+			"item": "healing_potion"
 		},
 		"site_room": "gen_example_q10"
 	},
@@ -593,7 +593,7 @@
 		"name": "BBQ at the Aldrich Inn",
 		"flag": "quest_gen_example_q11",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to BBQ at the Aldrich Inn by Wolfridge; defeat Magma Mephit, Tough, Zombie)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to BBQ at the Aldrich Inn by Wolfridge; defeat Zombie, Tough)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kendi in Longrock)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -640,7 +640,7 @@
 		"giver": "gen_example_p45",
 		"reward": {
 			"xp": 100,
-			"item": "potion_of_greater_healing"
+			"gold": 27
 		},
 		"site_room": "gen_example_q11"
 	},
@@ -648,7 +648,7 @@
 		"name": "Here We Be Monsters",
 		"flag": "quest_gen_example_q12",
 		"stages": {
-			"1": "[PLACEHOLDER quest_stage_1/*] (go to Here We Be Monsters by Blackhill; defeat Skeleton, Sprite)",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Here We Be Monsters by Blackhill; defeat Boar, Orc)",
 			"2": "[PLACEHOLDER quest_stage_2/*] (return to Atani in Wolfridge)",
 			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
@@ -673,7 +673,7 @@
 		"giver": "gen_example_p49",
 		"reward": {
 			"xp": 100,
-			"item": "antidote"
+			"gold": 22
 		},
 		"site_room": "gen_example_q12"
 	},

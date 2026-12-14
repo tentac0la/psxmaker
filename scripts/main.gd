@@ -448,6 +448,12 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	room = load(ROOM_DIR % id).instantiate()
 	world.add_child(room)
 	await room.build()
+	for d in pending_units:   # units added for this visit only (road encounters): placed at their spawn point
+		var ud: Dictionary = {"pos": room.spawns.get(str(d.get("spawn", "")), room.spawns.get("start", Vector3.ZERO)), "when": "", "dialogue": "",
+			"event": "", "hostile_flag": "", "allegiance": "", "wander": 0.0, "group": "", "role": "aggressive", "faction": "enemy"}
+		ud.merge(d, true)
+		room.unit_defs.append(ud)
+	pending_units = []
 	var base: Vector3 = room.spawns.get(spawn, room.spawns.get("start", Vector3.ZERO))
 	# Wait until the navigation map has synced the freshly baked mesh
 	# (the first sync after a region is added can still be empty).
@@ -459,6 +465,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 			break
 	room.spawn_contents(self)
 	GameState.current_room = id
+	WorldgenTravel.note_room(id)
 	if not GameState.get_flag("visited_" + id):   # "visited_<room id>": the party has been here (quest conditions)
 		GameState.set_flag("visited_" + id)
 
@@ -491,6 +498,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	_room_enter_events.call_deferred()
 
 
+var pending_units: Array = []   # unit defs the next load_room adds (scripts/worldgen/worldgen_travel.gd)
 var _zoom_before := -1.0   # the player's zoom while an overview room (Room.camera_size) overrides it
 
 
@@ -701,13 +709,20 @@ func take_exit(ex: Dictionary) -> void:
 	var adv := str(ex.get("adventure", ""))
 	if adv != "" and adv != GameState.adventure and GameState.adventures().has(adv):
 		GameState.adventure = adv
-	await load_room(resolve_room(str(ex.get("to_room", ""))), str(ex.get("to_spawn", "start")))
+	if ex.get("map_node", false) and await WorldgenTravel.maybe_encounter(self, ex):   # generated campaigns: road encounters
+		return
+	var to_spawn := str(ex.get("to_spawn", "start"))
+	if str(ex.get("to_room", "")) == "@road_dest":
+		to_spawn = str(GameState.get_flag("wg_road_spawn", "start"))
+	await load_room(resolve_room(str(ex.get("to_room", ""))), to_spawn)
 
 
 ## "@world_map" -> the current adventure's world_map room id (else unchanged).
 func resolve_room(rid: String) -> String:
 	if rid == "@world_map":
 		return str(GameState.adventure_data().get("world_map", GameState.current_room))
+	if rid == "@road_dest":   # a road encounter's way on: where the party was travelling (scripts/worldgen/worldgen_travel.gd)
+		return str(GameState.get_flag("wg_road_room", GameState.adventure_data().get("world_map", GameState.current_room)))
 	return rid
 
 

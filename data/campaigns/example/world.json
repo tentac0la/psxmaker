@@ -988,8 +988,7 @@
 				"template": "clearing",
 				"fight": [
 					"orc",
-					"boar",
-					"skeleton"
+					"boar"
 				]
 			},
 			"reward": {
@@ -1040,20 +1039,20 @@
 			"giver": "p29",
 			"site": {
 				"pos": [
-					1.17,
-					2.84
+					1.16,
+					2.82
 				],
 				"biome": "castle",
-				"template": "pass",
+				"template": "walled",
 				"fight": [
-					"wolf",
-					"cultist",
+					"giant_centipede",
+					"skeleton",
 					"kobold"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"item": "healing_potion"
+				"gold": 16
 			}
 		},
 		{
@@ -1085,18 +1084,18 @@
 			"giver": "p33",
 			"site": {
 				"pos": [
-					1.58,
-					2.25
+					1.26,
+					2.55
 				],
 				"biome": "castle",
 				"template": "clearing",
 				"fight": [
-					"giant_bat"
+					"giant_rat"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"item": "potion_of_greater_healing"
+				"item": "healing_potion"
 			}
 		},
 		{
@@ -1150,20 +1149,20 @@
 			"giver": "p40",
 			"site": {
 				"pos": [
-					1.63,
-					0.92
+					1.5,
+					0.5
 				],
 				"biome": "crag",
-				"template": "walled",
+				"template": "pass",
 				"fight": [
 					"srd_bandit",
 					"goblin",
-					"magma_mephit"
+					"zombie"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"gold": 18
+				"gold": 17
 			}
 		},
 		{
@@ -1195,18 +1194,18 @@
 			"giver": "p41",
 			"site": {
 				"pos": [
-					1.44,
-					2.25
+					1.12,
+					2.01
 				],
 				"biome": "castle",
-				"template": "pass",
+				"template": "walled",
 				"fight": [
-					"giant_bat"
+					"giant_rat"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"item": "studded_leather_armor"
+				"item": "healing_potion"
 			}
 		},
 		{
@@ -1252,20 +1251,19 @@
 			"giver": "p45",
 			"site": {
 				"pos": [
-					1.79,
-					0.78
+					1.38,
+					0.76
 				],
 				"biome": "crag",
 				"template": "walled",
 				"fight": [
-					"magma_mephit",
-					"thug",
-					"zombie"
+					"zombie",
+					"thug"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"item": "potion_of_greater_healing"
+				"gold": 27
 			}
 		},
 		{
@@ -1289,19 +1287,19 @@
 			"giver": "p49",
 			"site": {
 				"pos": [
-					1.43,
-					1.42
+					1.47,
+					1.29
 				],
 				"biome": "highland",
-				"template": "walled",
+				"template": "clearing",
 				"fight": [
-					"skeleton",
-					"sprite"
+					"boar",
+					"orc"
 				]
 			},
 			"reward": {
 				"xp": 100,
-				"item": "antidote"
+				"gold": 22
 			}
 		}
 	],
