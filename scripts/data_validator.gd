@@ -438,6 +438,12 @@ static func _check_biomes(p: Array) -> void:
 
 ## data/worldgen/sidequests/index.json: every stored entry's text file exists and carries a licence.
 static func _check_sidequest_sources(p: Array) -> void:
+	var idx: Dictionary = GameState.load_json("res://data/worldgen/sidequests/index.json").get("entries", {})
+	var qall: Dictionary = GameState.load_json("res://data/quests.json")
+	for qid in qall:
+		var qd = qall[qid]
+		if qd is Dictionary and qd.has("source") and not idx.has(str(qd["source"])):
+			p.append("quests.json %s: source '%s' is not in data/worldgen/sidequests/index.json" % [qid, qd["source"]])
 	var ix := GameState.load_json("res://data/worldgen/sidequests/index.json")
 	var entries: Dictionary = ix.get("entries", {})
 	for id in entries:
