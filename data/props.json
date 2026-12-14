@@ -1704,28 +1704,28 @@
 		"model": "res://art/models/kenney_space/alien.glb",
 		"style": "model",
 		"name": "alien",
-		"scale": 1.0,
+		"scale": 1,
 		"solid": true
 	},
 	"kenney_space_astronauta": {
 		"model": "res://art/models/kenney_space/astronautA.glb",
 		"style": "model",
 		"name": "astronautA",
-		"scale": 1.0,
+		"scale": 1,
 		"solid": true
 	},
 	"kenney_space_astronautb": {
 		"model": "res://art/models/kenney_space/astronautB.glb",
 		"style": "model",
 		"name": "astronautB",
-		"scale": 1.0,
+		"scale": 1,
 		"solid": true
 	},
 	"kenney_space_barrel": {
 		"model": "res://art/models/kenney_space/barrel.glb",
 		"style": "model",
 		"name": "barrel",
-		"scale": 4.0,
+		"scale": 4,
 		"solid": true
 	},
 	"kenney_space_barrels": {
@@ -1760,7 +1760,7 @@
 		"model": "res://art/models/kenney_space/desk_computer.glb",
 		"style": "model",
 		"name": "desk computer",
-		"scale": 3.0,
+		"scale": 3,
 		"solid": true
 	},
 	"kenney_space_gate_complex": {
@@ -1774,14 +1774,14 @@
 		"model": "res://art/models/kenney_space/hangar_largeA.glb",
 		"style": "model",
 		"name": "hangar largeA",
-		"scale": 3.0,
+		"scale": 3,
 		"solid": true
 	},
 	"kenney_space_hangar_smalla": {
 		"model": "res://art/models/kenney_space/hangar_smallA.glb",
 		"style": "model",
 		"name": "hangar smallA",
-		"scale": 3.0,
+		"scale": 3,
 		"solid": true
 	},
 	"kenney_space_machine_generator": {
@@ -1837,7 +1837,7 @@
 		"model": "res://art/models/kenney_space/rover.glb",
 		"style": "model",
 		"name": "rover",
-		"scale": 4.0,
+		"scale": 4,
 		"solid": true
 	},
 	"kenney_space_satellitedish_large": {
@@ -1935,7 +1935,3367 @@
 		"model": "res://art/models/kenney_tower_defense/enemy-ufo-a.glb",
 		"style": "model",
 		"name": "enemy ufo a",
-		"scale": 1.0,
+		"scale": 1,
+		"solid": true
+	},
+	"castle_bridge_draw": {
+		"model": "res://art/models/kenney_castle/bridge-draw.glb",
+		"style": "model",
+		"name": "bridge draw",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_bridge_straight_pillar": {
+		"model": "res://art/models/kenney_castle/bridge-straight-pillar.glb",
+		"style": "model",
+		"name": "bridge straight pillar",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_bridge_straight": {
+		"model": "res://art/models/kenney_castle/bridge-straight.glb",
+		"style": "model",
+		"name": "bridge straight",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_door": {
+		"model": "res://art/models/kenney_castle/door.glb",
+		"style": "model",
+		"name": "door",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_flag_banner_long": {
+		"model": "res://art/models/kenney_castle/flag-banner-long.glb",
+		"style": "model",
+		"name": "flag banner long",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_flag_banner_short": {
+		"model": "res://art/models/kenney_castle/flag-banner-short.glb",
+		"style": "model",
+		"name": "flag banner short",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_flag_pennant": {
+		"model": "res://art/models/kenney_castle/flag-pennant.glb",
+		"style": "model",
+		"name": "flag pennant",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_flag_wide": {
+		"model": "res://art/models/kenney_castle/flag-wide.glb",
+		"style": "model",
+		"name": "flag wide",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_flag": {
+		"model": "res://art/models/kenney_castle/flag.glb",
+		"style": "model",
+		"name": "flag",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_gate": {
+		"model": "res://art/models/kenney_castle/gate.glb",
+		"style": "model",
+		"name": "gate",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_ground_hills": {
+		"model": "res://art/models/kenney_castle/ground-hills.glb",
+		"style": "model",
+		"name": "ground hills",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_ground": {
+		"model": "res://art/models/kenney_castle/ground.glb",
+		"style": "model",
+		"name": "ground",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_metal_gate": {
+		"model": "res://art/models/kenney_castle/metal-gate.glb",
+		"style": "model",
+		"name": "metal gate",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_rocks_large": {
+		"model": "res://art/models/kenney_castle/rocks-large.glb",
+		"style": "model",
+		"name": "rocks large",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_rocks_small": {
+		"model": "res://art/models/kenney_castle/rocks-small.glb",
+		"style": "model",
+		"name": "rocks small",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_ballista_demolished": {
+		"model": "res://art/models/kenney_castle/siege-ballista-demolished.glb",
+		"style": "model",
+		"name": "siege ballista demolished",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_ballista": {
+		"model": "res://art/models/kenney_castle/siege-ballista.glb",
+		"style": "model",
+		"name": "siege ballista",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_catapult_demolished": {
+		"model": "res://art/models/kenney_castle/siege-catapult-demolished.glb",
+		"style": "model",
+		"name": "siege catapult demolished",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_catapult": {
+		"model": "res://art/models/kenney_castle/siege-catapult.glb",
+		"style": "model",
+		"name": "siege catapult",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_ram_demolished": {
+		"model": "res://art/models/kenney_castle/siege-ram-demolished.glb",
+		"style": "model",
+		"name": "siege ram demolished",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_ram": {
+		"model": "res://art/models/kenney_castle/siege-ram.glb",
+		"style": "model",
+		"name": "siege ram",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_tower_demolished": {
+		"model": "res://art/models/kenney_castle/siege-tower-demolished.glb",
+		"style": "model",
+		"name": "siege tower demolished",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_tower": {
+		"model": "res://art/models/kenney_castle/siege-tower.glb",
+		"style": "model",
+		"name": "siege tower",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_trebuchet_demolished": {
+		"model": "res://art/models/kenney_castle/siege-trebuchet-demolished.glb",
+		"style": "model",
+		"name": "siege trebuchet demolished",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_siege_trebuchet": {
+		"model": "res://art/models/kenney_castle/siege-trebuchet.glb",
+		"style": "model",
+		"name": "siege trebuchet",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_stairs_stone_square": {
+		"model": "res://art/models/kenney_castle/stairs-stone-square.glb",
+		"style": "model",
+		"name": "stairs stone square",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_stairs_stone": {
+		"model": "res://art/models/kenney_castle/stairs-stone.glb",
+		"style": "model",
+		"name": "stairs stone",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_base": {
+		"model": "res://art/models/kenney_castle/tower-base.glb",
+		"style": "model",
+		"name": "tower base",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_base": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-base.glb",
+		"style": "model",
+		"name": "tower hexagon base",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_mid": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-mid.glb",
+		"style": "model",
+		"name": "tower hexagon mid",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_roof_secondary": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-roof-secondary.glb",
+		"style": "model",
+		"name": "tower hexagon roof secondary",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_roof": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-roof.glb",
+		"style": "model",
+		"name": "tower hexagon roof",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_top_wood": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-top-wood.glb",
+		"style": "model",
+		"name": "tower hexagon top wood",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_hexagon_top": {
+		"model": "res://art/models/kenney_castle/tower-hexagon-top.glb",
+		"style": "model",
+		"name": "tower hexagon top",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_slant_roof": {
+		"model": "res://art/models/kenney_castle/tower-slant-roof.glb",
+		"style": "model",
+		"name": "tower slant roof",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_arch": {
+		"model": "res://art/models/kenney_castle/tower-square-arch.glb",
+		"style": "model",
+		"name": "tower square arch",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_base_border": {
+		"model": "res://art/models/kenney_castle/tower-square-base-border.glb",
+		"style": "model",
+		"name": "tower square base border",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_base_color": {
+		"model": "res://art/models/kenney_castle/tower-square-base-color.glb",
+		"style": "model",
+		"name": "tower square base color",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_base": {
+		"model": "res://art/models/kenney_castle/tower-square-base.glb",
+		"style": "model",
+		"name": "tower square base",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid_color": {
+		"model": "res://art/models/kenney_castle/tower-square-mid-color.glb",
+		"style": "model",
+		"name": "tower square mid color",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid_door": {
+		"model": "res://art/models/kenney_castle/tower-square-mid-door.glb",
+		"style": "model",
+		"name": "tower square mid door",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid_open_simple": {
+		"model": "res://art/models/kenney_castle/tower-square-mid-open-simple.glb",
+		"style": "model",
+		"name": "tower square mid open simple",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid_open": {
+		"model": "res://art/models/kenney_castle/tower-square-mid-open.glb",
+		"style": "model",
+		"name": "tower square mid open",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid_windows": {
+		"model": "res://art/models/kenney_castle/tower-square-mid-windows.glb",
+		"style": "model",
+		"name": "tower square mid windows",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_mid": {
+		"model": "res://art/models/kenney_castle/tower-square-mid.glb",
+		"style": "model",
+		"name": "tower square mid",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_roof": {
+		"model": "res://art/models/kenney_castle/tower-square-roof.glb",
+		"style": "model",
+		"name": "tower square roof",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top_color": {
+		"model": "res://art/models/kenney_castle/tower-square-top-color.glb",
+		"style": "model",
+		"name": "tower square top color",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top_roof_high_windows": {
+		"model": "res://art/models/kenney_castle/tower-square-top-roof-high-windows.glb",
+		"style": "model",
+		"name": "tower square top roof high windows",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top_roof_high": {
+		"model": "res://art/models/kenney_castle/tower-square-top-roof-high.glb",
+		"style": "model",
+		"name": "tower square top roof high",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top_roof_rounded": {
+		"model": "res://art/models/kenney_castle/tower-square-top-roof-rounded.glb",
+		"style": "model",
+		"name": "tower square top roof rounded",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top_roof": {
+		"model": "res://art/models/kenney_castle/tower-square-top-roof.glb",
+		"style": "model",
+		"name": "tower square top roof",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square_top": {
+		"model": "res://art/models/kenney_castle/tower-square-top.glb",
+		"style": "model",
+		"name": "tower square top",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_square": {
+		"model": "res://art/models/kenney_castle/tower-square.glb",
+		"style": "model",
+		"name": "tower square",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tower_top": {
+		"model": "res://art/models/kenney_castle/tower-top.glb",
+		"style": "model",
+		"name": "tower top",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tree_large": {
+		"model": "res://art/models/kenney_castle/tree-large.glb",
+		"style": "model",
+		"name": "tree large",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tree_log": {
+		"model": "res://art/models/kenney_castle/tree-log.glb",
+		"style": "model",
+		"name": "tree log",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tree_small": {
+		"model": "res://art/models/kenney_castle/tree-small.glb",
+		"style": "model",
+		"name": "tree small",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_tree_trunk": {
+		"model": "res://art/models/kenney_castle/tree-trunk.glb",
+		"style": "model",
+		"name": "tree trunk",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_corner_half_tower": {
+		"model": "res://art/models/kenney_castle/wall-corner-half-tower.glb",
+		"style": "model",
+		"name": "wall corner half tower",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_corner_half": {
+		"model": "res://art/models/kenney_castle/wall-corner-half.glb",
+		"style": "model",
+		"name": "wall corner half",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_corner_slant": {
+		"model": "res://art/models/kenney_castle/wall-corner-slant.glb",
+		"style": "model",
+		"name": "wall corner slant",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_corner": {
+		"model": "res://art/models/kenney_castle/wall-corner.glb",
+		"style": "model",
+		"name": "wall corner",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_doorway": {
+		"model": "res://art/models/kenney_castle/wall-doorway.glb",
+		"style": "model",
+		"name": "wall doorway",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_half_modular": {
+		"model": "res://art/models/kenney_castle/wall-half-modular.glb",
+		"style": "model",
+		"name": "wall half modular",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_half": {
+		"model": "res://art/models/kenney_castle/wall-half.glb",
+		"style": "model",
+		"name": "wall half",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_corner": {
+		"model": "res://art/models/kenney_castle/wall-narrow-corner.glb",
+		"style": "model",
+		"name": "wall narrow corner",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_gate": {
+		"model": "res://art/models/kenney_castle/wall-narrow-gate.glb",
+		"style": "model",
+		"name": "wall narrow gate",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_stairs_rail": {
+		"model": "res://art/models/kenney_castle/wall-narrow-stairs-rail.glb",
+		"style": "model",
+		"name": "wall narrow stairs rail",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_stairs": {
+		"model": "res://art/models/kenney_castle/wall-narrow-stairs.glb",
+		"style": "model",
+		"name": "wall narrow stairs",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_wood_fence": {
+		"model": "res://art/models/kenney_castle/wall-narrow-wood-fence.glb",
+		"style": "model",
+		"name": "wall narrow wood fence",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow_wood": {
+		"model": "res://art/models/kenney_castle/wall-narrow-wood.glb",
+		"style": "model",
+		"name": "wall narrow wood",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_narrow": {
+		"model": "res://art/models/kenney_castle/wall-narrow.glb",
+		"style": "model",
+		"name": "wall narrow",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_pillar": {
+		"model": "res://art/models/kenney_castle/wall-pillar.glb",
+		"style": "model",
+		"name": "wall pillar",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_stud": {
+		"model": "res://art/models/kenney_castle/wall-stud.glb",
+		"style": "model",
+		"name": "wall stud",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall_to_narrow": {
+		"model": "res://art/models/kenney_castle/wall-to-narrow.glb",
+		"style": "model",
+		"name": "wall to narrow",
+		"scale": 1,
+		"solid": true
+	},
+	"castle_wall": {
+		"model": "res://art/models/kenney_castle/wall.glb",
+		"style": "model",
+		"name": "wall",
+		"scale": 1,
+		"solid": true
+	},
+	"town_balcony_wall_fence": {
+		"model": "res://art/models/kenney_fantasy_town/balcony-wall-fence.glb",
+		"style": "model",
+		"name": "balcony wall fence",
+		"scale": 1,
+		"solid": true
+	},
+	"town_balcony_wall": {
+		"model": "res://art/models/kenney_fantasy_town/balcony-wall.glb",
+		"style": "model",
+		"name": "balcony wall",
+		"scale": 1,
+		"solid": true
+	},
+	"town_banner_green": {
+		"model": "res://art/models/kenney_fantasy_town/banner-green.glb",
+		"style": "model",
+		"name": "banner green",
+		"scale": 1,
+		"solid": true
+	},
+	"town_banner_red": {
+		"model": "res://art/models/kenney_fantasy_town/banner-red.glb",
+		"style": "model",
+		"name": "banner red",
+		"scale": 1,
+		"solid": true
+	},
+	"town_blade": {
+		"model": "res://art/models/kenney_fantasy_town/blade.glb",
+		"style": "model",
+		"name": "blade",
+		"scale": 1,
+		"solid": true
+	},
+	"town_cart_high": {
+		"model": "res://art/models/kenney_fantasy_town/cart-high.glb",
+		"style": "model",
+		"name": "cart high",
+		"scale": 1,
+		"solid": true
+	},
+	"town_cart": {
+		"model": "res://art/models/kenney_fantasy_town/cart.glb",
+		"style": "model",
+		"name": "cart",
+		"scale": 1,
+		"solid": true
+	},
+	"town_chimney_base": {
+		"model": "res://art/models/kenney_fantasy_town/chimney-base.glb",
+		"style": "model",
+		"name": "chimney base",
+		"scale": 1,
+		"solid": true
+	},
+	"town_chimney_top": {
+		"model": "res://art/models/kenney_fantasy_town/chimney-top.glb",
+		"style": "model",
+		"name": "chimney top",
+		"scale": 1,
+		"solid": true
+	},
+	"town_chimney": {
+		"model": "res://art/models/kenney_fantasy_town/chimney.glb",
+		"style": "model",
+		"name": "chimney",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fence_broken": {
+		"model": "res://art/models/kenney_fantasy_town/fence-broken.glb",
+		"style": "model",
+		"name": "fence broken",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fence_curved": {
+		"model": "res://art/models/kenney_fantasy_town/fence-curved.glb",
+		"style": "model",
+		"name": "fence curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fence_gate": {
+		"model": "res://art/models/kenney_fantasy_town/fence-gate.glb",
+		"style": "model",
+		"name": "fence gate",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fence": {
+		"model": "res://art/models/kenney_fantasy_town/fence.glb",
+		"style": "model",
+		"name": "fence",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_center": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-center.glb",
+		"style": "model",
+		"name": "fountain center",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_corner_inner_square": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-corner-inner-square.glb",
+		"style": "model",
+		"name": "fountain corner inner square",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_corner_inner": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-corner-inner.glb",
+		"style": "model",
+		"name": "fountain corner inner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_corner": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-corner.glb",
+		"style": "model",
+		"name": "fountain corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_curved": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-curved.glb",
+		"style": "model",
+		"name": "fountain curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_edge": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-edge.glb",
+		"style": "model",
+		"name": "fountain edge",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_round_detail": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-round-detail.glb",
+		"style": "model",
+		"name": "fountain round detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_round": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-round.glb",
+		"style": "model",
+		"name": "fountain round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_square_detail": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-square-detail.glb",
+		"style": "model",
+		"name": "fountain square detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_fountain_square": {
+		"model": "res://art/models/kenney_fantasy_town/fountain-square.glb",
+		"style": "model",
+		"name": "fountain square",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge_curved": {
+		"model": "res://art/models/kenney_fantasy_town/hedge-curved.glb",
+		"style": "model",
+		"name": "hedge curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge_gate": {
+		"model": "res://art/models/kenney_fantasy_town/hedge-gate.glb",
+		"style": "model",
+		"name": "hedge gate",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge_large_curved": {
+		"model": "res://art/models/kenney_fantasy_town/hedge-large-curved.glb",
+		"style": "model",
+		"name": "hedge large curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge_large_gate": {
+		"model": "res://art/models/kenney_fantasy_town/hedge-large-gate.glb",
+		"style": "model",
+		"name": "hedge large gate",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge_large": {
+		"model": "res://art/models/kenney_fantasy_town/hedge-large.glb",
+		"style": "model",
+		"name": "hedge large",
+		"scale": 1,
+		"solid": true
+	},
+	"town_hedge": {
+		"model": "res://art/models/kenney_fantasy_town/hedge.glb",
+		"style": "model",
+		"name": "hedge",
+		"scale": 1,
+		"solid": true
+	},
+	"town_lantern": {
+		"model": "res://art/models/kenney_fantasy_town/lantern.glb",
+		"style": "model",
+		"name": "lantern",
+		"scale": 1,
+		"solid": true
+	},
+	"town_overhang": {
+		"model": "res://art/models/kenney_fantasy_town/overhang.glb",
+		"style": "model",
+		"name": "overhang",
+		"scale": 1,
+		"solid": true
+	},
+	"town_pillar_stone": {
+		"model": "res://art/models/kenney_fantasy_town/pillar-stone.glb",
+		"style": "model",
+		"name": "pillar stone",
+		"scale": 1,
+		"solid": true
+	},
+	"town_pillar_wood": {
+		"model": "res://art/models/kenney_fantasy_town/pillar-wood.glb",
+		"style": "model",
+		"name": "pillar wood",
+		"scale": 1,
+		"solid": true
+	},
+	"town_planks_half": {
+		"model": "res://art/models/kenney_fantasy_town/planks-half.glb",
+		"style": "model",
+		"name": "planks half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_planks_opening": {
+		"model": "res://art/models/kenney_fantasy_town/planks-opening.glb",
+		"style": "model",
+		"name": "planks opening",
+		"scale": 1,
+		"solid": true
+	},
+	"town_planks": {
+		"model": "res://art/models/kenney_fantasy_town/planks.glb",
+		"style": "model",
+		"name": "planks",
+		"scale": 1,
+		"solid": true
+	},
+	"town_poles_horizontal": {
+		"model": "res://art/models/kenney_fantasy_town/poles-horizontal.glb",
+		"style": "model",
+		"name": "poles horizontal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_poles": {
+		"model": "res://art/models/kenney_fantasy_town/poles.glb",
+		"style": "model",
+		"name": "poles",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_bend": {
+		"model": "res://art/models/kenney_fantasy_town/road-bend.glb",
+		"style": "model",
+		"name": "road bend",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_corner_inner": {
+		"model": "res://art/models/kenney_fantasy_town/road-corner-inner.glb",
+		"style": "model",
+		"name": "road corner inner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_corner": {
+		"model": "res://art/models/kenney_fantasy_town/road-corner.glb",
+		"style": "model",
+		"name": "road corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_curb_end": {
+		"model": "res://art/models/kenney_fantasy_town/road-curb-end.glb",
+		"style": "model",
+		"name": "road curb end",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_curb": {
+		"model": "res://art/models/kenney_fantasy_town/road-curb.glb",
+		"style": "model",
+		"name": "road curb",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_edge_slope": {
+		"model": "res://art/models/kenney_fantasy_town/road-edge-slope.glb",
+		"style": "model",
+		"name": "road edge slope",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_edge": {
+		"model": "res://art/models/kenney_fantasy_town/road-edge.glb",
+		"style": "model",
+		"name": "road edge",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road_slope": {
+		"model": "res://art/models/kenney_fantasy_town/road-slope.glb",
+		"style": "model",
+		"name": "road slope",
+		"scale": 1,
+		"solid": true
+	},
+	"town_road": {
+		"model": "res://art/models/kenney_fantasy_town/road.glb",
+		"style": "model",
+		"name": "road",
+		"scale": 1,
+		"solid": true
+	},
+	"town_rock_large": {
+		"model": "res://art/models/kenney_fantasy_town/rock-large.glb",
+		"style": "model",
+		"name": "rock large",
+		"scale": 1,
+		"solid": true
+	},
+	"town_rock_small": {
+		"model": "res://art/models/kenney_fantasy_town/rock-small.glb",
+		"style": "model",
+		"name": "rock small",
+		"scale": 1,
+		"solid": true
+	},
+	"town_rock_wide": {
+		"model": "res://art/models/kenney_fantasy_town/rock-wide.glb",
+		"style": "model",
+		"name": "rock wide",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_corner_inner": {
+		"model": "res://art/models/kenney_fantasy_town/roof-corner-inner.glb",
+		"style": "model",
+		"name": "roof corner inner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_corner_round": {
+		"model": "res://art/models/kenney_fantasy_town/roof-corner-round.glb",
+		"style": "model",
+		"name": "roof corner round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_corner": {
+		"model": "res://art/models/kenney_fantasy_town/roof-corner.glb",
+		"style": "model",
+		"name": "roof corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_flat": {
+		"model": "res://art/models/kenney_fantasy_town/roof-flat.glb",
+		"style": "model",
+		"name": "roof flat",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_gable_detail": {
+		"model": "res://art/models/kenney_fantasy_town/roof-gable-detail.glb",
+		"style": "model",
+		"name": "roof gable detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_gable_end": {
+		"model": "res://art/models/kenney_fantasy_town/roof-gable-end.glb",
+		"style": "model",
+		"name": "roof gable end",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_gable_top": {
+		"model": "res://art/models/kenney_fantasy_town/roof-gable-top.glb",
+		"style": "model",
+		"name": "roof gable top",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_gable": {
+		"model": "res://art/models/kenney_fantasy_town/roof-gable.glb",
+		"style": "model",
+		"name": "roof gable",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_corner_round": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-corner-round.glb",
+		"style": "model",
+		"name": "roof high corner round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_corner": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-corner.glb",
+		"style": "model",
+		"name": "roof high corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_cornerinner": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-cornerinner.glb",
+		"style": "model",
+		"name": "roof high cornerinner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_flat": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-flat.glb",
+		"style": "model",
+		"name": "roof high flat",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_gable_detail": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-gable-detail.glb",
+		"style": "model",
+		"name": "roof high gable detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_gable_end": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-gable-end.glb",
+		"style": "model",
+		"name": "roof high gable end",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_gable_top": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-gable-top.glb",
+		"style": "model",
+		"name": "roof high gable top",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_gable": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-gable.glb",
+		"style": "model",
+		"name": "roof high gable",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_left": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-left.glb",
+		"style": "model",
+		"name": "roof high left",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_point": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-point.glb",
+		"style": "model",
+		"name": "roof high point",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_right": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-right.glb",
+		"style": "model",
+		"name": "roof high right",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high_window": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high-window.glb",
+		"style": "model",
+		"name": "roof high window",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_high": {
+		"model": "res://art/models/kenney_fantasy_town/roof-high.glb",
+		"style": "model",
+		"name": "roof high",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_left": {
+		"model": "res://art/models/kenney_fantasy_town/roof-left.glb",
+		"style": "model",
+		"name": "roof left",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_point": {
+		"model": "res://art/models/kenney_fantasy_town/roof-point.glb",
+		"style": "model",
+		"name": "roof point",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_right": {
+		"model": "res://art/models/kenney_fantasy_town/roof-right.glb",
+		"style": "model",
+		"name": "roof right",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof_window": {
+		"model": "res://art/models/kenney_fantasy_town/roof-window.glb",
+		"style": "model",
+		"name": "roof window",
+		"scale": 1,
+		"solid": true
+	},
+	"town_roof": {
+		"model": "res://art/models/kenney_fantasy_town/roof.glb",
+		"style": "model",
+		"name": "roof",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_full_corner_inner": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-full-corner-inner.glb",
+		"style": "model",
+		"name": "stairs full corner inner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_full_corner_outer": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-full-corner-outer.glb",
+		"style": "model",
+		"name": "stairs full corner outer",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_full": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-full.glb",
+		"style": "model",
+		"name": "stairs full",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_stone_corner": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-stone-corner.glb",
+		"style": "model",
+		"name": "stairs stone corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_stone_handrail": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-stone-handrail.glb",
+		"style": "model",
+		"name": "stairs stone handrail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_stone_round": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-stone-round.glb",
+		"style": "model",
+		"name": "stairs stone round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_stone": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-stone.glb",
+		"style": "model",
+		"name": "stairs stone",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wide_stone_handrail": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wide-stone-handrail.glb",
+		"style": "model",
+		"name": "stairs wide stone handrail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wide_stone": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wide-stone.glb",
+		"style": "model",
+		"name": "stairs wide stone",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wide_wood_handrail": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wide-wood-handrail.glb",
+		"style": "model",
+		"name": "stairs wide wood handrail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wide_wood": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wide-wood.glb",
+		"style": "model",
+		"name": "stairs wide wood",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wood_handrail": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wood-handrail.glb",
+		"style": "model",
+		"name": "stairs wood handrail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stairs_wood": {
+		"model": "res://art/models/kenney_fantasy_town/stairs-wood.glb",
+		"style": "model",
+		"name": "stairs wood",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stall_bench": {
+		"model": "res://art/models/kenney_fantasy_town/stall-bench.glb",
+		"style": "model",
+		"name": "stall bench",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stall_green": {
+		"model": "res://art/models/kenney_fantasy_town/stall-green.glb",
+		"style": "model",
+		"name": "stall green",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stall_red": {
+		"model": "res://art/models/kenney_fantasy_town/stall-red.glb",
+		"style": "model",
+		"name": "stall red",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stall_stool": {
+		"model": "res://art/models/kenney_fantasy_town/stall-stool.glb",
+		"style": "model",
+		"name": "stall stool",
+		"scale": 1,
+		"solid": true
+	},
+	"town_stall": {
+		"model": "res://art/models/kenney_fantasy_town/stall.glb",
+		"style": "model",
+		"name": "stall",
+		"scale": 1,
+		"solid": true
+	},
+	"town_tree_crooked": {
+		"model": "res://art/models/kenney_fantasy_town/tree-crooked.glb",
+		"style": "model",
+		"name": "tree crooked",
+		"scale": 1,
+		"solid": true
+	},
+	"town_tree_high_crooked": {
+		"model": "res://art/models/kenney_fantasy_town/tree-high-crooked.glb",
+		"style": "model",
+		"name": "tree high crooked",
+		"scale": 1,
+		"solid": true
+	},
+	"town_tree_high_round": {
+		"model": "res://art/models/kenney_fantasy_town/tree-high-round.glb",
+		"style": "model",
+		"name": "tree high round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_tree_high": {
+		"model": "res://art/models/kenney_fantasy_town/tree-high.glb",
+		"style": "model",
+		"name": "tree high",
+		"scale": 1,
+		"solid": true
+	},
+	"town_tree": {
+		"model": "res://art/models/kenney_fantasy_town/tree.glb",
+		"style": "model",
+		"name": "tree",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_arch_top_detail": {
+		"model": "res://art/models/kenney_fantasy_town/wall-arch-top-detail.glb",
+		"style": "model",
+		"name": "wall arch top detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_arch_top": {
+		"model": "res://art/models/kenney_fantasy_town/wall-arch-top.glb",
+		"style": "model",
+		"name": "wall arch top",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_arch": {
+		"model": "res://art/models/kenney_fantasy_town/wall-arch.glb",
+		"style": "model",
+		"name": "wall arch",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_block_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-block-half.glb",
+		"style": "model",
+		"name": "wall block half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_block": {
+		"model": "res://art/models/kenney_fantasy_town/wall-block.glb",
+		"style": "model",
+		"name": "wall block",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_broken": {
+		"model": "res://art/models/kenney_fantasy_town/wall-broken.glb",
+		"style": "model",
+		"name": "wall broken",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_corner_detail": {
+		"model": "res://art/models/kenney_fantasy_town/wall-corner-detail.glb",
+		"style": "model",
+		"name": "wall corner detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_corner_diagonal_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-corner-diagonal-half.glb",
+		"style": "model",
+		"name": "wall corner diagonal half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_corner_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-corner-diagonal.glb",
+		"style": "model",
+		"name": "wall corner diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_corner_edge": {
+		"model": "res://art/models/kenney_fantasy_town/wall-corner-edge.glb",
+		"style": "model",
+		"name": "wall corner edge",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_corner": {
+		"model": "res://art/models/kenney_fantasy_town/wall-corner.glb",
+		"style": "model",
+		"name": "wall corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_curved": {
+		"model": "res://art/models/kenney_fantasy_town/wall-curved.glb",
+		"style": "model",
+		"name": "wall curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_detail_cross": {
+		"model": "res://art/models/kenney_fantasy_town/wall-detail-cross.glb",
+		"style": "model",
+		"name": "wall detail cross",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_detail_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-detail-diagonal.glb",
+		"style": "model",
+		"name": "wall detail diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_detail_horizontal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-detail-horizontal.glb",
+		"style": "model",
+		"name": "wall detail horizontal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-diagonal.glb",
+		"style": "model",
+		"name": "wall diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_door": {
+		"model": "res://art/models/kenney_fantasy_town/wall-door.glb",
+		"style": "model",
+		"name": "wall door",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_doorway_base": {
+		"model": "res://art/models/kenney_fantasy_town/wall-doorway-base.glb",
+		"style": "model",
+		"name": "wall doorway base",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_doorway_round": {
+		"model": "res://art/models/kenney_fantasy_town/wall-doorway-round.glb",
+		"style": "model",
+		"name": "wall doorway round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_doorway_square_wide_curved": {
+		"model": "res://art/models/kenney_fantasy_town/wall-doorway-square-wide-curved.glb",
+		"style": "model",
+		"name": "wall doorway square wide curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_doorway_square_wide": {
+		"model": "res://art/models/kenney_fantasy_town/wall-doorway-square-wide.glb",
+		"style": "model",
+		"name": "wall doorway square wide",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_doorway_square": {
+		"model": "res://art/models/kenney_fantasy_town/wall-doorway-square.glb",
+		"style": "model",
+		"name": "wall doorway square",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-half.glb",
+		"style": "model",
+		"name": "wall half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_rounded": {
+		"model": "res://art/models/kenney_fantasy_town/wall-rounded.glb",
+		"style": "model",
+		"name": "wall rounded",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_side": {
+		"model": "res://art/models/kenney_fantasy_town/wall-side.glb",
+		"style": "model",
+		"name": "wall side",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_slope": {
+		"model": "res://art/models/kenney_fantasy_town/wall-slope.glb",
+		"style": "model",
+		"name": "wall slope",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_window_glass": {
+		"model": "res://art/models/kenney_fantasy_town/wall-window-glass.glb",
+		"style": "model",
+		"name": "wall window glass",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_window_round": {
+		"model": "res://art/models/kenney_fantasy_town/wall-window-round.glb",
+		"style": "model",
+		"name": "wall window round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_window_shutters": {
+		"model": "res://art/models/kenney_fantasy_town/wall-window-shutters.glb",
+		"style": "model",
+		"name": "wall window shutters",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_window_small": {
+		"model": "res://art/models/kenney_fantasy_town/wall-window-small.glb",
+		"style": "model",
+		"name": "wall window small",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_window_stone": {
+		"model": "res://art/models/kenney_fantasy_town/wall-window-stone.glb",
+		"style": "model",
+		"name": "wall window stone",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_arch_top_detail": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-arch-top-detail.glb",
+		"style": "model",
+		"name": "wall wood arch top detail",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_arch_top": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-arch-top.glb",
+		"style": "model",
+		"name": "wall wood arch top",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_arch": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-arch.glb",
+		"style": "model",
+		"name": "wall wood arch",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_block_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-block-half.glb",
+		"style": "model",
+		"name": "wall wood block half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_block": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-block.glb",
+		"style": "model",
+		"name": "wall wood block",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_broken": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-broken.glb",
+		"style": "model",
+		"name": "wall wood broken",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_corner_diagonal_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-corner-diagonal-half.glb",
+		"style": "model",
+		"name": "wall wood corner diagonal half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_corner_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-corner-diagonal.glb",
+		"style": "model",
+		"name": "wall wood corner diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_corner_edge": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-corner-edge.glb",
+		"style": "model",
+		"name": "wall wood corner edge",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_corner": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-corner.glb",
+		"style": "model",
+		"name": "wall wood corner",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_curved": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-curved.glb",
+		"style": "model",
+		"name": "wall wood curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_detail_cross": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-detail-cross.glb",
+		"style": "model",
+		"name": "wall wood detail cross",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_detail_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-detail-diagonal.glb",
+		"style": "model",
+		"name": "wall wood detail diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_detail_horizontal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-detail-horizontal.glb",
+		"style": "model",
+		"name": "wall wood detail horizontal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_diagonal": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-diagonal.glb",
+		"style": "model",
+		"name": "wall wood diagonal",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_door": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-door.glb",
+		"style": "model",
+		"name": "wall wood door",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_doorway_base": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-doorway-base.glb",
+		"style": "model",
+		"name": "wall wood doorway base",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_doorway_round": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-doorway-round.glb",
+		"style": "model",
+		"name": "wall wood doorway round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_doorway_square_wide_curved": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-doorway-square-wide-curved.glb",
+		"style": "model",
+		"name": "wall wood doorway square wide curved",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_doorway_square_wide": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-doorway-square-wide.glb",
+		"style": "model",
+		"name": "wall wood doorway square wide",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_doorway_square": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-doorway-square.glb",
+		"style": "model",
+		"name": "wall wood doorway square",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_half": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-half.glb",
+		"style": "model",
+		"name": "wall wood half",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_rounded": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-rounded.glb",
+		"style": "model",
+		"name": "wall wood rounded",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_side": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-side.glb",
+		"style": "model",
+		"name": "wall wood side",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_slope": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-slope.glb",
+		"style": "model",
+		"name": "wall wood slope",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_window_glass": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-window-glass.glb",
+		"style": "model",
+		"name": "wall wood window glass",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_window_round": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-window-round.glb",
+		"style": "model",
+		"name": "wall wood window round",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_window_shutters": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-window-shutters.glb",
+		"style": "model",
+		"name": "wall wood window shutters",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_window_small": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-window-small.glb",
+		"style": "model",
+		"name": "wall wood window small",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood_window_stone": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood-window-stone.glb",
+		"style": "model",
+		"name": "wall wood window stone",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall_wood": {
+		"model": "res://art/models/kenney_fantasy_town/wall-wood.glb",
+		"style": "model",
+		"name": "wall wood",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wall": {
+		"model": "res://art/models/kenney_fantasy_town/wall.glb",
+		"style": "model",
+		"name": "wall",
+		"scale": 1,
+		"solid": true
+	},
+	"town_watermill_wide": {
+		"model": "res://art/models/kenney_fantasy_town/watermill-wide.glb",
+		"style": "model",
+		"name": "watermill wide",
+		"scale": 1,
+		"solid": true
+	},
+	"town_watermill": {
+		"model": "res://art/models/kenney_fantasy_town/watermill.glb",
+		"style": "model",
+		"name": "watermill",
+		"scale": 1,
+		"solid": true
+	},
+	"town_wheel": {
+		"model": "res://art/models/kenney_fantasy_town/wheel.glb",
+		"style": "model",
+		"name": "wheel",
+		"scale": 1,
+		"solid": true
+	},
+	"town_windmill": {
+		"model": "res://art/models/kenney_fantasy_town/windmill.glb",
+		"style": "model",
+		"name": "windmill",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_barrel": {
+		"model": "res://art/models/kenney_pirate/barrel.glb",
+		"style": "model",
+		"name": "barrel",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_boat_row_large": {
+		"model": "res://art/models/kenney_pirate/boat-row-large.glb",
+		"style": "model",
+		"name": "boat row large",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_boat_row_small": {
+		"model": "res://art/models/kenney_pirate/boat-row-small.glb",
+		"style": "model",
+		"name": "boat row small",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_bottle_large": {
+		"model": "res://art/models/kenney_pirate/bottle-large.glb",
+		"style": "model",
+		"name": "bottle large",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_bottle": {
+		"model": "res://art/models/kenney_pirate/bottle.glb",
+		"style": "model",
+		"name": "bottle",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_cannon_ball": {
+		"model": "res://art/models/kenney_pirate/cannon-ball.glb",
+		"style": "model",
+		"name": "cannon ball",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_cannon_mobile": {
+		"model": "res://art/models/kenney_pirate/cannon-mobile.glb",
+		"style": "model",
+		"name": "cannon mobile",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_cannon": {
+		"model": "res://art/models/kenney_pirate/cannon.glb",
+		"style": "model",
+		"name": "cannon",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_castle_door": {
+		"model": "res://art/models/kenney_pirate/castle-door.glb",
+		"style": "model",
+		"name": "castle door",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_castle_gate": {
+		"model": "res://art/models/kenney_pirate/castle-gate.glb",
+		"style": "model",
+		"name": "castle gate",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_castle_wall": {
+		"model": "res://art/models/kenney_pirate/castle-wall.glb",
+		"style": "model",
+		"name": "castle wall",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_castle_window": {
+		"model": "res://art/models/kenney_pirate/castle-window.glb",
+		"style": "model",
+		"name": "castle window",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_chest": {
+		"model": "res://art/models/kenney_pirate/chest.glb",
+		"style": "model",
+		"name": "chest",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_crate_bottles": {
+		"model": "res://art/models/kenney_pirate/crate-bottles.glb",
+		"style": "model",
+		"name": "crate bottles",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_crate": {
+		"model": "res://art/models/kenney_pirate/crate.glb",
+		"style": "model",
+		"name": "crate",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_high_pennant": {
+		"model": "res://art/models/kenney_pirate/flag-high-pennant.glb",
+		"style": "model",
+		"name": "flag high pennant",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_high": {
+		"model": "res://art/models/kenney_pirate/flag-high.glb",
+		"style": "model",
+		"name": "flag high",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_pennant": {
+		"model": "res://art/models/kenney_pirate/flag-pennant.glb",
+		"style": "model",
+		"name": "flag pennant",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_pirate_high_pennant": {
+		"model": "res://art/models/kenney_pirate/flag-pirate-high-pennant.glb",
+		"style": "model",
+		"name": "flag pirate high pennant",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_pirate_high": {
+		"model": "res://art/models/kenney_pirate/flag-pirate-high.glb",
+		"style": "model",
+		"name": "flag pirate high",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_pirate_pennant": {
+		"model": "res://art/models/kenney_pirate/flag-pirate-pennant.glb",
+		"style": "model",
+		"name": "flag pirate pennant",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag_pirate": {
+		"model": "res://art/models/kenney_pirate/flag-pirate.glb",
+		"style": "model",
+		"name": "flag pirate",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_flag": {
+		"model": "res://art/models/kenney_pirate/flag.glb",
+		"style": "model",
+		"name": "flag",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_grass_patch": {
+		"model": "res://art/models/kenney_pirate/grass-patch.glb",
+		"style": "model",
+		"name": "grass patch",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_grass_plant": {
+		"model": "res://art/models/kenney_pirate/grass-plant.glb",
+		"style": "model",
+		"name": "grass plant",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_grass": {
+		"model": "res://art/models/kenney_pirate/grass.glb",
+		"style": "model",
+		"name": "grass",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_hole": {
+		"model": "res://art/models/kenney_pirate/hole.glb",
+		"style": "model",
+		"name": "hole",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_mast_ropes": {
+		"model": "res://art/models/kenney_pirate/mast-ropes.glb",
+		"style": "model",
+		"name": "mast ropes",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_mast": {
+		"model": "res://art/models/kenney_pirate/mast.glb",
+		"style": "model",
+		"name": "mast",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_palm_bend": {
+		"model": "res://art/models/kenney_pirate/palm-bend.glb",
+		"style": "model",
+		"name": "palm bend",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_palm_detailed_bend": {
+		"model": "res://art/models/kenney_pirate/palm-detailed-bend.glb",
+		"style": "model",
+		"name": "palm detailed bend",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_palm_detailed_straight": {
+		"model": "res://art/models/kenney_pirate/palm-detailed-straight.glb",
+		"style": "model",
+		"name": "palm detailed straight",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_palm_straight": {
+		"model": "res://art/models/kenney_pirate/palm-straight.glb",
+		"style": "model",
+		"name": "palm straight",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_patch_grass_foliage": {
+		"model": "res://art/models/kenney_pirate/patch-grass-foliage.glb",
+		"style": "model",
+		"name": "patch grass foliage",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_patch_grass": {
+		"model": "res://art/models/kenney_pirate/patch-grass.glb",
+		"style": "model",
+		"name": "patch grass",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_patch_sand_foliage": {
+		"model": "res://art/models/kenney_pirate/patch-sand-foliage.glb",
+		"style": "model",
+		"name": "patch sand foliage",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_patch_sand": {
+		"model": "res://art/models/kenney_pirate/patch-sand.glb",
+		"style": "model",
+		"name": "patch sand",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_platform_planks": {
+		"model": "res://art/models/kenney_pirate/platform-planks.glb",
+		"style": "model",
+		"name": "platform planks",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_platform": {
+		"model": "res://art/models/kenney_pirate/platform.glb",
+		"style": "model",
+		"name": "platform",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_a": {
+		"model": "res://art/models/kenney_pirate/rocks-a.glb",
+		"style": "model",
+		"name": "rocks a",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_b": {
+		"model": "res://art/models/kenney_pirate/rocks-b.glb",
+		"style": "model",
+		"name": "rocks b",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_c": {
+		"model": "res://art/models/kenney_pirate/rocks-c.glb",
+		"style": "model",
+		"name": "rocks c",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_sand_a": {
+		"model": "res://art/models/kenney_pirate/rocks-sand-a.glb",
+		"style": "model",
+		"name": "rocks sand a",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_sand_b": {
+		"model": "res://art/models/kenney_pirate/rocks-sand-b.glb",
+		"style": "model",
+		"name": "rocks sand b",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_rocks_sand_c": {
+		"model": "res://art/models/kenney_pirate/rocks-sand-c.glb",
+		"style": "model",
+		"name": "rocks sand c",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_ship_ghost": {
+		"model": "res://art/models/kenney_pirate/ship-ghost.glb",
+		"style": "model",
+		"name": "ship ghost",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_large": {
+		"model": "res://art/models/kenney_pirate/ship-large.glb",
+		"style": "model",
+		"name": "ship large",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_medium": {
+		"model": "res://art/models/kenney_pirate/ship-medium.glb",
+		"style": "model",
+		"name": "ship medium",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_pirate_large": {
+		"model": "res://art/models/kenney_pirate/ship-pirate-large.glb",
+		"style": "model",
+		"name": "ship pirate large",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_pirate_medium": {
+		"model": "res://art/models/kenney_pirate/ship-pirate-medium.glb",
+		"style": "model",
+		"name": "ship pirate medium",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_pirate_small": {
+		"model": "res://art/models/kenney_pirate/ship-pirate-small.glb",
+		"style": "model",
+		"name": "ship pirate small",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_small": {
+		"model": "res://art/models/kenney_pirate/ship-small.glb",
+		"style": "model",
+		"name": "ship small",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_ship_wreck": {
+		"model": "res://art/models/kenney_pirate/ship-wreck.glb",
+		"style": "model",
+		"name": "ship wreck",
+		"scale": 0.5,
+		"solid": true
+	},
+	"pirate_structure_fence_sides": {
+		"model": "res://art/models/kenney_pirate/structure-fence-sides.glb",
+		"style": "model",
+		"name": "structure fence sides",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_fence": {
+		"model": "res://art/models/kenney_pirate/structure-fence.glb",
+		"style": "model",
+		"name": "structure fence",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_platform_dock_small": {
+		"model": "res://art/models/kenney_pirate/structure-platform-dock-small.glb",
+		"style": "model",
+		"name": "structure platform dock small",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_platform_dock": {
+		"model": "res://art/models/kenney_pirate/structure-platform-dock.glb",
+		"style": "model",
+		"name": "structure platform dock",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_platform_small": {
+		"model": "res://art/models/kenney_pirate/structure-platform-small.glb",
+		"style": "model",
+		"name": "structure platform small",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_platform": {
+		"model": "res://art/models/kenney_pirate/structure-platform.glb",
+		"style": "model",
+		"name": "structure platform",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure_roof": {
+		"model": "res://art/models/kenney_pirate/structure-roof.glb",
+		"style": "model",
+		"name": "structure roof",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_structure": {
+		"model": "res://art/models/kenney_pirate/structure.glb",
+		"style": "model",
+		"name": "structure",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tool_paddle": {
+		"model": "res://art/models/kenney_pirate/tool-paddle.glb",
+		"style": "model",
+		"name": "tool paddle",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tool_shovel": {
+		"model": "res://art/models/kenney_pirate/tool-shovel.glb",
+		"style": "model",
+		"name": "tool shovel",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_base_door": {
+		"model": "res://art/models/kenney_pirate/tower-base-door.glb",
+		"style": "model",
+		"name": "tower base door",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_base": {
+		"model": "res://art/models/kenney_pirate/tower-base.glb",
+		"style": "model",
+		"name": "tower base",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_complete_large": {
+		"model": "res://art/models/kenney_pirate/tower-complete-large.glb",
+		"style": "model",
+		"name": "tower complete large",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_complete_small": {
+		"model": "res://art/models/kenney_pirate/tower-complete-small.glb",
+		"style": "model",
+		"name": "tower complete small",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_middle_windows": {
+		"model": "res://art/models/kenney_pirate/tower-middle-windows.glb",
+		"style": "model",
+		"name": "tower middle windows",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_middle": {
+		"model": "res://art/models/kenney_pirate/tower-middle.glb",
+		"style": "model",
+		"name": "tower middle",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_roof": {
+		"model": "res://art/models/kenney_pirate/tower-roof.glb",
+		"style": "model",
+		"name": "tower roof",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_top": {
+		"model": "res://art/models/kenney_pirate/tower-top.glb",
+		"style": "model",
+		"name": "tower top",
+		"scale": 1,
+		"solid": true
+	},
+	"pirate_tower_watch": {
+		"model": "res://art/models/kenney_pirate/tower-watch.glb",
+		"style": "model",
+		"name": "tower watch",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_1": {
+		"model": "res://art/models/quaternius_nature/BirchTree_1.obj",
+		"style": "model",
+		"name": "BirchTree 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_2": {
+		"model": "res://art/models/quaternius_nature/BirchTree_2.obj",
+		"style": "model",
+		"name": "BirchTree 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_3": {
+		"model": "res://art/models/quaternius_nature/BirchTree_3.obj",
+		"style": "model",
+		"name": "BirchTree 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_autumn_1": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Autumn_1.obj",
+		"style": "model",
+		"name": "BirchTree Autumn 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_autumn_2": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Autumn_2.obj",
+		"style": "model",
+		"name": "BirchTree Autumn 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_autumn_3": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Autumn_3.obj",
+		"style": "model",
+		"name": "BirchTree Autumn 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_1": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_1.obj",
+		"style": "model",
+		"name": "BirchTree Dead 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_2": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_2.obj",
+		"style": "model",
+		"name": "BirchTree Dead 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_3": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_3.obj",
+		"style": "model",
+		"name": "BirchTree Dead 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_snow_1": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_Snow_1.obj",
+		"style": "model",
+		"name": "BirchTree Dead Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_snow_2": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_Snow_2.obj",
+		"style": "model",
+		"name": "BirchTree Dead Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_dead_snow_3": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Dead_Snow_3.obj",
+		"style": "model",
+		"name": "BirchTree Dead Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_snow_1": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Snow_1.obj",
+		"style": "model",
+		"name": "BirchTree Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_snow_2": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Snow_2.obj",
+		"style": "model",
+		"name": "BirchTree Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_birchtree_snow_3": {
+		"model": "res://art/models/quaternius_nature/BirchTree_Snow_3.obj",
+		"style": "model",
+		"name": "BirchTree Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bushberries_1": {
+		"model": "res://art/models/quaternius_nature/BushBerries_1.obj",
+		"style": "model",
+		"name": "BushBerries 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bushberries_2": {
+		"model": "res://art/models/quaternius_nature/BushBerries_2.obj",
+		"style": "model",
+		"name": "BushBerries 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bush_1": {
+		"model": "res://art/models/quaternius_nature/Bush_1.obj",
+		"style": "model",
+		"name": "Bush 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bush_2": {
+		"model": "res://art/models/quaternius_nature/Bush_2.obj",
+		"style": "model",
+		"name": "Bush 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bush_snow_1": {
+		"model": "res://art/models/quaternius_nature/Bush_Snow_1.obj",
+		"style": "model",
+		"name": "Bush Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_bush_snow_2": {
+		"model": "res://art/models/quaternius_nature/Bush_Snow_2.obj",
+		"style": "model",
+		"name": "Bush Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactusflower_1": {
+		"model": "res://art/models/quaternius_nature/CactusFlower_1.obj",
+		"style": "model",
+		"name": "CactusFlower 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactusflowers_2": {
+		"model": "res://art/models/quaternius_nature/CactusFlowers_2.obj",
+		"style": "model",
+		"name": "CactusFlowers 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactusflowers_3": {
+		"model": "res://art/models/quaternius_nature/CactusFlowers_3.obj",
+		"style": "model",
+		"name": "CactusFlowers 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactus_1": {
+		"model": "res://art/models/quaternius_nature/Cactus_1.obj",
+		"style": "model",
+		"name": "Cactus 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactus_2": {
+		"model": "res://art/models/quaternius_nature/Cactus_2.obj",
+		"style": "model",
+		"name": "Cactus 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_cactus_3": {
+		"model": "res://art/models/quaternius_nature/Cactus_3.obj",
+		"style": "model",
+		"name": "Cactus 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_1": {
+		"model": "res://art/models/quaternius_nature/CommonTree_1.obj",
+		"style": "model",
+		"name": "CommonTree 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_2": {
+		"model": "res://art/models/quaternius_nature/CommonTree_2.obj",
+		"style": "model",
+		"name": "CommonTree 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_3": {
+		"model": "res://art/models/quaternius_nature/CommonTree_3.obj",
+		"style": "model",
+		"name": "CommonTree 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_autumn_1": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Autumn_1.obj",
+		"style": "model",
+		"name": "CommonTree Autumn 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_autumn_2": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Autumn_2.obj",
+		"style": "model",
+		"name": "CommonTree Autumn 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_autumn_3": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Autumn_3.obj",
+		"style": "model",
+		"name": "CommonTree Autumn 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_1": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_1.obj",
+		"style": "model",
+		"name": "CommonTree Dead 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_2": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_2.obj",
+		"style": "model",
+		"name": "CommonTree Dead 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_3": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_3.obj",
+		"style": "model",
+		"name": "CommonTree Dead 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_snow_1": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_Snow_1.obj",
+		"style": "model",
+		"name": "CommonTree Dead Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_snow_2": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_Snow_2.obj",
+		"style": "model",
+		"name": "CommonTree Dead Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_dead_snow_3": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Dead_Snow_3.obj",
+		"style": "model",
+		"name": "CommonTree Dead Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_snow_1": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Snow_1.obj",
+		"style": "model",
+		"name": "CommonTree Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_snow_2": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Snow_2.obj",
+		"style": "model",
+		"name": "CommonTree Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_commontree_snow_3": {
+		"model": "res://art/models/quaternius_nature/CommonTree_Snow_3.obj",
+		"style": "model",
+		"name": "CommonTree Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_corn_1": {
+		"model": "res://art/models/quaternius_nature/Corn_1.obj",
+		"style": "model",
+		"name": "Corn 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_corn_2": {
+		"model": "res://art/models/quaternius_nature/Corn_2.obj",
+		"style": "model",
+		"name": "Corn 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_flowers": {
+		"model": "res://art/models/quaternius_nature/Flowers.obj",
+		"style": "model",
+		"name": "Flowers",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_grass": {
+		"model": "res://art/models/quaternius_nature/Grass.obj",
+		"style": "model",
+		"name": "Grass",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_grass_2": {
+		"model": "res://art/models/quaternius_nature/Grass_2.obj",
+		"style": "model",
+		"name": "Grass 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_grass_short": {
+		"model": "res://art/models/quaternius_nature/Grass_Short.obj",
+		"style": "model",
+		"name": "Grass Short",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_lilypad": {
+		"model": "res://art/models/quaternius_nature/Lilypad.obj",
+		"style": "model",
+		"name": "Lilypad",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_palmtree_1": {
+		"model": "res://art/models/quaternius_nature/PalmTree_1.obj",
+		"style": "model",
+		"name": "PalmTree 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_palmtree_2": {
+		"model": "res://art/models/quaternius_nature/PalmTree_2.obj",
+		"style": "model",
+		"name": "PalmTree 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_palmtree_3": {
+		"model": "res://art/models/quaternius_nature/PalmTree_3.obj",
+		"style": "model",
+		"name": "PalmTree 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_1": {
+		"model": "res://art/models/quaternius_nature/PineTree_1.obj",
+		"style": "model",
+		"name": "PineTree 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_2": {
+		"model": "res://art/models/quaternius_nature/PineTree_2.obj",
+		"style": "model",
+		"name": "PineTree 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_3": {
+		"model": "res://art/models/quaternius_nature/PineTree_3.obj",
+		"style": "model",
+		"name": "PineTree 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_autumn_1": {
+		"model": "res://art/models/quaternius_nature/PineTree_Autumn_1.obj",
+		"style": "model",
+		"name": "PineTree Autumn 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_autumn_2": {
+		"model": "res://art/models/quaternius_nature/PineTree_Autumn_2.obj",
+		"style": "model",
+		"name": "PineTree Autumn 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_autumn_3": {
+		"model": "res://art/models/quaternius_nature/PineTree_Autumn_3.obj",
+		"style": "model",
+		"name": "PineTree Autumn 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_snow_1": {
+		"model": "res://art/models/quaternius_nature/PineTree_Snow_1.obj",
+		"style": "model",
+		"name": "PineTree Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_snow_2": {
+		"model": "res://art/models/quaternius_nature/PineTree_Snow_2.obj",
+		"style": "model",
+		"name": "PineTree Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_pinetree_snow_3": {
+		"model": "res://art/models/quaternius_nature/PineTree_Snow_3.obj",
+		"style": "model",
+		"name": "PineTree Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_plant_1": {
+		"model": "res://art/models/quaternius_nature/Plant_1.obj",
+		"style": "model",
+		"name": "Plant 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_plant_2": {
+		"model": "res://art/models/quaternius_nature/Plant_2.obj",
+		"style": "model",
+		"name": "Plant 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_plant_3": {
+		"model": "res://art/models/quaternius_nature/Plant_3.obj",
+		"style": "model",
+		"name": "Plant 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_1": {
+		"model": "res://art/models/quaternius_nature/Rock_1.obj",
+		"style": "model",
+		"name": "Rock 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_2": {
+		"model": "res://art/models/quaternius_nature/Rock_2.obj",
+		"style": "model",
+		"name": "Rock 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_3": {
+		"model": "res://art/models/quaternius_nature/Rock_3.obj",
+		"style": "model",
+		"name": "Rock 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_moss_1": {
+		"model": "res://art/models/quaternius_nature/Rock_Moss_1.obj",
+		"style": "model",
+		"name": "Rock Moss 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_moss_2": {
+		"model": "res://art/models/quaternius_nature/Rock_Moss_2.obj",
+		"style": "model",
+		"name": "Rock Moss 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_moss_3": {
+		"model": "res://art/models/quaternius_nature/Rock_Moss_3.obj",
+		"style": "model",
+		"name": "Rock Moss 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_snow_1": {
+		"model": "res://art/models/quaternius_nature/Rock_Snow_1.obj",
+		"style": "model",
+		"name": "Rock Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_snow_2": {
+		"model": "res://art/models/quaternius_nature/Rock_Snow_2.obj",
+		"style": "model",
+		"name": "Rock Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_rock_snow_3": {
+		"model": "res://art/models/quaternius_nature/Rock_Snow_3.obj",
+		"style": "model",
+		"name": "Rock Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_treestump": {
+		"model": "res://art/models/quaternius_nature/TreeStump.obj",
+		"style": "model",
+		"name": "TreeStump",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_treestump_moss": {
+		"model": "res://art/models/quaternius_nature/TreeStump_Moss.obj",
+		"style": "model",
+		"name": "TreeStump Moss",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_treestump_snow": {
+		"model": "res://art/models/quaternius_nature/TreeStump_Snow.obj",
+		"style": "model",
+		"name": "TreeStump Snow",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_wheat": {
+		"model": "res://art/models/quaternius_nature/Wheat.obj",
+		"style": "model",
+		"name": "Wheat",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_1": {
+		"model": "res://art/models/quaternius_nature/Willow_1.obj",
+		"style": "model",
+		"name": "Willow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_2": {
+		"model": "res://art/models/quaternius_nature/Willow_2.obj",
+		"style": "model",
+		"name": "Willow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_3": {
+		"model": "res://art/models/quaternius_nature/Willow_3.obj",
+		"style": "model",
+		"name": "Willow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_autumn_1": {
+		"model": "res://art/models/quaternius_nature/Willow_Autumn_1.obj",
+		"style": "model",
+		"name": "Willow Autumn 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_autumn_2": {
+		"model": "res://art/models/quaternius_nature/Willow_Autumn_2.obj",
+		"style": "model",
+		"name": "Willow Autumn 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_autumn_3": {
+		"model": "res://art/models/quaternius_nature/Willow_Autumn_3.obj",
+		"style": "model",
+		"name": "Willow Autumn 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_1": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_1.obj",
+		"style": "model",
+		"name": "Willow Dead 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_2": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_2.obj",
+		"style": "model",
+		"name": "Willow Dead 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_3": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_3.obj",
+		"style": "model",
+		"name": "Willow Dead 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_snow_1": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_Snow_1.obj",
+		"style": "model",
+		"name": "Willow Dead Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_snow_2": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_Snow_2.obj",
+		"style": "model",
+		"name": "Willow Dead Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_dead_snow_3": {
+		"model": "res://art/models/quaternius_nature/Willow_Dead_Snow_3.obj",
+		"style": "model",
+		"name": "Willow Dead Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_snow_1": {
+		"model": "res://art/models/quaternius_nature/Willow_Snow_1.obj",
+		"style": "model",
+		"name": "Willow Snow 1",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_snow_2": {
+		"model": "res://art/models/quaternius_nature/Willow_Snow_2.obj",
+		"style": "model",
+		"name": "Willow Snow 2",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_willow_snow_3": {
+		"model": "res://art/models/quaternius_nature/Willow_Snow_3.obj",
+		"style": "model",
+		"name": "Willow Snow 3",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_woodlog": {
+		"model": "res://art/models/quaternius_nature/WoodLog.obj",
+		"style": "model",
+		"name": "WoodLog",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_woodlog_moss": {
+		"model": "res://art/models/quaternius_nature/WoodLog_Moss.obj",
+		"style": "model",
+		"name": "WoodLog Moss",
+		"scale": 1,
+		"solid": true
+	},
+	"qnature_woodlog_snow": {
+		"model": "res://art/models/quaternius_nature/WoodLog_Snow.obj",
+		"style": "model",
+		"name": "WoodLog Snow",
+		"scale": 1,
+		"solid": true
+	},
+	"qrts_archery_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Archery_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Archery FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_archery_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Archery_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Archery SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_barracks_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Barracks_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Barracks FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_barracks_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Barracks_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Barracks SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_barrel": {
+		"model": "res://art/models/quaternius_rts/Barrel.gltf",
+		"style": "model",
+		"name": "Barrel",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_crate": {
+		"model": "res://art/models/quaternius_rts/Crate.gltf",
+		"style": "model",
+		"name": "Crate",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_crate_big_stack2": {
+		"model": "res://art/models/quaternius_rts/Crate_Big_Stack2.gltf",
+		"style": "model",
+		"name": "Crate Big Stack2",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_crate_stack1": {
+		"model": "res://art/models/quaternius_rts/Crate_Stack1.gltf",
+		"style": "model",
+		"name": "Crate Stack1",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_crate_stack2": {
+		"model": "res://art/models/quaternius_rts/Crate_Stack2.gltf",
+		"style": "model",
+		"name": "Crate Stack2",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_dock_firstage": {
+		"model": "res://art/models/quaternius_rts/Dock_FirstAge.gltf",
+		"style": "model",
+		"name": "Dock FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_farm_dirt_level1": {
+		"model": "res://art/models/quaternius_rts/Farm_Dirt_Level1.gltf",
+		"style": "model",
+		"name": "Farm Dirt Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_farm_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Farm_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Farm FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_farm_firstage_level1_wheat": {
+		"model": "res://art/models/quaternius_rts/Farm_FirstAge_Level1_Wheat.gltf",
+		"style": "model",
+		"name": "Farm FirstAge Level1 Wheat",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_farm_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Farm_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Farm SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_farm_secondage_level1_wheat": {
+		"model": "res://art/models/quaternius_rts/Farm_SecondAge_Level1_Wheat.gltf",
+		"style": "model",
+		"name": "Farm SecondAge Level1 Wheat",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_firstage_1_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_FirstAge_1_Level1.gltf",
+		"style": "model",
+		"name": "Houses FirstAge 1 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_firstage_2_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_FirstAge_2_Level1.gltf",
+		"style": "model",
+		"name": "Houses FirstAge 2 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_firstage_3_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_FirstAge_3_Level1.gltf",
+		"style": "model",
+		"name": "Houses FirstAge 3 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_secondage_1_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_SecondAge_1_Level1.gltf",
+		"style": "model",
+		"name": "Houses SecondAge 1 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_secondage_2_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_SecondAge_2_Level1.gltf",
+		"style": "model",
+		"name": "Houses SecondAge 2 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_houses_secondage_3_level1": {
+		"model": "res://art/models/quaternius_rts/Houses_SecondAge_3_Level1.gltf",
+		"style": "model",
+		"name": "Houses SecondAge 3 Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_logs": {
+		"model": "res://art/models/quaternius_rts/Logs.gltf",
+		"style": "model",
+		"name": "Logs",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_market_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Market_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Market FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_market_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Market_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Market SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_mine": {
+		"model": "res://art/models/quaternius_rts/Mine.gltf",
+		"style": "model",
+		"name": "Mine",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_mountainlarge_single": {
+		"model": "res://art/models/quaternius_rts/MountainLarge_Single.gltf",
+		"style": "model",
+		"name": "MountainLarge Single",
+		"scale": 4,
+		"solid": true
+	},
+	"qrts_mountain_group_1": {
+		"model": "res://art/models/quaternius_rts/Mountain_Group_1.gltf",
+		"style": "model",
+		"name": "Mountain Group 1",
+		"scale": 4,
+		"solid": true
+	},
+	"qrts_mountain_group_2": {
+		"model": "res://art/models/quaternius_rts/Mountain_Group_2.gltf",
+		"style": "model",
+		"name": "Mountain Group 2",
+		"scale": 4,
+		"solid": true
+	},
+	"qrts_mountain_single": {
+		"model": "res://art/models/quaternius_rts/Mountain_Single.gltf",
+		"style": "model",
+		"name": "Mountain Single",
+		"scale": 4,
+		"solid": true
+	},
+	"qrts_port_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Port_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Port FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_port_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Port_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Port SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_resource_gold_1": {
+		"model": "res://art/models/quaternius_rts/Resource_Gold_1.gltf",
+		"style": "model",
+		"name": "Resource Gold 1",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_gold_2": {
+		"model": "res://art/models/quaternius_rts/Resource_Gold_2.gltf",
+		"style": "model",
+		"name": "Resource Gold 2",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_gold_3": {
+		"model": "res://art/models/quaternius_rts/Resource_Gold_3.gltf",
+		"style": "model",
+		"name": "Resource Gold 3",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_pinetree": {
+		"model": "res://art/models/quaternius_rts/Resource_PineTree.gltf",
+		"style": "model",
+		"name": "Resource PineTree",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_pinetree_group": {
+		"model": "res://art/models/quaternius_rts/Resource_PineTree_Group.gltf",
+		"style": "model",
+		"name": "Resource PineTree Group",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_pinetree_group_cut": {
+		"model": "res://art/models/quaternius_rts/Resource_PineTree_Group_Cut.gltf",
+		"style": "model",
+		"name": "Resource PineTree Group Cut",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_rock_1": {
+		"model": "res://art/models/quaternius_rts/Resource_Rock_1.gltf",
+		"style": "model",
+		"name": "Resource Rock 1",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_rock_2": {
+		"model": "res://art/models/quaternius_rts/Resource_Rock_2.gltf",
+		"style": "model",
+		"name": "Resource Rock 2",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_rock_3": {
+		"model": "res://art/models/quaternius_rts/Resource_Rock_3.gltf",
+		"style": "model",
+		"name": "Resource Rock 3",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_tree1": {
+		"model": "res://art/models/quaternius_rts/Resource_Tree1.gltf",
+		"style": "model",
+		"name": "Resource Tree1",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_tree2": {
+		"model": "res://art/models/quaternius_rts/Resource_Tree2.gltf",
+		"style": "model",
+		"name": "Resource Tree2",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_tree_group": {
+		"model": "res://art/models/quaternius_rts/Resource_Tree_Group.gltf",
+		"style": "model",
+		"name": "Resource Tree Group",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_resource_tree_group_cut": {
+		"model": "res://art/models/quaternius_rts/Resource_Tree_Group_Cut.gltf",
+		"style": "model",
+		"name": "Resource Tree Group Cut",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_rock": {
+		"model": "res://art/models/quaternius_rts/Rock.gltf",
+		"style": "model",
+		"name": "Rock",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_rock_group": {
+		"model": "res://art/models/quaternius_rts/Rock_Group.gltf",
+		"style": "model",
+		"name": "Rock Group",
+		"scale": 1.5,
+		"solid": true
+	},
+	"qrts_storage_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Storage_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Storage FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_storage_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Storage_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Storage SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_temple_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Temple_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Temple FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_temple_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Temple_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Temple SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_towerhouse_firstage": {
+		"model": "res://art/models/quaternius_rts/TowerHouse_FirstAge.gltf",
+		"style": "model",
+		"name": "TowerHouse FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_towerhouse_secondage": {
+		"model": "res://art/models/quaternius_rts/TowerHouse_SecondAge.gltf",
+		"style": "model",
+		"name": "TowerHouse SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_towncenter_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/TownCenter_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "TownCenter FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_towncenter_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/TownCenter_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "TownCenter SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_doorclosed_firstage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_DoorClosed_FirstAge.gltf",
+		"style": "model",
+		"name": "WallTowers DoorClosed FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_doorclosed_secondage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_DoorClosed_SecondAge.gltf",
+		"style": "model",
+		"name": "WallTowers DoorClosed SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_door_firstage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_Door_FirstAge.gltf",
+		"style": "model",
+		"name": "WallTowers Door FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_door_secondage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_Door_SecondAge.gltf",
+		"style": "model",
+		"name": "WallTowers Door SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_firstage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_FirstAge.gltf",
+		"style": "model",
+		"name": "WallTowers FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_walltowers_secondage": {
+		"model": "res://art/models/quaternius_rts/WallTowers_SecondAge.gltf",
+		"style": "model",
+		"name": "WallTowers SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wall_firstage": {
+		"model": "res://art/models/quaternius_rts/Wall_FirstAge.gltf",
+		"style": "model",
+		"name": "Wall FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wall_secondage": {
+		"model": "res://art/models/quaternius_rts/Wall_SecondAge.gltf",
+		"style": "model",
+		"name": "Wall SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_watchtower_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/WatchTower_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "WatchTower FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_watchtower_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/WatchTower_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "WatchTower SecondAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_windmill_firstage": {
+		"model": "res://art/models/quaternius_rts/Windmill_FirstAge.gltf",
+		"style": "model",
+		"name": "Windmill FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_windmill_secondage": {
+		"model": "res://art/models/quaternius_rts/Windmill_SecondAge.gltf",
+		"style": "model",
+		"name": "Windmill SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wonderwalls_firstage": {
+		"model": "res://art/models/quaternius_rts/WonderWalls_FirstAge.gltf",
+		"style": "model",
+		"name": "WonderWalls FirstAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wonderwalls_secondage": {
+		"model": "res://art/models/quaternius_rts/WonderWalls_SecondAge.gltf",
+		"style": "model",
+		"name": "WonderWalls SecondAge",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wonder_firstage_level1": {
+		"model": "res://art/models/quaternius_rts/Wonder_FirstAge_Level1.gltf",
+		"style": "model",
+		"name": "Wonder FirstAge Level1",
+		"scale": 3,
+		"solid": true
+	},
+	"qrts_wonder_secondage_level1": {
+		"model": "res://art/models/quaternius_rts/Wonder_SecondAge_Level1.gltf",
+		"style": "model",
+		"name": "Wonder SecondAge Level1",
+		"scale": 3,
 		"solid": true
 	}
 }

@@ -183,17 +183,27 @@ static func _make_floor(tex: Texture2D) -> Node3D:
 	return mi
 
 
-## An imported model with its textures run through the PS1 shader.
+## An imported model (.glb/.gltf scene or .obj mesh) with its textures run through the PS1 shader.
 static func _make_model(d: Dictionary) -> Node3D:
 	var path := str(d.get("model", ""))
 	if path == "" or not ResourceLoader.exists(path):
 		return null
-	var scene: PackedScene = load(path)
+	var res: Resource = load(path)
 	var root := Node3D.new()
-	var inst := scene.instantiate()
+	var inst: Node3D
+	if res is Mesh:   # .obj imports as a bare mesh
+		inst = MeshInstance3D.new()
+		(inst as MeshInstance3D).mesh = res
+	elif res is PackedScene:
+		inst = (res as PackedScene).instantiate()
+	else:
+		return null
 	root.add_child(inst)
 	root.scale = Vector3.ONE * float(d.get("scale", 1.0))
-	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+	var meshes := inst.find_children("*", "MeshInstance3D", true, false)
+	if inst is MeshInstance3D:
+		meshes.append(inst)
+	for mi in meshes:
 		var m: MeshInstance3D = mi
 		if m.mesh == null:
 			continue
@@ -202,7 +212,8 @@ static func _make_model(d: Dictionary) -> Node3D:
 			var tex: Texture2D = src.albedo_texture if src is BaseMaterial3D else null
 			var pm := _material(tex if tex else _white())
 			if src is BaseMaterial3D and tex == null:
-				pm.set_shader_parameter("tint", (src as BaseMaterial3D).albedo_color)
+				var c := (src as BaseMaterial3D).albedo_color
+				pm.set_shader_parameter("tint", c.linear_to_srgb() if res is Mesh else c)   # .obj Kd is linear
 			m.set_surface_override_material(s, pm)
 	return root
 

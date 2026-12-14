@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cmx2e2kpd317o"
+path="res://.godot/imported/BirchTree_Snow_1.obj-f1b7b51075361da24985fd6fa13cebbc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/BirchTree_Snow_1.obj-f1b7b51075361da24985fd6fa13cebbc.mesh"]
+
+source_file="res://art/models/quaternius_nature/BirchTree_Snow_1.obj"
+dest_files=["res://.godot/imported/BirchTree_Snow_1.obj-f1b7b51075361da24985fd6fa13cebbc.mesh", "res://.godot/imported/BirchTree_Snow_1.obj-f1b7b51075361da24985fd6fa13cebbc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

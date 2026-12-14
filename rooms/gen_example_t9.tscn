@@ -1,116 +1,187 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/room.gd" id="1_rniug"]
-[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_2rmfa"]
-[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_dirt/010.png" id="3_ooqdj"]
-[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_eofxq"]
-[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_cement/010.png" id="5_fhhsn"]
-[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="6_cpc05"]
-[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="7_i3hwc"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_2rmfa"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_ooqdj"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_grass/010.png" id="3_eofxq"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_fhhsn"]
+[ext_resource type="Texture2D" path="res://art/textures/acg_rock/000.png" id="5_cpc05"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="6_i3hwc"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="7_bc6uc"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="8_0n3i8"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_bc6uc"]
-vertices = PackedVector3Array(-6.3999996, 0.5, -6.3999996, -6.3999996, 0.5, 6.3500004, 6.3500004, 0.5, 6.3500004, 6.3500004, 0.5, -6.3999996)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+[sub_resource type="NavigationMesh" id="NavigationMesh_ne8hw"]
+vertices = PackedVector3Array(-6.3999996, 0.5, -1.3999996, -5.8999996, 0.5, -1.3999996, -6.1499996, 0.5, -2.6499996, -5.8999996, 0.5, -5.1499996, -5.3999996, 0.5, -6.3999996, -6.3999996, 0.5, -6.3999996, -5.3999996, 0.5, -3.3999996, -0.6499996, 0.5, 0.8500004, -1.3999996, 0.5, 1.3500004, -0.8999996, 0.5, 1.8500004, -1.1499996, 0.5, -5.8999996, 0.10000038, 0.5, -6.1499996, 0.10000038, 0.5, -6.3999996, -3.8999996, 0.5, -6.3999996, 3.3500004, 0.5, 0.8500004, 2.8500004, 0.5, 0.35000038, 1.3500004, 0.5, -0.14999962, -0.8999996, 0.5, 3.1000004, 2.6000004, 0.5, 3.1000004, 3.1000004, 0.5, 6.3500004, 3.6000004, 0.5, 4.6000004, 2.6000004, 0.5, 4.1000004, -2.1499996, 0.5, 5.3500004, -3.8999996, 0.5, 6.3500004, -2.1499996, 0.5, -3.8999996, -2.8999996, 0.5, -1.3999996, -1.3999996, 0.5, -1.6499996, -2.3999996, 0.5, 4.1000004, 1.8500004, 0.5, -1.6499996, 1.1000004, 0.5, -4.6499996, 0.8500004, 0.5, -4.1499996, 1.3500004, 0.5, -1.3999996, -1.1499996, 0.5, -4.3999996, -0.39999962, 0.5, -0.6499996, -3.6499996, 0.5, -4.6499996, 1.1000004, 0.5, -5.8999996, 3.6000004, 0.5, -6.3999996, 6.3500004, 0.5, -4.8999996, 5.8500004, 0.5, -4.8999996, 5.3500004, 0.5, -4.1499996, 4.8500004, 0.5, 0.35000038, 3.1000004, 0.5, -1.1499996, 3.8500004, 0.5, -4.1499996, 3.8500004, 0.5, -6.1499996, 6.3500004, 0.5, 1.1000004, 5.6000004, 0.5, -6.1499996, 6.3500004, 0.5, -6.3999996, -3.3999996, 3.5, -2.8999996, -3.3999996, 3.5, -3.3999996, -4.1499996, 3.5, -3.6499996, -4.8999996, 3.5, -2.3999996, -4.1499996, 3.5, -1.6499996, -2.8999996, 1.75, -0.39999962, -2.6499996, 1.75, 0.8500004, -1.6499996, 1.75, 0.35000038, -1.8999996, 1.75, -0.6499996, -5.6499996, 4, -0.39999962, -5.6499996, 4, 0.6000004, -3.8999996, 4, 0.6000004, -3.8999996, 4, -0.39999962, -5.3999996, 0.5, -0.14999962, -5.3999996, 0.5, 0.35000038, -4.3999996, 0.5, 0.35000038, -4.3999996, 0.5, -0.14999962, -6.3999996, 0.5, 1.6000004, -6.3999996, 0.5, 4.1000004, -3.8999996, 0.5, 2.8500004, -4.1499996, 0.5, 1.6000004, -2.8999996, 1.75, 1.8500004, -2.6499996, 1.75, 2.8500004, -1.8999996, 1.75, 2.6000004, 3.8500004, 4, 3.1000004, 3.8500004, 4, 3.6000004, 4.8500004, 4, 3.8500004, 5.1000004, 4, 2.8500004, 5.1000004, 4, 2.1000004, 4.1000004, 4, 1.8500004, -5.1499996, 4, 5.3500004, -3.3999996, 4, 4.8500004, -3.6499996, 4, 4.1000004, -5.3999996, 4, 4.6000004, 4.3500004, 3.5, 6.1000004, 4.6000004, 3.5, 6.8500004, 5.8500004, 3.5, 6.8500004, 5.8500004, 3.5, 4.8500004, 4.6000004, 3.5, 4.8500004, -6.3999996, 0.5, 5.3500004, -6.3999996, 0.5, 6.3500004, -5.8999996, 0.5, 6.3500004)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(3, 6, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 5), PackedInt32Array(9, 8, 7), PackedInt32Array(11, 10, 12), PackedInt32Array(12, 10, 13), PackedInt32Array(16, 15, 14), PackedInt32Array(9, 7, 17), PackedInt32Array(17, 7, 16), PackedInt32Array(17, 16, 18), PackedInt32Array(18, 16, 14), PackedInt32Array(20, 19, 21), PackedInt32Array(21, 19, 22), PackedInt32Array(22, 19, 23), PackedInt32Array(26, 25, 24), PackedInt32Array(27, 17, 22), PackedInt32Array(22, 17, 21), PackedInt32Array(21, 17, 18), PackedInt32Array(30, 29, 28), PackedInt32Array(28, 31, 30), PackedInt32Array(30, 31, 32), PackedInt32Array(32, 31, 24), PackedInt32Array(24, 31, 26), PackedInt32Array(7, 33, 16), PackedInt32Array(32, 24, 10), PackedInt32Array(10, 24, 34), PackedInt32Array(10, 34, 13), PackedInt32Array(16, 33, 31), PackedInt32Array(31, 33, 26), PackedInt32Array(11, 12, 35), PackedInt32Array(35, 12, 36), PackedInt32Array(39, 38, 37), PackedInt32Array(15, 41, 14), PackedInt32Array(14, 41, 40), PackedInt32Array(36, 43, 42), PackedInt32Array(40, 41, 44), PackedInt32Array(44, 41, 39), PackedInt32Array(44, 39, 37), PackedInt32Array(41, 42, 39), PackedInt32Array(35, 36, 29), PackedInt32Array(29, 36, 42), PackedInt32Array(29, 42, 28), PackedInt32Array(28, 42, 41), PackedInt32Array(38, 45, 37), PackedInt32Array(37, 45, 46), PackedInt32Array(43, 36, 45), PackedInt32Array(45, 36, 46), PackedInt32Array(48, 47, 49), PackedInt32Array(49, 47, 50), PackedInt32Array(50, 47, 51), PackedInt32Array(55, 54, 52), PackedInt32Array(52, 54, 53), PackedInt32Array(59, 58, 56), PackedInt32Array(56, 58, 57), PackedInt32Array(63, 62, 60), PackedInt32Array(60, 62, 61), PackedInt32Array(67, 66, 64), PackedInt32Array(64, 66, 65), PackedInt32Array(70, 69, 68), PackedInt32Array(72, 71, 73), PackedInt32Array(73, 71, 74), PackedInt32Array(74, 71, 75), PackedInt32Array(75, 71, 76), PackedInt32Array(80, 79, 77), PackedInt32Array(77, 79, 78), PackedInt32Array(82, 81, 83), PackedInt32Array(83, 81, 85), PackedInt32Array(83, 85, 84), PackedInt32Array(88, 87, 86)]
 geometry_parsed_geometry_type = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4isel"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oso6x"]
 render_priority = 0
-shader = ExtResource("2_2rmfa")
-shader_parameter/albedo_tex = ExtResource("3_ooqdj")
+shader = ExtResource("2_ooqdj")
+shader_parameter/albedo_tex = ExtResource("3_eofxq")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n27me"]
+render_priority = 0
+shader = ExtResource("2_ooqdj")
+shader_parameter/albedo_tex = ExtResource("5_cpc05")
 shader_parameter/tint = null
 shader_parameter/snap_resolution = null
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4ap8"]
-render_priority = 0
-shader = ExtResource("2_2rmfa")
-shader_parameter/albedo_tex = ExtResource("5_fhhsn")
-shader_parameter/tint = null
-shader_parameter/snap_resolution = null
-shader_parameter/tiles_per_meter = 1.0
-shader_parameter/color_depth = null
-
-[node name="gen_example_t9" type="Node3D" unique_id=798555741]
-script = ExtResource("1_rniug")
+[node name="gen_example_t9" type="Node3D" unique_id=1621227197]
+script = ExtResource("1_2rmfa")
 music = "explore"
-ambient_color = Color(0.627451, 0.5647059, 0.5019608, 1)
+ambient_color = Color(0.5019608, 0.627451, 0.5019608, 1)
 ambient_energy = 0.7
 sun_energy = 0.8
 sun_color = Color(1, 0.9411765, 0.8156863, 1)
 background = Color(0.1882353, 0.2509804, 0.3137255, 1)
 events = PackedStringArray()
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1603597906]
-navigation_mesh = SubResource("NavigationMesh_bc6uc")
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=664472142]
+navigation_mesh = SubResource("NavigationMesh_ne8hw")
 
-[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=549148814]
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=1509958954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(14, 0.5, 14)
-material = SubResource("ShaderMaterial_4isel")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_oso6x")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
-texture = ExtResource("3_ooqdj")
+texture = ExtResource("3_eofxq")
 
-[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=654793255]
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=1327897683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 14)
-material = SubResource("ShaderMaterial_n4ap8")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_n27me")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
-texture = ExtResource("5_fhhsn")
+texture = ExtResource("5_cpc05")
 
-[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=880909873]
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=34548427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.5, 0)
 use_collision = true
 size = Vector3(0.4, 3, 14)
-material = SubResource("ShaderMaterial_n4ap8")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_n27me")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
-texture = ExtResource("5_fhhsn")
+texture = ExtResource("5_cpc05")
 
-[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=795316734]
+[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=1381529430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.2)
 use_collision = true
 size = Vector3(14, 3, 0.4)
-material = SubResource("ShaderMaterial_n4ap8")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_n27me")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
-texture = ExtResource("5_fhhsn")
+texture = ExtResource("5_cpc05")
 
-[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=71394166]
+[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=1245547907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.5, 7.2)
 use_collision = true
 size = Vector3(5.5, 3, 0.4)
-material = SubResource("ShaderMaterial_n4ap8")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_n27me")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
-texture = ExtResource("5_fhhsn")
+texture = ExtResource("5_cpc05")
 
-[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=1625360617]
+[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=1417166357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.5, 7.2)
 use_collision = true
 size = Vector3(5.5, 3, 0.4)
-material = SubResource("ShaderMaterial_n4ap8")
-script = ExtResource("4_eofxq")
+material = SubResource("ShaderMaterial_n27me")
+script = ExtResource("4_fhhsn")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
-texture = ExtResource("5_fhhsn")
+texture = ExtResource("5_cpc05")
 
-[node name="Start" type="Marker3D" parent="." unique_id=1139752119]
+[node name="Building0" type="Node3D" parent="Geometry" unique_id=565998543]
+transform = Transform3D(0.99644214, 0, -0.08427979, 0, 1, 0, 0.08427979, 0, 0.99644214, -4.6666665, 0, -5.2)
+script = ExtResource("6_i3hwc")
+prop = "qrts_houses_firstage_2_level1"
+
+[node name="Building1" type="Node3D" parent="Geometry" unique_id=1061971710]
+transform = Transform3D(0.99906224, 0, -0.043296803, 0, 1, 0, 0.043296803, 0, 0.99906224, 0, 0, -5.2)
+script = ExtResource("6_i3hwc")
+prop = "qrts_houses_firstage_1_level1"
+
+[node name="Building2" type="Node3D" parent="Geometry" unique_id=1068709470]
+transform = Transform3D(0.997353, 0, -0.072711244, 0, 1, 0, 0.072711244, 0, 0.997353, 4.6666665, 0, -5.2)
+script = ExtResource("6_i3hwc")
+prop = "qrts_houses_firstage_1_level1"
+
+[node name="Scenery0" type="Node3D" parent="Geometry" unique_id=615335128]
+transform = Transform3D(-0.6457025, 0, -0.7635891, 0, 1, 0, 0.7635891, 0, -0.6457025, -2.651996, 0, 0.21280074)
+script = ExtResource("6_i3hwc")
+prop = "qnature_bush_1"
+
+[node name="Scenery1" type="Node3D" parent="Geometry" unique_id=2037880278]
+transform = Transform3D(0.99457747, 0, -0.10399845, 0, 1, 0, 0.10399845, 0, 0.99457747, 2.1421747, 0, -0.64508414)
+script = ExtResource("6_i3hwc")
+prop = "qnature_rock_moss_1"
+
+[node name="Scenery2" type="Node3D" parent="Geometry" unique_id=817106564]
+transform = Transform3D(-0.011795236, 0, -0.99993044, 0, 1, 0, 0.99993044, 0, -0.011795236, -4.742724, 0, 0.06655955)
+script = ExtResource("6_i3hwc")
+prop = "qnature_birchtree_1"
+
+[node name="Scenery3" type="Node3D" parent="Geometry" unique_id=1785974856]
+transform = Transform3D(0.91668475, 0, -0.39961112, 0, 1, 0, 0.39961112, 0, 0.91668475, 4.738677, 0, 2.7387586)
+script = ExtResource("6_i3hwc")
+prop = "qnature_commontree_1"
+
+[node name="Scenery4" type="Node3D" parent="Geometry" unique_id=948391803]
+transform = Transform3D(0.43197674, 0, -0.90188473, 0, 1, 0, 0.90188473, 0, 0.43197674, -4.3692966, 0, 4.7448483)
+script = ExtResource("6_i3hwc")
+prop = "qnature_birchtree_1"
+
+[node name="Scenery5" type="Node3D" parent="Geometry" unique_id=2023074973]
+transform = Transform3D(-0.9849317, 0, 0.17294386, 0, 1, 0, -0.17294386, 0, -0.9849317, 4.484292, 0, 2.870769)
+script = ExtResource("6_i3hwc")
+prop = "qnature_birchtree_1"
+
+[node name="Scenery6" type="Node3D" parent="Geometry" unique_id=1084620799]
+transform = Transform3D(0.7762872, 0, 0.63037944, 0, 1, 0, -0.63037944, 0, 0.7762872, -2.5219855, 0, 2.3119273)
+script = ExtResource("6_i3hwc")
+prop = "qnature_bushberries_1"
+
+[node name="Scenery7" type="Node3D" parent="Geometry" unique_id=1467566917]
+transform = Transform3D(0.9104521, 0, -0.4136145, 0, 1, 0, 0.4136145, 0, 0.9104521, 5.1315517, 0, 5.6716576)
+script = ExtResource("6_i3hwc")
+prop = "qnature_commontree_2"
+
+[node name="Scenery8" type="Node3D" parent="Geometry" unique_id=494427658]
+transform = Transform3D(0.87671477, 0, -0.4810106, 0, 1, 0, 0.4810106, 0, 0.87671477, -4.1583443, 0, -2.698392)
+script = ExtResource("6_i3hwc")
+prop = "qnature_commontree_2"
+
+[node name="Scenery9" type="Node3D" parent="Geometry" unique_id=1667754304]
+transform = Transform3D(-0.98849124, 0, -0.15127802, 0, 1, 0, 0.15127802, 0, -0.98849124, 5.2777166, 0, 5.77625)
+script = ExtResource("6_i3hwc")
+prop = "qnature_commontree_2"
+
+[node name="Scenery10" type="Node3D" parent="Geometry" unique_id=830797402]
+transform = Transform3D(0.82266027, 0, -0.5685333, 0, 1, 0, 0.5685333, 0, 0.82266027, -2.0244682, 0, 0.04407358)
+script = ExtResource("6_i3hwc")
+prop = "qnature_bushberries_1"
+
+[node name="Start" type="Marker3D" parent="." unique_id=44830052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
-script = ExtResource("6_cpc05")
+script = ExtResource("7_bc6uc")
 
-[node name="ToMap" type="Marker3D" parent="." unique_id=568033988]
+[node name="ToMap" type="Marker3D" parent="." unique_id=1828149143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6)
-script = ExtResource("7_i3hwc")
+script = ExtResource("8_0n3i8")
 to_room = "@world_map"
 to_spawn = "at_t9"
 label = "World map"
