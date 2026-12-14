@@ -446,6 +446,8 @@ static func _check_sidequest_sources(p: Array) -> void:
 			p.append("quests.json %s: source '%s' is not in data/worldgen/sidequests/index.json" % [qid, qd["source"]])
 	var ix := GameState.load_json("res://data/worldgen/sidequests/index.json")
 	var entries: Dictionary = ix.get("entries", {})
+	var biomes: Dictionary = GameState.load_json("res://data/biomes.json")
+	var shapes: Dictionary = GameState.load_json("res://data/worldgen/tables.json").get("quest_shapes", {})
 	for id in entries:
 		var e: Dictionary = entries[id]
 		var f := str(e.get("file", ""))
@@ -453,6 +455,17 @@ static func _check_sidequest_sources(p: Array) -> void:
 			p.append("worldgen/sidequests %s: file '%s' doesn't exist" % [id, f])
 		if str(e.get("license", "")) == "":
 			p.append("worldgen/sidequests %s: no license" % id)
+		var st: Dictionary = e.get("structured", {}) if e.get("structured", {}) is Dictionary else {}
+		for m in st.get("monsters", []):
+			var sid := str(m.get("srd_id", ""))
+			if sid != "" and not (GameState.units_db.get(sid, null) is Dictionary and GameState.units_db[sid].has("srd")):
+				p.append("worldgen/sidequests %s: srd_id '%s' is not an SRD unit in units.json" % [id, sid])
+		for b in st.get("biomes", []):
+			if not biomes.has(str(b)) or str(b).begins_with("_"):
+				p.append("worldgen/sidequests %s: unknown biome '%s' (data/biomes.json)" % [id, b])
+		for sh in st.get("shape", []):
+			if not shapes.has(str(sh)):
+				p.append("worldgen/sidequests %s: unknown quest shape '%s' (worldgen/tables.json quest_shapes)" % [id, sh])
 
 
 static func _check_animations(p: Array) -> void:
