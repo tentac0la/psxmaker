@@ -3,7 +3,7 @@ extends RefCounted
 ## the data, then plays camp -> first settlement -> talk -> recruit ... and prints "[worldgen] RESULT ...".
 ##     godot --headless --path . --quit-after 90000 -- --worldgen-test
 ## With a display, `-- --worldgen-test --wg-shots <dir>` also saves a screenshot at each stop.
-## Prints "[worldgen] CHECK name PASS/FAIL" lines.
+## Prints "[worldgen] CHECK name PASS/FAIL" lines; checks marked "(dice)" depend on fights the AI-run party can lose.
 
 const ID := "example"
 const SETTINGS := {"seed": 42, "nations": 3, "map_size": "small"}
@@ -137,12 +137,12 @@ func run(m) -> void:
 		and main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
 	await _shot("road_fight")
 	await _fight()
-	ok("road fight won", not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
+	ok("road fight won (dice)", not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
 	await _continue()
 	ok("site reached", GameState.current_room == WorldgenPlay.quest_room(ID, str(q["id"])))
 	await _shot("quest_site")
 	await _fight()
-	ok("site cleared -> stage 2", int(GameState.get_flag(qflag, 0)) == 2)
+	ok("site cleared -> stage 2 (dice)", int(GameState.get_flag(qflag, 0)) == 2)
 	# 8. The road back: a forced peaceful meeting (a traveller who only talks), then on to the town.
 	WorldgenTravel.force = "peaceful"
 	await _travel_to(town_room)
@@ -165,7 +165,7 @@ func run(m) -> void:
 		main._talk(giver)
 		await _choose("[Report]")
 		await _close()
-	ok("quest done + reward", int(GameState.get_flag(qflag, 0)) == 99 and GameState.party_xp > xp0
+	ok("quest done + reward (dice)", int(GameState.get_flag(qflag, 0)) == 99 and GameState.party_xp > xp0
 		and (GameState.gold > gold0 or str(q["reward"].get("item", "")) != ""))
 	_finish()
 

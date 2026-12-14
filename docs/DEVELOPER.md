@@ -12,6 +12,8 @@ godot --headless --path . --quit-after 90000 -- --smoke   # 29 "[P1] ... PASS", 
 godot --headless --path . -- --adventure <id> --reach-test <room>,<room>   # can the party reach every interactable?
 godot --path . -- --adventure <id> --shot room=<room>     # screenshot.png (needs a display)
 godot --headless --editor --path . -- --psx-dialogue-selftest   # editor round trip of every conversation
+godot --headless --path . -- --worldgen <id> --seed N --nations N --map small   # generate a campaign (docs/WORLDGEN_GUIDE.md)
+godot --headless --path . --quit-after 90000 -- --worldgen-test   # generate the example world and play it: "[worldgen] RESULT"
 ```
 
 Per-adventure tests live in `scripts/tests/<name>_test.gd`; `scripts/tests/runner.gd` maps each flag
