@@ -5762,8 +5762,67 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_094.txt",
 			"words": 887,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"negotiate"
+				],
+				"biomes": [
+					"temple",
+					"forest"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"weird",
+					"schism"
+				],
+				"hooks": [
+					"Recently a schism has wreaked havoc in the monastery: Conflicting beliefs on the proper path of regression escalated and turned violent"
+				],
+				"npcs": [
+					{
+						"name": "Nyagu",
+						"role": "(Fish head)",
+						"want": "Wants to get the Liquid Gold from the",
+						"secret": ""
+					},
+					{
+						"name": "Amelia",
+						"role": "",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Yanis",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "2d4 Monks of opposing sides, in battle",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Ring of Shapechange",
+					"the Hammer of Ondra"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. Entrance. Archway. Broken glass and wood.",
+					"2. Watch Tower",
+					"3. Garden. Beautifully tended little trees and flower beds.",
+					"10. Shrine. Pillars, pillows, mostly empty"
+				]
+			}
 		},
 		"opdc2024_095": {
 			"title": "Large IOUN Collider",
@@ -5777,8 +5836,76 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_095.txt",
 			"words": 978,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate"
+				],
+				"biomes": [
+					"ruins",
+					"highland"
+				],
+				"level": [
+					3,
+					10
+				],
+				"tone": [
+					"wizardly",
+					"experimental"
+				],
+				"hooks": [
+					"The Large IOUN Collider has been abandoned for decades.",
+					"Perhaps treasures are left behind?"
+				],
+				"npcs": [
+					{
+						"name": "Salthamuz",
+						"role": "the Lapidarist",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Terbis",
+						"role": "-an ornery Earth Elemental-",
+						"want": "Will trade one perfect",
+						"secret": ""
+					},
+					{
+						"name": "Syllia",
+						"role": "Sly Queen",
+						"want": "Will trade Green Amber for favours.",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Flame Hound and Salt Crab",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "d4 Pixies",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Formula for Lantern Stones;"
+				],
+				"rewards": [
+					"Three bulky gilded couches each worth 3d20 gold coins to collectors."
+				],
+				"outcomes": [],
+				"sites": [
+					"1) Entrance Hall:",
+					"2)Collision Chambers:",
+					"3)Welcome Chamber:",
+					"4)Yellow lab:",
+					"5)Meeting Room:",
+					"7)Gallery:",
+					"8)Quartz Vein:",
+					"9)Green Vault:"
+				]
+			}
 		},
 		"opdc2024_096": {
 			"title": "Return to King Salamen s Sky Stockade",
@@ -5807,8 +5934,33 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_097.txt",
 			"words": 448,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate"
+				],
+				"biomes": [
+					"castle"
+				],
+				"level": [
+					1,
+					10
+				],
+				"tone": [
+					"time-loop",
+					"social"
+				],
+				"hooks": [
+					"Your only task tonight is to make it one to remember."
+				],
+				"npcs": [],
+				"monsters": [],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"opdc2024_098": {
 			"title": "Treacherous Tomb",
@@ -5822,8 +5974,56 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_098.txt",
 			"words": 514,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"clear"
+				],
+				"biomes": [
+					"ruins"
+				],
+				"level": [
+					1,
+					2
+				],
+				"tone": [
+					"introductory",
+					"tomb"
+				],
+				"hooks": [
+					"A recently uncovered ruin is believed to lead to the long lost tomb of the king & queen of an ancient kingdom."
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "Mummy in each of",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Mimic, appears as a chest",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "5 animated armor",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"a scroll of water wall."
+				],
+				"rewards": [
+					"Chest (key, 3x +7 daggers)."
+				],
+				"outcomes": [],
+				"sites": [
+					"1. ENTRANCE",
+					"3. SCHOLAR'S CHALLENGE",
+					"2. WARRIOR’S CHALLENGE",
+					"4. FALSE TOMB"
+				]
+			}
 		},
 		"opdc2024_099": {
 			"title": "The Unlikely Wizard of the Silken Caves",
@@ -5837,8 +6037,65 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_099.txt",
 			"words": 1324,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"rescue",
+					"negotiate"
+				],
+				"biomes": [
+					"cave"
+				],
+				"level": [
+					2,
+					5
+				],
+				"tone": [
+					"alchemy",
+					"spiders"
+				],
+				"hooks": [
+					"Murus’s family,"
+				],
+				"npcs": [
+					{
+						"name": "Dinerva",
+						"role": "",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Murus",
+						"role": "Murus is a sweet country girl who could not afford",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Xill",
+						"role": "her patron demon",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Giant Spiders forth from it.",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "releases a Lesser Demon,",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"11: Murus’s Room.",
+					"7: A shrine to Xill."
+				]
+			}
 		},
 		"opdc2024_100": {
 			"title": "U-F-Hoax",
@@ -5853,8 +6110,31 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_100.txt",
 			"words": 662,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate"
+				],
+				"biomes": [],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"comedic",
+					"sci-fi"
+				],
+				"hooks": [
+					"You’ve been abducted by the aliens you were pretending to be."
+				],
+				"npcs": [],
+				"monsters": [],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"opdc2024_101": {
 			"title": "Ashes to Life",
@@ -5868,8 +6148,42 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_101.txt",
 			"words": 1728,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"escort",
+					"deliver"
+				],
+				"biomes": [
+					"crag",
+					"forest"
+				],
+				"level": [
+					4,
+					7
+				],
+				"tone": [
+					"mythic",
+					"rebirth"
+				],
+				"hooks": [
+					"A burning “comet” was observed crossing the sky towards the deep woods;",
+					"An alchemist guild has hired a band of adventures to collect rare ingredients,",
+					"The Phoenix beseeches the adventurers to carry his egg to the innermost part of the sanctuary."
+				],
+				"npcs": [],
+				"monsters": [],
+				"items": [
+					"Phoenix Egg.",
+					"Phoenix Feather."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"2.Cavern"
+				]
+			}
 		},
 		"opdc2024_102": {
 			"title": "Open Circuit",
@@ -5883,8 +6197,57 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_102.txt",
 			"words": 457,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch"
+				],
+				"biomes": [
+					"ruins",
+					"cave"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"puzzle",
+					"electric"
+				],
+				"hooks": [
+					"The mad electromancer hid his treasure"
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "2d4 Lightning bugs",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "3d6 Wire Flies",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Metal Muncher",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Lead Blob",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "electric eels",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [
+					"2048 electrum coins"
+				],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"opdc2024_103": {
 			"title": "The Templeof Deja Yu",
@@ -5898,7 +6261,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_103.txt",
 			"words": 174,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_104": {
@@ -5913,7 +6276,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_104.txt",
 			"words": 207,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_105y": {
@@ -5928,8 +6291,72 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_105y.txt",
 			"words": 317,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"rescue",
+					"investigate"
+				],
+				"biomes": [
+					"desert"
+				],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"youth",
+					"comedic",
+					"real-brand"
+				],
+				"hooks": [
+					"Out of the desert sands, a conical temple rises."
+				],
+				"npcs": [
+					{
+						"name": "Adam",
+						"role": "a ghost,",
+						"want": "looking for his body.",
+						"secret": ""
+					},
+					{
+						"name": "Lidya",
+						"role": "a yakfolk,",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Kreeti",
+						"role": "the pilot",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "A swarm of baby snakes",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "3 teen ghouls",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "Ratfolk here are trying to figure out what's going on.",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Inside it is a Ring of Translation.",
+					"Rod of Security."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"6. This is the control room."
+				]
+			}
 		},
 		"opdc2024_106y": {
 			"title": "Escape Everdale Castle",
@@ -5943,8 +6370,57 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_106y.txt",
 			"words": 567,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"fetch"
+				],
+				"biomes": [
+					"castle"
+				],
+				"level": [
+					1,
+					4
+				],
+				"tone": [
+					"youth",
+					"classic"
+				],
+				"hooks": [
+					"You have heard of the awesome treasure within this keep, but there are also tales of dark and weird magic."
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "1. Goblin Camp: This area is inhabited by",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "4d6 animated skeletons",
+						"srd_id": "skeleton"
+					},
+					{
+						"name_in_text": "2d6 large wolves.",
+						"srd_id": "wolf"
+					},
+					{
+						"name_in_text": "A wizard is reading",
+						"srd_id": ""
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"1. Goblin Camp:",
+					"2. Wolf Pack:",
+					"3. Puzzle Room:",
+					"4. Animated Skeletons:",
+					"5. Boss battle:"
+				]
+			}
 		},
 		"opdc2024_107y": {
 			"title": "Dungeon of Death",
@@ -5973,8 +6449,48 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_108y.txt",
 			"words": 536,
 			"ocr": true,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"rescue",
+					"clear"
+				],
+				"biomes": [
+					"castle"
+				],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"youth",
+					"time-loop"
+				],
+				"hooks": [
+					"The players have been abducted by an evil necromancer!"
+				],
+				"npcs": [],
+				"monsters": [
+					{
+						"name_in_text": "4 restless specters",
+						"srd_id": "specter"
+					},
+					{
+						"name_in_text": "A room being guarded by skeletons.",
+						"srd_id": "skeleton"
+					}
+				],
+				"items": [],
+				"rewards": [],
+				"outcomes": [
+					"If they defeat him, the mansion will crumble and the players will be sent home."
+				],
+				"sites": [
+					"(5) a storage room with supplies",
+					"(7) a room full of wine barrels if"
+				]
+			}
 		},
 		"opdc2024_109y": {
 			"title": "Book of Wisdom",
@@ -5988,7 +6504,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_109y.txt",
 			"words": 303,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_110y": {
@@ -6003,7 +6519,7 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_110y.txt",
 			"words": 170,
 			"ocr": true,
-			"status": "raw",
+			"status": "needs_review",
 			"flags": []
 		},
 		"opdc2024_111t": {
@@ -6018,8 +6534,49 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_111t.txt",
 			"words": 662,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch"
+				],
+				"biomes": [],
+				"level": [
+					1,
+					5
+				],
+				"tone": [
+					"youth",
+					"time-loop"
+				],
+				"hooks": [
+					"The time wizard Francois De Javous (Déjà vu) has called the adventurers to his pocket dimension so that"
+				],
+				"npcs": [
+					{
+						"name": "Francois De Javous",
+						"role": "The time wizard",
+						"want": "He tells them that it seems that he has lost all of his keys, but not the key ring.",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "The mouse knows that the key is valuable and is defensive of it at first,",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [],
+				"items": [
+					"a key detector"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"The house is a white stone mansion with two floors,",
+					"The Laboratory is a messy building with bubbling potions and bottles connected by tubes along side"
+				]
+			}
 		},
 		"opdc2024_112t": {
 			"title": "Ringbahn",
@@ -6034,8 +6591,29 @@
 			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_112t.txt",
 			"words": 468,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear"
+				],
+				"biomes": [],
+				"level": [
+					1,
+					10
+				],
+				"tone": [
+					"youth",
+					"real-place"
+				],
+				"hooks": [],
+				"npcs": [],
+				"monsters": [],
+				"items": [],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"1pd2025_01": {
 			"title": "Temple of Rhythm",
@@ -6050,8 +6628,74 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_01.txt",
 			"words": 509,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"negotiate",
+					"fetch",
+					"clear"
+				],
+				"biomes": [
+					"forest",
+					"highland"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"comedic",
+					"music"
+				],
+				"hooks": [
+					"The god of music asked the party to free the temple from desecration.",
+					"Monkeys, carrying barrels full of gold,"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Ringleader: Friendly. Little Crazy.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "Prisoner: Imprisoned for stealing",
+						"want": "Hates its captors.",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "Musician:",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Monkey (ape stat block)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Leviathan (elephant stat block)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Drumstick: Deals 1d8 thunder damage,"
+				],
+				"rewards": [
+					"Treasure barrel: Each barrel contains 100"
+				],
+				"outcomes": [],
+				"sites": [
+					"Giant drum:",
+					"Sealed door:",
+					"Torn drum:",
+					"Water drain:"
+				]
+			}
 		},
 		"1pd2025_02": {
 			"title": "White Scales",
@@ -6066,8 +6710,70 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_02.txt",
 			"words": 454,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"negotiate"
+				],
+				"biomes": [
+					"forest",
+					"ruins"
+				],
+				"level": [
+					5,
+					10
+				],
+				"tone": [
+					"dinosaur",
+					"moral-choice"
+				],
+				"hooks": [
+					"Enormous footprints are found",
+					"A new tribe of kobolds have set up camp"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Hunter: Grumpy and introverted.",
+						"want": "Terriﬁed of his discovery: wants to kill",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "Worshipper: Cheerful.",
+						"want": "wants to ﬁnd Explosives, destroy the",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Denizens (berserker stat block)",
+						"srd_id": "berserker"
+					},
+					{
+						"name_in_text": "Koboldino (kobold stat block)",
+						"srd_id": "kobold"
+					},
+					{
+						"name_in_text": "Tyrannosaurus (tyrannosaurus stat block)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Jawbone: Missing 6 teeth (see Chest).",
+					"Explosives: Can destroy the walls of this",
+					"Crystal: Faint glow."
+				],
+				"rewards": [
+					"Chest: Each chest contains 31 gold, 2 rations"
+				],
+				"outcomes": [],
+				"sites": [
+					"Danger zone:"
+				]
+			}
 		},
 		"1pd2025_03": {
 			"title": "T-Rex Terror",
@@ -6082,8 +6788,71 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_03.txt",
 			"words": 501,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"fetch",
+					"clear",
+					"investigate"
+				],
+				"biomes": [
+					"tundra",
+					"snow_mountain",
+					"cave"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"comedic",
+					"dragon"
+				],
+				"hooks": [
+					"A dragon keeps stealing beer from the",
+					"A biologist wishes the party to obtain a",
+					"Authorities traced the distribution of",
+					"illegal powder back to this lair. Stop it!"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Addict: Can be hired in exchange for a",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Dragon (young white dragon stat block)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Frost kobold (kobold stat block)",
+						"srd_id": "kobold"
+					},
+					{
+						"name_in_text": "Yetipede (giant centipede stat block)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Icebreather",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Egg: Hatch when kept frozen for 1d4 days.",
+					"Skates: Prevent Ice effects when worn."
+				],
+				"rewards": [
+					"Beer: Worth 7 gold per barrel."
+				],
+				"outcomes": [],
+				"sites": [
+					"Wall of Frost: Transparent."
+				]
+			}
 		},
 		"1pd2025_04": {
 			"title": "High & Dry",
@@ -6098,8 +6867,84 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_04.txt",
 			"words": 559,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"negotiate"
+				],
+				"biomes": [
+					"desert"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"survival",
+					"plants"
+				],
+				"hooks": [
+					"Water reserves ran dry. Legends tell of an",
+					"eternal well within these towers of sand.",
+					"Cacti have been seen creeping towards"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Queen: Hidden. Sleeping during Day.",
+						"want": "Wants Spring to remain secret: offers",
+						"secret": ""
+					},
+					{
+						"name": "Chandra",
+						"role": "sells Goggles for 20 gold.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Vertel",
+						"role": "trades stories.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Srik",
+						"role": "",
+						"want": "",
+						"secret": "knows Towerhead eats Cactusfolk."
+					},
+					{
+						"name": "Towerhead",
+						"role": "",
+						"want": "Wants to eat their Queen.",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Cactusfolk (dryad stat block)",
+						"srd_id": "dryad"
+					},
+					{
+						"name_in_text": "Sandghost (ghoul stat block)",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "Vulture (griffon stat block)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Dowsing Twig:",
+					"Goggles: Nulliﬁes the effects of Storms.",
+					"Lever: Opens secret hatch to Spring."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"1pd2025_05": {
 			"title": "Stripped Mine",
@@ -6114,8 +6959,97 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_05.txt",
 			"words": 549,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate"
+				],
+				"biomes": [
+					"highland",
+					"cave"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"whodunit",
+					"labour"
+				],
+				"hooks": [
+					"Dwarf miners owe taxes to their",
+					"Druids have raised concerns over work",
+					"A series of burglaries pester local"
+				],
+				"npcs": [
+					{
+						"name": "Aggie",
+						"role": "Bartender.",
+						"want": "",
+						"secret": "Actually a Canary in"
+					},
+					{
+						"name": "Beardsley",
+						"role": "Old. Foggy memory.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Gear",
+						"role": "Janitor. Little crazy.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Loam",
+						"role": "Guard. Beefy.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Olem",
+						"role": "Prospector. Gleeful. Hates taxes.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Woll",
+						"role": "Smith. Jolly.",
+						"want": "",
+						"secret": ""
+					},
+					{
+						"name": "Zorin",
+						"role": "Treasurer. Greedy.",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Canaries (bat stat block)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Dwarves (berserker stat block)",
+						"srd_id": "berserker"
+					},
+					{
+						"name_in_text": "Worm (elephant stat block)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Pickhax: Magical weapon (1d10 damage).",
+					"Jewel: Each worth 223 gold."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"Rubble: Impassable."
+				]
+			}
 		},
 		"1pd2025_06": {
 			"title": "Queen in the Tree",
@@ -6130,8 +7064,65 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_06.txt",
 			"words": 555,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"clear",
+					"negotiate",
+					"defend"
+				],
+				"biomes": [
+					"forest"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"insect",
+					"factions"
+				],
+				"hooks": [
+					"Farmers located a young ant colony. Kill",
+					"Honeydew is a highly coveted commodity.",
+					"The ant queen calls for heroes to help set"
+				],
+				"npcs": [
+					{
+						"name": "",
+						"role": "Queen: Steel-like skin. Attacks thrice.",
+						"want": "Wishes to create a",
+						"secret": ""
+					},
+					{
+						"name": "",
+						"role": "Weavers: Caring.",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Ants (goblin stat block)",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "Greenﬂies (kobold stat block)",
+						"srd_id": "kobold"
+					},
+					{
+						"name_in_text": "Ladybugs (harpy stat block)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Honeydew: Drops count as ration, worth 53"
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"1pd2025_07": {
 			"title": "Church of Worms",
@@ -6146,8 +7137,77 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_07.txt",
 			"words": 523,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"clear"
+				],
+				"biomes": [
+					"plains",
+					"ruins"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"horror",
+					"curse"
+				],
+				"hooks": [
+					"Holy acolytes were sent to rid this church",
+					"Wooden crosses ordered at this church",
+					"Last night, molemen were seen roaming"
+				],
+				"npcs": [
+					{
+						"name": "Lupine",
+						"role": "Archpriest. Highly pious.",
+						"want": "Offers to coat one weapon in Silver for",
+						"secret": ""
+					},
+					{
+						"name": "Barker",
+						"role": "Carpenter and Acolyte. Industrious. Loyal.",
+						"want": "Grants 200 gold for every Nest destroyed,",
+						"secret": ""
+					},
+					{
+						"name": "Sigmund",
+						"role": "",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Bloodworms (skeleton stat block)",
+						"srd_id": "skeleton"
+					},
+					{
+						"name_in_text": "Acolytes (acolyte stat block)",
+						"srd_id": "acolyte"
+					},
+					{
+						"name_in_text": "Molemen (hobgoblin stat block)",
+						"srd_id": "hobgoblin"
+					},
+					{
+						"name_in_text": "Sigmund (wight stat block)",
+						"srd_id": "wight"
+					}
+				],
+				"items": [
+					"Priest corpse clutching a Silver dagger."
+				],
+				"rewards": [
+					"Grants 200 gold for every Nest destroyed,"
+				],
+				"outcomes": [],
+				"sites": []
+			}
 		},
 		"1pd2025_08": {
 			"title": "Waifs in White",
@@ -6162,8 +7222,64 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_08.txt",
 			"words": 488,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate"
+				],
+				"biomes": [
+					"marsh"
+				],
+				"level": [
+					2,
+					6
+				],
+				"tone": [
+					"gothic",
+					"mystery"
+				],
+				"hooks": [],
+				"npcs": [
+					{
+						"name": "Jonathan",
+						"role": "Charismatic. Soft-spoken.",
+						"want": "Welcomes the party to his manor.",
+						"secret": "Uses the Lantern he carries to spawn"
+					},
+					{
+						"name": "Waifs in White",
+						"role": "Spirits of the nuns once living here,",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Waifs (ghoul-like stats)",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "Bogspirits (ghoul-like stats)",
+						"srd_id": "ghoul"
+					},
+					{
+						"name_in_text": "Mossquitoes (stingbat-like stats)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"the Lantern: Cast dim light, but also",
+					"the Mask: Haunting.",
+					"Cruciﬁx: Shining silver."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": [
+					"Tower. Candle provides dim light. Cramped.",
+					"Bedroom. Comfortable."
+				]
+			}
 		},
 		"1pd2025_09": {
 			"title": "Runes in Ruin",
@@ -6178,8 +7294,64 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_09.txt",
 			"words": 566,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"rescue",
+					"clear"
+				],
+				"biomes": [
+					"highland",
+					"cave"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"runes",
+					"forge"
+				],
+				"hooks": [
+					"Pay 50 gold per Miner retrieved"
+				],
+				"npcs": [
+					{
+						"name": "Rune Guardian",
+						"role": "Grown of stone. Raspy voice. Friendly",
+						"want": "",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Miners (bandit-like stats)",
+						"srd_id": ""
+					},
+					{
+						"name_in_text": "Quarrites (goblin-like stats)",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "Forge Troll (troll-like stats)",
+						"srd_id": "troll"
+					},
+					{
+						"name_in_text": "Anvil Draugr (zombie-like stats)",
+						"srd_id": "zombie"
+					}
+				],
+				"items": [],
+				"rewards": [
+					"Pay 50 gold per Miner retrieved"
+				],
+				"outcomes": [],
+				"sites": [
+					"[1] Quarry Camp where a dozen Miners are"
+				]
+			}
 		},
 		"1pd2025_10": {
 			"title": "Blue Leprechauns",
@@ -6194,8 +7366,77 @@
 			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_10.txt",
 			"words": 564,
 			"ocr": false,
-			"status": "raw",
-			"flags": []
+			"status": "structured",
+			"flags": [],
+			"structured": {
+				"shape": [
+					"investigate",
+					"negotiate"
+				],
+				"biomes": [
+					"cave",
+					"ruins"
+				],
+				"level": [
+					3,
+					7
+				],
+				"tone": [
+					"puzzle",
+					"colour"
+				],
+				"hooks": [
+					"Dracolor turned the dungeon black &"
+				],
+				"npcs": [
+					{
+						"name": "Dracolor",
+						"role": "Flying. Vain. Acts like he doesn’t care.",
+						"want": "",
+						"secret": "Jealousy drove him to use Caskets to"
+					},
+					{
+						"name": "Dark-Webber",
+						"role": "Soft-spoken. Shadowy. Weaving her plots.",
+						"want": "Desires the light from someone’s eyes,",
+						"secret": ""
+					}
+				],
+				"monsters": [
+					{
+						"name_in_text": "Blue Mirrorfolk (kobold-like stats)",
+						"srd_id": "kobold"
+					},
+					{
+						"name_in_text": "Ash Gnomes (goblin-like stats)",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "Leprechauns (goblin-like stats)",
+						"srd_id": "goblin"
+					},
+					{
+						"name_in_text": "Dark-Webber (spider-like stats)",
+						"srd_id": "giant_spider"
+					},
+					{
+						"name_in_text": "Minotaurs (minotaur-like stats)",
+						"srd_id": "minotaur"
+					},
+					{
+						"name_in_text": "Dracolor (vampire-like stats)",
+						"srd_id": ""
+					}
+				],
+				"items": [
+					"Lantern: Beams a speciﬁc color in all four",
+					"Rubite: A metal that magically disappears",
+					"Casket: Rat-sized."
+				],
+				"rewards": [],
+				"outcomes": [],
+				"sites": []
+			}
 		}
 	}
 }
