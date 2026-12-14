@@ -425,6 +425,7 @@ static func validate() -> Array:
 	_check_monster_sprites(p)
 	p.append_array(WorldgenLines.validate())
 	p.append_array(WorldgenPeople.validate_tables())
+	p.append_array(WorldgenPlay.validate_tables())
 	return p
 
 

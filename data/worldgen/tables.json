@@ -940,5 +940,40 @@
 				}
 			]
 		}
+	},
+	"quest_play": {
+		"_doc": "Playable sidequests (scripts/worldgen/worldgen_play.gd). Every sidequest: its giver offers it ([Accept] -> stage 1), a site appears on the world map by the destination (a room built from one of `templates` with the destination region's biome), its monsters are the library entry's SRD monsters (at most max_monsters; any above the CR cap max(cr_cap_min, start_level * cr_cap_per_level) swapped for a similar one under it, biome-tagged first; fallback_monsters biome monsters when the entry names none). Clearing the site -> stage 2; reporting back to the giver -> 99 with xp_per_level * start level XP and either gold (gold_per_level range * start level) or, with item_chance, one item by weight from items.",
+		"templates": [
+			"clearing",
+			"walled",
+			"pass"
+		],
+		"max_monsters": 3,
+		"cr_cap_per_level": 0.5,
+		"cr_cap_min": 0.25,
+		"fallback_monsters": 2,
+		"reward": {
+			"xp_per_level": 100,
+			"gold_per_level": [
+				15,
+				40
+			],
+			"item_chance": 0.35,
+			"items": {
+				"healing_potion": 4,
+				"antidote": 2,
+				"potion_of_greater_healing": 1,
+				"shield": 1,
+				"studded_leather_armor": 1,
+				"longbow": 1
+			}
+		},
+		"main_story_beats": [
+			"hook",
+			"complication",
+			"reveal",
+			"confrontation",
+			"resolution"
+		]
 	}
 }

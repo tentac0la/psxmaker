@@ -65,6 +65,38 @@ static func build(kind: String, stub: Dictionary, context: Dictionary) -> Dictio
 static func offers(p: Dictionary, uid: String, sl: Dictionary, who: Dictionary, nodes: Dictionary) -> Array:
 	var out: Array = []
 	var key: String = p["_cid"] + p["_pid"]
+	var cid: String = p["_cid"]
+	var w := world(cid)
+	var role := str(p.get("role", ""))
+	# Sidequests this person gives: offer, reminder, report back (reward).
+	for q in w.get("sidequests", []):
+		if str(q.get("giver", "")) != str(p["_pid"]):
+			continue
+		var qid := "gen_%s_%s" % [cid, q["id"]]
+		var qf := "quest_" + qid
+		var st := int(GameState.get_flag(qf, 0))
+		var qs := WorldgenPlay.quest_slots(w, q)
+		qs.merge(sl)
+		var n: String = "q_" + str(q["id"])
+		if st == 0:
+			var credit := "(Adapted from \"%s\" by %s, %s.)" % [q.get("source_title", ""), ", ".join(q.get("authors", [])), q.get("license", "")]
+			out.append({"text": "[Work] %s" % qs["quest"], "next": n})
+			nodes[n] = who.merged({"text": WorldgenLines.pick("quest_offer", role, qid, qs, "%s: %s by %s; %s" % [q.get("shape", ""), qs["place"], qs["town_dest"], qs["foes"]]) + "\n" + credit,
+				"choices": [{"text": "[Accept]", "next": n + "_yes", "set": {qf: 1}}, {"text": "[Not now]", "next": "bye"}]})
+			nodes[n + "_yes"] = who.merged({"text": WorldgenLines.pick("quest_accept", role, qid, qs, "the site is marked on the world map")})
+		elif st == 1:
+			out.append({"text": "[About] %s" % qs["quest"], "next": n})
+			nodes[n] = who.merged({"text": WorldgenLines.pick("quest_reminder", role, qid, qs, "%s by %s; %s" % [qs["place"], qs["town_dest"], qs["foes"]])})
+		elif st == 2:
+			var rw: Dictionary = q.get("reward", {})
+			var give := {}
+			if rw.has("gold"):
+				give["gold"] = int(rw["gold"])
+			if str(rw.get("item", "")) != "":
+				give[str(rw["item"])] = 1
+			out.append({"text": "[Report] %s" % qs["quest"], "next": n})
+			nodes[n] = who.merged({"text": WorldgenLines.pick("quest_done", role, qid, qs, "%d XP, %s" % [int(rw.get("xp", 0)), ("%d gold" % int(rw["gold"])) if rw.has("gold") else qs["item"]]),
+				"set": {qf: 99}, "xp": int(rw.get("xp", 0)), "give": give})
 	if str(p.get("role", "")) == "companion" and not uid in GameState.roster:
 		out.append({"text": "[Ask to join]", "next": "recruit"})
 		nodes["recruit"] = who.merged({"text": WorldgenLines.pick("recruit_offer", "companion", key, sl, "%s, %s" % [str(p.get("class", "")).capitalize(), "level %d" % int(p.get("level", 1))]),

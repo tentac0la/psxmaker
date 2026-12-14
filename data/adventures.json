@@ -644,7 +644,19 @@
 			"gen_example_t6",
 			"gen_example_t7",
 			"gen_example_t8",
-			"gen_example_t9"
+			"gen_example_t9",
+			"gen_example_q1",
+			"gen_example_q2",
+			"gen_example_q3",
+			"gen_example_q4",
+			"gen_example_q5",
+			"gen_example_q6",
+			"gen_example_q7",
+			"gen_example_q8",
+			"gen_example_q9",
+			"gen_example_q10",
+			"gen_example_q11",
+			"gen_example_q12"
 		],
 		"flags": {
 			"chapter": 1,

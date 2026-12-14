@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_5a5mb"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_1bq1c"]
+[ext_resource type="Texture2D" path="res://art/textures/acg_cobble/000.png" id="3_b0trx"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_x84n4"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_castle_castlewalls/012.png" id="5_gwjy6"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="6_u4lxx"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="7_qd01l"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="8_yphgx"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="9_dskdm"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_a11l4"]
+vertices = PackedVector3Array(-3.3999996, 0.5, -9.4, -3.3999996, 0.5, -7.8999996, -1.8999996, 0.5, -7.3999996, 1.6000004, 0.5, -7.1499996, 3.3500004, 0.5, -7.3999996, 3.3500004, 0.5, -9.4, -2.3999996, 0.5, -5.1499996, -1.3999996, 0.5, -4.8999996, 1.1000004, 0.5, -3.3999996, 2.1000004, 0.5, -4.3999996, -1.3999996, 0.5, -3.6499996, 2.8500004, 1.25, -6.3999996, 2.8500004, 1.25, -5.6499996, 3.3500004, 1.25, -5.6499996, 3.3500004, 0.5, 5.3500004, 3.3500004, 0.5, 4.8500004, 2.3500004, 0.5, 4.8500004, 1.6000004, 0.5, 5.6000004, -1.8999996, 0.5, 7.1000004, -1.1499996, 0.5, 9.6, 1.6000004, 0.5, 8.1, -1.8999996, 0.5, 5.3500004, 3.3500004, 0.5, -1.1499996, 3.3500004, 0.5, -1.8999996, 2.1000004, 0.5, -1.6499996, 1.3500004, 0.5, -0.6499996, -3.3999996, 0.5, 4.8500004, 1.8500004, 0.5, 4.1000004, -2.6499996, 0.5, 7.8500004, -3.3999996, 0.5, 7.8500004, -3.3999996, 0.5, 9.35, 1.8500004, 0.5, 2.8500004, 2.8500004, 0.5, 2.1000004, 1.6000004, 0.5, 1.1000004, 1.1000004, 0.5, -2.6499996, -1.8999996, 0.5, -2.6499996, 3.3500004, 0.5, 9.35, 3.3500004, 0.5, 8.35, -3.3999996, 0.5, -2.6499996, 2.6000004, 1.25, 0.10000038, 3.3500004, 1.25, 0.35000038, 3.3500004, 1.25, -0.14999962, 2.6000004, 1.25, 6.3500004, 2.6000004, 1.25, 7.3500004, 3.1000004, 1.25, 7.3500004, 3.1000004, 1.25, 6.3500004)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(7, 6, 2), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 3), PackedInt32Array(3, 7, 2), PackedInt32Array(8, 10, 7), PackedInt32Array(13, 12, 11), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(18, 21, 19), PackedInt32Array(19, 21, 20), PackedInt32Array(20, 21, 17), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 25), PackedInt32Array(17, 21, 26), PackedInt32Array(17, 27, 16), PackedInt32Array(30, 29, 28), PackedInt32Array(33, 32, 31), PackedInt32Array(24, 25, 34), PackedInt32Array(34, 25, 10), PackedInt32Array(10, 25, 35), PackedInt32Array(37, 36, 20), PackedInt32Array(20, 36, 19), PackedInt32Array(28, 18, 30), PackedInt32Array(30, 18, 19), PackedInt32Array(35, 25, 38), PackedInt32Array(38, 25, 33), PackedInt32Array(38, 33, 26), PackedInt32Array(26, 33, 17), PackedInt32Array(10, 8, 34), PackedInt32Array(27, 17, 31), PackedInt32Array(31, 17, 33), PackedInt32Array(41, 40, 39), PackedInt32Array(45, 44, 42), PackedInt32Array(42, 44, 43)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2p28x"]
+render_priority = 0
+shader = ExtResource("2_1bq1c")
+shader_parameter/albedo_tex = ExtResource("3_b0trx")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2xev1"]
+render_priority = 0
+shader = ExtResource("2_1bq1c")
+shader_parameter/albedo_tex = ExtResource("5_gwjy6")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = null
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[node name="gen_example_q10" type="Node3D" unique_id=130731332]
+script = ExtResource("1_5a5mb")
+music = "explore"
+ambient_color = Color(0.6901961, 0.6901961, 0.7529412, 1)
+ambient_energy = 0.65
+sun_energy = 0.75
+sun_color = Color(1, 0.9411765, 0.8156863, 1)
+background = Color(0.15686275, 0.1882353, 0.21960784, 1)
+events = PackedStringArray()
+title = "Tower of Greatsong"
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1856703338]
+navigation_mesh = SubResource("NavigationMesh_a11l4")
+
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=1348424228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(8, 0.5, 20)
+material = SubResource("ShaderMaterial_2p28x")
+script = ExtResource("4_x84n4")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_b0trx")
+
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=65359397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.5, 0)
+use_collision = true
+size = Vector3(0.4, 3, 20)
+material = SubResource("ShaderMaterial_2xev1")
+script = ExtResource("4_x84n4")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+texture = ExtResource("5_gwjy6")
+
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=211875198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.5, 0)
+use_collision = true
+size = Vector3(0.4, 3, 20)
+material = SubResource("ShaderMaterial_2xev1")
+script = ExtResource("4_x84n4")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+texture = ExtResource("5_gwjy6")
+
+[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=836377838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10.2)
+use_collision = true
+size = Vector3(8, 3, 0.4)
+material = SubResource("ShaderMaterial_2xev1")
+script = ExtResource("4_x84n4")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+texture = ExtResource("5_gwjy6")
+
+[node name="WallS1" type="CSGBox3D" parent="Geometry" unique_id=1984818238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.5, 10.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_2xev1")
+script = ExtResource("4_x84n4")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+texture = ExtResource("5_gwjy6")
+
+[node name="WallS2" type="CSGBox3D" parent="Geometry" unique_id=239829699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.5, 10.2)
+use_collision = true
+size = Vector3(2.5, 3, 0.4)
+material = SubResource("ShaderMaterial_2xev1")
+script = ExtResource("4_x84n4")
+color_a = Color(0.3529412, 0.3529412, 0.4, 1)
+color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
+texture = ExtResource("5_gwjy6")
+
+[node name="Scenery0" type="Node3D" parent="Geometry" unique_id=1939284809]
+transform = Transform3D(0.16684878, 0, 0.9859825, 0, 1, 0, -0.9859825, 0, 0.16684878, -2.7587087, 0, 5.692194)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery1" type="Node3D" parent="Geometry" unique_id=1938319034]
+transform = Transform3D(-0.12420449, 0, 0.99225664, 0, 1, 0, -0.99225664, 0, -0.12420449, 3.026897, 0, -5.9876623)
+script = ExtResource("6_u4lxx")
+prop = "castle_siege_ballista"
+
+[node name="Scenery2" type="Node3D" parent="Geometry" unique_id=1616953331]
+transform = Transform3D(-0.45230314, 0, -0.89186424, 0, 1, 0, 0.89186424, 0, -0.45230314, -3.1710048, 0, -6.6602306)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery3" type="Node3D" parent="Geometry" unique_id=1400316525]
+transform = Transform3D(-0.04818479, 0, -0.9988384, 0, 1, 0, 0.9988384, 0, -0.04818479, 2.8773928, 0, 6.902561)
+script = ExtResource("6_u4lxx")
+prop = "castle_siege_ballista"
+
+[node name="Scenery4" type="Node3D" parent="Geometry" unique_id=1375768254]
+transform = Transform3D(-0.83554673, 0, -0.5494194, 0, 1, 0, 0.5494194, 0, -0.83554673, -3.3285837, 0, 5.8974705)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery5" type="Node3D" parent="Geometry" unique_id=1072774456]
+transform = Transform3D(-0.9549661, 0, -0.2967149, 0, 1, 0, 0.2967149, 0, -0.9549661, 3.0459156, 0, 0.17034626)
+script = ExtResource("6_u4lxx")
+prop = "castle_siege_ballista"
+
+[node name="Scenery6" type="Node3D" parent="Geometry" unique_id=740694374]
+transform = Transform3D(0.15824796, 0, -0.9873994, 0, 1, 0, 0.9873994, 0, 0.15824796, -2.529874, 0, -3.8862095)
+script = ExtResource("6_u4lxx")
+prop = "castle_rocks_small"
+
+[node name="Scenery7" type="Node3D" parent="Geometry" unique_id=186199485]
+transform = Transform3D(0.28447938, 0, 0.9586822, 0, 1, 0, -0.9586822, 0, 0.28447938, 2.9731412, 0, 1.3329906)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery8" type="Node3D" parent="Geometry" unique_id=981163380]
+transform = Transform3D(0.61265963, 0, 0.79034686, 0, 1, 0, -0.79034686, 0, 0.61265963, -2.9060001, 0, -7.0516114)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery9" type="Node3D" parent="Geometry" unique_id=794951508]
+transform = Transform3D(0.6505215, 0, 0.7594878, 0, 1, 0, -0.7594878, 0, 0.6505215, 2.5117939, 0, -3.0801392)
+script = ExtResource("6_u4lxx")
+prop = "castle_rocks_small"
+
+[node name="Scenery10" type="Node3D" parent="Geometry" unique_id=1624488401]
+transform = Transform3D(0.5167915, 0, -0.8561113, 0, 1, 0, 0.8561113, 0, 0.5167915, -3.2393456, 0, -5.60569)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery11" type="Node3D" parent="Geometry" unique_id=190364869]
+transform = Transform3D(-0.51025385, 0, 0.86002386, 0, 1, 0, -0.86002386, 0, -0.51025385, 2.9969292, 0, 1.1492367)
+script = ExtResource("6_u4lxx")
+prop = "castle_flag_banner_long"
+
+[node name="Scenery12" type="Node3D" parent="Geometry" unique_id=1006108277]
+transform = Transform3D(0.6186364, 0, 0.7856774, 0, 1, 0, -0.7856774, 0, 0.6186364, -3.2595434, 0, 6.56995)
+script = ExtResource("6_u4lxx")
+prop = "castle_rocks_small"
+
+[node name="Scenery13" type="Node3D" parent="Geometry" unique_id=284236054]
+transform = Transform3D(0.8795114, 0, 0.47587782, 0, 1, 0, -0.47587782, 0, 0.8795114, 3.3709059, 0, 3.4135818)
+script = ExtResource("6_u4lxx")
+prop = "castle_siege_ballista"
+
+[node name="Foe0" type="Marker3D" parent="." unique_id=1062847560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+script = ExtResource("7_qd01l")
+unit_id = "giant_bat"
+group = "site"
+
+[node name="Start" type="Marker3D" parent="." unique_id=1402922139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.8)
+script = ExtResource("8_yphgx")
+
+[node name="ToMap" type="Marker3D" parent="." unique_id=1274007662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6)
+script = ExtResource("9_dskdm")
+to_room = "@world_map"
+to_spawn = "at_q10"
+label = "World map"
+radius = 1.2

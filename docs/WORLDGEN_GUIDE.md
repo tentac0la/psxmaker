@@ -115,6 +115,15 @@ Route travel costs are in `world.json` `routes` but are not yet charged when you
 - **Companions.** "Recruitable companions per nation" people with role `companion` copy an existing class companion
   (fighter, wizard…) at the start level; they wait in their nation's settlements ([Ask to join] → recruit event).
   "Companions at the start" more from the start nation travel with you from the camp (the adventure's `companions`).
+- **Sidequests you can play** (`tables.json` `quest_play`). Each generated sidequest becomes quest `gen_<id>_q<N>` in
+  `data/quests.json` (named after its library source, credited to its authors; the giver's offer also shows the credit):
+  its giver offers it ([Work] → [Accept] → stage 1), a site appears on the world map by the destination (a map node
+  shown once the quest is taken) leading to room `gen_<id>_q<N>`, built from a template (`clearing`, `walled`, `pass`)
+  in the destination region's biome with the entry's SRD monsters (at most `max_monsters`; any above the CR cap for the
+  start level swapped for a weaker one of the biome). Clearing the site → stage 2 (`auto` on `<room>_cleared`);
+  [Report] to the giver → 99 with XP and gold or an item (`reward`). Stage text: line banks `quest_stage_1/2/99`.
+- **Main storyline**: `world.json` `main_story` (placeholder beats from `quest_play.main_story_beats`) and quest
+  `gen_<id>_main` with one stage per beat. Nothing starts it: that's yours to wire.
 - **Line banks** (`data/worldgen/lines.json`, shipped empty): every generated line comes from a beat × role list with
   `{npc}`, `{town}`, `{region}`, `{nation}`, `{faction}`, `{item}`, `{quest}`, `{place}`, `{giver}`, `{player}` slots.
   An empty list gives `[PLACEHOLDER <beat>/<role>]` plus a bracketed pointer (where to go), so the world is playable
@@ -175,6 +184,6 @@ Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (wo
 2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
 3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
-6. (Sidequest records from the CC BY-SA library are done; still to do:) plots from plot-skeleton tables (hook, complication, reveal, confrontation, resolution) and quests from quest-shape tables, using the quest/event/dialogue formats; line banks keyed by beat and role with `{npc}`, `{town}`, `{item}`, `{faction}` slots; an "Author pass" view listing generated text by status; quest interiors from builder-made room templates.
+6. (Sidequests are playable, line banks exist, the main story is a slot.) Still to do: plots from plot-skeleton tables filling the main story; shape-specific stages (escort, rescue, negotiate with a site NPC); an "Author pass" view listing generated text by status.
 7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.
 8. A `--worldgen-test` (the name `--campaign-test` is already taken by campaigns.json) that generates a fixed-seed campaign, validates it and plays camp → first town → first quest; COOKBOOK recipes.
