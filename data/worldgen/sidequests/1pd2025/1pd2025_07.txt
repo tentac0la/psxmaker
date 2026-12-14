@@ -1,0 +1,84 @@
+Church of                           orms
+  How do adventurers hear of this church?                 Which groups call the church their home?
+
+➢ Holy acolytes were sent to rid this church          Bloodworms (skeleton stat block)
+  of vampires. They never returned. Why?                Arm-sized. Hostile. Eat Timber, drink blood.
+➢ Wooden crosses ordered at this church                 Have no reﬂection. Mutated from wood
+  appear hollow and chewed. Investigate.                worms by eating vampire corpses.
+➢ Last night, molemen were seen roaming               ➢ Vulnerable to Silver.
+  this graveyard. Turn them in. Alive.                Acolytes (acolyte stat block)
+                                                       Introverts. Avoid moonlight. Speak in
+         What’s found around here?                     whispers. Turn hostile if Lupine or any
+Coﬃns searched yield a random result (d4):             acolyte is found dead.
+
+  1. Bloodworms eating a vampiric corpse              ➢ Cursed to become Molemen while in
+     drilled by a Timber cruciﬁx. Four attack.          moonlight. Eating Bloodworms makes
+  2. Emptied worm-nest in a priest’s corpse.            this transformation permanent.
+  3. A secret passage to the tunnels.                 Molemen (hobgoblin stat block)
+  4. Priest corpse clutching a Silver dagger.          Human-sized moles. Slow. Blind; sense
+Nests hiss when Silver is nearby. Hatches              tremors. Won’t go out. Hostile if forced to.
+ 2 Bloodworms at the toll of midnight, until          ➢     Immune to non-Silver weapon damage.
+ the nest is destroyed. As long as any nest
+ persists, the troubles at the church remain.                  Who are the important ﬁgures?
+Silver coating is useful to combat                    Lupine (acolyte stat block)
+  Bloodworms and Molemen. Triples the                  Archpriest. Highly pious. Avoided the curse.
+  monetary value of objects it coats.                 ➢ Killed the vampires once living here.
+Timber items have 1/2 chance to crumble               ➢ Knows how Acolytes were cursed. Only
+  upon touch: hollowed out by Bloodworms.               reveals this to true believers of faith.
+                                                      ➢ Offers to coat one weapon in Silver for
+      Wandering around the church (d4)                  ﬁve times that weapon’s gold value.
+                                                      ➢ Unlocks any locks in church with her key.
+    the bell rings: 3 Bloodworms crawl from
+               the ground and attack                  Barker (acolyte / hobgoblin stat block)
+                                                       Carpenter and Acolyte. Industrious. Loyal.
+   one Coﬃn, half-revealed from the ground
+                                                      ➢ Distrusts Sigmund openly.
+                                                      ➢ Grants 200 gold for every Nest destroyed,
+    2 Acolytes strolling around beneath an
+                                                        as worms damage his Timber creations.
+    umbrella, insulting the party under their
+                     breath                           Sigmund (wight stat block)
+                                                        Half-vampire. Gravedigger. Creepy laugh.
+     the wind whispers: “Lupine, murderer”              Always burying bodies; unclear whose.
+                                                      ➢ Assumes any answer is found in Coﬃns.
+                                                      ➢ Promises to lift Acolytes’ curse if Lupine
+                                                        is murdered, as she killed his father.
+                                                 16
+                                              Belltower. Timber ladder
+                                              leads to one Nest and
+                                              2 Bloodworms.
+
+                                                   Secret Chamber. Dark.
+                                                   Drinking from its silver water
+                Roof. Made of Timber.
+                                                   curses you as it did the
+                4 Bloodworms crawl
+                                                   Acolytes.
+                around a Nest.
+                                                               Workshop. Barker
+Church. Timber furniture.                                      carpenting Timber
+Lupine leading a sermon.                                       crosses with a
+In the puddle formed by                                        frown.
+the leaking roof corpses
+of Bloodworm ﬂoat. They
+have no reﬂection.
+
+                                                          Bedroom. 2 Acolytes
+                                                          cleaning up, quietly
+                                                          discussing their curse.
+
+                                                       Churchyard. Sigmund
+                                                       digging. Several Coﬃns
+                                                       lie buried 6 foot down.
+
+          Timber tree with
+          Nest inside
+
+                                                 Tunnels. Dark. Living
+                                                 quarters for Molemen. Their
+                                                 chest contains 273 gold.
+
+       = Timber door (unlocked)
+
+       = Metal door (locked by Lupine)
+                                         17

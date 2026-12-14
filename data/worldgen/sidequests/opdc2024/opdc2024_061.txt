@@ -1,0 +1,89 @@
+1-3 Tomb
+ 4-5 Dining Room
+   6 Wunderkabern
+1d3 Coffins
+                                 Infinity Tower                                                                                      The Tower stands like a
+                                                                                                                                     taunt to the world, Its
+                                                                                                                                     smooth, windowless
+                                                                                                                                     walls seeming to extend
+                                                                                                                                     up forever, its parapets
+                                                                                                                                     hidden in an eternal
+                                                                                                                                                                        1-3
+                                                                                                                                                                        Small (1d6)
+                                                                                                                                                                     1 Centipedes
+                                                                                                                                                                                       Encounters
+                                                                                                                                                                                             4-5
+                                                                                                                                                                                             Medium (1d3)
+                                                                                                                                                                                             Giant Bats
+                                                                                                                                                                                                                   6
+                                                                                                                                                                                                                   Large (1)
+                                                                                                                                                                                                                   Gargoyle
+Enchanted Weapon            17                                                                                                       bank of clouds.
+                                                                                 17                                                                                  2 Goblins               Giant Crabs           Ogre
+ 1-3 Library                                                                                                                         The doors of the Tower
+                                                                                                                                     stand open, and dark.           3 Mediums*              Crocodiles            Owlbear
+                                                          16
+ 4-5 Counting Room          16                                                                                                       None who have entered           4 Giant Rats            Ghouls                Gelatinous Cube
+                                                                                                                                     have ever been seen to
+   6 Bed Chamber                                                                                                                     leave.                          5 Skeletons             Wood Golems           Wyvern
+1d6 Chests. Trap.                                                                                     15                                                             6 Stirges               Harpies               Unicorn
+Puzzle Clue on wall
+                                                                                                                                15    1-3 Sauna                 *Mediums each carry a lantern and dagger and know one
+ 1-3 Cheese Works           14                                                                                                                                  spell. They maintain the tower, but don’t know what it does.
+                                                                                      14                                              4-5 Organ Room
+ 4-5 Scriptorium
+                                                                                                                                        6 Throne Room                     Doors                               Traps
+   6 Observatory
+                                                                                                                                     Large Monster                   1 Oak, Free                       1 20’ Pit
+1d6 Small Monsters                                                                                             13                    1d6 Small Monsters
+                                                                                                                                                                     2 Oak, Stuck                      2 10’ Pit with Spikes
+ 1-3 Belfry                                                                                                                     13    1-3 Brewery                    3 Oak, Locked                     3 Falling Block
+                                            12
+ 4-5 Mural                                                                                                                            4-5 Cheese Cellar              4 Portcullis, Heavy: 4            4 Sleeping Gas
+                            12
+   6 Fountain                                                                                                                           6 Bathhouse                    people to lift
+                                                                                                                                                                                                       5 Corrosive Gas
+                                                                 9                                                                                                   5 Portcullis, Locked
+Trap. Puzzle Clue                                                                                10                                  1d3 Chests                                                        6 Teleport, roll 3d6 for
+                                                                                                                    11
+                                           8                                                                                                                         6 Stone, Hidden                     location. Pick on 18
+ 1-3 Sewer                  9                                                                                                   11    1-3 Pantry
+ 4-5 Bathhouse                                                                    7                                                   4-5 Jail Cell                      Chests                              Coffins
+                                                                                                                         Trap
+   6 Fighting Pit                                                                                                                       6 Chapel                     1 Pit Viper or Insect             1 Wraith or Grey Ooze
+                                                                                                                                                                       Swarm
+1d3 Medium Monsters                                                                                                                  1d3 Medium Monsters                                               2 Enchanted Weapon or
+                                                                                                                     6                                               2 1d6x100gp                         Shield
+ 1-3 Bedroom                8                         5                                                                         10 Warp. When intruders              3 Rusty Key                       3 1d3 Potions or Spell
+                                                                                                                                   cross this point, the
+ 4-5 Gym                                                                                                                           contents of all upstairs            (One Use)                         Scrolls
+   6 Beetle Farm                                                                                                                   rooms are silently reset.         4 1d3 Wheels of                   4 Jewely Worth
+                                                                                                                                                                       Unicorn Cheese*                   2d6x100gp
+Empty                                                                                                                           7     1-3 Hidden Stash
+                                                                                                                                                                     5 Puzzle Clue                     5 2d6x100gp
+ 1-3 Bunkroom               5 Trap                                                                                                    4-5 Armoury
+                                                                                                                4                                                    6 1d3 Puzzle Tokens               6 1d6 Puzzle Tokens
+ 4-5 Forge                                                                                                                              6 Trap Reset Room
+                                                                      2                                                                                         *If the eater is able to eat and keep down 1/6 of a wheel of the
+   6 Theatre                                                                                                                         1d3 Chests                 glittery cheese, they will be able to teleport up to 360’ once.
+1d6 Small Monsters and                                                                                                          6     1-3 Privy                                             Jewelry
+1d3 Chests                                                                             1                                              4-5 Furnace               1.   Crown       6. Book           11. Bowl            16. Ring
+                            3                                                                                                           6 Garden                2.   Sceptre     7. Skull          12. Censer          17. Glasses
+ 1-3 Torture Room                                 3                                                                                                             3.   Mask        8. Bell           13. Beaker          18. Goblet
+ 4-5 Laboratory                                                                                                                      Puzzle Clue on wall        4.   Dagger      9. Candle         14. Dentures        19. Lantern
+                                                                                                                                                                5.   Robe        10. Reliquary     15. Glass Eye       20. Pottery
+   6 Tomb                                                                                                                       4     1-3 Skullery
+Large Monster & Coffin                                                                                                                4-5 Unicorn Dairy                        Puzzle Tokens and Clues
+                                                                                                                                        6 Bowling Alley         Each Puzzle Token can only be found once.
+The tower is constructed of seamless pale stone with no                                                                                                         In order to activate the teleport pad, the tokens must be
+windows. The exterior is seventy feet wide by a hundred long,                    1                         2                         1d6 Small Monsters
+                                                                                                                                                                placed in the sockets in the following order:
+and it seems to extend infinitely into the sky and earth. The
+corridors within are ten feet wide, constructed of pale, seamless         Entrance. This door         Teleportation Pad. A circle of sockets, each large        1.   Yellow Bull       5.    Red Mirror        9. Blue Fungus
+stone. The scent of the place is a lingering rancidness of gamey          continues to lead to        enough to fit a puzzle stone, rings a complex sigil.      2.   Red Lantern       6.    Blue Wheat        10. Yellow Bat
+milk.                                                                     the outside until           Once all twelve puzzle stones are in the correct          3.   Blue Tree         7.    Yellow Lion       11. Red Fan
+                                                                          intruders cross the         place, the pad will activate. Anyone standing on          4.   White Skull       8.    White Heart       12. White Hand
+The space inside is an infinite series of alternate versions of the       Warp, at which point        the pad will be instantly transported to any
+same floor, randomly mutated. The first time each room is                 it connects to the          location they can name. Doing so teleports the            Puzzle Clues are scrolls which show three tokens in correct
+entered, roll for its contents and type.                                  corridor shown here.        puzzle stones randomly throughout the tower.              counter-clockwise order.
+                       Created by Robin Gibson: www.MetalSnail.net. This work is released under a Creative Commons Attribution-ShareAlike 4.0 International license: https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,0 +1,82 @@
+White Scales
+     How do adventurers ﬁnd this place?                     What’s found around here?
+
+➢ A dragon keeps stealing beer from the            Egg: Hatch when kept frozen for 1d4 days.
+  local population, making them sad.               Freezer: Magically freezes items. Creatures
+➢ A biologist wishes the party to obtain a           (partially) inside it take 2d6 cold damage
+  dragon egg (for science of course).                per round. Only carriable by two.
+➢ Authorities traced the distribution of           Hoard: The Dragon can locate any piece of
+  illegal powder back to this lair. Stop it!        her hoard after it’s stolen from her. No-one
+                                                    can carry more than one barrel.
+           Who dwells these parts?                 ➢ Beer: Worth 7 gold per barrel.
+                                                   ➢ Mushroom: Illegal! Consuming one gives
+Dragon (young white dragon stat block)               a vision of wingless Dragon plummeting
+ Won’t attack anyone carrying Eggs.                  down (clue to Wings weakness).
+ Protects her Hoard until losing 2/3 health;       ➢ Powder: Illegal! Deteriorates fast if not
+ then she’ll summon 3 Icebreather and ﬂee            cooled. Snorting it before combat
+ the cave. She has the following                     doubles the chance of a critical during it.
+ weaknesses:                                       Ice: Movement speed on ice is halved.
+➢ Wings: If damaged after losing                     Stepping on the ice requires a succesful
+  1/3 health, loses her ﬂying speed.                 save or falling prone. Melted by heat.
+➢ Belly: If dealt any damage, double it.           Skates: Prevent Ice effects when worn.
+➢ Head: If dealt critical damage, loses her
+                                                   Wall of Frost: Transparent. An hour of heat
+  breath weapon permanently.
+                                                    melts the wall, enabling access to anything
+Frost kobold (kobold stat block)                    beyond.
+  White scales. Won’t slide on Ice. Armor
+  covers just their belly (clue to Belly
+  weakness). Flees to Dragon if their                       Cave Encounter Table (d4)
+  numbers are halved.
+                                                       4 Yetipedes stealing an Egg together.
+➢ Addict: Can be hired in exchange for a
+  part of Hoard.
+                                                       2 Addicts trying to sell stolen Skates.
+➢ Icebreather: Once: deals 2d6 cold
+  damage in a cone, or half as much if
+                                                       icy winds moaning through the cave
+  dodged. Investigating a dead Icebreather
+                                                         deal 1d6 cold damage to players
+  reveals Head weakness.
+                                                              without warm clothes.
+Yetipede (giant centipede stat block)
+ Turns the ground it walks on into Ice.                3 Icebreathers drinking from a Beer
+ Consuming one provides resistance to cold            barrel while bringing it to the entrance.
+ damage for an hour.
+
+                                               8
+                                                            The Hoard, with
+                                                            mesmerizing
+                                                            odors, protected by
+                                                            a stoned Dragon.
+                                                            She can ﬂy around
+                                                            this cave and even
+                                                            escape through a
+                                                            crack in the ceiling.
+    2 Wall of Frosts
+    protecting 3 chests.
+    These contain:
+    ● a Powder portion
+    ● 2 pair of Skates                   (Ice)
+    ● 153 gold
+
+                                    2 Icebreathers
+                                    painting a
+                                    mural.
+
+2 Frost kobolds caring for
+4 Eggs. 2 Icebreathers                                               4 hungry
+guarding them. Freezer is                                            Frost kobolds
+                                 (Ice)                               cooking a
+buzzing in corner.
+                                                                     Yetipede.
+
+6 Frost kobolds
+drinking loudly, but
+also keeping an eye                              4 cautious Addicts
+out for intruders.                               tending to a batch of
+                                                 Mushrooms.
+
+     4 hostile Yetipedes                 This one is ﬂeeing! Catch
+     eating a corpse.        9
+                                         her for information!

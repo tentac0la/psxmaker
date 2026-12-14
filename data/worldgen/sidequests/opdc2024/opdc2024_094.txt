@@ -1,0 +1,74 @@
+The Monastery of Theraan
+                                                                         By NE Saume
+Background
+      -     In the Monastery of Theraan, backward-evolution is regarded as an ideal. Monks strive to turn in to more and more ancient life forms
+      -     Recently a schism has wreaked havoc in the monastery: Conflicting beliefs on the proper path of regression escalated and turned violent
+      -     Mammalians believe that proper regression should be into mammals, while the newer Sarcopterians believe, that fish are the proper path
+
+Evolution Effects / Random NPC Traits
+
+ D6        Plant Evolution                  Fish Evolution             Mammal Evolution                  2D6        Random Events / Encounters
+ 1         Bark skin                        Dimly glowing esca         Antlers                           2-3        Fire. Yanis burns the Study
+ 2         Edible leave hair                Scales                     Long fangs                        4-5        Save against random Plant Evolution
+ 3         Grow regenerating berries        Gills                      Dense fur                         6-8        2d4 Monks of opposing sides, in battle
+ 4         Attract insects through odor     Interdigital webbing       Longer arms                       9-10       Save against one random trait of Fish or
+ 5         Grow lianes                      Swim bladder               Rodent teeth                                 Mammal Evolution
+ 6         Slimy, slippery, wet skin        Shark teeth                Tail                              11-12      1 wounded monk
+
+      Dungeon Key
+      1.    Entrance. Archway. Broken glass and wood. Circular
+            engravings of evolutionary development (from primitive
+            mammals to humans, back to primitive mammals)
+      2.    Watch Tower
+                  a. Bottom Floor. Dead monks with animal
+                       (mammal) heads. One body is wearing a Ring of
+                       Shapechange (That body loses all animal traits
+                       when removed)
+                  b. Top Floor. No walls. Intricate golden chains
+                       hang from the ceiling. Nyagu (Fish head) is
+                       trying to calm himself down here. He was
+                       injured by Amelia and killed the monks in 3a.
+                       Amelia and Nyagu are in a stalemate. He stole
+                       the Hammer of Ondra from 2b and carries it
+                       visibly. Wants to get the Liquid Gold from the
+                       Ancestor Shrine, to repair the 3rd bell and revert                        wants to end all the practices here and is in the process of
+                       mammal evolution                                                          stacking all the books in the study, to burn them and
+      3.    Garden. Beautifully tended little trees and flower beds.                             thinking loudly about how to escape afterwards and how
+            Pond with little fish. Fish have subtle human traits (like                           to deal with the surviving monks
+            fingers, eyes or drowned from lack of gills)                                   10.   Shrine. Pillars, pillows, mostly empty. Simple and
+      4.    Ancestor Shrine. Underground. Piles of dead                                          refined. 3 Sarcopterians and 3 Mammalians are
+            Sarcopterians Stone floor and walls serve as sealed graves,                          currently fighting here. One Mammalian is wearing a
+            where bodies are pushed into. One grave contains no body,                            Porcupine leather armor, one of the Sarcopterians is
+            but floating, Liquid Gold (worth 600 gp). Amelia (goat                               wielding a Shark Jaw Sword
+            head) is prostrating in prayer. Destroyed the third bell.                      11.   Inner Garden. 2d4 bulbous, colorful fruits, ready for
+            She was injured by Nyagu                                                             harvest, the fruits have random effects (d4: (1) temporary
+      5.    Main Hall. Lavish golden chains, bells, statues with                                 random Plant evolution for 1d4 hours (2) as healing potion
+            human features and paintings. Tired elder monk Mirano                                (3) strengthening (4) as speed potion)
+            (almost complete ape transformation) collects and mourns                       12.   Kitchen. Dirty, stinks. Ladle of the Plague (not cleaned
+            the dead bodies here. Has difficulties responding from his                           for 100 years) lies here.
+            sorrow                                                                         13.   Dormitories. Simple rooms with floor beds. Entrance
+      6.    Training Hall. Constantly lit, magical fireplace.                                    has been trapped. 4 Sarcopterians claim to have taken
+            Quarterstaffs line the walls. Rythmic booming from                                   two hostages. Terms for release: (1) Amelia must die as
+            Dorians punches in the courtyard is audible. Among the                               revenge (2) Sarcopterian and Mammalian teachings must
+            quarterstaffs is one Fiery Quarterstaff                                              be regarded as equal (3) Dorian and Nyagu must leave
+      7.    Training Courtyard. Ground covered by springy sand,                                  (they fear the former, the latter is too radical). They will
+            that reverberates and springs from movements. Dorian                                 call on everyone who approaches, before they trigger the
+            (Moose antlers, gorilla arms) has been training here for                             trap and try to negotiate, warning them not to get too
+            five days in a row (no break), ignoring the killings. His                            close. The hostages are elder monks Malfan (gorilla body,
+            punches make the entire sand spring up                                               very old) and Hakim (Whale shark face with large
+      8.    Pagoda. Eldest monk Phom’Dren meditated until she                                    mouth), who are not real hostages, but act like hostages, to
+            turned into a giant tree, that grew upward through the                               force negotiations, as they are liked by most and tired of
+            entire pagoda                                                                        the bloodshed
+                  a. Bottom Floor. Decorated with chains, bells                            14.   Bell Tower
+                       and vases. Tree trunk growing through roof                                      a. Bottom Floor. Little chest containing 106 gp
+                  b. Middle Floor. 2d4 Sarcopterians are                                                    on a table
+                       currently gnawing at the tree, trying to fell it                                b. Top Floor. No walls. Intricate golden chains
+                  c. Top Floor. Cushionings for meditation.                                                 hang from the ceiling. Three large bells. If rung,
+                       Meditating for 1h applies a random Plant                                             using the Hammer of Ondra: (1st) reverts all fish
+                       Evolution effect                                                                     evolution traits (2nd, if rung three times) Wakes
+      9.    Study. Yanis (tall, alien-like, shiny skin, tentacles,                                          up eldest monk Phom’Dren as a giant, living,
+            glowing eyes) barricaded himself here. He accidentally                                          walking tree (3rd) Reverts all mammal evolution
+            evolved forwards and was therefore excommunicated. He                                           traits, currently destroyed
+            used the chaos to return and barricade himself here. He
+
+                                   This work is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

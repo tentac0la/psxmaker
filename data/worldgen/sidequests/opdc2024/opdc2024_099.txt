@@ -1,0 +1,107 @@
+This dungeon licensed under https://creativecommons.org/licenses/by-sa/4.0/
+                                                                                                                                          Level 2 (Beneath the Void Pond)
+ The Unlikely Wizard                                                                                                                                                        These skull pillars suck
+ of the Silken Caves                                                                                                                                                        in light, leaving only
+                                                                                                                                                                            darkness. They trap souls
+ These caverns are inhabited                                                                                                                                                if creatures die here.
+ by a spidery foe of crude,                                                                                                                                                 They sigh in relief if
+                                                                                                                                 15                                         destroyed.
+ eclectic taste. She spends
+ her time communing with
+ her patron demon ‘Xill’,                                                 1
+ brewing alchemical                                                                                                                                       12
+ abominations, and has                          2                                                                                                                            14
+ recently taken on an
+ apprentice.
+          The caverns are                                                                                 3
+ thoroughly trapped, in the
+ hopes that interlopers are
+ sooner caught in a web than
+ given entry into the                             5.1
+ sanctuary of Dinerva.
+ Murus is a sweet country
+ girl who could not afford                                                                                                Dinerva and                     13
+                                                                                                                   4
+ to find a tutor for magic; So,                                                                                           Murus wander the
+ she heard of the mad spider                                                                                              caves at will.
+ wizard in the caves and
+ went off to ask for her help.                                                     1: The entrance to the dank,                 A pit on the floor is full of       11: Murus’s Room. Three
+                                                                                   sticky caverns is extremely                  what appears to be boiling          Trap C’s are hidden by the
+          Dinerva gladly                                                           vertical. Large openings are                 spider eyes. Dinerva can            entrance. A hammock woven
+ accepted, and Murus learns                                                        seen, clearly dug out by wall-               activate this pit to summon         from spiderweb sits in one
+ more of alchemy and                                                               crawling creatures. Patches of               Giant Spiders forth from it.        corner, with a work desk and
+                                                                                   thick cobweb fill the room in                                                    chair against the wall.
+ spell-craft each day.                                                             various places, and tiny                     7: A shrine to Xill. On a           Alchemy supplies are on the
+ Murus’s family,                                                                   spiders scuttle away from                    pedestal before a statue of         table, and a cauldron over a
+ however, misses her.
+                            6                                                      interlopers. Light sources are               Dinerva is a floating orb made      coal pit next to a narrow vent
+                                                                                   dimmed in the dungeon                        of shadows. If destroyed, this      leading to the surface. There
+ Trap A:                                                 7                         unless the Orb in room 7 is                  releases a Lesser Demon, and        is a pleasant garden of flowers
+                                                                                   destroyed.
+ Invisible                                                                                                                      light sources in the caves go       at the far end, being lit by the
+ Spiderwebs that                                                                   2: This ground-level tunnel is               back to normal.                     light from Milk Spiders
+ become visible                                                                    a short pathway meant to trap                                                    scattered about the room. The
+                                                                                   interlopers; The passage is                  8: The Void Pond. A pool of         shelf contains a potion that
+ once touched.                                                                     covered with Trap A.                         pure shadow on the ground.          grants permanent wall-
+ Require help to 5.2                                  Murus Loot:                                                               This pond leads to the ceiling      walking at the cost of a
+ escape and are                                       Gloves that let              3: This passage is 10’ off of the            of room 12. Anything that’s         painful transformation and
+ flammable.                                           you cast Web                 ground. Inside is nothing but                dipped inside of it is              permanently sticky hands
+                                                      Rope. Whatever               more Trap A.                                 reanimated, whether it be a         (action to swap held items),
+   Trap B: A
+ hallway lined with                                   else you want to                                                          full corpse or a piece of beef      human brain in a jar,
+                                                      add.              4: At the end of the easily                             jerky. It is surrounded by 2d6      strawberry preserves, sugar,
+ bronze spikes on      8                                                navigable passage is a room                             Zombies staring into the            oatmeal, fruit, bug meat, and
+ the bottom, tipped                                                     with an empty treasure chest                            pond, waiting.                      spider milk.
+                                                      Dinerva Loot: attached to the wall with web.
+ with paralyzing                                      Widow’s Veil. A The treasure chest has Trap C
+ poison. Impossible                                   giant-spider-     inside. The floor of the room                           9: A curving hallway looping        12: In level 2, all corpses are
+ to walk through                                      sized veil that   is Trap D.                                              around the room. The floor is       brought to life as undead in
+                                                      grants sight of                                                           entirely Trap D for 25 feet in.     Dinerva’s service. A large
+ normally. The                                                                                                                  Deeper in, where it’s marked        spider-sized throne sits at the
+ halls are covered                    9.1             invisible demons 5.1, 5.2: A hallway lined with
+                                                                        Trap A and Trap B all the                               on the map, the passage is          back, woven from webbing. A
+ in Trap A.              9                            or objects.       way through.                                            filled with Trap A.                 secret passage behind it leads
+                  10.1                                                                                                          9.1:An Orc (Or equivalent           to room 13.
+                                                      Alter loot, found 6: This room is a small temple                          hostile sentient) is bound in
+ Trap C: A glyph                                      items, or         dedicated to Xill. Two dead
+ that, when                                                                                                                     webs, and will beg for help.        13: 3d4 Giant Spiders infest
+                                                      anything else as humans sit inside cells along                            He is infested with Milk            this room. It contains the
+ disturbed, spits                                     needed!           the wall; The last cell contains                        Spider eggs.                        corpses of several commoners
+ out a gout of acid,                                                    an unconscious man afflicted                                                                and three adventurers. On
+                                                                        with a horrible plague and
+ dealing a hit die of                                                   boils. Corpses have                                     10: Steep stairs lead into a        their bodies is a spell scroll,
+ damage                                                                 Adventurer Loot.                                        room with 4 pedestals, one in       adventurer loot, and 3d10x10
+ .                                                                                                                              each corner. Above each is a        coin. A pit in the center of the
+                                                                                                                                floating orb. At the far end of     room is filled with
+ Trap D: The                  10                                                                                                the room is a giant portal          spiderwebs, and a large black
+ floor is rigged to                                                                                                             with an intricate tapestry of       disc. Anything that goes
+ fall out from                                                                                                                  woven spiderweb behind it.          through the portal in room 10
+ underneath into a                                                                                                              Removing the tapestry reveals       comes out of the big black
+ pit of spiderwebs.                                                                                                             a secret passage that leads to      disc.
+                                                                                                                                Level 2. When an orb is
+                                                                                               11                               touched, it glows and               14: Dinerva’s Lab. The
+                                                                                                                                activates. Once all four are        pentagram summons a Lesser
+                                                                                                                                activated, the Portal will open,    Demon if the candles are lit
+                                                                                                                                showing only a jet black pool.      using the candles on the
+Dinerva: Huge Spider, 6 Hit Dice. ATKS:                                                                                         Going through it sends a            shrine against the south wall.
+                                                                                                                                creature to the pit in room 13.     This demon cannot leave the
+Leg Pierce, Poison Bite, Magics, can                                                                                            10.1: This passage leads to
+weave or shoot webs.                                                                                                            Level 2.                            circle without permission of
+ Opponents who fail her bite save are                                                                                                                               that which summoned it. A
+                                                                                                                                                                    Black Ooze stuck inside of a
+paralyzed and slowly are digested from Murus: Young Human Wizard. 3 Hit Dice. ATKS: Milk Spiders: Medium MISC:                                                      Zombie is strapped to a table
+within. Can walk on walls. Can speak.     Small Dagger, Magic.                                  Spiders, 1 Hit Dice.     ZOMBIE
+                                           Her dagger is poisoned; After it strikes a creature, ATKS: Minor bite,                                                   on the north wall along with
+ Black widow with a red skull on her                                                                                     SKELETON                                   2d4 Skeletons. A Black
+back instead of an hourglass. Fears fire, they lose their sense  of direction. Can  walk on     Minor poison.            BLACK OOZE                                 Mirror that reflects only your
+fond of Murus.                            walls. Doesn’t want to hurt people, loves Dinerva . Bitten creatures glow GIANT SPIDER                                    corpse rests on the shrine;
+ Magics: Shadowstep (Turn into shadow, Magics: Glyph (Seals a spell inside of a rune,           for 1d4 hours.           (Medium)                                   The undead risen here serve
+                                          causing it to be released when disturbed.), Seal                  Tiny spiders STALAGMITE                                 whoever is attuned to it, and
+teleport to another dark place with 1                                                                                                                               it grants Shadowstep.
+other creature), Fireball, Invisibility   (Seals a defenseless creature  inside of a painting,  with bulbous abdomens MIMIC (Has 1d6
+(When cast on objects, it doesn’t go away bottle, or writing.), Fireball, The Fantastic Gyrator full of glowing ‘spider tentacles, pulls things 15: This room is covered in
+until they are disturbed.)                (Causes a creature to be suspended in the air and milk’. They glow like a towards it with each green moss. Two Stalagmite
+ Lesser Magics: Bolt of Fire, Acidic      spun rapidly, dealing a die of Force damage per       lantern, and stay put tentacle, bites once per Mimics are hidden inside.
+Splash, Hell’s Touch (Causes immense      round it’s sustained). Lesser Magics: Bolt of Fire, when set down. They round.)                       The cauldron is full of
+                                          Web Rope (Pulls caster to target destination.)        attack if touched.                              diseased bile.
+Pain).                                                                                                                   LESSER DEMON

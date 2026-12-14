@@ -1,0 +1,1871 @@
+{
+	"_doc": "Sidequest source library: openly licensed one-page adventures stored verbatim (text pulled from the PDFs, OCR where a PDF had no text layer) for the world generator to adapt into sidequests. All entries are CC BY-SA: anything built from them stays CC BY-SA and credits the authors listed here. status: raw (text stored, not yet structured), needs_review (little or garbled text), structured (tags and slots filled), excluded (mentions another publisher's IP; no text stored). flags: what triggered an exclusion.",
+	"entries": {
+		"opdc2024_001": {
+			"title": "The Perpetual Engine",
+			"authors": [
+				"AJ Hunter A"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_001.txt",
+			"words": 501,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_002": {
+			"title": "Gravity Circle Dungeon",
+			"authors": [
+				"The Dungeon Archive"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_002.txt",
+			"words": 694,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_003": {
+			"title": "Shadows of our Past",
+			"authors": [
+				"Anthony Zinni"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_003.txt",
+			"words": 979,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_004": {
+			"title": "Vicious Cycle",
+			"authors": [
+				"Justin Evans"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_004.txt",
+			"words": 852,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_005": {
+			"title": "Ring of FIre",
+			"authors": [
+				"Jason Cottom"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_005.txt",
+			"words": 234,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_006": {
+			"title": "Sphere of avantarr",
+			"authors": [
+				"john nash"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_006.txt",
+			"words": 566,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_007": {
+			"title": "Circle of Eternum",
+			"authors": [
+				"Manuel Festas Franco"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_007.txt",
+			"words": 365,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_008": {
+			"title": "That DOESNT Belong in a Museum",
+			"authors": [
+				"Jake Christie"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_008.txt",
+			"words": 299,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_009": {
+			"title": "Tomb of the Forsworn",
+			"authors": [
+				"Chris Kind"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_009.txt",
+			"words": 377,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_010": {
+			"title": "The Worms Must Die",
+			"authors": [
+				"Jason Thomas"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_010.txt",
+			"words": 554,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_011": {
+			"title": "Cleric L Ulf",
+			"authors": [
+				"Dusty Johnson"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_011.txt",
+			"words": 1058,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_012": {
+			"title": "Return to Moonrain Depths",
+			"authors": [
+				"Filippo Fronza"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_012.txt",
+			"words": 1021,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_013": {
+			"title": "Broken Cycle",
+			"authors": [
+				"Gregory Jonik"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_013.txt",
+			"words": 689,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_014": {
+			"title": "Outpoast Adventure",
+			"authors": [
+				"Senator Bix"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_014.txt",
+			"words": 562,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_015": {
+			"title": "Temple of the Blighted Swamp",
+			"authors": [
+				"Alex Laferriere"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_015.txt",
+			"words": 565,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_016": {
+			"title": "Political Play in a Maze Round the Way",
+			"authors": [
+				"Tara Chen"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_016.txt",
+			"words": 385,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_017": {
+			"title": "Temple of Time",
+			"authors": [
+				"Kertis Henderson"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_017.txt",
+			"words": 731,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_018": {
+			"title": "Baphomet s Baleful Bathhouse",
+			"authors": [
+				"Teun Veekens"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_018.txt",
+			"words": 574,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_019": {
+			"title": "Sundial Siphon",
+			"authors": [
+				"Malachi Starkey"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_019.txt",
+			"words": 855,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_020": {
+			"title": "The Orc Mine of Great Hammer",
+			"authors": [
+				"Alex Schroeder"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_020.txt",
+			"words": 481,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_021": {
+			"title": "Dig Down to the Future",
+			"authors": [
+				"Tyler Savoy"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_021.txt",
+			"words": 1038,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_022": {
+			"title": "Creature Crypt",
+			"authors": [
+				"Jeff McKelley"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_022.txt",
+			"words": 1181,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_023": {
+			"title": "The Greatest Evil",
+			"authors": [
+				"Aaron Pace"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_023.txt",
+			"words": 2265,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_024": {
+			"title": "The Sanctuary of Urushan the Summoner",
+			"authors": [
+				"Simon Carryer"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_024.txt",
+			"words": 545,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_025": {
+			"title": "Tower of Greatsong",
+			"authors": [
+				"Bradley Barnes"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_025.txt",
+			"words": 771,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_026": {
+			"title": "Nature s Path",
+			"authors": [
+				"CF"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_026.txt",
+			"words": 497,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_027": {
+			"title": "Spider Valhalla",
+			"authors": [
+				"Joseph",
+				"William Renninger"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_027.txt",
+			"words": 498,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_028": {
+			"title": "The Large Hadron Catastrophe",
+			"authors": [
+				"raza6 A"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_028.txt",
+			"words": 754,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_029": {
+			"title": "Spin the Wheel of Fate",
+			"authors": [
+				"Eshan Mitra"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_029.txt",
+			"words": 369,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_030": {
+			"title": "Reintegration",
+			"authors": [
+				"30299578815310"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_030.txt",
+			"words": 617,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_031": {
+			"title": "Eponas Temple",
+			"authors": [
+				"Fillipe da Silva andGuilherme Providello"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_031.txt",
+			"words": 579,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_032": {
+			"title": "Tunnels of Suibom",
+			"authors": [
+				"Mattie of Powered by Seltzer Games"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_032.txt",
+			"words": 482,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_033": {
+			"title": "Fullens Circlet",
+			"authors": [
+				"Salynrad"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_033.txt",
+			"words": 753,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_034": {
+			"title": "Maze of the Mad Mage Mr Wiz",
+			"authors": [
+				"Donk"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "",
+			"words": 45,
+			"ocr": true,
+			"status": "excluded",
+			"flags": [
+				"mad mage (WotC title)"
+			]
+		},
+		"opdc2024_035": {
+			"title": "Here We Be Monsters",
+			"authors": [
+				"Nate Nall"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_035.txt",
+			"words": 901,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_036": {
+			"title": "Samsara Celebrations",
+			"authors": [
+				"Tobias Fudge"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_036.txt",
+			"words": 502,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_037": {
+			"title": "Secret of Blackheart Tower",
+			"authors": [
+				"Benjamin Loyd"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_037.txt",
+			"words": 581,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_038": {
+			"title": "Tomb of the Fallen Savior",
+			"authors": [
+				"Andrew Carl"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_038.txt",
+			"words": 1605,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_039": {
+			"title": "Who Stole My Stuff",
+			"authors": [
+				"Benny Raimondi"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_039.txt",
+			"words": 695,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_040": {
+			"title": "Gritty Grazens Adventure Park",
+			"authors": [
+				"Sam George"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_040.txt",
+			"words": 918,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_041": {
+			"title": "One Page Sandbox",
+			"authors": [
+				"Roger Speer"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_041.txt",
+			"words": 1811,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_042": {
+			"title": "Crowscroft",
+			"authors": [
+				"Ruprecht"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_042.txt",
+			"words": 538,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_043": {
+			"title": "Recursive Transit",
+			"authors": [
+				"Josh Domanski"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_043.txt",
+			"words": 1253,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_044": {
+			"title": "The Lazy River",
+			"authors": [
+				"Rhonda Renninger"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_044.txt",
+			"words": 342,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_045": {
+			"title": "The Good King",
+			"authors": [
+				"Herr Heiter"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_045.txt",
+			"words": 659,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_046": {
+			"title": "Over the Moon",
+			"authors": [
+				"James",
+				"Mateusz"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_046.txt",
+			"words": 1058,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_047": {
+			"title": "Seasons Fleeting",
+			"authors": [
+				"Matthew Bulleyment"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_047.txt",
+			"words": 614,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_048": {
+			"title": "Findlay s Lamp Emporium",
+			"authors": [
+				"Mister Rees"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_048.txt",
+			"words": 638,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_049": {
+			"title": "The Broken Circle",
+			"authors": [
+				"Henrikki Soininen"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_049.txt",
+			"words": 529,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_050": {
+			"title": "TRICERA STATION",
+			"authors": [
+				"Frank Espen Larsen"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_050.txt",
+			"words": 486,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_051": {
+			"title": "Astarot Dungeon",
+			"authors": [
+				"Ginzo Melo"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_051.txt",
+			"words": 927,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_052": {
+			"title": "The House of Sun and Snow",
+			"authors": [
+				"Cameron Badnell"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_052.txt",
+			"words": 534,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_053": {
+			"title": "The Cellar of Holding",
+			"authors": [
+				"DWinchester"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "",
+			"words": 874,
+			"ocr": true,
+			"status": "excluded",
+			"flags": [
+				"githyanki"
+			]
+		},
+		"opdc2024_054": {
+			"title": "Wake of the Wyrm",
+			"authors": [
+				"Tatu Niittykangas"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_054.txt",
+			"words": 806,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_055": {
+			"title": "Exorcise the Devils",
+			"authors": [
+				"Dipquest"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_055.txt",
+			"words": 245,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_056": {
+			"title": "The County Judge Who Held a Grudge",
+			"authors": [
+				"lynchpoet"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_056.txt",
+			"words": 65,
+			"ocr": true,
+			"status": "needs_review",
+			"flags": []
+		},
+		"opdc2024_057": {
+			"title": "Riding Through-The-Night",
+			"authors": [
+				"Alexander Atoz"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_057.txt",
+			"words": 431,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_058": {
+			"title": "Gaia World",
+			"authors": [
+				"Toon Van de putte"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_058.txt",
+			"words": 1093,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_059": {
+			"title": "Ring Of Seasons",
+			"authors": [
+				"The Drawmores"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_059.txt",
+			"words": 2011,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_060": {
+			"title": "Pelago Mercantile Regatta",
+			"authors": [
+				"JuanDM"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_060.txt",
+			"words": 1475,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_061": {
+			"title": "Infinity Tower",
+			"authors": [
+				"Robin Gibson"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_061.txt",
+			"words": 746,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_062": {
+			"title": "Death Skull Mayhem",
+			"authors": [
+				"Edward Pun"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_062.txt",
+			"words": 256,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_063": {
+			"title": "The eye of the desecrator",
+			"authors": [
+				"Andres Cuesta"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_063.txt",
+			"words": 996,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_064": {
+			"title": "The Moonlit Door",
+			"authors": [
+				"William Johnson"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_064.txt",
+			"words": 982,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_065": {
+			"title": "The Black Keep of Stanlaw",
+			"authors": [
+				"David Stucker"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_065.txt",
+			"words": 738,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_066": {
+			"title": "The Temple of Many Faces",
+			"authors": [
+				"Austin Rode",
+				"David Stucker"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_066.txt",
+			"words": 788,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_067": {
+			"title": "Spiral Orbit of the Stars",
+			"authors": [
+				"Colin Lawler"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_067.txt",
+			"words": 324,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_068": {
+			"title": "Chers and Back Again",
+			"authors": [
+				"Mark Ezra Stokes"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_068.txt",
+			"words": 601,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_069": {
+			"title": "BBQ at the Aldrich Inn",
+			"authors": [
+				"Gerald Ghost"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_069.txt",
+			"words": 265,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_070": {
+			"title": "The Charnel Pit of the Corpse Demon",
+			"authors": [
+				"Brian Fox"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_070.txt",
+			"words": 526,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_071": {
+			"title": "A Cycle Unbroken",
+			"authors": [
+				"Steve Kilian"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_071.txt",
+			"words": 799,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_072": {
+			"title": "ULTRAPROCESSED",
+			"authors": [
+				"Owen OConnell"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_072.txt",
+			"words": 299,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_073": {
+			"title": "Caught in a Loop",
+			"authors": [
+				"Justin Hull"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_073.txt",
+			"words": 4,
+			"ocr": true,
+			"status": "needs_review",
+			"flags": []
+		},
+		"opdc2024_074": {
+			"title": "The Glide Refl Doubliette",
+			"authors": [
+				"Jacob Cordeiro"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_074.txt",
+			"words": 461,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_075": {
+			"title": "Derelict Rat-Fane of the Maggot Fairy Ashcan Edition",
+			"authors": [
+				"Stephen Couchman"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_075.txt",
+			"words": 807,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_076": {
+			"title": "Boiling Samsara",
+			"authors": [
+				"Tallis Clark"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_076.txt",
+			"words": 654,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_077": {
+			"title": "The Marbled Wizards Four Books",
+			"authors": [
+				"Herr Zinnling"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_077.txt",
+			"words": 591,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_078": {
+			"title": "Theres People On a Sword",
+			"authors": [
+				"Luca Barboni"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_078.txt",
+			"words": 360,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_079": {
+			"title": "Vault of the Eternal Drop",
+			"authors": [
+				"Jonathan Lee"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_079.txt",
+			"words": 1789,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_080": {
+			"title": "Wirtz Lair",
+			"authors": [
+				"Brian McDonald"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_080.txt",
+			"words": 571,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_081": {
+			"title": "Bottled Rest",
+			"authors": [
+				"Scott Parker"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_081.txt",
+			"words": 1154,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_082": {
+			"title": "Pyramid of Chrysopoeia",
+			"authors": [
+				"Paul Penna"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_082.txt",
+			"words": 608,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_083": {
+			"title": "Locally Sourced",
+			"authors": [
+				"Horrorseed",
+				"James H"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_083.txt",
+			"words": 884,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_084": {
+			"title": "The Crypt of Crimson Ice",
+			"authors": [
+				"Francisco Lemos"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_084.txt",
+			"words": 727,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_085": {
+			"title": "Day At Sir Ferris Adventure Circle",
+			"authors": [
+				"David Huffman"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_085.txt",
+			"words": 817,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_086": {
+			"title": "Endless Dungeons of Death",
+			"authors": [
+				"HowMightWePlay"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_086.txt",
+			"words": 459,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_087": {
+			"title": "A Midsummer Days Mischief",
+			"authors": [
+				"Brian Escobar"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_087.txt",
+			"words": 170,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_088": {
+			"title": "The Absorbing Eye",
+			"authors": [
+				"Patrick Dolan"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_088.txt",
+			"words": 1108,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_089c": {
+			"title": "Flesh and Blood",
+			"authors": [
+				"G of Diamonds"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_089c.txt",
+			"words": 1858,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_089": {
+			"title": "Flesh and Blood",
+			"authors": [
+				"G of Diamonds"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_089.txt",
+			"words": 1677,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_090": {
+			"title": "The Six Masks Of Harmony",
+			"authors": [
+				"Felipe Tuller",
+				"Miguel Melo"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_090.txt",
+			"words": 1122,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_091": {
+			"title": "The Relics of St Rowan",
+			"authors": [
+				"Dylan Barker"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_091.txt",
+			"words": 838,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_092": {
+			"title": "Theft at the Stone Giant Monastery",
+			"authors": [
+				"Larry Pennyworth"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_092.txt",
+			"words": 787,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_093": {
+			"title": "The Quest for the Druidic Ritual",
+			"authors": [
+				"Florent Daniel"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_093.txt",
+			"words": 504,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_094": {
+			"title": "The Monastery of Theraan",
+			"authors": [
+				"Ninos Saume"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_094.txt",
+			"words": 887,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_095": {
+			"title": "Large IOUN Collider",
+			"authors": [
+				"Adam Chafe"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_095.txt",
+			"words": 978,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_096": {
+			"title": "Return to King Salamen s Sky Stockade",
+			"authors": [
+				"Justin Colussy-Estes"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_096.txt",
+			"words": 159,
+			"ocr": true,
+			"status": "needs_review",
+			"flags": []
+		},
+		"opdc2024_097": {
+			"title": "Court of the Monarch",
+			"authors": [
+				"Gregory Peterson"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_097.txt",
+			"words": 448,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_098": {
+			"title": "Treacherous Tomb",
+			"authors": [
+				"Kosmic Kestrel"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_098.txt",
+			"words": 514,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_099": {
+			"title": "The Unlikely Wizard of the Silken Caves",
+			"authors": [
+				"Zephaniah"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_099.txt",
+			"words": 1324,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_100": {
+			"title": "U-F-Hoax",
+			"authors": [
+				"Ned Beasley Erica Graff Sean Sass",
+				"Dan Shaffer"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_100.txt",
+			"words": 662,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_101": {
+			"title": "Ashes to Life",
+			"authors": [
+				"Nikolaos Parousis"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_101.txt",
+			"words": 1728,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_102": {
+			"title": "Open Circuit",
+			"authors": [
+				"Matthew Lake"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_102.txt",
+			"words": 457,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_103": {
+			"title": "The Templeof Deja Yu",
+			"authors": [
+				"Bill Cook"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_103.txt",
+			"words": 174,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_104": {
+			"title": "The Power Stone",
+			"authors": [
+				"John Earegood"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_104.txt",
+			"words": 207,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_105y": {
+			"title": "The Lost Tower Of Kreeti",
+			"authors": [
+				"Waylon McFly"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_105y.txt",
+			"words": 317,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_106y": {
+			"title": "Escape Everdale Castle",
+			"authors": [
+				"TJ Niedzwiecki"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_106y.txt",
+			"words": 567,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_107y": {
+			"title": "Dungeon of Death",
+			"authors": [
+				"redwyrmling"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_107y.txt",
+			"words": 89,
+			"ocr": true,
+			"status": "needs_review",
+			"flags": []
+		},
+		"opdc2024_108y": {
+			"title": "Stop Think Repeat",
+			"authors": [
+				"Brandon Evans"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_108y.txt",
+			"words": 536,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_109y": {
+			"title": "Book of Wisdom",
+			"authors": [
+				"Bailey Harrison"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_109y.txt",
+			"words": 303,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_110y": {
+			"title": "The Forbidden Forest",
+			"authors": [
+				"Phoebe Harrison"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_110y.txt",
+			"words": 170,
+			"ocr": true,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_111t": {
+			"title": "Time Troubles",
+			"authors": [
+				"William D Renninger"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_111t.txt",
+			"words": 662,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"opdc2024_112t": {
+			"title": "Ringbahn",
+			"authors": [
+				"Lina Hendrik",
+				"Joaquin"
+			],
+			"source": "2024 One Page Dungeon Contest",
+			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
+			"license": "CC BY-SA",
+			"youth": true,
+			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_112t.txt",
+			"words": 468,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_01": {
+			"title": "Temple of Rhythm",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_01.txt",
+			"words": 509,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_02": {
+			"title": "White Scales",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_02.txt",
+			"words": 454,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_03": {
+			"title": "T-Rex Terror",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_03.txt",
+			"words": 501,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_04": {
+			"title": "High & Dry",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_04.txt",
+			"words": 559,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_05": {
+			"title": "Stripped Mine",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_05.txt",
+			"words": 549,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_06": {
+			"title": "Queen in the Tree",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_06.txt",
+			"words": 555,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_07": {
+			"title": "Church of Worms",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_07.txt",
+			"words": 523,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_08": {
+			"title": "Waifs in White",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_08.txt",
+			"words": 488,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_09": {
+			"title": "Runes in Ruin",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_09.txt",
+			"words": 566,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		},
+		"1pd2025_10": {
+			"title": "Blue Leprechauns",
+			"authors": [
+				"Pepijn",
+				"Willem-Jan"
+			],
+			"source": "1pagedungeons 2025 Anthology",
+			"source_url": "https://1pagedungeons.itch.io/2025-anthology",
+			"license": "CC BY-SA 4.0",
+			"youth": false,
+			"file": "res://data/worldgen/sidequests/1pd2025/1pd2025_10.txt",
+			"words": 564,
+			"ocr": false,
+			"status": "raw",
+			"flags": []
+		}
+	}
+}

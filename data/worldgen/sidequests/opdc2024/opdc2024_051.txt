@@ -1,0 +1,80 @@
+https://creativecommons.org/licenses/by-sa/4.0/                Door                 Locked Door                      One-way Door                Secret Door
+ASTAROT DUNGEON                              1st Floor                                         1 square = 10’                                                  2nd Floor                                            1 square = 10’
+A level 3-5 adventure by: Ginzo Melo
+
+                                                                                                                   1. Stairs to 1st Floor.
+1. Pit Trap: 30’ deep.
+                                                                                                                   2. Priest Statue: Holds a brass
+2. Blue Rabbit Statue (east). Red                                                                                  chime to open the room 3.
+Rabbit Statue (west).
+                                                                                                                   3. Chest: 9d8 aquamarines (100gp
+3. Chest: Locked. 4d8 opals (100gp                                                                                 each). The chest is a Mimic.
+each), 2 citrins (75gp each).                                                                                      HP: 29
+4. Dragon Statue: Looking to                                                                                       4. Illusion: Apparently is made of
+southwest.                                                                                                         bubbles. A key to room 16 can be
+5. Trap: Flamethrower deals 2d6                                                                                    easily found within the bubbles.
+damage to anyone in the room (save                                                                                 5. Great Plate: A sphere lies on the
+vs breath for half).                                                                                               ﬂoor. If placed on the plate
+6. Guardians: Oil Beetle ×12                                                                                       deactivates the smoke of room 9.
+Hp: 18, 9, 9, 9, 9, 9, 8, 8, 7, 7, 6, 6                                                                            6. Trap: Gas ﬁlls the room and
+7. Warrior Statue: Pointing its                                                                                    causes paralysis for 3d4 turns (save
+sword to northeast.                                                                                                vs paralysis). 300pp and a Feather
+8. Secret Room: 2 silver brooches                                                                                  Token (Bird) on the ﬂoor.
+on the ﬂoor (250gp each), a Horn of                                                                                7. Illusion: Apparently the ﬂoor and
+Blasting on the wall.                                                                                              walls are made of needles.
+9. Key: Opens room 3 and the chest                                                                                 8. Secret Room: A wizard statue
+inside.                                                                                                            wears Bracers of Armour AC 4 [15]
+10. Illusion: White mambo ﬁshes                                                                                    and a Cloak of Defence +2.
+ﬂying in the room.                                                                                                 9. Guardian: Manticore ×1.
+11. Grey Devil Statue: Wears a                                                                                     Hp: 32. Wears orichalcon armlets on
+satanic necklace (400gp) that sets                                                                                 forearms (2,100gp each).
+the trap in room 15 when looted.                                                                                   Smoke in the room: –2 penalty to
+12. Empty Room: Broken ﬂoor.                                                                                       attacks and prevents spellcasting.
+13. Message: On the wall. Opens                                                                                    10. Secret Room: A Bag of Holding
+the locked door to room 14.                                                                                        on the ﬂoor.
+14. Lady Statue: Points to the east                                                                                11. Troll Statue: Holds a brass
+door to room 17.                                                                                                   chime to open the door to room 21.
+15. Trap: Makes a noise to the alert                                                                               12. Message: On the wall. When
+the harpies in room 16 (they cannot                                                                                read, deactivates the illusions of all
+get surprised).                                                                                                    rooms for 12 turns.
+16. Guardians: Harpy ×4                                                                                            13. Illusion: Apparently the ﬂoor is
+Hp: 15, 11, 10, 9. Each harpy wears a                                                                              made of magma. PCs has a 1-in-6
+silk sash (450gp).                                                                                                 chance to ﬁnd a Ring of Fire
+17. West door: If someone touches                                                                                  Resistance beneath the illusion.
+the doorknob will fall unconscious                                                                                 14. Lever Room: Lever 1 (west)
+                                          24. Stairs to 2nd Floor: Are          RANDOM HAPPENINGS                                                             17. Troll Statues: If someone bears     RANDOM HAPPENINGS
+for 8 hours.                                                                                                       deactivates the magical darkness
+                                          magically sealed.                     (1-in-6 chance per turn)                                                      ﬁre, the 2 statues becomes trolls and   (1-in-6 chance per turn)
+18. Guardians: Ogre ×2                                                                                             from corridors for 24 hours. Lever 2
+                                          25. Unicorn Statue: Has a long        ===========================                                                   attacks. Hp: 33, 28.                    ===========================
+Hp: 25, 20                                                                                                         (east) deactivates the trap from
+                                          platinum horn (600gp).                1: 2d4 Kobolds patrol.                                                        18. Illusion: Apparently the room is    1: 2d4 Gnolls patrol.
+                                                                                                                   room 15 for 24 hours. Only one lever
+19. Secret Room: Gauntlet of Ogre         26. Guardians: Hook Beast ×2          2: Strong winds:                                                              made of solid ice.                      2: Strong winds:
+                                                                                                                   can be pulled in a single day.
+Power, 3d6 emeralds (250gp each).         Hp: 36, 28                            Extinguishes non-magical                                                                                              Extinguishes non-magical
+                                                                                                                   15. Trap: Slow gas ﬁlls the room           19. Secret Room: A Staff of Healing
+20. Ogre Statue: Pointing to east.        27. Fisherman Statue: Holds the       light sources.                                                                                                        light sources.
+                                                                                                                   (save vs breath or move at half            on a chair made of ebony and ivory
+21. Ogre Statue: Pointing to west.        key to open the door to room 29.      3: 1d8 Oil Beetles.                                                                                                   3: 1d8 Trolls.
+                                                                                                                   speed and act every 2nd round for          (2,500gp).
+22. Trap: Blind creatures within 20’                                            4: Bad smell: –1 penalty                                                                                              4: Bad smell: –1 penalty
+                                          28. Secret Room: A warrior statue                                        24 turns).                                 20. Message: On the wall. When
+for 1d8 turns (save vs spells).                                                 to-hit and saves for the rest of                                                                                      to-hit and saves for the rest of
+                                          wearing a Platemail +2 and                                               16. Walrus Statue: Has diamond             read, reveals the secret doors from
+                                                                                the day.                                                                                                              the day.
+23. Minotaur Statue: Holds a silver       platinum armlet (1,250gp).                                               tusks (1d6 × 800gp each).                  rooms 10 and 19 for 12 turns.
+                                                                                5: Eerie Whisper: Retainers                                                                                           5: Eerie Whisper: Retainers
+battle axe (70gp) and the key to          29. Illusion: Green mambo ﬁshes                                                                                     21. Panther Statue: Holds a black
+                                                                                suffer a –1 penalty to morale                                                                                         suffer a –2 penalty to morale
+open the door to room 24.                 ﬂying in the room. PCs has a 1-in-6                                                                                 chime to open the room 22.
+                                                                                for the rest of the day.                                                                                              for the rest of the day.
+                                          chance to ﬁnd a jade ﬁsh between      6: 1 Hook Beast.                                                              22. Dungeon Master: Astarot (Lv9        6: 1d4 Cockatrices.
+                                          them (1,800gp).                                                                                                     Magic-User: 35hp) with an Invisible
+                                          30. Message: On the wall. Opens                                                                                     Stalker (48hp). Astarot wears a ruby
+                                          the stairs to 2nd ﬂoor.               Magical Darkness: Lights are                                                  armlet (3,300gp), an opal ring          Magical Darkness: Lights are
+                                                                                neutralized while in this area.                                               (5,200gp) a Ring of Protection +2, a    neutralized while in this area.
+                                                                                Scything blade swings from                                                    Ring of Spell Turning (10 charges), a   Scything blade swings from
+                                                                                the ceiling from certain                                                      Wand of Lightning Bolts (18             the ceiling from certain
+                                                                                points, attacking for 1d8                                                     charges).                               points, attacking for 2d8
+                                                                                damage.                                                                                                               damage.

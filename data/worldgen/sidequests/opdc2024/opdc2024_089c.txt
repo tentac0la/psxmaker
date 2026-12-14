@@ -1,0 +1,180 @@
+Flesh            A sudden outbreak of monsters in a biochemical research facility has
+                  thrown the entire lab into chaos. For the imprisoned test subjects, this is     The office is extremely messy, clearly having been broken into. Some
+                                                                                                                                                                                  The security room contains a large monitor screen
+
+   &
+                                                                                                                                                                                  where players can observe the conditions in each test     The prison is the starting point for the players. Each player is
+                  a rare chance to escape. Those injected with the "Universal Cell Serum"         bullets can be found.                                                           subject's room.                                           held in separate cells, and the cell doors open after a power
+                  have inevitably undergone mutations, making the use of some strange             In the room, there is a wooden desk covered with disordered files.              Inside the security room are two bodies.
+
+ Blood
+                                                                                                                                                                                                                                            outage. Outside the cells, embedded in the wall, is a
+                  device to 'recycle' blood a crucial element in their bid for freedom.                One document is a contract for custom-made serum, specifying the                One is a facility researcher, who died from a fatal  sophisticated black device. On the left side of the device is a
+                        Design by G of Diamonds Studio - Diamonds & GuiJi                           delivery of 2000 doses of "Universal Cell Serum," signed by Adam                wound to the throat, and has an employee card and an card reader.
+The control room is the core part of the entire research facility, responsible for monitoring       William.                                                                        empty handgun on him. The other body is a monstrous          If the players use a researcher's access card, the device
+and managing all experimental processes and equipment operations.                                      Another document describes the experimental records of the girl              creature with pointed ears, a long face, sharp claws,     activates, and a snake-like appendage quickly extends to bite
+  If the player connects any two colored power sources, they can open the door to the               "Anya," spanning thirty pages and detailing over a hundred experiments          and fangs, covered in bullet wounds.                      the player, putting them in a semi-paralyzed state. After a
+Countess's prison from here.                                                                        of varying scales. The most recent experiment is marked with an "X."          Inside the desk drawer, players can find bullets and a      brief moment, the appendage releases and retracts.
+  If the player connects three colored power sources, they can open the main door of the          Behind the desk is a large bookshelf filled with various biology books, all     spare fuse, and there is a baton hanging on the wall. The After taking a blood sample, the device displays the player's
+research facility and escape through it.                                                          highly specialized and advanced.                                                employee card can be used to unlock the security room current physical status.
+                                                                                                       One book, titled The Báthory Family, is written by Adam William            door.
+The temperature in the Countess's prison is quite low. Countess Elizabeth Báthory is                and appears to be self-bound.
+confined in a central cryogenic chamber, her body incomplete. The chamber is filled                                                                                                                                                             The entrance to the power distribution room is a damaged
+                                                                                                         It chronicles the rise and fall of the Báthory family, with a focus on
+with flesh and blood for her to consume.                                                                                                                                                                                                        heavy metal door with a sign warning of "High Voltage
+                                                                                                       how they avoided the Black Death during the medieval period.
+On the table to the right side of the room, there is a record documenting the frequency                                                                                                                                                         Danger." Inside the room, there are three mutated animals
+of the Countess's feedings.                                                                                                                                                                           Prison                                    implanted with ghoul cells (combat difficulty: easy).
+The Countess will plead with the players to take her out. She possesses the power to                                                                                                                                                            The room contains a fire extinguisher and a first aid kit.
+control some ghouls. Upon seeing the young girl Anya, the Countess will attempt to                                                                                                                                                              There are three fuse slots, each color-coded: Red, Blue, and
+devour her to restore her own broken body.                                                                             Control                                                    Security                                                      Green.
+                                                                                                                                                   Office                                                                                             Inserting a fuse into each slot powers the corresponding
+The large laboratory consists of two areas: the experimental area above the dotted line and                             Room                                                       Room
+the operational area below it. The dotted line represents a blast-proof glass wall.                                                                                                                                                                colored door, which can be opened using an employee
+                                                                                                                                                                                                                                   Power           card.
+In the small room on the east side of the experimental area, there are gas masks.
+Experimental Area
+                                                                                                                                                                                                                                Distribution          Some doors require all three fuses to be inserted to
+The room is filled with hypnotic gas. A young girl, Anya, who is partially transformed          Countess's                                                                                                                          Room           supply power.
+into a ghoul, is strapped to a hospital bed on the left side of the room with thick leather      Prison
+straps. She will ask the players to inject her with an inhibitor. Anya can point out the                                                                                                                                                           The morgue is entirely lined with white marble tiles.
+path to the sewers.                                                                                                                                                                                                                                Along the right wall, there are several rows of neatly
+                                                                                                                                                     Experimental Area                                                                             arranged metal body storage cabinets, each with a locked
+In the corner of the experimental area, there is a large round container with a sleeping
+deformed monster inside (Combat Difficulty: Hard).                                                                                                                                Small Room                                                       door. In the corner of the room stands a heavy-looking
+Operational Area                                                                                                                                                                                                                                   filing cabinet.
+Near the large glass wall, there is a large control console. Players need to use the "Universal                                                                                                                                 Morgue             On the other side of the body storage cabinets, there is a
+Cell Serum" in the container on the console. The console has four buttons and an arm-sized                                                                                                                                                         connection to the incineration room, allowing bodies to
+hole.                                                                                                                                                                                           Main Door of the                                   be directly transported to the furnace via an internal
+     When players press a button, roll 1D4 to determine the effect. Each button corresponds to                                                                                                  Research Facility                                  conveyor system.
+  a specific effect:                                                                                                Secret                               Large
+                                                                                                                                                                                                                                                 The incinerator occupies most of the room, and the
+1. Open/close the container in the corner of the experimental area. The monster will only                         Laboratory                           Laboratory                                                                                temperature here is significantly higher than in other rooms.
+awaken if there is no hypnotic gas.                                                                                                                                                                                                              In front of the incinerator, there is a control panel.
+2. Bind/unbind the experimental subject on the hospital bed.                                                                                                                                                                                          When powered, the control panel can operate the
+3. Release/remove the hypnotic gas.                                                                                                                  Operational Area                                                        Incinerator           incinerator for burning or for waste disposal (the floor
+4. A hidden compartment with a spare fuse will pop out from the wall in the experimental area.                                                                                                                                                     tilts downwards, dumping items directly into the waste
+    When an infected player puts their hand into the hole, a device will draw their blood. They                                                                                                                                                    disposal sewer).
+                                                                                                                                                                                                                                                 Players can escape through the sewer system.
+  can then manipulate the arm to perform any actions they desire in the experimental area,
+  with strength far greater than that of the monster in the container.                                                Pharmaceutical
+                                                                                                                        Laboratory
+                                                                                                                                            Airlock                                        Hall                                   The counseling room resembles a theater, with several
+The secret laboratory is filled with a strong, pungent smell of blood. A rough, gray-black chunk of
+flesh, about half-human height, is piled up on the west side of the room. Embedded within it are
+                                                                                                                                             Room                                                                                 rows of refined seats and a large screen positioned centrally
+                                                                                                                                                                                                                                  in the room. Each seat is equipped with straps.
+buttons and panels. This is the Bio-Fusion Workbench, topped with a massive black claw connected                                                                                                                                  There are several tapes on human anatomy stored in a
+to the workbench.                                                                                                                                                                                                                 display cabinet.
+     Searching the cluttered table reveals a piece of paper.                                                        Cryogenic                                                                                                          The footage on these tapes is filled with gruesome
+       It details the operation of the Bio-Fusion Workbench—special "Universal Cell Serum" is                     Storage Room                                Changing
+     required to start its operation.                                                                                                                           Room
+                                                                                                                                                                                     Lounge                                         scenes from experiments.
+                                                                                                                                                                                                                                    Additionally, there is a logbook that records the viewing
+     Inputting commands will instruct the black claw to grab an experimental animal from behind the                                                                                                Counseling
+                                                                                                                                                                                                                                    frequency of each researcher, showing that most
+   glass and place it on the workbench.                                                                                                                                                               Room                          researchers have a regular schedule and number of
+     The system requires that the captured animal be injected with a vial of the "Universal Cell"                                                                                                                                   viewings.
+   experimental serum. The serum needs to be placed into the mouth of the "Fissure Flower" growing                                                The  changing    room   has wardrobes  lining
+                                                                                                                                                                                                                                  A spare fuse can be found in the counseling room.
+   out of the workbench.                                                                              The temperature in the cryogenic storage    three of its walls.
+The type of animal to be grabbed and the type of animal created through synthesis are determined      room reaches -80 degrees Celsius, a level       Inside, various types of clothing can be     In the hall, there are four ghouls (combat difficulty: medium) feasting on the corpses of
+by the GameMaster.                                                                                    intolerable for humans. Protective cold-      found, including a cold-weather coat and       researchers who didn't escape. They will actively attack players who come close but will
+Players can control the animal to perform simple actions using basic commands.                        weather clothing is required to enter.        a fire-resistant outfit.                       not pursue them.
+If a player injects their own blood, they can share the animal's senses and control the animal        This room stores the reagent capable of     On the back of the door, there is a mirror
+for 10 minutes.                                                                                       inhibiting the proliferation of ghoul cells with a button above it.                           The lounge features a bar counter stocked with various snacks, surrounded by several
+                                                                                                      within the players' bodies.                     After connecting any two power                comfortable leather armchairs. Behind the bar, there is a refrigerator containing
+            In the pharmaceutical laboratory, infected ghoul cells can be used to concoct the         The backup power supply in the cryogenic      sources, pressing the button causes the         drinks, alcohol, and ice.
+            "Universal Cell Serum."                                                                   storage room contains fuses. If the fuses     mirror to emit X-rays, allowing players to      In one corner of the room, there is a soft sofa, with a handgun hidden beneath the sofa
+            There is a special container with a capacity of about 5 liters, holding a small amount of are removed, the cooling machinery will       see the internal structure of their bodies.     cushions. Drag marks of blood can be seen on the floor, leading towards the elevator.
+            dark red blood. Above the container, a glass tube is connected, running into the wall.    cease operation.
+            This tube leads directly to the Countess's body to extract her blood.                                                                         Translated from Chinese by AI. Released under the CC BY-SA 4.0 license. https://creativecommons.org/licenses/by-sa/4.0/
+                                        办公室内极其凌乱，明显被人入侵过。能找到一些子弹。                         警卫室里有一面巨大的监控屏幕。玩家
+
+血肉
+       一处生化研究所内的怪物突然暴动，导致研究所陷入一         房间中有一张木质办公桌，桌上都是被翻乱的文件。                                                           监狱是玩家的起始点。玩家被分别关押在各个牢房
+       片混乱中。对被囚禁的实验体们来说，这是一次难得的                                                           能观察到每个实验体房间内的情况。
+                                          有一份文件是药剂定制合同，约有2000剂“全能细胞制                      警卫室内有两具尸体。其中一具是所内               中，在停电后，牢房的门会开启。
+       逃脱机会。                             剂”需要交付，署名亚当·威廉姆。                                                                 一个较为精密的黑色仪器嵌在牢房外的墙内。仪器的
+                                                                                          的研究员，死于喉部的致命伤，身上有
+
+模糊
+       被注射“全能细胞”的实验体们，身体不可避免地发生                                                                                           左侧有一块刷卡区域。
+                                          有一份文件描述了女孩“安雅”的实验档案，足足有三十                       员工卡和一把没有子弹的手枪。另一具
+       了异变，血液的循环利用是脱逃的关键。
+                                         页的内容，经历了大小实验不下百次。最近的一次实验被画                       则是尖耳长脸，爪子尖利，满面獠牙的                 如果玩家使用研究员的磁卡，仪器便能启动，仪
+       设计：方片G工作室——方块与轨迹                  了叉。                                              怪物，怪物满身都是弹孔。                     器会伸出一条像蛇一样的生物迅速咬在玩家身上，
+                                        办公桌后面是巨大的书柜，上面摆满了各类生物学书籍，都是                       办公桌抽屉内能找到子弹和备用保险                 玩家进入近似麻痹的状态，片刻后它便会松开嘴，
+中控室是整个研究所的核心部分，负责监控和管理所有实验过
+                                        十分深奥的专业书籍。                                        丝，墙上挂着一根警棍。                      变回之前的样子。
+程和设备运行。
+                                          有一本名为《巴托里家族》的书，由亚当·威廉姆所作，                       员工卡可以打开警卫室的门。                   被它取血后，玩家可观察到仪器上显示出个人目前的
+如果玩家接通了任意两个颜色的电源，则可以在这里打开女伯
+                                         应当是自行装帧的。                                                                        身体状态。
+爵的监狱的门。如果玩家接通了三个颜色的电源，则可以在此
+处打开研究所的大门，并从大门逃跑。                          里面讲述了巴托里家族的兴衰史，着重描写了他们在中世
+                                          纪时如何避过黑死病一事。                                                                         配电室的入口是一个被毁坏的厚重金属门，
+女伯爵的监狱中的室温偏低，女伯爵“伊丽莎白·巴托里”被关在中                                                                                                 门上装有标示牌，注明“高压危险”。
+间的冷冻舱中，身体残缺不全。冷冻舱内堆满了供她进食的血肉。                                                                       监狱                         房间内有三支被移植了食尸鬼细胞的变异动
+房间右侧的桌子上有一份记录，记载着女伯爵进食的频率。                                                                                                     物（战斗难度：简单）。
+女伯爵会请求玩家将她带出去，她拥有控制部分食尸鬼的力量。见到                                        博士的                                                      内有灭火器和急救箱。
+小女孩安雅时，女伯爵会试着吞噬她来恢复残破的身体。                             中控室             办公室
+                                                                                         警卫室                                   有三个颜色的保险丝插口：红、蓝、绿。
+                                                                                                                                每个插口插上保险丝后，对应颜色的门就
+大型实验室包含两个区域，虚线上方的实验区和下方的操作区。虚线                                                                                                 会通电，可以使用员工卡打开。
+是一面防爆玻璃墙。实验区东侧的小房间内有防毒面具。
+                                                                                                                    配电室
+                                      女伯爵的                                                                                      部分门需要三个保险丝全部接上才能通
+实验区                                                                                                                            电。
+房间内部充满了催眠气体。半食尸鬼化的小女孩安雅被厚厚的皮质绑
+                                       监狱
+带绑在这个房间左侧的病床上，她会请求玩家给她注射抑制剂。安雅                                                                                                  停尸房内全部由白色的大理石砖覆盖。
+可以指明下水道的通路。                                                                                                                     在右侧墙面上，有几排整整齐齐的金属制尸体
+实验区的角落有一个圆形的大型容器，里面有一只陷入昏睡的畸形怪                                                                                                  存放柜。每个柜门都上着锁。
+物（战斗难度：困难）。                                                                                                                     一个看上去沉重的档案柜放在房间的角落。
+操作区                                                                                                                  停尸房        尸体存放柜的另一侧接通焚烧间，并可通过内
+在大型玻璃墙附近有一个大型操作台。玩家要在操作台的罐子中投入                                                                                                  部可移动的滚带将柜内的尸体直接送至焚烧炉
+“全能细胞制剂”来使用。操作台有四个按钮和一个手臂大小的洞。                                                                    研究所的大门                        内。
+ 玩家按下按钮时，掷1D4来决定效果，每个按键只会对应一个效果：                                           大型
+1.打开/关闭实验区角落的容器，没有催眠气体时怪物才会苏醒。                     秘密实验室                   实验室
+                                                                                                                                焚烧炉占据了大半个房间。该房间的温度远高
+                                                                                                                                于其他房间。
+2.绑住/解绑病床上的实验体。
+                                                                                                                                焚烧炉前有一处控制台。
+3.释放/抽走催眠气体。
+4.在实验区的墙壁上弹出一个放有备用保险丝的暗格。                                                                                           焚烧炉          有电时可控制焚烧炉进行焚烧操作或者让焚
+                                                                                                                                烧炉进行垃圾处理操作（整个平面倾斜向下，
+ 当被感染的玩家将手伸入洞中时，会有装置来吸收他的血液。他可                                                                                                  将其上的物品直接倒入垃圾处理用的下水
+以操纵手臂在实验区中做任何他想做的动作，其力量也远远大于容器                           药                                                                      道）。玩家可从下水道中逃跑。
+里的怪物。                                                    物
+                                                         实         气闸室
+                                                                                              大厅
+秘密实验室里散发着非常刺鼻的血腥气味。                                                                                                             心理辅导室是一处像放映厅一样的地方，有几
+                                                         验                                                                      排精致的卡座，一面巨大的荧幕在房间正中央
+一块半人高的灰黑色的粗糙肉块堆在房间的西面，内部镶嵌着按钮和面板。
+                                                         室                                                                      的位置。每个卡座上都有一些绑带安装在上
+这便是生物融合实验台，它的顶部有一巨大的黑色利爪与该实验台相接。
+ 搜查杂乱的桌子可发现一张纸。                                                                                                                 面。
+  上面记录着生物融合实验台的使用方法——需要特殊的“全能细胞制                    冷冻储藏室
+                                                                                更                                               有数卷关于人体解剖的录影带放在陈列柜内。
+  剂”才能开始运作。                                                                     衣          休息室                                   其中的画面全都是实验中的血腥场面。
+                                                                                                             心理                 此外，还有一个记录册记载着每个研究人员观
+ 输入指令可以命令黑色利爪抓取玻璃后面的实验动物放在实验台上。                                                 室                                               影的频率，基本每位研究人员都有固定的观影
+ 系统要求被抓取的动物必须注射一管带有“全能细胞”的实验药剂。药剂                                                                           辅导室
+                                                                                                                                时间和次数。
+ 需要放置在从实验台上生长出的“裂牙花”嘴内。
+                                                                                                                                心理辅导室内能找到一根备用保险丝。
+抓取的动物种类及合成的动物种类由GM决定。
+玩家可用简单的口令控制该动物做简单的动作。                                                        大厅内有四只食尸鬼（战斗难度：普通）正在啃食没有逃出去的研
+                                             更衣室的三面墙都被衣柜占据。
+如果玩家注入了自己的血液，则能共享该动物的感官并操纵该动物10分钟。                                           究人员的尸体，他们会主动攻击靠近的玩家，但不会追击。
+                                              可在里面找到各类衣服。有一件御寒服和
+                                             一件防火的特殊衣物。
+在药物实验室中可以利用感染了食尸鬼细      冷冻储藏室中温度达到-80度。是对人类来 门的背面有一面镜子，镜子上面有一个按           休息室内有一个吧台，上面放着各类零食，周边有几个舒适的
+胞的血肉来调配“全能细胞制剂”。        说无法承受的温度。需要防寒衣物方可进 钮。                             软皮垫椅。
+有一个容量约为5L的特殊缸体，里面盛放     入。这里储存着能抑制玩家体内食尸鬼细                                吧台后侧有一个冰箱，冰箱里有些饮料和酒水，以及冰块。
+着少量暗红色的血液。缸的上方接有一根                            在接通任意两种电源后，按下按钮。镜子
+                        胞增殖的试剂。                                           柔软的沙发放在房间一角，沙发垫下藏有一把手枪。
+玻璃管，通向墙内。这根管直通女伯爵的                           会发射X光让玩家看到自己的身体内部结
+                        冷冻储藏室中的备用电源有保险丝，如果 构。                             地板上有拖拽的血迹，血迹通往电梯方向。
+身体来抽取她的血液。              拿走保险丝的话，机器会停止制冷。              本游戏使用CC BY-SA 4.0许可证。Released under the CC BY-SA 4.0 license. https://creativecommons.org/licenses/by-sa/4.0/

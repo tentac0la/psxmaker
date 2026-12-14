@@ -1,0 +1,71 @@
+Gritty Grazen’s Adventure Park
+Collect a stamp from each of our park’s five most scenic views: the Gateway Tree, the Pearl Falls, the Great Outlook,
+    the Crystal Temple, and the Chthonic Stare. Bring your completed sheet to the Visitor’s Center to win a prize!
+     Inside the Visitor’s Center, two visitors tell Grazen about a torn-up campsite by “the big tree.” They hand Grazen their stamped sheets
+     and take two brown sacks. Gold coins clink inside. The couple can give the party an overview of the park but will not give any advice on
+     getting stamps since “it’s part of the fun.” Grazen gives each party member a sheet with five spots for stamps in the outline of a map.
+     There are small sacks of gold for the three visitors currently in the park (a father/son team and solo hiker), plus one for each party
+     member. The sacks magically appear when visitors enter but are incorporeal unless the visitor has completed a sheet or Grazen has died.
+
+                                                                                                    Gritty Grazen
+The proprietor of the Adventure Park usually takes the form of a balding satyr. He only cares about creatures native to                                                      (see below). He treats
+trapped visitors with bemusement and will only attack if threatened. He can turn into a beast with a few seconds’ focus. This form is fifteen feet tall with taloned feet
+and a bear’s upper body. He holds victims down, slashing them with his claws. A very highly perceptive character might see that the satyr form is an illusion. A mildly
+                                                 insightful character may know that Grazen will make no effort to help a visitor in danger.
+
+   For sale: Bear Horn (1 available, cheap): 1/day frightens                              Visitor’s Center          Sleeping in the park attracts [party # - 2] bears and 1d4 hyenas
+   animals within 30 feet for 10 sec. unless attacked or calmed.                                                    when the party wakes up.
+
+   The frog statue behind this waterfall                                                                                         Hundreds of feet tall, this tree stands in a clearing pressed into
+   gives stamps to anyone who can reach                                                                                          dirt by constant foot traffic. Those who camp must beware of
+   it from a fifteen-foot difficult climb or                                                                                     Lion Hawks, large predatory birds that make nests out of looted
+   thirty-foot moderate descent.                                      30 min. travel                            1 hr. travel     fabric, rope, and bones. Two people can comfortably hide in a
+                                                                                                                                 natural tunnel in the tree trunk. A living monkey statue at the
+   A man stares at the falls. A native                                                                                           base of the tree provides stamps.
+                                                                   Pearl Falls                                   Gateway Tree
+   of                                      in                                                                                    The doorway provides nonmagical cover. A ruined
+   disguise, he turns into a dire wolf                                                                                           campsite for two is being picked over by [party # +
+   (and summons 2 more) to chase                                                                                                 1] lion hawks, who attack the party on sight. On a
+   trapped guests for sport. White                                                                                               branch fifteen feet up is a Tarp of All Terrains: with
+   spherical pebbles are among the                                                                                               one motion, a character can deploy it over twenty
+   sharp rocks under the falls. It is a                                                                                          square feet to neutralize any physical terrain effects
+   moderate feat of acrobatics to                                                                                                (e.g. lava but not a magical ward).
+   safely grab one.                                                  1 hour                                        2 hours
+
+                                                                 Great Outlook                                  Crystal Temple
+
+   At the highest elevation in the park,                                                                                         A cave opening slopes down at the bottom of the park’s
+   visitors see only trees for miles. A griffin                                                                                  mountain. Inside is a wall of blue crystal that hums as wind
+   statue gives stamps in exchange for                                                                                           seeps in from cracks in the ceiling. A bat statue stamps a
+   posing for an instant magical charcoal                                                                                        visitor’s sheet if they bring a “perfect sphere of enduring white
+   sketch which can be purchased at the                                                   2 hours                                snow.”
+   visitor’s center for a modest fee (no
+   purchase required to receive a stamp).                                                                                        The party passes a visitor leaving the cave with her
+                                                                                                                                 fifth stamp. She can suggest grabbing a stone from the
+   Paths to the outlook are mountainous. The second such path that
+                                                                                                                                 waterfall for the bat. Since she tripped into the Stare,
+   is used collapses, hurting those who react slowly and hindering
+                                                                                                                                 she will be unable to leave the Park and can be found
+   passage. Characters who are highly perceptive, highly attuned to
+                                                                                                           30 min. travel        panicking at a chosen or random (roll d6) location
+   nature, or have seen through an illusion in the park notice that
+                                                                                                                                 after being encountered.
+   the trees extend to the horizon, farther than geographically
+   possible. This is a glimpse of                                                .
+                                                                                                                                  Touching the bottom of the Chthonic Stare traps anyone in
+                                                                                                                                                           . They cannot see or touch anything,
+   A dark hole, ten feet across, opens on the path. A bear statue provides                                      Chthonic Stare
+                                                                                                                                  including the Visitor’s Center, outside of the park. All they
+   stamps and warns visitors to watch their steps.
+                                                                                                                                  experience beyond the park’s paths is an infinite expanse of
+   Five feet down, the hole ends in mud. An illusion makes it seem                                                                trees and strange creatures. Foraging is effortless, but the
+
+   bottomless (see                                            ). To climb down, a visitor                                           woods change those trapped: growing leaves or talons,
+                                                                                                                                   weakening while underground, etc. Characters with mild
+   and his son are using an Immovable Carabiner: can stay in place
+                                                                                                                                    knowledge of nature or magic can intuit that defeating
+   in the air and hold 500 pounds. Anyone who did not place it can
+                                                                                                                                  Grazen will free those trapped but not reverse any changes.
+   use very high strength or high intelligence to unlock and move it.
+                                                                                                                                  Park statues laugh at trapped visitors after giving stamps.
+   https://creativecommons.org/licenses/by-sa/4.0/ | Reach the creator Sam George at: gritty.grazen@gmail.com

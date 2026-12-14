@@ -1,0 +1,79 @@
+The worms                                            A humanoid
+                                                    rat appears to
+                                                    check noise. If
+                                                                         Logs make
+                                                                       creaking noise
+                                                                      underfoot. The
+                                                                                          Three ratfolk: a) oﬀer items they
+                                                                                        scavenged in exchange for information
+                                                                                         about their missing friend Marshall;
+                                                                                                                                   A small bag
+                                                                                                                                   of coins and
+                                                                                                                                   a dagger are
+                                                                                                                                                     The rock is fake.
+                                                                                                                                                      PCs can ﬁnd a
+                                                                                                                                                     lever that opens
+                                                                                                                                                                           Potions and an
+                                                                                                                                                                              alchemist's
+                                                                                                                                                                          journal. PCs with
+                                                                                                                                                                                                  The locked
+                                                                                                                                                                                                chest contains
+                                                                                                                                                                                                 a +1 sword,
+ must die                                              PCs are
+                                                     trustworthy,
+                                                                         platform's
+                                                                        middle log is
+                                                                                           b) provide players with a rope to
+                                                                                           descend into chasm; c) tell the
+                                                                                                                                    under the
+                                                                                                                                      water.
+                                                                                                                                                      the shaft lid. A
+                                                                                                                                                    ladder leads down
+                                                                                                                                                                          a suitable skill or
+                                                                                                                                                                            backstory can
+                                                                                                                                                                                                an alchemist's
+                                                                                                                                                                                                   kit and a
+  By Jason Thomas, https://jason-thomas.itch.io/
+                                                     the creature     broken. Make a          players about a locked door                                the shaft.          identify one       valuable glass
+  https://creativecommons.org/licenses/by-sa/4.0/
+                                                      provides a        DEX save or               (alchemist's room).                                                     potion of healing.    vase. The key
+Predator worms are known to creep                   plank to cross.         fall.                                                                                                                 is behind a
+out of a dry well to snatch drunks                                                                                                                                                                loose brick.
+and vagrants. But now, the mayor's
+only son is missing. Find the boy
+and kill all worms to score a
+generous reward.
+A system-agnostic dungeon for four
+new characters.
+
+       Alchemist's journal
+ Day 2: Mushrooms from this                                                                                                                                                                         The door is
+ level plus crushed stalagmite will                                                                                                                                                                locked, with
+ make a healing potion.                                                                                                                                                                              no visible
+ Day 57: Today I found an                                                                                                                                                                            keyhole.
+ abomination growing in one of
+ my experiments. It was about                                                                                                                                                                   One stalagmite
+ the size of a coin and had a                                                                                                                                                                    is fake. It sits
+ single blinking eye. It had ﬁve                                                                                                                                                                   on a shaft.
+ worm-like tentacles. I tossed the                                                                                                                                                              Turn it in one
+ ugly little thing into the drain                                                                                                                                                                 full circle to
+ outside.                                                                                                                                                                                          unlock the
+ Day 159: I should have killed it                                                                                                                                                                     door.
+ when I had the chance.
+                                                                                                                                                                                                Boy: a) terriﬁed
+WORM [1HD]: 5 HP, 11 AD, 9                                                                                                                                                                       the worms will
+STR, 12 DEX, 8 WIL                                                                                                                                                                                    return;
+•Hold (PC make STR check to                                                                                                                                                                        b) will need
+escape, or skip action),                                                                                                                                                                            convincing
+•Drain (after hold, next action is                                                                                                                                                                   before he
+leech 1d2 HP)                                                                            If PCs open      A rogue hides        The worm        The worm is     Abomination: a) retracts its       agrees to get
+•Whack (1d4 damage)                                  Four roaches      The liquid is       the door      behind crystals.   senses the PCs     busy eating.      remaining worms as PCs          down from the
+                                                       are in the      putrid. Make     carefully, the       They got         and retreats.    Most of the     approach; [PCs might have         crate; c) while
+ROACH [1HD]: 3 HP, 13 AD, 6
+                                                    manhole. Eggs     a CON save or     PCs can hear      robbed. They          The rat,        mushrooms      killed some]; b) remembers          the PCs are
+STR, 10 DEX, 6 WIL
+                                                       block the       become sick.        a clicking     will share how        Marshall,      are gone but   its creator's rejection; c) has   talking, a worm
+•Bite (1 damage)                                    drain. Unblock      If the liquid    sound. The       to unlock the      needs healing        there is    gone mad with the constant           creeps out;
+RATFOLK [2HD]: 8 HP, 12 AD,                         it to drain the     level drops,    trap is set to      alchemist's      (potion, spell,    enough for       dripping from above; d)          d) the crate
+8 STR, 13 DEX, 9 WIL                                  putrid liquid    PCs can ﬁnd      explode, 1d4     room in return     etc) or will die    one healing      when PCs kill all worms,            contains
+•Weapon damage                                      from the tank.    chain armour.        damage.        for a weapon.      in one round.        potion.          make the killing blow.            a shield.

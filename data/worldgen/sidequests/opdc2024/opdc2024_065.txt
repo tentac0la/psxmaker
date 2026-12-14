@@ -1,0 +1,72 @@
+The Black Keep of Stanlaw
+   Austin Rode and David Stucker
+   Three centuries ago, the wicked baron Godric constructed this keep outside of the hamlet of Stanlaw. From atop the hill, the baron maintained a reign of terror over the village,
+   studying dark sorceries, pursuing forbidden knowledge, and consorting with demons. One night, the keep was struck by a bolt of lightning, killing the baron and all those inside.
+
+                                         Stanlaw: A small village with a few houses, an inn, and a marketplace.         GM’s Note: Baron Godric, also known as the Witch of Stanlaw
+                                         The keep sits atop a barren hill, upon which nothing will grow, and            was a scholar of dark magic and forbidden knowledge. During
+                                         covered with the bones of birds and other small animals.                       his life, he made numerous trips to distant lands to gather lost
+                                                                                                                        knowledge and artifacts. His most fruitful were to the desert
+                                                                                                                        lands lying far to the south. There, within an ancient rock cut tomb,
+                                                                                                                        he found papyrus manuscripts said to hold the secrets of life and
+                                                                                                                        death. It would become the center of his occult practice,
+                                                                                                                        culminating in a dark ritual in the presence of his gathered
+                                                                                                                        consorts — all within meeting their doom as a bolt of lightning
+                                                                                                                        struck the keep. The ruin has been seemingly cursed, and the
+                                                                                                                        baron’s spirit still haunting its parapets; his treasure never looted,
+                                        The tower contains fragments of a crystal ball, shattered and charred.
+                                                                                                                        and his sorceries unlearned.
+                                        On the largest piece is the negative image of a handprint.
+                                                                                                                        A wealthy man, the baron’s chest contains 127 pence, 32 groats,
+                                                                                                                        and 13 nobles, along with a ruby worth one pound. A golden
+                                                                                                                        lamp worth seven pounds is in the cellar, along with the baron’s
+                                                                                                                        other curios.
+                                    The lord’s chamber contains a bed, a chest, tapestries,
+                                    a desk with a bell and candelabra, and a copy of the                                The baron’s spirit takes the form of a partially skeletal revenant,
+                                    Book of Dead. An armor-clad figure remains gripping                                 charred and burned. Despite rumors otherwise, he is unwilling to
+                                    the ladder to the towers above, withered and twisted.                               grant an audience, instead howling and shrieking madly, cursing
+                                    His armor is of a style from the past century.                                      those who disturb him, and striking with his sword.
+
+                                                                                                                        Curses (1d8):
+
+                                                                                                                              1.    Exsanguination
+                                                                                                                              2.    Horrible disfigurement (head on backwards)
+                                                                                                                              3.    Collapses ruins
+                                                                                                                              4.    Turns all treasure to lead
+                                                                                                                              5.    Strangulation
+                                             The great hall contains long tables and                                          6.    Turns your tongue to stone
+                                           benches, along with silverware. Skeletons                                          7.    Burns you alive from the inside out
+                                        litter the floor, seemingly fallen all at once in                                     8.    Total amnesia
+                                               the throes of a depraved feast. An                                       Rumor Table (1d6): While in the village, have each party
+                                           overlooking gallery contains several small                                   member roll for a rumor they hear about the ruins.
+                                           tables and chairs, along with a lute and a
+                                            book of rhetoric. Looking down, you are                                           1.    The last man who visited the ruins returned strangely
+                                           briefly stricken with a vision of the wicked                                             and horribly disfigured (True)
+                                                         revelries below.                                                     2.    The baron and his consorts held a debauched feast
+                                                                                                                                    on a fast day, the wicked revelers inside perishing to
+                                                                                                                                    a man as the keep was set ablaze by lightning. The
+                                                                                                                                    only survivor was a servant, spared because of his
+                                                                                                                                    good spirit. (True)
+                                      Inside, the walls show signs of fire, and the floor is
+                                                                                                                              3.    The baron trapped a demon in a gemstone to guard
+                                      covered with the innumerable bones of dead birds
+                                                                                                                                    his great treasure. (False)
+                                      and small animals. The tattered remains of
+                                                                                                                              4.    The baron was falsely accused of sorcery in life and
+                                      tapestries are stirred by the wind from an open
+                                                                                                                                    murdered by his rivals. (False)
+                                      window.
+                                                                                                                              5.    If you stand atop the tower at the witching hour, the
+                                                                                                                                    baron will appear, granting an audience. (False; he
+                                                                                                                                    is liable appear anywhere at any time)
+                                                                                                                              6.    At the witching hour, every living thing on the hill is
+                                                                                                                                    stricken dead. (True)
+                                       A cellar-like storage space. Contains ruined tools
+                                       and hardware, along with a strange stone jar                                The entrance is 15’ up,
+                                       decorated with an animal head on the lid (a                                 the wooden stairs long
+                                       canopic jar), a strange, scaled hide (that of a                             rotted away, the nearby
+                                       crocodile), and a large gold oil lamp —                                     retaining wall crumbling
+                                       souvenirs of the baron’s travels.                                           and unsteady.
+
+https://creativecommons.org/licenses/by-sa/4.0/
+Artwork adapted from the public domain by Oliver Juve on behalf of the authors

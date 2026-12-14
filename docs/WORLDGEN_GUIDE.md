@@ -27,6 +27,15 @@ that you then edit in the normal forms. Code: `scripts/worldgen/campaign_gen.gd`
 |---|---|---|
 | `names.json` `person_given` (Ironsworn "Ironlander Names" A+B and "Elf Names"), `town_prefix` / `town_suffix` (Ironsworn "Settlement Name: quick name") | Ironsworn oracle tables, Shawn Tomkin / Tomkin Press, <https://tomkinpress.com/pages/licensing>, data via npm `@datasworn/ironsworn-classic` 0.0.10 | CC BY 4.0 |
 
+### Sidequest source library
+`data/worldgen/sidequests/` holds openly licensed one-page adventures, stored verbatim as text, for the generator
+to adapt into sidequests: the 2024 One Page Dungeon Contest entries (CC BY-SA) and the 1pagedungeons 2025
+Anthology (CC BY-SA 4.0). `index.json` lists each entry's title, authors, source, licence, file, word count, whether
+the text came from OCR, and a `status` (`raw`, `needs_review`, `structured`, `excluded`). Entries that mention
+another publisher's IP are `excluded` and have no stored text. Anything the game builds from these stays CC BY-SA
+and credits the entry's authors (the packs `opdc2024` and `1pagedungeons_2025` in `data/assets.json`). To add
+another year: extract the text into a new folder, add its entries to `index.json` and a pack to `data/assets.json`.
+
 ## Empty tables awaiting the owner
 | Table | Fill with | Effect when empty |
 |---|---|---|
