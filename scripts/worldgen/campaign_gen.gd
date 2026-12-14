@@ -320,6 +320,7 @@ static func generate(settings: Dictionary) -> Dictionary:
 		"settings": s, "grid": grid, "cultures": cultures, "nations": nations, "regions": regions, "routes": routes, "towns": towns,
 		"roads": roads, "factions": fac["factions"], "conflicts": fac["conflicts"], "sidequests": sq, "start": {"region": start_region, "town": start_town}}
 	camp["people"] = WorldgenPeople.make(rng, s, t, camp, used, names)   # townsfolk + companions; sets sidequest "giver"
+	WorldgenPlay.plan_quests(rng, s, t, camp)   # sites, fights, rewards; the main story slot
 	return camp
 
 
@@ -854,6 +855,15 @@ static func validate(path: String, where: String) -> Array:
 		if not units.has(WorldgenPeople.unit_id(cid, pid)):
 			p.append("%s: person %s has no unit %s in data/units.json (regenerate)" % [path, pid, WorldgenPeople.unit_id(cid, pid)])
 	for q in w.get("sidequests", []):
+		if q.has("site"):
+			for fu in q["site"].get("fight", []):
+				if not units.has(str(fu)):
+					p.append("%s: sidequest %s site foe '%s' not in data/units.json" % [path, q.get("id", ""), fu])
+			if not FileAccess.file_exists("res://rooms/%s.tscn" % WorldgenPlay.quest_room(cid, str(q.get("id", "")))):
+				p.append("%s: sidequest %s has no site room (run tools/build_campaign_rooms.tscn -- %s)" % [path, q.get("id", ""), cid])
+			var ri: String = str(q.get("reward", {}).get("item", ""))
+			if ri != "" and not GameData.table("items").has(ri):
+				p.append("%s: sidequest %s reward item '%s' not in data/items.json" % [path, q.get("id", ""), ri])
 		if str(q.get("giver", "")) != "" and not ppl.has(str(q["giver"])):
 			p.append("%s: sidequest %s has unknown giver '%s'" % [path, q.get("id", ""), q["giver"]])
 	for uid in units:

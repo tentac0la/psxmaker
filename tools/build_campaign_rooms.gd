@@ -44,6 +44,9 @@ func build_all(cid: String) -> Array:
 	var ids := [map_id(cid)]
 	for tid in w.get("towns", {}):
 		ids.append(town_room(cid, tid))
+	for q in w.get("sidequests", []):
+		if q.has("site"):
+			ids.append(WorldgenPlay.quest_room(cid, str(q["id"])))
 	return ids
 
 
@@ -59,6 +62,9 @@ func _save(id: String) -> void:
 		for tid in _world["towns"]:
 			if town_room(_cid, tid) == id:
 				_build_town(tid)
+		for q in _world.get("sidequests", []):
+			if WorldgenPlay.quest_room(_cid, str(q["id"])) == id:
+				_build_site(q)
 	await super(id)
 
 
@@ -126,6 +132,20 @@ func _build_map() -> void:
 		blk.color_a = rc
 		blk.color_b = rc
 		rn += 1
+	# Sidequest sites: a node by the destination, shown once the quest is taken.
+	for q in _world.get("sidequests", []):
+		if not q.has("site"):
+			continue
+		var sp: Array = q["site"]["pos"]
+		var at := Vector3(-half + float(sp[0]) * CELL, 0, -half + float(sp[1]) * CELL)
+		var sn := WorldMapNode.new()
+		sn.label = str(q.get("source_title", q["id"]))
+		sn.to_room = WorldgenPlay.quest_room(_cid, str(q["id"]))
+		sn.to_spawn = "start"
+		sn.radius = 0.6
+		sn.unlock_if = "quest_gen_%s_%s >= 1" % [_cid, q["id"]]
+		_marker("Site_" + str(q["id"]), sn, at)
+		_spawn("At_" + str(q["id"]), "at_" + str(q["id"]), at + Vector3(0, 0, 1.4))
 
 
 func _build_town(tid: String) -> void:
@@ -189,6 +209,63 @@ func _place_people(tid: String, w: float) -> void:
 			var u := _unit("Npc_" + str(pid), WorldgenPeople.unit_id(_cid, str(pid)), pos, "neutral", "hold")
 			u.dialogue = "worldgen_npc"
 			u.wander = float(ppl[pid].get("wander", 0.0))
+
+
+## A sidequest's site: one of the wild-place templates in the destination region's biome, with the quest's foes.
+func _build_site(q: Dictionary) -> void:
+	var site: Dictionary = q["site"]
+	_build_wild(WorldgenPlay.quest_room(_cid, str(q["id"])), str(site.get("biome", "plains")), str(site.get("template", "clearing")),
+		str(q.get("source_title", q["id"])), site.get("fight", []), "at_" + str(q["id"]), hash(_cid + str(q["id"])))
+
+
+## A wild place from a template (tables.json quest_play.templates), dressed from a biome:
+##   clearing  open ground, scenery round the edge, foes at the far side
+##   walled    a walled yard (the biome's wall texture) with an inner enclosure holding the foes
+##   pass      a long narrow way between walls of scenery, foes at the far end
+## Foes are hostile UnitSpawns in group "site"; the way out (front) goes back to the world map at `back_spawn`.
+func _build_wild(rid: String, biome: String, template: String, title: String, foes: Array, back_spawn: String, seed_val: int) -> void:
+	_begin(rid)
+	var bio := biome_for(biome)
+	_mood("explore", Color(str(bio.get("ambient", "#a09080"))), 0.65, 0.75, Color("#fff0d0"), Color("#283038"))
+	room_root.title = title
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var w := 14.0
+	var d := 14.0 if template != "pass" else 20.0
+	if template == "pass":
+		w = 8.0
+	_block("Ground", Vector3(0, -0.25, 0), Vector3(w, 0.5, d), "floor")
+	_tex("Ground", str(bio.get("ground", DIRT)))
+	_box(w, d, false, true, str(bio.get("wall", CEMENT)))
+	var props: Dictionary = bio.get("props", {})
+	var hd := d / 2.0
+	var hw := w / 2.0
+	if template == "walled":
+		var wt := str(bio.get("wall", CEMENT))
+		_texb("InnerW", Vector3(-3.5, 1.0, -2.5), Vector3(0.4, 2, 5), wt)
+		_texb("InnerE", Vector3(3.5, 1.0, -2.5), Vector3(0.4, 2, 5), wt)
+		_texb("InnerS1", Vector3(-2.4, 1.0, 0.0), Vector3(2.2, 2, 0.4), wt)
+		_texb("InnerS2", Vector3(2.4, 1.0, 0.0), Vector3(2.2, 2, 0.4), wt)
+	if not props.is_empty():
+		var n := 10 if template != "pass" else 14
+		for i in n:
+			var side := -1.0 if i % 2 == 0 else 1.0
+			var p := Vector3(side * rng.randf_range(hw - 1.6, hw - 0.6), 0, rng.randf_range(-hd + 1.0, hd - 3.0))
+			if template == "clearing":
+				p = Vector3(side * rng.randf_range(3.5, hw - 0.6), 0, rng.randf_range(-hd + 1.0, hd - 3.0))
+			_prop("Scenery%d" % i, _weighted_pick(rng, props), p, rng.randf_range(0.0, 360.0))
+	var fz := -hd + 2.5 if template != "walled" else -3.5
+	for i in foes.size():
+		var x := (float(i) - (foes.size() - 1) / 2.0) * 1.6
+		var u := _unit("Foe%d" % i, str(foes[i]), Vector3(x, 0, fz), "enemy", "aggressive")
+		u.group = "site"
+	_spawn("Start", "start", Vector3(0, 0, hd - 2.2))
+	var ex := RoomExit.new()
+	ex.to_room = "@world_map"
+	ex.to_spawn = back_spawn
+	ex.label = "World map"
+	ex.radius = 1.2
+	_marker("ToMap", ex, Vector3(0, 0, hd + 0.6))
 
 
 ## data/biomes.json entry for a terrain id (falls back to "plains", then {}).

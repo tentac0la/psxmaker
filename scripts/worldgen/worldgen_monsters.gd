@@ -76,3 +76,27 @@ static func similar(rng: RandomNumberGenerator, unit_id: String, biome: String, 
 	if not near.is_empty():
 		return near[rng.randi_range(0, near.size() - 1)]
 	return unit_id
+
+
+## A random SRD monster with CR above 0 and at most `cap` (one with attacks), biome-tagged first,
+## not in `taken`. "" if none.
+static func weaker(rng: RandomNumberGenerator, unit_id: String, cap: float, biome: String, tags: Dictionary, taken: Dictionary) -> String:
+	var units := _units()
+	var best: Array = []
+	var any: Array = []
+	for uid in units:
+		if taken.has(uid) or not units[uid] is Dictionary or str(units[uid].get("srd", "")) == "" or units[uid].has("generated"):
+			continue
+		var c := cr_of(units[uid])
+		if c <= 0.0 or c > cap:
+			continue
+		if not (units[uid].get("abilities", []) as Array).is_empty():
+			any.append(uid)
+			if tags.get(uid, {}).has(biome):
+				best.append(uid)
+	best.sort()
+	any.sort()
+	var pool: Array = best if not best.is_empty() else any
+	if pool.is_empty():
+		return ""
+	return pool[rng.randi_range(0, pool.size() - 1)]

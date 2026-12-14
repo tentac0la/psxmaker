@@ -74,13 +74,12 @@
 		}
 	},
 	"gen_example_q1": {
-		"name": "[PLACEHOLDER] [adapt: Large IOUN Collider]",
+		"name": "Large IOUN Collider",
 		"flag": "quest_gen_example_q1",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"3": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Large IOUN Collider by Whitemount; defeat Gray Ooze, Sprite)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Solana in Shieldstone)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_095",
@@ -108,15 +107,27 @@
 		"credit": "Adapted from \"Large IOUN Collider\" by Adam Chafe (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_095",
 		"giver_faction": "gen_example_f4",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q1 == 1 and gen_example_q1_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p7",
+		"reward": {
+			"xp": 100,
+			"item": "antidote"
+		},
+		"site_room": "gen_example_q1"
 	},
 	"gen_example_q2": {
-		"name": "[PLACEHOLDER] [adapt: Cleric L Ulf]",
+		"name": "Cleric L Ulf",
 		"flag": "quest_gen_example_q2",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Cleric L Ulf by Whitemount; defeat Stirge, Gray Ooze)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Setara in Shieldstone)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_011",
@@ -144,14 +155,27 @@
 		"credit": "Adapted from \"Cleric L Ulf\" by Dusty Johnson (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_011",
 		"giver_faction": "gen_example_f3",
 		"target_faction": "gen_example_f7",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q2 == 1 and gen_example_q2_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p8",
+		"reward": {
+			"xp": 100,
+			"item": "studded_leather_armor"
+		},
+		"site_room": "gen_example_q2"
 	},
 	"gen_example_q3": {
-		"name": "[PLACEHOLDER] [adapt: Gravity Circle Dungeon]",
+		"name": "Gravity Circle Dungeon",
 		"flag": "quest_gen_example_q3",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Gravity Circle Dungeon by Shieldstone; defeat Ape)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Sidan in Whitemount)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_002",
@@ -179,15 +203,27 @@
 		"credit": "Adapted from \"Gravity Circle Dungeon\" by The Dungeon Archive (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_002",
 		"giver_faction": "gen_example_f3",
 		"target_faction": "gen_example_f7",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q3 == 1 and gen_example_q3_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p13",
+		"reward": {
+			"xp": 100,
+			"gold": 27
+		},
+		"site_room": "gen_example_q3"
 	},
 	"gen_example_q4": {
-		"name": "[PLACEHOLDER] [adapt: The Unlikely Wizard of the Silken Caves]",
+		"name": "The Unlikely Wizard of the Silken Caves",
 		"flag": "quest_gen_example_q4",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Unlikely Wizard of the Silken Caves by Whitemount; defeat Stirge, Lemure)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Ditani in Frosthope)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_099",
@@ -215,16 +251,27 @@
 		"credit": "Adapted from \"The Unlikely Wizard of the Silken Caves\" by Zephaniah (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_099",
 		"giver_faction": "gen_example_f3",
 		"target_faction": "gen_example_f7",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q4 == 1 and gen_example_q4_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p17",
+		"reward": {
+			"xp": 100,
+			"gold": 40
+		},
+		"site_room": "gen_example_q4"
 	},
 	"gen_example_q5": {
-		"name": "[PLACEHOLDER] [adapt: The Sanctuary of Urushan the Summoner]",
+		"name": "The Sanctuary of Urushan the Summoner",
 		"flag": "quest_gen_example_q5",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"3": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Sanctuary of Urushan the Summoner by Bleakmark; defeat Wolf, Giant Rat, Giant Bat)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Perella in Lowhaven)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_024",
@@ -266,14 +313,27 @@
 		"credit": "Adapted from \"The Sanctuary of Urushan the Summoner\" by Simon Carryer (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_024",
 		"giver_faction": "gen_example_f5",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q5 == 1 and gen_example_q5_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p24",
+		"reward": {
+			"xp": 100,
+			"item": "antidote"
+		},
+		"site_room": "gen_example_q5"
 	},
 	"gen_example_q6": {
-		"name": "[PLACEHOLDER] [adapt: The Orc Mine of Great Hammer]",
+		"name": "The Orc Mine of Great Hammer",
 		"flag": "quest_gen_example_q6",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Orc Mine of Great Hammer by Bleakmark; defeat Orc, Boar, Skeleton)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kara in Lowhaven)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_020",
@@ -315,15 +375,27 @@
 		"credit": "Adapted from \"The Orc Mine of Great Hammer\" by Alex Schroeder (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_020",
 		"giver_faction": "gen_example_f2",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q6 == 1 and gen_example_q6_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p25",
+		"reward": {
+			"xp": 100,
+			"gold": 34
+		},
+		"site_room": "gen_example_q6"
 	},
 	"gen_example_q7": {
-		"name": "[PLACEHOLDER] [adapt: Ring of FIre]",
+		"name": "Ring of FIre",
 		"flag": "quest_gen_example_q7",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Ring of FIre by Lowhaven; defeat Wolf, Cultist, Kobold)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Khulan in Bleakmark)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_005",
@@ -358,15 +430,27 @@
 		"credit": "Adapted from \"Ring of FIre\" by Jason Cottom (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_005",
 		"giver_faction": "gen_example_f5",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q7 == 1 and gen_example_q7_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p29",
+		"reward": {
+			"xp": 100,
+			"item": "healing_potion"
+		},
+		"site_room": "gen_example_q7"
 	},
 	"gen_example_q8": {
-		"name": "[PLACEHOLDER] [adapt: The Moonlit Door]",
+		"name": "The Moonlit Door",
 		"flag": "quest_gen_example_q8",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to The Moonlit Door by Bleakmark; defeat Giant Bat)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Taylah in Longfall(s))",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_064",
@@ -387,16 +471,27 @@
 		"credit": "Adapted from \"The Moonlit Door\" by William Johnson (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_064",
 		"giver_faction": "gen_example_f5",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q8 == 1 and gen_example_q8_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p33",
+		"reward": {
+			"xp": 100,
+			"item": "potion_of_greater_healing"
+		},
+		"site_room": "gen_example_q8"
 	},
 	"gen_example_q9": {
-		"name": "[PLACEHOLDER] [adapt: Runes in Ruin]",
+		"name": "Runes in Ruin",
 		"flag": "quest_gen_example_q9",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"3": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Runes in Ruin by Wolfridge; defeat Bandit, Goblin Warrior, Magma Mephit)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Willa in Blackhill)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "1pd2025_09",
@@ -439,14 +534,27 @@
 		"credit": "Adapted from \"Runes in Ruin\" by Pepijn, Willem-Jan (CC BY-SA 4.0), data/worldgen/sidequests/index.json 1pd2025_09",
 		"giver_faction": "gen_example_f1",
 		"target_faction": "gen_example_f6",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q9 == 1 and gen_example_q9_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p40",
+		"reward": {
+			"xp": 100,
+			"gold": 18
+		},
+		"site_room": "gen_example_q9"
 	},
 	"gen_example_q10": {
-		"name": "[PLACEHOLDER] [adapt: Tower of Greatsong]",
+		"name": "Tower of Greatsong",
 		"flag": "quest_gen_example_q10",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Tower of Greatsong by Longfall(s); defeat Giant Bat)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kenrick in Blackhill)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_025",
@@ -467,15 +575,27 @@
 		"credit": "Adapted from \"Tower of Greatsong\" by Bradley Barnes (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_025",
 		"giver_faction": "gen_example_f6",
 		"target_faction": "gen_example_f2",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q10 == 1 and gen_example_q10_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p41",
+		"reward": {
+			"xp": 100,
+			"item": "studded_leather_armor"
+		},
+		"site_room": "gen_example_q10"
 	},
 	"gen_example_q11": {
-		"name": "[PLACEHOLDER] [adapt: BBQ at the Aldrich Inn]",
+		"name": "BBQ at the Aldrich Inn",
 		"flag": "quest_gen_example_q11",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"2": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to BBQ at the Aldrich Inn by Wolfridge; defeat Magma Mephit, Tough, Zombie)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Kendi in Longrock)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_069",
@@ -510,14 +630,27 @@
 		"credit": "Adapted from \"BBQ at the Aldrich Inn\" by Gerald Ghost (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_069",
 		"giver_faction": "gen_example_f3",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q11 == 1 and gen_example_q11_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p45",
+		"reward": {
+			"xp": 100,
+			"item": "potion_of_greater_healing"
+		},
+		"site_room": "gen_example_q11"
 	},
 	"gen_example_q12": {
-		"name": "[PLACEHOLDER] [adapt: Here We Be Monsters]",
+		"name": "Here We Be Monsters",
 		"flag": "quest_gen_example_q12",
 		"stages": {
-			"1": "[PLACEHOLDER]",
-			"99": "[PLACEHOLDER]",
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Here We Be Monsters by Blackhill; defeat Skeleton, Sprite)",
+			"2": "[PLACEHOLDER quest_stage_2/*] (return to Atani in Wolfridge)",
+			"99": "[PLACEHOLDER quest_stage_99/*]",
 			"-1": "[PLACEHOLDER]"
 		},
 		"source": "opdc2024_035",
@@ -530,7 +663,19 @@
 		"credit": "Adapted from \"Here We Be Monsters\" by Nate Nall (CC BY-SA), data/worldgen/sidequests/index.json opdc2024_035",
 		"giver_faction": "gen_example_f3",
 		"target_faction": "",
-		"generated": "example"
+		"generated": "example",
+		"auto": [
+			{
+				"when": "quest_gen_example_q12 == 1 and gen_example_q12_cleared",
+				"stage": 2
+			}
+		],
+		"giver": "gen_example_p49",
+		"reward": {
+			"xp": 100,
+			"item": "antidote"
+		},
+		"site_room": "gen_example_q12"
 	},
 	"gen_example_hook": {
 		"name": "Blackhill",
@@ -546,5 +691,19 @@
 				"stage": 99
 			}
 		]
+	},
+	"gen_example_main": {
+		"name": "[PLACEHOLDER] main story",
+		"flag": "quest_gen_example_main",
+		"stages": {
+			"1": "[PLACEHOLDER] (hook)",
+			"2": "[PLACEHOLDER] (complication)",
+			"3": "[PLACEHOLDER] (reveal)",
+			"4": "[PLACEHOLDER] (confrontation)",
+			"5": "[PLACEHOLDER] (resolution)",
+			"99": "[PLACEHOLDER]"
+		},
+		"generated": "example",
+		"_doc": "The main storyline slot (world.json main_story). Nothing sets the flag yet: start it from a dialogue or event."
 	}
 }

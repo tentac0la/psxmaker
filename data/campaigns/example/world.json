@@ -695,7 +695,23 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p7"
+			"giver": "p7",
+			"site": {
+				"pos": [
+					2.05,
+					0.54
+				],
+				"biome": "marsh",
+				"template": "pass",
+				"fight": [
+					"gray_ooze",
+					"sprite"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "antidote"
+			}
 		},
 		{
 			"id": "q2",
@@ -730,7 +746,23 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p8"
+			"giver": "p8",
+			"site": {
+				"pos": [
+					2.06,
+					0.58
+				],
+				"biome": "marsh",
+				"template": "walled",
+				"fight": [
+					"stirge",
+					"gray_ooze"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "studded_leather_armor"
+			}
 		},
 		{
 			"id": "q3",
@@ -765,7 +797,22 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p13"
+			"giver": "p13",
+			"site": {
+				"pos": [
+					2.26,
+					0.53
+				],
+				"biome": "marsh",
+				"template": "clearing",
+				"fight": [
+					"ape"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"gold": 27
+			}
 		},
 		{
 			"id": "q4",
@@ -800,7 +847,23 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p17"
+			"giver": "p17",
+			"site": {
+				"pos": [
+					2.4,
+					0.35
+				],
+				"biome": "marsh",
+				"template": "pass",
+				"fight": [
+					"stirge",
+					"lemure"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"gold": 40
+			}
 		},
 		{
 			"id": "q5",
@@ -849,7 +912,24 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p24"
+			"giver": "p24",
+			"site": {
+				"pos": [
+					1.66,
+					2.39
+				],
+				"biome": "castle",
+				"template": "pass",
+				"fight": [
+					"wolf",
+					"giant_rat",
+					"giant_bat"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "antidote"
+			}
 		},
 		{
 			"id": "q6",
@@ -898,7 +978,24 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p25"
+			"giver": "p25",
+			"site": {
+				"pos": [
+					1.64,
+					2.34
+				],
+				"biome": "castle",
+				"template": "clearing",
+				"fight": [
+					"orc",
+					"boar",
+					"skeleton"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"gold": 34
+			}
 		},
 		{
 			"id": "q7",
@@ -940,7 +1037,24 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p29"
+			"giver": "p29",
+			"site": {
+				"pos": [
+					1.17,
+					2.84
+				],
+				"biome": "castle",
+				"template": "pass",
+				"fight": [
+					"wolf",
+					"cultist",
+					"kobold"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "healing_potion"
+			}
 		},
 		{
 			"id": "q8",
@@ -968,7 +1082,22 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p33"
+			"giver": "p33",
+			"site": {
+				"pos": [
+					1.58,
+					2.25
+				],
+				"biome": "castle",
+				"template": "clearing",
+				"fight": [
+					"giant_bat"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "potion_of_greater_healing"
+			}
 		},
 		{
 			"id": "q9",
@@ -1018,7 +1147,24 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p40"
+			"giver": "p40",
+			"site": {
+				"pos": [
+					1.63,
+					0.92
+				],
+				"biome": "crag",
+				"template": "walled",
+				"fight": [
+					"srd_bandit",
+					"goblin",
+					"magma_mephit"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"gold": 18
+			}
 		},
 		{
 			"id": "q10",
@@ -1046,7 +1192,22 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p41"
+			"giver": "p41",
+			"site": {
+				"pos": [
+					1.44,
+					2.25
+				],
+				"biome": "castle",
+				"template": "pass",
+				"fight": [
+					"giant_bat"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "studded_leather_armor"
+			}
 		},
 		{
 			"id": "q11",
@@ -1088,7 +1249,24 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p45"
+			"giver": "p45",
+			"site": {
+				"pos": [
+					1.79,
+					0.78
+				],
+				"biome": "crag",
+				"template": "walled",
+				"fight": [
+					"magma_mephit",
+					"thug",
+					"zombie"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "potion_of_greater_healing"
+			}
 		},
 		{
 			"id": "q12",
@@ -1108,7 +1286,23 @@
 			"repeat": 0,
 			"text": "[PLACEHOLDER]",
 			"draft": true,
-			"giver": "p49"
+			"giver": "p49",
+			"site": {
+				"pos": [
+					1.43,
+					1.42
+				],
+				"biome": "highland",
+				"template": "walled",
+				"fight": [
+					"skeleton",
+					"sprite"
+				]
+			},
+			"reward": {
+				"xp": 100,
+				"item": "antidote"
+			}
 		}
 	],
 	"start": {
@@ -3240,5 +3434,41 @@
 			"class": "fighter",
 			"level": 1
 		}
+	},
+	"main_story": {
+		"_doc": "The main storyline: a data slot for the owner. Beats are placeholders (where = a town id); quest gen_<id>_main in data/quests.json has one stage per beat. Nothing starts it yet: wire it from a dialogue or event ({\"set\": {\"quest_gen_<id>_main\": 1}}).",
+		"beats": [
+			{
+				"beat": "hook",
+				"text": "[PLACEHOLDER]",
+				"town": "",
+				"draft": true
+			},
+			{
+				"beat": "complication",
+				"text": "[PLACEHOLDER]",
+				"town": "",
+				"draft": true
+			},
+			{
+				"beat": "reveal",
+				"text": "[PLACEHOLDER]",
+				"town": "",
+				"draft": true
+			},
+			{
+				"beat": "confrontation",
+				"text": "[PLACEHOLDER]",
+				"town": "",
+				"draft": true
+			},
+			{
+				"beat": "resolution",
+				"text": "[PLACEHOLDER]",
+				"town": "",
+				"draft": true
+			}
+		],
+		"draft": true
 	}
 }

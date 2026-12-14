@@ -90,7 +90,74 @@ func run(m) -> void:
 		await _choose("[Recruit]")
 		await _close()
 		ok("recruit", cid in GameState.roster)
+	# 6. Take a sidequest from a giver here, clear its site, report back.
+	var town_room := GameState.current_room
+	var q: Dictionary = {}
+	for sq in w.get("sidequests", []):
+		if str(sq["town"]) == start_t:
+			q = sq
+			break
+	ok("a sidequest here", not q.is_empty())
+	if q.is_empty():
+		return _finish()
+	var qflag := "quest_gen_%s_%s" % [ID, q["id"]]
+	var giver := _unit_of(WorldgenPeople.unit_id(ID, str(q["giver"])))
+	ok("quest giver placed", giver != null)
+	if giver == null:
+		return _finish()
+	main._talk(giver)
+	await _choose("[Work]")
+	await _choose("[Accept]")
+	await _close()
+	ok("quest taken", int(GameState.get_flag(qflag, 0)) == 1)
+	await _travel_to(WorldgenPlay.quest_room(ID, str(q["id"])))
+	ok("site reached", GameState.current_room == WorldgenPlay.quest_room(ID, str(q["id"])))
+	await _shot("quest_site")
+	await _fight()
+	ok("site cleared -> stage 2", int(GameState.get_flag(qflag, 0)) == 2)
+	await _travel_to(town_room)
+	var xp0: int = GameState.party_xp
+	var gold0: int = GameState.gold
+	giver = _unit_of(WorldgenPeople.unit_id(ID, str(q["giver"])))
+	if giver:
+		main._talk(giver)
+		await _choose("[Report]")
+		await _close()
+	ok("quest done + reward", int(GameState.get_flag(qflag, 0)) == 99 and GameState.party_xp > xp0
+		and (GameState.gold > gold0 or str(q["reward"].get("item", "")) != ""))
 	_finish()
+
+
+func _unit_of(uid: String) -> Unit:
+	for u in main.room.get_units():
+		if u.unit_id == uid and u.alive:
+			return u
+	return null
+
+
+## Via the world map: the exit to the map, then the map node (or exit) leading to `rid`.
+func _travel_to(rid: String) -> void:
+	if GameState.current_room != CampaignGen.map_room(ID):
+		var out: Array = main.room.exits.filter(func(x): return str(x.get("to_room", "")) == "@world_map")
+		if not out.is_empty():
+			await main.take_exit(out[0])
+	var node: Array = main.room.exits.filter(func(x): return str(x.get("to_room", "")) == rid)
+	if not node.is_empty():
+		await main.take_exit(node[0])
+
+
+## Starts the fight in this room and waits for it to end (the AI plays the party in tests).
+func _fight() -> void:
+	for u in main.party:
+		u.heal(999)
+	if not main.combat.active:
+		main.start_combat()
+	for i in 20000:
+		if not main.combat.active:
+			break
+		await main.get_tree().process_frame
+	for i in 20:
+		await main.get_tree().process_frame
 
 
 func _finish() -> void:
