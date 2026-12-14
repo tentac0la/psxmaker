@@ -238,7 +238,10 @@
 				"monsters": [
 					{
 						"name_in_text": "A bramble wight guards the entrance",
-						"srd_id": ""
+						"srd_id": "wight",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					},
 					{
 						"name_in_text": "Goblins also hunting Greenheart",
@@ -254,7 +257,10 @@
 					},
 					{
 						"name_in_text": "A hound, lost and hungry",
-						"srd_id": ""
+						"srd_id": "wolf",
+						"standin": true,
+						"ability": "cunning_dash",
+						"item": ""
 					}
 				],
 				"items": [
@@ -395,7 +401,10 @@
 					},
 					{
 						"name_in_text": "Clockwork Skeletons",
-						"srd_id": ""
+						"srd_id": "animated_armor",
+						"standin": true,
+						"ability": "",
+						"item": "shield_plus1"
 					},
 					{
 						"name_in_text": "Giant Bats",
@@ -462,7 +471,10 @@
 				"monsters": [
 					{
 						"name_in_text": "the labyrinth’s guardian, a powerful beast/construct.",
-						"srd_id": ""
+						"srd_id": "flesh_golem",
+						"standin": true,
+						"ability": "thunderwave",
+						"item": ""
 					}
 				],
 				"items": [
@@ -574,7 +586,10 @@
 					},
 					{
 						"name_in_text": "DEMONIC BONE SPIDER",
-						"srd_id": ""
+						"srd_id": "giant_spider",
+						"standin": true,
+						"ability": "vampire_charm",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -646,19 +661,31 @@
 				"monsters": [
 					{
 						"name_in_text": "WORM [1HD]",
-						"srd_id": ""
+						"srd_id": "stirge",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					},
 					{
 						"name_in_text": "ROACH [1HD]",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects",
+						"standin": true,
+						"ability": "",
+						"item": "healing_potion"
 					},
 					{
 						"name_in_text": "RATFOLK [2HD]",
-						"srd_id": ""
+						"srd_id": "wererat",
+						"standin": true,
+						"ability": "",
+						"item": "dagger_plus1"
 					},
 					{
 						"name_in_text": "Abomination:",
-						"srd_id": ""
+						"srd_id": "ochre_jelly",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					}
 				],
 				"items": [
@@ -734,11 +761,17 @@
 				"monsters": [
 					{
 						"name_in_text": "The Right Hand of LUIEf:",
-						"srd_id": ""
+						"srd_id": "giant_spider",
+						"standin": true,
+						"ability": "",
+						"item": "ring_of_protection"
 					},
 					{
 						"name_in_text": "The Body of LUIf:",
-						"srd_id": ""
+						"srd_id": "mummy",
+						"standin": true,
+						"ability": "heal",
+						"item": ""
 					}
 				],
 				"items": [
@@ -805,15 +838,24 @@
 				"monsters": [
 					{
 						"name_in_text": "bird-people",
-						"srd_id": ""
+						"srd_id": "harpy",
+						"standin": true,
+						"ability": "",
+						"item": "shortbow_plus1"
 					},
 					{
 						"name_in_text": "A scout waiting in ambush.",
-						"srd_id": ""
+						"srd_id": "scout",
+						"standin": true,
+						"ability": "steady_aim",
+						"item": ""
 					},
 					{
 						"name_in_text": "two beasts similar to dogs",
-						"srd_id": ""
+						"srd_id": "death_dog",
+						"standin": true,
+						"ability": "cunning_dash",
+						"item": ""
 					}
 				],
 				"items": [
@@ -896,7 +938,10 @@
 					},
 					{
 						"name_in_text": "MekaButterflies",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					},
 					{
 						"name_in_text": "a family of giant rats.",
@@ -1037,7 +1082,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Chud.",
-						"srd_id": ""
+						"srd_id": "gray_ooze",
+						"standin": true,
+						"ability": "dust_mephit_blinding_breath",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -1153,7 +1201,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Time Elemental",
-						"srd_id": ""
+						"srd_id": "air_elemental",
+						"standin": true,
+						"ability": "haste",
+						"item": ""
 					},
 					{
 						"name_in_text": "Rock Elementals",
@@ -1239,11 +1290,17 @@
 					},
 					{
 						"name_in_text": "horned devil, not relaxed.",
-						"srd_id": ""
+						"srd_id": "hezrou",
+						"standin": true,
+						"ability": "fire_bolt",
+						"item": ""
 					},
 					{
 						"name_in_text": "coal-golem",
-						"srd_id": ""
+						"srd_id": "flesh_golem",
+						"standin": true,
+						"ability": "burning_hands",
+						"item": ""
 					},
 					{
 						"name_in_text": "4 angry cultists",
@@ -1313,7 +1370,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Myconids",
-						"srd_id": ""
+						"srd_id": "deep_gnome",
+						"standin": true,
+						"ability": "sleep",
+						"item": ""
 					},
 					{
 						"name_in_text": "skeletons reanimated by",
@@ -1321,7 +1381,10 @@
 					},
 					{
 						"name_in_text": "fungal abomination!",
-						"srd_id": ""
+						"srd_id": "shambling_mound",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -1412,7 +1475,10 @@
 					},
 					{
 						"name_in_text": "The fire demon",
-						"srd_id": ""
+						"srd_id": "hezrou",
+						"standin": true,
+						"ability": "fireball",
+						"item": ""
 					}
 				],
 				"items": [
@@ -1478,7 +1544,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Large Blue Lightning Lizard,",
-						"srd_id": ""
+						"srd_id": "crocodile",
+						"standin": true,
+						"ability": "call_lightning",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -1611,7 +1680,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Gribbily Beast",
-						"srd_id": ""
+						"srd_id": "owlbear",
+						"standin": true,
+						"ability": "hold_person",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -1671,7 +1743,10 @@
 					},
 					{
 						"name_in_text": "FERAL HOMUNCULI",
-						"srd_id": ""
+						"srd_id": "giant_rat",
+						"standin": true,
+						"ability": "poisonous_snake_bite",
+						"item": ""
 					},
 					{
 						"name_in_text": "Rogue Plasm (as spectre)",
@@ -1679,7 +1754,10 @@
 					},
 					{
 						"name_in_text": "GELATINOUS TUBE",
-						"srd_id": ""
+						"srd_id": "gelatinous_cube",
+						"standin": true,
+						"ability": "gray_ooze_pseudopod",
+						"item": ""
 					}
 				],
 				"items": [
@@ -1746,7 +1824,10 @@
 				"monsters": [
 					{
 						"name_in_text": "the Rilkebeast",
-						"srd_id": ""
+						"srd_id": "griffon",
+						"standin": true,
+						"ability": "burning_hands",
+						"item": ""
 					}
 				],
 				"items": [
@@ -1826,7 +1907,10 @@
 					},
 					{
 						"name_in_text": "the demonic spider queen,",
-						"srd_id": ""
+						"srd_id": "hezrou",
+						"standin": true,
+						"ability": "giant_spider_web",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -1886,11 +1970,17 @@
 				"monsters": [
 					{
 						"name_in_text": "A gang of four free Electrons",
-						"srd_id": ""
+						"srd_id": "imp",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					},
 					{
 						"name_in_text": "A Photon warrior",
-						"srd_id": ""
+						"srd_id": "knight",
+						"standin": true,
+						"ability": "guiding_bolt",
+						"item": ""
 					}
 				],
 				"items": [
@@ -1965,7 +2055,10 @@
 					},
 					{
 						"name_in_text": "animated books",
-						"srd_id": ""
+						"srd_id": "swarm_of_bats",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -2057,11 +2150,17 @@
 				"monsters": [
 					{
 						"name_in_text": "Honey Badger.",
-						"srd_id": ""
+						"srd_id": "hyena",
+						"standin": true,
+						"ability": "rage",
+						"item": ""
 					},
 					{
 						"name_in_text": "Fox.",
-						"srd_id": ""
+						"srd_id": "wolf",
+						"standin": true,
+						"ability": "cunning_dash",
+						"item": ""
 					},
 					{
 						"name_in_text": "Falcon.",
@@ -2126,7 +2225,10 @@
 				"monsters": [
 					{
 						"name_in_text": "CLOCKWORK: 1d4 humanoid",
-						"srd_id": ""
+						"srd_id": "animated_armor",
+						"standin": true,
+						"ability": "shield_of_faith",
+						"item": ""
 					},
 					{
 						"name_in_text": "BONE: 2d6 skeletons",
@@ -2134,7 +2236,10 @@
 					},
 					{
 						"name_in_text": "SEA CAVES: 2d4 humanoid",
-						"srd_id": ""
+						"srd_id": "steam_mephit",
+						"standin": true,
+						"ability": "heal",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -2364,7 +2469,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Animated Broom",
-						"srd_id": ""
+						"srd_id": "animated_armor",
+						"standin": true,
+						"ability": "",
+						"item": "quarterstaff_plus1"
 					},
 					{
 						"name_in_text": "the ghost of Wimple Weaver,",
@@ -2447,11 +2555,17 @@
 				"monsters": [
 					{
 						"name_in_text": "Ducitan",
-						"srd_id": ""
+						"srd_id": "giant_rat",
+						"standin": true,
+						"ability": "cunning_disengage",
+						"item": ""
 					},
 					{
 						"name_in_text": "carnivorous waterpiants.",
-						"srd_id": ""
+						"srd_id": "shambling_mound",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					}
 				],
 				"items": [
@@ -2518,7 +2632,10 @@
 					},
 					{
 						"name_in_text": "Lion Hawks,",
-						"srd_id": ""
+						"srd_id": "giant_eagle",
+						"standin": true,
+						"ability": "step_of_the_wind",
+						"item": ""
 					},
 					{
 						"name_in_text": "he turns into a dire wolf",
@@ -2796,11 +2913,17 @@
 				"monsters": [
 					{
 						"name_in_text": "Sentient Fondue.",
-						"srd_id": ""
+						"srd_id": "ochre_jelly",
+						"standin": true,
+						"ability": "burning_hands",
+						"item": ""
 					},
 					{
 						"name_in_text": "Giant Cheese Mite.",
-						"srd_id": ""
+						"srd_id": "giant_centipede",
+						"standin": true,
+						"ability": "hold_person",
+						"item": ""
 					}
 				],
 				"items": [
@@ -2919,7 +3042,10 @@
 					},
 					{
 						"name_in_text": "remnant (HD3).",
-						"srd_id": ""
+						"srd_id": "bugbear",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					}
 				],
 				"items": [
@@ -3031,7 +3157,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Oil Beetle ×12",
-						"srd_id": ""
+						"srd_id": "giant_centipede",
+						"standin": true,
+						"ability": "throw_firebomb",
+						"item": ""
 					},
 					{
 						"name_in_text": "Manticore ×1.",
@@ -3267,7 +3396,10 @@
 					},
 					{
 						"name_in_text": "2d3 Perytons.",
-						"srd_id": ""
+						"srd_id": "griffon",
+						"standin": true,
+						"ability": "reckless_attack",
+						"item": ""
 					},
 					{
 						"name_in_text": "She’s replaced several guards with thugs,",
@@ -3602,11 +3734,17 @@
 				"monsters": [
 					{
 						"name_in_text": "2 GOONS WITH PISTOLS",
-						"srd_id": ""
+						"srd_id": "srd_bandit",
+						"standin": true,
+						"ability": "",
+						"item": "light_crossbow_plus1"
 					},
 					{
 						"name_in_text": "6 GOONS WITH",
-						"srd_id": ""
+						"srd_id": "thug",
+						"standin": true,
+						"ability": "",
+						"item": "light_crossbow_plus1"
 					}
 				],
 				"items": [],
@@ -3673,7 +3811,10 @@
 					},
 					{
 						"name_in_text": "a pair of deﬁlers",
-						"srd_id": ""
+						"srd_id": "cult_fanatic",
+						"standin": true,
+						"ability": "hold_person",
+						"item": ""
 					}
 				],
 				"items": [
@@ -3733,7 +3874,10 @@
 				"monsters": [
 					{
 						"name_in_text": "one a giant wolf, the ohter an enormous bat.",
-						"srd_id": ""
+						"srd_id": "dire_wolf",
+						"standin": true,
+						"ability": "guiding_bolt",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -3794,7 +3938,10 @@
 				"monsters": [
 					{
 						"name_in_text": "a partially skeletal revenant,",
-						"srd_id": ""
+						"srd_id": "wight",
+						"standin": true,
+						"ability": "",
+						"item": "longsword_plus1"
 					}
 				],
 				"items": [
@@ -4039,15 +4186,24 @@
 				"monsters": [
 					{
 						"name_in_text": "Three pit demons",
-						"srd_id": ""
+						"srd_id": "imp",
+						"standin": true,
+						"ability": "produce_flame",
+						"item": ""
 					},
 					{
 						"name_in_text": "Mesquite Ent",
-						"srd_id": ""
+						"srd_id": "awakened_tree",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					},
 					{
 						"name_in_text": "BBQ Pit Demon",
-						"srd_id": ""
+						"srd_id": "imp",
+						"standin": true,
+						"ability": "produce_flame",
+						"item": ""
 					}
 				],
 				"items": [
@@ -4139,11 +4295,17 @@
 					},
 					{
 						"name_in_text": "Starving Vultures:",
-						"srd_id": ""
+						"srd_id": "hawk",
+						"standin": true,
+						"ability": "reckless_attack",
+						"item": ""
 					},
 					{
 						"name_in_text": "The Corpse Demon",
-						"srd_id": ""
+						"srd_id": "hezrou",
+						"standin": true,
+						"ability": "fiendish_vigor",
+						"item": ""
 					}
 				],
 				"items": [
@@ -4206,7 +4368,10 @@
 					},
 					{
 						"name_in_text": "a Wolfbat",
-						"srd_id": ""
+						"srd_id": "giant_bat",
+						"standin": true,
+						"ability": "step_of_the_wind",
+						"item": ""
 					},
 					{
 						"name_in_text": "Cultists are hiding behind the half-moon gate",
@@ -4407,7 +4572,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Strangle Creeper",
-						"srd_id": ""
+						"srd_id": "shambling_mound",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					},
 					{
 						"name_in_text": "2d4 vine-bound skeletons",
@@ -4469,7 +4637,10 @@
 				"monsters": [
 					{
 						"name_in_text": "corrupt phoenix-kin,",
-						"srd_id": ""
+						"srd_id": "magma_mephit",
+						"standin": true,
+						"ability": "fire_bolt",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -4530,7 +4701,10 @@
 					},
 					{
 						"name_in_text": "A little red dragon",
-						"srd_id": ""
+						"srd_id": "young_white_dragon",
+						"standin": true,
+						"ability": "burning_hands",
+						"item": ""
 					}
 				],
 				"items": [
@@ -4589,7 +4763,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Green Dragons and Crystal Dragons.",
-						"srd_id": ""
+						"srd_id": "young_white_dragon",
+						"standin": true,
+						"ability": "shatter",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -4646,11 +4823,17 @@
 				"monsters": [
 					{
 						"name_in_text": "Skeleton Cluster: giant 5-",
-						"srd_id": ""
+						"srd_id": "troll",
+						"standin": true,
+						"ability": "action_surge",
+						"item": ""
 					},
 					{
 						"name_in_text": "Patroled by Invisible",
-						"srd_id": ""
+						"srd_id": "specter",
+						"standin": true,
+						"ability": "sleep",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -4709,7 +4892,10 @@
 				"monsters": [
 					{
 						"name_in_text": "A toad-tentacle monstrosity",
-						"srd_id": ""
+						"srd_id": "hezrou",
+						"standin": true,
+						"ability": "entangle",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -4773,11 +4959,17 @@
 				"monsters": [
 					{
 						"name_in_text": "d6 mop golems",
-						"srd_id": ""
+						"srd_id": "animated_armor",
+						"standin": true,
+						"ability": "",
+						"item": "quarterstaff_plus1"
 					},
 					{
 						"name_in_text": "Giant black Astral Snake",
-						"srd_id": ""
+						"srd_id": "giant_constrictor_snake",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": ""
 					}
 				],
 				"items": [
@@ -4853,7 +5045,10 @@
 					},
 					{
 						"name_in_text": "an amphisbaena",
-						"srd_id": ""
+						"srd_id": "giant_constrictor_snake",
+						"standin": true,
+						"ability": "poisonous_snake_bite",
+						"item": ""
 					}
 				],
 				"items": [
@@ -4930,7 +5125,10 @@
 					},
 					{
 						"name_in_text": "Pollen Swarm",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects",
+						"standin": true,
+						"ability": "sleep",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -4999,7 +5197,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Twisted hounds:",
-						"srd_id": ""
+						"srd_id": "death_dog",
+						"standin": true,
+						"ability": "ice_mephit_frost_breath",
+						"item": ""
 					}
 				],
 				"items": [
@@ -5142,19 +5343,31 @@
 				"monsters": [
 					{
 						"name_in_text": "1d6 Nix",
-						"srd_id": ""
+						"srd_id": "sprite",
+						"standin": true,
+						"ability": "sleep",
+						"item": ""
 					},
 					{
 						"name_in_text": "1d4 Hippocampi",
-						"srd_id": ""
+						"srd_id": "crocodile",
+						"standin": true,
+						"ability": "cunning_dash",
+						"item": ""
 					},
 					{
 						"name_in_text": "1d4 Sirens",
-						"srd_id": ""
+						"srd_id": "harpy",
+						"standin": true,
+						"ability": "sleep",
+						"item": ""
 					},
 					{
 						"name_in_text": "1d3 Sylphs",
-						"srd_id": ""
+						"srd_id": "sprite",
+						"standin": true,
+						"ability": "step_of_the_wind",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -5225,7 +5438,10 @@
 					},
 					{
 						"name_in_text": "2-5 troglodytes",
-						"srd_id": ""
+						"srd_id": "lizardfolk",
+						"standin": true,
+						"ability": "dust_mephit_blinding_breath",
+						"item": ""
 					},
 					{
 						"name_in_text": "1-2 gnomes",
@@ -5241,7 +5457,10 @@
 					},
 					{
 						"name_in_text": "1-3 gas spores",
-						"srd_id": ""
+						"srd_id": "shrieker",
+						"standin": true,
+						"ability": "thunderwave",
+						"item": ""
 					},
 					{
 						"name_in_text": "6 bandits",
@@ -5249,7 +5468,10 @@
 					},
 					{
 						"name_in_text": "2 ear seekers",
-						"srd_id": ""
+						"srd_id": "swarm_of_insects",
+						"standin": true,
+						"ability": "poisonous_snake_bite",
+						"item": ""
 					}
 				],
 				"items": [
@@ -5572,7 +5794,10 @@
 					},
 					{
 						"name_in_text": "Some agressive ice lizards also",
-						"srd_id": ""
+						"srd_id": "crocodile",
+						"standin": true,
+						"ability": "ray_of_frost",
+						"item": ""
 					}
 				],
 				"items": [
@@ -5637,11 +5862,17 @@
 					},
 					{
 						"name_in_text": "three ratmen attackers.",
-						"srd_id": ""
+						"srd_id": "wererat",
+						"standin": true,
+						"ability": "",
+						"item": "dagger_plus1"
 					},
 					{
 						"name_in_text": "Statue ofa knight awakens,",
-						"srd_id": ""
+						"srd_id": "animated_armor",
+						"standin": true,
+						"ability": "",
+						"item": "longsword_plus1"
 					}
 				],
 				"items": [
@@ -5723,7 +5954,10 @@
 				"monsters": [
 					{
 						"name_in_text": "2d4 Monks of opposing sides, in battle",
-						"srd_id": ""
+						"srd_id": "cultist",
+						"standin": true,
+						"ability": "patient_defense",
+						"item": ""
 					}
 				],
 				"items": [
@@ -5797,7 +6031,10 @@
 				"monsters": [
 					{
 						"name_in_text": "Flame Hound and Salt Crab",
-						"srd_id": ""
+						"srd_id": "hell_hound",
+						"standin": true,
+						"ability": "produce_flame",
+						"item": ""
 					},
 					{
 						"name_in_text": "d4 Pixies",
@@ -6148,15 +6385,24 @@
 					},
 					{
 						"name_in_text": "Metal Muncher",
-						"srd_id": ""
+						"srd_id": "gray_ooze",
+						"standin": true,
+						"ability": "shatter",
+						"item": ""
 					},
 					{
 						"name_in_text": "Lead Blob",
-						"srd_id": ""
+						"srd_id": "ochre_jelly",
+						"standin": true,
+						"ability": "thunderwave",
+						"item": ""
 					},
 					{
 						"name_in_text": "electric eels",
-						"srd_id": ""
+						"srd_id": "poisonous_snake",
+						"standin": true,
+						"ability": "thunderwave",
+						"item": ""
 					}
 				],
 				"items": [],
@@ -6267,7 +6513,10 @@
 					},
 					{
 						"name_in_text": "Ratfolk here are trying to figure out what's going on.",
-						"srd_id": ""
+						"srd_id": "wererat",
+						"standin": true,
+						"ability": "",
+						"item": "dagger_plus1"
 					}
 				],
 				"items": [
@@ -6330,7 +6579,10 @@
 					},
 					{
 						"name_in_text": "A wizard is reading",
-						"srd_id": ""
+						"srd_id": "cult_fanatic",
+						"standin": true,
+						"ability": "magic_missile",
+						"item": "quarterstaff_plus1"
 					}
 				],
 				"items": [],
@@ -6767,7 +7019,10 @@
 					},
 					{
 						"name_in_text": "Icebreather",
-						"srd_id": ""
+						"srd_id": "ice_mephit",
+						"standin": true,
+						"ability": "ray_of_frost",
+						"item": ""
 					}
 				],
 				"items": [

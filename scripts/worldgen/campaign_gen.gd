@@ -440,7 +440,9 @@ static func make_sidequests(rng: RandomNumberGenerator, s: Dictionary, t: Dictio
 			var mons: Array = []
 			for m in st.get("monsters", []):
 				if str(m.get("srd_id", "")) != "":
-					mons.append(str(m["srd_id"]))
+					# unit = SRD stat block (a stand-in when "standin"); ability / item = flavour added to that unit
+					mons.append({"unit": str(m["srd_id"]), "name": str(m.get("name_in_text", "")), "standin": bool(m.get("standin", false)),
+						"ability": str(m.get("ability", "")), "item": str(m.get("item", ""))})
 			var q := {"id": "q%d" % (out.size() + 1), "town": tid, "shape": _pick(rng, shp) if not shp.is_empty() else _weighted(rng, shapes),
 				"source": eid, "structured": not st.is_empty(), "source_title": str(lib[eid].get("title", "")),
 				"license": str(lib[eid].get("license", "")), "authors": lib[eid].get("authors", []), "monsters": mons,
