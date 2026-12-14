@@ -85,14 +85,17 @@ func _build_map() -> void:
 		var tile := "Region%d" % i
 		_block(tile, c + Vector3(0, -0.15, 0), Vector3(CELL - 0.3, 0.1, CELL - 0.3), "floor")
 		var col := Color(str(t.get("terrains", {}).get(r["terrain"], {}).get("color", "#5a7a50")))
+		col = col.lerp(Color(str(_world.get("nations", {}).get(str(r.get("nation", "")), {}).get("color", "#5a7a50"))), 0.25)
 		(geo.get_node(tile) as PSXBlock).color_a = col
 		(geo.get_node(tile) as PSXBlock).color_b = col
-		_tex(tile, str(biome_for(str(r["terrain"])).get("ground", "")))
+		_tex(tile, str(biome_for(str(r.get("biome", r["terrain"]))).get("ground", "")))
 		var towns: Array = by_region.get(rid, [])
 		for k in towns.size():
 			var tid: String = towns[k]
 			var ang := TAU * float(k) / maxf(1.0, towns.size()) + 0.4
 			var p := c + Vector3(cos(ang), 0, sin(ang)) * (CELL * 0.28 if towns.size() > 1 else 0.0)
+			if _world["towns"][tid].has("pos"):
+				p = Vector3(-half + float(_world["towns"][tid]["pos"][0]) * CELL, 0, -half + float(_world["towns"][tid]["pos"][1]) * CELL)
 			var n := WorldMapNode.new()
 			n.label = "%s (%s)" % [_world["towns"][tid]["name"], r["name"]]
 			n.to_room = town_room(_cid, tid)
@@ -103,12 +106,29 @@ func _build_map() -> void:
 			if tid == str(_world.get("start", {}).get("town", "")):
 				_spawn("Start", "start", p + Vector3(1.6, 0, 1.6))
 		i += 1
+	# Roads: thin strips between settlements (red-tinted when they cross a national border).
+	var tw: Dictionary = _world["towns"]
+	var rn := 0
+	for rd in _world.get("roads", []):
+		if not tw.has(rd["from"]) or not tw.has(rd["to"]) or not tw[rd["from"]].has("pos") or not tw[rd["to"]].has("pos"):
+			continue
+		var a := Vector3(-half + float(tw[rd["from"]]["pos"][0]) * CELL, 0, -half + float(tw[rd["from"]]["pos"][1]) * CELL)
+		var b := Vector3(-half + float(tw[rd["to"]]["pos"][0]) * CELL, 0, -half + float(tw[rd["to"]]["pos"][1]) * CELL)
+		var nm := "Road%d" % rn
+		_block(nm, (a + b) / 2.0 + Vector3(0, -0.08, 0), Vector3(a.distance_to(b), 0.04, 0.18), "floor")
+		var blk := geo.get_node(nm) as PSXBlock
+		blk.rotation.y = -atan2(b.z - a.z, b.x - a.x)
+		var rc := Color("#b05050") if rd.get("border", false) else Color("#c8b890")
+		blk.color_a = rc
+		blk.color_b = rc
+		rn += 1
 
 
 func _build_town(tid: String) -> void:
 	var town: Dictionary = _world["towns"][tid]
 	_begin(town_room(_cid, tid))
-	var bio := biome_for(_world["regions"].get(str(town.get("region", "")), {}).get("terrain", ""))
+	var reg: Dictionary = _world["regions"].get(str(town.get("region", "")), {})
+	var bio := biome_for(str(reg.get("biome", reg.get("terrain", ""))))
 	_mood("explore", Color(str(bio.get("ambient", "#a09080"))), 0.7, 0.8, Color("#fff0d0"), Color("#304050"))
 	var w := 10.0 if town["size"] in ["hamlet", "village"] else 14.0
 	_block("Ground", Vector3(0, -0.25, 0), Vector3(w, 0.5, w), "floor")
