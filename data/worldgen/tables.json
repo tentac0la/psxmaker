@@ -15,7 +15,7 @@
 		"economy_volatility": 1,
 		"danger": 1,
 		"start_level": 1,
-		"nations": 3,
+		"nations": 9,
 		"nation_table": [],
 		"biomes": {},
 		"road_density": 1,
@@ -253,7 +253,8 @@
 		"#a040a0",
 		"#40a0a0",
 		"#c07030",
-		"#707070"
+		"#707070",
+		"#d0d0a0"
 	],
 	"faction_kinds": {
 		"_doc": "Mechanical faction kinds. government: one per nation. The rest are spread over regions by weight; rivals = kinds whose goals clash (esteem.rival_kinds).",
@@ -298,7 +299,7 @@
 		}
 	},
 	"esteem": {
-		"_doc": "Symmetric esteem matrix (-100..100) between generated factions: base + same_nation + rival_kinds + bordering_nations + shared_road (per road joining their home regions, capped) + noise in ±intrigue_noise[intrigue]. Pairs at or below hook_below become conflict hooks for sidequests.",
+		"_doc": "Symmetric esteem matrix (-100..100) between generated factions: base + same_nation + rival_kinds + bordering_nations + shared_road (per road joining their home regions, capped) + noise in ±intrigue_noise[intrigue]. Pairs at or below hook_below become conflict hooks for sidequests. government_step: per step of grid distance (order + power) between the two factions' nations' government cells.",
 		"base": 0,
 		"same_nation": 30,
 		"rival_kinds": -40,
@@ -318,7 +319,8 @@
 			"hostile": 0.25,
 			"neutral": 0.0,
 			"friendly": -0.1
-		}
+		},
+		"government_step": -10
 	},
 	"faction_goals": [],
 	"faction_secrets": [],
@@ -426,5 +428,90 @@
 			"culture",
 			"faction"
 		]
+	},
+	"governments": {
+		"_doc": "Culture alignment grid: order axis (lawful/neutral/chaotic) x power axis (monarchy = centralized, fiefdom = middle, democracy = decentralized). Each nation takes one cell (with 9 nations, one per cell; otherwise distinct cells at random). grid names the government type for each cell (edit freely). Leaders: stat_priority lists stats best-first from the order axis then the power axis (strengths), weak_stats are dealt the lowest scores (weaknesses); scores come from the ruleset's npc_scores. leader_classes per power axis; leader level = start_level + leader_level_bonus. esteem.government_step: esteem change per grid step between two nations' cells.",
+		"order": [
+			"lawful",
+			"neutral",
+			"chaotic"
+		],
+		"power": [
+			"monarchy",
+			"fiefdom",
+			"democracy"
+		],
+		"grid": {
+			"lawful_monarchy": "Absolute monarchy",
+			"neutral_monarchy": "Monarchy",
+			"chaotic_monarchy": "Tyranny",
+			"lawful_fiefdom": "Feudal realm",
+			"neutral_fiefdom": "Fiefdom",
+			"chaotic_fiefdom": "Warring states",
+			"lawful_democracy": "Bureaucracy",
+			"neutral_democracy": "Republic",
+			"chaotic_democracy": "Mob rule"
+		},
+		"stat_priority": {
+			"lawful": [
+				"int",
+				"wis"
+			],
+			"neutral": [
+				"con"
+			],
+			"chaotic": [
+				"dex",
+				"cha"
+			],
+			"monarchy": [
+				"cha",
+				"str"
+			],
+			"fiefdom": [
+				"str",
+				"con"
+			],
+			"democracy": [
+				"wis",
+				"int"
+			]
+		},
+		"weak_stats": {
+			"lawful": [
+				"dex"
+			],
+			"neutral": [],
+			"chaotic": [
+				"wis"
+			],
+			"monarchy": [
+				"wis"
+			],
+			"fiefdom": [
+				"int"
+			],
+			"democracy": [
+				"str"
+			]
+		},
+		"leader_classes": {
+			"monarchy": [
+				"paladin",
+				"fighter",
+				"sorcerer"
+			],
+			"fiefdom": [
+				"fighter",
+				"barbarian",
+				"ranger"
+			],
+			"democracy": [
+				"bard",
+				"wizard",
+				"cleric"
+			]
+		},
+		"leader_level_bonus": 4
 	}
 }

@@ -115,6 +115,12 @@ LPC terrain textures already in the project supply grass, sand, marsh and water.
 - **Settlements**: `towns` holds both kinds; `kind` is `town` or `village`, size comes from `settlement_kinds`, `pos` is a map position in grid cells. Villages get the smaller room.
 - **Roads** (`world.json` `roads`): a minimum spanning tree by distance (every settlement reachable) plus edges to each settlement's `road.neighbours` nearest with chance `road.extra_edge_chance[road_density]`. `cost = distance × cost_per_cell × mean terrain travel (+ border_cost when border: true)`. Roads cross borders freely. The world map room draws them as strips (red when crossing a border); the region-level `routes` list is kept for older tools.
 
+## Culture alignment and leaders
+- A nation's political culture is a cell on a 3×3 grid (`tables.json` `governments`): **order** (lawful / neutral / chaotic) × **power** (monarchy = centralized, fiefdom = middle, democracy = decentralized). The cell names the government: lawful monarchy = Absolute monarchy, neutral monarchy = Monarchy, chaotic monarchy = Tyranny; lawful fiefdom = Feudal realm, neutral = Fiefdom, chaotic = Warring states; lawful democracy = Bureaucracy, neutral = Republic, chaotic = Mob rule (edit `grid` to rename).
+- 9 nations (the default) take one cell each; fewer take distinct random cells. world.json stores `alignment` {order, power} and `government` on each nation.
+- Each nation gets a `leader`: a name from the person tables, a class from `leader_classes[power]`, level `start_level + leader_level_bonus`, and ability scores from the ruleset's `npc_scores` (5e: standard array) dealt best-first to the cell's `stat_priority` (order axis, then power axis) and last to its `weak_stats`. `strengths` / `weaknesses` record the top two and the lowest stat for flavour.
+- Esteem: `esteem.government_step` per grid step between two factions' nations (so a Bureaucracy and Warring states distrust each other more than neighbours on the grid).
+
 ## Factions and esteem
 - One `government` per nation, then `factions` more (spread over nations, then a random region) by kind weight from `tables.json` `faction_kinds` (guild, temple, house, outlaws, merchant_league; `rivals` lists clashing kinds).
 - Names: `names.json` `faction` (empty → `[PLACEHOLDER faction N]`). `goal` / `secret`: `tables.json` `faction_goals` / `faction_secrets` (ship EMPTY → `[PLACEHOLDER]`).
