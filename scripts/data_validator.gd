@@ -403,10 +403,35 @@ static func validate() -> Array:
 	_check_condition_flags(room_ids)
 	_check_events(room_ids, p)
 	_check_animations(p)
+	_check_biomes(p)
 	return p
 
 
 ## data/animations.json (scripts/battle_anim.gd): a sheet file or a sprites.json id, numbers, sfx id.
+## data/biomes.json: textures must exist, props/buildings must be data/props.json ids, music/ambience audio ids.
+static func _check_biomes(p: Array) -> void:
+	var biomes := GameState.load_json("res://data/biomes.json")
+	var props := GameState.load_json("res://data/props.json")
+	for id in biomes:
+		if str(id).begins_with("_"):
+			continue
+		var b = biomes[id]
+		if not b is Dictionary:
+			p.append("biomes.json %s: must be an object" % id)
+			continue
+		for k in ["ground", "wall", "path"]:
+			if str(b.get(k, "")) != "" and not ResourceLoader.exists(str(b[k])):
+				p.append("biomes.json %s: %s '%s' doesn't exist" % [id, k, b[k]])
+		for k in ["props", "buildings"]:
+			for pid in b.get(k, {}):
+				if not props.has(str(pid)):
+					p.append("biomes.json %s: %s '%s' not in data/props.json" % [id, k, pid])
+		for k in ["music", "ambience"]:
+			var a := str(b.get(k, ""))
+			if a != "" and not Audio.table.get("music", {}).has(a) and not Audio.table.get("sfx", {}).has(a):
+				p.append("biomes.json %s: %s '%s' not in data/audio.json" % [id, k, a])
+
+
 static func _check_animations(p: Array) -> void:
 	var anims := GameState.load_json("res://data/animations.json")
 	var sprites := GameState.load_json("res://data/sprites.json")

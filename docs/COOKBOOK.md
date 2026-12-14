@@ -200,6 +200,11 @@ victory, silent for defeat and turn start, the old sound for the rest). In code:
 music track, then another when it ends (never the same twice running). Only tracks whose file is credited in a
 `data/assets.json` pack take part. `false` plays `explore` on a loop.
 
+**Add or change a biome.** Copy an entry in `data/biomes.json`, give it a terrain id from
+`data/worldgen/tables.json` (or a new one), and set its `ground`/`wall`/`path` textures, `props` and `buildings`
+(prop ids with weights; browse them in the dock's Props tab). Regenerate the campaign, or run
+`godot --headless --path . res://tools/build_campaign_rooms.tscn -- <id>`, to see town squares dressed with it.
+
 **Import art or sound packs.** PSX Room dock › Import tab: it copies the files and records the credit.
 
 **Change the menu look.** Fonts, button and panel styles: `ui/n64_theme.tres` (open it in Godot's theme

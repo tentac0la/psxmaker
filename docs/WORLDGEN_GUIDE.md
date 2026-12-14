@@ -66,15 +66,38 @@ town has its room.
 ## Rooms (world map and towns)
 `tools/build_campaign_rooms.tscn -- <id>` (run automatically after **Generate campaign…**, or by hand:
 `godot --headless --path . res://tools/build_campaign_rooms.tscn -- <id>`) builds:
-- `rooms/gen_<id>_map.tscn`: the world map. One flat tile per region in its terrain colour, a WorldMapNode per
-  town labelled "Town (Region)" that travels to the town's room, an `at_<town>` spawn by each node, and `start`
-  by the start town. Abstract placeholder art: texture the tiles or replace them with your own map image.
-- `rooms/gen_<id>_<town>.tscn`: one placeholder town square per town, with an exit back to the map.
+- `rooms/gen_<id>_map.tscn`: the world map. One flat tile per region, textured with its biome's ground and
+  tinted by its terrain colour, a WorldMapNode per town labelled "Town (Region)" that travels to the town's room,
+  an `at_<town>` spawn by each node, and `start` by the start town. Replace the tiles with your own map image if
+  you like.
+- `rooms/gen_<id>_<town>.tscn`: one town square per town, dressed from its region's biome (see Biomes), with an
+  exit back to the map.
 
 The adventure `gen_<id>` uses the map as its `world_map` and starts on it (phase 7 moves the start to the camp).
 These rooms are rebuilt (overwritten) when you regenerate; don't hand-edit them while the campaign is still
 being regenerated. Once you're happy with the generated campaign, edit them in the PSX Room dock like any room.
 Route travel costs are in `world.json` `routes` but are not yet charged when you travel.
+
+## Biomes
+`data/biomes.json` says how each kind of place looks. Keys match the terrain ids in `data/worldgen/tables.json`
+(`highland`, `forest`, `plains`, `coast`, `marsh`, `desert`); the extra keys (`snow_mountain`, `tundra`, `crag`,
+`cave`, `volcanic`, `temple`, `ruins`, `castle`) are ready for terrains or quest sites you add. Each entry:
+- `ground`, `wall`, `path`: texture paths (any PNG under `art/textures/`, all listed in the dock's Paint tab).
+- `ambient`: the room's ambient light colour.
+- `props`: prop id (`data/props.json`) -> weight, scattered down the sides of a square (the lane from the
+  start spawn to the exit stays clear).
+- `buildings`: prop id -> weight, placed along the back wall of a town square (2 in a hamlet/village, 3 in
+  larger towns).
+- `music`, `ambience`: audio ids; empty uses the adventure's.
+The layout is seeded from the campaign and town ids, so regenerating gives the same square. An unknown
+terrain uses `plains`. The data check fails on a missing texture, prop or audio id.
+
+Art behind the biomes (all CC0, credited in `data/assets.json`): ambientCG textures (gravel, rock, two snows,
+ice, lava, bricks, two pavings, reduced to 64 px / 32 colours, under `art/textures/acg_*`), Kenney's Fantasy
+Town, Castle and Pirate kits (`town_*`, `castle_*`, `pirate_*` props), Quaternius Ultimate Nature
+(`qnature_*`: trees in plain/autumn/snow/dead variants, rocks, cacti, palms, willows) and Quaternius Ultimate
+Fantasy RTS (`qrts_*`: houses, temples, markets, ports, docks, farms, windmills, towers, mountains). The
+LPC terrain textures already in the project supply grass, sand, marsh and water.
 
 ## Not yet built
 Phases 1 (settings, form, preview, regions/routes/towns/cultures as data) and 2 (world map and town rooms) are done. Still to build:

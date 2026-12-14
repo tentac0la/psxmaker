@@ -1,0 +1,290 @@
+{
+	"_doc": "Biomes: how each kind of place is dressed. Keys match the terrain ids in data/worldgen/tables.json (plus extra place types). ground/wall/path: texture paths (Paint tab). ambient: light colour. props: prop id (data/props.json) -> weight, scattered around a place. buildings: prop id -> weight, placed around town squares. music/ambience: audio ids (data/audio.json), empty = adventure default. tools/build_campaign_rooms.gd reads this.",
+	"highland": {
+		"ground": "res://art/textures/lpc_terrain_grass/010.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/acg_gravel/000.png",
+		"ambient": "#a0a8b8",
+		"props": {
+			"qnature_rock_1": 3,
+			"qnature_rock_2": 3,
+			"qnature_pinetree_1": 2,
+			"qnature_pinetree_2": 2,
+			"qnature_bush_1": 1,
+			"qnature_grass": 2
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"forest": {
+		"ground": "res://art/textures/lpc_terrain_grass/010.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/lpc_terrain_dirt/010.png",
+		"ambient": "#80a080",
+		"props": {
+			"qnature_commontree_1": 4,
+			"qnature_commontree_2": 4,
+			"qnature_birchtree_1": 3,
+			"qnature_pinetree_1": 3,
+			"qnature_bush_1": 2,
+			"qnature_bushberries_1": 1,
+			"qnature_rock_moss_1": 2,
+			"qnature_treestump_moss": 1,
+			"qnature_flowers": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"plains": {
+		"ground": "res://art/textures/lpc_terrain_grassalt/010.png",
+		"wall": "res://art/textures/lpc_terrain_cement/010.png",
+		"path": "res://art/textures/lpc_terrain_dirt/010.png",
+		"ambient": "#c8c0a0",
+		"props": {
+			"qnature_grass": 4,
+			"qnature_grass_short": 3,
+			"qnature_flowers": 2,
+			"qnature_commontree_1": 1,
+			"qnature_corn_1": 2,
+			"qnature_bush_1": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1,
+			"qrts_farm_firstage_level1_wheat": 3,
+			"qrts_windmill_firstage": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"coast": {
+		"ground": "res://art/textures/lpc_terrain_dirt2/010.png",
+		"wall": "res://art/textures/lpc_terrain_cement/010.png",
+		"path": "res://art/textures/acg_paving/000.png",
+		"ambient": "#a8c0d0",
+		"props": {
+			"pirate_palm_straight": 3,
+			"pirate_palm_bend": 3,
+			"pirate_rocks_sand_a": 2,
+			"pirate_rocks_sand_b": 2,
+			"pirate_patch_sand_foliage": 2,
+			"pirate_boat_row_small": 1,
+			"pirate_ship_wreck": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1,
+			"qrts_port_firstage_level1": 2,
+			"qrts_dock_firstage": 2,
+			"pirate_ship_medium": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"marsh": {
+		"ground": "res://art/textures/lpc_terrain_brackish/010.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/lpc_terrain_dirt/010.png",
+		"ambient": "#809070",
+		"props": {
+			"qnature_willow_1": 3,
+			"qnature_willow_2": 3,
+			"qnature_willow_dead_1": 2,
+			"qnature_lilypad": 3,
+			"qnature_grass": 3,
+			"qnature_rock_moss_1": 1,
+			"qnature_commontree_dead_1": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"desert": {
+		"ground": "res://art/textures/lpc_terrain_dirt2/010.png",
+		"wall": "res://art/textures/acg_bricks/000.png",
+		"path": "res://art/textures/acg_paving/000.png",
+		"ambient": "#e0c090",
+		"props": {
+			"qnature_cactus_1": 3,
+			"qnature_cactus_2": 3,
+			"qnature_cactusflowers_2": 1,
+			"qnature_rock_1": 2,
+			"qnature_commontree_dead_1": 1,
+			"qnature_palmtree_1": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1,
+			"qrts_market_secondage_level1": 2
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"snow_mountain": {
+		"ground": "res://art/textures/acg_snow/000.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/acg_snow_drift/000.png",
+		"ambient": "#c0d0e8",
+		"props": {
+			"qnature_pinetree_snow_1": 4,
+			"qnature_pinetree_snow_2": 3,
+			"qnature_rock_snow_1": 3,
+			"qnature_rock_snow_2": 3,
+			"qnature_bush_snow_1": 2,
+			"qnature_commontree_dead_snow_1": 1,
+			"qnature_treestump_snow": 1
+		},
+		"buildings": {
+			"qrts_houses_firstage_1_level1": 3,
+			"qrts_houses_firstage_2_level1": 3,
+			"qrts_houses_firstage_3_level1": 2,
+			"qrts_market_firstage_level1": 1,
+			"qrts_storage_firstage_level1": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"tundra": {
+		"ground": "res://art/textures/acg_snow_drift/000.png",
+		"wall": "res://art/textures/acg_ice/000.png",
+		"path": "res://art/textures/acg_snow/000.png",
+		"ambient": "#b0c8e0",
+		"props": {
+			"qnature_rock_snow_1": 3,
+			"qnature_birchtree_dead_snow_1": 2,
+			"qnature_bush_snow_1": 2,
+			"qnature_birchtree_snow_1": 2
+		},
+		"buildings": {},
+		"music": "",
+		"ambience": ""
+	},
+	"crag": {
+		"ground": "res://art/textures/acg_rock/000.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/acg_gravel/000.png",
+		"ambient": "#9098a0",
+		"props": {
+			"nature_cliff_rock": 3,
+			"nature_cliff_large_rock": 2,
+			"nature_rock_talla": 3,
+			"nature_rock_tallb": 2,
+			"qnature_rock_1": 2,
+			"castle_rocks_large": 2
+		},
+		"buildings": {},
+		"music": "",
+		"ambience": ""
+	},
+	"cave": {
+		"ground": "res://art/textures/acg_gravel/000.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/acg_gravel/000.png",
+		"ambient": "#505870",
+		"props": {
+			"nature_rock_largea": 3,
+			"nature_rock_smalla": 3,
+			"nature_mushroom_tangroup": 2,
+			"nature_mushroom_red": 1,
+			"qrts_resource_gold_1": 1
+		},
+		"buildings": {},
+		"music": "",
+		"ambience": ""
+	},
+	"volcanic": {
+		"ground": "res://art/textures/lpc_terrain_lavarock/010.png",
+		"wall": "res://art/textures/acg_rock/000.png",
+		"path": "res://art/textures/acg_lava/000.png",
+		"ambient": "#e08060",
+		"props": {
+			"nature_rock_tallc": 3,
+			"qnature_rock_2": 2,
+			"qnature_commontree_dead_2": 1
+		},
+		"buildings": {},
+		"music": "",
+		"ambience": ""
+	},
+	"temple": {
+		"ground": "res://art/textures/acg_paving/000.png",
+		"wall": "res://art/textures/acg_bricks/000.png",
+		"path": "res://art/textures/acg_cobble/000.png",
+		"ambient": "#d0c8b0",
+		"props": {
+			"nature_statue_column": 3,
+			"nature_statue_columndamaged": 2,
+			"nature_statue_obelisk": 1,
+			"town_lantern": 2,
+			"graveyard_altar_stone": 1
+		},
+		"buildings": {
+			"qrts_temple_firstage_level1": 1,
+			"qrts_temple_secondage_level1": 1
+		},
+		"music": "",
+		"ambience": ""
+	},
+	"ruins": {
+		"ground": "res://art/textures/acg_gravel/000.png",
+		"wall": "res://art/textures/acg_bricks/000.png",
+		"path": "res://art/textures/acg_cobble/000.png",
+		"ambient": "#a09890",
+		"props": {
+			"nature_statue_columndamaged": 3,
+			"nature_statue_block": 2,
+			"town_fence_broken": 2,
+			"graveyard_crypt_small": 1,
+			"qnature_rock_moss_1": 2
+		},
+		"buildings": {},
+		"music": "",
+		"ambience": ""
+	},
+	"castle": {
+		"ground": "res://art/textures/acg_cobble/000.png",
+		"wall": "res://art/textures/lpc_castle_castlewalls/012.png",
+		"path": "res://art/textures/acg_paving/000.png",
+		"ambient": "#b0b0c0",
+		"props": {
+			"castle_flag_banner_long": 2,
+			"castle_siege_ballista": 1,
+			"castle_rocks_small": 1
+		},
+		"buildings": {
+			"castle_tower_square_base": 2,
+			"castle_gate": 1
+		},
+		"music": "",
+		"ambience": ""
+	}
+}

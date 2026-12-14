@@ -4,9 +4,10 @@ extends "res://tools/room_builder_helpers.gd"
 ## Story > Generator runs this after "Generate campaign". Reads data/campaigns/<id>/world.json and writes
 ##   rooms/gen_<id>_map.tscn      the world map: one flat coloured tile per region (terrain colour), a
 ##                                WorldMapNode per town (label "Town (Region)") and an "at_<town>" spawn by it;
-##                                "start" spawn by the start town. Placeholder art: set the tiles' textures
-##                                or replace the plane with your own map image in the PSX Room dock.
-##   rooms/gen_<id>_<town>.tscn   one small placeholder town square per town: "start" spawn, exit back to
+##                                "start" spawn by the start town. Tiles use the region's biome ground
+##                                (data/biomes.json) tinted by terrain colour; or replace the plane with your own map image in the PSX Room dock.
+##   rooms/gen_<id>_<town>.tscn   one small town square per town, dressed from its region's biome
+##                                (ground, walls, buildings, scenery): "start" spawn, exit back to
 ##                                the world map (spawn at_<town>).
 ## Overwrites these generated rooms each run (regenerate = rebuild); never touches other rooms.
 
@@ -86,6 +87,7 @@ func _build_map() -> void:
 		var col := Color(str(t.get("terrains", {}).get(r["terrain"], {}).get("color", "#5a7a50")))
 		(geo.get_node(tile) as PSXBlock).color_a = col
 		(geo.get_node(tile) as PSXBlock).color_b = col
+		_tex(tile, str(biome_for(str(r["terrain"])).get("ground", "")))
 		var towns: Array = by_region.get(rid, [])
 		for k in towns.size():
 			var tid: String = towns[k]
@@ -106,11 +108,13 @@ func _build_map() -> void:
 func _build_town(tid: String) -> void:
 	var town: Dictionary = _world["towns"][tid]
 	_begin(town_room(_cid, tid))
-	_mood("explore", Color("#a09080"), 0.7, 0.8, Color("#fff0d0"), Color("#304050"))
+	var bio := biome_for(_world["regions"].get(str(town.get("region", "")), {}).get("terrain", ""))
+	_mood("explore", Color(str(bio.get("ambient", "#a09080"))), 0.7, 0.8, Color("#fff0d0"), Color("#304050"))
 	var w := 10.0 if town["size"] in ["hamlet", "village"] else 14.0
 	_block("Ground", Vector3(0, -0.25, 0), Vector3(w, 0.5, w), "floor")
-	_tex("Ground", DIRT)
-	_box(w, w, false, true, CEMENT)
+	_tex("Ground", str(bio.get("ground", DIRT)))
+	_box(w, w, false, true, str(bio.get("wall", CEMENT)))
+	_dress(bio, w, hash(_cid + tid))
 	_spawn("Start", "start", Vector3(0, 0, w / 2 - 2))
 	var ex := RoomExit.new()
 	ex.to_room = "@world_map"
@@ -118,3 +122,44 @@ func _build_town(tid: String) -> void:
 	ex.label = "World map"
 	ex.radius = 1.2
 	_marker("ToMap", ex, Vector3(0, 0, w / 2 + 0.6))
+
+
+## data/biomes.json entry for a terrain id (falls back to "plains", then {}).
+static func biome_for(terrain: String) -> Dictionary:
+	var all := CampaignGen._read(BIOMES)
+	return all.get(terrain, all.get("plains", {}))
+
+
+const BIOMES := "res://data/biomes.json"
+
+
+## Dresses a w x w square from a biome: buildings along the back wall, props scattered down the sides
+## (the middle lane from the start spawn to the exit stays clear). Same seed, same layout.
+func _dress(bio: Dictionary, w: float, seed_val: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var half := w / 2.0
+	var builds: Dictionary = bio.get("buildings", {})
+	var nb := 0 if builds.is_empty() else (2 if w < 12.0 else 3)
+	for i in nb:
+		var x := -half + w * (float(i) + 0.5) / float(nb)
+		_prop("Building%d" % i, _weighted_pick(rng, builds), Vector3(x, 0, -half + 1.8), rng.randf_range(-15.0, 15.0))
+	var props: Dictionary = bio.get("props", {})
+	if props.is_empty():
+		return
+	for i in int(w * 0.8):
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var p := Vector3(side * rng.randf_range(2.0, half - 0.8), 0, rng.randf_range(-half + 3.5, half - 0.8))
+		_prop("Scenery%d" % i, _weighted_pick(rng, props), p, rng.randf_range(0.0, 360.0))
+
+
+static func _weighted_pick(rng: RandomNumberGenerator, table: Dictionary) -> String:
+	var total := 0.0
+	for k in table:
+		total += float(table[k])
+	var r := rng.randf() * total
+	for k in table:
+		r -= float(table[k])
+		if r <= 0.0:
+			return str(k)
+	return str(table.keys()[0])
