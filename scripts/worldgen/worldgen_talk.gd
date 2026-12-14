@@ -1,0 +1,73 @@
+class_name WorldgenTalk
+## Conversations with generated people, built when you talk (data/dialogue/worldgen_npc.json is the stub,
+## "generated": "worldgen_npc"; autoload/dialogue_manager.gd calls build()). The person is found through the
+## unit's units.json "npc": {"campaign", "id"} -> data/campaigns/<campaign>/world.json "people".
+## Lines come from data/worldgen/lines.json (empty = [PLACEHOLDER beat/role] with a pointer). Choice labels are
+## bracketed UI labels: [Trade], [Ask to join], [Leave].
+
+static var _cache := {}   # campaign id -> world.json (read once per run)
+
+
+static func world(cid: String) -> Dictionary:
+	if not _cache.has(cid):
+		_cache[cid] = GameState.load_json("res://data/campaigns/%s/world.json" % cid)
+	return _cache[cid]
+
+
+static func clear_cache() -> void:
+	_cache.clear()
+
+
+## The world.json person behind a unit id ({} if it isn't a generated person).
+static func person_of(unit_id: String) -> Dictionary:
+	var npc: Dictionary = GameState.units_db.get(unit_id, {}).get("npc", {})
+	if npc.is_empty():
+		return {}
+	var p: Dictionary = world(str(npc.get("campaign", ""))).get("people", {}).get(str(npc.get("id", "")), {}).duplicate()
+	if not p.is_empty():
+		p["_cid"] = str(npc["campaign"])
+		p["_pid"] = str(npc["id"])
+	return p
+
+
+## Slot values for a person's lines.
+static func slots(p: Dictionary) -> Dictionary:
+	var w := world(str(p.get("_cid", "")))
+	var fac := str(w.get("factions", {}).get(str(p.get("faction", "")), {}).get("name", ""))
+	return {"npc": str(p.get("name", "")), "town": str(w.get("towns", {}).get(str(p.get("town", "")), {}).get("name", "")),
+		"region": str(w.get("regions", {}).get(str(p.get("region", "")), {}).get("name", "")),
+		"nation": str(w.get("nations", {}).get(str(p.get("nation", "")), {}).get("name", "")),
+		"faction": fac, "player": str(GameState.player_def.get("name", ""))}
+
+
+static func build(kind: String, stub: Dictionary, context: Dictionary) -> Dictionary:
+	var u = context.get("unit")
+	var uid: String = str(u.unit_id) if u != null else ""
+	var p := person_of(uid)
+	if p.is_empty():
+		return stub
+	var role := str(p.get("role", "commoner"))
+	var key: String = p["_cid"] + p["_pid"]
+	var sl := slots(p)
+	var who := {"speaker": str(p["name"]), "portrait": uid}
+	var nodes := {}
+	var choices: Array = []
+	# Offers by role and by what this person holds (shops: step 4, quests: step 3, companions: here).
+	for extra in offers(p, uid, sl, who, nodes):
+		choices.append(extra)
+	choices.append({"text": "[Leave]", "next": "bye"})
+	nodes["start"] = who.merged({"text": WorldgenLines.pick("greeting", role, key, sl), "choices": choices})
+	nodes["bye"] = who.merged({"text": WorldgenLines.pick("farewell", role, key, sl)})
+	return {"start": "start", "nodes": nodes}
+
+
+## Choices this person offers, adding the nodes they lead to.
+static func offers(p: Dictionary, uid: String, sl: Dictionary, who: Dictionary, nodes: Dictionary) -> Array:
+	var out: Array = []
+	var key: String = p["_cid"] + p["_pid"]
+	if str(p.get("role", "")) == "companion" and not uid in GameState.roster:
+		out.append({"text": "[Ask to join]", "next": "recruit"})
+		nodes["recruit"] = who.merged({"text": WorldgenLines.pick("recruit_offer", "companion", key, sl, "%s, %s" % [str(p.get("class", "")).capitalize(), "level %d" % int(p.get("level", 1))]),
+			"choices": [{"text": "[Recruit]", "next": "joined"}, {"text": "[Not now]", "next": "bye"}]})
+		nodes["joined"] = who.merged({"text": WorldgenLines.pick("recruit_join", "companion", key, sl), "event": {"type": "recruit", "unit": uid}})
+	return out

@@ -25,6 +25,7 @@ const TESTS := {
 	"--reach-test": "res://scripts/tests/reach_test.gd",              # -- --adventure <id> --reach-test <room>,<room>
 	"--occ-test": "res://scripts/tests/occ_test.gd",                  # -- --adventure occ_noir --occ-test bargain|fight
 	"--brp-test": "res://scripts/tests/brp_adventure_test.gd",        # -- --adventure brp_horror --brp-test
+	"--worldgen-test": "res://scripts/tests/worldgen_test.gd",        # -- --worldgen-test (generates the example campaign, plays it)
 }
 
 var main: Main

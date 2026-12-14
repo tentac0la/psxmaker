@@ -102,6 +102,19 @@ Route travel costs are in `world.json` `routes` but are not yet charged when you
   gives the hook line and starts quest `gen_<id>_hook` (reach the start settlement; done on arrival). The camp gets a
   road out to the world map through the adventure's `extra_exits` (`{room: [{pos, to_room, to_spawn, label}]}`), so the
   shared camp room is never edited.
+- **Townsfolk** (`world.json` `people`, `scripts/worldgen/worldgen_people.gd`, `tables.json` `townsfolk`). Every town and
+  village gets people by size (`per_size`: shopkeeper, innkeeper, guards, commoners; commoners scale with
+  "Characters per town" / 4) plus a quest giver per sidequest (at most `quest_givers_max`). Each person has a persistent
+  id (`p1`…), a name from the culture's tables + the Markov generator, a role, a faction (the first of the role's
+  faction kinds the nation has; a quest giver takes the quest's faction), a stat block (an SRD unit by role weight; the
+  SRD Commoner was added for this), an `attitude` (0 = neutral, for later) and a look rolled from the role's preset
+  outfits (`outfits`: shirt/armor/legs/feet lists, cloth1/cloth2/armor_color colours) with seeded skin, hair and colours.
+  Each person is a `data/units.json` entry `gen_<id>_<person>` (its `npc` field points back to the person). The room
+  builder places them in their settlement; talking opens `data/dialogue/worldgen_npc.json`, built at runtime by
+  `scripts/worldgen/worldgen_talk.gd` from the line banks (greeting, farewell, by role).
+- **Companions.** "Recruitable companions per nation" people with role `companion` copy an existing class companion
+  (fighter, wizard…) at the start level; they wait in their nation's settlements ([Ask to join] → recruit event).
+  "Companions at the start" more from the start nation travel with you from the camp (the adventure's `companions`).
 - **Line banks** (`data/worldgen/lines.json`, shipped empty): every generated line comes from a beat × role list with
   `{npc}`, `{town}`, `{region}`, `{nation}`, `{faction}`, `{item}`, `{quest}`, `{place}`, `{giver}`, `{player}` slots.
   An empty list gives `[PLACEHOLDER <beat>/<role>]` plus a bracketed pointer (where to go), so the world is playable
