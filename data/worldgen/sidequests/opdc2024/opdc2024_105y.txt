@@ -16,7 +16,7 @@ adventurers. They guard 3 small pouches of gold.
 3. Adam, a ghost, haunts this area looking for his body. Hidden:
 _ behind a wall, there is a tube filled with liquid and strange
 alien body (Kreeti, the pilot). There is also a fridge here filled
-with ice cream and Miller Lite. There is one tub of oat ice
+with ice cream and generic ale. There is one tub of oat ice
 cream that no one dared touch because they didn’t think it
 was any good. Inside it is a Ring of Translation.
 
@@ -35,8 +35,8 @@ or the fuel. The ratfolk travel here through a hole in the fuselage
 that will be covered by the moving divider wall from 3. A locked
 door in the floor leads to 6.
 
-6. This is the control room. There is a tank marked “Lite” (in
-alien) that they can add the Miller Lite to. There is a button
+6. This is the control room. There is a tank marked “Ale” (in
+alien) that they can add the generic ale to. There is a button
 marked “escape” that the party can read if they've found the
 Ring. If they press it and the fuel tank is loaded, the ship
 launches.
