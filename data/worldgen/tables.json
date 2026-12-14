@@ -321,5 +321,93 @@
 		}
 	},
 	"faction_goals": [],
-	"faction_secrets": []
+	"faction_secrets": [],
+	"sidequests": {
+		"_doc": "Sidequests per settlement = round(sidequest_density * per_size[size]). Each draws an unused entry from data/worldgen/sidequests/index.json (status in use_status; CC BY-SA, so anything adapted from it stays CC BY-SA and keeps its credit), a quest shape by weight, a giver faction (from a conflict touching the town's region when there is one, then the town's nation's factions) and a destination along a road. Stage text ships as [PLACEHOLDER].",
+		"per_size": {
+			"hamlet": 1,
+			"village": 1,
+			"town": 2,
+			"city": 3
+		},
+		"use_status": [
+			"raw",
+			"structured"
+		],
+		"conflict_chance": 0.6
+	},
+	"quest_shapes": {
+		"_doc": "Quest-shape structure only (no prose). stages: flag values the quest uses (99 done, -1 failed).",
+		"fetch": {
+			"weight": 2,
+			"stages": [
+				"1",
+				"2",
+				"99",
+				"-1"
+			]
+		},
+		"escort": {
+			"weight": 1,
+			"stages": [
+				"1",
+				"2",
+				"99",
+				"-1"
+			]
+		},
+		"investigate": {
+			"weight": 2,
+			"stages": [
+				"1",
+				"2",
+				"3",
+				"99",
+				"-1"
+			]
+		},
+		"rescue": {
+			"weight": 1,
+			"stages": [
+				"1",
+				"2",
+				"99",
+				"-1"
+			]
+		},
+		"clear": {
+			"weight": 2,
+			"stages": [
+				"1",
+				"99",
+				"-1"
+			]
+		},
+		"deliver": {
+			"weight": 1,
+			"stages": [
+				"1",
+				"99",
+				"-1"
+			]
+		},
+		"defend": {
+			"weight": 1,
+			"stages": [
+				"1",
+				"2",
+				"99",
+				"-1"
+			]
+		},
+		"negotiate": {
+			"weight": 1,
+			"stages": [
+				"1",
+				"2",
+				"99",
+				"-1"
+			]
+		}
+	}
 }

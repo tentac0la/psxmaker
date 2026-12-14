@@ -121,11 +121,17 @@ LPC terrain textures already in the project supply grass, sand, marsh and water.
 - Esteem (symmetric, -100..100), all constants in `tables.json` `esteem`: `base` + `same_nation` or `bordering_nations` + `rival_kinds` + `shared_road` per road joining the two home regions (capped) + noise ±`intrigue_noise[intrigue]`. Pairs at or below `hook_below` become `conflicts` in world.json: the sidequest hooks.
 - *Generate campaign* writes each faction into `data/factions.json` as `gen_<campaign>_<fid>` with an `esteem` map, so prices (`Factions.price`), dialogue conditions (`faction_gen_<campaign>_f1 >= 10`) and combat hostility use it. `rules.json` `factions.esteem_ripple`: changing affinity with one faction shifts every faction that holds esteem for it by `amount × esteem/100 × ripple` (one level).
 
+## Sidequests
+- Per settlement: `round(sidequest_density × tables.json sidequests.per_size[size])`.
+- Each draws an unused entry from the CC BY-SA library `data/worldgen/sidequests/index.json` (One Page Dungeon Contest 2024, 1pagedungeons 2025; authors credited in `data/assets.json`) with a status in `use_status`, a quest shape from `quest_shapes` (fetch, escort, investigate, rescue, clear, deliver, defend, negotiate: structure only), a giver faction (with chance `conflict_chance`, the two sides of a low-esteem conflict in the town's region become giver and target) and a destination one road away.
+- *Generate campaign* writes them to `data/quests.json` as `gen_<campaign>_qN` (flag `quest_gen_<campaign>_qN`), with `source`, `license`, `authors`, `shape`, `giver_faction`, `target_faction`. Name and stage text are `[PLACEHOLDER]` (the name shows the source title to adapt). **Anything you adapt from a source entry stays CC BY-SA and keeps its credit.**
+- The validator checks every `source` exists in the index.
+
 ## Not yet built
 Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (world map and town rooms) and nations/biomes/settlement table/road graph are done. Still to build:
 2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
 3. Shops per town by size and role (smith in mining towns, chandler in ports), stock from local resources; people's names.
 4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
-6. Plots from plot-skeleton tables (hook, complication, reveal, confrontation, resolution) and quests from quest-shape tables, using the quest/event/dialogue formats; line banks keyed by beat and role with `{npc}`, `{town}`, `{item}`, `{faction}` slots; an "Author pass" view listing generated text by status; quest interiors from builder-made room templates.
+6. (Sidequest records from the CC BY-SA library are done; still to do:) plots from plot-skeleton tables (hook, complication, reveal, confrontation, resolution) and quests from quest-shape tables, using the quest/event/dialogue formats; line banks keyed by beat and role with `{npc}`, `{town}`, `{item}`, `{faction}` slots; an "Author pass" view listing generated text by status; quest interiors from builder-made room templates.
 7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.
 8. A `--worldgen-test` (the name `--campaign-test` is already taken by campaigns.json) that generates a fixed-seed campaign, validates it and plays camp → first town → first quest; COOKBOOK recipes.
