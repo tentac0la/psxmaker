@@ -326,6 +326,20 @@ static func validate() -> Array:
 		for adv_item in ad.get("inventory", {}):
 			if not GameState.items_db.has(str(adv_item)):
 				p.append("adventures.json %s: unknown item '%s'" % [aid, adv_item])
+		var se := str(ad.get("start_event", ""))
+		if se != "" and not FileAccess.file_exists("res://data/events/%s.json" % se):
+			p.append("adventures.json %s: start_event '%s' not in data/events" % [aid, se])
+		var xx = ad.get("extra_exits", {})
+		if not xx is Dictionary:
+			p.append("adventures.json %s: extra_exits must be {room: [exits]}" % aid)
+		else:
+			for xr in xx:
+				if not ResourceLoader.exists("res://rooms/%s.tscn" % str(xr)):
+					p.append("adventures.json %s: extra_exits room '%s' doesn't exist" % [aid, xr])
+				for xe in xx[xr]:
+					var to := str(xe.get("to_room", "")) if xe is Dictionary else ""
+					if not xe is Dictionary or not xe.get("pos", null) is Array or (to != "@world_map" and not ResourceLoader.exists("res://rooms/%s.tscn" % to)):
+						p.append("adventures.json %s: extra_exits in '%s' needs pos [x, z] and a real to_room" % [aid, xr])
 		if ad.has("generated"):   # campaign generator output (scripts/worldgen/campaign_gen.gd)
 			p.append_array(CampaignGen.validate(str(ad["generated"]), "adventures.json %s" % aid))
 	for cid in start.get("companions", []) + start.get("roster", []):
@@ -409,6 +423,7 @@ static func validate() -> Array:
 	_check_biomes(p)
 	_check_sidequest_sources(p)
 	_check_monster_sprites(p)
+	p.append_array(WorldgenLines.validate())
 	return p
 
 

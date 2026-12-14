@@ -629,11 +629,12 @@
 	"gen_example": {
 		"name": "[PLACEHOLDER] Generated campaign example",
 		"desc": "[PLACEHOLDER] (seed 42, start town Blackhill)",
-		"room": "gen_example_map",
-		"spawn": "start",
+		"room": "camp",
+		"spawn": "seat_1",
 		"level": 1,
 		"world_map": "gen_example_map",
 		"rooms": [
+			"camp",
 			"gen_example_map",
 			"gen_example_t1",
 			"gen_example_t2",
@@ -649,6 +650,26 @@
 			"chapter": 1,
 			"campaign_gen": "example"
 		},
-		"generated": "res://data/campaigns/example/world.json"
+		"generated": "res://data/campaigns/example/world.json",
+		"companions": [],
+		"roster": [],
+		"inventory": {
+			"healing_potion": 2
+		},
+		"start_event": "gen_example_start",
+		"extra_exits": {
+			"camp": [
+				{
+					"pos": [
+						0,
+						5.4
+					],
+					"radius": 1.2,
+					"to_room": "@world_map",
+					"to_spawn": "at_t7",
+					"label": "Blackhill"
+				}
+			]
+		}
 	}
 }

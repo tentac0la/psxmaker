@@ -728,6 +728,8 @@ static func write(camp: Dictionary, id: String) -> Array:
 		"room": map_room(id), "spawn": "start", "level": int(s.get("start_level", 1)), "world_map": map_room(id),
 		"rooms": [map_room(id)] + camp.get("towns", {}).keys().map(func(t): return town_room(id, t)),
 		"flags": {"chapter": 1, "campaign_gen": id}, "generated": "res://data/campaigns/%s/world.json" % id}
+	WorldgenPlay.clear_files(id)
+	WorldgenPlay.adventure(camp, id, advs["gen_" + id])   # the playable layer: start at camp, townsfolk, quests...
 	_write_json(ADVENTURES, advs)
 	# Generated factions join data/factions.json (replacing this campaign's earlier ones) so prices, dialogue
 	# conditions ("faction_gen_<id>_f1 >= 10") and combat hostility use them; "esteem" drives Factions.add ripples.
@@ -762,6 +764,7 @@ static func write(camp: Dictionary, id: String) -> Array:
 			"credit": "Adapted from \"%s\" by %s (%s), data/worldgen/sidequests/index.json %s" % [q["source_title"], ", ".join(q["authors"]), q["license"], q["source"]],
 			"giver_faction": faction_id(id, q["giver_faction"]) if q["giver_faction"] != "" else "",
 			"target_faction": faction_id(id, q["target_faction"]) if q["target_faction"] != "" else "", "generated": id}
+	WorldgenPlay.quests(camp, id, qj)
 	_write_json(QUESTS, qj)
 	_remove_stale_rooms(id, advs["gen_" + id]["rooms"])
 	return [world_path, ADVENTURES, FACTIONS, QUESTS]

@@ -531,5 +531,20 @@
 		"giver_faction": "gen_example_f3",
 		"target_faction": "",
 		"generated": "example"
+	},
+	"gen_example_hook": {
+		"name": "Blackhill",
+		"flag": "quest_gen_example_hook",
+		"generated": "example",
+		"stages": {
+			"1": "[PLACEHOLDER quest_stage_1/*] (go to Blackhill: the road from the camp)",
+			"99": "[PLACEHOLDER quest_stage_99/*]"
+		},
+		"auto": [
+			{
+				"when": "quest_gen_example_hook == 1 and visited_gen_example_t7",
+				"stage": 99
+			}
+		]
 	}
 }

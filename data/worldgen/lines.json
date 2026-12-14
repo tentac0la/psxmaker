@@ -1,0 +1,115 @@
+{
+	"_format": 1,
+	"_doc": "Line banks for generated campaigns (scripts/worldgen/worldgen_lines.gd). Ship EMPTY: the owner writes the lines. A beat holds {role: [lines]}; '*' lines suit any role and are used when the role's own list is empty. Slots, filled when the line is used: {npc} (the speaker's name), {town} (the settlement), {region}, {nation}, {faction} (a faction's name), {item} (an item's name), {quest} (a quest's name), {place} (a quest site or destination), {giver} (who gave the quest), {player} (the player's name). Unknown slots stay as written. An empty beat shows '[PLACEHOLDER <beat>/<role>]' plus, where the game needs it, a bracketed pointer (where to go, what to do). Lines are picked with the campaign seed, so the same NPC says the same thing.",
+	"hook": {
+		"*": []
+	},
+	"greeting": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"farewell": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"shop_open": {
+		"*": [],
+		"shopkeeper": []
+	},
+	"quest_offer": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"quest_accept": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"quest_reminder": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"quest_return": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"quest_done": {
+		"*": [],
+		"shopkeeper": [],
+		"guard": [],
+		"quest_giver": [],
+		"innkeeper": [],
+		"commoner": [],
+		"companion": [],
+		"traveller": []
+	},
+	"quest_stage_1": {
+		"*": []
+	},
+	"quest_stage_2": {
+		"*": []
+	},
+	"quest_stage_99": {
+		"*": []
+	},
+	"quest_site": {
+		"*": []
+	},
+	"recruit_offer": {
+		"*": [],
+		"companion": []
+	},
+	"recruit_join": {
+		"*": [],
+		"companion": []
+	},
+	"rumour": {
+		"*": [],
+		"traveller": []
+	},
+	"encounter_hostile": {
+		"*": []
+	},
+	"encounter_peaceful": {
+		"*": [],
+		"traveller": []
+	},
+	"main_story": {
+		"*": []
+	}
+}
