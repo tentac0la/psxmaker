@@ -461,6 +461,10 @@ static func _check_sidequest_sources(p: Array) -> void:
 			var sid := str(m.get("srd_id", ""))
 			if sid != "" and not (GameState.units_db.get(sid, null) is Dictionary and GameState.units_db[sid].has("srd")):
 				p.append("worldgen/sidequests %s: srd_id '%s' is not an SRD unit in units.json" % [id, sid])
+			if str(m.get("ability", "")) != "" and not GameState.abilities_db.has(str(m["ability"])):
+				p.append("worldgen/sidequests %s: stand-in ability '%s' is not in abilities.json" % [id, m["ability"]])
+			if str(m.get("item", "")) != "" and not GameState.items_db.has(str(m["item"])):
+				p.append("worldgen/sidequests %s: stand-in item '%s' is not in items.json" % [id, m["item"]])
 		for b in st.get("biomes", []):
 			if not biomes.has(str(b)) or str(b).begins_with("_"):
 				p.append("worldgen/sidequests %s: unknown biome '%s' (data/biomes.json)" % [id, b])
