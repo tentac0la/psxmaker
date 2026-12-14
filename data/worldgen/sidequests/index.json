@@ -1,5 +1,5 @@
 {
-	"_doc": "Sidequest source library: openly licensed one-page adventures stored verbatim (text pulled from the PDFs, OCR where a PDF had no text layer) for the world generator to adapt into sidequests. All entries are CC BY-SA: anything built from them stays CC BY-SA and credits the authors listed here. status: raw (text stored, not yet structured), needs_review (little or garbled text), structured (tags and slots filled), excluded (mentions another publisher's IP; no text stored). flags: what triggered an exclusion.",
+	"_doc": "Sidequest source library: openly licensed one-page adventures stored verbatim (text pulled from the PDFs, OCR where a PDF had no text layer) for the world generator to adapt into sidequests. All entries are CC BY-SA: anything built from them stays CC BY-SA and credits the authors listed here. status: raw (text stored, not yet structured), needs_review (little or garbled text), structured (tags and slots filled), excluded (mentions another publisher's IP; no text stored). flags: what triggered an exclusion. excluded entries keep only their credit (no text). Adapted text is marked in flags.",
 	"entries": {
 		"opdc2024_001": {
 			"title": "The Perpetual Engine",
@@ -10,11 +10,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_001.txt",
+			"file": "",
 			"words": 501,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_002": {
 			"title": "Gravity Circle Dungeon",
@@ -489,11 +491,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_008.txt",
+			"file": "",
 			"words": 299,
 			"ocr": false,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_009": {
 			"title": "Tomb of the Forsworn",
@@ -1768,11 +1772,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_026.txt",
+			"file": "",
 			"words": 497,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_027": {
 			"title": "Spider Valhalla",
@@ -2282,76 +2288,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_036.txt",
+			"file": "",
 			"words": 502,
 			"ocr": false,
-			"status": "structured",
-			"flags": [],
-			"structured": {
-				"shape": [
-					"fetch",
-					"investigate"
-				],
-				"biomes": [
-					"temple"
-				],
-				"level": [
-					1,
-					5
-				],
-				"tone": [
-					"festival",
-					"real-world-inspired"
-				],
-				"hooks": [
-					"A foreign merchant is missing 6 urns of Dust of Truth, a powdered drug to assist",
-					"occupied by a repair job and would gladly pay 50 golden coins for help."
-				],
-				"npcs": [
-					{
-						"name": "",
-						"role": "A foreign merchant",
-						"want": "",
-						"secret": "The merchant’s child is the culprit, dumping the pilfered urns on things for amusing mischief, without consideration."
-					},
-					{
-						"name": "Teacher Fellow",
-						"role": "their founder,",
-						"want": "",
-						"secret": ""
-					},
-					{
-						"name": "Utagai",
-						"role": "the marauding king",
-						"want": "",
-						"secret": ""
-					},
-					{
-						"name": "Master Sunshine",
-						"role": "Enlightened",
-						"want": "",
-						"secret": ""
-					}
-				],
-				"monsters": [
-					{
-						"name_in_text": "That Thing Ornery creature in a tent",
-						"srd_id": ""
-					}
-				],
-				"items": [
-					"6 urns of Dust of Truth,"
-				],
-				"rewards": [
-					"would gladly pay 50 golden coins for help."
-				],
-				"outcomes": [],
-				"sites": [
-					"Competitive meditation at the pagoda",
-					"Calligraphy in the tea room",
-					"Showcase of rock gardens"
-				]
-			}
+			"status": "excluded",
+			"flags": [
+				"real-world culture, dropped by owner"
+			]
 		},
 		"opdc2024_037": {
 			"title": "Secret of Blackheart Tower",
@@ -2459,11 +2402,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_038.txt",
+			"file": "",
 			"words": 1605,
 			"ocr": false,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_039": {
 			"title": "Who Stole My Stuff",
@@ -2605,11 +2550,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_041.txt",
+			"file": "",
 			"words": 1811,
 			"ocr": false,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_042": {
 			"title": "Crowscroft",
@@ -2795,11 +2742,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_045.txt",
+			"file": "",
 			"words": 659,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_046": {
 			"title": "Over the Moon",
@@ -2878,11 +2827,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_047.txt",
+			"file": "",
 			"words": 614,
 			"ocr": false,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_048": {
 			"title": "Findlay s Lamp Emporium",
@@ -2893,11 +2844,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_048.txt",
+			"file": "",
 			"words": 638,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_049": {
 			"title": "The Broken Circle",
@@ -3197,11 +3150,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_054.txt",
+			"file": "",
 			"words": 806,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_055": {
 			"title": "Exorcise the Devils",
@@ -3212,56 +3167,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_055.txt",
+			"file": "",
 			"words": 245,
 			"ocr": false,
-			"status": "structured",
-			"flags": [],
-			"structured": {
-				"shape": [
-					"negotiate",
-					"clear"
-				],
-				"biomes": [],
-				"level": [
-					3,
-					8
-				],
-				"tone": [
-					"cyberpunk",
-					"real-place"
-				],
-				"hooks": [
-					"You’ll need to take down the Full Circle of leadership."
-				],
-				"npcs": [
-					{
-						"name": "Dominic Krawczech",
-						"role": "Leader of the Jersey Devils,",
-						"want": "",
-						"secret": "but taking him out without eliminating the Full Circle will"
-					},
-					{
-						"name": "Larry the Lump",
-						"role": "",
-						"want": "",
-						"secret": ""
-					},
-					{
-						"name": "Brick McWilliams",
-						"role": "",
-						"want": "",
-						"secret": ""
-					}
-				],
-				"monsters": [],
-				"items": [],
-				"rewards": [],
-				"outcomes": [],
-				"sites": [
-					"Jezza’s Jazz club"
-				]
-			}
+			"status": "excluded",
+			"flags": [
+				"real place, dropped by owner"
+			]
 		},
 		"opdc2024_056": {
 			"title": "The County Judge Who Held a Grudge",
@@ -3272,11 +3184,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_056.txt",
+			"file": "",
 			"words": 65,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_057": {
 			"title": "Riding Through-The-Night",
@@ -4380,11 +4294,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_073.txt",
+			"file": "",
 			"words": 4,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_074": {
 			"title": "The Glide Refl Doubliette",
@@ -5916,11 +5832,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_096.txt",
+			"file": "",
 			"words": 159,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_097": {
 			"title": "Court of the Monarch",
@@ -6258,11 +6176,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_103.txt",
+			"file": "",
 			"words": 174,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_104": {
 			"title": "The Power Stone",
@@ -6273,11 +6193,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": false,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_104.txt",
+			"file": "",
 			"words": 207,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_105y": {
 			"title": "The Lost Tower Of Kreeti",
@@ -6292,7 +6214,9 @@
 			"words": 317,
 			"ocr": true,
 			"status": "structured",
-			"flags": [],
+			"flags": [
+				"adapted: brand name replaced with generic ale (owner edit)"
+			],
 			"structured": {
 				"shape": [
 					"rescue",
@@ -6307,8 +6231,7 @@
 				],
 				"tone": [
 					"youth",
-					"comedic",
-					"real-brand"
+					"comedic"
 				],
 				"hooks": [
 					"Out of the desert sands, a conical temple rises."
@@ -6431,11 +6354,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": true,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_107y.txt",
+			"file": "",
 			"words": 89,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_108y": {
 			"title": "Stop Think Repeat",
@@ -6501,11 +6426,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": true,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_109y.txt",
+			"file": "",
 			"words": 303,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_110y": {
 			"title": "The Forbidden Forest",
@@ -6516,11 +6443,13 @@
 			"source_url": "https://spielknights.gumroad.com/l/2024opdc",
 			"license": "CC BY-SA",
 			"youth": true,
-			"file": "res://data/worldgen/sidequests/opdc2024/opdc2024_110y.txt",
+			"file": "",
 			"words": 170,
 			"ocr": true,
-			"status": "needs_review",
-			"flags": []
+			"status": "excluded",
+			"flags": [
+				"needs_review (garbled text), dropped by owner"
+			]
 		},
 		"opdc2024_111t": {
 			"title": "Time Troubles",
