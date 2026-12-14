@@ -1,0 +1,80 @@
+Gravity Circle Dungeon
+                                             A one-page dungeon by The Dungeon Archive
+                                        Legends say that deep in this dungeon there is an ancient artifact called ‘The Gravity
+                                        Circle’. It allows their holder to control gravity at will. The artifact can be formed by
+                                        combining the four Fragments. There is a fragment at the end of each room. Gravity
+                                        shifts through the dungeon at random, but that’s not the biggest challenge, a group of
+                                        wild monkeys have taken control of the dungeon and will attack anyone on sight.
+
+                                                                                                                                                       Third Room
+                                                                                                                                                The monkeys didn’t like the
+                                                                                                                                        humming sound of the two portals,
+                                                                                                                                          so they didn’t delve much deeper
+                                                                                                                                            intov the dungeon. A few small
+                                                                                                                                                monkeys mess up with the
+       Second Room                                                                                                                           players when they try to figure
+Here is the first encounter                                                                                                                       out how the portals work.
+with the Monkey Boss and a
+couple of small monkeys.                                                                                                                                     Portals
+They attack anyone on sight.                                                                                                                         When someone or
+Before being defeated, the                                                                                                                            something enters a
+Boss flees (will return                                                                                                                                portal, it appears
+later), dropping the Red                                                                                                                                through the other one.
+Fragment he was                                                                                                                                          Momentum is
+holding.When the                                                                                                                                         preserved but
+Purple Fragment is                                                                  Rolling boulder                                                      direction is resetted
+retrieved, the heavy                                                                                                                                     to the portal’s
+rock gate slides into                                            Fragment                                                                                direction.
+                                                                 pedestal
+the ceiling, as if normal
+gravity inverted.                                                                                                                                            Fourth room
+                                                                                                                                                            Here the Gravity Shift
+                                                                                                                                                            changes at maximum
+     First room                                                                                                                                             frequency, (once per
+The players experiment                                                                                                                                      round), so it’s hard to
+the shifting gravity for                                                                                                                                    reach the fragment.
+the first time.                                                                                                                                           When the heroes enter
+The Artifact Fragment is not                                                                                                                          the room, a boulder is
+on the pedestal and the door                                                                                                                      released, and follows gravity.
+to the next room is open.                                                                                                                   If it collides with a creature, it
+Gravity shift                                                                                                                            deals massive damage.
+The direction of gravity                                                                                                                 Gravity here should shift so the
+changes periodically all                                                                                                                 boulder hits the “Cracked Wall” as
+throughout the dungeon,                                                                                                                  soon as the heroes reach the
+pushing every creature and                                                                                                               pedestal and complete the artifact.
+object in that direction and                                                                                                             The rock hits the wall, destroying it,
+dealing falling damage. The                                                                           Final battle                       and the hero holding the artifact
+GM can manually choose a                                                                  Now the Gravity Monkey is enhanced             looses grip of it. The Monkey Boss,
+cardinal direction or roll a 1d4.                                                         and stronger than the first time. He           who is in the first room, takes the
+Frequency of change increases                   Entrance                                  can shift gravity once per turn and            artifact and embeds it in his face like
+the deeper you delve. Resetting Here should be the Artifact frame, but                    can summon portals at will. This               a crown. Then he becomes the
+gravity after every change or     someone took it. This map can be                        allows him to redirect the Boulder             Gravity Monkey and the final battle
+not, is up to the GM. Creatures combined with our Modular Dungeon                         towards the players. There can only            starts.
+can grab an edge or object        collection to make the dungeon even                     be two portals at once, but he can
+they pass by as a reaction to     bigger or improvise it as the players                   change the position of one of them
+avoid receiving damage.           explore.                                                instead of summoning a new one.
+                                                                                          The first and fourth rooms are most
+                        Monkeys                                                           likely where the final battle will occur.
+All monkeys are very agile          When the boss is in possession of                     The boulder is still rolling, so
+and strong creatures. They          the Gravity Circle Artifact, he evolves               positioning is key in this battle.
+are very good at balancing          into the Gravity Monkey, and unlocks:
+and jumping between                 - Summon Portal
+                                                                                                                                                      Reward
+obstacles, so they rarely           - Summon Monkey
+                                                                                                                                          When the Gravity Monkey is
+miss a grab.                        - Gravity Shift (1d4)
+                                                                                                                                          defeated, the artifact can be teared
+Attacks: Claw, Bite, Bottom
+                                                                                                                                          off his face. The holder can, at the
+Bump (poison).
+                                                                                                                                          GM’s discretion, do any of these:
+Abilities:
+                                                                                                                                          - Change gravity of the holder (1d4).
+- Push Boulder
+                                                                                                                                          - Change gravity of an area (1d4).
+- Demoralizing roar
+                                                                                                                                          - Summon/change portals (2 max).
+- Throw dung
+                                                                                                                                          - Use it as a Bag of Holding.
+    Grab the HD Battlemap, all individual assets, the Animated Tokens, the Illustrated Creatures and the Foundry VTT ready-to-play module at www.patreon.com/TheDungeonArchive
+    https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,0 +1,93 @@
+Runes in                                                 Those at Quarry Level
+
+                                                    Miners (bandit-like stats)
+
+   Ruin                                             Muscled. Filthy clothes and mouth.
+                                                    ● Sell common adventuring gear.
+                                                    ● Pay 50 gold per Miner retrieved
+                                                      from the cave, dead or alive.
+       How do the Runes Work?                       ● Unfamiliar with runes, but know the
+                                                      local village has an expert.
+Glyph: On touch, apply a Rune Effect
+at random, then deactivate the glyph.               Quarrites (goblin-like stats)
+                                                    White granite body. Bipedal. Feral.
+Anvil: Applies a rune to a non-magical
+item. This deactivates the anvil. Roll              ● Threatened by Miners’ excavations.
+for the Rune Trigger + Effect.                      ● Resistant to piercing and slashing.
+                                                    ● Jump over any Glyphs.
+Mural: Each depicts the effect of a
+                                                    ● Spawn from smooth quarry walls.
+random Rune Trigger + Effect,
+                                                      Cracking those walls stops spawns.
+unlocking it on Anvils without a roll.
+                                                    Rune Guardian (troll-like stats)
+           Trigger             Effect               Grown of stone. Raspy voice. Friendly
+        speak name of     the target is deaf        but condescending.
+ 1
+ 1        the target         for 8 hours            ● Welcomes travellers to the smithy.
+                                                    ● Never goes down below. Knows
+         target deals     freezes the target
+ 2
+ 2                                                    nothing of what happens there.
+        damage to you          in place
+                                                    ● Unaffected by Glyph effects.
+       feed it blood of   blinds the target         S Ancient entity that guards balance in
+ 3
+ 3        the target         for 8 hours
+                                                      the forge. Only bothered by those
+        touches target     slowly poisons             who wish to destroy the place.
+ 4
+ 4       for a minute         the target
+     Runes deactivate when triggered,                        Those Down Below
+        they reactivate after 8 hours               Forge Troll (troll-like stats)
+                                                    Hostile. Smoking body. Bleeds ﬁre.
+          Random Dungeon Events                     ● Burns anyone in melee range
+           5 Quarrites loudly attack the              passively with minor ﬁre damage.
+           Miners working in the quarry             ● Vulnerable to water and ice.
+        Thick smoke rises from the forges,          ● Immune to ﬁre and smoke.
+          choking the stairs for an hour,           Anvil Draugr (zombie-like stats)
+        escaping through the quarry crack           Mindless. Voiceless. Skinless.
+        If alive, the Rune Guardian casts a         ● Passive unless any one is attacked.
+          spell to magically reactivate all         ● Attracted to all magical items.
+               Glyphs in the compound               S Once managed the forges. Their
+        The heat at the lower level spoils a          repetitive motions show how to use
+         ration of every adventurer there             an Anvil to craft runes on items.
+                                               20
+                                             [1] Quarry Camp where a dozen Miners are
+                                             working. They lament the disappearance of
+                                             3 colleagues who went into the crevice [5].
+[2] Hallway. Chilly, ancient
+stones. Protected by a
+glowing Glyph, which is                                             [5] Rock crevice. Spawn
+challenging to pass.                                                of the Quarrites, with 3 of
+                                                                    them currently forming in
+                                      [4] Throne, seated by         the walls.
+                                      the Rune Guardian
+                                      with a painted Mural
+                                      behind it. Somber
+                                      atmosphere.
+
+[3] Nest of 4 Quarrites sleeping
+                                                        [6] Stairway down,    [7] Forge, still
+lightly. In it, a sword with a
+                                                        2 Quarrites feast     burning bright.
+random Rune Effect + Trigger.
+                                                        on 3 Miners who       a Forge Troll
+Walls painted with Murals.
+                                                        fell down.            guards an
+[8] Collapsed smithy with                                                     active Anvil.
+an active Anvil hidden
+beneath the rubble, which
+would take 8 hours to                       20ft drop
+uncover.
+
+[9] Undead Draugr moan in darkness.
+Their forges long died. They try use a
+                                                    [10] Empty, but with an active Anvil. A
+deactivated Anvil, failing to forge runes
+                                                    Glyph protects the entrance. Walls
+onto mundane tools.
+                                                    decorated with Murals. Forges in ﬁne
+                                                    condition, but long unused.
+
+                                               21

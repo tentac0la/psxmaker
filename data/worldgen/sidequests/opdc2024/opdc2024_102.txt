@@ -1,0 +1,63 @@
+Open Circuit                                                                                Electricity Rules
+                                                                                            - Current ﬂows along the copper ﬂoor clockwise from + to -.
+                                                                                            - Complete the circuit by activating Switches & Logic Gates.
+                                                                                                                                                                             Solutions
+                                                                                                                                                               Beacon must be lit. Either:
+                                                                                                                                                               1. Switch A On, B Off,
+The mad electromancer hid his treasure                                                                                                                            No Crystals Smashed, or
+                                                                                            - When current is ﬂowing hair stands on end, crystals in walls
+in a ﬁendish puzzle awaiting a worthy                                                                                                                          2. Switch A On, B Off,
+successor. Can you ﬁgure it out?                                                              glow, armour tingles. Current is otherwise harmless.
+Matthew Lake
+                                                               Ball lightning
+                                                                                            - Quartz crystals above arches in Logic Gates glow if current ﬂows. Crystals D & C Smashed, or
+                                                                                                                                                               3. Switch A Off, B On,
+                                                                                                                                                                  Crystal D (opt. C) Smashed.
+                                                                                                                                                                             Switches
+                    10'
+                                                                                                                                                   B
+                              Pit trap ﬁlled with                                                                       Lighting trap targets
+                                  electric eels                                                                        those wearing armour                                  Levers move corridor & control
+                                                          Lighting arcs between                                                                                 Invert       current ﬂow. A is intially Off,
+                                                              power crystals                                                                                   C             B is initially On.
+                                                                                                                                                                             Inverter Gate
+                  2d4 Lightning bugs
+
+                                                                        Beacon
+                                                                                                        Beacon
+                                                                                                                                                                             Output is opposite of input:
+                                                                        Unlit brazier above                               A                                                  current ﬂows if no current in.
+                                                                        deep quicksilver pool.                                                                               Crystal wall C with hairline
+                                                                        When lit, light reﬂects                                                                              crack blocks path. Smashing it
+                                 One-way force ﬁeld                     off huge curved mirror and                                       XOR                   NOR           releases magic blue smoke &
+                                guards treasure horde:                  generates current ﬂow.                                          Metal                                disables inversion effect.
+                                                                                                                                                                            XOR Gate
+                                 2048 electrum coins                                                                                   Muncher         3d6 Wire Flies
+
+                                                                             Bridge over quicksilver                                                       D                Current ﬂows if exactly one
+                                                                             pool swings over when
+                                                                               circuit is complete                                                                          input has current.
+                                                                                                                                                                            Metal Muncher sulking here.
+                                                                                                                                         AND                         NOR Gate
+                                                                                                                                                                     Current ﬂows if no inputs have current.
+                                                                               Quartz crystal wall                                                                   Crystal wall D with hairline crack
+                                                                                                                                                                     blocks path. Smashing it releases
+                                                                                                                                       Lead Blob                     magic blue smoke & lets current ﬂow
+                                       Up
+                                                                                                                                                                     if any input has current.
+                                                                                                                                                                     AND Gate
+                                                                           Down
+
+                                                                                                                                                                     Current ﬂows if all inputs have current.
+                                                                                                                               BONUS!!!                              Portable tablet with glowing crystals
+                                    Slow movement                                 Slippery-slide:                          Dynamic Web Map                           indicates current ﬂow in & out of Gate.
+                                                                                  Hard to climb                                                                      Lead blob attacks if disturbed or if
+                                                                                                                                open-circuit.mgtlake.com
+                                                                                                                                                                     current is ﬂowing.
+
+Lightning Bugs                           Ball Lightning                          Magic Blue                      Wire Flies                  Metal Muncher                            Lead Blob
+6' long beetles. Glowing                 3' wide balls of light drift            Smoke                           Swarms of metal             10' tall beast with 4 arms & legs.       15' tall, 20' wide blob.
+carapace. Lightning arcs                 slowly & bounce off walls.              Poisonous & acrid.              insects with razor          Eats metal, but bored of copper          Slow & easy to hit,
+between pincers: bites                   Deadly shock on contact.                Adventurers better              wings. Deal death           diet. Will demand coins, armour          but tough & hits hard.
+shock & paralyse victims.                                                        hold their breath!              by a thousand cuts.         & weapons. Encouragment can              Prolonged contact is
+Playtesters: Briana, Katrina, Robert. Proofreaders: Cameron, Elizabeth. CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0)                convince it to attack lead blob.         poisonous.

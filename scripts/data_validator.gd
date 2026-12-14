@@ -404,6 +404,7 @@ static func validate() -> Array:
 	_check_events(room_ids, p)
 	_check_animations(p)
 	_check_biomes(p)
+	_check_sidequest_sources(p)
 	return p
 
 
@@ -430,6 +431,19 @@ static func _check_biomes(p: Array) -> void:
 			var a := str(b.get(k, ""))
 			if a != "" and not Audio.table.get("music", {}).has(a) and not Audio.table.get("sfx", {}).has(a):
 				p.append("biomes.json %s: %s '%s' not in data/audio.json" % [id, k, a])
+
+
+## data/worldgen/sidequests/index.json: every stored entry's text file exists and carries a licence.
+static func _check_sidequest_sources(p: Array) -> void:
+	var ix := GameState.load_json("res://data/worldgen/sidequests/index.json")
+	var entries: Dictionary = ix.get("entries", {})
+	for id in entries:
+		var e: Dictionary = entries[id]
+		var f := str(e.get("file", ""))
+		if f != "" and not FileAccess.file_exists(f):
+			p.append("worldgen/sidequests %s: file '%s' doesn't exist" % [id, f])
+		if str(e.get("license", "")) == "":
+			p.append("worldgen/sidequests %s: no license" % id)
 
 
 static func _check_animations(p: Array) -> void:

@@ -1,0 +1,61 @@
+The Sphere of Avantarr
+By John Nash                                                               https://creativecommons.org/licenses/by-sa/4.0/
+
+The sphere of Avantarr has rolled across the crystal plains,      2. Locked metal cage suspended by chains in centre of
+crushing everything it encounters, for hundreds of years. Now        room. Contains an egg sized, finely cut diamond.
+it veers towards the town of Grushfold and someone needs to
+                                                                  3. 6 Giant Black Widow Spiders lurking. Loud, rhyth-
+stop it (or steer it onto Feldton, no one likes that place).
+                                                                     mic banging can be heard from area 8.
+                                                                  4. 4 Clockwork Skeletons putting silver bearings into
+                                                                     the top of a metal canister, only for them to fall out
+                                                                     through a hole in the bottom.
+                                                                  5. 9 Giant Bats roosting on the walls.
+                                                                  6. Sealed metal tank mounted on a gimbal so that its outlet
+                                                                     tap always points down. Purple crystal bowl strapped
+                                                                     to the side of the tank.
+                                                                     Tank contains acid. Bowl is magically acid proof.
+                                                                  7. Locked. Stacked canisters of oil. One canister contains
+                                                                     a gold sextant.
+                                                                  8. Cart horse sized, brass gears mesh together, blocking
+                                                                     centre of chamber. One gear tooth missing, providing
+                                                                     brief, periodic opening.
+                                                                  9. Locked. Piles of incomprehensible machine parts.
+                                                                     Heap of diamond bearings hidden at bottom of the pile.
+                                                                 10. Series of pigeon holes containing rolled up blueprints.
+                                                                     One hole contains a scroll of spells.
+                                                                 11. Locked. Malfunctioning, spinning Clockwork Skele-
+                                                                     ton.
+                                                                 12. Spare mechanical arms strapped into shelves.
+
+This is a vertical map. Each square is 10’. Walls are metal      13. Avantarr the Clockwork King sitting on a gyro-
+and covered in hand holds. A: Water cisterns. B: Water tight         scopic throne. 4 Clockwork Skeletons.
+inspection hatches. C: Wall/floor spikes.                        14. Locked. Leaking oil pipe. Floor and walls slick with oil.
+The sphere moves by pumping water into one of four cisterns.         Standing on a loose floor plate ignites the oil with a
+Opening an inspection hatch in the lower half of the sphere,         spark.
+floods that section of the sphere, stopping the sphere from
+moving until Clockwork Skeletons refill the cistern.             15. 10’ long loop of punched tape, feeding into a pump. Wa-
+                                                                     ter pipes run from pump to cisterns.
+                                                                     Punch tape is entangled and no longer feeds into the
+Rotation                                                             pump. Untangling it causes the sphere to return to its
+                                                                     previous path across the plains.
+Every 20 minutes (or when inconvenient for the PCs) roll 1d4.
+1: Rotate the dungeon 90◦ clockwise. 2: Rotate the dungeon           Doing 20 hp of damage to the pump stops the sphere,
+90◦ anticlockwise. 3: Flip 180◦ . 4: Nothing.                        but summons 6 Clockwork Skeletons to fix it.
+
+Wandering Monsters                                              Monsters
+2 in 6 chance every 2 turns.                                    Clockwork Skeletons - Brass spider like skeletons with 3
+ 1d6    Monster                                                 pairs of arms and no legs.
+ 1      1d3 Giant Black Widow Spiders spinning webs             Avantarr the Clockwork King - Undead skeletal remains
+ 2      1d10 Stirges returning to roost                         entombed in brass of armour. Speaks in a reedy monotone,
+ 3      1d10 Giant Bats hunting stirges                         like a one note pipe organ.
+ 4      1d4 Clockwork Skeletons clearing webs
+                                                                Obsessed with preserving the sphere as a monument to his
+ 5      Giant Bat caught in a Giant Spider web
+                                                                greatness. Mood depends on the sphere’s current orientation.
+ 6      1d4 Clockwork Skeletons attacking 1d10 Stirges
+                                                                 Orientation     Mood
+Key                                                              ↑               Benevolent
+                                                                 →               Paranoid
+  1. Web covered room. Pulling or cutting the webs attracts      ↓               Hostile
+     the spiders from area 3.                                    ←               Demanding

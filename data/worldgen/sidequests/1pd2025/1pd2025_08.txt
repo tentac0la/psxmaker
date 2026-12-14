@@ -1,0 +1,77 @@
+Those Roaming the Bog
+
+    Waifs in                                      White Waifs (ghoul-like stats)
+                                                  Non-hostile. Whispering. Female.
+                                                  ● Immune to non-magical weapons.
+
+     White                                        ● Follow the party, trying to show
+                                                    themselves and communicate.
+                                                  ● Invisible, except in mist and through
+                                                    reﬂections in a mirror.
+                                                  S Spirits of the nuns once living here,
+                                                    haunting the manor to enact their
+    Items Found in the Manor                        undead revenge on Jonathan.
+the Lantern: Cast dim light, but also             Jonathan (bandit-like stats)
+leaks a mist from its frame. You can              Charismatic. Soft-spoken. Wears
+summon a Bogspirit from this mist,                noble clothes with chainmail under it.
+loyal to the lantern’s holder. Recharge
+                                                  ● Welcomes the party to his manor.
+by sacriﬁcing an innocent soul.
+                                                  ● Offers his guest room if they can
+the Mask: Haunting. While wearing it,               retrieve water from the basement’s
+you can perceive invisible beings.                  well, as it’s dangerous there.
+                                                  ● Warns of whispering evil spirits
+Cruciﬁx: Shining silver. While carrying             that’ll drive anyone listening mad.
+it around your neck, damage your                  S Uses the Lantern he carries to spawn
+weapons deal is considered magical.                 the Bogspirits who drown travellers.
+                                                    He then steals their souls and wares.
+           Random Events
+                                                  Bogspirits (ghoul-like stats)
+  2 Bogspirits spawn from the Lantern             Hostile. Mist-formed. Silent. Male.
+    and attack its holder in madness              ● Immune to non-magical weapons.
+                                                  ● Lure travellers into the swamp with
+ Thick mist covers the bog until dawn.              illusory treasures they conjure up.
+  Visibility outside is limited to 5ft and
+ traversing the terrain nigh impossible           Mossquitoes (stingbat-like stats)
+                                                  Bird-sized. Humming. They just suck.
+ 2 White Waifs loudly trash the dishes            ● Ambush opponents if they hear
+          in the dining hall                        them coming. They target the one
+                                                    with the most exposed skin.
+  4 Mossquitos enter a random room
+
+Unless the Mask was picked up by an               GMing Mysteries:
+adventurer, it teleports to a room where          Be unambiguous when your
+             one is present                       players discover clues. Their
+                                                  choices are more conﬁdent
+    All fresh water inside the manor,             when you avoid chances for
+    except the well, turns into blood             miscommunication.
+                                             18
+                                                                Tower. Candle provides
+                                                                dim light. Cramped.
+Bedroom. Comfortable. Jonathan                                  Good view of the bog.
+locked the door. Enough bedding for                             Two locked chest
+the party. Mirrors on the west wall. A                          contain 200 gold worth
+chest contains a Cruciﬁx. The Mask                              of stolen possessions.
+starts here, on the north wall.
+                                                                   Storage for the simple
+                                                                   possessions of all
+Diner.
+                                                                   travellers killed in the
+Comfortable.
+                                                                   bog. Mainly clothes.
+Table set for 8.
+                                                                   Locked by Jonathan.
+Closet contains
+spare tableware.
+Jonathan will                                                      Kitchen. Dark. Too big
+offer the party a                                                  for one person. Most
+bite to eat.                                                       tools rusted. Roamed
+                                                                   by 2 invisible White
+                                                                             Waifs.
+
+the Bog. Wet. Stinky. Treacherous.
+3 Bogspirits lure travellers with illusions.    Basement. Humid. Dusty. 6 Mossquitoes
+Jonathan will pretend to chase them             attack anyone. a 15ft deep Well contains
+away if the party gets the upper hand.          fresh water and a Cruciﬁx on its bottom.
+
+                                           19

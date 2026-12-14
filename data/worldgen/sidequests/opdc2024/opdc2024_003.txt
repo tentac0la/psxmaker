@@ -1,0 +1,70 @@
+The time mage Mephestino has inadvertently set a blight upon the landscape.
+                                                             Using powerful time magic, he has created a temple to entrap an ancient evil
+                                                             power. Unfortunately for the neighboring people, this powerful magic has a
+                                                             hefty cost; it causes all of the foliage for miles to age rapidly. Anything planted
+                                                             on the landscape goes through its lifecycle within a day’s time, leaving the soil
+                                                             barren and marred by death.
+
+                                                             01. Entryway                                     Pulling the statue’s arm down:                    08. Frozen Angel
+                                                             Two tall onyx statues flank ivory doors.         causes a wall segment to slide, revealing a       Unlit room, noticeably colder than the
+                                                             Dimly lit by wall sconces.                       secret passage.                                   surrounding rooms.
+                                                             » The doors slam shut, magically locked          05. Small Keep                                    » Two unlit sconces stand in front of a wall
+                                                               after entering, blowing out the sconces.       Unlit room, covered in a thin layer of dust.        of ice with an angel statue frozen inside.
+                                                             » A massive relief of a human fighter is on                                                        » An emerald gem sits on an altar at the
+By:                                                            the floor; a giant golden inset is where       » Altar holding an amber gem.                       north end of the room.
+Anthony
+J. Zinni                      06                  N            the eye should be.                             » Treasure chest, containing a magic item
+                                                                                                                and a trivial amount of coinage.                Lighting the sconces: causes the ice to
+                                                             Placing the gold gem in the inset:                                                                 melt, revealing a secret passage. A healing
+                                                             will open the doors to the temple, allowing      06. Formal Room                                   potion sits at the angel’s feet.
+                                                             the characters to escape.                        Well-lit, magic users can sense extremely high-
+                                                                                                              level magic focused on this room.                 09. The Pit
+                                                             02. The Crystal Shard                                                                              Complete darkness, silent.
+                                                             Naturally lit room, light pours through          » A golden gem sits on an altar surrounded
+                                              05             stained glass windows flanking a throne.           by treasure inside a cage of magically          » An eighty-foot deep pit makes up most
+                                                                                                                                                                  of this room; skeletons with shattered
+                          S        S                                                                            bonded bars.
+                                                  L          » A two-foot-tall bell sits on a large           » A small, youthful figure is lying on              bones lay at the bottom.
+     08                                                        platform in the middle of the room.
+                                                             » A giant crystal hovers above the bell, the
+                                                                                                                the ground facing the altar. It does not        » An aqua gem sits on an altar at the west
+                                                                                                                                                                  end of the room.
+                                                                                                                respond to any attempted contact.
+             L       07                 04                     shadow of a body is suspended inside.          » Four colored slots surround a large             10. The Orc King
+                                                             RINGING THE BELL: causes the crystal               crank on the wall (amber, emerald, aqua,        Naturally lit room, light pours through
+                                                             to shatter, injuring anyone on the platform        and violet).                                    stained glass windows flanking a throne.
+                                                             and releasing a skeleton wearing a crown.        » Six large sculptures of fighters flank the      It reeks of stale blood and smoke.
+                                                             putting the skeleton on the                        edges of the room.
+ S                                                                                                                                                              » A massive orc is sitting on the throne,
+                                                             throne: causes its mouth to open wide,           Placing the gems: unlocks the crank,                wearing a clockwork crown that holds
+                                                             releasing the violet gem held inside.            allowing it to be turned.                           an indigo gem in its center.
+
+        09                                    03             03. Pool Room                                    Turning the crank clockwise:                      » d6 orcs sit in front of the throne, feasting
+                                                             Unlit room, the air is humid.                    slowly lowers the bars. A loud grinding             on a deer that they have roasted over an
+                                                                                                              noise can be heard from the passage. After          open fire in the center of the room.
+                                   11                        » Injured characters entering the pool for       ten rotations, the characters are ten years
+                                                               the first time heal a minor amount.            older. Inside the cage, a huge, burly fighter     11. The Passage of Time
+                                                             » A red gem sits on an altar on the opposite     taunts the characters, animating the              Dimly lit passage with heavy stone walls.
+                                                               side of the room.                              statues in the room and initiating combat.        An arrow is embedded in the floor pointing
+                                                                                                                                                                inward. The column in the center holds a
+                                                             04. Goblin Games                                 07. Worship Room                                  compass pointing north. Each of the ornate
+           10                                     02         Dimly lit, smelling of sulfur and ash. Bits of   Dimly lit, smells like candle wax, old paper,     doors surrounding the passage is painted in
+                                   01                        burnt, broken furniture surround the room.       and incense.                                      a unique color.
+                                                             » d8+2 goblins are playing a strange             » A massive painting of angels of mercy
+                                                               game where they hit each other with the                                                           When the characters enter a room, the
+                                                                                                                flying above a battlefield.                      passage spins in the shortest direction
+                                                               furniture inside. They turn and playfully      » Two sets of statues flank the painting; all
+                                                               hit whoever first enters the room with a                                                          so that the arrow aligns with that room.
+                                                                                                                but one have their hands in prayer pose.         As the passage moves, a loud grinding
+                                                               wooden chair.                                  » Large indigo relief on the west wall has
+L = Locked Door                            One Square = 5'   » A large crimson relief is on the wall at                                                          noise can be heard coming from it.
+S = Secret Passage                                                                                              an inset in the center of it.                    The characters age a year for each door
+                                                               the northeast end of the room. It has an
+                                                               inset in the center of it.                     Placing the indigo gem in the wall:                the arrow passes, moving clockwise.
+                                                             » An enormous painting of a battle is            causes the relief to split and slide open.         The characters become a year younger
+                                                               flanked by two sets of statues; one has its    Investigating the statue not                       for each door it passes in the counter-
+                                                               arm extended, holding a sword.                 praying: a small lever is hidden behind            clockwise direction.
+
+                                                             Placing the red gem in the wall:                 this statue; pulling it reveals the secret
+                                                                                                                                                                Published under CC BY-SA 4.0
+                                        revivifygames.com    causes the relief to split and slide open.       passage on the east wall.                         https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,0 +1,71 @@
+Boiling Samsāra
+                  A complex mountainous hive of corrupt phoenix-kin,
+                     constructed creatures that regenerate in cleansing
+                    flame--only now, the cycles of rebirth have become
+                       twisted and corrupt, and the maddened firebird-
+                  creatures grow more unnatural and hostile with each
+                                                          regeneration.
+
+                                                                          Tallis Clark
+                                                                                                                                                       The Phoenogryphon
+                                                                                                                                                           When you cannot die or change, eon after
+                                                                                                                                                           eon, how long is it before you become hell-
+                                                                                                                                                           bent on something–anything–new?
+
+                                                                                                                                                           The Phoenogryphon is the originator of
+                                                                                                                                                           the firebirds’ curse. Once a wise and prudent
+                                                                                                                                                           sorcerer, the ages have sent him in desperate
+                                                                                                                                                           search for novelty. In pursuit of it, he
+                                                                                                                                                           unleashed a mimetic virus upon his kin–to
+                                                                                                                                                           be forced to change eternally with each
+                                                                                                                                                           death, instead of returning as perpetual
+                                                                                                                                                           forces.
+
+                                                                                                                                           This mountain refuge was built upon a natural source of
+                                                                                                                                           geothermic energy. The water pumps throughout the
+                                                                                                                                           complex, providing the massive inner axis with power to
+                                                                                                                                           spin, changing the pathways inside the central shaft.
+The Phoenix
+Blademaster                                                                                                                                In the Control Rooms, there are three torches placed on
+                                                                                                                                           the wall. If all three are lit, the great hydraulic gears of this
+Waiting inside the room, trapped within the flow of                                                                                        fortress will begin to turn with a grinding, churning hiss,
+water, unable to regenerate, is the Phoenix                                                                                                moving the central shaft.
+Blademaster. However, the corruption has already
+entrapped him. While the Charnel Pit is flooded, he
+cannot cleanly regenerate.                                                                                                                 If the torches are lit from left to right, it will move one
+The Blademaster will use the essence of flame within to                                                                                    doorway clockwise. If lit right to left, it will do the same
+form a powerful aura around himself, searing anyone in                                                                                     counter-clockwise. Once the rotation is complete, all three
+the vicinity. The only way to stop this attack is to                                                                                       torches will flare red and die, allowing for another input. If
+summon the flood of water again and quench the                                                                                             the middle torch is lit first, it will fizzle out and nothing will
+Blademaster's fury, making him vulnerable to damage.                                                                                       happen.
+Luckily, the spigot in the roof is activated by a handy
+switch.
+                                                                                                                                                           Currently, the pathway across the central shaft
+                                                                                                                                                           leads to the control room on the first floor. The
+The Firebirds’ Curse                                                                                                                                       doorway which leads to the next level is covered
+                                                                                                                                                           by a scalding waterfall from the next level up. It
+The phoenixes cannot regenerate properly                                                                                                                   is impassable unless the flow of water is stopped
+outside of their enchanted charnel pits—if slain                                                                                                           above.
+elsewhere, they will return in 3d6 x 10 seconds
+with an additional mutation. Only the                                                                                                                      The water is ultimately issuing from a large
+purifying heat of the Charnel Pits will burn                                                                                                               resevoir on the highest level, pumped up
+out the corruption and allow them to return to                                                                                                             through the central axis, and then down through
+their true benevolent nature.                                                                                                                              the lair of the Phoenix Blademaster. The
+                                                                                                                                                           switch in the resevoir room controls the
+Each phoenix starts with a mutation. In duress, phoenixes may                                                                                              direction the water will go–if turned the other
+slay themselves or each other in order to grow more corrupt                                                                                                way, water will instead flood the resevoir room.
+and powerful. Each one attacks as a wolf, with flight and
+appropriate burn effects.
+                                                                                                                                                           A seldom-used feature of the hydraulic controls,
+                                                                                                                                                           primarily designed for system maintenance.
+Firebird Mutations: 1d8
+[1]       Brass-tipped feathers (non-magical damage resistance).
+[2]       Teleports in line of sight in a burst of blinding smoke.                                                                                                   In the open grotto at the foot of the
+                                                                                                                                                                     mountain is a lush garden shaded by a
+[3]       Shrieks are disorienting and deafening.                                                                                                                    cavernous wall of earth. In among the
+[4]       A twisted, clawed additional limb (+1 attack).                                                                                                             gardens are three Charnel Pits. A
+                                                                                                                                                                     phoenix killed within one will be able to
+[5]       Beak and claws glow green and phase through armour.                                                                                                        cleanly regenerate.
+[6]       Primary feathers shoot out as poison darts.
+[7]       Additional eyes, detachable and illusion-piercing.                                                                                                         Currently there are 2d4 Corrupt
+[8]       Too many wings. Flight speed doubled, harder to hit.                           https://creativecommons.org/licenses/by-sa/4.0/                             Firebirds patrolling the grotto.

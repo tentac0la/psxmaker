@@ -1,0 +1,61 @@
+The Epona’s Temple seeks to challenge players and their            Written and cartography by Fellipe da Silva (@coolwayink)
+                                                                                                                                                                                  Concept and review by Guilherme Providello (@gprovidello)
+
+  Epona’s Temple
+                                                                                                                wit. Here, the XP and HP of the group don't matter, but
+                                                                                                                rather their ability to solve challenges intelligently. It is a                   Layout by Ícaro Agostino (@icaroagostino)
+                                                                                                                test of "player skill" that favors solutions through
+                                                                                                                role-playing rather than mechanics.
+  The ancestral mediator of the forest and its inhabitants                                                      Practice Dungeon Fu!                                              6 Forest                                  7 Waterfall
+                                                                                                                                                                                      Covered in flowers. Its Pollen               Slippery stones and strong
+  The Menhir erected in honor of Epona is actually the entrance to a small magical                                                                                                    induces sleep (Save against                  current in the stream. The drop is
+  plane where her devotees are tested to receive her blessings.                                                                                                                       sleeping).                                   fatal.
+
+                                                                                                                                                                                                                8 Lake
+1 Pool                                                                                                                                                                                                                  Large ﬁsh feed on insects and small
+                                                                                                                                                                                                                        animals (like rats) that fall into the water.
+      Bathing here turns characters into Small Rodents (HP
+      1d4, Att 1x bite (1d2)). Through the small entrance in the                          1
+      wall, the goddess calls for humble and courageous                                                                                                       6
+      devotees.                                                                                            2                                                                                                                  9 Peak
+                                                                                                                                                                                                                                    A large statue of the goddess at
+    2 Ravine                                                                                                                                                                                                                        the top. At her feet, a basin
+                                                                                                                                                                                                                                    with water. Drinking or
+          The pool waters flow down to a ravine among rocks                                                                                                                                                                         bathing in it brings the
+          and roots. Remaining in the current can cause                                                                                                                                 7                                           characters back to room 1 in
+          damage (1d4).
+                                                                                                                3                                                                                                                   their normal form. They are
+                                                                                                                                                                                                                                    blessed and learn the language
+3 Pasture                                                                                                                                                                                                                           of an animal species or the
+                                                                                                                                                                                                                                    spells Speak with Animals and
+      Horses graze, run, and play in the                                                                                                                                                                                            Enlarge Animals, if they
+      flowery pasture. Falcons circle the sky
+      (risk of attack!).
+                                                                                                                                                         8                                                                          prefer.
+
+    4 Mire                                                                            4
+                                                                                                                                                                                                                                      EPONA - One of the 9
+                                                                                                                                                                                                                                      honored ancestors,
+          The muddy ground hinders crossing                                                                                                                                                                                           mythical characters of the
+          (risk of drowning!). Signiﬁcant
+          presence of Insects.
+                                                                                                                                                                                      9                                               people in the region since
+                                                                                                                                                                                                                                      prehistory. Epona is the
+                                                                                                                                                                                                                                      ancestor who deals with
+5 Camp                                                                                                                                                                                                                                animals, but she is also
+                                                                                                                                                                                                                                      known as the rider who
+      Abandoned in a clearing, a small Chest holds                                                                                                                                                                                    takes the dead to the
+      2 Gems worth 500 Coins each.                                                                                                                                                                                                    Beyond.
+
+                                                                                                       5
+Inspiration Source                                                                                                                                                                                                       Epona’s Temple is licensed under CC BY-SA 4.0
+The "Rat Games" Mausritter & Mouse Guard.                                                                                                                                                                              https://creativecommons.org/licenses/by-sa/4.0/
+
+ Encounters (1-in-6 chance every two turns)                          Honey Badger                Fox                           Falcon                             Venomous Snake                Southern                                 Frogs
+    1. Honey Badger. Very clever, immune to poisons.                 AC 5 [14], HD 1+1, Att 1x   AC 8 [11], HD 1+1, Att        AC 8 [11], HD ½, Att               AC 6 [13], HD 2, Att bite     Grasshopper Rat                          AC 7 [12], HD 1, Att
+    1d2. Fox. Hungry and persistent.                                 bite (1d6), THAC0 18        bite (1d4), THAC0 18          claws (1d2), THAC0 19              (1d4 + venom), THAC0 18       AC 7 [12], HD ½, Att bite (1d3),         bludgeon (1d4), THAC0
+    1d3. Falcon. Efﬁcient in an open ﬁeld.                           [+1], MV 50’, SV D12 W13    [+1], MV 50’, SV D12 W13      [+0], MV 160’ (fly), SV D14        [+1], Mov 30’, SV D12 W13     THAC0 19 [+0], MV 40’, SV                18 [+0], MV 30’, SV D12
+    1. Venomous Snake. Paralyzing bite.                              P14 B15 S16, ML 8, AL       P14 B15 S16, ML 6, AL         W15 P16 B17 S18, ML 7,             P14 B15 S16, ML 7, AL                                                  W13 P14 B15 S16, ML 6,
+                                                                                                                                                                                                D12 W13 P14 B15 S16, ML 8, AL
+    1d3. Southern Grasshopper Rat. Fights like a berserker.          Neutral, XP 15              Neutral, XP 15                AL Neutral, XP 5                   Neutral, XP 25                                                         AL Neutral, XP 5
+    1d4. Frogs. They mind their business.                                                                                                                                                       Neutral, XP 5

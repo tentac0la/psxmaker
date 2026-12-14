@@ -1,0 +1,43 @@
+Escape Everdale Castle                                   By TJ Niedzwiecki
+
+Welcome to Everdale Castle, a castle of mystery and wonder. As you reach the castle, you see a large set of steps leading
+up to an enormous fortification. You know that the castle is ancient, but it looks new, as if it were only built yesterday. You
+have heard of the awesome treasure within this keep, but there are also tales of dark and weird magic. But all who people
+who have said this are thought to be delusional.
+1. Goblin Camp: This area is inhabited by [# PC                                           4. Animated Skeletons: The party walk into
++ 1] goblins. They have set up a camp in the                                              a crypt. As they reach the door on the wall
+castle’s entry hall and they hate treasure                                                opposite, 4d6 animated skeletons come out
+hunters.                                                                                  of their coffins.
+
+2. Wolf Pack: There is a split in the hallway                                             5. Boss battle: After defeating the
+after exiting the main hall/Goblin Camp. The                                              skeletons, the party walks along a short
+right side is broken and cannot be crossed                                                corridor and into a circular room. Books are
+due to it’s size. The left side leads to a room                                           stacked against part of the curved walls, a
+with 2d6 large wolves.                                                                    table and chair are on the side of the room
+                                                                                          opposite the door, and in the center of the
+3. Puzzle Room: After defeating the wolves,                                               room, there is a pedestal. An hourglass
+the party continues on and comes to a room                                                floats over the pedestal. A wizard is reading
+with a puzzle inside. The party cannot                                                    a book at the table, but does not
+continue on without solving the puzzle. (We                                               immediately notice the party. Once the party
+recommend the DM choose a puzzle that is                                                  gets within 5 feet of the pedestal an alarm
+NOT a riddle, but instead something with at                                               will sound, alerting the wizard to their
+least 3 parts so that there is a possibility that                                         presence. (The wizard should be about 1-3
+the party may solve it wrong). If the party                                               levels higher than the party, depending on
+takes more than 30 minutes (in real time) OR                                              how hard you want to make the fight).
+solves the puzzle wrong, they are transported
+back to the entry steps, and rooms 1-3 reset.
+                                                                                               Escape Failure Roll Table
+6. Escaping Everdale: Once the party removes the hourglass from the                      D6                 Result
+pedestal (even if they do not kill the wizard), the castle will begin to crumble         1 Hit by a rock. Take damage.
+and the “escape mech” will begin. If the wizard is not defeated, he will also            2 Skill check to jump over debris.
+have to roll to escape.
+                                                                                         3 Shockwave. Roll save to not fall
+Escape Mech: Roll initiative (or use initiative from the prior battle). On their turn,      prone
+each PC should roll an skill check to run out of Everdale Castle as it falls apart.      4 Dust gets in eyes. Roll a save or be
+                                                                                            blinded for one turn.
+                                                                                         5 Need an additional success roll to
+Note from the Author: The hourglass is enchanted and is why the castle looks                escape (Max of 6 success rolls total)
+brand new. It has created a time loop, which is why taking too long in the               6 Ground crumbles under feet. Skill
+puzzle room can cause the first 3 rooms to reset.                                           check.
+
+http://creativecommons.org/licenses/by-sa/4.0

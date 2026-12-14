@@ -1,0 +1,75 @@
+What’s found around here?
+
+T-Rex Terror                                        Chest: Each chest contains 31 gold, 2 rations
+                                                     and 1 tooth of Jawbone. The ﬁfth chest
+                                                     searched also contains Explosives.
+                                                    Crystal: Faint glow. Anyone with knowledge
+    How do adventurers ﬁnd this place?               of necromancy knows this crystal is bound
+                                                     to the life of the Tyrannosaurus: destroying
+➢ Recent earthquakes have frightened                 one destroys the other. Worth 479 gold.
+  locals. They claim these originate here.           Worthless if destroyed.
+➢ Enormous footprints are found                     Danger zone: When the roof above it
+  throughout the jungle. All lead here.              collapses (see table), anyone in this area
+➢ A new tribe of kobolds have set up camp            takes 8d6 bludgeoning damage and is
+  here and are performing raids.                     buried. The zone becomes impassable.
+                                                    Explosives: Can destroy the walls of this
+          Who dwells these parts?
+                                                     building. Deal 4d6 ﬁre damage to nearby
+                                                     creatures, or half as much if dodged.
+Denizens (berserker stat block)
+ Both denizens investigate the recent local         Jawbone: Missing 6 teeth (see Chest).
+ earthquakes, they’ve discovered the                 Re-attaching them links the thoughts of
+ existence of a Tyrannosaurus.                       anyone holding the jawbone with the
+                                                     Tyrannosaurus: they can communicate.
+➢ Hunter: Grumpy and introverted. Scars
+                                                     She isn’t hostile to the holder.
+  tell the story of his countless battles.
+  Terriﬁed of his discovery: wants to kill          Skeletons: Young reptile skeletons,
+  Tyrannosaurus to stop the trembles she             consumed by time. Died of starvation.
+  brings. Hates Worshipper.
+➢ Worshipper: Cheerful. Looks like he                            Random Events (d4)
+  enjoys food. Excited about his discovery:
+  wants to ﬁnd Explosives, destroy the                   Players must dodge falling debris or
+  walls containing Tyrannosaurus, and help                 take 2d6 bludgeoning damage.
+  her escape. Has the key that unlocks all
+  locks in the building.                                 1d4 Koboldinos run panicking down
+  Hates Hunter.                                          the walkway, blaming the players for
+                                                                  these trembles.
+Koboldino (kobold stat block)
+ Confused: bickering about the kind of                  The roof above a random uncollapsed
+ dragon Tyrannosaurus is. Turn hostile if                      Danger zone collapses.
+ told she isn’t one, or if she’s attacked.
+Tyrannosaurus (tyrannosaurus stat block)                 Check 1 box; all walls collapse if all
+ Recently resurrected. Hostile and in pain.              boxes are checked; Tyrannosaurus
+ Bleeding skin. Missing Jawbone: cannot                          will try to escape.
+ make her bite attacks. Wants her childrens’                                            ▢▢▢▢
+ Skeletons to be buried: turns friendly after
+ this is done.
+
+                                                6
+         = locked by        6 Koboldinos observing Tyrannosaurus from
+         Worshipper         the balcony and guarding Jawbone and their
+                            Chest.
+
+         = Danger zone
+                                                                          Tyrannosaurus
+         = Chest                                                          protecting Crystal
+                                                                          with her life. a
+                                                                          necromancer is
+                                                                          buried beneath the
+                                                                          rubble.
+
+  6 sleeping
+  Koboldinos.
+
+Worshipper researching                                            Two Skeletons reaching
+how to create Explosives.                                         towards a false wall hiding
+Paper everywhere.                                                 forgotten Chest.
+
+                                                       Hunter preparing in his
+                                                       workshop for his epic
+                                                       battle with
+                Mysterious footprints                  Tyrannosaurus.
+                leading to a… doorway.
+
+                                            7

@@ -1,0 +1,58 @@
+Reintegration
+A GM-less non-adventure by 30299578815310
+
+After a long career as adventurers, it’s time to reintegrate to   Town Events
+normal life in your hometown. Will your retirement last?             1. Immigration (roll on Immigration table)
+                                                                     2. More Immigration (roll 2x on Immigration table)
+Playing the Game                                                     3. Most popular religion has changed
+                                                                     4. Your favorite store has closed down
+Each player describes what their character is looking for in         5. Gentrification
+retirement, and starts w/ a Satisfaction Score of 0                  6. Deindustrialization
+                                                                     7. Abundance of automation
+The game takes place over 9 seasons. During each                     8. Population growth
+season, perform the following actions:                               9. Change in local flora and fauna
+                                                                     10. Industrialization
+    1.   Each player describes what they have been up to             11. More exciting night-life
+         in their retirement during this season                      12. Discovery of natural resources
+    2.   The group rolls once on the Town Events table               13. Increased crime
+    3.   Each player adds 1, 0, or -1 to their Satisfaction          14. Rumors spread of a former foe returning to power
+         Score based on if their character would like, dislike,      15. Large change in local politics
+         or be neutral towards the event. Every character is         16. New local natural resources discovered
+         different, it is up to the players to decide how their      17. New thriving business opens up
+         characters would react.                                     18. String of local robberies
+    4.   Each player rolls on the Personal Events table, and         19. Magic and/or advanced tech artifacts discovered
+         then adds 1, 0, or -1 to their Satisfaction Score           20. Some folks start developing superpowers
+         based on if their character would like, dislike, or be
+         neutral towards the event.
+    5.   Each player narrates how the events of this season       Personal Events
+         made their character feel and how they responded             1. Get a new job
+         to them.                                                     2. A new family moves into your childhood home
+                                                                      3. Meet a former lover
+Ending the Game                                                       4. Reconnect with childhood friend
+                                                                      5. Reformed enemy from adventuring days appears
+When the 9 seasons are over:                                          6. Dinner with Parents
+                                                                      7. Make a new friend
+    ●    Every player with a positive score stays retired             8. Friend from adventuring days shows up
+    ●    Each player with a negative score goes back to               9. Siblings invite you on a vacation
+         adventuring                                                  10. Pick up a new hobby
+    ●    Players with a score of 0 can pick either result, and        11. New neighbors (roll on Immigration table)
+         should explain their decision to the group                   12. Lots of new neighbors (roll 2x on Immigration table)
+    ●    Each player should narrate an epilogue
+
+It’s Been a While - If players want to represent their            Immigration
+hometown having changed a lot while they’ve been gone,               1. Folks from bordering towns
+roll 3x on the Town Events table during the first season to          2. Folks from other nations or regions
+represent all the changes they missed. Players should react          3. Super-advanced extraterrestrials, they’ve done a
+to these and adjust their Satisfaction Scores accordingly.               bit of peaceful terraforming
+                                                                     4. Extra-dimensional people, they mostly wear
+Rerolls - If you would roll a result on a table that doesn’t             physics-modifying suits for survival
+make sense for your character or setting, reroll or make             5. Ki-using aliens with shape-shifting superpowers
+something up instead. If results would be contradictory              6. Alternate members of your town from a parallel
+(such as industrialization and deindustrialization) either               timeline. Seeing your doubles is causing a bit of a
+reroll or try to come up with an explanation for how both                ruckus.
+happened (maybe part of the town became more rural while             7. Supernaturals (vampires, fey, oni, etc.)
+the other became more urban).                                        8. Time travelers
+                                                                     9. Psychic Clones
+                                                                     10. Robots & AIs
+
+Licensed under https://creativecommons.org/licenses/by-sa/4.0/

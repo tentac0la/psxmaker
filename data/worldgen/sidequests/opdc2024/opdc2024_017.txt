@@ -1,0 +1,60 @@
+Something sour is in the air. The seasons have been unpredictable and wrong. The
+crops sprouted early and then died just as quickly. An ancient cave was recently
+discovered by some miners in the north. It was then that these terrible times
+began. You were sent north to investigate... to the Temple of Time.
+
+The adventurers must clear the temple without resting. A rest will reset time and make them
+                                                                                                                  Temple of Time by Ker s Henderson
+start over. They will face the temple during diﬀerent centuries during multiple attempts.             h ps://crea vecommons.org/licenses/by-sa/4.0/
+
+Time Elemental—Appears as swirls of                                              At the start of the adventure, the GM rolls 1d12 and saves
+sand in a vaguely humanoid shape. It                                             that number as the Time Value (TV). This is used
+should be a diﬀicult challenge. It has                                           throughout the adventure. They are TVx100 years in the
+                                                                                 past. It should be kept secret from the players.
+Time Magic that can Slow opponents
+or Hasten its own attacks and healing.                                           When anyone rests (long or short), the entire party awakens
+It has a “Hindsight” spell that can be                                           (or just gets magically foggy) in area 1. Reset all traps,
+                                                                                 doors, and enemies. Reroll TV which represents a change in
+cast outside its turn that will rewind                                           the era over hundreds of years.
+itself or an opponent to 6 seconds in
+                                                                                 When all enemies listed in blue are defeated, the players are
+the past. This can allow it to escape
+                                                                                 returned to their own age (TV 12). The outside problems
+an attack or return a player to a dan-                                           end, and the players can return to town victorious.
+gerous situation. It has a “Longsword
+of Time” that grants the wielder extra
+attacks per turn.
+
+1. Entryway—There is a large sundial and a note. The note logs TV number of
+    entries in dates roughly 100 years apart. (On a TV of 1, there is one entry, for TV
+    of 2 there is a second entry 100 years later.)
+2. There are mining tools here. The wheelbarrow has TV gold nuggets.
+3. There is a large pile of rubble in front of a hidden crevice. When anyone comes
+    within 20 feet (without being sneaky enough) TV Rock Elementals attack.
+4. Through the narrow crevice is a small area with stacked stones.
+    Under this cairn is a large bag of gold. When the cairn is disturbed, two wraiths
+    appear and attack.
+5. There is a locked chest and a large spider web with a hidden giant spider in a
+    crack in the ceiling. It’s hard to notice that that the web connects carefully to the
+    chest. When the chest is touched, the spider attacks. Its web is supernaturally
+    sticky to anything but the spider.
+6. This little niche before the altar area conceals a giant constrictor snake.
+7. This long-dead skeleton lays next to a beautiful sword. The only ﬂaws on the
+    sword are TV notches in the blade.
+8. There is slime dipping from a tiny crack in the ceiling. It pools and runs into
+    another crack to the east. The stream of slime is TV feet wide. If someone steps
+    in the slime, they take damage for each step or few seconds of contact made.
+9. Some loose rock in the ﬂoor gives way to a 20-feet deep spike trap. The trap
+    only leaves 2 inches of room on each side. It’s diﬀicult to detect or disarm. If a
+    character is trapped, roll 1d12. If the roll is greater than TV, that character is
+    poisoned. (The poison wore out over time.)
+10.There are cages to the west with fresh corpses, a small altar, and a large statue
+    of an olden god. The Time Elemental is here and immediately attacks when it
+    detects anyone.
+11. This locked stone door has a standard 12-hour clock on its south side with 2
+    hands. The minute hand is ﬁxed on 0. The door can only be unlocked when the
+    hour hand matches TV. If the door handle is tried with the wrong hand selected,
+    the party is magically whisked away in a cloud of fog to area 1. All traps, doors,
+    and enemies are reset. The north side has a simple pull-handle to open.
+12. Similar to 11 above, but the hour hand is ﬁxed at 12. The minute hand must
+    match TV. The north side has a simple pull-handle to open.

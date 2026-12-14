@@ -1,0 +1,84 @@
+RECURSIVE TRANSIT
+                                                                                                               TRAIN CAR DESCRIPTIONS
+                                                                                                               CAR 1:                                               CAR 4:
+                                                                                                               Grime coats the walls and floor, with stray          Passengers fill the car, resting in every seat
+WRITING & DESIGN: JOSH DOMANSKI                                                       EDITING: GABRIEL REICH   garbage kicked under the seats. Significantly        and crowding the aisle. None acknowledge the
+                                                                                                               more graffiti here than the other cars.              situation and their memory is not retained in
+ INTRODUCTION                                            RUNNING THE LOOP                                      ∆ At the start of each loop, the party begins        subsequent loops.
+                                                                                                                  again in this car.                                1. As described.
+           A MODERN HORROR TIME LOOP                     This express line is comprised of six cars; five
+                                                         standard passenger cars and the Control Car.          ∆ An overhead information display depicts a          2. The murmur of the crowd steadily raises in
+ As if on cue, the lights flicker and the train car                                                               pixelized version of the route between the           volume until it reaches a deafening roar.
+ shudders. It’s 11:25 and you’ve just passed the         RESETTING THE LOOP: Restart the loop in Car 1            Warren Ave and Grant Ave stations. At the
+ Warren Ave station. Your stop is not for about                                                                                                                     3. The crowd is filled with familiar faces. When
+                                                         when one of the following conditions have                start of the first loop, a pixel train blinks        the party enters, they immediately turn and
+ another 25 minutes, just past the Grant Ave             been met:                                                above the node for Warren Ave, shifting to
+ station, but thankfully this is an express line,                                                                                                                      stare, before yelling out jeers and insults.
+                                                         ∆ 20 minutes of real time have passed.                   the next station with each successfully           4. The passengers are replaced by shadows,
+ so you don’t have other stops to worry about.                                                                    completed loop.
+                                                         ∆ Any player character dies.                                                                                  echos of their former selves that lash out in
+ Given the time, it’s just you and your friends in                                                                                                                     anger when anyone gets too close.
+ this car at the back of the train and the next 20       ∆ Any player character enters the Control Car         CAR 2:
+ minutes seem to sail right by. As the Grant Ave           up until the final loop.                            The overhead lights are shattered or burnt out,      5. Only one passenger remains. They stand,
+ station passes by in a blur, the lights flicker                                                               casting the car in shifting shadow as exterior          eyes locked on one of the party members,
+                                                         ALTERING THE LOOP: As the party navigates the         lights flash by. One light remains on, erratically      with a wide grin upon their face. They shift
+ and the train car shudders. It’s 11:25 and you’ve       loops the contents of the cars will change.
+ just passed the Warren Ave station.                                                                           blinking at the end of the car.                         and move to block the progress of their
+                                                         Sometimes in subtle ways, sometimes in a                                                                      chosen target, but will not fight back if
+                                                         much more profound manner.                            1. As described.
+ WHAT’S GOING ON?: Recursive Transit is a time                                                                                                                         things turn to violence.
+ loop steeped in psychological horror. The train         The first time each train car is entered, use the     2. The windows crack and burst inward when
+                                                                                                                  someone crosses past them, raining sharp          6. Where the passengers sat and stood are
+ slipped into the liminal space between the              first description. Each subsequent loop, roll a                                                               white mannequins. Any disturbed
+ shadows of reality, traveling the same                  d6 for a random result.                                  shards on their victims.
+                                                                                                                                                                       mannequin will spring to life and attempt to
+ segment of track on an endless loop.                                                                          3. The windows crack. Thick, near liquid fog            choke the one who disturbed them.
+                                                         ENDING THE LOOP: To break the loop, ritual is            seeps in, quickly filling the room. Unless
+ To break the loop, your party will need to              required. Your group must successfully
+ navigate the perils of the train and overcome                                                                    directly next to one another, the party           CAR 5:
+                                                         navigate from Car 1 to the Control Car five              members soon lose sight of each other. The        A narrow approximation of a house, with gaudy
+ its challenges, all while racing against the            times. For the first four completed loops,
+ clock. But be warned, while the party is                                                                         space feels expansive and cavernous in the        wallpaper, a couch, and a TV. Wood floor creaks
+                                                         entering the Control Car will reset the loop as          fog, making it difficult to find the exit.        beneath passing feet. The details are eerily
+ doomed to repeat the same segment of time,              normal. Note the changes in Car 1 when this
+ the train itself will not remain static. Each loop                                                            4. Gravity drastically decreases. Thick blobs of     familiar, as if from a dream or distant memory.
+                                                         occurs. For the fifth completed loop, the                tar-like mold float in the air. They burn the
+ will twist and warp the train’s contents,               Control Car becomes accessible and the group                                                               1. As described.
+ providing new entities to face and challenges                                                                    skin when touched.                                2. The space is elongated, far beyond what fits
+                                                         must contend with one final challenge to finally
+ to overcome.                                            break the cycle.                                      5. Water bubbles in from the seams in the               within the bounds of the car. Once entered,
+                                                                                                                  doors, quickly flooding the space.                   the walls begin shifting inward.
+                                                                                                               6. The floor is missing, revealing the tracks        3. An item particularly enticing to one of the
+                                                                                                                  below passing by in a blur. The noise from
+ THE TRAIN                                                                   Every train car shares the           the wheels and rail is deafening.
+                                                                                                                                                                       party members lies on a table. It is a trick,
+                                                                                                                                                                       firmly adhering to the table and anything
+                                                                             following characteristics:
+                    1                                    2                    ∆ Gray interior with
+                                                                                                               CAR 3:                                                  that touches it.
+                                                                                                               The windows in this car are elongated and have       4. Someone with a familiar face is sitting on
+                                                                                sulfur colored lights in                                                               the couch. They act as if nothing is wrong
+                                                                                                               been polished to a near mirror finish.
+                                                                                various states of                                                                      and ask the party to join them watching TV,
+                                                                                functionality.                 1. As described.                                        and attempt to distract and stall for time.
+                                                                              ∆ Red and heavily worn           2. One of the party is present in every single       5. Utter and complete darkness. Light sources
+                    3                                    4                      foam rubber bench                 one of the advertisements on the wall.               do not project far, barely illuminating the
+                                                                                seats that run along           3. The car is covered in sprawling graffiti of          immediate few feet.
+                                                                                the walls.                        one party member’s name, crudely crossed          6. The room erupts into flames. No harm
+                                                                                                                  out with red paint.                                  comes from passing through them.
+                                                                              ∆ Rounded rectangular
+                                                                                windows on the sides.          4. As the party passes through, the reflections
+                                                                                                                  in the windows whisper to one of them,“it’s       CONTROL CAR:
+                    5                        CONTROL                          ∆ Faded and torn ads,
+                                                                                some decades old.
+                                                                                                                  your fault. They’re here because of you”.         An otherwise empty car with the control cabin
+                                                                                                                  Only the target can see and hear this.            at its front. The Operator sits at the controls.
+                                                                              ∆ Copious graffiti on            5. The window reflections target a second            ∆ The Operator: A strange creature that
+                                                                                otherwise uncovered               party member, whispering “it’s all their             conceals itself beneath masks of familiar
+                                                                                flat surface.                     fault. They’re the reason you’re trapped             faces. Its goal: keep victims within the loop.
+                                                                                                                  here. They’ll abandon you here.”                  ∆ Once defeated or the breaks are activated,
+         Warren Av       Schoenbrun St      Glendale West       Hyde Park          Grant Av                    6. Two near-perfect doppelgangers appear                the lights flicker one final time. The party
+                                                                                                                  when no one is looking and attempt to take           snaps to consciousness in Car 1 at 11:45 as
+                                                                                                                  the place of the ones they’ve duplicated.            the train passes by the Grant Ave Station.
+            11:25              11:30             11:35             11:40             11:45
+                                                                                                                                                                          http://creativecommons.org/licenses/by-sa/4.0

@@ -1,0 +1,86 @@
+Queen in the Tree
+    How do adventurers ﬁnd the Queendom?                       Which creatures crawl this tree?
+
+➢ Farmers located a young ant colony. Kill              Ants (goblin stat block)
+  its queen before they grow too strong.                 Dog-sized. Dislike other species. Speak
+➢ Honeydew is a highly coveted commodity.                broken common, otherwise “speak” through
+  Buyers want it retrieved from the tree.                Smells. Can emit any of them at will.
+➢ The ant queen calls for heroes to help set            ➢ Farmers: Jolly. Handy. Know how to turn
+  up defences against the ladybugs.                       leaves to Fermentation and extract
+                                                          Honeydew from Greenﬂies. Trade this
+          What do these ants produce?                     knowledge for a new wild Greenﬂy.
+Smells: Ants communicate through                        ➢ Guardians: Steel-like skin. Attack at range
+ pheromones; smells that evoke emotional                  for 3d4 acid damage. Only lets Ants pass.
+ responses. Smells trump other senses:                    Their acid extinguishes ﬂames. Immune
+➢    Blood: “Fight against all non-Ants!”                 to effects of Smoke Smell.
+➢    Cinnamon: “I’m an Ant! We’re friends!”             ➢ Slavers: Multi-attack. Hostile to non-Ants.
+➢    Lavender: “Time to fall asleep!”                     Steal Larva from other colonies, then raise
+➢    Rot: “Eat me I’m delicious!”                         them as their own. Often found outside.
+➢    Smoke: “Flee from here immediately!”               ➢ Weavers: Caring. Protect Larva with their
+Fermentation: Counts as ration. Consumption               life, otherwise never aggressive. Make
+ by non-Ants deals d6 damage and gives                    furniture with Larvae silk; immune to its
+ breath a Rot Smell for d6 hours.                         stickiness. Always have one on hand.
+                                                        ➢ Queen: Steel-like skin. Attacks thrice. Five
+Honeydew: Drops count as ration, worth 53
+                                                          times normal hitpoints. Wishes to create a
+ gold each. Consumption blocks Smell
+                                                          queendom with representation from all of
+ perception for d4 hours.
+                                                          antkind, but can only hatch Slavers.
+Larvae: Inanimate. Produces sticky and
+                                                          Pompous but fair. Addicted to Honeydew,
+ ﬂammable silk. Becomes a Slaver after
+                                                          leading to her lack of smell. Knows the
+ d4 days. Counts as ration that gives breath
+                                                          secret escape route out of her room.
+ a Blood Smell for d4 hours.
+                                                        Greenﬂies (kobold stat block)
+          Random tree encounters (d4)                    Mute. Produce a drop of Honeydew each
+                                                         day if you know how to extract it. Some ﬂy,
+      3 Slavers patrolling, looking for trouble
+                                                         but Farmers clipped most wings. Utterly
+    the tree’s wood splinters. Everyone saves to         terriﬁed of Ladybugs.
+    dodge or takes 1 damage and draws Blood             Ladybugs (harpy stat block)
+                                                         Huge. Menacing. Hungry for Greenﬂies.
+ group of Weavers approach the party, offering
+                                                         Know Cinnamon disguises you as Ant, but
+          Fermentation they brought
+     (they insist the party eat it with them)            have none. Can charm enemies with their
+                                                         humming song.
+      a Farmer herding 5 Greenﬂies to a leaf       14
+                                        Higher Leaf. Pair of fat
+                                        Ladybugs discuss attacking
+                                        the leaf below, while dining
+                                        on a Greenﬂy.
+                                                                     Throne Room. The Queen,
+                                                                     sipping Honeydew on her
+                                                                     wooden throne, protected by
+                                                                     2 Guardians. They demand
+                                                                     Honeydew for entry.
+
+                       Lower Leaf. Pair of
+                       Farmers herding a ﬂock                                   Plantation. Slight
+                       of Greenﬂies. d4 Ladybugs                                Rot Smell. 3 busy
+                       attack once a day.                                       Farmers tending
+                                                                                to Fermentation.
+
+                                                   Workshop.
+                                                   3 Weavers discuss
+                                                   building defenses against
+                                                   Ladybugs. Desperate.
+
+                                                                               Nest of moss and
+Entrance. 2 stoic
+                                                                               grass. 7 Slavers
+Guardians keep
+                                                                               sleeping. Lavender
+watch. Only Ants
+                                                                               Smell throughout.
+are let in.
+Lavender ﬂowers
+grow at the roots of
+the tree.
+                                          Nursery. Strong Cinnamon Smell.
+                                          Silk everywhere. 4 Weavers singing
+                                          lullabies while feeding the Larva.
+                                               15
