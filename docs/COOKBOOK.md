@@ -143,6 +143,37 @@ node stays hidden until its condition holds when the map loads. Keep spawns 1.8 
 `@world_map` goes to the adventure's map. A node with another *adventure* switches to it (same ruleset; party,
 flags and items carry over).
 
+## Generated worlds
+
+**Generate a playable world.** Story › Generator › **Generate campaign…**, or headless:
+`godot --headless --path . -- --worldgen my_world --seed 7 --nations 3 --map small`. It writes
+`data/campaigns/my_world/world.json`, the adventure `gen_my_world`, its people (`data/units.json` `gen_my_world_p*`),
+shops, quests and rooms, then prints "[worldgen] N problem(s)". Play: New game → gen_my_world → make your character.
+You start at the camp with two generated companions; the road out leads to the first settlement.
+
+**Write the lines.** Everything people say comes from `data/worldgen/lines.json`: a beat (`greeting`, `farewell`,
+`quest_offer`, `rumour`…) holds `{role: [lines]}` (`shopkeeper`, `guard`, `quest_giver`, `innkeeper`, `commoner`,
+`companion`, `traveller`, `*` for anyone). Use `{npc}`, `{town}`, `{region}`, `{nation}`, `{faction}`, `{item}`,
+`{quest}`, `{place}`, `{giver}`, `{player}`: `"greeting": {"guard": ["Keep the peace in {town}."]}`. Runtime lines
+(greetings, offers, rumours) change at once; quest-stage and hook text are written at generation, so regenerate.
+
+**Change who lives in towns.** `data/worldgen/tables.json` `townsfolk`: `per_size` (roles per settlement size),
+`roles` (stat-block weights from `data/units.json`, faction kinds, wander), `outfits` (preset looks per role from
+`data/appearance.json` options). "Recruitable companions per nation" and "Companions at the start" are generator
+settings. Edit one person afterwards in `world.json` `people` and `data/units.json` `gen_<id>_p<N>`.
+
+**Shop stock.** `tables.json` `shops`: `always` (every shop) and `by_role` (per settlement role: smith, chandler…).
+Regenerate, or edit `data/shops.json` `gen_<id>_<town>` directly.
+
+**Sidequest balance.** `tables.json` `quest_play`: room `templates`, `max_monsters`, the CR cap and budget per
+level, and `reward` (XP, gold range, item chance and items).
+
+**Road encounters.** `data/worldgen/encounters.json`: `chance` and `peaceful` per tier, `tiers` (CR band, group dice),
+`tier` (danger offset, levels per tier), `travellers`, `rumour_chance`, and `biome_tags` to tag more monsters with a
+biome. Then `godot --headless --path . -- --worldgen-encounters` rebuilds `tables`.
+
+**Test it.** `godot --headless --path . --quit-after 90000 -- --worldgen-test` plays the example world end to end.
+
 ## Toolkit, demos and versions
 
 **What can I delete?** `toolkit_manifest.json`: engine (code, editors, camp, world map template), library

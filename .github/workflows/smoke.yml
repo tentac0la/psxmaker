@@ -50,6 +50,14 @@ jobs:
           test "$(grep -c '\[P1\].*PASS' smoke.log)" -ge 17 || { echo "::error::Phase 1 gate incomplete"; exit 1; }
           grep -q "\[smoke\] DONE" smoke.log || { echo "::error::Smoke test did not finish"; exit 1; }
 
+      - name: Generated world (worldgen test)
+        run: |
+          timeout 600 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --quit-after 90000 -- --worldgen-test 2>&1 | tee worldgen.log
+          grep -E "\[worldgen\] (CHECK|RESULT)" worldgen.log
+          if grep -E "SCRIPT ERROR|Parse Error" worldgen.log; then echo "::error::Script errors during the worldgen test"; exit 1; fi
+          if grep -E "\[worldgen\] CHECK .*FAIL" worldgen.log | grep -v "(dice)"; then echo "::error::Worldgen test failed"; exit 1; fi
+          grep -q "\[worldgen\] RESULT" worldgen.log || { echo "::error::Worldgen test did not finish"; exit 1; }
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

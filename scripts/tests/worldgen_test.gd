@@ -1,12 +1,13 @@
 extends RefCounted
 ## A generated world, played: generates the example campaign with a fixed seed (the --worldgen path), validates
 ## the data, then plays camp -> first settlement -> talk -> recruit ... and prints "[worldgen] RESULT ...".
-##     godot --headless --path . --quit-after 90000 -- --worldgen-test
+##     godot --headless --path . --quit-after 90000 -- --worldgen-test [--wg-id <id> --wg-seed N --wg-nations N --wg-map medium]
 ## With a display, `-- --worldgen-test --wg-shots <dir>` also saves a screenshot at each stop.
-## Prints "[worldgen] CHECK name PASS/FAIL" lines.
+## Prints "[worldgen] CHECK name PASS/FAIL" lines; checks marked "(dice)" depend on fights the AI-run party can lose.
 
-const ID := "example"
 const SETTINGS := {"seed": 42, "nations": 3, "map_size": "small"}
+
+var ID := "example"   # -- --wg-id <id> --wg-seed N --wg-nations N --wg-map small|medium|large: try another world
 
 var main
 var passed := 0
@@ -29,6 +30,13 @@ func run(m) -> void:
 	# 1. Generate (same path as `-- --worldgen example --seed 42 --nations 3 --map small`), reload, validate.
 	var s := CampaignGen.default_settings()
 	s.merge(SETTINGS, true)
+	for kv in [["--wg-id", ""], ["--wg-seed", "seed"], ["--wg-nations", "nations"], ["--wg-map", "map_size"]]:
+		var at := args.find(kv[0])
+		if at >= 0 and at + 1 < args.size():
+			if kv[1] == "":
+				ID = args[at + 1]
+			else:
+				s[kv[1]] = int(args[at + 1]) if args[at + 1].is_valid_int() else args[at + 1]
 	var r := WorldgenCli.generate(ID, s)
 	print("[worldgen] " + CampaignGen.summary(r["camp"]).replace("\n", " "))
 	ok("generated + rooms built", r["rooms_code"] == 0 and r["problems"].is_empty())
@@ -137,12 +145,12 @@ func run(m) -> void:
 		and main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
 	await _shot("road_fight")
 	await _fight()
-	ok("road fight won", not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
+	ok("road fight won (dice)", not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
 	await _continue()
 	ok("site reached", GameState.current_room == WorldgenPlay.quest_room(ID, str(q["id"])))
 	await _shot("quest_site")
 	await _fight()
-	ok("site cleared -> stage 2", int(GameState.get_flag(qflag, 0)) == 2)
+	ok("site cleared -> stage 2 (dice)", int(GameState.get_flag(qflag, 0)) == 2)
 	# 8. The road back: a forced peaceful meeting (a traveller who only talks), then on to the town.
 	WorldgenTravel.force = "peaceful"
 	await _travel_to(town_room)
@@ -165,7 +173,7 @@ func run(m) -> void:
 		main._talk(giver)
 		await _choose("[Report]")
 		await _close()
-	ok("quest done + reward", int(GameState.get_flag(qflag, 0)) == 99 and GameState.party_xp > xp0
+	ok("quest done + reward (dice)", int(GameState.get_flag(qflag, 0)) == 99 and GameState.party_xp > xp0
 		and (GameState.gold > gold0 or str(q["reward"].get("item", "")) != ""))
 	_finish()
 

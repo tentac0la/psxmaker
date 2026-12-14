@@ -89,7 +89,7 @@ town has its room.
 - `rooms/gen_<id>_<town>.tscn`: one town square per town, dressed from its region's biome (see Biomes), with an
   exit back to the map.
 
-The adventure `gen_<id>` uses the map as its `world_map` and starts on it (phase 7 moves the start to the camp).
+The adventure `gen_<id>` uses the map as its `world_map`; it starts at the roadside camp (see "Playing a generated world").
 These rooms are rebuilt (overwritten) when you regenerate; don't hand-edit them while the campaign is still
 being regenerated. Once you're happy with the generated campaign, edit them in the PSX Room dock like any room.
 Route travel costs are in `world.json` `routes` but are not yet charged when you travel.
@@ -195,10 +195,24 @@ LPC terrain textures already in the project supply grass, sand, marsh and water.
 - Validator: `srd_id`s are SRD units, `biomes` are biome keys, `shape`s are quest shapes.
 - Library state: 102 entries structured (78 placeable: they have a shape and at least one biome), 21 excluded (2 for other publishers' IP; 036 and 055 for a real culture and a real place; 17 garbled OCR/handwriting, all dropped by the owner). 105y's brand name was replaced with generic ale. Entries tagged `real-world-inspired` or `real-place` in `tone` (082, 084, 112t) were reviewed and kept.
 
+## Testing a generated world
+`godot --headless --path . --quit-after 90000 -- --worldgen-test` (`scripts/tests/worldgen_test.gd`, also in CI)
+regenerates the `example` campaign (seed 42, 3 nations, small map) through the `--worldgen` path, checks
+`[data] 0 problem(s)`, then plays: camp → hook → world map → first settlement → talk → shop (buy) → recruit →
+take a sidequest → a forced hostile road encounter → the site fight → a forced peaceful meeting → report back, and
+prints `[worldgen] RESULT checks=n/m`. Checks marked "(dice)" depend on fights. With a display, add
+`--wg-shots <dir>` for a screenshot at each stop.
+
 ## Not yet built
-Phases 1 (settings, form, preview, regions/routes/towns/cultures as data), 2 (world map and town rooms) and nations/biomes/settlement table/road graph are done. Still to build:
-2b. Charging road travel cost (time / rations / gold) when moving between settlements on the map (roads and costs are already in world.json).
-4. Economy: per-town supply/demand from resources and routes; price = base × supply × route distance, then the existing `Factions.price` (CHA + faction standing); a route-blocking event hook. Constants in data.
-6. (Sidequests are playable, line banks exist, the main story is a slot.) Still to do: plots from plot-skeleton tables filling the main story; shape-specific stages (escort, rescue, negotiate with a site NPC); an "Author pass" view listing generated text by status.
-7. Start hook at the camp leading to the nearest town; companions recruitable from generated townsfolk.
-8. A `--worldgen-test` (the name `--campaign-test` is already taken by campaigns.json) that generates a fixed-seed campaign, validates it and plays camp → first town → first quest; COOKBOOK recipes.
+Done: settings, form, preview, regions/routes/towns/cultures as data; world map and town rooms; nations, biomes,
+settlement table, road graph; factions; sidequest records; the playable loop (start at the camp, townsfolk and
+companions, playable sidequests, shops, road encounters, `--worldgen` and `--worldgen-test`). Still to build (a later
+batch, hooks already in place where noted):
+1. **First impressions / attitude**: every person has `attitude` (0 = neutral) that nothing reads or changes yet.
+2. **Deeds and recurring characters**: people remember what the party did; travellers and givers come back.
+3. **Economy**: per-town supply/demand from resources and routes; price = base × supply × route distance, then the
+   existing `Factions.price`; a route-blocking event hook. Shops now sell at base prices.
+4. **Travel cost**: charging time / rations / gold per road leg (`roads[].cost` is in world.json, not charged).
+5. **Story depth**: plots from plot-skeleton tables filling `main_story`; shape-specific quest steps (escort, rescue,
+   negotiate with a person at the site); the library's verbatim random tables as non-combat road events.
+6. **Editor extras**: an "Author pass" view listing generated text by status; editing people and line banks in a form.
