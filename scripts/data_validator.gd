@@ -426,6 +426,7 @@ static func validate() -> Array:
 	p.append_array(WorldgenLines.validate())
 	p.append_array(WorldgenPeople.validate_tables())
 	p.append_array(WorldgenPlay.validate_tables())
+	p.append_array(WorldgenEncounters.validate())
 	return p
 
 

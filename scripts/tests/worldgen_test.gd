@@ -130,12 +130,34 @@ func run(m) -> void:
 	await _choose("[Accept]")
 	await _close()
 	ok("quest taken", int(GameState.get_flag(qflag, 0)) == 1)
+	# 7. The road there: a forced hostile encounter (one roll per leg), then on to the site.
+	WorldgenTravel.force = "hostile"
 	await _travel_to(WorldgenPlay.quest_room(ID, str(q["id"])))
+	ok("hostile road encounter", GameState.current_room.begins_with("gen_%s_road_" % ID)
+		and main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
+	await _shot("road_fight")
+	await _fight()
+	ok("road fight won", not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
+	await _continue()
 	ok("site reached", GameState.current_room == WorldgenPlay.quest_room(ID, str(q["id"])))
 	await _shot("quest_site")
 	await _fight()
 	ok("site cleared -> stage 2", int(GameState.get_flag(qflag, 0)) == 2)
+	# 8. The road back: a forced peaceful meeting (a traveller who only talks), then on to the town.
+	WorldgenTravel.force = "peaceful"
 	await _travel_to(town_room)
+	var tv: Array = main.room.get_units().filter(func(u): return u.unit_id == WorldgenTravel.traveller_unit(ID))
+	ok("peaceful road encounter", GameState.current_room.begins_with("gen_%s_road_" % ID) and tv.size() == 1
+		and not main.room.get_units().any(func(u): return u.faction == "enemy" and u.alive))
+	if not tv.is_empty():
+		main._talk(tv[0])
+		await main.get_tree().process_frame
+		ok("traveller talks", Dialogue.active and str(Dialogue._speaker.text).begins_with(str(GameState.get_flag("wg_traveller", {}).get("name", "?"))))
+		await _shot("peaceful_meeting")
+		await _choose("[Leave]")
+		await _close()
+	await _continue()
+	ok("back in town", GameState.current_room == town_room)
 	var xp0: int = GameState.party_xp
 	var gold0: int = GameState.gold
 	giver = _unit_of(WorldgenPeople.unit_id(ID, str(q["giver"])))
@@ -166,9 +188,18 @@ func _travel_to(rid: String) -> void:
 		await main.take_exit(node[0])
 
 
+## Takes a road room's way on ("@road_dest").
+func _continue() -> void:
+	var on: Array = main.room.exits.filter(func(x): return str(x.get("to_room", "")) == "@road_dest")
+	if not on.is_empty():
+		await main.take_exit(on[0])
+
+
 ## Starts the fight in this room and waits for it to end (the AI plays the party in tests).
 func _fight() -> void:
-	for u in main.party:
+	for u in main.party:   # start each fight fresh (a lost fight earlier would leave them down)
+		if not u.alive:
+			u.revive(1)
 		u.heal(999)
 	if not main.combat.active:
 		main.start_combat()

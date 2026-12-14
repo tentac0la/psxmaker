@@ -873,6 +873,9 @@ static func validate(path: String, where: String) -> Array:
 		var npc = units[uid].get("npc", {}) if units[uid] is Dictionary else {}
 		if npc is Dictionary and str(npc.get("campaign", "")) == cid and not ppl.has(str(npc.get("id", ""))):
 			p.append("data/units.json %s: npc %s isn't a person in %s" % [uid, npc.get("id", ""), path])
+	for b in WorldgenPlay.road_biomes(w):
+		if not FileAccess.file_exists("res://rooms/%s.tscn" % WorldgenTravel.road_room(cid, b)):
+			p.append("%s: no road room rooms/%s.tscn (run tools/build_campaign_rooms.tscn -- %s)" % [path, WorldgenTravel.road_room(cid, b), cid])
 	for tid in w.get("towns", {}):
 		if not FileAccess.file_exists("res://rooms/%s.tscn" % town_room(cid, tid)):
 			p.append("%s: town %s has no room rooms/%s.tscn (run tools/build_campaign_rooms.tscn -- %s)" % [path, tid, town_room(cid, tid), cid])

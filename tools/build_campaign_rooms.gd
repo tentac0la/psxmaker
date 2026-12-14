@@ -47,6 +47,8 @@ func build_all(cid: String) -> Array:
 	for q in w.get("sidequests", []):
 		if q.has("site"):
 			ids.append(WorldgenPlay.quest_room(cid, str(q["id"])))
+	for b in WorldgenPlay.road_biomes(w):
+		ids.append(WorldgenTravel.road_room(cid, b))
 	return ids
 
 
@@ -65,6 +67,9 @@ func _save(id: String) -> void:
 		for q in _world.get("sidequests", []):
 			if WorldgenPlay.quest_room(_cid, str(q["id"])) == id:
 				_build_site(q)
+		for b in WorldgenPlay.road_biomes(_world):
+			if WorldgenTravel.road_room(_cid, b) == id:
+				_build_road(b)
 	await super(id)
 
 
@@ -216,6 +221,20 @@ func _build_site(q: Dictionary) -> void:
 	var site: Dictionary = q["site"]
 	_build_wild(WorldgenPlay.quest_room(_cid, str(q["id"])), str(site.get("biome", "plains")), str(site.get("template", "clearing")),
 		str(q.get("source_title", q["id"])), site.get("fight", []), "at_" + str(q["id"]), hash(_cid + str(q["id"])))
+
+
+## A road-encounter room for a biome (scripts/worldgen/worldgen_travel.gd): the "pass" template with no foes of its
+## own; spawn points foe_1..foe_8 at the far end for a hostile group and "traveller" for a peaceful meeting; the way
+## out continues to where the party was going ("@road_dest").
+func _build_road(biome: String) -> void:
+	_build_wild(WorldgenTravel.road_room(_cid, biome), biome, "pass", "Road", [], "", hash(_cid + biome))
+	for i in 8:
+		_spawn("Foe%d" % (i + 1), "foe_%d" % (i + 1), Vector3((float(i % 4) - 1.5) * 1.5, 0, -7.5 + 1.4 * (i / 4)))
+	_spawn("Traveller", "traveller", Vector3(0.8, 0, -2.0))
+	var ex := room_root.get_node("ToMap") as RoomExit
+	ex.to_room = "@road_dest"
+	ex.to_spawn = "start"
+	ex.label = "Continue"
 
 
 ## A wild place from a template (tables.json quest_play.templates), dressed from a biome:

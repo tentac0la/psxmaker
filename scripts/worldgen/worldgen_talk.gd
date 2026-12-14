@@ -24,6 +24,9 @@ static func person_of(unit_id: String) -> Dictionary:
 	if npc.is_empty():
 		return {}
 	var p: Dictionary = world(str(npc.get("campaign", ""))).get("people", {}).get(str(npc.get("id", "")), {}).duplicate()
+	if str(npc.get("id", "")) == "traveller":   # the traveller met on the road (scripts/worldgen/worldgen_travel.gd)
+		var tv = GameState.get_flag("wg_traveller", {})
+		p = tv.duplicate() if tv is Dictionary else {}
 	if not p.is_empty():
 		p["_cid"] = str(npc["campaign"])
 		p["_pid"] = str(npc["id"])
@@ -50,6 +53,8 @@ static func build(kind: String, stub: Dictionary, context: Dictionary) -> Dictio
 	var key: String = p["_cid"] + p["_pid"]
 	var sl := slots(p)
 	var who := {"speaker": str(p["name"]), "portrait": uid}
+	if str(p.get("kind", "")) != "":   # a traveller: "Name (pilgrim)"
+		who["speaker"] = "%s (%s)" % [p["name"], p["kind"]]
 	var nodes := {}
 	var choices: Array = []
 	# Offers by role and by what this person holds (shops: step 4, quests: step 3, companions: here).
@@ -68,6 +73,13 @@ static func offers(p: Dictionary, uid: String, sl: Dictionary, who: Dictionary, 
 	var cid: String = p["_cid"]
 	var w := world(cid)
 	var role := str(p.get("role", ""))
+	if str(p.get("rumour", "")) != "":   # a traveller's rumour: points at a sidequest not yet taken
+		for q in w.get("sidequests", []):
+			if str(q["id"]) == str(p["rumour"]):
+				var rs := WorldgenPlay.quest_slots(w, q)
+				rs.merge(sl)
+				out.append({"text": "[Rumour]", "next": "rumour"})
+				nodes["rumour"] = who.merged({"text": WorldgenLines.pick("rumour", "traveller", key, rs, "%s: ask %s in %s" % [rs["quest"], rs["giver"], rs["town"]])})
 	if str(p.get("shop", "")) != "" and GameState.shops_db.has(str(p["shop"])):
 		out.append({"text": "[Trade]", "next": "trade"})
 		nodes["trade"] = who.merged({"text": WorldgenLines.pick("shop_open", role, key, sl), "event": {"type": "open_shop", "shop": str(p["shop"])}})
