@@ -1,0 +1,99 @@
+{
+	"_doc": "CLAUDE-DRAFT: factions for the silk city sample. Merge into data/factions.json.",
+	"sc_palace": {
+		"name": "The Palace (LaGuerra)",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_light": {
+		"name": "Church of Light",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_shrines": {
+		"name": "Outer shrines",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 5,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_house_karra": {
+		"name": "House Karra",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_house_stonghmark": {
+		"name": "House Stonghmark",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_house_stann": {
+		"name": "House Stann",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_house_teakmood": {
+		"name": "House Teakmood",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_house_longhhope": {
+		"name": "House Longhhope",
+		"draft": "CLAUDE-DRAFT",
+		"default_affinity": 0,
+		"hostile_below": -20,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	}
+}

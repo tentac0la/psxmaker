@@ -1,0 +1,44 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Houses",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Every thread on our enchanted looms is counted and blessed. A paladin of Light deserves vestments to match, and we'd be honoured to make them.\"",
+			"choices": [
+				{
+					"text": "Browse the vestments.",
+					"shop": "sc_stann_vestments"
+				},
+				{
+					"text": "Ask whether the blessing is real.",
+					"check": {
+						"skill": "insight",
+						"dc": 13,
+						"who": "best"
+					},
+					"success": "truth",
+					"failure": "smile"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Head of House Stann",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"truth": {
+			"text": "\"Real enough that Archpriest Stongraver takes a tithe of every bolt. Whether it works is between the Light and the buyer.\"",
+			"speaker": "Head of House Stann",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"smile": {
+			"text": "\"Of course it is.\"",
+			"speaker": "Head of House Stann",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

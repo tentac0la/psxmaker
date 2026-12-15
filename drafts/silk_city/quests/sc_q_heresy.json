@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"name": "Worms in the Cheese",
+	"desc": "The archpriest's people are writing down what the cocoon boiler Mount says.",
+	"start_if": "",
+	"stages": [
+		{
+			"id": "hear",
+			"text": "Ask the archpriest what will happen to Mount.",
+			"objectives": [
+				{
+					"text": "Speak with Archpriest Stongraver",
+					"done_if": "sc_q_heresy >= 2"
+				}
+			]
+		}
+	]
+}

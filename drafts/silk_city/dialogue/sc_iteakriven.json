@@ -1,0 +1,44 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchants",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"I lend to the people the houses won't. Small sums, honest rates. Lately someone keeps offering to buy my notes.\"",
+			"choices": [
+				{
+					"text": "Buy her debt notes for Longhhope.",
+					"if": "sc_q_debts == 1",
+					"check": {
+						"skill": "persuasion",
+						"dc": 13,
+						"who": "best"
+					},
+					"success": "sold",
+					"failure": "refuse"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Iteakriven",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"sold": {
+			"text": "She hesitates, then signs. \"I hope you know who you work for.\"",
+			"set": {
+				"sc_q_debts": 2
+			},
+			"speaker": "Iteakriven",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"refuse": {
+			"text": "\"No. Not to you, and not to whoever sent you.\"",
+			"speaker": "Iteakriven",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}
