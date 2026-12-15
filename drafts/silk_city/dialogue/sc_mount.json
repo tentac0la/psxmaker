@@ -1,0 +1,44 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Outskirts",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "Mount stirs the vat. \"Look at 'em. Spin all their lives, boil in the end. And the city's no different: one great cheese, and the families and priests are the worms that grew in it, swearing they made it.\"",
+			"choices": [
+				{
+					"text": "Ask who else he says this to.",
+					"next": "who"
+				},
+				{
+					"text": "Warn him the clergy won't like it.",
+					"next": "warn"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Mount",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"who": {
+			"text": "\"Anyone with ears. The archpriest's man was here yesterday, writing it down. Nice of him to take an interest.\"",
+			"set": {
+				"sc_q_heresy": 1
+			},
+			"speaker": "Mount",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"warn": {
+			"text": "\"Worms don't like hearing they're worms. Doesn't make 'em butterflies.\"",
+			"set": {
+				"sc_q_heresy": 1
+			},
+			"speaker": "Mount",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

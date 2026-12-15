@@ -1,0 +1,36 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Churches",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Death is patient; I don't need to be. These children need bread today. If you've coin, the orphanage takes it. If you've time, it takes that too.\"",
+			"choices": [
+				{
+					"text": "Give 10 gold.",
+					"if": "gold >= 10",
+					"next": "thanks",
+					"give": {
+						"gold": -10
+					},
+					"add": {
+						"faction_sc_shrines": 5
+					}
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Tebrow",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"thanks": {
+			"text": "\"Thank you. They'll eat.\"",
+			"speaker": "Tebrow",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

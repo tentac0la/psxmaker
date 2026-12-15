@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchants",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Every house wants my blue. None of them can make it. So all of them are polite to me. It's a lovely way to live.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Rood",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

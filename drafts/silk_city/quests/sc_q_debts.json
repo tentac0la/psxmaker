@@ -1,0 +1,32 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"name": "The Patient House",
+	"desc": "House Longhhope wants small debts bought up quietly.",
+	"start_if": "",
+	"stages": [
+		{
+			"id": "buy",
+			"text": "Buy debt notes from the moneychanger Iteakriven.",
+			"objectives": [
+				{
+					"text": "Get Iteakriven's notes",
+					"done_if": "sc_q_debts >= 2"
+				}
+			],
+			"on_complete": {
+				"next_stage": "choose"
+			}
+		},
+		{
+			"id": "choose",
+			"text": "Deliver the notes to Longhhope, or take them to Lady LaGuerra.",
+			"objectives": [
+				{
+					"text": "Decide who gets the notes",
+					"done_if": "sc_q_debts >= 3 or sc_q_debts == 99"
+				}
+			]
+		}
+	]
+}

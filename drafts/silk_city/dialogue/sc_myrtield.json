@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Churches",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"This is a war shrine, yes. Most who come here want courage. I give them the courage to walk away.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Myrtield",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

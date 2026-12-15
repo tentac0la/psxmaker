@@ -1,0 +1,11 @@
+{
+	"_doc": "CLAUDE-DRAFT: items for the silk city sample. Merge into data/items.json.",
+	"bag_of_holding": {
+		"name": "Bag of Holding",
+		"price": 400,
+		"slot": "accessory",
+		"rarity": "uncommon",
+		"draft": "CLAUDE-DRAFT",
+		"desc": "Holds far more than it should. The merchant gate's arch detects it."
+	}
+}

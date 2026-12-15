@@ -1,0 +1,22 @@
+{
+	"_doc": "CLAUDE-DRAFT: shops for the silk city sample. Merge into data/shops.json.",
+	"sc_stann_vestments": {
+		"name": "House Stann: vestments",
+		"sell_ratio": 0.4,
+		"draft": "CLAUDE-DRAFT",
+		"stock": {
+			"cloak_of_protection": 1,
+			"leather_armor": 2
+		}
+	},
+	"sc_woodfor_goods": {
+		"name": "Woodfor's goods (no questions)",
+		"sell_ratio": 0.6,
+		"draft": "CLAUDE-DRAFT",
+		"stock": {
+			"healing_potion": -1,
+			"antidote": 3,
+			"bag_of_holding": 1
+		}
+	}
+}

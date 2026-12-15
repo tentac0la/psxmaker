@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Philosophers",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"It's a heap. Everyone climbs, nobody rises, and each calls their climbing virtue. I call mine philosophy.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Hill",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchants",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Goods come in at the fish jetty, where the consuls don't look. You're not a consul, are you?\"",
+			"choices": [
+				{
+					"text": "Browse his goods.",
+					"shop": "sc_woodfor_goods"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Woodfor",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}
