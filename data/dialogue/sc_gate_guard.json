@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchant gate",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Keep left. Wagons on the right.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Gate guard",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

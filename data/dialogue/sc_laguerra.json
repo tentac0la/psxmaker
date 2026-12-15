@@ -1,0 +1,65 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Palace",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"You have the look of people who can hold a wall. Most in this city only hold accounts.\"",
+			"choices": [
+				{
+					"text": "Why would the state put a soldier over a silk city?",
+					"next": "why"
+				},
+				{
+					"text": "Offer your swords to the palace.",
+					"next": "offer",
+					"if": "!sc_palace_contact"
+				},
+				{
+					"text": "Tell her about House Longhhope's debts.",
+					"next": "warn",
+					"if": "sc_q_debts >= 2 and !sc_warned_laguerra"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Lady Serena LaGuerra",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"why": {
+			"text": "\"Because I don't care who owns the worms. The walls are older than the families and will outlast them. The state wants them kept, and wants me deaf to everything else.\"",
+			"next": "a",
+			"speaker": "Lady Serena LaGuerra",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"offer": {
+			"text": "\"Report to the gate captain. Keep your hands out of the houses' business; if they pull you in, come to me first.\"",
+			"set": {
+				"sc_palace_contact": true
+			},
+			"add": {
+				"faction_sc_palace": 5
+			},
+			"speaker": "Lady Serena LaGuerra",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"warn": {
+			"text": "She listens without moving. \"Debts are not a crime. Debts as a siege are. Bring me the ledger, and I'll decide which.\"",
+			"set": {
+				"sc_warned_laguerra": true,
+				"sc_q_debts": 3
+			},
+			"add": {
+				"faction_sc_palace": 10,
+				"faction_sc_house_longhhope": -15
+			},
+			"speaker": "Lady Serena LaGuerra",
+			"draft": "CLAUDE-DRAFT",
+			"xp": 300
+		}
+	}
+}

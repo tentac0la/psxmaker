@@ -1,0 +1,57 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Houses",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Every house in this city owes someone. More and more of them owe us. We are patient people.\"",
+			"choices": [
+				{
+					"text": "Ask if there's work.",
+					"next": "work",
+					"if": "!sc_q_debts"
+				},
+				{
+					"text": "Hand over the collected debt notes.",
+					"next": "done",
+					"if": "sc_q_debts == 2 and !sc_warned_laguerra"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Head of House Longhhope",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"work": {
+			"text": "\"A few small debts held by small people: a moneychanger, a dyer. Buy them for us, quietly. You'll be paid well, and no one will ask why.\"",
+			"set": {
+				"sc_q_debts": 1
+			},
+			"add": {
+				"faction_sc_house_longhhope": 5
+			},
+			"speaker": "Head of House Longhhope",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"done": {
+			"text": "\"Lovely. The scales tip a little further.\"",
+			"set": {
+				"sc_q_debts": 99
+			},
+			"add": {
+				"faction_sc_house_longhhope": 15,
+				"faction_sc_palace": -5
+			},
+			"speaker": "Head of House Longhhope",
+			"draft": "CLAUDE-DRAFT",
+			"give": {
+				"gold": 150
+			},
+			"xp": 300
+		}
+	}
+}
