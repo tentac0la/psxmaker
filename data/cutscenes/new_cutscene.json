@@ -1,0 +1,17 @@
+{
+	"once_flag": "The Cellar",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"line": {
+				"speaker": "DM"
+			}
+		},
+		{
+			"cinematic": false
+		}
+	],
+	"when": "loop=1"
+}

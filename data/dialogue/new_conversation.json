@@ -1,0 +1,93 @@
+{
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "DM",
+			"text": "Behind you, you hear facilities managment storming in to magick the inn back together and restore the wards. You can tell from some murmurs that this might take some time. Whatever those devils did really did a number on the place.\n\nAgain.\n\nGloria: \"Hey folks, I'm sorry but you might want have to crash in the cellar for the night. Whoever attacked you seems to have figured out a way around our wards and really has it out for our little inn, here. Down in the cellar it should be dry, quiet, and out of the way until we get this settled.\"",
+			"portrait": "spy",
+			"choices": [
+				{
+					"next": "line_1",
+					"text": "You have our thanks as usual, Gloria. Was anyone else caught in the scuffle?",
+					"approve": {
+						"approval_paladin": 1,
+						"approval_rogue": -1,
+						"approval_bard": -1,
+						"approval_sorcerer": 1
+					}
+				},
+				{
+					"check": {
+						"skill": "perception",
+						"dc": 12
+					},
+					"success": "line_3",
+					"failure": "line_2",
+					"text": "Is there a reason that you're barring us down here?"
+				},
+				{
+					"text": "Say nothing and step towards the lantern table.",
+					"next": "",
+					"if": "loop > 1"
+				},
+				{
+					"if": "Stress > 4 and loop > 2",
+					"text": "Escape. Now. ",
+					"check": {
+						"skill": "athletics",
+						"dc": 18
+					},
+					"success": "line_5",
+					"failure": "line_4"
+				}
+			]
+		},
+		"line_1": {
+			"portrait": "bard",
+			"speaker": "Gloria",
+			"text": "\"Oh, no, it's quite alright, but I appreciate it. Most folks bolted out the back when the tables started flying, though a few travelers were already sheltering near the larder when the glass blew out. They rallied and handled it quickly despite a few cuts and bruises, poor things.\" ",
+			"choices": [
+				{
+					"text": "Head over to meet the other travellers in the cellar.",
+					"next": ""
+				}
+			]
+		},
+		"line_2": {
+			"speaker": "DM",
+			"portrait": "spy",
+			"text": "You're quite sure that she pretends not to hear you. ",
+			"next": "line_1"
+		},
+		"line_3": {
+			"speaker": "Gloria",
+			"portrait": "bard",
+			"text": "\"Oh, drafts! Cold air from the sea. You know how these stone cellars get when the wind turns.\" \nShe slides what appears to be an immovable rod fashioned as an iron bolt home anyway, leaving the hatch sealed from the outside. You hear a muffled but sincere \"and good luck,\" practically whispered before you hear footsteps growing further. "
+		},
+		"line_4": {
+			"speaker": "DM",
+			"portrait": "spy",
+			"text": "She she gently strikes you and you find that your body won't obey your commands. It is as if you are frozen in place. Gloria steps back and pretends that nothing happened as your eyes dart to the bolt, a cold resolute expression on her face. She softens and speaks loudly so that the other travelers can hear her words that you know all too well by now. ",
+			"next": "line_1"
+		},
+		"line_5": {
+			"speaker": "DM",
+			"portrait": "spy",
+			"text": "You escape. You run and you don't stop, the words banging around in your head, the song playing on your heartstrings. You cannot let it loop again. \n\nYou see the guardrail. The drop to the rocks must be about 200 ft, and the only guard  who could stop you seems to be preoccupied with lighting her pipe in the ocean breeze. That will have to do. \n\nYou clear the edge, sea breeze on your face, and the song goes silent for a moment. No more of this. Let them all burn.",
+			"next": "line_6"
+		},
+		"line_6": {
+			"speaker": "Mentor",
+			"portrait": "cleric",
+			"text": "\"Not yet. They need you.\"",
+			"next": "line_7"
+		},
+		"line_7": {
+			"speaker": "DM",
+			"portrait": "spy",
+			"text": "Everything goes black, then, as color fills your vision again, you know precisely what comes next. ",
+			"next": "start"
+		}
+	},
+	"folder": "The Cellar"
+}

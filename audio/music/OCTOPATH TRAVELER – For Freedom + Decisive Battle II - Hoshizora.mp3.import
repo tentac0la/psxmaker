@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ceuwcwkamxx31"
+path="res://.godot/imported/OCTOPATH TRAVELER – For Freedom + Decisive Battle II - Hoshizora.mp3-3d7eba500ff8fb1098984320e991e3db.mp3str"
+
+[deps]
+
+source_file="res://audio/music/OCTOPATH TRAVELER – For Freedom + Decisive Battle II - Hoshizora.mp3"
+dest_files=["res://.godot/imported/OCTOPATH TRAVELER – For Freedom + Decisive Battle II - Hoshizora.mp3-3d7eba500ff8fb1098984320e991e3db.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

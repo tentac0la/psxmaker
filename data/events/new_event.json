@@ -1,0 +1,10 @@
+{
+	"trigger": "enter",
+	"commands": [
+		{
+			"cmd": "sfx",
+			"id": "ult"
+		}
+	],
+	"once": false
+}

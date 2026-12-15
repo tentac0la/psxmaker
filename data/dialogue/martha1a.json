@@ -1,0 +1,72 @@
+{
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "DM",
+			"text": "A young woman nods at you over a cup of tea. She seems completely comfortable seated on the stone floor, humming a gentle tune to herself. ",
+			"next": "line_2"
+		},
+		"line_2": {
+			"speaker": "Martha",
+			"portrait": "",
+			"text": "\"Hey, looks like our slumber party is complete! I'm Martha, Scrivener Studies. Two years of copying ledgers and random books for CK and now I live in a basement with a bunch of other weirdos, apparently. Not so bad, though. Gloria's great, and the group seems nice enough, present company included.\"",
+			"choices": [
+				{
+					"next": "",
+					"text": "Introduce yourself and move on"
+				},
+				{
+					"text": "Ask her what sort of chapbooks she used to copy",
+					"next": "line_3"
+				}
+			]
+		},
+		"line_3": {
+			"speaker": "Martha",
+			"portrait": "",
+			"text": "\"Oh, apart from the boring stuff, mostly children's books of all things. Poems, harvest songs from the Gelden region, cautionary tales of ghosts with a habit of punishing uncooperative children, keeping them away from millstones and riverbanks, things like that.\"",
+			"set": {
+				"heard_millstone": true
+			},
+			"choices": [
+				{
+					"text": "A strange feeling...",
+					"check": {
+						"skill": "perception",
+						"dc": 12
+					},
+					"success": "line_1",
+					"failure": "line_4"
+				},
+				{
+					"next": "line_6",
+					"text": "Tell her about childrens' stories from your homeland."
+				}
+			]
+		},
+		"line_1": {
+			"speaker": "DM",
+			"portrait": "",
+			"text": "Someone walked over your grave at the word \"Millstone.\" Or someone's, anyway. ",
+			"next": "line_5"
+		},
+		"line_4": {
+			"speaker": "DM",
+			"portrait": "",
+			"text": "A chill comes in from the door, but it soon passes. For a random cellar, it is rather comfortable. Not too stuffy, not half as drafty as you might expect by the sea. Probably warded.",
+			"next": "line_5"
+		},
+		"line_5": {
+			"speaker": "Martha",
+			"portrait": "",
+			"text": "\"Anyway, you'd best meet the boys if you haven't already. Remind them to keep to their half of the cellar.\" She goes back to humming a little tune."
+		},
+		"line_6": {
+			"speaker": "DM",
+			"portrait": "",
+			"text": "She listens for a time. You reminisce and mention being a bit homesick, mostly missing your mother. Martha mentions losing hers a time ago. An understanding hangs over the conversation. \nIt's nice. Usually, you would feel anxious in a situation like this, but Martha seems to defuse any would-be tension without effort. You have been lonely at Candlekeep, and a glimmer of hope springs in your chest that this annoying situation may lead you to at least one friendly bond.\nThere is another silence as you carry on, but not an uncomfortable one. ",
+			"next": "line_5"
+		}
+	},
+	"folder": "The Cellar"
+}

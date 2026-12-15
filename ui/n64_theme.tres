@@ -1,18 +1,18 @@
-[gd_resource type="Theme" load_steps=7 format=3]
+[gd_resource type="Theme" format=3 uid="uid://drga0xhnaxtfg"]
 
-[ext_resource type="FontFile" path="res://art/fonts/TitanOne-Regular.ttf" id="1"]
+[ext_resource type="FontFile" uid="uid://bobxaduibw84g" path="res://art/fonts/TitanOne-Regular.ttf" id="1"]
 
-[sub_resource type="StyleBoxFlat" id="btn_normal"]
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
 content_margin_left = 10.0
 content_margin_top = 4.0
 content_margin_right = 10.0
 content_margin_bottom = 6.0
-bg_color = Color(0.13, 0.28, 0.75, 1)
+bg_color = Color(0.22, 0.24, 0.32, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
-border_color = Color(0.05, 0.09, 0.3, 1)
+border_color = Color(0.1, 0.11, 0.16, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -34,6 +34,22 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.13, 0.28, 0.75, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.05, 0.09, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="btn_pressed"]
 content_margin_left = 10.0
 content_margin_top = 6.0
@@ -45,22 +61,6 @@ border_width_top = 4
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.05, 0.09, 0.3, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="btn_disabled"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-bg_color = Color(0.22, 0.24, 0.32, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 4
-border_color = Color(0.1, 0.11, 0.16, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -89,14 +89,14 @@ Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_color = Color(1, 0.93, 0.4, 1)
 Button/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
 Button/constants/outline_size = 4
-Button/styles/normal = SubResource("btn_normal")
-Button/styles/hover = SubResource("btn_hover")
-Button/styles/pressed = SubResource("btn_pressed")
 Button/styles/disabled = SubResource("btn_disabled")
 Button/styles/focus = SubResource("btn_hover")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/pressed = SubResource("btn_pressed")
 Label/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
 Label/constants/outline_size = 4
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
 RichTextLabel/colors/font_outline_color = Color(0.02, 0.03, 0.12, 1)
 RichTextLabel/constants/outline_size = 3
-PanelContainer/styles/panel = SubResource("panel")
-Panel/styles/panel = SubResource("panel")
