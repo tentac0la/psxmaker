@@ -1,0 +1,33 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Churches",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"The Light reveals what it chooses to reveal, child. The rest is kept, for everyone's peace.\"",
+			"choices": [
+				{
+					"text": "Ask about the cocoon boiler, Mount.",
+					"next": "mount",
+					"if": "sc_q_heresy >= 1"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Archpriest Stongraver",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"mount": {
+			"text": "\"A confused man saying dangerous things where poor people can hear them. He will be corrected. Gently, if he allows it.\"",
+			"set": {
+				"sc_q_heresy": 2
+			},
+			"speaker": "Archpriest Stongraver",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

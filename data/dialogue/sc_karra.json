@@ -1,0 +1,43 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Houses",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Our groves feed every loom in the city, and we've a new strain of worm that spins twice as fine. The last city head adored it. The new one... looks at the walls.\"",
+			"choices": [
+				{
+					"text": "Maybe show her something that helps the walls.",
+					"check": {
+						"skill": "persuasion",
+						"dc": 12,
+						"who": "best"
+					},
+					"success": "idea",
+					"failure": "huff"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Head of House Karra",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"idea": {
+			"text": "\"Silk cord for siege nets... stronger than hemp. You may have something.\"",
+			"add": {
+				"faction_sc_house_karra": 10
+			},
+			"speaker": "Head of House Karra",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"huff": {
+			"text": "\"Walls. Everyone talks about walls now.\"",
+			"speaker": "Head of House Karra",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

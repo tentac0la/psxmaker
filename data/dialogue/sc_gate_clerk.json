@@ -1,0 +1,71 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchant gate",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Foot traffic, straight through. Wagons, to the yard.\"",
+			"choices": [
+				{
+					"text": "Walk through.",
+					"next": "",
+					"if": "!has_bag_of_holding"
+				},
+				{
+					"text": "(The arch hums.) Step aside for the search.",
+					"next": "search",
+					"if": "has_bag_of_holding"
+				}
+			],
+			"speaker": "Gate clerk",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"search": {
+			"text": "\"That bag's deeper than it looks. Side lane, please. Search and seizure will want a word.\"",
+			"choices": [
+				{
+					"text": "Go to the search compound.",
+					"next": "",
+					"set": {
+						"sc_searched": true
+					}
+				},
+				{
+					"text": "Slip the clerk some coin.",
+					"if": "gold >= 20",
+					"check": {
+						"skill": "deception",
+						"dc": 12,
+						"who": "best"
+					},
+					"success": "bribed",
+					"failure": "caught"
+				}
+			],
+			"speaker": "Gate clerk",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"bribed": {
+			"text": "\"I see a satchel. Move along.\"",
+			"give": {
+				"gold": -20
+			},
+			"speaker": "Gate clerk",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"caught": {
+			"text": "\"Bribing a gate clerk. Now you'll see the compound and the cell.\"",
+			"set": {
+				"sc_searched": true,
+				"sc_bribe_caught": true
+			},
+			"add": {
+				"faction_sc_palace": -10
+			},
+			"speaker": "Gate clerk",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

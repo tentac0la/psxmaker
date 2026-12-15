@@ -1,0 +1,23 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Churches",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"I keep the trickster's shrine, so nobody believes me when I say the truth. Here's some anyway: Longhhope buys debts it doesn't need.\"",
+			"set": {
+				"sc_hint_longhhope": true
+			},
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Gridgezeen",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

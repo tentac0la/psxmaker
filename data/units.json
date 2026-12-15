@@ -1851,9 +1851,7 @@
 		"role": "aggressive",
 		"sight": 7,
 		"srd": "SRD 5.1 (Stone Giant), CR 7; not simulated: Stone Camouflage",
-		"ai": {
-
-		},
+		"ai": {},
 		"ambush_dc": 15
 	},
 	"treant": {
@@ -6892,5 +6890,899 @@
 		},
 		"generated": "example",
 		"allegiance": "gen_example_f3"
+	},
+	"sc_laguerra": {
+		"name": "Lady Serena LaGuerra",
+		"hp": 52,
+		"ac": 18,
+		"speed": 9,
+		"stats": {
+			"str": 16,
+			"dex": 11,
+			"con": 14,
+			"int": 11,
+			"wis": 11,
+			"cha": 15
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"knight_greatsword",
+			"knight_heavy_crossbow"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"srd": "SRD 5.2.1 (Knight), CR 3",
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "plate",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c89a78",
+				"hair": "#1a1a1a",
+				"cloth1": "#e8d9a8",
+				"cloth2": "#5a4a2a",
+				"armor": "#d8d0b0",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_palace",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_karra": {
+		"name": "Head of House Karra",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#8a5a3a",
+				"hair": "#3a2a1a",
+				"cloth1": "#4a7a3a",
+				"cloth2": "#2a3a2a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_house_karra",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_stonghmark": {
+		"name": "Head of House Stonghmark",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#d8b090",
+				"hair": "#7a6a5a",
+				"cloth1": "#7a5a3a",
+				"cloth2": "#3a2a1a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_house_stonghmark",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_stann": {
+		"name": "Head of House Stann",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "b",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#b07a50",
+				"hair": "#5a3a2a",
+				"cloth1": "#7a2a5a",
+				"cloth2": "#d8c8a8",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_house_stann",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_teakmood": {
+		"name": "Head of House Teakmood",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#e0c0a0",
+				"hair": "#d8d8d8",
+				"cloth1": "#2a2a4a",
+				"cloth2": "#8a7a4a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_house_teakmood",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_longhhope": {
+		"name": "Head of House Longhhope",
+		"hp": 27,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 15,
+			"con": 10,
+			"int": 12,
+			"wis": 14,
+			"cha": 16
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"spy_shortsword",
+			"spy_hand_crossbow"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Spy), CR 1",
+		"appearance": {
+			"body_type": "a",
+			"hair": "flat_top_fade",
+			"shirt": "vneck",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#6a4a3a",
+				"hair": "#1a1a1a",
+				"cloth1": "#2a4a5a",
+				"cloth2": "#1a2a3a",
+				"armor": "#3a2a1a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_house_longhhope",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_mount": {
+		"name": "Mount",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Commoner), CR 0; not simulated: Training",
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "shorts",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#a07050",
+				"hair": "#4a3a2a",
+				"cloth1": "#8a7a6a",
+				"cloth2": "#5a4a3a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_gaunt",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_stongraver": {
+		"name": "Archpriest Stongraver",
+		"hp": 38,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 16,
+			"dex": 10,
+			"con": 12,
+			"int": 13,
+			"wis": 16,
+			"cha": 13
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"priest_mace",
+			"priest_radiant_flame",
+			"radiant_burst"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"passives": [
+			"multiattack_2"
+		],
+		"spell_uses": {
+			"radiant_burst": 1
+		},
+		"srd": "SRD 5.2.1 (Priest), CR 2",
+		"appearance": {
+			"body_type": "a",
+			"hair": "none",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#d0a888",
+				"hair": "#ffffff",
+				"cloth1": "#f0e0a0",
+				"cloth2": "#ffffff",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_elderly",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_light",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_myrtield": {
+		"name": "Myrtield",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25",
+		"appearance": {
+			"body_type": "a",
+			"hair": "dreadlocks_short",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#5a3a2a",
+				"hair": "#2a2a2a",
+				"cloth1": "#7a2a2a",
+				"cloth2": "#4a3a2a",
+				"armor": "#5a4a3a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_shrines",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_gridgezeen": {
+		"name": "Gridgezeen",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25",
+		"appearance": {
+			"body_type": "b",
+			"hair": "bangs",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c8a080",
+				"hair": "#8a2a5a",
+				"cloth1": "#5a2a7a",
+				"cloth2": "#2a2a2a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_shrines",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_tebrow": {
+		"name": "Tebrow",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25",
+		"appearance": {
+			"body_type": "b",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#9a6a4a",
+				"hair": "#8a8a8a",
+				"cloth1": "#2a2a2a",
+				"cloth2": "#5a5a5a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_elderly",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_shrines",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_woodfor": {
+		"name": "Woodfor",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curly_short",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#7a5030",
+				"hair": "#1a1a1a",
+				"cloth1": "#3a6a8a",
+				"cloth2": "#5a4a3a",
+				"armor": "#6a4a2a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_iteakriven": {
+		"name": "Iteakriven",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "vneck",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#e8c8a8",
+				"hair": "#a07a3a",
+				"cloth1": "#5a5a2a",
+				"cloth2": "#3a3a3a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_rood": {
+		"name": "Rood",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#4a2a1a",
+				"hair": "#2a1a1a",
+				"cloth1": "#2a3a9a",
+				"cloth2": "#9a2a2a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_gridge": {
+		"name": "Gridge",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Commoner), CR 0; not simulated: Training",
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c89a70",
+				"hair": "#9a9a9a",
+				"cloth1": "#4a4a6a",
+				"cloth2": "#2a2a2a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human_elderly",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_hill": {
+		"name": "Hill",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 10,
+		"abilities": [
+			"commoner_club"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Commoner), CR 0; not simulated: Training",
+		"appearance": {
+			"body_type": "b",
+			"hair": "bedhead",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "sandals",
+			"colors": {
+				"skin": "#8a5a40",
+				"hair": "#3a2a1a",
+				"cloth1": "#6a6a5a",
+				"cloth2": "#3a3a2a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_stone": {
+		"name": "Stone",
+		"hp": 11,
+		"ac": 13,
+		"speed": 9,
+		"stats": {
+			"str": 14,
+			"dex": 10,
+			"con": 12,
+			"int": 10,
+			"wis": 14,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 50,
+		"abilities": [
+			"acolyte_mace",
+			"acolyte_radiant_flame"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Priest Acolyte), CR 0.25",
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#d8b898",
+				"hair": "#5a4a2a",
+				"cloth1": "#f0e0a0",
+				"cloth2": "#d8c890",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_light",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_gate_clerk": {
+		"name": "Gate clerk",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c8a080",
+				"hair": "#5a3a1a",
+				"cloth1": "#4a4a4a",
+				"cloth2": "#7a6a3a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_palace",
+		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_gate_guard": {
+		"name": "Gate guard",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Guard), CR 0.125",
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "shortsleeve",
+			"armor": "legion",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#9a6a4a",
+				"hair": "#2a1a1a",
+				"cloth1": "#7a2a2a",
+				"cloth2": "#4a3a2a",
+				"armor": "#9a9a9a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_palace",
+		"draft": "CLAUDE-DRAFT"
 	}
 }

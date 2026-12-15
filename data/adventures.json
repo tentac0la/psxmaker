@@ -239,9 +239,7 @@
 			"chapter": 1
 		},
 		"gold": 0,
-		"inventory": {
-
-		},
+		"inventory": {},
 		"companions": [
 			"shoes_friend"
 		],
@@ -268,9 +266,7 @@
 			"adventure_mouse_heist": true
 		},
 		"gold": 0,
-		"inventory": {
-
-		},
+		"inventory": {},
 		"companions": [
 			"shoes_mouse_brie",
 			"shoes_mouse_nib"
@@ -556,9 +552,7 @@
 			"adventure_cairn_feast": true
 		},
 		"gold": 10,
-		"inventory": {
-
-		},
+		"inventory": {},
 		"companions": [
 			"cairn_ff_sellsword",
 			"cairn_ff_poacher",
@@ -692,6 +686,28 @@
 					"label": "Blackhill"
 				}
 			]
+		}
+	},
+	"silk_city": {
+		"name": "The Silk City (sample)",
+		"desc": "CLAUDE-DRAFT: sample adventure built from the city whiteboard.",
+		"draft": "CLAUDE-DRAFT",
+		"room": "sc_merchant_gate",
+		"spawn": "start",
+		"level": 3,
+		"rooms": [
+			"sc_merchant_gate",
+			"sc_market_square",
+			"sc_silk_exchange",
+			"sc_outskirts_east",
+			"sc_outskirts_west",
+			"sc_palace"
+		],
+		"flags": {
+			"chapter": 1
+		},
+		"inventory": {
+			"healing_potion": 2
 		}
 	}
 }

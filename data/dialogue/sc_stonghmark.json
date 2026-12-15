@@ -1,0 +1,32 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Houses",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Karra and Stann are sewing gifts for the paladin. She was sent here to ignore us; I intend to let her. Every cocoon still comes through my vats.\"",
+			"choices": [
+				{
+					"text": "Ask what you buy cocoons with.",
+					"next": "how"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Head of House Stonghmark",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"how": {
+			"text": "\"Coin when there is coin. Credit when there isn't. The credit has to come from somewhere.\" A glance toward the harbour.",
+			"set": {
+				"sc_hint_longhhope": true
+			},
+			"speaker": "Head of House Stonghmark",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: Claude-written sample dialogue; find and replace every file and node tagged CLAUDE-DRAFT.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Houses",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"The consuls keep the prices honest and the debtors' cell full. A friend with soldiers would make both easier. Do you know if the Lady takes friends?\"",
+			"choices": [
+				{
+					"text": "Offer to carry a message to her.",
+					"next": "msg",
+					"set": {
+						"sc_teakmood_message": true
+					}
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Head of House Teakmood",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"msg": {
+			"text": "\"Tell her House Teakmood would gladly share the burden of order. Exactly those words.\"",
+			"add": {
+				"faction_sc_house_teakmood": 5
+			},
+			"speaker": "Head of House Teakmood",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}
