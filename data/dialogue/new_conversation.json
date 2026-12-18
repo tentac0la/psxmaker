@@ -10,10 +10,10 @@
 					"next": "line_1",
 					"text": "You have our thanks as usual, Gloria. Was anyone else caught in the scuffle?",
 					"approve": {
-						"approval_paladin": 1,
-						"approval_rogue": -1,
-						"approval_bard": -1,
-						"approval_sorcerer": 1
+						"paladin": 1,
+						"rogue": -1,
+						"bard": -1,
+						"sorcerer": 1
 					}
 				},
 				{

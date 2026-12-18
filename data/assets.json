@@ -2511,5 +2511,9 @@
 				"res://art/sprites/dcss/yaktaur_captain.png": "mon/yaktaur_captain.png"
 			}
 		}
-	}
+	},
+	"local_only": [
+		"res://audio/music/Decisive Battle*",
+		"res://audio/music/OCTOPATH*"
+	]
 }
