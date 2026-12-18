@@ -381,11 +381,12 @@ func quest_stage(qid: String) -> int:
 func approve(changes: Dictionary) -> void:
 	var cfg: Dictionary = load_json("res://data/rules.json").get("approval", {})
 	var here: Array = party_ids()
-	for who in changes:
-		if str(who) not in here or str(who) == "player":
+	for key in changes:
+		var who := str(key).trim_prefix("approval_")   # tolerate flag-style keys ("approval_wizard")
+		if who not in here or who == "player":
 			continue
 		var cur := int(flags.get("approval_" + str(who), 0))
-		var nv := clampi(cur + int(changes[who]), int(cfg.get("min", -20)), int(cfg.get("max", 20)))
+		var nv := clampi(cur + int(changes[key]), int(cfg.get("min", -20)), int(cfg.get("max", 20)))
 		if nv != cur:
 			add_flag("approval_" + str(who), nv - cur)
 

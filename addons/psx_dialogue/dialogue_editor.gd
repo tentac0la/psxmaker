@@ -670,7 +670,8 @@ func _flag_rows(parent: Control, d: Dictionary, key: String, title: String, defa
 	for f in flags.keys():
 		var r := HBoxContainer.new()
 		parent.add_child(r)
-		var name_e := _suggest_field(r, str(f), _known_flags(), "flag_name", func(_t): pass)
+		var opts: Array = _companion_ids() if key == "approve" else _known_flags()   # approve keys are companion ids, not flags
+		var name_e := _suggest_field(r, str(f), opts, "flag_name", func(_t): pass)
 		name_e.custom_minimum_size.x = 200
 		_label(r, "=")
 		var val := LineEdit.new()

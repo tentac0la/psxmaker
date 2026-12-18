@@ -26,3 +26,7 @@ Thumbs.db
 
 # Third-party checkouts used by tools (e.g. the LPC generator repo for tools/lpc_compose.py)
 /lpc/
+
+# Owner's personal music, not redistributable (kept locally, never committed)
+audio/music/Decisive Battle*
+audio/music/OCTOPATH*
