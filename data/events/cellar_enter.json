@@ -1,0 +1,29 @@
+{
+	"trigger": "enter",
+	"commands": [
+		{
+			"cmd": "sfx",
+			"id": "ult"
+		},
+		{
+			"cmd": "cutscene",
+			"id": "cellar_loop1_intro"
+		},
+		{
+			"cmd": "if",
+			"cond": "!cellar_gloria_done",
+			"then": [
+				{
+					"cmd": "set_flag",
+					"flag": "cellar_gloria_done",
+					"value": true
+				},
+				{
+					"cmd": "dialogue",
+					"id": "cellar_gloria"
+				}
+			]
+		}
+	],
+	"once": false
+}

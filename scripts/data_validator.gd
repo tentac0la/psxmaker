@@ -337,6 +337,8 @@ static func validate() -> Array:
 		for cid in ad.get("companions", []) + ad.get("roster", []):
 			if not GameState.units_db.has(str(cid)):
 				p.append("adventures.json %s: companion '%s' not in units.json" % [aid, cid])
+		if ad.has("player") and not GameState.units_db.has(str(ad["player"])):
+			p.append("adventures.json %s: player '%s' not in units.json" % [aid, ad["player"]])
 		for adv_item in ad.get("inventory", {}):
 			if not GameState.items_db.has(str(adv_item)):
 				p.append("adventures.json %s: unknown item '%s'" % [aid, adv_item])

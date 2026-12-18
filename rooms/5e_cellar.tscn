@@ -1,15 +1,15 @@
-[gd_scene format=3 uid="uid://cr7xrohrbqqcr"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://dd0urnbcc613w" path="res://scripts/room.gd" id="1_86w56"]
-[ext_resource type="Shader" uid="uid://y83qq5500wjg" path="res://shaders/psx.gdshader" id="2_jgh4x"]
-[ext_resource type="Script" uid="uid://c7xwrr73nr738" path="res://scripts/room_nodes/psx_block.gd" id="3_ewguw"]
-[ext_resource type="Texture2D" uid="uid://b62sm3vj07niu" path="res://art/textures/lpc_castle_castlefloors/075.png" id="3_u1oim"]
-[ext_resource type="Script" uid="uid://dn7ps3g1yf2fk" path="res://scripts/room_nodes/psx_prop.gd" id="4_oslh2"]
-[ext_resource type="Script" uid="uid://bbksyvq3bnj2l" path="res://scripts/room_nodes/spawn_point.gd" id="5_tvlcq"]
-[ext_resource type="Texture2D" uid="uid://bgr0hu4qnlx2w" path="res://art/textures/lpc_castle_castle_outside/131.png" id="6_f2ipb"]
-[ext_resource type="Script" uid="uid://cyq2siyus6j25" path="res://scripts/room_nodes/interactable_spawn.gd" id="7_pgvci"]
-[ext_resource type="Script" uid="uid://driwx5gnwvfut" path="res://scripts/room_nodes/unit_spawn.gd" id="8_46jly"]
-[ext_resource type="Script" uid="uid://cc322dtscq5qg" path="res://scripts/room_nodes/cutscene_trigger.gd" id="8_sdvqn"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_86w56"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_jgh4x"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="3_ewguw"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_castle_castlefloors/075.png" id="3_u1oim"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="4_oslh2"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="5_tvlcq"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_castle_castle_outside/131.png" id="6_f2ipb"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="7_pgvci"]
+[ext_resource type="Script" path="res://scripts/room_nodes/unit_spawn.gd" id="8_46jly"]
+[ext_resource type="Script" path="res://scripts/room_nodes/cutscene_trigger.gd" id="8_sdvqn"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ytjro"]
 vertices = PackedVector3Array(-3.6999998, 0.5, 7.3, -3.6999998, 0.5, 6.05, -4.7, 0.75, 5.8, -7.2, 0.5, 7.3, -4.7, 0.5, 4.55, -3.9499998, 0.5, 4.3, -3.9499998, 0.5, 2.8000002, -4.95, 0.5, 2.5500002, -4.95, 0.5, 1.3000002, -3.9499998, 0.5, 1.0500002, -3.9499998, 0.5, -1.1999998, -4.95, 0.5, -1.4499998, -4.95, 0.5, -2.6999998, -7.2, 0.5, -7.2, -4.45, 0.5, -2.9499998, -4.7, 0.5, -7.2, 3.3000002, 0.5, -2.9499998, 4.3, 0.5, -2.9499998, 4.55, 0.5, -7.2, -3.4499998, 0.5, -2.9499998, -3.1999998, 0.75, -1.9499998, 3.0500002, 0.5, -1.9499998, 4.8, 0.5, 5.8, 3.8000002, 0.5, 6.05, 3.8000002, 0.5, 7.3, 7.3, 0.5, 7.3, 4.8, 0.5, 2.5500002, 3.8000002, 0.5, 2.8000002, 3.8000002, 0.5, 4.3, 4.8, 0.5, 4.55, 7.3, 0.5, -7.2, 4.8, 0.5, -2.6999998, 4.8, 0.5, -1.4499998, 3.8000002, 0.5, -1.1999998, 3.8000002, 0.5, 1.0500002, 4.8, 0.5, 1.3000002, -3.4499998, 0.5, 1.0500002, -3.4499998, 0.5, -1.1999998, 3.0500002, 0.5, -1.4499998, 3.0500002, 0.5, 1.3000002, -3.1999998, 0.5, 1.8000002, 3.0500002, 0.5, 1.8000002, 3.0500002, 0.5, 5.8, -2.9499998, 0.5, 5.8, 3.0500002, 0.5, 2.5500002, 3.0500002, 0.5, 4.55, -3.1999998, 0.5, 2.5500002, -2.9499998, 0.5, 4.55)
@@ -42,6 +42,7 @@ ambient_energy = 0.4
 sun_energy = 0.3
 sun_color = Color(1, 0.8784314, 0.7529412, 1)
 background = Color(0.0627451, 0.047058824, 0.03137255, 1)
+events = PackedStringArray("cellar_enter")
 
 [node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1892516538]
 navigation_mesh = SubResource("NavigationMesh_ytjro")
@@ -323,3 +324,47 @@ unit_id = "martha_scribe"
 faction = "neutral"
 role = "cautious"
 dialogue = "martha1a"
+
+[node name="Gail" type="Marker3D" parent="." unique_id=1402704018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -2.4)
+script = ExtResource("8_46jly")
+unit_id = "cellar_gail"
+faction = "neutral"
+role = "cautious"
+dialogue = "cellar_gail"
+
+[node name="Tomas" type="Marker3D" parent="." unique_id=386612144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5.6)
+script = ExtResource("8_46jly")
+unit_id = "cellar_tomas"
+faction = "neutral"
+role = "cautious"
+dialogue = "cellar_tomas"
+
+[node name="Shemshime1" type="Marker3D" parent="." unique_id=76440839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+script = ExtResource("8_46jly")
+unit_id = "shemshime"
+group = "shemshime"
+when = "cellar_deaths == 1"
+
+[node name="Shemshime2" type="Marker3D" parent="." unique_id=1510801669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+script = ExtResource("8_46jly")
+unit_id = "shemshime_2"
+group = "shemshime"
+when = "cellar_deaths == 2"
+
+[node name="Shemshime3" type="Marker3D" parent="." unique_id=518938201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+script = ExtResource("8_46jly")
+unit_id = "shemshime_3"
+group = "shemshime"
+when = "cellar_deaths >= 3"
+
+[node name="SendingStone" type="Marker3D" parent="." unique_id=1250834172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -5.6)
+script = ExtResource("7_pgvci")
+kind = "sign"
+dialogue = "cellar_stone"
+prop = "survival_rock_a"

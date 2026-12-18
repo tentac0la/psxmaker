@@ -156,6 +156,10 @@ func reset(adv := "") -> void:
 	inventory = start.get("inventory", {}).duplicate()
 	playtime = 0.0
 	set_player({})
+	if str(start.get("player", "")) != "" and units_db.has(str(start["player"])):   # a pregenerated protagonist (adventures.json "player")
+		var pd: Dictionary = units_db[str(start["player"])].duplicate(true)
+		pd["from_unit"] = str(start["player"])
+		set_player(pd)
 	for k in inventory:
 		inventory[k] = int(inventory[k])
 	gold = int(start.get("gold", 0))

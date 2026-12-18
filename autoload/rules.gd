@@ -183,6 +183,7 @@ func eval(condition: String) -> bool:
 	if condition == "":
 		return true
 	var src := condition.replace("&&", " and ").replace("||", " or ")
+	src = RegEx.create_from_string("(?<![=!<>])=(?!=)").sub(src, "==", true)   # "loop=1" reads as "loop == 1"
 	src = RegEx.create_from_string("!(?!=)").sub(src, " not ", true)
 	var names: Array = []
 	for m in _ident.search_all(src):

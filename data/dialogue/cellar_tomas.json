@@ -1,0 +1,12 @@
+{
+	"_format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"speaker": "DM",
+			"text": "[PLACEHOLDER]"
+		}
+	}
+}
