@@ -50,4 +50,29 @@ Measurements follow the whiteboard. Each room's spawn names and people are liste
 | `sc_outskirts_west` | ~100 × 80 | Lesser shrines of other domains, orphanage, cottages. | `sc_myrtield` (war shrine), `sc_gridgezeen` (trickery shrine), `sc_tebrow` (death shrine, by the orphanage) |
 | `sc_palace` | 50 × 50 courtyard | Inner gate, courtyard, hall. | `sc_laguerra` in the hall |
 
+
+### Buildings and interiors (2026-12-18)
+
+District buildings are now walled shells (walls, a door gap with stone posts and a lantern, a floor) built by `_shell()` in the room builder; a door with an interior leads into its own room. Interiors use full-height (2.4 m) back walls and 0.6 m kerbs on the south and east sides, which face the default camera; the x-ray circle covers what is still in the way.
+
+| Interior room | Entered from | Contents | People |
+|---|---|---|---|
+| `sc_search_compound` | merchant gate | 3 inspection bays, clerk office, seizure lockup, holding pen | guard |
+| `sc_silk_exchange` | market square | hall with 8 pillars, tower stair and debtors' cell, consulate, ledger vault, orange-tree courtyard | Teakmood, Longhhope |
+| `sc_cathedral` | market square | nave and pews, altar, two side chapels, crypt (stair in the east chapel) | |
+| `sc_town_hall` | market square | council hall, courtroom with bench and dock, holding cell (spawn `cell`) | court guard |
+| `sc_shop_house` | market square | shop below, home above (stair exit) | Iteakriven |
+| `sc_tavern` | market square | taproom, bar, brew room | |
+| `sc_consul_chambers` | market square | reception and writing room | |
+| `sc_palace_hall` | palace courtyard | hall with dais, LaGuerra's study | LaGuerra, guard |
+| `sc_weaving_hall` | weavers' streets | 8 enchanted looms, vestment bench, counter | Stann |
+| `sc_harbour_office` | waterfront | clerks' desks, strongroom | |
+| `sc_reeling_house` | east outskirts | vats and reels, cocoon sacks, buyer's table | Mount, Stonghmark |
+| `sc_counting_house` | mulberry groves | counting table, ledgers, seed store | Karra |
+| `sc_orphanage` | west outskirts | cots, long table | Tebrow |
+
+New districts: `sc_weavers_streets` (market SW: weaving hall, workshops, dye house), `sc_waterfront` (quay, three inner piers with boats, warehouses, harbour office; links the weavers' streets and the east outskirts), `sc_mulberry_groves` (north of the east outskirts: mulberry rows, worm sheds, vines and grain, Karra's counting house).
+
+Stand-ins: enchanted looms are `survival_workbench`, spiral pillars `nature_statue_column`, orange trees `nature_tree_oak`.
+
 The spiral pillars can be Kenney castle columns until there's a twisted-column model; the Silk Exchange interior plan on the whiteboard has their positions.
