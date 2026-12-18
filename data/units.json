@@ -7784,5 +7784,380 @@
 		},
 		"allegiance": "sc_palace",
 		"draft": "CLAUDE-DRAFT"
+	},
+	"lu_un": {
+		"name": "Lu'un",
+		"ac": 10,
+		"speed": 9,
+		"color": "#5a7ac9",
+		"stats": {
+			"str": 8,
+			"dex": 14,
+			"con": 13,
+			"int": 17,
+			"wis": 12,
+			"cha": 11
+		},
+		"class": "wizard",
+		"level": 3,
+		"equipment": {
+			"weapon": "quarterstaff",
+			"accessory": "fire_wand"
+		},
+		"appearance": {
+			"body_type": "b",
+			"hair": "long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#c89070",
+				"hair": "#1a1418",
+				"cloth1": "#3a5a8a",
+				"cloth2": "#d8c8a0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"skills": [
+			"arcana",
+			"investigation"
+		]
+	},
+	"martha_scribe": {
+		"name": "Martha",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 13,
+			"wis": 12,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"commoner_club"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e0b090",
+				"hair": "#8a4a20",
+				"cloth1": "#6a8a4a",
+				"cloth2": "#e8e0d0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"role": "cautious",
+		"sight": 7
+	},
+	"cellar_gail": {
+		"name": "Gail",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 13,
+			"con": 12,
+			"int": 13,
+			"wis": 10,
+			"cha": 13
+		},
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"commoner_club"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "bedhead",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#a06a48",
+				"hair": "#c8a040",
+				"cloth1": "#a8502a",
+				"cloth2": "#5a4030",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"role": "cautious",
+		"sight": 7
+	},
+	"cellar_tomas": {
+		"name": "Tomas",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 11,
+			"dex": 12,
+			"con": 11,
+			"int": 14,
+			"wis": 14,
+			"cha": 9
+		},
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"commoner_club"
+		],
+		"appearance": {
+			"body_type": "a",
+			"hair": "afro",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#6a4028",
+				"hair": "#2a1a10",
+				"cloth1": "#4a5a5a",
+				"cloth2": "#8a7050",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"role": "cautious",
+		"sight": 7
+	},
+	"cellar_gloria": {
+		"name": "Gloria",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 12,
+			"con": 12,
+			"int": 12,
+			"wis": 14,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"commoner_club"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#d8a888",
+				"hair": "#5a3a2a",
+				"cloth1": "#8a2a2a",
+				"cloth2": "#e8dcc0",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"role": "cautious",
+		"sight": 7
+	},
+	"cellar_mentor": {
+		"name": "Mentor",
+		"hp": 4,
+		"ac": 10,
+		"speed": 9,
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 18,
+			"wis": 18,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"abilities": [
+			"commoner_club"
+		],
+		"appearance": {
+			"body_type": "b",
+			"hair": "long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "skirt",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8d8c8",
+				"hair": "#f0f0f0",
+				"cloth1": "#e8e0d0",
+				"cloth2": "#c8a060",
+				"armor": "#c0c0c8",
+				"horns": "#e8dcc0"
+			},
+			"species": "elf",
+			"head": "human",
+			"ears": "elven",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"species": "human",
+		"role": "cautious",
+		"sight": 7
+	},
+	"shemshime": {
+		"name": "Shemshime",
+		"hp": 22,
+		"ac": 10,
+		"speed": 15,
+		"stats": {
+			"str": 1,
+			"dex": 14,
+			"con": 11,
+			"int": 10,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 1,
+		"xp": 200,
+		"abilities": [
+			"specter_life_drain"
+		],
+		"sprite": "lpc_ghost",
+		"scale": 1,
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"srd": "Stat block: SRD 5.2.1 Specter, scaled by deaths in the cellar (more HP/level per variant)",
+		"role": "aggressive"
+	},
+	"shemshime_2": {
+		"name": "Shemshime",
+		"hp": 34,
+		"ac": 10,
+		"speed": 15,
+		"stats": {
+			"str": 1,
+			"dex": 14,
+			"con": 11,
+			"int": 10,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 2,
+		"xp": 450,
+		"abilities": [
+			"specter_life_drain"
+		],
+		"sprite": "lpc_ghost",
+		"scale": 1,
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"srd": "Stat block: SRD 5.2.1 Specter, scaled by deaths in the cellar (more HP/level per variant)",
+		"role": "aggressive"
+	},
+	"shemshime_3": {
+		"name": "Shemshime",
+		"hp": 48,
+		"ac": 10,
+		"speed": 15,
+		"stats": {
+			"str": 1,
+			"dex": 14,
+			"con": 11,
+			"int": 10,
+			"wis": 10,
+			"cha": 11
+		},
+		"level": 3,
+		"xp": 700,
+		"abilities": [
+			"specter_life_drain"
+		],
+		"sprite": "lpc_ghost",
+		"scale": 1,
+		"sight": 7,
+		"resists": [
+			"physical",
+			"acid",
+			"cold",
+			"fire",
+			"lightning",
+			"thunder"
+		],
+		"immune": [
+			"necrotic",
+			"poison"
+		],
+		"srd": "Stat block: SRD 5.2.1 Specter, scaled by deaths in the cellar (more HP/level per variant)",
+		"role": "aggressive"
 	}
 }
