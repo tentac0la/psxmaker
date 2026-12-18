@@ -14,6 +14,7 @@ godot --path . -- --adventure <id> --shot room=<room>     # screenshot.png (need
 godot --headless --editor --path . -- --psx-dialogue-selftest   # editor round trip of every conversation
 godot --headless --path . -- --worldgen <id> --seed N --nations N --map small   # generate a campaign (docs/WORLDGEN_GUIDE.md)
 godot --headless --path . --quit-after 90000 -- --worldgen-test   # generate the example world and play it: "[worldgen] RESULT"
+godot --headless --path . --quit-after 90000 -- --adventure cellar --cellar-test   # The Cellar one-shot (docs/CELLAR.md): "[cellar] RESULT fails=0"
 ```
 
 Per-adventure tests live in `scripts/tests/<name>_test.gd`; `scripts/tests/runner.gd` maps each flag
@@ -46,7 +47,7 @@ every PR. Dice are real: run combat changes several times.
 
 ## 3. Content by hand
 
-**Adventure** (`data/adventures.json`): `name`, `desc`, `ruleset`, `system` (custom only), `room`, `spawn`,
+**Adventure** (`data/adventures.json`): `name`, `desc`, `ruleset`, `system` (custom only), `room`, `spawn`, `player` (a pregenerated protagonist's unit id: no creator),
 `flags`, `gold`, `inventory`, `companions` (join at start), `roster` (waiting at camp), `rooms`, `credit`,
 `music`, `combat_music`, `room_music` `{room: track}`, `credits_music`, `species`, `watch_flags`.
 A companion is dropped only if it is the unit the player was made from (test/default players copy the
