@@ -391,6 +391,9 @@ func _build_viewport() -> void:
 
 	camera_rig = CameraRig.new()
 	world.add_child(camera_rig)
+	var xray := XRay.new()   # see-through circle around hidden party members
+	xray.main = self
+	add_child(xray)
 	path_preview = PathPreview.new()
 	world.add_child(path_preview)
 

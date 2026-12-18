@@ -9,6 +9,8 @@ uniform float snap_resolution = 120.0; // lower = more wobble
 uniform float tiles_per_meter = 0.5;
 uniform float color_depth = 32.0;
 
+#include "res://shaders/xray.gdshaderinc"
+
 varying vec3 affine_uv;
 
 void vertex() {
@@ -26,6 +28,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (xray_cut(SCREEN_UV * VIEWPORT_SIZE, -VERTEX.z, (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y)) {
+		discard;
+	}
 	vec2 uv = affine_uv.xy / affine_uv.z;
 	vec3 c = texture(albedo_tex, uv).rgb * tint.rgb;
 	ALBEDO = floor(c * color_depth + 0.5) / color_depth;

@@ -253,6 +253,7 @@ func _show() -> void:
 	_music_section(a)
 	_sound_section(a)
 	_reveal_section(a)
+	_xray_section(a)
 
 	_heading(_form, "Description and credit")
 	var ds := LineEdit.new()
@@ -313,6 +314,34 @@ func _reveal_section(a: Dictionary) -> void:
 		var key: String = k[0]
 		cb.toggled.connect(func(on): set_key.call(key, on))
 		h2.add_child(cb)
+
+
+
+## X-ray: the see-through circle around party members hidden behind walls (adventures.json "xray").
+func _xray_section(a: Dictionary) -> void:
+	_heading(_form, "X-ray (see-through circle)")
+	_hint(_form, "A dithered hole through walls and props around characters the camera can't see. Unset = default.")
+	var cur: Dictionary = XRay.DEFAULTS.duplicate()
+	if a.get("xray", {}) is Dictionary:
+		cur.merge(a.get("xray", {}), true)
+	var set_key := func(k: String, v):
+		var r: Dictionary = a.get("xray", {}).duplicate() if a.get("xray", {}) is Dictionary else {}
+		if v == XRay.DEFAULTS[k]:
+			r.erase(k)
+		else:
+			r[k] = v
+		_put(a, "xray", r if not r.is_empty() else "")
+	var h := HBoxContainer.new()
+	_form.add_child(h)
+	var cb := CheckBox.new()
+	cb.text = "On"
+	cb.button_pressed = bool(cur["enabled"])
+	cb.toggled.connect(func(on): set_key.call("enabled", on))
+	h.add_child(cb)
+	_label(h, "Radius (m)")
+	_spin(h, float(cur["radius"]), 0.3, 6.0, 0.1, func(v): set_key.call("radius", snappedf(v, 0.01)))
+	_label(h, "Who")
+	_option(h, XRay.WHO, str(cur["who"]), func(v): set_key.call("who", str(v)), ["leader", "whole party", "everyone on screen"])
 
 
 func _music_section(a: Dictionary) -> void:

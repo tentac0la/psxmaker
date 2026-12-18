@@ -49,3 +49,26 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+xray_0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+xray_1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+xray_2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+xray_3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+xray_feet={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
