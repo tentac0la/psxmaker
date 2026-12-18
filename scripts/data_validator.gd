@@ -315,6 +315,20 @@ static func validate() -> Array:
 		var ad: Dictionary = advs[aid]
 		if ad.has("ruleset") and not Ruleset.exists(str(ad["ruleset"])):
 			p.append("adventures.json %s: ruleset '%s' has no %s" % [aid, ad["ruleset"], Ruleset.path_for(str(ad["ruleset"]))])
+		if ad.has("xray"):
+			var xr = ad["xray"]
+			if not xr is Dictionary:
+				p.append("adventures.json %s: xray must be {enabled, radius, who}" % aid)
+			else:
+				for xk in xr:
+					if not XRay.DEFAULTS.has(xk):
+						p.append("adventures.json %s: xray has unknown key '%s'" % [aid, xk])
+				if xr.has("enabled") and not xr["enabled"] is bool:
+					p.append("adventures.json %s: xray.enabled must be true/false" % aid)
+				if xr.has("radius") and not (xr["radius"] is float or xr["radius"] is int) or float(xr.get("radius", 1.6)) <= 0.0:
+					p.append("adventures.json %s: xray.radius must be a positive number (metres)" % aid)
+				if xr.has("who") and not str(xr["who"]) in XRay.WHO:
+					p.append("adventures.json %s: xray.who must be one of %s" % [aid, XRay.WHO])
 		if not ResourceLoader.exists("res://rooms/%s.tscn" % str(ad.get("room", ""))):
 			p.append("adventures.json %s: start room '%s' doesn't exist" % [aid, ad.get("room", "")])
 		for adv_room in ad.get("rooms", []):
