@@ -111,7 +111,7 @@ func _step(s: Dictionary) -> void:
 		if c.has("passive"):
 			passed = Dialogue.passive_check(who, c)
 		else:
-			var r: Dictionary = Rules.check(who, str(c.get("skill", "")), int(c.get("dc", 10)))
+			var r: Dictionary = Rules.check(who, str(c.get("skill", "")), Dialogue.dc_of(c))
 			passed = bool(r.get("success", false))
 			main.hud.post("%s %s check: %s" % [who.display_name, Rules.pretty(str(c.get("skill", ""))), "success" if passed else "failure"])
 		var br: Dictionary = s.get("success" if passed else "failure", {})

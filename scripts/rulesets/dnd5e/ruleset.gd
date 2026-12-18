@@ -6,7 +6,7 @@ extends Ruleset
 ## Its tables stay in data/ (see tables()); rule tables (skills, XP, proficiency) in data/rules.json.
 
 const STATS := ["str", "dex", "con", "int", "wis", "cha"]
-const MODULES := ["shove", "clash", "terrain", "reactions", "stealth", "weapon_mastery"]
+const MODULES := ["shove", "clash", "terrain", "reactions", "stealth", "weapon_mastery", "cellar"]
 
 
 func display_name() -> String:
@@ -15,6 +15,11 @@ func display_name() -> String:
 
 func tables() -> PackedStringArray:
 	return PackedStringArray(["classes", "spell_lists", "backgrounds", "feats", "deities", "abilities", "statuses", "units", "items"])
+
+
+## 5e typical DCs: very easy 5, easy 10, medium 15, hard 20, very hard 25, nearly impossible 30.
+func difficulty_dc(level: String) -> int:
+	return {"very_easy": 5, "easy": 10, "medium": 15, "hard": 20, "very_hard": 25, "nearly_impossible": 30}.get(level, 15)
 
 
 func supports_module(module_id: String) -> bool:

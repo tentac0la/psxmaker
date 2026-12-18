@@ -33,8 +33,12 @@ extends CanvasLayer
 ##   contested: "check": {"skill": "persuasion", "vs": {"unit": "lizardfolk_chief", "stat": "cha"}}: the DC is their roll
 ##   (d20 + that stat's modifier, rolled when you pick it).
 ##    "success": "node_a", "failure": "node_b", "xp": 25}
+## Top level "redirect": [{"if": "<cond>", "to": "<other dialogue id>"}]: the first that holds plays instead.
+## Rule modules see every line: hooks "dialogue_line" (ctx.node, as shown), "dialogue_choice" (ctx.choice, when
+## picked) and "dialogue_text" (ctx.text, may be rewritten: slot filling such as the cellar's {verse_1}).
 ##   who: "best" (highest bonus in the party, default), "leader", "player", or a unit id ("wizard").
 ##   skill can also be a stat ("str") or a save ("save_wis").
+##   "dc" may name a difficulty instead of a number: "easy", "medium", "hard" (the ruleset's difficulty_dc).
 ##   "partial": node for a mixed result when the ruleset has one (PbtA 7-9); without it, a partial counts as success.
 
 signal finished
@@ -67,6 +71,10 @@ func _ready() -> void:
 
 func start(dialogue_id: String) -> void:
 	var data := GameState.load_json("res://data/dialogue/%s.json" % dialogue_id)
+	for r in data.get("redirect", []):   # [{"if": "met_martha", "to": "martha_again"}]
+		if r is Dictionary and GameState.check(str(r.get("if", ""))):
+			data = GameState.load_json("res://data/dialogue/%s.json" % str(r.get("to", "")))
+			break
 	if data.is_empty():
 		push_error("Dialogue not found: " + dialogue_id)
 		finished.emit()
@@ -102,6 +110,7 @@ func _show(node_id: String) -> void:
 		n["portrait"] = who
 	_apply_set(n.get("set", {}))
 	_apply_add(n.get("add", {}))
+	Rules.emit_sync("dialogue_line", {"node": n})
 	GameState.approve(n.get("approve", {}))
 	if n.has("xp"):
 		GameState.add_xp(int(n["xp"]))
@@ -132,13 +141,13 @@ func _show(node_id: String) -> void:
 				return
 		else:
 			_speaker.text = str(n.get("speaker", ""))
-			_text.text = str(n.get("text", ""))
+			_text.text = _fill(str(n.get("text", "")))
 			await _roll_check(n)
 			return
 
 	Audio.sfx("blip")
 	_speaker.text = str(n.get("speaker", ""))
-	_text.text = str(n.get("text", ""))
+	_text.text = _fill(str(n.get("text", "")))
 	var cps := float(Settings.get_value("text_speed"))
 	if cps > 0.0 and _text.text.length() > 0:
 		_text.visible_ratio = 0.0
@@ -162,14 +171,14 @@ func _show(node_id: String) -> void:
 	for choice in choices:
 		if choice.has("if") and not GameState.check(str(choice["if"])):
 			continue
-		var label := str(choice.get("text", "..."))
+		var label := _fill(str(choice.get("text", "...")))
 		if choice.has("check"):
 			var c: Dictionary = choice["check"]
 			var roller := _roller(c)
 			if c.has("vs"):
 				label = "[%s vs %s] %s" % [Rules.pretty(str(c.get("skill", "str"))), _vs_name(c), label]
 			else:
-				label = "[%s %s%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), Rules.ruleset.dc_text(int(c.get("dc", 10))),
+				label = "[%s %s%s] %s" % [Rules.pretty(str(c.get("skill", "str"))), Rules.ruleset.dc_text(dc_of(c)),
 					", advantage" if c.has("advantage_if") and GameState.check(str(c["advantage_if"])) else "", label]
 			if roller:
 				label += "   (%s %s)" % [roller.display_name, Rules.ruleset.bonus_text(roller.check_bonus(str(c.get("skill", "str"))))]
@@ -179,10 +188,26 @@ func _show(node_id: String) -> void:
 		_add_button("[Continue]", _on_choice.bind({"next": n.get("next", "")}))
 
 
+## A check's DC: a number, or a named difficulty the ruleset turns into one ("hard").
+static func dc_of(c: Dictionary) -> int:
+	var d = c.get("dc", 10)
+	if d is String and not str(d).is_valid_int():
+		return Rules.ruleset.difficulty_dc(str(d))
+	return int(d)
+
+
+## Slot filling by rule modules ("dialogue_text" hook); plain text passes through.
+func _fill(t: String) -> String:
+	if not "{" in t:
+		return t
+	return str(Rules.emit_sync("dialogue_text", {"text": t})["text"])
+
+
 func _on_choice(choice: Dictionary) -> void:
 	last_choice = choice
 	_apply_set(choice.get("set", {}))
 	_apply_add(choice.get("add", {}))
+	Rules.emit_sync("dialogue_choice", {"choice": choice})
 	GameState.approve(choice.get("approve", {}))
 	if choice.has("check"):
 		await _roll_check(choice)
@@ -195,7 +220,7 @@ func _on_choice(choice: Dictionary) -> void:
 func passive_check(u: Unit, c: Dictionary) -> bool:
 	if u == null:
 		return false
-	return int(c.get("passive", 0)) + u.check_bonus(str(c.get("skill", "str"))) >= int(c.get("dc", 10))
+	return int(c.get("passive", 0)) + u.check_bonus(str(c.get("skill", "str"))) >= dc_of(c)
 
 
 func _vs_name(c: Dictionary) -> String:
@@ -232,7 +257,7 @@ func _roll_check(choice: Dictionary) -> void:
 	var c: Dictionary = choice["check"]
 	var u := _roller(c)
 	var skill := str(c.get("skill", "str"))
-	var dc := int(c.get("dc", 10))
+	var dc := dc_of(c)
 	if c.has("vs"):   # contested: the other side rolls d20 + their stat modifier
 		dc = _vs_roll(c)
 	for b in _choices.get_children():

@@ -15,18 +15,8 @@ func _ready() -> void:
 	_unit(root, "Shemshime1", "shemshime", Vector3(0, 0, 3.5), "enemy", "", "cellar_deaths == 1", "shemshime")
 	_unit(root, "Shemshime2", "shemshime_2", Vector3(0, 0, 3.5), "enemy", "", "cellar_deaths == 2", "shemshime")
 	_unit(root, "Shemshime3", "shemshime_3", Vector3(0, 0, 3.5), "enemy", "", "cellar_deaths >= 3", "shemshime")
-	var old := root.get_node_or_null("SendingStone")
-	if old:
-		root.remove_child(old)
-		old.free()
-	var st := InteractableSpawn.new()
-	st.name = "SendingStone"
-	st.kind = "sign"
-	st.dialogue = "cellar_stone"
-	st.prop = "survival_rock_a"
-	root.add_child(st)
-	st.owner = root
-	st.position = Vector3(4.2, 0, -5.6)
+	_object(root, "SendingStone", "cellar_stone", "survival_rock_a", Vector3(4.2, 0, -5.6))   # the Mentor's stone, by Gail
+	_object(root, "Notebook", "cellar_notes", "dungeon_table", Vector3(-6.2, 0, -0.6))   # Lu'un's notes, far from the stone
 	var evs: PackedStringArray = root.get("events")
 	if not "cellar_enter" in evs:
 		evs.append("cellar_enter")
@@ -54,3 +44,18 @@ func _unit(root: Node, node_name: String, uid: String, pos: Vector3, faction: St
 	root.add_child(u)
 	u.owner = root
 	u.position = pos
+
+
+func _object(root: Node, node_name: String, dlg: String, prop: String, pos: Vector3) -> void:
+	var old := root.get_node_or_null(node_name)
+	if old:
+		root.remove_child(old)
+		old.free()
+	var st := InteractableSpawn.new()
+	st.name = node_name
+	st.kind = "sign"
+	st.dialogue = dlg
+	st.prop = prop
+	root.add_child(st)
+	st.owner = root
+	st.position = pos

@@ -1,0 +1,615 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Your notebook. Candlekeep-issue, water-stained at one corner, every page in your own small hand.",
+			"if": "loop < 2",
+			"choices": [
+				{
+					"text": "[Intelligence] Think about how the rhyme travels.",
+					"if": "!languages_safe and !cellar_tried_travel",
+					"check": {
+						"skill": "int",
+						"dc": "easy",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_travel": true
+					},
+					"success": "travel_ok",
+					"failure": "travel_no"
+				},
+				{
+					"text": "Test it: say a line of the tune to yourself in Elvish.",
+					"next": "elvish",
+					"if": "languages_safe and !cellar_tested_elvish",
+					"rhyme": "verse_1",
+					"lang": "elvish"
+				},
+				{
+					"text": "[Intelligence] Ask yourself what a word actually is.",
+					"if": "!cellar_words_open and !cellar_tried_words",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_words": true
+					},
+					"success": "words_ok",
+					"failure": "words_no"
+				},
+				{
+					"text": "Work on \"{rhyme_word}\" until it stops meaning anything.",
+					"next": "sat",
+					"if": "cellar_words_open and !immune_all"
+				},
+				{
+					"text": "Look at Shemshime the way you look at a word now.",
+					"next": "seal",
+					"if": "immune_all and loop == 1"
+				},
+				{
+					"text": "Turn to the plans page.",
+					"next": "plans",
+					"if": "loop >= 2 and loop < 4"
+				},
+				{
+					"text": "Close the notebook.",
+					"next": ""
+				}
+			],
+			"else": "again"
+		},
+		"again": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Your notebook. The pages from before are still here, though the ink looks older than it should. {words_left} word(s) left on your list. Lexicon notes: see the margins.",
+			"next": "notes"
+		},
+		"notes": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You read back what you wrote last time:",
+			"next": "n_spread"
+		},
+		"n_spread": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"It spreads one person at a time. Martha first. Then Gail. Then Tomas. Don't let them sing it.\"",
+			"if": "note_spread",
+			"next": "n_stone",
+			"else": "n_stone"
+		},
+		"n_stone": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"The stone listens. Whatever is said near it, the Mentor hears. Keep the words away from the stone.\"",
+			"if": "note_stone",
+			"next": "n_mill",
+			"else": "n_mill"
+		},
+		"n_mill": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"Martha mentioned millstones. The rhyme ends on one. Find the last verse.\"",
+			"if": "note_millstone",
+			"next": "n_lang",
+			"else": "n_lang"
+		},
+		"n_lang": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"Only Common carries it. Any other language is safe.\"",
+			"if": "languages_safe",
+			"next": "n_end",
+			"else": "n_end"
+		},
+		"n_end": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "That's everything you brought back.",
+			"choices": [
+				{
+					"text": "[Intelligence] Think about how the rhyme travels.",
+					"if": "!languages_safe and !cellar_tried_travel",
+					"check": {
+						"skill": "int",
+						"dc": "easy",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_travel": true
+					},
+					"success": "travel_ok",
+					"failure": "travel_no"
+				},
+				{
+					"text": "Test it: say a line of the tune to yourself in Elvish.",
+					"next": "elvish",
+					"if": "languages_safe and !cellar_tested_elvish",
+					"rhyme": "verse_1",
+					"lang": "elvish"
+				},
+				{
+					"text": "[Intelligence] Ask yourself what a word actually is.",
+					"if": "!cellar_words_open and !cellar_tried_words",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_words": true
+					},
+					"success": "words_ok",
+					"failure": "words_no"
+				},
+				{
+					"text": "Work on \"{rhyme_word}\" until it stops meaning anything.",
+					"next": "sat",
+					"if": "cellar_words_open and !immune_all"
+				},
+				{
+					"text": "Look at Shemshime the way you look at a word now.",
+					"next": "seal",
+					"if": "immune_all and loop == 1"
+				},
+				{
+					"text": "Turn to the plans page.",
+					"next": "plans",
+					"if": "loop >= 2 and loop < 4"
+				},
+				{
+					"text": "Close the notebook.",
+					"next": ""
+				}
+			]
+		},
+		"menu": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You turn to a fresh page.",
+			"choices": [
+				{
+					"text": "[Intelligence] Think about how the rhyme travels.",
+					"if": "!languages_safe and !cellar_tried_travel",
+					"check": {
+						"skill": "int",
+						"dc": "easy",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_travel": true
+					},
+					"success": "travel_ok",
+					"failure": "travel_no"
+				},
+				{
+					"text": "Test it: say a line of the tune to yourself in Elvish.",
+					"next": "elvish",
+					"if": "languages_safe and !cellar_tested_elvish",
+					"rhyme": "verse_1",
+					"lang": "elvish"
+				},
+				{
+					"text": "[Intelligence] Ask yourself what a word actually is.",
+					"if": "!cellar_words_open and !cellar_tried_words",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player"
+					},
+					"set": {
+						"cellar_tried_words": true
+					},
+					"success": "words_ok",
+					"failure": "words_no"
+				},
+				{
+					"text": "Work on \"{rhyme_word}\" until it stops meaning anything.",
+					"next": "sat",
+					"if": "cellar_words_open and !immune_all"
+				},
+				{
+					"text": "Look at Shemshime the way you look at a word now.",
+					"next": "seal",
+					"if": "immune_all and loop == 1"
+				},
+				{
+					"text": "Turn to the plans page.",
+					"next": "plans",
+					"if": "loop >= 2 and loop < 4"
+				},
+				{
+					"text": "Close the notebook.",
+					"next": ""
+				}
+			]
+		},
+		"travel_ok": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "It isn't the tune. Tomas could hum it and nothing happened. It isn't the paper; Martha copied it for years. It's the words, said aloud, in Common: the meaning riding on the sound. You try a line in your head in Elvish, and it's just a line. Nothing leans toward you. Other languages are safe.",
+			"set": {
+				"languages_safe": true
+			},
+			"next": "menu"
+		},
+		"travel_no": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You go round and round it, and the more you think, the more the tune sits in your head. You put the pen down before it starts writing the words for you.",
+			"next": "menu"
+		},
+		"elvish": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You murmur it in Elvish. It's a pretty line, a little silly. The lanterns don't flicker. The stone doesn't tick. Your notes were right.",
+			"set": {
+				"cellar_tested_elvish": true
+			},
+			"next": "menu"
+		},
+		"words_ok": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "What is a word? A sound you agreed means a thing. Say it enough times and the agreement wears through; anyone who's repeated a word until it went strange knows the feeling. If the curse rides on meaning, then meaning is the handhold. Take the handhold away.",
+			"set": {
+				"cellar_words_open": true
+			},
+			"next": "words_ok2"
+		},
+		"words_ok2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "It will hurt. Each repetition lets a little more of the curse in before the meaning lets go. Do it far from the stone. Stop before the edge.",
+			"next": "menu"
+		},
+		"words_no": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You stare at a word until your eyes ache, and it stubbornly keeps meaning exactly what it means. The idea is there, just past your reach.",
+			"cellar": "strain",
+			"next": "menu"
+		},
+		"sat": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"{rhyme_word}.\" You say it under your breath, away from the others. \"{rhyme_word}. {rhyme_word}.\" Infection {meter}",
+			"if": "!cellar_over_edge",
+			"choices": [
+				{
+					"text": "Say it again, under your breath.",
+					"next": "sat",
+					"cellar": "satiate"
+				},
+				{
+					"text": "[Intelligence] Let the meaning go.",
+					"if": "cellar_can_slip",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player",
+						"advantage_if": "note_tomas or lexicon_notes >= 2"
+					},
+					"success": "slip",
+					"failure": "strain"
+				},
+				{
+					"text": "Stop for now.",
+					"next": "menu"
+				}
+			],
+			"else": "edge"
+		},
+		"slip": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "And there it goes. \"{rhyme_word}\" is a shape in your mouth, a click, a pin on a cylinder. Nothing hangs off it any more.",
+			"cellar": "slip",
+			"next": "slip2"
+		},
+		"slip2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Every word on the list is only a sound now. When you hum the tune in your head, there's nothing in it to catch on.",
+			"if": "immune_all",
+			"next": "menu",
+			"else": "slip3"
+		},
+		"slip3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "One down. You turn the page to the next word.",
+			"next": "menu"
+		},
+		"strain": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "It holds. The word grips back, and for a moment it means more than it should, a great deal more. You breathe through it.",
+			"cellar": "strain",
+			"next": "sat"
+		},
+		"edge": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You said it one time too many. The word doesn't slip. You do. The cellar tilts, and the tune is very loud, and it's inside you now, humming along.",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": true
+			}
+		},
+		"seal": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You look up, and for the first time you see him plainly: not a monster, just a shape made of other people's meaning, clinging to words that don't hold him any more.",
+			"next": "seal2"
+		},
+		"seal2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "\"Sing. Sing! Why won't you sing?\" His voice breaks up like a bad reed. \"Every word is a door. Every... every...\" He reaches for you, and his hand finds nothing to hold.",
+			"next": "seal3"
+		},
+		"seal3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Martha's copybook is on the floor, open to the rhyme. You take it, and you tell him, plainly, what he is: a story in a children's book. The page takes him the way a page takes ink. You close it, and tie it shut with your hair ribbon, and press the scrivener's wax seal from Gail's satchel over the knot.",
+			"set": {
+				"cellar_sealed": true
+			},
+			"next": "seal4"
+		},
+		"seal4": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "Through the stone, warm and astonished: \"Oh. Oh, well done. I didn't have to catch you at all.\"",
+			"event": {
+				"type": "end_adventure",
+				"title": "Sealed",
+				"text": "Shemshime is bound to the book. The Mentor trusts you to walk on your own now."
+			}
+		},
+		"plans": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Three plans, in three different inks.",
+			"choices": [
+				{
+					"text": "Plan 1: use the rhyme's own millstone ending against him.",
+					"next": "p1",
+					"if": "note_final_verse"
+				},
+				{
+					"text": "Plan 1: (you still need the last verse; Martha knows it)",
+					"next": "plans_need",
+					"if": "!note_final_verse"
+				},
+				{
+					"text": "Plan 2: the cure. Stop meaning anything to him.",
+					"next": "p2",
+					"if": "immune_all"
+				},
+				{
+					"text": "Plan 2: (every word on the list must stop meaning anything first)",
+					"next": "plans_need2",
+					"if": "!immune_all"
+				},
+				{
+					"text": "Plan 3: gather more clues for the lexicon.",
+					"next": "p3",
+					"if": "loop < 3"
+				},
+				{
+					"text": "Back.",
+					"next": "menu"
+				}
+			]
+		},
+		"plans_need": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The last verse. The millstone. Martha copied it. Ask her, carefully.",
+			"next": "plans"
+		},
+		"plans_need2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Work through the list first. Every word.",
+			"next": "plans"
+		},
+		"p1": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The millstone verse is the rhyme's own ending: the part where the cautionary ghost gets what's coming. Turn his own story on him. You'll have to say it aloud, to him, in Common.",
+			"choices": [
+				{
+					"text": "[Intelligence] Speak the millstone verse straight at Shemshime.",
+					"rhyme": "verse_final",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player",
+						"advantage_if": "plan_millstone_tried or lexicon_notes >= 2"
+					},
+					"success": "p1_win",
+					"failure": "p1_fail"
+				},
+				{
+					"text": "Not yet.",
+					"next": "plans"
+				}
+			]
+		},
+		"p1_win": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "\"{verse_final}\" You say it like Martha would, slow and kind, and you mean every word, and you aim the meaning at him like a stone from a sling.",
+			"next": "p1_win2"
+		},
+		"p1_win2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "\"No, that's... that's my ending, that's for the children, that's not for me!\" The millstone in the verse turns, and he goes under it, the way the story always said someone would.",
+			"next": "p1_win3"
+		},
+		"p1_win3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The cellar is quiet. Martha has stopped humming. Gail is counting his seals out loud and has got to seven. Tomas is looking at the hatch, and then, deliberately, at you.",
+			"event": {
+				"type": "end_adventure",
+				"title": "The Millstone",
+				"text": "Containment holds. The rhyme's own ending finishes Shemshime."
+			}
+		},
+		"p1_fail": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The verse comes out of you, and it means what it means, and he drinks it. \"Thank you,\" he says. \"Thank you, thank you.\"",
+			"next": "p1_fail_r",
+			"set": {
+				"plan_millstone_tried": true
+			}
+		},
+		"p1_fail_r": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lantern flame leans sideways. You know what comes next.",
+			"if": "loop >= 3",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": true,
+				"peak": true
+			},
+			"else": "p1_fail_l2"
+		},
+		"p1_fail_l2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lantern flame leans sideways. You know what comes next.",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": true
+			}
+		},
+		"p2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Every word on your list is only a sound now. The last step isn't a spell. It's a decision: to stop agreeing that his words mean anything at all.",
+			"choices": [
+				{
+					"text": "[Intelligence] Look at him and refuse.",
+					"check": {
+						"skill": "int",
+						"dc": "hard",
+						"who": "player",
+						"advantage_if": "plan_cure_tried or lexicon_notes >= 2"
+					},
+					"success": "p2_win",
+					"failure": "p2_fail"
+				},
+				{
+					"text": "Not yet.",
+					"next": "plans"
+				}
+			]
+		},
+		"p2_win": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "He is shouting the rhyme at you now, every verse, as loud as a bell, and it is just noise. Pleasant, even. He stares. \"What are you? What are you? You're... you're not a mouth. You're the thing that eats mouths. You're the dark at the bottom of the well.\"",
+			"next": "p2_win2"
+		},
+		"p2_win2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "To him you are something vast and wrong, a god that unmakes meaning by looking at it. To you it is just how a mind works, when you stop letting someone else do your meaning for you. From the very start he was trying to make you defeat yourself. You simply declined.",
+			"next": "p2_win3"
+		},
+		"p2_win3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"I can't hear it any more,\" the stone says, wondering. \"The humming. It's just gone.\"",
+			"event": {
+				"type": "end_adventure",
+				"title": "Meaning Let Go",
+				"text": "The semantic cure neutralises the rhyme. Shemshime has nothing left to hold."
+			}
+		},
+		"p2_fail": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You almost have it. Then he says one word in a voice exactly like your mother's, and it means everything, and you're caught.",
+			"next": "p2_fail_r",
+			"set": {
+				"plan_cure_tried": true
+			}
+		},
+		"p2_fail_r": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lantern flame leans sideways. You know what comes next.",
+			"if": "loop >= 3",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": true,
+				"peak": true
+			},
+			"else": "p2_fail_l2"
+		},
+		"p2_fail_l2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lantern flame leans sideways. You know what comes next.",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": true
+			}
+		},
+		"p3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Talk to the others about the shape of the thing: Gail likes a puzzle, Tomas knows mechanisms, Martha knows the books. Every clue lowers the risk next time. Every conversation risks a word. Lexicon notes so far are in the margin.",
+			"choices": [
+				{
+					"text": "Ask the Mentor to reset now, notes in hand.",
+					"next": "p3_reset",
+					"if": "lexicon_notes >= 2"
+				},
+				{
+					"text": "Go and ask around.",
+					"next": ""
+				}
+			]
+		},
+		"p3_reset": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"You want me to pull the thread on purpose?\" A considering pause. \"All right. Good notes are worth a night. Hold on to them.\"",
+			"event": {
+				"type": "cellar",
+				"op": "reset",
+				"loss": false
+			}
+		}
+	}
+}

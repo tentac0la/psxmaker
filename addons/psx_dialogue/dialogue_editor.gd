@@ -506,13 +506,17 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 		sk.item_selected.connect(func(i): ck["skill"] = sk.get_item_metadata(i); _changed())
 		r1.add_child(sk)
 		_label(r1, "Difficulty")
-		var dc := SpinBox.new()
-		dc.min_value = 5
-		dc.max_value = 30
-		dc.value = int(ck.get("dc", 12))
-		dc.tooltip_text = rs.dc_hint()
-		dc.value_changed.connect(func(x): ck["dc"] = int(x); _changed())
-		r1.add_child(dc)
+		var dc: SpinBox = null
+		if ck.get("dc") is String and not str(ck["dc"]).is_valid_int():   # a named difficulty ("hard"): the ruleset sets the number
+			_label(r1, "%s (ruleset: %d)" % [ck["dc"], rs.difficulty_dc(str(ck["dc"]))])
+		else:
+			dc = SpinBox.new()
+			dc.min_value = 5
+			dc.max_value = 30
+			dc.value = int(ck.get("dc", 12))
+			dc.tooltip_text = rs.dc_hint()
+			dc.value_changed.connect(func(x): ck["dc"] = int(x); _changed())
+			r1.add_child(dc)
 		_label(r1, "Who rolls")
 		var wh := OptionButton.new()
 		var whos := [["Best in party", "best"], ["Party leader", "leader"], ["The player", "player"], ["Everyone (all must pass)", "all"]]
@@ -548,8 +552,9 @@ func _choice_box(n: Dictionary, ci: int) -> void:
 			var vs: Dictionary = ck["vs"]
 			_pick_row(rv, "", vs, "unit", GameData.content("units").keys().filter(func(k): return not str(k).begins_with("_")))
 			_pick_row(rv, "using", vs, "stat", Array(_ruleset().stats()))
-			dc.editable = false
-			dc.tooltip_text = "Not used: the opponent rolls."
+			if dc:
+				dc.editable = false
+				dc.tooltip_text = "Not used: the opponent rolls."
 		var r2 := HBoxContainer.new()
 		v.add_child(r2)
 		_label(r2, "Pass → ")

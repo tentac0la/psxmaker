@@ -28,7 +28,13 @@ static func average(expr: String) -> float:
 	return total
 
 
+## Tests only: when > 0, every d20 rolls this (scripts/tests/cellar_test.gd).
+static var forced_d20 := 0
+
+
 static func d20() -> int:
+	if forced_d20 > 0:
+		return forced_d20
 	return randi_range(1, 20)
 
 

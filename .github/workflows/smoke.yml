@@ -63,3 +63,10 @@ jobs:
         with:
           name: smoke-logs
           path: "*.log"
+
+      - name: The Cellar one-shot (cellar test)
+        run: |
+          timeout 600 ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --quit-after 90000 -- --adventure cellar --cellar-test 2>&1 | tee cellar.log
+          grep -E "\[cellar\] (PASS|FAIL|RESULT)" cellar.log
+          if grep -E "SCRIPT ERROR|Parse Error" cellar.log; then echo "::error::Script errors during the cellar test"; exit 1; fi
+          grep -q "\[cellar\] RESULT fails=0" cellar.log || { echo "::error::Cellar test failed"; exit 1; }
