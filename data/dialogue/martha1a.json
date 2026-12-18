@@ -4,7 +4,10 @@
 		"start": {
 			"speaker": "DM",
 			"text": "A young woman nods at you over a cup of tea. She seems completely comfortable seated on the stone floor, humming a gentle tune to herself. ",
-			"next": "line_2"
+			"next": "line_2",
+			"set": {
+				"cellar_met_martha": true
+			}
 		},
 		"line_2": {
 			"speaker": "Martha",
@@ -68,5 +71,11 @@
 			"next": "line_5"
 		}
 	},
-	"folder": "The Cellar"
+	"folder": "The Cellar",
+	"redirect": [
+		{
+			"if": "cellar_met_martha",
+			"to": "cellar_martha"
+		}
+	]
 }

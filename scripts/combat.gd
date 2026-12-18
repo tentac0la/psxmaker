@@ -157,8 +157,8 @@ func _check_end() -> bool:
 	if current:
 		current.set_highlight("")
 	current = null
-	Rules.emit_sync("combat_end", {"combat": self, "party_alive": party_alive})
-	main.on_combat_ended(party_alive)
+	var end_ctx := Rules.emit_sync("combat_end", {"combat": self, "party_alive": party_alive, "defeat_handled": false})
+	main.on_combat_ended(party_alive, bool(end_ctx.get("defeat_handled", false)))
 	return true
 
 

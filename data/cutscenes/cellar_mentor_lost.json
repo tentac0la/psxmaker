@@ -1,0 +1,42 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "The sending stone has stopped being warm. It's cold all the way through, like a stone at the bottom of a river."
+			}
+		},
+		{
+			"line": {
+				"speaker": "Mentor",
+				"text": "\"Sorry. Sorry, I'm... there's a song. Do you know it? It goes...\"",
+				"portrait": "cellar_mentor"
+			}
+		},
+		{
+			"line": {
+				"speaker": "Shemshime",
+				"text": "\"There she is. There's the one holding the door.\"",
+				"portrait": "shemshime"
+			}
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "The Mentor starts to hum. You know the tune. Nobody is left on the other end to catch you."
+			}
+		},
+		{
+			"say": "cellar_end_mentor_lost"
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

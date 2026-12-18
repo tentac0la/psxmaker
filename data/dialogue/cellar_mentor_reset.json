@@ -1,0 +1,44 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lantern light stretches thin, like taffy, and snaps. Everything is very quiet.",
+			"next": "l2"
+		},
+		"l2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"I've got you. I've got you. Breathe. That's it.\" The voice is everywhere and nowhere, the way it always is between. \"That one went wrong. It's all right. It's undone. You're at the top of the stairs again, and you have your notes.\"",
+			"if": "loop == 2",
+			"else": "l3"
+		},
+		"l3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Again. I know.\" Warm, but tired at the edges. \"You're carrying more of it each time; I can feel it on the thread. One more good try, and if it's not this one, we'll think again. Together.\"",
+			"if": "loop == 3",
+			"else": "l4"
+		},
+		"l4": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Listen to me.\" Very gentle now. \"You're running hot. I can hear it. You want out, and I understand, I do. But the hatch isn't a way out of this. It's a way for this to get out. Please. Stay where I can catch you.\"",
+			"if": "Stress > 4",
+			"else": "l4b"
+		},
+		"l4b": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Again. I'm still here. Your notes are still here. Let's be clever.\""
+		}
+	}
+}

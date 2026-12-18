@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir", "cellar"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 ## Condition names the game provides itself (autoload/rules.gd _value) and prefixes it resolves.
 const BUILTIN_NAMES := ["gold", "party_xp", "party_level", "party_passive_perception"]
@@ -376,10 +376,21 @@ static func validate() -> Array:
 		if FileAccess.file_exists(uf):
 			pids += GameState.load_json(uf).keys()
 	var room_ids: Array = Array(GameData.file_ids("res://rooms", "tscn"))
+	var verse_slots: Array = GameState.load_json("res://data/cellar_rhyme.json").get("verses", {}).keys()
 	for f in GameData.file_ids("res://data/dialogue/", "json"):
 		var dd: Dictionary = GameState.load_json("res://data/dialogue/%s.json" % f)
+		for rd in dd.get("redirect", []):   # [{"if", "to"}]: the other conversation exists
+			if not FileAccess.file_exists("res://data/dialogue/%s.json" % str(rd.get("to", ""))):
+				p.append("dialogue %s: redirect to unknown dialogue '%s'" % [f, rd.get("to", "")])
 		for nid in dd.get("nodes", {}):
 			var nd: Dictionary = dd["nodes"][nid]
+			for tagged in [nd] + Array(nd.get("choices", [])):   # the cellar's "rhyme" tags name a verse slot or a word
+				var rt := str(tagged.get("rhyme", "")) if tagged is Dictionary else ""
+				if rt != "" and not (rt in verse_slots or rt in ["word", "all"] or (rt.begins_with("word_") and rt.substr(5).is_valid_int())):
+					p.append("dialogue %s/%s: rhyme '%s' is not a verse slot in data/cellar_rhyme.json, word, word_N or all" % [f, nid, rt])
+				var cop := str(tagged.get("cellar", "")) if tagged is Dictionary else ""
+				if cop != "" and not cop in ["satiate", "slip", "strain"]:
+					p.append("dialogue %s/%s: unknown cellar op '%s'" % [f, nid, cop])
 			var ev: Dictionary = nd.get("event", {})
 			if ev.get("type", "") in ["open_door", "disarm_trap", "spring_trap"] and ev.has("uid"):   # uid = "<room id>_<node name>"
 				if not room_ids.any(func(rid): return str(ev["uid"]).begins_with(str(rid) + "_")):
@@ -394,6 +405,25 @@ static func validate() -> Array:
 					p.append("dialogue %s/%s: portrait '%s' unknown (add art/portraits/%s/ or an entry in data/portraits.json)" % [f, nid, psp, psp.split(":")[0]])
 				elif ":" in psp and not Portraits.expressions(psp.split(":")[0]).has(psp.split(":")[1]) and DirAccess.dir_exists_absolute(Portraits.DIR + psp.split(":")[0]):
 					p.append("dialogue %s/%s: no %s.png in art/portraits/%s/" % [f, nid, psp.split(":")[1], psp.split(":")[0]])
+	# the cellar module's conversations and cutscenes (data/rules.json modules.cellar)
+	var cm: Dictionary = GameState.load_json("res://data/rules.json").get("modules", {}).get("cellar", {})
+	if cm.get("enabled", false):
+		for key in ["reset_dialogue"]:
+			if not FileAccess.file_exists("res://data/dialogue/%s.json" % str(cm.get(key, ""))):
+				p.append("rules.json modules.cellar.%s: no dialogue '%s'" % [key, cm.get(key, "")])
+		for key in ["bad_end", "doomed"]:
+			if not FileAccess.file_exists("res://data/cutscenes/%s.json" % str(cm.get(key, ""))):
+				p.append("rules.json modules.cellar.%s: no cutscene '%s'" % [key, cm.get(key, "")])
+		if not FileAccess.file_exists("res://data/dialogue/cellar_shemshime.json"):
+			p.append("modules.cellar: data/dialogue/cellar_shemshime.json is missing")
+		if not FileAccess.file_exists("res://rooms/%s.tscn" % str(cm.get("room", ""))):
+			p.append("rules.json modules.cellar.room: no room '%s'" % cm.get("room", ""))
+		for tu in cm.get("travellers", {}):
+			if not GameState.units_db.has(str(tu)):
+				p.append("rules.json modules.cellar.travellers: '%s' not in units.json" % tu)
+		var cr := GameState.load_json("res://data/cellar_rhyme.json")
+		if not cr.get("trigger_words", []) is Array or not cr.get("verses", {}).has("verse_final"):
+			p.append("data/cellar_rhyme.json: needs a trigger_words list and a verse_final slot")
 	# world maps: adventures.json "world_map" names a room; WorldMapNode targets exist
 	for a in advs:
 		var wm := str(advs[a].get("world_map", "")) if advs[a] is Dictionary else ""

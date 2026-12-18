@@ -325,7 +325,7 @@ faction = "neutral"
 role = "cautious"
 dialogue = "martha1a"
 
-[node name="Gail" type="Marker3D" parent="." unique_id=1402704018]
+[node name="Gail" type="Marker3D" parent="." unique_id=63344989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -2.4)
 script = ExtResource("8_46jly")
 unit_id = "cellar_gail"
@@ -333,7 +333,7 @@ faction = "neutral"
 role = "cautious"
 dialogue = "cellar_gail"
 
-[node name="Tomas" type="Marker3D" parent="." unique_id=386612144]
+[node name="Tomas" type="Marker3D" parent="." unique_id=245213840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5.6)
 script = ExtResource("8_46jly")
 unit_id = "cellar_tomas"
@@ -341,30 +341,37 @@ faction = "neutral"
 role = "cautious"
 dialogue = "cellar_tomas"
 
-[node name="Shemshime1" type="Marker3D" parent="." unique_id=76440839]
+[node name="Shemshime1" type="Marker3D" parent="." unique_id=639291368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 script = ExtResource("8_46jly")
 unit_id = "shemshime"
 group = "shemshime"
 when = "cellar_deaths == 1"
 
-[node name="Shemshime2" type="Marker3D" parent="." unique_id=1510801669]
+[node name="Shemshime2" type="Marker3D" parent="." unique_id=895352966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 script = ExtResource("8_46jly")
 unit_id = "shemshime_2"
 group = "shemshime"
 when = "cellar_deaths == 2"
 
-[node name="Shemshime3" type="Marker3D" parent="." unique_id=518938201]
+[node name="Shemshime3" type="Marker3D" parent="." unique_id=1523412446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 script = ExtResource("8_46jly")
 unit_id = "shemshime_3"
 group = "shemshime"
 when = "cellar_deaths >= 3"
 
-[node name="SendingStone" type="Marker3D" parent="." unique_id=1250834172]
+[node name="SendingStone" type="Marker3D" parent="." unique_id=1622633728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -5.6)
 script = ExtResource("7_pgvci")
 kind = "sign"
 dialogue = "cellar_stone"
 prop = "survival_rock_a"
+
+[node name="Notebook" type="Marker3D" parent="." unique_id=1191729137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -0.6)
+script = ExtResource("7_pgvci")
+kind = "sign"
+dialogue = "cellar_notes"
+prop = "dungeon_table"

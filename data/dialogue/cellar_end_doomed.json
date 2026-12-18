@@ -1,0 +1,18 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "There is no top of the stairs any more. There is only the song.",
+			"event": {
+				"type": "end_adventure",
+				"title": "The Doomed Loop",
+				"text": "No uncorrupted tether is left to reset time. Shemshime wins."
+			}
+		}
+	}
+}

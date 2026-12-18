@@ -878,7 +878,8 @@ func on_turn_started(u: Unit) -> void:
 		Audio.slot("turn_start")
 
 
-func on_combat_ended(victory: bool) -> void:
+## defeat_handled: a rule module took over the defeat (the cellar's reset), so no game over screen.
+func on_combat_ended(victory: bool, defeat_handled := false) -> void:
 	path_preview.clear()
 	hud.set_hover("")
 	for o in all_units():
@@ -899,7 +900,7 @@ func on_combat_ended(victory: bool) -> void:
 		Audio.slot("defeat")
 		hud.post("-- Party defeated.")
 		mode = Mode.BUSY
-		if not smoke_test:
+		if not smoke_test and not defeat_handled:
 			game_over.show_screen()
 
 

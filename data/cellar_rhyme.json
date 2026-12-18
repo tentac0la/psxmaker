@@ -1,0 +1,13 @@
+{
+	"_doc": "The cellar one-shot's rhyme (docs/CELLAR.md). The owner writes it: the verses and the trigger words are left empty on purpose. verses: each slot is shown in dialogue wherever a line says {verse_1} ... {verse_6} or {verse_final}, and a line tagged \"rhyme\": \"verse_2\" counts every trigger word in that verse as spoken aloud. verse_final is the millstone verse (Plan 1 speaks it). trigger_words: the words that carry the curse, in the order Lu'un works through them when she lets their meaning slip ({rhyme_word} is the current one, {rhyme_word_1} ... the Nth). Matching ignores case and punctuation and is whole-word. Empty list: the game still plays, nothing infects, and satiation runs on one placeholder word.",
+	"verses": {
+		"verse_1": "[PLACEHOLDER verse 1]",
+		"verse_2": "[PLACEHOLDER verse 2]",
+		"verse_3": "[PLACEHOLDER verse 3]",
+		"verse_4": "[PLACEHOLDER verse 4]",
+		"verse_5": "[PLACEHOLDER verse 5]",
+		"verse_6": "[PLACEHOLDER verse 6]",
+		"verse_final": "[PLACEHOLDER verse 7: the millstone verse]"
+	},
+	"trigger_words": []
+}

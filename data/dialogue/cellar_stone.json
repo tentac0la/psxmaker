@@ -1,12 +1,175 @@
 {
-	"_format": 1,
+	"format": 1,
 	"draft": "CLAUDE-DRAFT",
 	"folder": "The Cellar",
 	"start": "start",
 	"nodes": {
 		"start": {
+			"draft": "CLAUDE-DRAFT",
 			"speaker": "DM",
-			"text": "[PLACEHOLDER]"
+			"text": "A sending stone sits on the table, smooth and grey and faintly warm, as if someone has only just put it down. It's tuned to one listener: your Mentor.",
+			"if": "!cellar_stone_wrapped",
+			"choices": [
+				{
+					"text": "Speak into the stone.",
+					"next": "hello",
+					"if": "!cellar_stone_hello"
+				},
+				{
+					"text": "Tell the Mentor about Martha's tune.",
+					"next": "tell",
+					"if": "cellar_met_martha and !cellar_stone_told"
+				},
+				{
+					"text": "Ask how the Mentor is holding up.",
+					"next": "health",
+					"if": "mentor_infection > 0"
+				},
+				{
+					"text": "Ask about the loop.",
+					"next": "loop",
+					"if": "loop >= 2 and !cellar_stone_loop"
+				},
+				{
+					"text": "Wrap the stone in a spare blanket and push it to the back of the table.",
+					"next": "wrap",
+					"if": "(note_stone or cellar_stone_reacted) and !cellar_stone_wrapped"
+				},
+				{
+					"text": "Tell the Mentor what you've worked out about words.",
+					"next": "trust",
+					"if": "immune_all and !cellar_stone_trust"
+				},
+				{
+					"text": "Leave the stone be.",
+					"next": ""
+				}
+			],
+			"else": "wrapped"
+		},
+		"wrapped": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The stone is a lump under a folded blanket. If you lean close you can feel it, still warm, still listening, just muffled.",
+			"choices": [
+				{
+					"text": "Unwrap it.",
+					"next": "start",
+					"set": {
+						"cellar_stone_wrapped": false
+					}
+				},
+				{
+					"text": "Leave it wrapped.",
+					"next": ""
+				}
+			]
+		},
+		"hello": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"There you are.\" The voice comes through warm and close, like someone talking from the next room with the door open. \"A cellar, is it? I can hear the damp. Are you warm enough? Have you eaten? Don't answer that, you'll lie.\"",
+			"set": {
+				"cellar_stone_hello": true
+			},
+			"if": "loop < 2",
+			"next": "hello2",
+			"else": "hello_again"
+		},
+		"hello_again": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"There you are.\" A pause. \"You've got that sound in your breath. The one you have when you've been here before. All right. I'm listening. Tell me only what you need to.\"",
+			"set": {
+				"cellar_stone_hello": true
+			},
+			"next": "start"
+		},
+		"hello2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"I'm holding the thread from this end, same as always. If anything goes wrong down there, I'll know, and I'll pull you back. That's the deal. You do the clever part, I do the catching.\"",
+			"next": "start"
+		},
+		"tell": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"A tune?\" The warmth stays, but it goes careful. \"Do me a favour. Don't sing it to me. Describe it. How it makes the room feel, who hums it. Not the words.\"",
+			"set": {
+				"cellar_stone_told": true
+			},
+			"next": "tell2"
+		},
+		"tell2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Some things travel in the meaning of what's said. This stone carries meaning very well, it's what it's for. So if a thing like that gets loose near it...\" A breath. \"Well. Let's not find out.\"",
+			"next": "start"
+		},
+		"health": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Holding. A little tired.\" The voice snags on something, like a sleeve on a nail, then smooths. \"Something keeps humming at the edge of my hearing. It's nothing. Keep the stone away from it, if you can, and I'll keep holding.\"",
+			"if": "mentor_infection < 3",
+			"next": "start",
+			"else": "health_bad"
+		},
+		"health_bad": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "There's a long silence before the answer, and when it comes it's too even. \"I'm here. I'm here. I keep... I keep losing my place in my own sentences.\" A breath. \"Love, if it gets into me, I can't pull you back. Do you understand? Keep it away from the stone.\"",
+			"next": "start"
+		},
+		"loop": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Yes. You've been here before. I've been holding the loop open, and every time this goes wrong I pull the thread and you start again at the top of the stairs.\" A pause. \"It doesn't cost you anything but the night. It costs me a little more each time. Not a complaint. A fact.\"",
+			"set": {
+				"cellar_stone_loop": true
+			},
+			"next": "loop2"
+		},
+		"loop2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Write things down. Your notes come back with you, even if nothing else does. That's the one thing I can promise.\"",
+			"next": "start"
+		},
+		"wrap": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"Oh, very clever.\" Muffled now, but you can hear the smile. \"I'll still hear you if you shout. Shout if you need me.\"",
+			"set": {
+				"cellar_stone_wrapped": true
+			},
+			"next": ""
+		},
+		"trust": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "You tell it everything. The words that stopped being words. The thing that lost its grip. The Mentor is quiet for so long you check the stone is still warm.",
+			"set": {
+				"cellar_stone_trust": true
+			},
+			"next": "trust2"
+		},
+		"trust2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Mentor",
+			"portrait": "cellar_mentor",
+			"text": "\"I've been holding that thread for you because I thought you needed catching.\" A soft, surprised laugh. \"I don't think you do. Not tonight. Go on. Finish it. I'll watch.\"",
+			"next": "start"
 		}
 	}
 }

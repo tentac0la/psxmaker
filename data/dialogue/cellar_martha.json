@@ -1,0 +1,260 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Oh, hello again.\" She lifts her cup in a little salute. \"There's more in the pot if you want it. It's stewed half to death, but it's warm.\"",
+			"if": "loop < 2",
+			"choices": [
+				{
+					"text": "Ask what she's humming.",
+					"next": "tune",
+					"if": "!cellar_martha_sang and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask what copying for CK was like.",
+					"next": "copy",
+					"if": "!cellar_martha_copy"
+				},
+				{
+					"text": "Ask what she'll do once the inn is fixed.",
+					"next": "after",
+					"if": "!cellar_martha_after"
+				},
+				{
+					"text": "Ask her, gently, to hum without the words.",
+					"next": "quiet",
+					"if": "(note_spread or languages_safe) and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask if she remembers how the rhyme ends.",
+					"next": "ending",
+					"if": "loop >= 2 and loop < 4 and !note_final_verse"
+				},
+				{
+					"text": "Leave her to her tea.",
+					"next": ""
+				}
+			],
+			"else": "again"
+		},
+		"again": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Oh, hello again.\" She tilts her head. \"Sorry, I keep thinking I've told you something already. Have I told you about the ledgers? I feel like I've told you about the ledgers.\" She laughs at herself. \"Cellar air. Have some tea.\"",
+			"choices": [
+				{
+					"text": "Ask what she's humming.",
+					"next": "tune",
+					"if": "!cellar_martha_sang and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask what copying for CK was like.",
+					"next": "copy",
+					"if": "!cellar_martha_copy"
+				},
+				{
+					"text": "Ask what she'll do once the inn is fixed.",
+					"next": "after",
+					"if": "!cellar_martha_after"
+				},
+				{
+					"text": "Ask her, gently, to hum without the words.",
+					"next": "quiet",
+					"if": "(note_spread or languages_safe) and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask if she remembers how the rhyme ends.",
+					"next": "ending",
+					"if": "loop >= 2 and loop < 4 and !note_final_verse"
+				},
+				{
+					"text": "Leave her to her tea.",
+					"next": ""
+				}
+			]
+		},
+		"menu": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "She settles back against the barrel and pulls her blanket over her knees.",
+			"choices": [
+				{
+					"text": "Ask what she's humming.",
+					"next": "tune",
+					"if": "!cellar_martha_sang and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask what copying for CK was like.",
+					"next": "copy",
+					"if": "!cellar_martha_copy"
+				},
+				{
+					"text": "Ask what she'll do once the inn is fixed.",
+					"next": "after",
+					"if": "!cellar_martha_after"
+				},
+				{
+					"text": "Ask her, gently, to hum without the words.",
+					"next": "quiet",
+					"if": "(note_spread or languages_safe) and !cellar_martha_quiet"
+				},
+				{
+					"text": "Ask if she remembers how the rhyme ends.",
+					"next": "ending",
+					"if": "loop >= 2 and loop < 4 and !note_final_verse"
+				},
+				{
+					"text": "Leave her to her tea.",
+					"next": ""
+				}
+			]
+		},
+		"tune": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"This? It's from one of the chapbooks. I must have copied it forty times; it just lives in my hands now.\" Without thinking about it, she sings a line under her breath: \"{verse_1}\"",
+			"set": {
+				"cellar_martha_sang": true
+			},
+			"rhyme": "verse_1",
+			"next": "tune2"
+		},
+		"tune2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "On the table, the sending stone ticks once. A thin line of frost blooms across it and fades.",
+			"if": "cellar_stone_reacted",
+			"next": "tune3",
+			"else": "tune3"
+		},
+		"tune3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Silly little thing. The children's books always had the catchiest ones. You'd copy a ledger and forget it by lunch, but a rhyme? It follows you home.\"",
+			"next": "menu"
+		},
+		"copy": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Quiet. Lovely, mostly. You get to know the hands of people who've been dead three hundred years. One clerk drew a tiny cat in the margin of every tax roll. Every one. I used to look forward to his cats.\"",
+			"set": {
+				"cellar_martha_copy": true
+			},
+			"next": "copy2"
+		},
+		"copy2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"The worst part was the ink. It gets everywhere. I found a smudge on my ear last week and I haven't copied anything in a month.\" She rubs her ear, checking.",
+			"next": "menu"
+		},
+		"after": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Sleep in a bed with legs, for a start. Then maybe go see my aunt on the coast. She keeps bees and opinions, and she's generous with both.\" She smiles into her tea. \"And write something of my own for once. Not a copy. I've never done that.\"",
+			"set": {
+				"cellar_martha_after": true
+			},
+			"next": "menu"
+		},
+		"quiet": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"Without the words?\" She considers you over the rim of her cup, and whatever she sees, she takes seriously. \"All right. Just the tune, then.\" She hums. It's only a melody now, and the cellar feels a little wider.",
+			"set": {
+				"cellar_martha_quiet": true
+			},
+			"next": "menu"
+		},
+		"ending": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "\"How it ends? There's a last verse, about the millstone. The children's books always had a moral at the bottom.\" She frowns. \"I could say it, if you want. Or write it out. I'm faster with a pen anyway.\"",
+			"choices": [
+				{
+					"text": "Ask her to say it aloud.",
+					"next": "ending_say"
+				},
+				{
+					"text": "Ask her to write it down in Elvish, not Common.",
+					"next": "ending_write",
+					"if": "languages_safe"
+				},
+				{
+					"text": "[Investigation] Ask for her copybook and find it yourself.",
+					"check": {
+						"skill": "investigation",
+						"dc": "medium",
+						"who": "player"
+					},
+					"success": "ending_find",
+					"failure": "ending_miss"
+				},
+				{
+					"text": "Never mind.",
+					"next": "menu"
+				}
+			]
+		},
+		"ending_say": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "She sets her cup down and recites it the way you'd read to a child, slow and kind: \"{verse_final}\"",
+			"rhyme": "verse_final",
+			"set": {
+				"note_final_verse": true
+			},
+			"next": "ending_after"
+		},
+		"ending_write": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Martha",
+			"portrait": "martha_scribe",
+			"text": "She writes it out in a neat, slanting Elvish hand, frowning at the trickier words. Not a sound in the cellar but the pen. She tears the page out and gives it to you. \"Odd request. I like odd requests.\"",
+			"set": {
+				"note_final_verse": true,
+				"note_written": true
+			},
+			"next": "menu"
+		},
+		"ending_find": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Her copybook is tidy and cross-referenced, a scrivener's book. The last verse is on the final page, under a tiny drawn cat. You copy it into your notebook without moving your lips.",
+			"set": {
+				"note_final_verse": true
+			},
+			"next": "menu"
+		},
+		"ending_miss": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Her copybook is three books' worth of other people's words. You lose the page somewhere between a ledger of grain prices and a lullaby. Martha takes it back with a sympathetic wince.",
+			"next": "menu"
+		},
+		"ending_after": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The sending stone shivers on the table. Somewhere far away, someone you trust draws a sharp breath.",
+			"if": "cellar_stone_reacted",
+			"next": "menu",
+			"else": "menu"
+		}
+	}
+}

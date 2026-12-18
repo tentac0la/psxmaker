@@ -76,6 +76,34 @@
 		"weapon_mastery": {
 			"enabled": true,
 			"_doc": "SRD 5.2.1 Weapon Mastery for barbarian, fighter, paladin, ranger, rogue (scripts/modules/weapon_mastery)."
+		},
+		"cellar": {
+			"enabled": true,
+			"_doc": "The cellar one-shot's curse (scripts/modules/cellar, docs/CELLAR.md). Acts only in adventures with flag adventure_cellar. Words come from data/cellar_rhyme.json.",
+			"room": "5e_cellar",
+			"stone": "SendingStone",
+			"stone_range": 4.0,
+			"travellers": {
+				"martha_scribe": 3,
+				"cellar_gail": 6,
+				"cellar_tomas": 9
+			},
+			"_travellers": "Who succumbs, in order, when their own heard-words counter reaches the number.",
+			"mentor_limit": 5,
+			"lu_un_edge": 8,
+			"satiation_min": 3,
+			"stress_peak": 5,
+			"max_loop": 4,
+			"per_loop": [
+				"cellar_",
+				"lu_un_infection",
+				"heard_millstone",
+				"5e_cellar_cleared"
+			],
+			"_per_loop": "Flags cleared at every reset (prefixes). Everything else (loop, Stress, mentor_infection, languages_safe, immune_*, lexicon_notes, note_*, plan_*) carries over.",
+			"reset_dialogue": "cellar_mentor_reset",
+			"bad_end": "cellar_mentor_lost",
+			"doomed": "cellar_doomed"
 		}
 	},
 	"approval": {
