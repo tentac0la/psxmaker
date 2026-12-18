@@ -215,7 +215,7 @@ static func validate() -> Array:
 			for ch in node.get("choices", []):
 				appr.append_array(ch.get("approve", {}).keys())
 			for aid in appr:
-				if not GameState.units_db.has(str(aid)):
+				if not GameState.units_db.has(str(aid).trim_prefix("approval_")):
 					p.append("dialogue %s/%s: approve '%s' not in units.json" % [f, n, aid])
 			for fid in node.get("from", []):
 				if not GameState.units_db.has(str(fid)):
@@ -274,7 +274,7 @@ static func validate() -> Array:
 				p.append("assets pack '%s': missing file %s (re-run the importer (PSX Room panel → Import))" % [pn, f])
 	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://art/models", "res://audio/sfx", "res://audio/music"]:
 		for f in _files_under(dir):
-			if not listed.has(f):
+			if not listed.has(f) and not _local_only(f):
 				p.append("%s: not in data/assets.json (import it with the importer (PSX Room panel → Import) so it is credited)" % f)
 	# props (scenery and object art)
 	var props := GameData.table("props")
@@ -510,6 +510,15 @@ static func _check_monster_sprites(p: Array) -> void:
 		var a = advs[aid]
 		if a is Dictionary and str(a.get("sprite_style", "")) not in ["", "billboard", "cutout"]:
 			p.append("adventures.json %s: sprite_style must be billboard or cutout" % aid)
+
+
+## data/assets.json "local_only": glob patterns for files kept on the owner's machine and never committed
+## (e.g. personal music that can't be redistributed). They are not required to be credited.
+static func _local_only(path: String) -> bool:
+	for pat in GameState.assets_db.get("local_only", []):
+		if path.matchn(str(pat)):
+			return true
+	return false
 
 
 static func _check_animations(p: Array) -> void:
