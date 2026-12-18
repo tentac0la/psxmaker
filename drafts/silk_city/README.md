@@ -76,3 +76,13 @@ New districts: `sc_weavers_streets` (market SW: weaving hall, workshops, dye hou
 Stand-ins: enchanted looms are `survival_workbench`, spiral pillars `nature_statue_column`, orange trees `nature_tree_oak`.
 
 The spiral pillars can be Kenney castle columns until there's a twisted-column model; the Silk Exchange interior plan on the whiteboard has their positions.
+
+## Not yet built
+
+Paused on 2026-12-18 after step 1 (PR #163, buildings and interiors) because CI on `main` fails at "Data + title boot": `[data] 6 problem(s)` from the "Start adjustment" commit (`data/dialogue/new_conversation.json` approves four `approval_*` units that don't exist, and two music files in `audio/music/` aren't in `data/assets.json`). Nothing can pass CI until those are fixed, so nothing was merged. Still to do:
+
+2. Moving crowds: ambient townsfolk per district by role, LPC looks by seed, density from data (40–60 per room, lower on phones), thinner at night, wander/route points.
+3. Barks: overheard lines near NPCs keyed by role, district, time and flags; `data/barks/*.json` tagged CLAUDE-DRAFT; a Barks section in the editor forms.
+4. Quests: The Patient House as a multi-stage arc with four branches and visible consequences; Worms in the Cheese with three endings; ten smaller quests across the layers.
+5. World map: a data-driven "landmark city" hook in the world generator placing the silk city on a coastal region (node into `sc_merchant_gate`, road link, factions in the esteem matrix); gen_example including it.
+6. `--silk-test`, CI step, COOKBOOK recipes (bark, landmark city), docs/REVIEW_SILK_CITY.md.
