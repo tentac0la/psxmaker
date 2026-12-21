@@ -1,0 +1,17 @@
+{
+	"_doc": "Main quest beat text from the worksheet's 'Main quest beats' sheet, keyed Path+Step (A1..A7, B1..B4, A/B5, A/B6, Fail-). Quest stages name their slot in \"text_slot\". Written by tools/import_silk_worksheet.py.",
+	"beats": {
+		"A1": "",
+		"A2": "",
+		"A3": "",
+		"A4": "",
+		"A/B5": "",
+		"A/B6": "",
+		"A7": "",
+		"B1": "",
+		"B2": "",
+		"B3": "",
+		"B4": "",
+		"Fail–": ""
+	}
+}

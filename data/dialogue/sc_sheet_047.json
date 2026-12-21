@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"_doc": "Worksheet SC-047 (tools/import_silk_worksheet.py writes this file; edit the worksheet).",
+	"folder": "Silk city worksheet",
+	"sheet_id": "SC-047",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Lady Serena LaGuerra",
+			"text": "[PLACEHOLDER SC-047 dialogue]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-047 leave]",
+					"next": ""
+				}
+			]
+		}
+	}
+}

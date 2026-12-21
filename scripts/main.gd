@@ -29,6 +29,7 @@ var active_camp: CampScene   # set while the long-rest scene runs
 var dev: DevOverlay
 var cutscenes: CutscenePlayer
 var events: EventRunner
+var city: CityLife      # barks, cats, crime (scripts/city/)
 var environment: Environment
 var sun: DirectionalLight3D
 var game_over: GameOverScreen
@@ -67,6 +68,9 @@ func _ready() -> void:
 	events = EventRunner.new()
 	events.main = self
 	add_child(events)
+	city = CityLife.new()
+	city.main = self
+	add_child(city)
 	Rules.flag_changed.connect(func(_f, _v): _check_condition_events.call_deferred())
 	dev = DevOverlay.new()
 	dev.main = self
@@ -504,6 +508,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	if not smoke_test and positions.is_empty():
 		GameState.save_game(party, "auto")   # autosave on entering a room
 	Audio.music(GameState.explore_music(id, room.music))
+	city.room_loaded(id)
 	await hud.fade(false)
 	mode = Mode.EXPLORE
 	_room_enter_events.call_deferred()
@@ -576,6 +581,10 @@ func all_units() -> Array:
 	if room:
 		out.append_array(room.get_units())
 	return out
+
+
+func exploring() -> bool:
+	return mode == Mode.EXPLORE
 
 
 func leader() -> Unit:

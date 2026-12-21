@@ -28,6 +28,11 @@ const INTERIOR_SPEC := {"sc_silk_exchange": "interior_tiled", "sc_palace_hall": 
 	"sc_harbour_office": "interior_stone", "sc_search_compound": "interior_stone", "sc_weaving_hall": "interior_wood",
 	"sc_reeling_house": "interior_wood"}
 
+## Crowd (room/name) -> its worksheet bark pool (data/barks.json); other crowds use "townsfolk", armoured ones "guard".
+const CROWD_BARK := {"sc_merchant_gate/Queue": "SC-008", "sc_market_square/MarketW": "SC-043",
+	"sc_market_square/MarketE": "SC-044", "sc_market_square/Fountain": "SC-045", "sc_weavers_streets/LaneW": "SC-060",
+	"sc_weavers_streets/LaneE": "SC-061", "sc_waterfront/Quay": "SC-068", "sc_waterfront/Dockers": "SC-069"}
+
 ## Room id -> display name (exit labels and the room title). Order = build order.
 const NAMES := {
 	"sc_merchant_gate": "Merchant gate", "sc_search_compound": "Search compound",
@@ -191,6 +196,7 @@ func _crowd(n: String, pos: Vector3, count: int, radius: float, wander := 0.5, a
 	c.wander = wander
 	c.seed = hash(str(room_root.name) + n) & 0xffff
 	c.armor = PackedStringArray(armor)
+	c.bark = "guard" if not armor.is_empty() else str(CROWD_BARK.get("%s/%s" % [room_root.name, n], "townsfolk"))
 	_marker_node(c, pos)
 
 

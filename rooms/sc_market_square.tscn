@@ -24,11 +24,11 @@ render_priority = 0
 shader = ExtResource("2_nworj")
 shader_parameter/albedo_tex = ExtResource("3_4215g")
 shader_parameter/tint = null
-shader_parameter/snap_resolution = 120.0
+shader_parameter/snap_resolution = null
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8q6t8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xyj7"]
 render_priority = 0
 shader = ExtResource("2_nworj")
 shader_parameter/albedo_tex = ExtResource("5_5biab")
@@ -37,7 +37,7 @@ shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5biab"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m201u"]
 render_priority = 0
 shader = ExtResource("2_nworj")
 shader_parameter/albedo_tex = ExtResource("9_rbpps")
@@ -46,7 +46,7 @@ shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[node name="sc_market_square" type="Node3D" unique_id=243352719]
+[node name="sc_market_square" type="Node3D" unique_id=2126663060]
 script = ExtResource("1_a4mly")
 music = "explore"
 ambient_color = Color(0.6901961, 0.65882355, 0.5647059, 1)
@@ -58,11 +58,11 @@ events = PackedStringArray()
 title = "Market square"
 camera_size = 20.0
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=386652154]
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=588875936]
 navigation_mesh = SubResource("NavigationMesh_nworj")
 metadata/built = true
 
-[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=128947589]
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=273897613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(80, 0.5, 60)
@@ -73,18 +73,18 @@ color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("3_4215g")
 metadata/built = true
 
-[node name="SilkExchangeFloor" type="CSGBox3D" parent="Geometry" unique_id=2077471530]
+[node name="SilkExchangeFloor" type="CSGBox3D" parent="Geometry" unique_id=539049300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -0.2, -24.5)
 use_collision = true
 size = Vector3(17.6, 0.44, 10.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="SilkExchange" type="Node3D" parent="Geometry" unique_id=638341108]
+[node name="SilkExchange" type="Node3D" parent="Geometry" unique_id=1241724973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -24.5)
 script = ExtResource("6_0ic6g")
 spec = "lonja"
@@ -92,25 +92,25 @@ size = Vector3(18, 9, 11)
 door_at = -2.0
 metadata/built = true
 
-[node name="SilkExchangePostA" type="Node3D" parent="Geometry" unique_id=1859702412]
+[node name="SilkExchangePostA" type="Node3D" parent="Geometry" unique_id=1203845592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="SilkExchangePostB" type="Node3D" parent="Geometry" unique_id=398299772]
+[node name="SilkExchangePostB" type="Node3D" parent="Geometry" unique_id=1619885435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="SilkExchangeLamp" type="Node3D" parent="Geometry" unique_id=1475694293]
+[node name="SilkExchangeLamp" type="Node3D" parent="Geometry" unique_id=305589980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 0, -18.2)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ExchangeTower" type="Node3D" parent="Geometry" unique_id=1294778693]
+[node name="ExchangeTower" type="Node3D" parent="Geometry" unique_id=1140886914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, -27)
 script = ExtResource("6_0ic6g")
 spec = "tower"
@@ -118,18 +118,18 @@ size = Vector3(5, 15, 6)
 floors = 5
 metadata/built = true
 
-[node name="TownHallFloor" type="CSGBox3D" parent="Geometry" unique_id=1008513296]
+[node name="TownHallFloor" type="CSGBox3D" parent="Geometry" unique_id=993845659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -0.2, -24.5)
 use_collision = true
 size = Vector3(17.6, 0.44, 10.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="TownHall" type="Node3D" parent="Geometry" unique_id=1068050100]
+[node name="TownHall" type="Node3D" parent="Geometry" unique_id=1397678789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -24.5)
 script = ExtResource("6_0ic6g")
 spec = "civic"
@@ -137,25 +137,25 @@ size = Vector3(18, 7.5, 11)
 door_at = -3.0
 metadata/built = true
 
-[node name="TownHallPostA" type="Node3D" parent="Geometry" unique_id=1164615975]
+[node name="TownHallPostA" type="Node3D" parent="Geometry" unique_id=1326952520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="TownHallPostB" type="Node3D" parent="Geometry" unique_id=44860951]
+[node name="TownHallPostB" type="Node3D" parent="Geometry" unique_id=831568712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="TownHallLamp" type="Node3D" parent="Geometry" unique_id=158919805]
+[node name="TownHallLamp" type="Node3D" parent="Geometry" unique_id=770102122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0, -18.2)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="TownHallTower" type="Node3D" parent="Geometry" unique_id=756513933]
+[node name="TownHallTower" type="Node3D" parent="Geometry" unique_id=782806341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, -27)
 script = ExtResource("6_0ic6g")
 spec = "tower"
@@ -163,18 +163,18 @@ size = Vector3(5, 12, 6)
 door_side = "none"
 metadata/built = true
 
-[node name="CathedralFloor" type="CSGBox3D" parent="Geometry" unique_id=2133782436]
+[node name="CathedralFloor" type="CSGBox3D" parent="Geometry" unique_id=265742799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 24.5)
 use_collision = true
 size = Vector3(17.6, 0.44, 10.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="Cathedral" type="Node3D" parent="Geometry" unique_id=244915725]
+[node name="Cathedral" type="Node3D" parent="Geometry" unique_id=1521965997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
 script = ExtResource("6_0ic6g")
 spec = "cathedral"
@@ -182,25 +182,25 @@ size = Vector3(18, 10, 11)
 door_side = "n"
 metadata/built = true
 
-[node name="CathedralPostA" type="Node3D" parent="Geometry" unique_id=1806636866]
+[node name="CathedralPostA" type="Node3D" parent="Geometry" unique_id=536212614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="CathedralPostB" type="Node3D" parent="Geometry" unique_id=1632929911]
+[node name="CathedralPostB" type="Node3D" parent="Geometry" unique_id=1833934098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 19)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="CathedralLamp" type="Node3D" parent="Geometry" unique_id=1128972379]
+[node name="CathedralLamp" type="Node3D" parent="Geometry" unique_id=1583055377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, 18.2)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="CathedralTowerW" type="Node3D" parent="Geometry" unique_id=74505758]
+[node name="CathedralTowerW" type="Node3D" parent="Geometry" unique_id=726610245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 26.5)
 script = ExtResource("6_0ic6g")
 spec = "bell_tower"
@@ -208,7 +208,7 @@ size = Vector3(5, 26, 7)
 door_side = "none"
 metadata/built = true
 
-[node name="CathedralTowerE" type="Node3D" parent="Geometry" unique_id=799728405]
+[node name="CathedralTowerE" type="Node3D" parent="Geometry" unique_id=432572514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 26.5)
 script = ExtResource("6_0ic6g")
 spec = "tower"
@@ -216,30 +216,30 @@ size = Vector3(5, 14, 7)
 door_side = "none"
 metadata/built = true
 
-[node name="CathedralFlagW" type="Node3D" parent="Geometry" unique_id=1271935089]
+[node name="CathedralFlagW" type="Node3D" parent="Geometry" unique_id=1596106002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 24, 27.5)
 script = ExtResource("7_yvsbu")
 prop = "castle_flag_pennant"
 metadata/built = true
 
-[node name="CathedralFlagE" type="Node3D" parent="Geometry" unique_id=335041818]
+[node name="CathedralFlagE" type="Node3D" parent="Geometry" unique_id=384566473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 24, 27.5)
 script = ExtResource("7_yvsbu")
 prop = "castle_flag_pennant"
 metadata/built = true
 
-[node name="ShopWNFloor" type="CSGBox3D" parent="Geometry" unique_id=618218097]
+[node name="ShopWNFloor" type="CSGBox3D" parent="Geometry" unique_id=933156552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, -0.2, -24)
 use_collision = true
 size = Vector3(10.6, 0.44, 11.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopWN" type="Node3D" parent="Geometry" unique_id=291766439]
+[node name="ShopWN" type="Node3D" parent="Geometry" unique_id=369564217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 0, -24)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -247,36 +247,36 @@ size = Vector3(11, 6, 12)
 door_side = "e"
 metadata/built = true
 
-[node name="ShopWNPostA" type="Node3D" parent="Geometry" unique_id=624646240]
+[node name="ShopWNPostA" type="Node3D" parent="Geometry" unique_id=1013173498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -25.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWNPostB" type="Node3D" parent="Geometry" unique_id=1894345238]
+[node name="ShopWNPostB" type="Node3D" parent="Geometry" unique_id=524520720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -22.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWNLamp" type="Node3D" parent="Geometry" unique_id=1548884685]
+[node name="ShopWNLamp" type="Node3D" parent="Geometry" unique_id=1959487575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.2, 0, -26.3)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopWN2Floor" type="CSGBox3D" parent="Geometry" unique_id=619982954]
+[node name="ShopWN2Floor" type="CSGBox3D" parent="Geometry" unique_id=1402178602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, -0.2, -9.5)
 use_collision = true
 size = Vector3(10.6, 0.44, 12.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopWN2" type="Node3D" parent="Geometry" unique_id=1476749771]
+[node name="ShopWN2" type="Node3D" parent="Geometry" unique_id=346531546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 0, -9.5)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -285,36 +285,36 @@ door_side = "e"
 door_at = 0.5
 metadata/built = true
 
-[node name="ShopWN2PostA" type="Node3D" parent="Geometry" unique_id=1635000579]
+[node name="ShopWN2PostA" type="Node3D" parent="Geometry" unique_id=2012603983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -10.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWN2PostB" type="Node3D" parent="Geometry" unique_id=1985501539]
+[node name="ShopWN2PostB" type="Node3D" parent="Geometry" unique_id=48383306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -7.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWN2Lamp" type="Node3D" parent="Geometry" unique_id=382128421]
+[node name="ShopWN2Lamp" type="Node3D" parent="Geometry" unique_id=507407617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.2, 0, -11.3)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopWSFloor" type="CSGBox3D" parent="Geometry" unique_id=617312498]
+[node name="ShopWSFloor" type="CSGBox3D" parent="Geometry" unique_id=9939032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, -0.2, 9.5)
 use_collision = true
 size = Vector3(10.6, 0.44, 12.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopWS" type="Node3D" parent="Geometry" unique_id=694572044]
+[node name="ShopWS" type="Node3D" parent="Geometry" unique_id=556566474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 0, 9.5)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -323,36 +323,36 @@ door_side = "e"
 door_at = -0.5
 metadata/built = true
 
-[node name="ShopWSPostA" type="Node3D" parent="Geometry" unique_id=1597071263]
+[node name="ShopWSPostA" type="Node3D" parent="Geometry" unique_id=1776132523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 7.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWSPostB" type="Node3D" parent="Geometry" unique_id=648349256]
+[node name="ShopWSPostB" type="Node3D" parent="Geometry" unique_id=1361932232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 10.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWSLamp" type="Node3D" parent="Geometry" unique_id=987216221]
+[node name="ShopWSLamp" type="Node3D" parent="Geometry" unique_id=177652052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.2, 0, 6.7)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopWS2Floor" type="CSGBox3D" parent="Geometry" unique_id=457270331]
+[node name="ShopWS2Floor" type="CSGBox3D" parent="Geometry" unique_id=1873268724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, -0.2, 24)
 use_collision = true
 size = Vector3(10.6, 0.44, 11.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopWS2" type="Node3D" parent="Geometry" unique_id=269486135]
+[node name="ShopWS2" type="Node3D" parent="Geometry" unique_id=610609143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 0, 24)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -360,36 +360,36 @@ size = Vector3(11, 6, 12)
 door_side = "e"
 metadata/built = true
 
-[node name="ShopWS2PostA" type="Node3D" parent="Geometry" unique_id=940827207]
+[node name="ShopWS2PostA" type="Node3D" parent="Geometry" unique_id=1707385768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 22.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWS2PostB" type="Node3D" parent="Geometry" unique_id=566655420]
+[node name="ShopWS2PostB" type="Node3D" parent="Geometry" unique_id=1939123786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, 25.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopWS2Lamp" type="Node3D" parent="Geometry" unique_id=1496498288]
+[node name="ShopWS2Lamp" type="Node3D" parent="Geometry" unique_id=813457602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.2, 0, 21.7)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopENFloor" type="CSGBox3D" parent="Geometry" unique_id=399743886]
+[node name="ShopENFloor" type="CSGBox3D" parent="Geometry" unique_id=247149028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, -0.2, -24)
 use_collision = true
 size = Vector3(10.6, 0.44, 11.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopEN" type="Node3D" parent="Geometry" unique_id=752088876]
+[node name="ShopEN" type="Node3D" parent="Geometry" unique_id=590323889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, -24)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -397,36 +397,36 @@ size = Vector3(11, 6, 12)
 door_side = "w"
 metadata/built = true
 
-[node name="ShopENPostA" type="Node3D" parent="Geometry" unique_id=1280742874]
+[node name="ShopENPostA" type="Node3D" parent="Geometry" unique_id=1052619328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -25.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopENPostB" type="Node3D" parent="Geometry" unique_id=1344396656]
+[node name="ShopENPostB" type="Node3D" parent="Geometry" unique_id=1559460818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -22.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopENLamp" type="Node3D" parent="Geometry" unique_id=423104916]
+[node name="ShopENLamp" type="Node3D" parent="Geometry" unique_id=317986382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, -26.3)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopEN2Floor" type="CSGBox3D" parent="Geometry" unique_id=580394544]
+[node name="ShopEN2Floor" type="CSGBox3D" parent="Geometry" unique_id=269128457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, -0.2, -9.5)
 use_collision = true
 size = Vector3(10.6, 0.44, 12.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopEN2" type="Node3D" parent="Geometry" unique_id=247560686]
+[node name="ShopEN2" type="Node3D" parent="Geometry" unique_id=503839160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, -9.5)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -435,36 +435,36 @@ door_side = "w"
 door_at = 0.5
 metadata/built = true
 
-[node name="ShopEN2PostA" type="Node3D" parent="Geometry" unique_id=1792367600]
+[node name="ShopEN2PostA" type="Node3D" parent="Geometry" unique_id=39389847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -10.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopEN2PostB" type="Node3D" parent="Geometry" unique_id=1922749246]
+[node name="ShopEN2PostB" type="Node3D" parent="Geometry" unique_id=113556542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -7.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopEN2Lamp" type="Node3D" parent="Geometry" unique_id=402119338]
+[node name="ShopEN2Lamp" type="Node3D" parent="Geometry" unique_id=634536260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, -11.3)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ShopESFloor" type="CSGBox3D" parent="Geometry" unique_id=744147374]
+[node name="ShopESFloor" type="CSGBox3D" parent="Geometry" unique_id=1653170446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, -0.2, 11.5)
 use_collision = true
 size = Vector3(10.6, 0.44, 16.6)
-material = SubResource("ShaderMaterial_8q6t8")
+material = SubResource("ShaderMaterial_0xyj7")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_5biab")
 metadata/built = true
 
-[node name="ShopES" type="Node3D" parent="Geometry" unique_id=1628406915]
+[node name="ShopES" type="Node3D" parent="Geometry" unique_id=1902040351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, 11.5)
 script = ExtResource("6_0ic6g")
 spec = "plaster_house"
@@ -473,174 +473,174 @@ door_side = "w"
 door_at = -0.5
 metadata/built = true
 
-[node name="ShopESPostA" type="Node3D" parent="Geometry" unique_id=703671264]
+[node name="ShopESPostA" type="Node3D" parent="Geometry" unique_id=73088889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 9.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopESPostB" type="Node3D" parent="Geometry" unique_id=1073613952]
+[node name="ShopESPostB" type="Node3D" parent="Geometry" unique_id=540971202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 12.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ShopESLamp" type="Node3D" parent="Geometry" unique_id=212469812]
+[node name="ShopESLamp" type="Node3D" parent="Geometry" unique_id=464334515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2, 0, 8.7)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="TavernSign" type="Node3D" parent="Geometry" unique_id=1671993422]
+[node name="TavernSign" type="Node3D" parent="Geometry" unique_id=1415115849]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.4, 0, 6.5)
 script = ExtResource("7_yvsbu")
 prop = "town_banner_red"
 metadata/built = true
 
-[node name="ConsulSign" type="Node3D" parent="Geometry" unique_id=764291202]
+[node name="ConsulSign" type="Node3D" parent="Geometry" unique_id=1148828427]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28.4, 0, -21.5)
 script = ExtResource("7_yvsbu")
 prop = "town_banner_green"
 metadata/built = true
 
-[node name="Fountain" type="Node3D" parent="Geometry" unique_id=1087699365]
+[node name="Fountain" type="Node3D" parent="Geometry" unique_id=938694391]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 script = ExtResource("7_yvsbu")
 prop = "town_fountain_center"
 metadata/built = true
 
-[node name="Pillory" type="CSGBox3D" parent="Geometry" unique_id=709265863]
+[node name="Pillory" type="CSGBox3D" parent="Geometry" unique_id=471716933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.6, -14)
 use_collision = true
 size = Vector3(2, 1.2, 2)
-material = SubResource("ShaderMaterial_5biab")
+material = SubResource("ShaderMaterial_m201u")
 script = ExtResource("4_8q6t8")
 color_a = Color(0.3529412, 0.3529412, 0.4, 1)
 color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("9_rbpps")
 metadata/built = true
 
-[node name="StallW0" type="Node3D" parent="Geometry" unique_id=1631689253]
+[node name="StallW0" type="Node3D" parent="Geometry" unique_id=920609952]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, -10)
 script = ExtResource("7_yvsbu")
 prop = "town_stall"
 metadata/built = true
 
-[node name="StallE0" type="Node3D" parent="Geometry" unique_id=1118626068]
+[node name="StallE0" type="Node3D" parent="Geometry" unique_id=477382859]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, -6)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_green"
 metadata/built = true
 
-[node name="StallW1" type="Node3D" parent="Geometry" unique_id=1520672489]
+[node name="StallW1" type="Node3D" parent="Geometry" unique_id=1388009141]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, -6)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_green"
 metadata/built = true
 
-[node name="StallE1" type="Node3D" parent="Geometry" unique_id=1356068983]
+[node name="StallE1" type="Node3D" parent="Geometry" unique_id=616654617]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, -2)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_red"
 metadata/built = true
 
-[node name="StallW2" type="Node3D" parent="Geometry" unique_id=479420217]
+[node name="StallW2" type="Node3D" parent="Geometry" unique_id=887728003]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, -2)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_red"
 metadata/built = true
 
-[node name="StallE2" type="Node3D" parent="Geometry" unique_id=633112645]
+[node name="StallE2" type="Node3D" parent="Geometry" unique_id=608422562]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, 2)
 script = ExtResource("7_yvsbu")
 prop = "town_stall"
 metadata/built = true
 
-[node name="StallW3" type="Node3D" parent="Geometry" unique_id=521611849]
+[node name="StallW3" type="Node3D" parent="Geometry" unique_id=949810748]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, 2)
 script = ExtResource("7_yvsbu")
 prop = "town_stall"
 metadata/built = true
 
-[node name="StallE3" type="Node3D" parent="Geometry" unique_id=1550169388]
+[node name="StallE3" type="Node3D" parent="Geometry" unique_id=22026120]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, 6)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_green"
 metadata/built = true
 
-[node name="StallW4" type="Node3D" parent="Geometry" unique_id=1275028392]
+[node name="StallW4" type="Node3D" parent="Geometry" unique_id=1583904535]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, 6)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_green"
 metadata/built = true
 
-[node name="StallE4" type="Node3D" parent="Geometry" unique_id=100875131]
+[node name="StallE4" type="Node3D" parent="Geometry" unique_id=1007729086]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, 10)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_red"
 metadata/built = true
 
-[node name="StallW5" type="Node3D" parent="Geometry" unique_id=1867296065]
+[node name="StallW5" type="Node3D" parent="Geometry" unique_id=368517736]
 transform = Transform3D(-6.9938224e-08, 0, 1.6, 0, 1.6, 0, -1.6, 0, -6.9938224e-08, -22, 0, 10)
 script = ExtResource("7_yvsbu")
 prop = "town_stall_red"
 metadata/built = true
 
-[node name="StallE5" type="Node3D" parent="Geometry" unique_id=1171178741]
+[node name="StallE5" type="Node3D" parent="Geometry" unique_id=1227202282]
 transform = Transform3D(-6.9938224e-08, 0, -1.6, 0, 1.6, 0, 1.6, 0, -6.9938224e-08, 22, 0, 14)
 script = ExtResource("7_yvsbu")
 prop = "town_stall"
 metadata/built = true
 
-[node name="Lantern0" type="Node3D" parent="Geometry" unique_id=1516397268]
+[node name="Lantern0" type="Node3D" parent="Geometry" unique_id=1498969676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 14)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="Lantern1" type="Node3D" parent="Geometry" unique_id=1142674452]
+[node name="Lantern1" type="Node3D" parent="Geometry" unique_id=479815920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 14)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="Lantern2" type="Node3D" parent="Geometry" unique_id=1380136826]
+[node name="Lantern2" type="Node3D" parent="Geometry" unique_id=535132875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 14)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="Lantern3" type="Node3D" parent="Geometry" unique_id=587583980]
+[node name="Lantern3" type="Node3D" parent="Geometry" unique_id=532006284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 14)
 script = ExtResource("7_yvsbu")
 prop = "town_lantern"
 metadata/built = true
 
-[node name="ForecourtPillar0" type="Node3D" parent="Geometry" unique_id=528489104]
+[node name="ForecourtPillar0" type="Node3D" parent="Geometry" unique_id=811484757]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -20, 0, -14.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ForecourtPillar1" type="Node3D" parent="Geometry" unique_id=1568863380]
+[node name="ForecourtPillar1" type="Node3D" parent="Geometry" unique_id=1930731531]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -16, 0, -14.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ForecourtPillar2" type="Node3D" parent="Geometry" unique_id=1042817995]
+[node name="ForecourtPillar2" type="Node3D" parent="Geometry" unique_id=1482440888]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -12, 0, -14.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="ForecourtPillar3" type="Node3D" parent="Geometry" unique_id=1287032745]
+[node name="ForecourtPillar3" type="Node3D" parent="Geometry" unique_id=585239994]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -8, 0, -14.5)
 script = ExtResource("7_yvsbu")
 prop = "town_pillar_stone"
 metadata/built = true
 
-[node name="SilkExchangeDoor" type="Marker3D" parent="." unique_id=436157285]
+[node name="SilkExchangeDoor" type="Marker3D" parent="." unique_id=376087069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -19.9)
 script = ExtResource("10_ueo7t")
 to_room = "sc_silk_exchange"
@@ -649,7 +649,7 @@ label = "Silk Exchange"
 radius = 1.2
 metadata/built = true
 
-[node name="TownHallDoor" type="Marker3D" parent="." unique_id=824791741]
+[node name="TownHallDoor" type="Marker3D" parent="." unique_id=1680378680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -19.9)
 script = ExtResource("10_ueo7t")
 to_room = "sc_town_hall"
@@ -658,7 +658,7 @@ label = "Town hall and courthouse"
 radius = 1.2
 metadata/built = true
 
-[node name="CathedralDoor" type="Marker3D" parent="." unique_id=2076537821]
+[node name="CathedralDoor" type="Marker3D" parent="." unique_id=1246851010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.9)
 script = ExtResource("10_ueo7t")
 to_room = "sc_cathedral"
@@ -667,7 +667,7 @@ label = "Cathedral of Light"
 radius = 1.2
 metadata/built = true
 
-[node name="ShopWNDoor" type="Marker3D" parent="." unique_id=119647821]
+[node name="ShopWNDoor" type="Marker3D" parent="." unique_id=1340346693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.9, 0, -24)
 script = ExtResource("10_ueo7t")
 to_room = "sc_shop_house"
@@ -676,7 +676,7 @@ label = "Shop-house"
 radius = 1.2
 metadata/built = true
 
-[node name="ShopWSDoor" type="Marker3D" parent="." unique_id=1922665810]
+[node name="ShopWSDoor" type="Marker3D" parent="." unique_id=217867025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.9, 0, 9)
 script = ExtResource("10_ueo7t")
 to_room = "sc_tavern"
@@ -685,7 +685,7 @@ label = "Tavern"
 radius = 1.2
 metadata/built = true
 
-[node name="ShopENDoor" type="Marker3D" parent="." unique_id=29084551]
+[node name="ShopENDoor" type="Marker3D" parent="." unique_id=1815878667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.9, 0, -24)
 script = ExtResource("10_ueo7t")
 to_room = "sc_consul_chambers"
@@ -694,7 +694,7 @@ label = "Teakmood consul chambers"
 radius = 1.2
 metadata/built = true
 
-[node name="Rood" type="Marker3D" parent="." unique_id=1702453242]
+[node name="Rood" type="Marker3D" parent="." unique_id=794990943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 2)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_rood"
@@ -703,7 +703,7 @@ role = "hold"
 dialogue = "sc_rood"
 metadata/built = true
 
-[node name="Iteakriven" type="Marker3D" parent="." unique_id=1284507760]
+[node name="Iteakriven" type="Marker3D" parent="." unique_id=1615271281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -12)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_iteakriven"
@@ -712,7 +712,7 @@ role = "hold"
 dialogue = "sc_iteakriven"
 metadata/built = true
 
-[node name="Gridge" type="Marker3D" parent="." unique_id=817864683]
+[node name="Gridge" type="Marker3D" parent="." unique_id=688770945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_gridge"
@@ -721,7 +721,7 @@ role = "hold"
 dialogue = "sc_gridge"
 metadata/built = true
 
-[node name="Hill" type="Marker3D" parent="." unique_id=159143987]
+[node name="Hill" type="Marker3D" parent="." unique_id=1821937427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_hill"
@@ -730,7 +730,7 @@ role = "hold"
 dialogue = "sc_hill"
 metadata/built = true
 
-[node name="Stone" type="Marker3D" parent="." unique_id=1646760792]
+[node name="Stone" type="Marker3D" parent="." unique_id=837553593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_stone"
@@ -739,7 +739,7 @@ role = "hold"
 dialogue = "sc_stone"
 metadata/built = true
 
-[node name="Stongraver" type="Marker3D" parent="." unique_id=915308858]
+[node name="Stongraver" type="Marker3D" parent="." unique_id=1707894492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 script = ExtResource("11_uxy7m")
 unit_id = "sc_stongraver"
@@ -748,72 +748,72 @@ role = "hold"
 dialogue = "sc_stongraver"
 metadata/built = true
 
-[node name="FromGate" type="Marker3D" parent="." unique_id=1961551638]
+[node name="FromGate" type="Marker3D" parent="." unique_id=1069491931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 0)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_gate"
 metadata/built = true
 
-[node name="Start" type="Marker3D" parent="." unique_id=528075489]
+[node name="Start" type="Marker3D" parent="." unique_id=1689954938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 0)
 script = ExtResource("12_a2l6v")
 metadata/built = true
 
-[node name="FromExchange" type="Marker3D" parent="." unique_id=1199511713]
+[node name="FromExchange" type="Marker3D" parent="." unique_id=636260806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -16)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_exchange"
 metadata/built = true
 
-[node name="FromTownHall" type="Marker3D" parent="." unique_id=1070686032]
+[node name="FromTownHall" type="Marker3D" parent="." unique_id=1015391253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_town_hall"
 metadata/built = true
 
-[node name="FromCathedral" type="Marker3D" parent="." unique_id=1561869822]
+[node name="FromCathedral" type="Marker3D" parent="." unique_id=1438533697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_cathedral"
 metadata/built = true
 
-[node name="FromShopHouse" type="Marker3D" parent="." unique_id=931599582]
+[node name="FromShopHouse" type="Marker3D" parent="." unique_id=176144581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -24)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_shop_house"
 metadata/built = true
 
-[node name="FromTavern" type="Marker3D" parent="." unique_id=1368997677]
+[node name="FromTavern" type="Marker3D" parent="." unique_id=372611391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 9)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_tavern"
 metadata/built = true
 
-[node name="FromConsul" type="Marker3D" parent="." unique_id=1014279746]
+[node name="FromConsul" type="Marker3D" parent="." unique_id=1253983129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -24)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_consul"
 metadata/built = true
 
-[node name="FromPalace" type="Marker3D" parent="." unique_id=1252585736]
+[node name="FromPalace" type="Marker3D" parent="." unique_id=757533860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 0)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_palace"
 metadata/built = true
 
-[node name="FromOutskirts" type="Marker3D" parent="." unique_id=67678162]
+[node name="FromOutskirts" type="Marker3D" parent="." unique_id=1455706971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 25)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_outskirts"
 metadata/built = true
 
-[node name="FromWeavers" type="Marker3D" parent="." unique_id=2026485815]
+[node name="FromWeavers" type="Marker3D" parent="." unique_id=94722485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 26)
 script = ExtResource("12_a2l6v")
 spawn_name = "from_weavers"
 metadata/built = true
 
-[node name="ToGate" type="Marker3D" parent="." unique_id=130656066]
+[node name="ToGate" type="Marker3D" parent="." unique_id=1854208940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.4, 0, 0)
 script = ExtResource("10_ueo7t")
 to_room = "sc_merchant_gate"
@@ -822,7 +822,7 @@ label = "Merchant gate"
 radius = 1.2
 metadata/built = true
 
-[node name="ToPalace" type="Marker3D" parent="." unique_id=1773963474]
+[node name="ToPalace" type="Marker3D" parent="." unique_id=207034713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.4, 0, 0)
 script = ExtResource("10_ueo7t")
 to_room = "sc_palace"
@@ -831,7 +831,7 @@ label = "Palace courtyard"
 radius = 1.2
 metadata/built = true
 
-[node name="ToOutskirts" type="Marker3D" parent="." unique_id=1152744139]
+[node name="ToOutskirts" type="Marker3D" parent="." unique_id=1404984272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 29.4)
 script = ExtResource("10_ueo7t")
 to_room = "sc_outskirts_east"
@@ -840,7 +840,7 @@ label = "East outskirts"
 radius = 1.2
 metadata/built = true
 
-[node name="ToWeavers" type="Marker3D" parent="." unique_id=203225453]
+[node name="ToWeavers" type="Marker3D" parent="." unique_id=287959532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 29.4)
 script = ExtResource("10_ueo7t")
 to_room = "sc_weavers_streets"
@@ -849,55 +849,59 @@ label = "Silk weavers' streets"
 radius = 1.2
 metadata/built = true
 
-[node name="MarketW" type="Node3D" parent="." unique_id=1345079882]
+[node name="MarketW" type="Node3D" parent="." unique_id=1230367995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 2)
 script = ExtResource("12_nworj")
 count = 10
 radius = 7.0
 seed = 49001
+bark = "SC-043"
 armor = PackedStringArray()
 metadata/built = true
 
-[node name="MarketE" type="Node3D" parent="." unique_id=1126805869]
+[node name="MarketE" type="Node3D" parent="." unique_id=1590557575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 2)
 script = ExtResource("12_nworj")
 count = 10
 radius = 7.0
 seed = 48983
+bark = "SC-044"
 armor = PackedStringArray()
 metadata/built = true
 
-[node name="Forecourt" type="Node3D" parent="." unique_id=930914054]
+[node name="Forecourt" type="Node3D" parent="." unique_id=866638038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -12)
 script = ExtResource("12_nworj")
 wander = 0.3
 seed = 30471
+bark = "townsfolk"
 armor = PackedStringArray()
 metadata/built = true
 
-[node name="Fountain" type="Node3D" parent="." unique_id=1773355378]
+[node name="Fountain" type="Node3D" parent="." unique_id=49393747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 9)
 script = ExtResource("12_nworj")
 wander = 0.6
 seed = 56306
+bark = "SC-045"
 armor = PackedStringArray()
 metadata/built = true
 
-[node name="ExchangeForecourt" type="Node3D" parent="." unique_id=2007674619]
+[node name="ExchangeForecourt" type="Node3D" parent="." unique_id=1274399340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -16.5)
 script = ExtResource("12_a4mly")
 kind = "tiles"
 size = Vector3(18, 0.04, 5)
 metadata/built = true
 
-[node name="FountainTiles" type="Node3D" parent="." unique_id=2046556941]
+[node name="FountainTiles" type="Node3D" parent="." unique_id=1159031496]
 script = ExtResource("12_a4mly")
 kind = "tiles"
 size = Vector3(9, 0.04, 9)
 tiles_per_meter = 0.5
 metadata/built = true
 
-[node name="SquareCrestW" type="Node3D" parent="." unique_id=1969459867]
+[node name="SquareCrestW" type="Node3D" parent="." unique_id=1305323593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.2, -13.9)
 script = ExtResource("12_a4mly")
 size = Vector3(1.2, 1.6, 0.1)

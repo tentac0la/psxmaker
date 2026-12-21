@@ -1,0 +1,291 @@
+{
+	"_doc": "Barks (scripts/city/barks.gd, docs/SILK_CITY_SYSTEMS.md): short floating lines over people and crowd sprites when the party passes within `range` metres. pools: {pool key: {situation id: [lines]}}; a pool key is a worksheet ID (SC-0xx), a unit id, or a role (guard, townsfolk, cat). speakers: unit id -> worksheet ID. roles: unit id -> role pool tried after the unit's own pool. situations: tried in order; the first whose `if` holds (Rules.eval condition; \"cat_nearby\" = a cat is in range; \"\" = always) and whose pool has a line wins. tools/import_silk_worksheet.py fills the pools from the owner's worksheet.",
+	"range": 5.0,
+	"cooldown": 14.0,
+	"room_cooldown": 3.0,
+	"seconds": 3.5,
+	"height": 2.3,
+	"color": "#fff4d8",
+	"fallback_pool": "townsfolk",
+	"situations": [
+		{
+			"id": "escape",
+			"if": "sc_escaped and sc_wanted"
+		},
+		{
+			"id": "wanted",
+			"if": "sc_wanted"
+		},
+		{
+			"id": "after_a",
+			"if": "sc_path_a_done"
+		},
+		{
+			"id": "after_b",
+			"if": "sc_path_b_done"
+		},
+		{
+			"id": "quest_vermin",
+			"if": "sc_vermin_active"
+		},
+		{
+			"id": "cat_nearby",
+			"if": "cat_nearby"
+		},
+		{
+			"id": "idle_night",
+			"if": "night"
+		},
+		{
+			"id": "idle_day",
+			"if": "!night"
+		},
+		{
+			"id": "party_passes",
+			"if": ""
+		},
+		{
+			"id": "arrest",
+			"if": "sc_arrest_now"
+		}
+	],
+	"speakers": {
+		"sc_gate_clerk": "SC-005",
+		"sc_gate_guard": "SC-006",
+		"sc_bat_knight": "SC-007",
+		"sc_myrtield": "SC-013",
+		"sc_gridgezeen": "SC-014",
+		"sc_tebrow": "SC-015",
+		"sc_longhhope": "SC-018",
+		"sc_teakmood": "SC-019",
+		"sc_stongraver": "SC-026",
+		"sc_iteakriven": "SC-030",
+		"sc_rood": "SC-039",
+		"sc_gridge": "SC-040",
+		"sc_hill": "SC-041",
+		"sc_stone": "SC-042",
+		"sc_laguerra": "SC-047",
+		"sc_stann": "SC-052",
+		"sc_stonghmark": "SC-071",
+		"sc_mount": "SC-072",
+		"sc_woodfor": "SC-076",
+		"sc_karra": "SC-079"
+	},
+	"roles": {
+		"sc_gate_guard": "guard"
+	},
+	"pools": {
+		"SC-005": {
+			"party_passes": [
+				"[PLACEHOLDER SC-005 bark]"
+			]
+		},
+		"SC-006": {
+			"party_passes": [
+				"[PLACEHOLDER SC-006 bark]"
+			]
+		},
+		"SC-007": {
+			"party_passes": [
+				"[PLACEHOLDER SC-007 bark]"
+			]
+		},
+		"SC-008": {
+			"party_passes": [
+				"[PLACEHOLDER SC-008 bark]"
+			]
+		},
+		"SC-013": {
+			"party_passes": [
+				"[PLACEHOLDER SC-013 bark]"
+			]
+		},
+		"SC-014": {
+			"party_passes": [
+				"[PLACEHOLDER SC-014 bark]"
+			]
+		},
+		"SC-015": {
+			"party_passes": [
+				"[PLACEHOLDER SC-015 bark]"
+			]
+		},
+		"SC-018": {
+			"party_passes": [
+				"[PLACEHOLDER SC-018 bark]"
+			]
+		},
+		"SC-019": {
+			"party_passes": [
+				"[PLACEHOLDER SC-019 bark]"
+			]
+		},
+		"SC-026": {
+			"party_passes": [
+				"[PLACEHOLDER SC-026 bark]"
+			]
+		},
+		"SC-030": {
+			"party_passes": [
+				"[PLACEHOLDER SC-030 bark]"
+			]
+		},
+		"SC-035": {
+			"party_passes": [
+				"[PLACEHOLDER SC-035 bark]"
+			]
+		},
+		"SC-039": {
+			"party_passes": [
+				"[PLACEHOLDER SC-039 bark]"
+			]
+		},
+		"SC-040": {
+			"party_passes": [
+				"[PLACEHOLDER SC-040 bark]"
+			]
+		},
+		"SC-041": {
+			"party_passes": [
+				"[PLACEHOLDER SC-041 bark]"
+			]
+		},
+		"SC-042": {
+			"party_passes": [
+				"[PLACEHOLDER SC-042 bark]"
+			]
+		},
+		"SC-043": {
+			"party_passes": [
+				"[PLACEHOLDER SC-043 bark]"
+			]
+		},
+		"SC-044": {
+			"party_passes": [
+				"[PLACEHOLDER SC-044 bark]"
+			]
+		},
+		"SC-045": {
+			"party_passes": [
+				"[PLACEHOLDER SC-045 bark]"
+			]
+		},
+		"SC-047": {
+			"party_passes": [
+				"[PLACEHOLDER SC-047 bark]"
+			]
+		},
+		"SC-050": {
+			"party_passes": [
+				"[PLACEHOLDER SC-050 bark]"
+			]
+		},
+		"SC-052": {
+			"party_passes": [
+				"[PLACEHOLDER SC-052 bark]"
+			]
+		},
+		"SC-060": {
+			"party_passes": [
+				"[PLACEHOLDER SC-060 bark]"
+			]
+		},
+		"SC-061": {
+			"party_passes": [
+				"[PLACEHOLDER SC-061 bark]"
+			]
+		},
+		"SC-063": {
+			"party_passes": [
+				"[PLACEHOLDER SC-063 bark]"
+			]
+		},
+		"SC-068": {
+			"party_passes": [
+				"[PLACEHOLDER SC-068 bark]"
+			]
+		},
+		"SC-069": {
+			"party_passes": [
+				"[PLACEHOLDER SC-069 bark]"
+			]
+		},
+		"SC-071": {
+			"party_passes": [
+				"[PLACEHOLDER SC-071 bark]"
+			]
+		},
+		"SC-072": {
+			"party_passes": [
+				"[PLACEHOLDER SC-072 bark]"
+			]
+		},
+		"SC-076": {
+			"party_passes": [
+				"[PLACEHOLDER SC-076 bark]"
+			]
+		},
+		"SC-079": {
+			"party_passes": [
+				"[PLACEHOLDER SC-079 bark]"
+			]
+		},
+		"SC-081": {
+			"party_passes": [
+				"[PLACEHOLDER SC-081 bark]"
+			]
+		},
+		"SC-082": {
+			"party_passes": [
+				"[PLACEHOLDER SC-082 bark]"
+			]
+		},
+		"SC-083": {
+			"party_passes": [
+				"[PLACEHOLDER SC-083 bark]"
+			]
+		},
+		"cat": {
+			"party_passes": [
+				"[PLACEHOLDER cat bark]"
+			]
+		},
+		"guard": {
+			"idle_day": [
+				"[PLACEHOLDER guard idle_day bark]"
+			],
+			"idle_night": [
+				"[PLACEHOLDER guard idle_night bark]"
+			],
+			"party_passes": [
+				"[PLACEHOLDER guard party_passes bark]"
+			],
+			"quest_vermin": [
+				"[PLACEHOLDER guard quest_vermin bark]"
+			],
+			"after_a": [
+				"[PLACEHOLDER guard after_a bark]"
+			],
+			"after_b": [
+				"[PLACEHOLDER guard after_b bark]"
+			],
+			"wanted": [
+				"[PLACEHOLDER guard wanted bark]"
+			],
+			"arrest": [
+				"[PLACEHOLDER guard arrest bark]"
+			],
+			"escape": [
+				"[PLACEHOLDER guard escape bark]"
+			],
+			"cat_nearby": [
+				"[PLACEHOLDER guard cat_nearby bark]"
+			]
+		},
+		"townsfolk": {
+			"party_passes": [
+				"[PLACEHOLDER townsfolk bark]"
+			]
+		}
+	}
+}

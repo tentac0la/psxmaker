@@ -498,6 +498,7 @@ static func validate() -> Array:
 	_check_biomes(p)
 	_check_sidequest_sources(p)
 	_check_monster_sprites(p)
+	_check_barks(p)
 	p.append_array(WorldgenLines.validate())
 	p.append_array(WorldgenPeople.validate_tables())
 	p.append_array(WorldgenPlay.validate_tables())
@@ -507,6 +508,37 @@ static func validate() -> Array:
 
 ## data/animations.json (scripts/battle_anim.gd): a sheet file or a sprites.json id, numbers, sfx id.
 ## data/biomes.json: textures must exist, props/buildings must be data/props.json ids, music/ambience audio ids.
+## data/barks.json: speakers and roles name units; pools are {situation: [lines]} with known situations; every
+## CrowdSpawn `bark` names a pool.
+static func _check_barks(p: Array) -> void:
+	var b: Dictionary = GameState.load_json("res://data/barks.json")
+	if b.is_empty():
+		return
+	var sits: Array = b.get("situations", []).map(func(s): return str(s.get("id", "")))
+	var pools: Dictionary = b.get("pools", {})
+	for key in ["speakers", "roles"]:
+		for uid in b.get(key, {}):
+			if not GameState.units_db.has(str(uid)):
+				p.append("barks.json %s: unknown unit '%s'" % [key, uid])
+	for uid in b.get("roles", {}):
+		if not pools.has(str(b["roles"][uid])):
+			p.append("barks.json roles %s: no pool '%s'" % [uid, b["roles"][uid]])
+	for k in pools:
+		if not pools[k] is Dictionary:
+			p.append("barks.json pool %s: must be {situation: [lines]}" % k)
+			continue
+		for sid in pools[k]:
+			if not str(sid) in sits:
+				p.append("barks.json pool %s: unknown situation '%s'" % [k, sid])
+			elif not pools[k][sid] is Array:
+				p.append("barks.json pool %s/%s: must be a list of lines" % [k, sid])
+	var rx := RegEx.create_from_string("\nbark = \"([^\"]*)\"")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		for m in rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			if m.get_string(1) != "" and not pools.has(m.get_string(1)):
+				p.append("room %s: crowd bark pool '%s' not in data/barks.json" % [rid, m.get_string(1)])
+
+
 static func _check_biomes(p: Array) -> void:
 	var biomes := GameState.load_json("res://data/biomes.json")
 	var props := GameState.load_json("res://data/props.json")

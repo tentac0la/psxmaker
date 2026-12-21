@@ -60,5 +60,35 @@ func run(m) -> void:
 			if u.faction == "player":
 				continue
 			ok("%s reach %s" % [id, u.name], _reach(from, u.global_position, 2.0))
+	await _barks()
 	print("[silk] RESULT fails=%d" % fails)
 	main.get_tree().quit()
+
+
+## Barks (data/barks.json): a named person and a crowd sprite each bark when the leader walks up.
+func _barks() -> void:
+	var b: Barks = main.city.barks
+	await main.load_room("sc_merchant_gate", "start")
+	var guard = main.room.get_units().filter(func(u): return u.unit_id == "sc_gate_clerk").front()
+	var before := b.shown
+	await _stand_near(guard)
+	await main.get_tree().create_timer(1.5).timeout
+	ok("bark: gate clerk", b.shown > before and b.last_line.contains("SC-005"), b.last_line)
+	await main.load_room("sc_market_square", "start")
+	var crowd = main.room.find_child("MarketW", true, false)
+	await main.get_tree().create_timer(1.0).timeout
+	for u in main.room.get_units():
+		u.global_position += Vector3(0, 0, 200)   # out of range: only the crowd may bark
+	before = b.shown
+	await _stand_near(crowd.people()[0])
+	await main.get_tree().create_timer(1.5).timeout
+	ok("bark: market crowd", b.shown > before and b.last_line.contains("SC-043"), b.last_line)
+
+
+func _stand_near(n: Node3D) -> void:
+	for p in main.party:
+		p.stop()
+		p.global_position = n.global_position + Vector3(1.2, 0, 0)
+	main.city.barks.room_changed()
+	main.city.barks._room_cd = 0.0
+	await main.get_tree().physics_frame

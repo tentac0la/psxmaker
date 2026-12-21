@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"_doc": "Worksheet SC-063 (tools/import_silk_worksheet.py writes this file; edit the worksheet).",
+	"folder": "Silk city worksheet",
+	"sheet_id": "SC-063",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Harbour master",
+			"text": "[PLACEHOLDER SC-063 dialogue]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-063 leave]",
+					"next": ""
+				}
+			]
+		}
+	}
+}
