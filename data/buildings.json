@@ -116,7 +116,8 @@
 		"tint": "#eecb8f",
 		"module": 2.5,
 		"windows": false,
-		"light": 1.15
+		"light": 1.15,
+		"banners": 1
 	},
 	"tower": {
 		"walls": "stone",
@@ -141,7 +142,8 @@
 		"roof": "crown",
 		"tint": "#c9c3b5",
 		"module": 2.5,
-		"windows": false
+		"windows": false,
+		"banners": 2
 	},
 	"interior_plaster": {
 		"walls": "plaster",

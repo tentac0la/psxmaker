@@ -28,6 +28,7 @@ const TESTS := {
 	"--cellar-test": "res://scripts/tests/cellar_test.gd",            # -- --adventure cellar --cellar-test
 	"--worldgen-test": "res://scripts/tests/worldgen_test.gd",        # -- --worldgen-test (generates the example campaign, plays it)
 	"--silk-test": "res://scripts/tests/silk_test.gd",                # -- --adventure silk_city --silk-test (exits and people reachable)
+	"--name-gen": "res://scripts/tests/name_gen_test.gd",             # -- --adventure silk_city --name-gen <seed> (markov_name draws)
 }
 
 var main: Main

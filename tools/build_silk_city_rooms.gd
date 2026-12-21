@@ -825,6 +825,8 @@ func _dress_sc_merchant_gate() -> void:
 	_crowd("Queue", Vector3(-31, 0, 0), 8, 4, 0.2)
 	_crowd("Yard", Vector3(4, 0, 12), 6, 8, 0.6)
 	_crowd("Guards", Vector3(-15, 0, 0), 2, 2, 0.0, ["leather", "plate"])
+	# the Bat of the Walls, in wright form, mending the north wall (CLAUDE-DRAFT, bat_knight.md)
+	_person("BatKnight", "sc_bat_knight", Vector3(-19.6, 0, -14))
 	_tex("ArchBeam", ASHLAR)
 	_tex("ArchPostN", ASHLAR)
 	_tex("ArchPostS", ASHLAR)
@@ -917,6 +919,7 @@ func _dress_sc_palace() -> void:
 		fr.position = tp
 		_add(room_root, fr)
 	_crest("PalaceCrest", Vector3(0, 5.6, -11.85), 0, 2.2)
+	_crest("InnerGateCrest", Vector3(-21.9, 3.5, 23.75), 90, 1.6)
 
 
 func _dress_sc_silk_exchange() -> void:

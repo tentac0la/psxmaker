@@ -1,0 +1,42 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: the war form's lines from bat_knight.md, in order, for crisis cutscenes the owner has yet to write (horde at the gate, coup in the palace, afterwards). Not reachable in play yet.",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchant gate",
+	"start": "gate",
+	"nodes": {
+		"gate": {
+			"text": "\"Close the inner gate. Everyone else, behind me.\"",
+			"choices": [
+				{
+					"text": "Continue.",
+					"next": "coup"
+				}
+			],
+			"speaker": "The Bat of the Walls",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"coup": {
+			"text": "\"These walls were raised for the city, not for you.\"",
+			"choices": [
+				{
+					"text": "Continue.",
+					"next": "after"
+				}
+			],
+			"speaker": "The Bat of the Walls",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"after": {
+			"text": "\"...You didn't see anything. Help me carry these stones.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Rook",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}

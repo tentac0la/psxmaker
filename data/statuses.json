@@ -532,5 +532,15 @@
 			"speed": -3
 		},
 		"desc": "Weapon mastery (Slow): -3 m speed."
+	},
+	"sc_war_form": {
+		"name": "War form",
+		"mods": {
+			"ac": 4,
+			"dmg": 4
+		},
+		"save_advantage": "str",
+		"desc": "Wall Shape war form: armoured knight in the city's colours. +4 AC (18 from the wright form's 14), +4 weapon damage (stands in for 1d8), advantage on Strength saves, temporary HP 2 x level.",
+		"draft": "CLAUDE-DRAFT"
 	}
 }
