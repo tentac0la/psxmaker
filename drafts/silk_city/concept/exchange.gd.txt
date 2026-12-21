@@ -1,0 +1,119 @@
+extends SceneTree
+const K := "res://art/models/kenney_fantasy_town/%s.glb"
+var world: Node3D
+var stone := StandardMaterial3D.new()
+var roofm := StandardMaterial3D.new()
+func piece(n: String, p: Vector3, rot: float = 0.0) -> void:
+	var s: Node3D = load(K % n).instantiate()
+	s.position = p + Vector3(0.5, 0, 0.5)
+	s.rotation.y = deg_to_rad(rot)
+	world.add_child(s)
+	if n.begins_with("wall") or n.begins_with("pillar"):
+		for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
+			for i in m.get_surface_override_material_count():
+				var src := m.mesh.surface_get_material(i)
+				if src is StandardMaterial3D:
+					var c: StandardMaterial3D = src.duplicate()
+					c.albedo_color = Color(0.93, 0.78, 0.56)
+					c.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+					m.set_surface_override_material(i, c)
+func box(p: Vector3, size: Vector3, mat: Material) -> void:
+	var m := MeshInstance3D.new()
+	var b := BoxMesh.new(); b.size = size; b.material = mat
+	m.mesh = b; m.position = p; world.add_child(m)
+# a walled block: x0..x1, z0..z1 cells, floors storeys; face pieces per storey
+func block(x0: int, z0: int, w: int, d: int, floors: int, ground_front: Array, upper: String, crown: bool) -> void:
+	for f in floors:
+		var y := float(f)
+		for x in w:
+			var gx := x0 + x
+			var front: String = (ground_front[x] if f == 0 else (upper if x % 2 == 1 else "wall"))
+			piece(front, Vector3(gx, y, z0 + d - 1), -90)    # south (+z) face
+			piece("wall" if x % 3 else "wall-window-small", Vector3(gx, y, z0), 90)  # north
+		for z in d:
+			piece("wall-window-stone" if (f > 0 and z % 2 == 1) else "wall", Vector3(x0 + w - 1, y, z0 + z), 0)
+			piece("wall-window-stone" if (f > 0 and z % 2 == 1) else "wall", Vector3(x0, y, z0 + z), 180)
+	box(Vector3(x0 + w / 2.0, floors + 0.03, z0 + d / 2.0), Vector3(w, 0.06, d), roofm)
+	# cornice + merlons (the Lonja's crowned battlements)
+	var top := float(floors) + 0.12
+	box(Vector3(x0 + w / 2.0, top, z0 + d / 2.0), Vector3(w + 0.16, 0.1, d + 0.16), roofm)
+	if crown:
+		var i := 0
+		for x in w * 3:
+			var px := x0 + (x + 0.5) / 3.0
+			if i % 2 == 0:
+				box(Vector3(px, top + 0.2, z0 + d + 0.02), Vector3(0.22, 0.3, 0.12), stone)
+				box(Vector3(px, top + 0.2, z0 - 0.02), Vector3(0.22, 0.3, 0.12), stone)
+			i += 1
+		for z in d * 3:
+			if z % 2 == 0:
+				var pz := z0 + (z + 0.5) / 3.0
+				box(Vector3(x0 + w + 0.02, top + 0.2, pz), Vector3(0.12, 0.3, 0.22), stone)
+				box(Vector3(x0 - 0.02, top + 0.2, pz), Vector3(0.12, 0.3, 0.22), stone)
+		# gargoyles at the corners
+		for c in [Vector2(x0, z0 + d), Vector2(x0 + w, z0 + d)]:
+			box(Vector3(c.x, top - 0.15, c.y + 0.15), Vector3(0.12, 0.1, 0.4), stone)
+func texmat(path: String, scale: Vector3) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	var img := Image.load_from_file(ProjectSettings.globalize_path(path))
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.uv1_triplanar = true; m.uv1_world_triplanar = true; m.uv1_scale = scale
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	return m
+func banner(p: Vector3, rot: float, h: float) -> void:
+	var q := MeshInstance3D.new(); var qm := QuadMesh.new(); qm.size = Vector2(h * 0.75, h)
+	var m := StandardMaterial3D.new(); m.albedo_texture = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://art/_concept/crest.png")))
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST; m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	qm.material = m; q.mesh = qm; q.position = p; q.rotation.y = deg_to_rad(rot); world.add_child(q)
+func _initialize():
+	stone.albedo_color = Color(0.82, 0.68, 0.48)
+	roofm.albedo_color = Color(0.38, 0.28, 0.22)
+	var vp := SubViewport.new(); vp.size = Vector2i(480, 270); vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.msaa_3d = Viewport.MSAA_DISABLED; vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	get_root().add_child(vp)
+	world = Node3D.new(); vp.add_child(world)
+	var env := WorldEnvironment.new(); var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR; e.background_color = Color(0.55, 0.72, 0.86)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(0.75, 0.7, 0.65); e.ambient_light_energy = 0.55
+	e.fog_enabled = false; env.environment = e; world.add_child(env)
+	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, -35, 0); sun.light_color = Color(1, 0.92, 0.78); sun.light_energy = 1.3; sun.shadow_enabled = true; world.add_child(sun)
+	# paving
+	var g := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(30, 20)
+	var gm := StandardMaterial3D.new(); gm.albedo_texture = load("res://art/textures/acg_paving/000.png"); gm.uv1_scale = Vector3(15, 10, 1); gm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	pm.material = gm; g.mesh = pm; g.position = Vector3(7, 0, 6); world.add_child(g)
+	# trade hall: 7 wide, 4 deep, 3 storeys, big round portal in the middle
+	block(0, 0, 7, 4, 3, ["wall", "wall-window-stone", "wall", "wall-doorway-round", "wall", "wall-window-stone", "wall"], "wall-window-round", true)
+	# tower: 2x2, 5 storeys
+	block(7, 1, 2, 2, 6, ["wall-door", "wall"], "wall-window-small", true)
+	# consulate: 4 wide, 3 deep, 2 storeys, arcaded top (pillars)
+	block(9, 1, 4, 3, 2, ["wall-window-shutters", "wall", "wall-doorway-square", "wall-window-shutters"], "wall-window-glass", true)
+	for x in 5:
+		box(Vector3(9.1 + x * 0.95, 2.45, 4.02), Vector3(0.1, 0.7, 0.1), stone)
+	# the spiral-column hint: a pillar by the portal
+	piece("pillar-stone", Vector3(2.6, 0, 4.1)); piece("pillar-stone", Vector3(3.4, 0, 4.1))
+	var az := texmat("res://art/_concept/azulejo.png", Vector3(0.7, 0.7, 0.7))
+	box(Vector3(3.5, 0.2, 4.04), Vector3(7.0, 0.4, 0.06), az)      # tiled plinth band, trade hall
+	box(Vector3(11, 0.2, 4.04), Vector3(4.0, 0.4, 0.06), az)       # consulate
+	box(Vector3(8, 0.2, 3.04), Vector3(2.0, 0.4, 0.06), az)        # tower
+	box(Vector3(3.5, 2.98, 4.04), Vector3(7.0, 0.14, 0.06), az)    # frieze under the battlements
+	box(Vector3(3.5, 0.01, 5.0), Vector3(3.0, 0.02, 2.0), az)      # tiled forecourt at the portal
+	banner(Vector3(8.0, 4.6, 3.06), 0, 1.4)                        # the city's crest on the tower
+	banner(Vector3(1.5, 2.0, 4.08), 0, 0.9); banner(Vector3(5.5, 2.0, 4.08), 0, 0.9)
+	# market in the plaza
+	var stalls := ["stall-red", "stall-green", "stall", "stall-red", "stall-green"]
+	for i in stalls.size():
+		piece(stalls[i], Vector3(1 + i * 2.2, 0, 6.6 + (i % 2) * 0.8), 180)
+	piece("cart", Vector3(11, 0, 6), 30)
+	piece("lantern", Vector3(0, 0, 5)); piece("lantern", Vector3(7, 0, 5)); piece("fountain-round", Vector3(13.5, 0, 7))
+	for i in 9:
+		var sp := Sprite3D.new(); sp.texture = load("res://art/sprites/%s.png" % ("merchant" if i % 3 else "m_guard"))
+		sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y; sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sp.hframes = 13; sp.vframes = 21; sp.frame = 10 * 13; sp.pixel_size = 1.15 / 64.0; sp.offset.y = 32.0; sp.position = Vector3(1.5 + i * 1.3, 0, 5.4 + (i * 7 % 5) * 0.5); world.add_child(sp)
+	var cam := Camera3D.new(); cam.projection = Camera3D.PROJECTION_ORTHOGONAL; cam.size = 11.5
+	world.add_child(cam); cam.look_at_from_position(Vector3(18, 13, 20), Vector3(6.5, 1.2, 3.5))
+	for i in 8: await process_frame
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	img.resize(1440, 810, Image.INTERPOLATE_NEAREST)
+	img.save_png("/tmp/concept/lonja.png")
+	quit()

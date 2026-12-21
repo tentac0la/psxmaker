@@ -1,0 +1,277 @@
+extends SceneTree
+# Concept renders of the silk city's rings. Scratch tool: -s tools/_city.gd -- <scene>
+const M := "res://art/models/%s.glb"
+const HONEY := Color(0.93, 0.78, 0.56)
+const WHITE := Color(1.0, 0.97, 0.9)
+const STRAW := Color(0.95, 0.8, 0.45)
+const GREY := Color(0.72, 0.7, 0.66)
+var world: Node3D
+var vp: SubViewport
+var mats := {}
+
+func tex(name: String, scale: float) -> StandardMaterial3D:
+	var key := name + str(scale)
+	if mats.has(key):
+		return mats[key]
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://art/_concept/%s.png" % name)))
+	m.uv1_triplanar = true; m.uv1_world_triplanar = true; m.uv1_scale = Vector3.ONE * scale
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mats[key] = m
+	return m
+
+func col(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new(); m.albedo_color = c
+	return m
+
+func put(path: String, p: Vector3, rot: float = 0.0, sc: float = 1.0, tint: Color = Color.WHITE) -> Node3D:
+	var s: Node3D = load(M % path).instantiate()
+	s.position = p; s.rotation.y = deg_to_rad(rot); s.scale = Vector3.ONE * sc
+	world.add_child(s)
+	if tint != Color.WHITE:
+		for mi: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
+			for i in mi.mesh.get_surface_count():
+				var src := mi.mesh.surface_get_material(i)
+				if src is StandardMaterial3D:
+					var c: StandardMaterial3D = src.duplicate()
+					c.albedo_color = c.albedo_color * tint
+					mi.set_surface_override_material(i, c)
+	return s
+
+func paint(n: Node3D, m: Material) -> void:
+	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = m
+
+func box(p: Vector3, size: Vector3, mat: Material) -> void:
+	var m := MeshInstance3D.new(); var b := BoxMesh.new(); b.size = size; b.material = mat
+	m.mesh = b; m.position = p; world.add_child(m)
+
+func ground(name: String, center: Vector3, size: Vector2, scale: float) -> void:
+	box(center + Vector3(0, -0.05, 0), Vector3(size.x, 0.1, size.y), tex(name, scale))
+
+func water(center: Vector3, size: Vector2) -> void:
+	var m := col(Color(0.2, 0.42, 0.55)); m.metallic_specular = 0.9; m.roughness = 0.15
+	box(center + Vector3(0, -0.12, 0), Vector3(size.x, 0.1, size.y), m)
+
+func banner(p: Vector3, rot: float, h: float) -> void:
+	var q := MeshInstance3D.new(); var qm := QuadMesh.new(); qm.size = Vector2(h * 0.75, h)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://art/_concept/crest.png")))
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST; m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	qm.material = m; q.mesh = qm; q.position = p; q.rotation.y = deg_to_rad(rot); world.add_child(q)
+
+func cloth(a: Vector3, b: Vector3, c: Color) -> void:   # a strip of drying silk between two points
+	var mid := (a + b) / 2.0
+	var m := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = Vector3(a.distance_to(b), 0.35, 0.02)
+	var mat := col(c); mat.cull_mode = BaseMaterial3D.CULL_DISABLED; bm.material = mat
+	m.mesh = bm; world.add_child(m); m.position = mid - Vector3(0, 0.17, 0)
+	m.look_at_from_position(m.position, m.position + (b - a).cross(Vector3.UP), Vector3.UP)
+
+# a house: kit walls on all four sides, `floors` high, with a choice of roof
+func house(x0: float, z0: float, w: int, d: int, floors: int, tint: Color, roof: String, fronts: Array = [], balcony: bool = false) -> void:
+	for f in floors:
+		var y := float(f)
+		for x in w:
+			var front: String = "wall"
+			if f == 0 and x < fronts.size():
+				front = fronts[x]
+			elif f > 0:
+				front = "wall-window-shutters" if (x + f) % 2 == 0 else "wall-window-small"
+			put("kenney_fantasy_town/" + front, Vector3(x0 + x + 0.5, y, z0 + d - 0.5), -90, 1.0, tint)
+			put("kenney_fantasy_town/wall", Vector3(x0 + x + 0.5, y, z0 + 0.5), 90, 1.0, tint)
+			if balcony and f == 1:
+				put("kenney_fantasy_town/balcony-wall-fence", Vector3(x0 + x + 0.5, y, z0 + d + 0.5), -90)
+		for z in d:
+			put("kenney_fantasy_town/wall" if z % 2 == 0 or f == 0 else "kenney_fantasy_town/wall-window-small", Vector3(x0 + w - 0.5, y, z0 + z + 0.5), 0, 1.0, tint)
+			put("kenney_fantasy_town/wall", Vector3(x0 + 0.5, y, z0 + z + 0.5), 180, 1.0, tint)
+	var top := float(floors)
+	match roof:
+		"thatch":
+			for x in w:
+				paint(put("kenney_fantasy_town/roof-high-gable", Vector3(x0 + x + 0.5, top, z0 + d / 2.0), 0, 1.0), tex("thatch", 1.5))
+		"tile":
+			for x in w:
+				paint(put("kenney_fantasy_town/roof-gable", Vector3(x0 + x + 0.5, top, z0 + d / 2.0), 0, 1.0), col(Color(0.72, 0.36, 0.22)))
+		"flat", "crown":
+			box(Vector3(x0 + w / 2.0, top + 0.04, z0 + d / 2.0), Vector3(w + 0.1, 0.08, d + 0.1), col(Color(0.5, 0.4, 0.32)))
+			if roof == "crown":
+				for i in w * 3:
+					if i % 2 == 0:
+						box(Vector3(x0 + (i + 0.5) / 3.0, top + 0.22, z0 + d + 0.02), Vector3(0.2, 0.3, 0.12), col(HONEY * 0.9))
+
+func people(n: int, center: Vector3, spread: Vector2, seed: int) -> void:
+	var rng := RandomNumberGenerator.new(); rng.seed = seed
+	var kinds := ["merchant", "merchant", "m_guard", "merchant"]
+	for i in n:
+		var sp := Sprite3D.new(); sp.texture = load("res://art/sprites/%s.png" % kinds[i % kinds.size()])
+		sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y; sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sp.hframes = 13; sp.vframes = 21; sp.frame = [10, 8, 9, 11][rng.randi() % 4] * 13
+		sp.pixel_size = 1.15 / 64.0; sp.offset.y = 32.0; sp.shaded = true
+		sp.position = center + Vector3(rng.randf_range(-spread.x, spread.x), 0, rng.randf_range(-spread.y, spread.y))
+		world.add_child(sp)
+
+func castle_tower(p: Vector3, mids: int, tint: Color) -> void:
+	put("kenney_castle/tower-square-base", p, 0, 1.0, tint)
+	for i in mids:
+		put("kenney_castle/tower-square-mid-windows" if i % 2 else "kenney_castle/tower-square-mid", p + Vector3(0, 1.0 + i, 0), 0, 1.0, tint)
+	put("kenney_castle/tower-square-top", p + Vector3(0, 1.0 + mids, 0), 0, 1.0, tint)
+
+# ---------------------------------------------------------------- scenes
+func scene_outskirts() -> Array:
+	ground("lpc_grass", Vector3(7, 0, 5), Vector2(34, 24), 1.5)
+	# irrigation ditches
+	water(Vector3(7, 0, 2.2), Vector2(30, 0.35)); water(Vector3(4.2, 0, 6), Vector2(0.35, 16))
+	# barracas: white walls, steep straw roofs
+	house(0, 3.5, 3, 2, 1, WHITE, "thatch", ["wall", "wall-door", "wall-window-shutters"])
+	house(9, 6, 2, 2, 1, WHITE, "thatch", ["wall-door", "wall-window-shutters"])
+	house(10.5, 0, 3, 2, 1, WHITE, "thatch", ["wall-window-shutters", "wall-door", "wall"])
+	# mulberry rows
+	for r in 3:
+		for t in 7:
+			put("kenney_nature/tree_default_dark", Vector3(5.2 + t * 0.9, 0, 3.2 + r * 1.1), t * 40, 1.0)
+	put("kenney_fantasy_town/watermill", Vector3(4.2, 0.6, 9.5), 90)
+	put("kenney_fantasy_town/fence", Vector3(0.5, 0, 6.2)); put("kenney_fantasy_town/fence", Vector3(1.5, 0, 6.2)); put("kenney_fantasy_town/fence", Vector3(2.5, 0, 6.2))
+	put("kenney_fantasy_town/cart", Vector3(7.5, 0, 7.8), 70)
+	# the city wall on the horizon
+	for i in 10:
+		put("kenney_castle/wall", Vector3(-3 + i, 0, -3.5), 0, 1.0, HONEY)
+	castle_tower(Vector3(2, 0, -3.5), 2, HONEY)
+	people(6, Vector3(6, 0, 6), Vector2(4, 2.5), 11)
+	return [Vector3(6, 0.8, 4), 11.5]
+
+func scene_gate() -> Array:
+	ground("acg_cobble", Vector3(5, 0, 6), Vector2(30, 22), 0.6)
+	# Serranos-style twin towers either side of the arch
+	for tx in [2.0, 6.0]:
+		for dx in 2:
+			for dz in 2:
+				castle_tower(Vector3(tx + dx, 0, 1 + dz), 3, HONEY)
+	# the arch between them
+	box(Vector3(4.5, 2.6, 1.5), Vector3(2, 1.2, 2), tex("ashlar", 1.0))
+	for i in 6:
+		box(Vector3(1.75 + i * 0.95, 4.5, 2.55), Vector3(0.22, 0.32, 0.12), col(HONEY * 0.9))
+	box(Vector3(4.5, 2.6, 2.52), Vector3(2.0, 0.05, 0.02), col(Color(0.3, 0.2, 0.12)))
+	banner(Vector3(4.5, 2.6, 2.54), 0, 0.9)
+	put("kenney_castle/metal-gate", Vector3(4.5, 0, 1.5), 90, 2.0, Color(0.6, 0.6, 0.6))
+	# curtain walls
+	for i in 4:
+		put("kenney_castle/wall", Vector3(-2.5 + i, 0, 1.5), 0, 1.0, HONEY)
+		put("kenney_castle/wall", Vector3(8.5 + i, 0, 1.5), 0, 1.0, HONEY)
+	# toll tables and the queue of carts
+	put("kenney_fantasy_town/stall-bench", Vector3(3, 0, 4), 0); put("kenney_fantasy_town/stall-red", Vector3(6.5, 0, 4.2), 180)
+	for i in 3:
+		put("kenney_fantasy_town/cart-high" if i % 2 else "kenney_fantasy_town/cart", Vector3(4.5 + (i % 2) * 0.3, 0, 5.5 + i * 1.4), 90)
+	put("kenney_pirate/crate", Vector3(2, 0, 6.2), 20, 0.5); put("kenney_pirate/barrel", Vector3(7.5, 0, 5.5), 0, 0.5)
+	people(10, Vector3(4.5, 0, 6.5), Vector2(3, 2.5), 22)
+	return [Vector3(4.5, 1.5, 3.5), 10.5]
+
+func scene_weavers() -> Array:
+	ground("acg_cobble", Vector3(5, 0, 4), Vector2(30, 20), 0.8)
+	# two rows of tall plaster houses facing a narrow lane (z = 3.4..4.6)
+	var tints := [WHITE, Color(1.0, 0.92, 0.8), Color(0.98, 0.88, 0.85), Color(0.95, 0.95, 0.85)]
+	var x := 0.0
+	for i in 4:
+		var w: int = [2, 3, 2, 2][i]
+		house(x, 0.4, w, 3, 3, tints[i], "tile", ["wall-door", "wall-window-shutters", "wall"], true)
+		x += w
+	for i in 9:
+		put("kenney_fantasy_town/wall-wood-half" if i % 3 else "kenney_fantasy_town/wall-half", Vector3(i + 0.5, 0, 5.2), 90, 1.0, WHITE)
+		if i % 2 == 0:
+			box(Vector3(i + 0.5, 1.2, 4.7), Vector3(0.08, 2.4, 0.08), tex("wood", 1.0))
+	# silk drying across the lane
+	var silks := [Color(0.75, 0.1, 0.15), Color(0.9, 0.75, 0.2), Color(0.2, 0.35, 0.7), Color(0.1, 0.55, 0.45), Color(0.6, 0.2, 0.55), Color(0.95, 0.95, 0.9)]
+	for i in 6:
+		var sx := 0.6 + i * 1.45
+		cloth(Vector3(sx, 2.3 - (i % 2) * 0.4, 3.45), Vector3(sx + 0.2, 2.3 - (i % 2) * 0.4, 4.7), silks[i])
+	put("kenney_fantasy_town/lantern", Vector3(2.5, 0, 3.55)); put("kenney_fantasy_town/lantern", Vector3(6.5, 0, 3.55))
+	put("kenney_pirate/barrel", Vector3(1.2, 0, 3.6), 0, 0.4); put("kenney_pirate/crate", Vector3(5.2, 0, 4.4), 15, 0.4)
+	people(8, Vector3(4.5, 0, 4.0), Vector2(4.5, 0.45), 33)
+	return [Vector3(4.5, 1.2, 4.0), 9.5]
+
+func scene_waterfront() -> Array:
+	ground("acg_paving", Vector3(4, 0, -1), Vector2(30, 10), 0.6)
+	water(Vector3(5, 0, 10), Vector2(40, 14))
+	# sea wall with battlements and cannon
+	box(Vector3(5, 0.45, 3.6), Vector3(16, 0.9, 0.6), tex("ashlar", 1.0))
+	for i in 24:
+		if i % 2 == 0:
+			box(Vector3(-2.8 + i * 0.66, 1.05, 3.8), Vector3(0.3, 0.3, 0.2), tex("ashlar", 1.0))
+	for cx in [0.0, 4.0, 8.0]:
+		put("kenney_pirate/cannon", Vector3(cx, 0.9, 3.4), 0, 0.45, Color(0.55, 0.55, 0.55))
+	castle_tower(Vector3(11.5, 0, 3.4), 2, GREY)
+	banner(Vector3(11.5, 2.6, 3.92), 0, 0.8)
+	# jetties and ships
+	for i in 3:
+		box(Vector3(2 + i * 3.5, 0.15, 6.3), Vector3(0.9, 0.12, 5.0), tex("wood", 1.0))
+	put("kenney_pirate/ship-large", Vector3(3.8, -0.25, 8), 90, 0.32)
+	put("kenney_pirate/ship-medium", Vector3(7.6, -0.25, 11), 80, 0.3)
+	put("kenney_pirate/boat-row-small", Vector3(10.5, -0.12, 6.5), 30, 0.4)
+	# warehouses behind the wall
+	house(-1, -2.5, 3, 2, 2, GREY, "flat", ["wall-doorway-square-wide", "wall-doorway-square-wide", "wall"])
+	house(3, -2.5, 4, 2, 2, Color(0.85, 0.8, 0.72), "tile", ["wall-door", "wall-doorway-square-wide", "wall-doorway-square-wide", "wall-window-shutters"])
+	for i in 5:
+		put("kenney_pirate/crate" if i % 2 else "kenney_pirate/barrel", Vector3(0.5 + i * 1.6, 0, 1.2 + (i % 2) * 0.6), i * 30, 0.4)
+	people(8, Vector3(4, 0, 1.6), Vector2(4, 1), 44)
+	return [Vector3(5, 0.5, 4), 12.5]
+
+func scene_cathedral() -> Array:
+	ground("acg_paving", Vector3(5, 0, 5), Vector2(30, 22), 0.6)
+	# nave with a tiled roof, crowned ends
+	house(0, 0, 6, 3, 3, HONEY, "tile", ["wall", "wall-window-stone", "wall-doorway-round", "wall-doorway-round", "wall-window-stone", "wall"])
+	# the eight-sided bell tower (hexagon kit stands in)
+	var p := Vector3(7.2, 0, 2)
+	put("kenney_castle/tower-hexagon-base", p, 0, 1.6, HONEY)
+	for i in 6:
+		put("kenney_castle/tower-hexagon-mid", p + Vector3(0, 2.1 + i * 0.74, 0), 0, 1.6, HONEY)
+	put("kenney_castle/tower-hexagon-top", p + Vector3(0, 2.1 + 6 * 0.74, 0), 0, 1.6, HONEY)
+	box(Vector3(3, 0.01, 4.6), Vector3(4, 0.02, 1.6), tex("azulejo", 0.7))
+	put("kenney_fantasy_town/fountain-round", Vector3(3, 0, 7.2))
+	put("kenney_fantasy_town/stall-green", Vector3(8, 0, 6.5), 200); put("kenney_fantasy_town/stall-red", Vector3(-0.5, 0, 6.5), 160)
+	people(9, Vector3(3.5, 0, 6), Vector2(4, 1.8), 55)
+	return [Vector3(4.5, 2.2, 3), 12.5]
+
+func scene_palace() -> Array:
+	ground("acg_paving", Vector3(5, 0, 5), Vector2(30, 22), 0.6)
+	var az := tex("azulejo", 0.7)
+	# U-shaped palace around a courtyard; ground floors clad in tile
+	house(0, 0, 9, 2, 3, HONEY, "crown", ["wall", "wall-window-stone", "wall", "wall-window-stone", "wall-doorway-round", "wall-window-stone", "wall", "wall-window-stone", "wall"])
+	house(0, 2, 2, 5, 2, HONEY, "crown")
+	house(7, 2, 2, 5, 2, HONEY, "crown")
+	box(Vector3(4.5, 0.75, 2.03), Vector3(9, 1.5, 0.06), az)
+	box(Vector3(2.03, 0.6, 4.5), Vector3(0.06, 1.2, 5), az)
+	box(Vector3(6.97, 0.6, 4.5), Vector3(0.06, 1.2, 5), az)
+	box(Vector3(4.5, 0.01, 4.5), Vector3(5, 0.02, 5), tex("azulejo", 0.5))
+	# arcade, fountain, orange trees in tubs
+	for i in 5:
+		put("kenney_fantasy_town/pillar-stone", Vector3(2.6 + i * 0.95, 0, 2.5), 0, 1.0, HONEY)
+	put("kenney_fantasy_town/fountain-round-detail", Vector3(4.5, 0, 4.6))
+	for tp in [Vector3(2.8, 0, 6.3), Vector3(6.2, 0, 6.3), Vector3(2.8, 0, 3.5), Vector3(6.2, 0, 3.5)]:
+		box(tp + Vector3(0, 0.15, 0), Vector3(0.4, 0.3, 0.4), col(Color(0.6, 0.3, 0.2)))
+		put("kenney_nature/tree_fat", tp + Vector3(0, 0.3, 0), 0, 0.7, Color(0.7, 1.0, 0.6))
+		for k in 5:
+			box(tp + Vector3(cos(k * 1.3) * 0.2, 0.75 + (k % 3) * 0.15, sin(k * 1.3) * 0.2), Vector3(0.07, 0.07, 0.07), col(Color(1.0, 0.55, 0.05)))
+	banner(Vector3(4.5, 2.2, 2.05), 0, 0.9)
+	people(4, Vector3(4.5, 0, 5.5), Vector2(1.5, 1), 66)
+	return [Vector3(4.5, 1.0, 3.5), 11.0]
+
+func _initialize():
+	var which: String = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else "gate"
+	vp = SubViewport.new(); vp.size = Vector2i(480, 270); vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	get_root().add_child(vp)
+	world = Node3D.new(); vp.add_child(world)
+	var env := WorldEnvironment.new(); var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR; e.background_color = Color(0.55, 0.72, 0.86)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(0.75, 0.7, 0.65); e.ambient_light_energy = 0.55
+	env.environment = e; world.add_child(env)
+	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, -35, 0); sun.light_color = Color(1, 0.92, 0.78); sun.light_energy = 1.3; sun.shadow_enabled = true; world.add_child(sun)
+	var r: Array = call("scene_" + which)
+	var target: Vector3 = r[0]
+	var cam := Camera3D.new(); cam.projection = Camera3D.PROJECTION_ORTHOGONAL; cam.size = r[1]
+	world.add_child(cam); cam.look_at_from_position(target + Vector3(11.5, 11.8, 16.5), target)
+	for i in 8: await process_frame
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	img.resize(1440, 810, Image.INTERPOLATE_NEAREST)
+	img.save_png("/tmp/concept/city_%s.png" % which)
+	quit()
