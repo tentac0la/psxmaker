@@ -259,5 +259,29 @@
 			"neutral": 0,
 			"friendly": -0.1
 		}
+	},
+	"sc_city": {
+		"name": "City of Seda",
+		"_doc": "City standing (docs/SILK_CITY_SYSTEMS.md): crime lowers it, the main quest raises it. Shared hook for worldgen reputation.",
+		"default_affinity": 0,
+		"hostile_below": -30,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_guild": {
+		"name": "Adventurers' Guild",
+		"_doc": "Guild standing: wielding the caravan item raises it.",
+		"default_affinity": 0,
+		"hostile_below": -30,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
 	}
 }

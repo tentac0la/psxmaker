@@ -1,0 +1,59 @@
+{
+	"_doc": "City life (scripts/city/, docs/SILK_CITY_SYSTEMS.md). cats: {worksheet ID: {room, start [x, z], wander m, tint, scale, sprite, if, flag, lead}}. A cat walks to the room's CatHole nodes now and then, vanishes and comes out of another. Petting plays the cat's \"pet\" bark (data/barks.json pool = its ID) and counts <flag>_petted. lead {\"if\": condition, \"to\": [x, z], \"flag\": name}: when petted while `if` holds, the cat leads the party to `to` and sets `flag` when the leader arrives (a sidequest hook). cat: shared settings.",
+	"cat": {
+		"sprite": "lpc_wolf",
+		"_sprite": "No cat sprite in the repo and no download possible here: the LPC wolf (art/sprites/CREDITS_creatures.md) scaled down and tinted stands in. Replace with a cat sheet in data/sprites.json.",
+		"scale": 0.6,
+		"speed": 1.6,
+		"wander": 6.0,
+		"pet_range": 1.6,
+		"hole_min": 12.0,
+		"hole_max": 25.0,
+		"hide_min": 2.0,
+		"hide_max": 5.0,
+		"lead_wait": 6.0,
+		"lead_arrive": 2.5
+	},
+	"cats": {
+		"SC-081": {
+			"room": "sc_market_square",
+			"start": [
+				8,
+				-10
+			],
+			"wander": 7.0,
+			"tint": "#ffc890",
+			"flag": "sc_cat_market",
+			"lead": {}
+		},
+		"SC-082": {
+			"room": "sc_waterfront",
+			"start": [
+				0,
+				-8
+			],
+			"wander": 8.0,
+			"tint": "#e0e0e8",
+			"flag": "sc_cat_waterfront",
+			"lead": {}
+		},
+		"SC-083": {
+			"room": "sc_weavers_streets",
+			"start": [
+				-10,
+				3
+			],
+			"wander": 7.0,
+			"tint": "#b0a8a0",
+			"flag": "sc_cat_weavers",
+			"lead": {}
+		}
+	},
+	"job_board": {
+		"_doc": "City sidequests the guild board lists (data/dialogue/sc_guild_board.json must have a choice for each).",
+		"sc_guild_board": [
+			"sc_q_debts",
+			"sc_q_heresy"
+		]
+	}
+}

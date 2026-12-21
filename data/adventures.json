@@ -716,7 +716,8 @@
 			"sc_mulberry_groves",
 			"sc_counting_house",
 			"sc_outskirts_west",
-			"sc_orphanage"
+			"sc_orphanage",
+			"sc_guild"
 		],
 		"flags": {
 			"chapter": 1
@@ -758,7 +759,8 @@
 			"sc_mulberry_groves": "outskirts",
 			"sc_counting_house": "interiors",
 			"sc_outskirts_west": "outskirts",
-			"sc_orphanage": "interiors"
+			"sc_orphanage": "interiors",
+			"sc_guild": "guild"
 		}
 	},
 	"cellar": {
