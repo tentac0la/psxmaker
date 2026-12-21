@@ -867,7 +867,7 @@ func _dress_sc_market_square() -> void:
 	_crowd("MarketW", Vector3(-17, 0, 2), 10, 7, 0.5)
 	_crowd("MarketE", Vector3(17, 0, 2), 10, 7, 0.5)
 	_crowd("Forecourt", Vector3(-13, 0, -12), 6, 4, 0.3)
-	_crowd("Fountain", Vector3(0, 0, 8), 6, 5, 0.6)
+	_crowd("Fountain", Vector3(7, 0, 9), 6, 4, 0.6)
 	_tiles("ExchangeForecourt", Vector3(-13, 0, -16.5), 18, 5)
 	_tiles("FountainTiles", Vector3(0, 0, 0), 9, 9, 0.5)
 	_crest("SquareCrestW", Vector3(-13, 3.2, -13.9), 0, 1.6)
@@ -915,7 +915,7 @@ func _dress_sc_palace() -> void:
 		fr.name = "Oranges%d%d" % [int(tp.x), int(tp.z)]
 		fr.kind = "fruit"
 		fr.color = Color(1.0, 0.55, 0.05)
-		fr.size = Vector3(0.8, 2.0, 0.8)
+		fr.size = Vector3(1.1, 2.1, 1.1)
 		fr.position = tp
 		_add(room_root, fr)
 	_crest("PalaceCrest", Vector3(0, 5.6, -11.85), 0, 2.2)
