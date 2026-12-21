@@ -283,5 +283,29 @@
 			"neutral": 0,
 			"friendly": -0.1
 		}
+	},
+	"sc_pirates": {
+		"name": "Pirates",
+		"_doc": "docs/WORLD.md: they have attacked the city before; the silk city main quest lowers this standing.",
+		"default_affinity": 0,
+		"hostile_below": -30,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
+	},
+	"sc_necromancers": {
+		"name": "Necromancers",
+		"_doc": "docs/WORLD.md: they have attacked the city before; the silk city main quest lowers this standing.",
+		"default_affinity": 0,
+		"hostile_below": -30,
+		"friendly_above": 15,
+		"price_mod": {
+			"hostile": 0.3,
+			"neutral": 0,
+			"friendly": -0.1
+		}
 	}
 }

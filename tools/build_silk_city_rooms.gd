@@ -38,7 +38,7 @@ const NAMES := {
 	"sc_merchant_gate": "Merchant gate", "sc_search_compound": "Search compound",
 	"sc_market_square": "Market square", "sc_silk_exchange": "Silk Exchange", "sc_cathedral": "Cathedral of Light",
 	"sc_town_hall": "Town hall and courthouse", "sc_shop_house": "Shop-house", "sc_tavern": "Tavern",
-	"sc_guild": "Adventurers' Guild", "sc_jail": "Town jail",
+	"sc_guild": "Adventurers' Guild", "sc_jail": "Town jail", "sc_caravan_road": "Road outside the walls",
 	"sc_consul_chambers": "Teakmood consul chambers",
 	"sc_palace": "Palace courtyard", "sc_palace_hall": "Palace hall",
 	"sc_weavers_streets": "Silk weavers' streets", "sc_weaving_hall": "Stann weaving hall",
@@ -490,6 +490,8 @@ func _sc_outskirts_east() -> void:
 	_pexit("ToCity", "sc_market_square", "from_outskirts", Vector3(-39.4, 0, 10))
 	_pexit("ToWaterfront", "sc_waterfront", "from_east", Vector3(-39.4, 0, 18))
 	_pexit("ToGroves", "sc_mulberry_groves", "from_outskirts", Vector3(-20, 0, -29.4))
+	_spawn("FromRoad", "from_road", Vector3(36, 0, 12))
+	_pexit("ToRoad", "sc_caravan_road", "from_city", Vector3(39.4, 0, 12))
 	_person("Woodfor", "sc_woodfor", Vector3(17, 0, 19))
 
 
@@ -757,6 +759,27 @@ func _sc_guild() -> void:
 	_prop("WeaponRack", "survival_workbench_anvil", Vector3(-7, 0, 0))
 
 
+## The road outside the walls (worksheet SC-080): the destroyed caravan, its survivor (a companion who joins
+## through the SC-080 hook) and the strongbox with the magic item (main quest step A/B 5).
+func _sc_caravan_road() -> void:
+	_begin("sc_caravan_road")
+	_mood("explore", Color("#a09880"), 0.6, 0.8, Color("#fff0d0"), Color("#506070"))
+	room_root.camera_size = 14.0
+	_ground("Ground", Vector3(0, -0.25, 0), Vector3(40, 0.5, 24), GRASS_SC)
+	_ground("Road", Vector3(0, -0.22, 0), Vector3(40, 0.5, 5), DIRT)
+	_prop("CartWheelA", "town_wheel", Vector3(-2, 0, 1), 30)
+	_prop("CartWheelB", "town_wheel", Vector3(1.5, 0, -1.5), 100)
+	for i in 4:
+		_prop("Spill%d" % i, "qrts_crate_stack2" if i % 2 else "pirate_barrel", Vector3(-5 + i * 2.6, 0, 2.6 - (i % 2) * 5))
+	var box := InteractableSpawn.new()
+	box.kind = "chest"
+	box.contents = "sc_caravan_relic:1"
+	_marker("Strongbox", box, Vector3(3, 0, 1.2))
+	_spawn("Start", "start", Vector3(-17, 0, 0))
+	_spawn("FromCity", "from_city", Vector3(-17, 0, 0))
+	_pexit("ToCity", "sc_outskirts_east", "from_road", Vector3(-19.4, 0, 0))
+
+
 ## The town jail under the town hall (scripts/city/crime.gd): a walled cell (spawn "cell") with its barred door
 ## (lockpick), the cats' gap in its wall (squeeze through) and the jail guard outside (bribe); the guardroom
 ## ("yard" spawn, where an escape puts the party) with the evidence chest, and the stairs up to the square.
@@ -803,6 +826,11 @@ func _sc_reeling_house() -> void:
 		_prop("CocoonSacks%d" % i, "qrts_crate_stack2", Vector3(-6 + i * 3, 0, 3.5))
 	_prop("BuyerTable", "dungeon_table", Vector3(5, 0, 2))
 	_person("Mount", "sc_mount", Vector3(-1, 0, -0.8))
+	# The vermin nest (main quest Path A, step 4): only while that stage is active.
+	for i in 4:
+		var rat := _unit("Vermin%d" % i, "giant_rat", Vector3(-6 + i * 3.5, 0, 2.5), "enemy", "aggressive")
+		rat.when = "quest_sc_main_a == 4"
+		rat.group = "sc_nest"
 	_person("Stonghmark", "sc_stonghmark", Vector3(5, 0, 0.6))
 
 

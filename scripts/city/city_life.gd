@@ -9,6 +9,7 @@ var main
 var barks: Barks
 var cats: CityCats
 var crime: CityCrime
+var hooks: CityHooks
 
 
 func _ready() -> void:
@@ -21,6 +22,9 @@ func _ready() -> void:
 	crime = CityCrime.new()
 	crime.main = main
 	add_child(crime)
+	hooks = CityHooks.new()
+	hooks.main = main
+	add_child(hooks)
 
 
 func room_loaded(id: String) -> void:
@@ -46,6 +50,7 @@ func _process(delta: float) -> void:
 	if main == null or main.room == null:
 		return
 	cats.tick(delta)
+	hooks.tick(delta)
 	var lead = main.leader()
 	var rng := float(barks.opt("range", 5.0)) + 1.0
 	barks.cat_near = lead != null and cats.nodes().any(func(n): return n.global_position.distance_to(lead.global_position) <= rng)

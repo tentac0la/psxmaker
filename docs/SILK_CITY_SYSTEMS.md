@@ -10,7 +10,8 @@ Every line slot ships as `[PLACEHOLDER SC-0xx ...]`, keyed by the worksheet ID
 | Road blink fix | #180 |
 | Regional music | #181 |
 | Guild, new NPCs, cats | #182 |
-| Crime and jail | #183 |
+| Crime and jail | #184 |
+| Main quest skeleton, `--silk-test`, this doc | #185 |
 
 ## Filling the worksheet and running the importer
 
@@ -172,12 +173,105 @@ tinted per cat. Swap in a CC0/CC BY cat sheet by adding it to `data/sprites.json
 
 ![jail](screens/silk/jail.png)
 
+## Main quest skeleton
+
+Two staged quests in the existing quest format, every text a placeholder (the importer fills stage text from the
+"Main quest beats" sheet through each stage's `text_slot`):
+
+| Quest | Stages (quest_<id> flag value) | Ends with |
+|---|---|---|
+| `sc_main_a` (Path A) | 1 arrive (A1), 2 audience (A2, small advance), 3 investigate: Silk Exchange, weaving hall, worm sheds (A3), 4 the vermin nest fight at the reeling house (A4, meagre pay), 5 caravan (A/B5), 6 sell or wield (A/B6), 7 report (A7) | LaGuerra's reward (300 gold), `sc_path_a_done` |
+| `sc_main_b` (Path B) | 1 Longhhope's approach (B1), 2 house jobs: counting house ledger, warehouse 2, noble wing (B2), 3 caravan (B3), 4 sell or wield, 5 report (B4) | comparable reward (300 gold) plus `sc_favour_longhhope`, `sc_path_b_done` |
+
+- Path A starts on arriving at the gate; taking Longhhope's offer (`sc_patron_b`) fails Path A and starts Path B.
+  Both fail on `sc_wanted` (crime).
+- **Nest fight**: four giant rats (SRD) spawn in the reeling house only while Path A is at stage 4; beating them
+  sets `sc_reeling_house_cleared`.
+- **Caravan**: `sc_caravan_road` ("Road outside the walls", east of the east outskirts). Its hook (SC-080) recruits
+  the existing **rogue** companion (`data/units.json` "rogue") and the strongbox holds the item.
+- **The item** `sc_caravan_relic`: an SRD-style accessory, name and description placeholders, with a clearly
+  marked **stub effect** (`_stub`: it borrows the Ring of Regeneration's `regen` passive until the owner defines it).
+- **Sell** (consul chambers' door, SC-034): the item goes, 1000 gold, city standing +10 ("major players in the
+  city"). **Wield** (guild's door, SC-033): the item stays equipped-ready, guild standing +15 ("major players among
+  adventurers").
+- **Report** (LaGuerra for A, Longhhope for B): city +15, palace +10, Pirates -15, Necromancers -15 (new factions
+  `sc_pirates`, `sc_necromancers`, named as in docs/WORLD.md).
+- **Hook points** (`scripts/city/hooks.gd`, data `data/city_life.json` "main_hooks"): one per worksheet row whose
+  "Main quest path" is filled, each with a dialogue slot `data/dialogue/sc_hook_<NNN>.json`. A hook on a person
+  replaces their dialogue while its condition holds; a hook on a place plays once per quest stage when the party
+  is in the room (or within 3 m of `at`). The hook dialogues set the progress flags the quests read.
+
+| ID | Path | Room | Trigger | Condition |
+|---|---|---|---|---|
+| SC-001 | A | sc_merchant_gate | room | `quest_sc_main_a == 1` |
+| SC-002 | B | sc_merchant_gate | room | `quest_sc_main_b >= 1 and quest_sc_main_b < 99` |
+| SC-003 | A/B | sc_merchant_gate | room | `(quest_sc_main_a == 1 or quest_sc_main_b == 1)` |
+| SC-004 | B | sc_search_compound | room | `quest_sc_main_b >= 1 and quest_sc_main_b < 99` |
+| SC-005 | A | sc_merchant_gate | sc_gate_clerk | `quest_sc_main_a == 1` |
+| SC-006 | A | sc_merchant_gate | sc_gate_guard | `quest_sc_main_a == 1` |
+| SC-007 | both | sc_merchant_gate | sc_bat_knight | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-009 | A | sc_outskirts_west | room | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-010 | B | sc_outskirts_west | room | `!sc_patron_b and quest_sc_main_a <= 2` |
+| SC-011 | both | sc_outskirts_west | room | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-012 | A | sc_orphanage | room | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-015 | A | sc_orphanage | sc_tebrow | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-016 | A/B | sc_market_square | room | `quest_sc_main_a == 3` |
+| SC-017 | B | sc_silk_exchange | room | `!sc_patron_b and quest_sc_main_a <= 2` |
+| SC-018 | B | sc_silk_exchange | sc_longhhope | `(sc_patron_b and quest_sc_main_b <= 1) or quest_sc_main_b == 5` |
+| SC-019 | B | sc_silk_exchange | sc_teakmood | `quest_sc_main_b == 2` |
+| SC-021 | A | sc_market_square | room | `quest_sc_main_a == 1` |
+| SC-022 | A | sc_town_hall | room | `quest_sc_main_a == 1` |
+| SC-024 | A | sc_market_square | room | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-025 | both | sc_cathedral | room | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-026 | A | sc_market_square | sc_stongraver | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-029 | A | sc_market_square | room | `quest_sc_main_a == 3` |
+| SC-030 | A | sc_shop_house | sc_iteakriven | `quest_sc_main_a == 3` |
+| SC-031 | both | sc_market_square | room | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-032 | both | sc_tavern | room | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-033 | both | sc_market_square | at [-28, -9] | `(quest_sc_main_a == 6 or quest_sc_main_b == 4)` |
+| SC-034 | both | sc_market_square | at [28, -24] | `(quest_sc_main_a == 6 or quest_sc_main_b == 4)` |
+| SC-043 | A | sc_market_square | room | `quest_sc_main_a == 3` |
+| SC-046 | A | sc_palace | room | `quest_sc_main_a == 2` |
+| SC-047 | A | sc_palace_hall | sc_laguerra | `(quest_sc_main_a == 2) or quest_sc_main_a == 7` |
+| SC-048 | B | sc_palace | room | `quest_sc_main_b == 2` |
+| SC-049 | A | sc_palace | room | `quest_sc_main_a >= 1 and quest_sc_main_a < 99` |
+| SC-051 | A | sc_weavers_streets | room | `quest_sc_main_a == 3` |
+| SC-052 | A | sc_weaving_hall | sc_stann | `quest_sc_main_a == 3` |
+| SC-060 | A | sc_weavers_streets | room | `quest_sc_main_a == 3` |
+| SC-061 | B | sc_weavers_streets | room | `quest_sc_main_b >= 1 and quest_sc_main_b < 99` |
+| SC-062 | both | sc_waterfront | room | `(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)` |
+| SC-066 | B | sc_waterfront | room | `quest_sc_main_b == 2` |
+| SC-070 | A | sc_outskirts_east | room | `quest_sc_main_a == 4` |
+| SC-071 | A/B | sc_reeling_house | sc_stonghmark | `quest_sc_main_a == 4` |
+| SC-077 | A | sc_mulberry_groves | room | `quest_sc_main_a == 3` |
+| SC-078 | B | sc_counting_house | room | `quest_sc_main_b == 2` |
+| SC-079 | B | sc_counting_house | sc_karra | `quest_sc_main_b == 2` |
+| SC-080 | both | sc_caravan_road | room | `(quest_sc_main_a == 5 or quest_sc_main_b == 3)` |
+
+## The test
+
+```
+godot --headless --path . --quit-after 200000 -- --adventure silk_city --silk-test
+```
+
+Walk check of every silk city room, then barks, music, guild, cats; **Path A** to the nest, the caravan, sell,
+report (`[silk] RESULT path_a PASS`); **Path B** with wield (`[silk] RESULT path_b PASS`); **crime**: incident,
+arrest, jail, save/load, escape, hostile guards, failed quests; then `[silk] RESULT fails=0`. The nest fight is
+real (the smoke AI plays the party), so it rolls dice. Screenshots: `xvfb-run -a godot --path .
+--rendering-driver opengl3 -- --adventure silk_city --silk-shots docs/screens/silk`.
+
 ## Placeholder slots by ID
 
 Guild board: `[PLACEHOLDER SC-033 job board]`, `[PLACEHOLDER SC-033 job <quest>]`, `[PLACEHOLDER SC-033 job taken]`,
 `[PLACEHOLDER SC-033 back to the board]`, `[PLACEHOLDER SC-033 leave board]`. Cat petting:
 `[PLACEHOLDER SC-081|082|083 pet]` (barks.json, situation `pet`). Guild master and tavern people: SC-033 and
 SC-032 bark pools and `sc_sheet_033.json` / `sc_sheet_032.json`.
+
+Main quest: `[PLACEHOLDER main A1]`..`[PLACEHOLDER main B4]` stage text and objectives in
+`data/quests/sc_main_a.json` / `sc_main_b.json` (filled by the importer from the beats); quest names and
+descriptions; `[PLACEHOLDER SC-0xx main <path>]`, `... continue`, `... done` (and `SC-047 main A7 report`,
+`SC-018 main B4 rise`) in each `sc_hook_<NNN>.json` listed above; the item's `[PLACEHOLDER caravan item name]`
+and description.
 
 Crime and jail: `[PLACEHOLDER SC-006 arrest]` and the arrest choices; `[PLACEHOLDER jail ...]` slots in
 `sc_jail_door`, `sc_jail_gap`, `sc_jail_guard`, `sc_jail_evidence`.
@@ -189,9 +283,22 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
 
 ## Limits
 
+- The silk city has no world map, so fleeing after a jailbreak means reaching the outskirts, groves or the
+  caravan road (`outside` in the crime data). When a world map is added, point an exit at `@world_map`.
+- Place hooks without `at` fire on entering their room at the right stage; the market square has several,
+  which play one after another. Give them `at` positions to spread them out.
+- No openly licensed regional music or cat sprite could be downloaded here (stand-ins documented above).
+- Path A and Path B are exclusive in play; the test runs B on a reset slate after A.
+
 - Night is the flag `night`; the city has no clock yet, so `idle_night` plays only when something sets it.
 - Existing silk city NPCs keep their earlier CLAUDE-DRAFT conversations; the `sc_sheet_*` stubs are used where
   data points at them.
+
+## Not yet built
+
+- A day/night clock for `idle_night` barks (the flag `night` is the hook).
+- A world map exit for the silk city (fleeing currently ends outside the walls).
+- Regional (Spanish/Mediterranean) tracks and a real cat sprite sheet (slots listed above).
 
 ## Choices I made
 
@@ -217,3 +324,14 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
 15. Escaping puts the party in the guardroom; the outskirts and groves count as outside the walls.
 16. Wanted is set at the incident (so quests fail at once), and guards turn hostile on sight only after an
     escape; surrendering keeps them neutral.
+17. Main quest stage flags are the evidence and job flags listed in the hook table; three pieces of evidence (A)
+    and three house jobs (B) are each required.
+18. Rewards: small advance 25 gold at the audience, meagre pay 20 gold at the nest, 300 gold and 300 XP for either
+    path, 1000 gold for selling; standing changes as listed in the main quest section.
+19. The recruitable caravan survivor is the existing `rogue` companion; the magic item's stub effect borrows the
+    `regen` passive.
+20. Longhhope's offer is taken at the Silk Exchange trading floor or the trickery shrine (SC-017, SC-010) while
+    Path A is no further than the audience, and taking it fails Path A.
+21. Sell and wield hooks sit at the consul chambers' and the guild's doors (`at`), so they don't both fire on
+    entering the square.
+22. The vermin are four SRD giant rats in the reeling house.

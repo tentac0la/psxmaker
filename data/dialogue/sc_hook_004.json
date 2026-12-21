@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"_doc": "Main quest hook for worksheet SC-004 (path B): plays when quest_sc_main_b >= 1 and quest_sc_main_b < 99. Text slots are the owner's.",
+	"folder": "Silk city main quest",
+	"sheet_id": "SC-004",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-004 main B]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-004 main continue]",
+					"next": "done"
+				}
+			]
+		},
+		"done": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-004 main B done]",
+			"choices": []
+		}
+	}
+}

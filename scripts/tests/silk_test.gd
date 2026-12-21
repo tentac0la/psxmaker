@@ -1,9 +1,13 @@
 extends RefCounted
-## Silk city walk check (docs/SILK_CITY_LOOK.md): loads every rooms/sc_*.tscn, and from the room's "start"
-## spawn checks the navmesh reaches every exit and every person (kit buildings must keep doors walkable), that
-## every exit's target room and spawn exist, and counts the kit buildings, dressing and crowd spawns.
-##     godot --headless --path . --quit-after 90000 -- --adventure silk_city --silk-test
-## Prints "[silk] <room> <what> PASS|FAIL" and "[silk] RESULT fails=N".
+## Silk city test (docs/SILK_CITY_LOOK.md, docs/SILK_CITY_SYSTEMS.md):
+##     godot --headless --path . --quit-after 200000 -- --adventure silk_city --silk-test
+## 1. Walk check: every rooms/sc_*.tscn from its "start" spawn reaches every exit and person; exit targets exist.
+## 2. Barks, regional music, the guild board and new people, cats (holes, petting, lead hook).
+## 3. Main quest Path A (arrive, hire, evidence, nest fight, caravan, sell, report) -> "[silk] RESULT path_a",
+##    then Path B on a fresh slate (approach, house jobs, caravan, wield, Longhhope rises) -> "[silk] RESULT path_b".
+## 4. Crime: incident, arrest, jail (confiscation, save/load), escape by a ruleset check, gear back, guards hostile
+##    on sight, city quests failed.
+## Prints "[silk] PASS|FAIL <what>" and finally "[silk] RESULT fails=N".
 
 var main
 var fails := 0
@@ -64,6 +68,8 @@ func run(m) -> void:
 	await _music()
 	await _guild()
 	await _cats()
+	await _path_a()
+	await _path_b()
 	await _crime()
 	print("[silk] RESULT fails=%d" % fails)
 	main.get_tree().quit()
@@ -112,7 +118,7 @@ func _guild() -> void:
 func _cats() -> void:
 	var cl: CityCats = main.city.cats
 	await main.load_room("sc_market_square", "start")
-	await main.get_tree().create_timer(0.5).timeout
+	await _drain()
 	ok("market cat", cl.cats.size() == 1 and cl.holes().size() >= 2, "cats=%d holes=%d" % [cl.cats.size(), cl.holes().size()])
 	var c: Dictionary = cl.cats[0]
 	c["hole_t"] = 0.0
@@ -146,6 +152,125 @@ func _cats() -> void:
 	for room in ["sc_waterfront", "sc_weavers_streets"]:
 		await main.load_room(room, "start")
 		ok("%s cat and holes" % room, cl.cats.size() == 1 and cl.holes().size() >= 2)
+
+
+## Plays any hook dialogues that open by themselves in this room (room hooks fire on entry).
+func _drain(seconds := 1.5) -> void:
+	var quiet := 0.0
+	while quiet < seconds:
+		await main.get_tree().create_timer(0.25).timeout
+		if Dialogue.active:
+			quiet = 0.0
+			await _drive("")
+		else:
+			quiet += 0.25
+
+
+func _go(room: String, spawn := "start") -> void:
+	if GameState.current_room != room:
+		await main.load_room(room, spawn)
+	await _drain()
+
+
+func _talk_to(unit_id: String) -> void:
+	var u = main.room.get_units().filter(func(x): return x.unit_id == unit_id).front()
+	main._talk(u)
+	await _drive("")
+	await _drain(1.0)
+
+
+func _stand_at(xz: Array) -> void:
+	await _leader_at(Vector3(float(xz[0]), 0, float(xz[1])))
+	await _drain(2.0)
+
+
+func _leader_at(p: Vector3) -> void:
+	for u in main.party:
+		u.stop()
+		u.global_position = p
+	await main.get_tree().physics_frame
+
+
+func _qa() -> int:
+	return int(GameState.get_flag("quest_sc_main_a", 0))
+
+
+func _qb() -> int:
+	return int(GameState.get_flag("quest_sc_main_b", 0))
+
+
+## Path A (worksheet beats A1-A7): arrive, LaGuerra hires, three pieces of evidence, the nest fight, the caravan
+## (companion + item), sell the item, report.
+func _path_a() -> void:
+	var gold0 := GameState.gold
+	var city0 := Factions.affinity("sc_city")
+	var pir0 := Factions.affinity("sc_pirates")
+	await _go("sc_merchant_gate")
+	ok("A1 started", _qa() >= 1, str(_qa()))
+	await _talk_to("sc_gate_clerk")
+	await _go("sc_palace_hall")
+	await _talk_to("sc_laguerra")
+	ok("A2 hired (advance paid)", _qa() == 3 and GameState.get_flag("sc_vermin_active", false), str(_qa()))
+	for room in ["sc_market_square", "sc_weavers_streets", "sc_mulberry_groves"]:
+		await _go(room)
+	ok("A3 evidence", _qa() == 4, str(_qa()))
+	await _go("sc_reeling_house")
+	var rats: Array = main.room.get_units().filter(func(u): return u.unit_id == "giant_rat")
+	ok("A4 nest spawned", rats.size() == 4, str(rats.size()))
+	await _leader_at(rats[0].global_position + Vector3(2, 0, 0))
+	for i in 1200:
+		await main.get_tree().create_timer(0.1).timeout
+		if GameState.get_flag("sc_reeling_house_cleared", false) and not main.combat.active:
+			break
+	ok("A4 nest cleared in a fight", GameState.get_flag("sc_reeling_house_cleared", false) and _qa() == 5, str(_qa()))
+	await _drain()
+	await _go("sc_caravan_road")
+	ok("A5 caravan: companion joins", "rogue" in GameState.roster and GameState.get_flag("sc_caravan_found", false))
+	var box = main.room.get_interactables().filter(func(it): return it.is_container()).front()
+	main.interact(box)
+	ok("A5 caravan: the item", GameState.count("sc_caravan_relic") == 1 and _qa() == 6, str(_qa()))
+	await _go("sc_market_square")
+	var g1 := GameState.gold
+	await _stand_at([28, -24])   # the consul chambers' door: sell
+	ok("A6 sold", GameState.get_flag("sc_item_sold", false) and GameState.count("sc_caravan_relic") == 0 and GameState.gold >= g1 + 1000 and _qa() == 7)
+	await _go("sc_palace_hall")
+	await _talk_to("sc_laguerra")
+	ok("A7 report: Path A done", _qa() == 99 and GameState.get_flag("sc_path_a_done", false))
+	ok("A rewards: gold, city up, pirates down", GameState.gold > gold0 + 1000 and Factions.affinity("sc_city") > city0 and Factions.affinity("sc_pirates") < pir0,
+		"gold %d->%d city %d->%d pirates %d->%d" % [gold0, GameState.gold, city0, Factions.affinity("sc_city"), pir0, Factions.affinity("sc_pirates")])
+	print("[silk] RESULT path_a %s" % ("PASS" if _qa() == 99 else "FAIL"))
+
+
+## Path B (beats B1-B4) on a fresh slate: Longhhope's approach, three house jobs, the caravan, wield, Longhhope rises.
+func _path_b() -> void:
+	for k in GameState.flags.keys():
+		if str(k).begins_with("sc_") and not str(k).begins_with("sc_cat") or str(k).begins_with("quest_sc_main"):
+			GameState.flags.erase(k)
+	GameState.quest_log.erase("sc_main_a")
+	GameState.quest_log.erase("sc_main_b")
+	GameState.room_state.erase("sc_caravan_road")
+	GameState.room_state.erase("sc_reeling_house")
+	var guild0 := Factions.affinity("sc_guild")
+	await _go("sc_silk_exchange")
+	ok("B1 approach", GameState.get_flag("sc_patron_b", false) and _qb() >= 1, "a=%d b=%d" % [_qa(), _qb()])
+	await _talk_to("sc_longhhope")
+	ok("B1 hired", _qb() == 2, str(_qb()))
+	await _go("sc_counting_house")
+	await _talk_to("sc_karra")
+	await _go("sc_waterfront")
+	await _go("sc_palace")
+	ok("B2 house jobs", _qb() == 3, str(_qb()))
+	await _go("sc_caravan_road")
+	var box = main.room.get_interactables().filter(func(it): return it.is_container()).front()
+	main.interact(box)
+	ok("B3 caravan and item", GameState.count("sc_caravan_relic") == 1 and _qb() == 4, str(_qb()))
+	await _go("sc_market_square")
+	await _stand_at([-28, -9])   # the guild's door: wield
+	ok("B3 wield", GameState.get_flag("sc_item_wielded", false) and GameState.count("sc_caravan_relic") == 1 and Factions.affinity("sc_guild") > guild0 and _qb() == 5)
+	await _go("sc_silk_exchange")
+	await _talk_to("sc_longhhope")
+	ok("B4 Longhhope rises (favour)", _qb() == 99 and GameState.get_flag("sc_favour_longhhope", false) and GameState.get_flag("sc_path_b_done", false))
+	print("[silk] RESULT path_b %s" % ("PASS" if _qb() == 99 else "FAIL"))
 
 
 ## Plays a dialogue by picking the first choice until it ends.

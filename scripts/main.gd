@@ -1057,6 +1057,8 @@ func _talk(npc: Unit) -> void:
 		return
 	if npc.dialogue_id == "@event":
 		return
+	if city.hooks.talk(npc):   # a main quest hook point (scripts/city/hooks.gd)
+		return
 	mode = Mode.DIALOGUE
 	for u in party:
 		u.stop()

@@ -1,0 +1,96 @@
+{
+	"format": 1,
+	"name": "[PLACEHOLDER main quest Path B name]",
+	"desc": "[PLACEHOLDER main quest Path B desc]",
+	"_doc": "Silk city main quest, Path B (worksheet 'Main quest beats' B1-B4).",
+	"start_if": "sc_patron_b",
+	"fail_if": "sc_wanted",
+	"stages": [
+		{
+			"id": "approach",
+			"text": "[PLACEHOLDER main B1]",
+			"text_slot": "B1",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main B1 objective 1]",
+					"done_if": "sc_b_hired"
+				}
+			],
+			"on_complete": {
+				"next_stage": "jobs"
+			}
+		},
+		{
+			"id": "jobs",
+			"text": "[PLACEHOLDER main B2]",
+			"text_slot": "B2",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main B2 objective 1]",
+					"done_if": "sc_b_job_ledger"
+				},
+				{
+					"text": "[PLACEHOLDER main B2 objective 2]",
+					"done_if": "sc_b_job_warehouse"
+				},
+				{
+					"text": "[PLACEHOLDER main B2 objective 3]",
+					"done_if": "sc_b_job_court"
+				}
+			],
+			"on_complete": {
+				"next_stage": "caravan"
+			}
+		},
+		{
+			"id": "caravan",
+			"text": "[PLACEHOLDER main B3]",
+			"text_slot": "B3",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main B3 objective 1]",
+					"done_if": "sc_caravan_found"
+				}
+			],
+			"on_complete": {
+				"next_stage": "choose"
+			}
+		},
+		{
+			"id": "choose",
+			"text": "[PLACEHOLDER main A/B6]",
+			"text_slot": "A/B6",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A/B6 objective 1]",
+					"done_if": "sc_item_sold or sc_item_wielded"
+				}
+			],
+			"on_complete": {
+				"next_stage": "report"
+			}
+		},
+		{
+			"id": "report",
+			"text": "[PLACEHOLDER main B4]",
+			"text_slot": "B4",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main B4 objective 1]",
+					"done_if": "sc_b_reported"
+				}
+			],
+			"on_complete": {
+				"next_stage": ""
+			}
+		}
+	],
+	"rewards": {
+		"set": {
+			"sc_path_b_done": true,
+			"sc_favour_longhhope": true
+		},
+		"gold": 300,
+		"xp": 300
+	}
+}

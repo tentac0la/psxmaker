@@ -63,7 +63,8 @@
 			"outside": [
 				"sc_outskirts_east",
 				"sc_outskirts_west",
-				"sc_mulberry_groves"
+				"sc_mulberry_groves",
+				"sc_caravan_road"
 			],
 			"guard_units": [
 				"sc_gate_guard",
@@ -85,5 +86,338 @@
 				"escaped": "sc_escaped"
 			}
 		}
+	},
+	"main_hooks": {
+		"_doc": "Main quest hook points (scripts/city/hooks.gd): one per worksheet row with a 'Main quest path'. A hook with \"unit\" plays its dialogue instead of the unit's own when you talk to it while `if` holds; any other plays once per quest stage when the party enters `room` (or comes within 3 m of \"at\" [x, z]) while `if` holds. (road outside) = sc_caravan_road; (roams) rows have none.",
+		"hooks": [
+			{
+				"id": "SC-001",
+				"path": "A",
+				"room": "sc_merchant_gate",
+				"if": "quest_sc_main_a == 1",
+				"dialogue": "sc_hook_001"
+			},
+			{
+				"id": "SC-002",
+				"path": "B",
+				"room": "sc_merchant_gate",
+				"if": "quest_sc_main_b >= 1 and quest_sc_main_b < 99",
+				"dialogue": "sc_hook_002"
+			},
+			{
+				"id": "SC-003",
+				"path": "A/B",
+				"room": "sc_merchant_gate",
+				"if": "(quest_sc_main_a == 1 or quest_sc_main_b == 1)",
+				"dialogue": "sc_hook_003"
+			},
+			{
+				"id": "SC-004",
+				"path": "B",
+				"room": "sc_search_compound",
+				"if": "quest_sc_main_b >= 1 and quest_sc_main_b < 99",
+				"dialogue": "sc_hook_004"
+			},
+			{
+				"id": "SC-005",
+				"path": "A",
+				"room": "sc_merchant_gate",
+				"if": "quest_sc_main_a == 1",
+				"dialogue": "sc_hook_005",
+				"unit": "sc_gate_clerk"
+			},
+			{
+				"id": "SC-006",
+				"path": "A",
+				"room": "sc_merchant_gate",
+				"if": "quest_sc_main_a == 1",
+				"dialogue": "sc_hook_006",
+				"unit": "sc_gate_guard"
+			},
+			{
+				"id": "SC-007",
+				"path": "both",
+				"room": "sc_merchant_gate",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_007",
+				"unit": "sc_bat_knight"
+			},
+			{
+				"id": "SC-009",
+				"path": "A",
+				"room": "sc_outskirts_west",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_009"
+			},
+			{
+				"id": "SC-010",
+				"path": "B",
+				"room": "sc_outskirts_west",
+				"if": "!sc_patron_b and quest_sc_main_a <= 2",
+				"dialogue": "sc_hook_010"
+			},
+			{
+				"id": "SC-011",
+				"path": "both",
+				"room": "sc_outskirts_west",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_011"
+			},
+			{
+				"id": "SC-012",
+				"path": "A",
+				"room": "sc_orphanage",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_012"
+			},
+			{
+				"id": "SC-015",
+				"path": "A",
+				"room": "sc_orphanage",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_015",
+				"unit": "sc_tebrow"
+			},
+			{
+				"id": "SC-016",
+				"path": "A/B",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_016"
+			},
+			{
+				"id": "SC-017",
+				"path": "B",
+				"room": "sc_silk_exchange",
+				"if": "!sc_patron_b and quest_sc_main_a <= 2",
+				"dialogue": "sc_hook_017"
+			},
+			{
+				"id": "SC-018",
+				"path": "B",
+				"room": "sc_silk_exchange",
+				"if": "(sc_patron_b and quest_sc_main_b <= 1) or quest_sc_main_b == 5",
+				"dialogue": "sc_hook_018",
+				"unit": "sc_longhhope"
+			},
+			{
+				"id": "SC-019",
+				"path": "B",
+				"room": "sc_silk_exchange",
+				"if": "quest_sc_main_b == 2",
+				"dialogue": "sc_hook_019",
+				"unit": "sc_teakmood"
+			},
+			{
+				"id": "SC-021",
+				"path": "A",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a == 1",
+				"dialogue": "sc_hook_021"
+			},
+			{
+				"id": "SC-022",
+				"path": "A",
+				"room": "sc_town_hall",
+				"if": "quest_sc_main_a == 1",
+				"dialogue": "sc_hook_022"
+			},
+			{
+				"id": "SC-024",
+				"path": "A",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_024"
+			},
+			{
+				"id": "SC-025",
+				"path": "both",
+				"room": "sc_cathedral",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_025"
+			},
+			{
+				"id": "SC-026",
+				"path": "A",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_026",
+				"unit": "sc_stongraver"
+			},
+			{
+				"id": "SC-029",
+				"path": "A",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_029"
+			},
+			{
+				"id": "SC-030",
+				"path": "A",
+				"room": "sc_shop_house",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_030",
+				"unit": "sc_iteakriven"
+			},
+			{
+				"id": "SC-031",
+				"path": "both",
+				"room": "sc_market_square",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_031"
+			},
+			{
+				"id": "SC-032",
+				"path": "both",
+				"room": "sc_tavern",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_032"
+			},
+			{
+				"id": "SC-033",
+				"path": "both",
+				"room": "sc_market_square",
+				"if": "(quest_sc_main_a == 6 or quest_sc_main_b == 4)",
+				"dialogue": "sc_hook_033",
+				"at": [
+					-28,
+					-9
+				]
+			},
+			{
+				"id": "SC-034",
+				"path": "both",
+				"room": "sc_market_square",
+				"if": "(quest_sc_main_a == 6 or quest_sc_main_b == 4)",
+				"dialogue": "sc_hook_034",
+				"at": [
+					28,
+					-24
+				]
+			},
+			{
+				"id": "SC-043",
+				"path": "A",
+				"room": "sc_market_square",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_043"
+			},
+			{
+				"id": "SC-046",
+				"path": "A",
+				"room": "sc_palace",
+				"if": "quest_sc_main_a == 2",
+				"dialogue": "sc_hook_046"
+			},
+			{
+				"id": "SC-047",
+				"path": "A",
+				"room": "sc_palace_hall",
+				"if": "(quest_sc_main_a == 2) or quest_sc_main_a == 7",
+				"dialogue": "sc_hook_047",
+				"unit": "sc_laguerra"
+			},
+			{
+				"id": "SC-048",
+				"path": "B",
+				"room": "sc_palace",
+				"if": "quest_sc_main_b == 2",
+				"dialogue": "sc_hook_048"
+			},
+			{
+				"id": "SC-049",
+				"path": "A",
+				"room": "sc_palace",
+				"if": "quest_sc_main_a >= 1 and quest_sc_main_a < 99",
+				"dialogue": "sc_hook_049"
+			},
+			{
+				"id": "SC-051",
+				"path": "A",
+				"room": "sc_weavers_streets",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_051"
+			},
+			{
+				"id": "SC-052",
+				"path": "A",
+				"room": "sc_weaving_hall",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_052",
+				"unit": "sc_stann"
+			},
+			{
+				"id": "SC-060",
+				"path": "A",
+				"room": "sc_weavers_streets",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_060"
+			},
+			{
+				"id": "SC-061",
+				"path": "B",
+				"room": "sc_weavers_streets",
+				"if": "quest_sc_main_b >= 1 and quest_sc_main_b < 99",
+				"dialogue": "sc_hook_061"
+			},
+			{
+				"id": "SC-062",
+				"path": "both",
+				"room": "sc_waterfront",
+				"if": "(quest_sc_main_a >= 1 and quest_sc_main_a < 99) or (quest_sc_main_b >= 1 and quest_sc_main_b < 99)",
+				"dialogue": "sc_hook_062"
+			},
+			{
+				"id": "SC-066",
+				"path": "B",
+				"room": "sc_waterfront",
+				"if": "quest_sc_main_b == 2",
+				"dialogue": "sc_hook_066"
+			},
+			{
+				"id": "SC-070",
+				"path": "A",
+				"room": "sc_outskirts_east",
+				"if": "quest_sc_main_a == 4",
+				"dialogue": "sc_hook_070"
+			},
+			{
+				"id": "SC-071",
+				"path": "A/B",
+				"room": "sc_reeling_house",
+				"if": "quest_sc_main_a == 4",
+				"dialogue": "sc_hook_071",
+				"unit": "sc_stonghmark"
+			},
+			{
+				"id": "SC-077",
+				"path": "A",
+				"room": "sc_mulberry_groves",
+				"if": "quest_sc_main_a == 3",
+				"dialogue": "sc_hook_077"
+			},
+			{
+				"id": "SC-078",
+				"path": "B",
+				"room": "sc_counting_house",
+				"if": "quest_sc_main_b == 2",
+				"dialogue": "sc_hook_078"
+			},
+			{
+				"id": "SC-079",
+				"path": "B",
+				"room": "sc_counting_house",
+				"if": "quest_sc_main_b == 2",
+				"dialogue": "sc_hook_079",
+				"unit": "sc_karra"
+			},
+			{
+				"id": "SC-080",
+				"path": "both",
+				"room": "sc_caravan_road",
+				"if": "(quest_sc_main_a == 5 or quest_sc_main_b == 3)",
+				"dialogue": "sc_hook_080"
+			}
+		]
 	}
 }

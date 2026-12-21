@@ -27,7 +27,7 @@ const TESTS := {
 	"--brp-test": "res://scripts/tests/brp_adventure_test.gd",        # -- --adventure brp_horror --brp-test
 	"--cellar-test": "res://scripts/tests/cellar_test.gd",            # -- --adventure cellar --cellar-test
 	"--worldgen-test": "res://scripts/tests/worldgen_test.gd",        # -- --worldgen-test (generates the example campaign, plays it)
-	"--silk-test": "res://scripts/tests/silk_test.gd",                # -- --adventure silk_city --silk-test (exits and people reachable)
+	"--silk-test": "res://scripts/tests/silk_test.gd",                # -- --adventure silk_city --silk-test (walk check, city systems, main quest paths, crime)
 	"--flicker-test": "res://scripts/tests/flicker_test.gd",          # -- --adventure <id> --flicker-test room@x,y,z@size;... (needs a display)
 	"--silk-shots": "res://scripts/tests/silk_shots.gd",              # -- --adventure silk_city --silk-shots <dir> (needs a display)
 	"--name-gen": "res://scripts/tests/name_gen_test.gd",             # -- --adventure silk_city --name-gen <seed> (markov_name draws)

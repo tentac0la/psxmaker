@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_ujifu"]
+[ext_resource type="Shader" path="res://shaders/psx.gdshader" id="2_uijem"]
+[ext_resource type="Texture2D" path="res://art/textures/silk_city/lpc_grass.png" id="3_bvpl7"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_block.gd" id="4_rmnly"]
+[ext_resource type="Texture2D" path="res://art/textures/lpc_terrain_dirt/010.png" id="5_wvdb5"]
+[ext_resource type="Script" path="res://scripts/room_nodes/psx_prop.gd" id="6_kv1t5"]
+[ext_resource type="Script" path="res://scripts/room_nodes/interactable_spawn.gd" id="7_6vret"]
+[ext_resource type="Script" path="res://scripts/room_nodes/spawn_point.gd" id="8_ophuf"]
+[ext_resource type="Script" path="res://scripts/room_nodes/room_exit.gd" id="9_irl6v"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_ritro"]
+vertices = PackedVector3Array(-5.75, 0.5, 1.25, -5, 0.5, 1.25, -5, 0.5, -11.5, -19.5, 0.5, -11.5, -19.5, 0.5, 1, -3.75, 0.5, 2.5, -1, 0.5, 2.5, -1, 0.5, 1.5, -4, 0.5, 1.25, 0.25, 0.5, 1.25, 0.25, 0.5, -11.5, 1.5, 0.5, 3.75, 0.25, 0.5, 4, 0.25, 0.5, 11.5, 19.5, 0.5, 11.5, 1.5, 0.5, 1.5, 19.5, 0.5, -11.5, -5, 0.5, 11.5, -5, 0.5, 4, -6.25, 0.5, 3.75, -6.25, 0.5, 1.5, -19.5, 0.5, 11.5, -5.25, 1.5, 2.25, -5.25, 1.5, 3, -4.75, 1.5, 3, -4.75, 1.5, 2.25, 0, 1.5, 2.25, 0, 1.5, 3, 0.5, 1.5, 3, 0.5, 1.5, 2.25, -1, 0.5, 3.75, -3.75, 0.5, 3.75)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(6, 5, 7), PackedInt32Array(7, 5, 8), PackedInt32Array(8, 1, 2), PackedInt32Array(7, 8, 9), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 2), PackedInt32Array(12, 11, 13), PackedInt32Array(13, 11, 14), PackedInt32Array(15, 9, 10), PackedInt32Array(10, 16, 15), PackedInt32Array(15, 16, 14), PackedInt32Array(14, 11, 15), PackedInt32Array(19, 18, 17), PackedInt32Array(4, 0, 20), PackedInt32Array(4, 20, 19), PackedInt32Array(17, 21, 19), PackedInt32Array(19, 21, 4), PackedInt32Array(25, 24, 22), PackedInt32Array(22, 24, 23), PackedInt32Array(29, 28, 26), PackedInt32Array(26, 28, 27), PackedInt32Array(31, 5, 30), PackedInt32Array(30, 5, 6), PackedInt32Array(30, 12, 31), PackedInt32Array(31, 12, 18), PackedInt32Array(18, 12, 13), PackedInt32Array(18, 13, 17)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5uygk"]
+render_priority = 0
+shader = ExtResource("2_uijem")
+shader_parameter/albedo_tex = ExtResource("3_bvpl7")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxi7l"]
+render_priority = 0
+shader = ExtResource("2_uijem")
+shader_parameter/albedo_tex = ExtResource("5_wvdb5")
+shader_parameter/tint = null
+shader_parameter/snap_resolution = 120.0
+shader_parameter/tiles_per_meter = 1.0
+shader_parameter/color_depth = null
+
+[node name="sc_caravan_road" type="Node3D" unique_id=152862837]
+script = ExtResource("1_ujifu")
+music = "explore"
+ambient_color = Color(0.627451, 0.59607846, 0.5019608, 1)
+sun_energy = 0.8
+sun_color = Color(1, 0.9411765, 0.8156863, 1)
+background = Color(0.3137255, 0.3764706, 0.4392157, 1)
+events = PackedStringArray()
+title = "Road outside the walls"
+camera_size = 14.0
+
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=1181224732]
+navigation_mesh = SubResource("NavigationMesh_ritro")
+metadata/built = true
+
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=73209184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(40, 0.5, 24)
+material = SubResource("ShaderMaterial_5uygk")
+script = ExtResource("4_rmnly")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("3_bvpl7")
+metadata/built = true
+
+[node name="Road" type="CSGBox3D" parent="Geometry" unique_id=1928962679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+use_collision = true
+size = Vector3(40, 0.5, 5)
+material = SubResource("ShaderMaterial_yxi7l")
+script = ExtResource("4_rmnly")
+color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
+color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
+texture = ExtResource("5_wvdb5")
+metadata/built = true
+
+[node name="CartWheelA" type="Node3D" parent="Geometry" unique_id=1904854191]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2, 0, 1)
+script = ExtResource("6_kv1t5")
+prop = "town_wheel"
+metadata/built = true
+
+[node name="CartWheelB" type="Node3D" parent="Geometry" unique_id=1849178401]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 1.5, 0, -1.5)
+script = ExtResource("6_kv1t5")
+prop = "town_wheel"
+metadata/built = true
+
+[node name="Spill0" type="Node3D" parent="Geometry" unique_id=1483669659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 2.6)
+script = ExtResource("6_kv1t5")
+prop = "pirate_barrel"
+metadata/built = true
+
+[node name="Spill1" type="Node3D" parent="Geometry" unique_id=265372460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.4)
+script = ExtResource("6_kv1t5")
+prop = "qrts_crate_stack2"
+metadata/built = true
+
+[node name="Spill2" type="Node3D" parent="Geometry" unique_id=590000717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 2.6)
+script = ExtResource("6_kv1t5")
+prop = "pirate_barrel"
+metadata/built = true
+
+[node name="Spill3" type="Node3D" parent="Geometry" unique_id=1804031225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -2.4)
+script = ExtResource("6_kv1t5")
+prop = "qrts_crate_stack2"
+metadata/built = true
+
+[node name="Strongbox" type="Marker3D" parent="." unique_id=681189029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1.2)
+script = ExtResource("7_6vret")
+kind = "chest"
+contents = "sc_caravan_relic:1"
+metadata/built = true
+
+[node name="Start" type="Marker3D" parent="." unique_id=548145423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 0)
+script = ExtResource("8_ophuf")
+metadata/built = true
+
+[node name="FromCity" type="Marker3D" parent="." unique_id=207582871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 0)
+script = ExtResource("8_ophuf")
+spawn_name = "from_city"
+metadata/built = true
+
+[node name="ToCity" type="Marker3D" parent="." unique_id=1546997469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.4, 0, 0)
+script = ExtResource("9_irl6v")
+to_room = "sc_outskirts_east"
+to_spawn = "from_road"
+label = "East outskirts"
+radius = 1.2
+metadata/built = true

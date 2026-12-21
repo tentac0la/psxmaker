@@ -12,7 +12,8 @@ Reads the owner's worksheet, as exported from the Sheet to .xlsx with the templa
     unit speaks for (barks.json "speakers": the guild master SC-033, the tavern people SC-032). "To write" or an
     empty cell keeps the "[PLACEHOLDER <ID> dialogue]" stub. Units point at these stubs only where data says so.
   * "Guard barks", column "Your line" (one per line) -> data/barks.json pools["guard"][<situation id>].
-  * "Main quest beats", column "Your text" -> data/silk_main_text.json {"A1": text, ...} (quest stage slots).
+  * "Main quest beats", column "Your text" -> data/silk_main_text.json {"A1": text, ...} and the text of each
+    stage of data/quests/sc_main_a.json / sc_main_b.json whose "text_slot" names that beat.
 
     python3 tools/import_silk_worksheet.py [worksheet.xlsx]      # default: the template
     python3 tools/import_silk_worksheet.py --check sheet.xlsx    # report only, write nothing
@@ -160,6 +161,18 @@ def main(argv):
     with open(MAIN_TEXT, "w", encoding="utf-8") as f:
         json.dump(text_out, f, indent="\t", ensure_ascii=False)
         f.write("\n")
+    for q in ("sc_main_a", "sc_main_b"):   # quest stage text from the beats (each stage names its text_slot)
+        qp = os.path.join(ROOT, "data", "quests", q + ".json")
+        if not os.path.exists(qp):
+            continue
+        qd = json.load(open(qp, encoding="utf-8"))
+        for st in qd.get("stages", []):
+            slot = st.get("text_slot", "")
+            if slot:
+                st["text"] = beats.get(slot) or placeholder("main " + slot, "").replace(" ]", "]")
+        with open(qp, "w", encoding="utf-8") as f:
+            json.dump(qd, f, indent="\t", ensure_ascii=False)
+            f.write("\n")
     print("[import] %s: %d bark pools from the sheet, %d placeholder pools, guard pool %d situations, %d beats"
           % (os.path.basename(path), wrote, slots, len(GUARD_SITUATIONS), len(beats)))
 
