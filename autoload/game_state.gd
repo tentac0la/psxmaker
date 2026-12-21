@@ -107,10 +107,19 @@ func explore_music(room_id: String, room_music: String) -> String:
 	var per_room: Dictionary = adv.get("room_music", {})
 	if per_room.has(room_id):
 		return str(per_room[room_id])
+	var ring := str(adv.get("room_rings", {}).get(room_id, ""))   # regional music: room -> ring -> track
+	if ring != "" and adv.get("ring_music", {}).has(ring):
+		return str(adv["ring_music"][ring])
 	var tracks: Dictionary = load_json("res://data/audio.json").get("music", {})
 	if room_music != "" and room_music != "explore" and tracks.has(room_music):
 		return room_music
 	return str(adv.get("music", "explore"))
+
+
+## Crossfade seconds between room tracks: the adventure's "music_fade" (default 1.0).
+func music_fade() -> float:
+	var adv: Dictionary = adventures().get(adventure, {}) if adventure != "" else {}
+	return float(adv.get("music_fade", 1.0))
 
 
 ## Battle music: the adventure's "combat_music", else the shared "combat" theme.

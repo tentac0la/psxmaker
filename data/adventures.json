@@ -723,6 +723,42 @@
 		},
 		"inventory": {
 			"healing_potion": 2
+		},
+		"_music": "Regional music: room_rings maps each room to a ring, ring_music each ring to a track (data/audio.json). The tracks are stand-ins from the repo; docs/SILK_CITY_SYSTEMS.md lists the slots that want Spanish/Mediterranean music.",
+		"music_fade": 2.0,
+		"ring_music": {
+			"outskirts": "wander",
+			"gate": "arrival",
+			"market": "explore",
+			"weavers": "remembrance",
+			"waterfront": "fathom",
+			"palace": "logical_consequence",
+			"interiors": "camp",
+			"tavern": "camp",
+			"guild": "camp"
+		},
+		"room_rings": {
+			"sc_merchant_gate": "gate",
+			"sc_search_compound": "interiors",
+			"sc_market_square": "market",
+			"sc_silk_exchange": "interiors",
+			"sc_cathedral": "interiors",
+			"sc_town_hall": "interiors",
+			"sc_shop_house": "interiors",
+			"sc_tavern": "tavern",
+			"sc_consul_chambers": "interiors",
+			"sc_palace": "palace",
+			"sc_palace_hall": "palace",
+			"sc_weavers_streets": "weavers",
+			"sc_weaving_hall": "interiors",
+			"sc_waterfront": "waterfront",
+			"sc_harbour_office": "interiors",
+			"sc_outskirts_east": "outskirts",
+			"sc_reeling_house": "interiors",
+			"sc_mulberry_groves": "outskirts",
+			"sc_counting_house": "interiors",
+			"sc_outskirts_west": "outskirts",
+			"sc_orphanage": "interiors"
 		}
 	},
 	"cellar": {

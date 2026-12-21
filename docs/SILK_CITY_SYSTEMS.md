@@ -8,6 +8,7 @@ Every line slot ships as `[PLACEHOLDER SC-0xx ...]`, keyed by the worksheet ID
 |---|---|
 | Barks, worksheet importer | #179 |
 | Road blink fix | #180 |
+| Regional music | #181 |
 
 ## Filling the worksheet and running the importer
 
@@ -68,6 +69,30 @@ Before (four frames of a slow pan; roads drop out in different places each frame
 Silk city rooms: the cobbled road at the gate and the groves track (1-2 cm above the ground) showed no flips and
 no speckling in the same test, so they were left alone. Generated town rooms have no road strips.
 
+## Regional music
+
+The adventure maps each room to a ring (`room_rings`) and each ring to a track (`ring_music`); `room_music`
+still wins for a single room. `music_fade` (2 s here) is the crossfade on room change (Audio.music already
+crossfades between its two players). `GameState.explore_music` does the lookup; the validator checks tracks and
+rooms.
+
+No openly licensed Spanish or Mediterranean tracks could be downloaded from this environment (OpenGameArt and
+Freesound are blocked), so every ring uses the closest existing track. **Slots that want regional music**
+(add the file under `audio/music/`, an entry in `data/audio.json`, credit in `data/assets.json`, then point
+`ring_music` at it):
+
+| Ring | Rooms | Stand-in now |
+|---|---|---|
+| outskirts | sc_outskirts_east, sc_outskirts_west, sc_mulberry_groves | wander |
+| gate | sc_merchant_gate | arrival |
+| market | sc_market_square | explore |
+| weavers | sc_weavers_streets | remembrance |
+| waterfront | sc_waterfront | fathom |
+| palace | sc_palace, sc_palace_hall | logical_consequence |
+| interiors | the other interiors | camp |
+| tavern | sc_tavern | camp |
+| guild | sc_guild (part 3) | camp |
+
 ## Placeholder slots by ID
 
 Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 026, 030, 035, 039..045,
@@ -90,3 +115,5 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
 4. Placeholders are shown in game (so missing lines are visible while testing).
 5. Road width rule camera_size / 80 (about 1.5 snap steps), rather than turning snapping off for roads, to keep
    the PS1 wobble.
+6. Ring stand-ins as in the music table; the palace hall shares the palace ring, the tavern and guild get their
+   own rings (same stand-in) so a regional tavern tune can drop in alone.

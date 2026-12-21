@@ -507,7 +507,7 @@ func load_room(id: String, spawn: String, positions: Array = []) -> void:
 	hud.post("Entered %s." % (room.title if room.title != "" else id))
 	if not smoke_test and positions.is_empty():
 		GameState.save_game(party, "auto")   # autosave on entering a room
-	Audio.music(GameState.explore_music(id, room.music))
+	Audio.music(GameState.explore_music(id, room.music), GameState.music_fade())
 	city.room_loaded(id)
 	await hud.fade(false)
 	mode = Mode.EXPLORE

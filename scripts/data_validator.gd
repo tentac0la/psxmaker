@@ -705,6 +705,17 @@ static func _check_adventure_music(advs: Dictionary, p: Array) -> void:
 					p.append("adventures.json %s: sfx slot '%s' unknown (%s)" % [aid, slot, ", ".join(GameState.SFX_SLOTS.keys())])
 				elif str(sl[slot]) != "" and not sfx_ids.has(str(sl[slot])):
 					p.append("adventures.json %s: sfx %s '%s' not in data/audio.json sfx" % [aid, slot, sl[slot]])
+		var rings: Dictionary = ad.get("ring_music", {}) if ad.get("ring_music", {}) is Dictionary else {}
+		for ring in rings:
+			if not tracks.has(str(rings[ring])) and not str(rings[ring]) in NON_TRACKS:
+				p.append("adventures.json %s: ring_music %s '%s' is not a track in data/audio.json music" % [aid, ring, rings[ring]])
+		var rr = ad.get("room_rings", {})
+		if rr is Dictionary:
+			for room in rr:
+				if not str(room) in ad.get("rooms", []) and str(room) != str(ad.get("room", "")):
+					p.append("adventures.json %s: room_rings key '%s' is not one of the adventure's rooms" % [aid, room])
+				if not rings.has(str(rr[room])):
+					p.append("adventures.json %s: room_rings %s -> ring '%s' has no ring_music" % [aid, room, rr[room]])
 		var rm = ad.get("room_music", {})
 		if not rm is Dictionary:
 			continue
