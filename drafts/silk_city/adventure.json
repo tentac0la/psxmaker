@@ -9,11 +9,26 @@
 		"level": 3,
 		"rooms": [
 			"sc_merchant_gate",
+			"sc_search_compound",
 			"sc_market_square",
 			"sc_silk_exchange",
+			"sc_cathedral",
+			"sc_town_hall",
+			"sc_shop_house",
+			"sc_tavern",
+			"sc_consul_chambers",
+			"sc_palace",
+			"sc_palace_hall",
+			"sc_weavers_streets",
+			"sc_weaving_hall",
+			"sc_waterfront",
+			"sc_harbour_office",
 			"sc_outskirts_east",
+			"sc_reeling_house",
+			"sc_mulberry_groves",
+			"sc_counting_house",
 			"sc_outskirts_west",
-			"sc_palace"
+			"sc_orphanage"
 		],
 		"flags": {
 			"chapter": 1
