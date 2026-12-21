@@ -17,7 +17,7 @@ vertices = PackedVector3Array(-11, 0.5, 9.5, -11, 0.5, 8, -11.75, 0.5, 7.5, -13.
 polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 7), PackedInt32Array(7, 8, 10), PackedInt32Array(8, 11, 10), PackedInt32Array(7, 4, 9), PackedInt32Array(2, 3, 11), PackedInt32Array(11, 3, 10), PackedInt32Array(14, 13, 12), PackedInt32Array(16, 15, 17), PackedInt32Array(17, 15, 18), PackedInt32Array(17, 18, 14), PackedInt32Array(14, 12, 17), PackedInt32Array(18, 19, 20), PackedInt32Array(20, 19, 23), PackedInt32Array(20, 23, 22), PackedInt32Array(20, 22, 21), PackedInt32Array(24, 23, 25), PackedInt32Array(25, 23, 19), PackedInt32Array(18, 15, 19), PackedInt32Array(25, 26, 24), PackedInt32Array(28, 27, 24), PackedInt32Array(24, 27, 23), PackedInt32Array(31, 30, 29), PackedInt32Array(0, 1, 27), PackedInt32Array(0, 27, 28), PackedInt32Array(5, 6, 30), PackedInt32Array(30, 6, 29), PackedInt32Array(31, 29, 28), PackedInt32Array(28, 29, 0), PackedInt32Array(16, 17, 32), PackedInt32Array(33, 26, 25), PackedInt32Array(26, 33, 32), PackedInt32Array(17, 34, 32), PackedInt32Array(32, 34, 26)]
 geometry_parsed_geometry_type = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qogvh"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l52y2"]
 render_priority = 0
 shader = ExtResource("2_cc2xl")
 shader_parameter/albedo_tex = ExtResource("3_7hyov")
@@ -26,7 +26,7 @@ shader_parameter/snap_resolution = 120.0
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l52y2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ld22r"]
 render_priority = 0
 shader = ExtResource("2_cc2xl")
 shader_parameter/albedo_tex = ExtResource("5_xbbjx")
@@ -44,7 +44,7 @@ shader_parameter/snap_resolution = null
 shader_parameter/tiles_per_meter = 1.0
 shader_parameter/color_depth = null
 
-[node name="sc_weaving_hall" type="Node3D" unique_id=668051450]
+[node name="sc_weaving_hall" type="Node3D" unique_id=1527088129]
 script = ExtResource("1_ygcdx")
 music = "explore"
 ambient_color = Color(0.5411765, 0.47843137, 0.40784314, 1)
@@ -56,40 +56,40 @@ events = PackedStringArray()
 title = "Stann weaving hall"
 camera_size = 12.0
 
-[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=70838125]
+[node name="Geometry" type="NavigationRegion3D" parent="." unique_id=764666862]
 navigation_mesh = SubResource("NavigationMesh_cc2xl")
 metadata/built = true
 
-[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=408651393]
+[node name="Ground" type="CSGBox3D" parent="Geometry" unique_id=758299612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 use_collision = true
 size = Vector3(28, 0.5, 20)
-material = SubResource("ShaderMaterial_qogvh")
+material = SubResource("ShaderMaterial_l52y2")
 script = ExtResource("4_s5c3o")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("3_7hyov")
 metadata/built = true
 
-[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=305219589]
+[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=218244526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 use_collision = true
 size = Vector3(22, 0.44, 14)
-material = SubResource("ShaderMaterial_l52y2")
+material = SubResource("ShaderMaterial_ld22r")
 script = ExtResource("4_s5c3o")
 color_a = Color(0.47843137, 0.41568628, 0.32156864, 1)
 color_b = Color(0.41568628, 0.3529412, 0.26666668, 1)
 texture = ExtResource("5_xbbjx")
 metadata/built = true
 
-[node name="KitWalls" type="Node3D" parent="Geometry" unique_id=1212021401]
+[node name="KitWalls" type="Node3D" parent="Geometry" unique_id=12662222]
 script = ExtResource("6_cc2xl")
 spec = "interior_wood"
 size = Vector3(22, 2.4, 14)
 open_sides = "se"
 metadata/built = true
 
-[node name="Outer_n0" type="CSGBox3D" parent="Geometry" unique_id=1825616381]
+[node name="Outer_n0" type="CSGBox3D" parent="Geometry" unique_id=1922645790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -7)
 use_collision = true
 size = Vector3(22, 0.6, 0.5)
@@ -100,7 +100,7 @@ color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("6_qb86n")
 metadata/built = true
 
-[node name="Outer_s0" type="CSGBox3D" parent="Geometry" unique_id=225284297]
+[node name="Outer_s0" type="CSGBox3D" parent="Geometry" unique_id=1329527457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0.3, 7)
 use_collision = true
 size = Vector3(9.8, 0.6, 0.5)
@@ -111,7 +111,7 @@ color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("6_qb86n")
 metadata/built = true
 
-[node name="Outer_s1" type="CSGBox3D" parent="Geometry" unique_id=890276552]
+[node name="Outer_s1" type="CSGBox3D" parent="Geometry" unique_id=40779428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 0.3, 7)
 use_collision = true
 size = Vector3(9.8, 0.6, 0.5)
@@ -122,7 +122,7 @@ color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("6_qb86n")
 metadata/built = true
 
-[node name="Outer_w0" type="CSGBox3D" parent="Geometry" unique_id=424515779]
+[node name="Outer_w0" type="CSGBox3D" parent="Geometry" unique_id=1421387646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.3, 0)
 use_collision = true
 size = Vector3(0.5, 0.6, 14)
@@ -133,7 +133,7 @@ color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("6_qb86n")
 metadata/built = true
 
-[node name="Outer_e0" type="CSGBox3D" parent="Geometry" unique_id=1167491927]
+[node name="Outer_e0" type="CSGBox3D" parent="Geometry" unique_id=1196151120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.3, 0)
 use_collision = true
 size = Vector3(0.5, 0.6, 14)
@@ -144,83 +144,83 @@ color_b = Color(0.2901961, 0.2901961, 0.33333334, 1)
 texture = ExtResource("6_qb86n")
 metadata/built = true
 
-[node name="Loom0_0" type="Node3D" parent="Geometry" unique_id=1767953078]
+[node name="Loom0_0" type="Node3D" parent="Geometry" unique_id=1969813017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom0_1" type="Node3D" parent="Geometry" unique_id=430056701]
+[node name="Loom0_1" type="Node3D" parent="Geometry" unique_id=494316553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom0_2" type="Node3D" parent="Geometry" unique_id=990222586]
+[node name="Loom0_2" type="Node3D" parent="Geometry" unique_id=1814483632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom0_3" type="Node3D" parent="Geometry" unique_id=781597720]
+[node name="Loom0_3" type="Node3D" parent="Geometry" unique_id=406312216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom1_0" type="Node3D" parent="Geometry" unique_id=622394735]
+[node name="Loom1_0" type="Node3D" parent="Geometry" unique_id=467979243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom1_1" type="Node3D" parent="Geometry" unique_id=203708772]
+[node name="Loom1_1" type="Node3D" parent="Geometry" unique_id=940837303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom1_2" type="Node3D" parent="Geometry" unique_id=1460924092]
+[node name="Loom1_2" type="Node3D" parent="Geometry" unique_id=967726997]
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="Loom1_3" type="Node3D" parent="Geometry" unique_id=245417829]
+[node name="Loom1_3" type="Node3D" parent="Geometry" unique_id=772315290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 script = ExtResource("7_ft6sk")
 prop = "survival_workbench"
 metadata/built = true
 
-[node name="VestmentBench" type="Node3D" parent="Geometry" unique_id=2131689425]
+[node name="VestmentBench" type="Node3D" parent="Geometry" unique_id=1347173712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -5)
 script = ExtResource("7_ft6sk")
 prop = "town_stall_bench"
 metadata/built = true
 
-[node name="VestmentRack" type="Node3D" parent="Geometry" unique_id=689003613]
+[node name="VestmentRack" type="Node3D" parent="Geometry" unique_id=6238017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -5)
 script = ExtResource("7_ft6sk")
 prop = "town_poles"
 metadata/built = true
 
-[node name="Counter" type="Node3D" parent="Geometry" unique_id=15353003]
+[node name="Counter" type="Node3D" parent="Geometry" unique_id=633196788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 2)
 script = ExtResource("7_ft6sk")
 prop = "town_stall_green"
 metadata/built = true
 
-[node name="FromStreet" type="Marker3D" parent="." unique_id=352281090]
+[node name="FromStreet" type="Marker3D" parent="." unique_id=160227609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.4)
 script = ExtResource("8_dns8f")
 spawn_name = "from_street"
 metadata/built = true
 
-[node name="Start" type="Marker3D" parent="." unique_id=281462059]
+[node name="Start" type="Marker3D" parent="." unique_id=1673643082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.4)
 script = ExtResource("8_dns8f")
 metadata/built = true
 
-[node name="ToStreet" type="Marker3D" parent="." unique_id=503022619]
+[node name="ToStreet" type="Marker3D" parent="." unique_id=1902981934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
 script = ExtResource("9_5wrs7")
 to_room = "sc_weavers_streets"
@@ -229,7 +229,7 @@ label = "Silk weavers' streets"
 radius = 1.2
 metadata/built = true
 
-[node name="Stann" type="Marker3D" parent="." unique_id=1736350081]
+[node name="Stann" type="Marker3D" parent="." unique_id=1384448172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0.5)
 script = ExtResource("10_1km5y")
 unit_id = "sc_stann"

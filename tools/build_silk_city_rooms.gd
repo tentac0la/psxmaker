@@ -182,6 +182,23 @@ func _tiles(n: String, center: Vector3, w: float, d: float, tiles := 0.7) -> voi
 	_add(room_root, t)
 
 
+## Ambient townsfolk (CrowdSpawn): `count` people within `radius` m, `wander` of them walking about.
+func _crowd(n: String, pos: Vector3, count: int, radius: float, wander := 0.5, armor: Array = []) -> void:
+	var c := CrowdSpawn.new()
+	c.name = n
+	c.count = count
+	c.radius = radius
+	c.wander = wander
+	c.seed = hash(str(room_root.name) + n) & 0xffff
+	c.armor = PackedStringArray(armor)
+	_marker_node(c, pos)
+
+
+func _marker_node(n: Node3D, pos: Vector3) -> void:
+	n.position = pos
+	_add(room_root, n)
+
+
 ## A scaled kit prop (models are 1 m kit units; city props read better at 1.5-2x).
 func _sprop(n: String, id: String, pos: Vector3, yaw := 0.0, sc := 1.0) -> void:
 	_prop(n, id, pos, yaw)
@@ -769,6 +786,8 @@ func _horizon_wall(n: String, x0: float, z0: float, x1: float, z1: float, tower_
 
 
 func _dress_sc_outskirts_east() -> void:
+	_crowd("Growers", Vector3(-24, 0, 2), 5, 6, 0.4)
+	_crowd("Fishmongers", Vector3(11, 0, 13), 5, 4, 0.5)
 	_tex("Ground", GRASS_SC)
 	_horizon_wall("CityWall", -40, -29.5, -26, -27.5, Vector2(-29, -26))
 	_kit("CityWall2", "city_wall", -14, -29.5, 40, -27.5, 6)
@@ -788,12 +807,14 @@ func _dress_sc_outskirts_east() -> void:
 
 
 func _dress_sc_mulberry_groves() -> void:
+	_crowd("Pickers", Vector3(-16, 0, -14), 6, 10, 0.5)
 	_tiles("Ditch", Vector3(-12, -0.02, 18.5), 50, 0.8)
 	(room_root.get_node("Ditch") as PSXDressing).texture = load(WATER)
 	_sprop("Cart", "town_cart", Vector3(6, 0, 20), 70, 1.6)
 
 
 func _dress_sc_outskirts_west() -> void:
+	_crowd("Pilgrims", Vector3(-6, 0, -6), 5, 8, 0.6)
 	_kit("CityWallN", "city_wall", 27.5, -25, 29.5, 4, 6)
 	_kit("CityWallS", "city_wall", 27.5, 12, 29.5, 25, 6)
 	_kit("GateTowerN", "tower", 26.5, -1, 30.5, 4, 9).door_side = "w"
@@ -801,6 +822,9 @@ func _dress_sc_outskirts_west() -> void:
 
 
 func _dress_sc_merchant_gate() -> void:
+	_crowd("Queue", Vector3(-31, 0, 0), 8, 4, 0.2)
+	_crowd("Yard", Vector3(4, 0, 12), 6, 8, 0.6)
+	_crowd("Guards", Vector3(-15, 0, 0), 2, 2, 0.0, ["leather", "plate"])
 	_tex("ArchBeam", ASHLAR)
 	_tex("ArchPostN", ASHLAR)
 	_tex("ArchPostS", ASHLAR)
@@ -823,6 +847,8 @@ func _dress_sc_merchant_gate() -> void:
 
 
 func _dress_sc_weavers_streets() -> void:
+	_crowd("LaneW", Vector3(-16, 0, 0), 6, 6, 0.6)
+	_crowd("LaneE", Vector3(14, 0, 0), 6, 6, 0.6)
 	# silk drying across the lane: north houses -> pole line (z 0) -> south houses
 	for i in 12:
 		var x := -28.0 + i * 5.2
@@ -836,6 +862,10 @@ func _dress_sc_weavers_streets() -> void:
 
 
 func _dress_sc_market_square() -> void:
+	_crowd("MarketW", Vector3(-17, 0, 2), 10, 7, 0.5)
+	_crowd("MarketE", Vector3(17, 0, 2), 10, 7, 0.5)
+	_crowd("Forecourt", Vector3(-13, 0, -12), 6, 4, 0.3)
+	_crowd("Fountain", Vector3(0, 0, 8), 6, 5, 0.6)
 	_tiles("ExchangeForecourt", Vector3(-13, 0, -16.5), 18, 5)
 	_tiles("FountainTiles", Vector3(0, 0, 0), 9, 9, 0.5)
 	_crest("SquareCrestW", Vector3(-13, 3.2, -13.9), 0, 1.6)
@@ -848,6 +878,8 @@ func _dress_sc_market_square() -> void:
 
 
 func _dress_sc_waterfront() -> void:
+	_crowd("Quay", Vector3(-6, 0, -6), 10, 10, 0.6)
+	_crowd("Dockers", Vector3(20, 0, -7), 6, 5, 0.5)
 	# battlemented sea wall along the quay edge, gaps at the three piers
 	var gaps := [-20.0, 0.0, 20.0]
 	var x := -40.0
@@ -868,6 +900,7 @@ func _dress_sc_waterfront() -> void:
 
 
 func _dress_sc_palace() -> void:
+	_crowd("Courtiers", Vector3(0, 0, 0), 5, 6, 0.4)
 	_tiles("Courtyard", Vector3(0, 0, -1), 30, 20, 0.5)
 	for ax in [-12, -8, -4, 4, 8, 12]:
 		_sprop("Arcade%d" % (ax + 12), "town_pillar_stone", Vector3(ax, 0, -10.6), 0, 2.0)
