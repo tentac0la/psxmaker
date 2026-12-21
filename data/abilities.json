@@ -3214,5 +3214,21 @@
 		"element": "bludgeoning",
 		"attack_bonus": 2,
 		"weapon": true
+	},
+	"sc_wall_shape": {
+		"name": "Wall Shape",
+		"_doc": "CLAUDE-DRAFT custom ability (bat_knight.md): wright form -> war form for up to an hour, twice per rest.",
+		"anim": "spellcast",
+		"type": "self",
+		"cost": "bonus",
+		"uses": 2,
+		"range": 0,
+		"effects": {
+			"status": "sc_war_form",
+			"rounds": 600,
+			"temp_hp": "LEVEL+LEVEL"
+		},
+		"ai": "opener",
+		"draft": "CLAUDE-DRAFT"
 	}
 }

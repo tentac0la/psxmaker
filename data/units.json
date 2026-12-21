@@ -8159,5 +8159,87 @@
 		],
 		"srd": "Stat block: SRD 5.2.1 Specter, scaled by deaths in the cellar (more HP/level per variant)",
 		"role": "aggressive"
+	},
+	"sc_bat_knight": {
+		"name": "Rook",
+		"_name_source": "CampaignGen.markov_name, worldgen name_generator corpus, seed 1215, first draw (-- --adventure silk_city --name-gen 1215)",
+		"hp": 28,
+		"ac": 12,
+		"speed": 10.5,
+		"stats": {
+			"str": 15,
+			"dex": 14,
+			"con": 14,
+			"int": 13,
+			"wis": 12,
+			"cha": 10
+		},
+		"level": 3,
+		"xp": 450,
+		"abilities": [
+			"knight_greatsword",
+			"sc_wall_shape"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 8,
+		"srd": "custom (Wall Shape is not SRD); stats on the SRD 5.2.1 Guard/Knight scale",
+		"appearance": {
+			"body_type": "a",
+			"hair": "bob",
+			"shirt": "shortsleeve",
+			"armor": "leather",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#e8b48c",
+				"hair": "#2a1a10",
+				"cloth1": "#e8c040",
+				"cloth2": "#a02a2a",
+				"armor": "#8a6a4a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 0.92
+		},
+		"forms": {
+			"_doc": "Wall Shape (drafts/silk_city/concept/bat_knight.md). wright = the default body; war = status sc_war_form from the sc_wall_shape ability. Fields not yet applied by the engine are listed in docs/SILK_CITY_LOOK.md.",
+			"wright": {
+				"size": "medium",
+				"speed": 10.5,
+				"climb": 9,
+				"skills": [
+					"athletics",
+					"acrobatics",
+					"stealth",
+					"investigation"
+				],
+				"tools": [
+					"mason",
+					"smith"
+				],
+				"weak_point": "action: the next attack or siege engine against the found structure deals double damage (not yet applied)"
+			},
+			"war": {
+				"status": "sc_war_form",
+				"size": "large",
+				"scale": 1.35,
+				"ac": 18,
+				"temp_hp": "2 x level",
+				"str_advantage": true,
+				"extra_weapon_damage": "1d8",
+				"fear_aura": {
+					"range_m": 9,
+					"save_bonus": 2
+				},
+				"holding_the_line_m": 3
+			}
+		},
+		"dialogue": "sc_bat_knight",
+		"draft": "CLAUDE-DRAFT"
 	}
 }

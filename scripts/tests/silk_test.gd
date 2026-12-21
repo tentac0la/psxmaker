@@ -20,6 +20,16 @@ func _reach(from: Vector3, to: Vector3, within: float) -> bool:
 	return p.size() > 0 and Vector2(p[p.size() - 1].x, p[p.size() - 1].z).distance_to(Vector2(to.x, to.z)) <= within
 
 
+## Wall Shape (data: abilities sc_wall_shape -> status sc_war_form): the war form raises AC by the status mod.
+func _bat_knight(u) -> void:
+	ok("bat knight has Wall Shape", "sc_wall_shape" in u.abilities and int(u.uses.get("sc_wall_shape", 0)) == 2, str(u.uses))
+	var before: int = u.ac
+	u.add_status("sc_war_form", 600)
+	ok("bat knight war form AC", u.ac == before + 4, "%d -> %d" % [before, u.ac])
+	u.remove_status("sc_war_form")
+	ok("bat knight back to wright form", u.ac == before)
+
+
 func run(m) -> void:
 	main = m
 	await main.get_tree().create_timer(0.5).timeout
@@ -45,6 +55,8 @@ func run(m) -> void:
 				target_ok = txt.contains('spawn_name = "%s"' % ex.to_spawn)
 			ok("%s exit %s" % [id, ex.name], target_ok and _reach(from, ex.global_position, float(ex.radius) + 0.6), "-> %s/%s" % [to_room, ex.to_spawn])
 		for u in room.get_units():
+			if u.unit_id == "sc_bat_knight":
+				_bat_knight(u)
 			if u.faction == "player":
 				continue
 			ok("%s reach %s" % [id, u.name], _reach(from, u.global_position, 2.0))

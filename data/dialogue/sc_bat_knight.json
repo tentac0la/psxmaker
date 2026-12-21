@@ -1,0 +1,35 @@
+{
+	"format": 1,
+	"_doc": "CLAUDE-DRAFT: lines from drafts/silk_city/concept/bat_knight.md (Claude-written samples); replace every node tagged CLAUDE-DRAFT. The speaker name came from the name generator (seed 1215).",
+	"draft": "CLAUDE-DRAFT",
+	"folder": "Silk city sample/Merchant gate",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"text": "\"Mind the third merlon, it's been loose since the spring. No, I'm not supposed to be up here either.\"",
+			"choices": [
+				{
+					"text": "Ask about the Bat of the Walls.",
+					"next": "b"
+				},
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Rook",
+			"draft": "CLAUDE-DRAFT"
+		},
+		"b": {
+			"text": "\"The Bat? My nan saw it once, the year the sails came. I think she'd had a few.\"",
+			"choices": [
+				{
+					"text": "Leave.",
+					"next": ""
+				}
+			],
+			"speaker": "Rook",
+			"draft": "CLAUDE-DRAFT"
+		}
+	}
+}
