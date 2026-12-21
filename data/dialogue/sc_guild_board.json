@@ -1,0 +1,49 @@
+{
+	"format": 1,
+	"_doc": "The Adventurers' Guild job board (SC-033): one choice per city sidequest in data/city_life.json \"job_board\", shown while the quest is unknown (quest_<id> == 0). Taking one sets sc_job_<id>, which the quest's start_if reads. Text slots are the owner's (worksheet SC-033).",
+	"folder": "Silk city worksheet",
+	"sheet_id": "SC-033",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-033 job board]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-033 job sc_q_debts]",
+					"next": "taken",
+					"if": "quest_sc_q_debts == 0",
+					"set": {
+						"sc_job_sc_q_debts": true
+					}
+				},
+				{
+					"text": "[PLACEHOLDER SC-033 job sc_q_heresy]",
+					"next": "taken",
+					"if": "quest_sc_q_heresy == 0",
+					"set": {
+						"sc_job_sc_q_heresy": true
+					}
+				},
+				{
+					"text": "[PLACEHOLDER SC-033 leave board]",
+					"next": ""
+				}
+			]
+		},
+		"taken": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-033 job taken]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-033 back to the board]",
+					"next": "a"
+				},
+				{
+					"text": "[PLACEHOLDER SC-033 leave board]",
+					"next": ""
+				}
+			]
+		}
+	}
+}

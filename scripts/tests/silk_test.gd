@@ -62,6 +62,8 @@ func run(m) -> void:
 			ok("%s reach %s" % [id, u.name], _reach(from, u.global_position, 2.0))
 	await _barks()
 	await _music()
+	await _guild()
+	await _cats()
 	print("[silk] RESULT fails=%d" % fails)
 	main.get_tree().quit()
 
@@ -84,6 +86,65 @@ func _barks() -> void:
 	await _stand_near(crowd.people()[0])
 	await main.get_tree().create_timer(1.5).timeout
 	ok("bark: market crowd", b.shown > before and b.last_line.contains("SC-043"), b.last_line)
+
+
+## The guild: the board lists the city sidequests; taking one starts it.
+func _guild() -> void:
+	await main.load_room("sc_guild", "start")
+	ok("guild master present", main.room.get_units().any(func(u): return u.unit_id == "sc_guild_master"))
+	var before := int(GameState.get_flag("quest_sc_q_debts", 0))
+	main.mode = main.Mode.DIALOGUE
+	Dialogue.start("sc_guild_board")
+	await main.get_tree().process_frame
+	Dialogue.debug_choose(0)
+	await main.get_tree().process_frame
+	Dialogue.debug_choose(1)
+	await main.get_tree().create_timer(0.5).timeout
+	ok("guild board starts a job", before == 0 and int(GameState.get_flag("quest_sc_q_debts", 0)) >= 1, str(GameState.get_flag("quest_sc_q_debts", 0)))
+	for room in ["sc_tavern", "sc_consul_chambers", "sc_harbour_office"]:
+		await main.load_room(room, "start")
+		var ids: Array = main.room.get_units().map(func(u): return u.unit_id)
+		ok("%s people" % room, ids.any(func(i): return i in ["sc_barkeep", "sc_consul_nordheim", "sc_harbour_master"]), str(ids))
+
+
+## Cats: one per city room in data/city_life.json; it slips through a cat hole, can be petted and can lead.
+func _cats() -> void:
+	var cl: CityCats = main.city.cats
+	await main.load_room("sc_market_square", "start")
+	await main.get_tree().create_timer(0.5).timeout
+	ok("market cat", cl.cats.size() == 1 and cl.holes().size() >= 2, "cats=%d holes=%d" % [cl.cats.size(), cl.holes().size()])
+	var c: Dictionary = cl.cats[0]
+	c["hole_t"] = 0.0
+	c["path"] = PackedVector3Array()
+	c["wait"] = 0.0
+	var hid := false
+	for i in 2400:
+		await main.get_tree().physics_frame
+		if c["state"] == "hidden":
+			hid = true
+		if hid and c["state"] == "wander":
+			break
+	ok("cat slips through a hole and comes out", hid and c["state"] == "wander" and c["node"].visible, str(c["state"]))
+	c["def"] = c["def"].duplicate(true)
+	c["def"]["lead"] = {"to": [2, -6], "flag": "test_cat_led"}
+	var pets := cl.petted
+	main.city.click(c["node"])
+	for p in main.party:
+		p.stop()
+		p.global_position = c["node"].global_position + Vector3(0.8, 0, 0)
+	await main.get_tree().create_timer(0.3).timeout
+	ok("pet the cat", cl.petted == pets + 1 and int(GameState.get_flag("sc_cat_market_petted", 0)) >= 1 and main.city.barks.last_line.contains("SC-081"), main.city.barks.last_line)
+	ok("cat leads", c["state"] == "lead", str(c["state"]))
+	for i in 2400:
+		for p in main.party:
+			p.global_position = c["node"].global_position + Vector3(0.6, 0, 0.6)
+		await main.get_tree().physics_frame
+		if GameState.get_flag("test_cat_led", false):
+			break
+	ok("cat lead hook sets its flag", GameState.get_flag("test_cat_led", false))
+	for room in ["sc_waterfront", "sc_weavers_streets"]:
+		await main.load_room(room, "start")
+		ok("%s cat and holes" % room, cl.cats.size() == 1 and cl.holes().size() >= 2)
 
 
 ## Regional music (adventures.json room_rings / ring_music): each room plays its ring's track.

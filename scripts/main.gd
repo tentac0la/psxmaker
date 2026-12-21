@@ -1448,6 +1448,8 @@ func _explore_click() -> void:
 		_explore_ability(lead)
 		return
 	var picked = _pick_object()
+	if city.click(picked):
+		return
 	if picked is Unit and picked.faction == "neutral" and picked.dialogue_id != "":
 		_pending_talk = picked
 		if MoveRules.flat_dist(lead.global_position, picked.global_position) > TALK_RANGE:
@@ -1847,6 +1849,8 @@ func _pick_object():
 		if d < best_d:
 			best_d = d
 			best = it
+	if best == null and mode == Mode.EXPLORE:
+		best = city.pick(cam, mp, best_d)   # a city cat (scripts/city/cats.gd)
 	return best
 
 

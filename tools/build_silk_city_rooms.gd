@@ -38,6 +38,7 @@ const NAMES := {
 	"sc_merchant_gate": "Merchant gate", "sc_search_compound": "Search compound",
 	"sc_market_square": "Market square", "sc_silk_exchange": "Silk Exchange", "sc_cathedral": "Cathedral of Light",
 	"sc_town_hall": "Town hall and courthouse", "sc_shop_house": "Shop-house", "sc_tavern": "Tavern",
+	"sc_guild": "Adventurers' Guild",
 	"sc_consul_chambers": "Teakmood consul chambers",
 	"sc_palace": "Palace courtyard", "sc_palace_hall": "Palace hall",
 	"sc_weavers_streets": "Silk weavers' streets", "sc_weaving_hall": "Stann weaving hall",
@@ -349,7 +350,7 @@ func _sc_market_square() -> void:
 	_prop("CathedralFlagE", "castle_flag_pennant", Vector3(11.5, 24, 27.5))
 	# Shop-houses (shops below, homes above): west and east rows, each a walled house with its own door.
 	_shell("ShopWN", -40, -30, -29, -18, 6, BRICKS, "e", -24, "sc_shop_house")
-	_shell("ShopWN2", -40, -16, -29, -3, 6, BRICKS, "e", -9)
+	_shell("ShopWN2", -40, -16, -29, -3, 6, BRICKS, "e", -9, "sc_guild")   # the Adventurers' Guild (SC-033)
 	_shell("ShopWS", -40, 3, -29, 16, 6, BRICKS, "e", 9, "sc_tavern")
 	_shell("ShopWS2", -40, 18, -29, 30, 6, BRICKS, "e", 24)
 	_shell("ShopEN", 29, -30, 40, -18, 6, BRICKS, "w", -24, "sc_consul_chambers")
@@ -378,6 +379,10 @@ func _sc_market_square() -> void:
 	_spawn("FromCathedral", "from_cathedral", Vector3(0, 0, 16))
 	_spawn("FromShopHouse", "from_shop_house", Vector3(-26, 0, -24))
 	_spawn("FromTavern", "from_tavern", Vector3(-26, 0, 9))
+	_spawn("FromGuild", "from_guild", Vector3(-26, 0, -9))
+	_catdoor("CatDoorGuild", Vector3(-29, 0, -5), "e")
+	_catdoor("CatDoorEN2", Vector3(29, 0, -6), "w")
+	_catdoor("CatDoorExchange", Vector3(-7, 0, -19), "s")
 	_spawn("FromConsul", "from_consul", Vector3(26, 0, -24))
 	_spawn("FromPalace", "from_palace", Vector3(36, 0, 0))
 	_spawn("FromOutskirts", "from_outskirts", Vector3(25, 0, 25))
@@ -431,6 +436,9 @@ func _sc_weavers_streets() -> void:
 	_spawn("FromWaterfront", "from_waterfront", Vector3(-32, 0, 0))
 	_pexit("ToSquare", "sc_market_square", "from_weavers", Vector3(34.4, 0, 0))
 	_pexit("ToWaterfront", "sc_waterfront", "from_weavers", Vector3(-34.4, 0, 0))
+	_catdoor("CatDoorN0", Vector3(-2.5, 0, -8), "s")
+	_catdoor("CatDoorS2", Vector3(-6, 0, 8), "n")
+	_catdoor("CatDoorDye", Vector3(26, 0, 8), "n")
 
 
 ## Waterfront: the quay, three inner piers with boats, warehouses, Longhhope's harbour office.
@@ -453,6 +461,9 @@ func _sc_waterfront() -> void:
 	_spawn("FromEast", "from_east", Vector3(-32, 0, -8))
 	_pexit("ToWeavers", "sc_weavers_streets", "from_waterfront", Vector3(39.4, 0, -8))
 	_pexit("ToEast", "sc_outskirts_east", "from_waterfront", Vector3(-39.4, 0, -8))
+	_catdoor("CatDoorW0", Vector3(-8, 0, -14), "s")
+	_catdoor("CatDoorW2", Vector3(28, 0, -14), "s")
+	_catdoor("CatDoorOffice", Vector3(-18, 0, -12), "s")
 
 
 ## East outskirts (outside the walls): tannery beside the slaughterhouse, cocoon reeling house (interior), fish
@@ -668,6 +679,9 @@ func _sc_tavern() -> void:
 	_wall("BrewWall", Vector2(-9, 2), Vector2(-3, 2), LOW, BRICKS)
 	_prop("BrewVat", "survival_barrel_open", Vector3(-6, 0, 4.5))
 	_prop("Hearth", "town_chimney_base", Vector3(8, 0, -6))
+	_person("Barkeep", "sc_barkeep", Vector3(-5, 0, -4.9))
+	_person("RegularA", "sc_regular_a", Vector3(3, 0, -1.8))
+	_person("RegularB", "sc_regular_b", Vector3(7, 0, 3.2))
 
 
 ## Teakmood consul chambers: a reception room and the consul's writing room.
@@ -680,6 +694,7 @@ func _sc_consul_chambers() -> void:
 	for i in 3:
 		_prop("Seat%d" % i, "graveyard_bench", Vector3(-3 + i * 3, 0, 3))
 	_prop("Banner", "town_banner_green", Vector3(0, 0, -5.6))
+	_person("ConsulNordheim", "sc_consul_nordheim", Vector3(1.5, 0, -3))
 
 
 ## Palace hall: the long hall with LaGuerra's seat and the guard, her study behind (desk, maps, armour stand).
@@ -722,6 +737,40 @@ func _sc_harbour_office() -> void:
 	_prop("StrongDoor", "castle_metal_gate", Vector3(-4, 0, -2.5))
 	_prop("StrongChest", "pirate_chest", Vector3(-4, 0, -4.5))
 	_prop("Charts", "dungeon_banner", Vector3(3, 0, -5.6))
+	_person("HarbourMaster", "sc_harbour_master", Vector3(4, 0, -3.2))
+
+
+## The Adventurers' Guild (SC-033, in the market's empty shop ShopWN2 beside the tavern): the hall with the job
+## board (data/dialogue/sc_guild_board.json lists the city's sidequests), the guild master's counter, tables.
+func _sc_guild() -> void:
+	_interior("sc_guild", 16, 12, FLOOR, BRICKS, "sc_market_square", "from_guild")
+	_bldg("Counter", 1, -4, 6, -3, 1.1, ROCK)
+	_person("GuildMaster", "sc_guild_master", Vector3(3.5, 0, -4.9))
+	_talk("JobBoard", "sign", "sc_guild_board", "", Vector3(-5, 0, -5))
+	_prop("BoardBanner", "dungeon_banner", Vector3(-5, 0, -5.7))
+	_prop("Chest", "dungeon_chest", Vector3(7, 0, -5))
+	for i in 2:
+		var c := Vector3(-3 + i * 6, 0, 2)
+		_prop("Table%d" % i, "dungeon_table", c)
+		_prop("BenchA%d" % i, "graveyard_bench", c + Vector3(0, 0, -1.1))
+		_prop("BenchB%d" % i, "graveyard_bench", c + Vector3(0, 0, 1.1))
+	_prop("WeaponRack", "survival_workbench_anvil", Vector3(-7, 0, 0))
+
+
+## A cat door (scripts/city/cats.gd): a small dark opening at the foot of a wall (on the wall line `at`, `side` =
+## the face the street is on) and a CatHole just outside it.
+func _catdoor(n: String, at: Vector3, side: String) -> void:
+	var out := _outward(side)
+	var along := Vector3(1, 0, 0) if side in ["n", "s"] else Vector3(0, 0, 1)
+	var size := along * 0.45 + Vector3(0, 0.4, 0) + out.abs() * 0.08
+	_block(n, at + out * 0.04 + Vector3(0, 0.2, 0), size, "wall")
+	var b := geo.get_node(n) as PSXBlock
+	b.color_a = Color("#140e0a")
+	b.color_b = Color("#140e0a")
+	b.use_collision = false
+	var h := CatHole.new()
+	h.name = n + "Hole"
+	_marker_node(h, at + out * 0.5)
 
 
 ## Stonghmark reeling house: the boiling vats and reels where cocoons are unwound; Mount works the vats.

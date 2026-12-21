@@ -9,6 +9,7 @@ Every line slot ships as `[PLACEHOLDER SC-0xx ...]`, keyed by the worksheet ID
 | Barks, worksheet importer | #179 |
 | Road blink fix | #180 |
 | Regional music | #181 |
+| Guild, new NPCs, cats | #182 |
 
 ## Filling the worksheet and running the importer
 
@@ -93,7 +94,60 @@ Freesound are blocked), so every ring uses the closest existing track. **Slots t
 | tavern | sc_tavern | camp |
 | guild | sc_guild (part 3) | camp |
 
+## Adventurers' Guild and new NPCs
+
+The market's empty shop ShopWN2 (beside the tavern) is now the door to `sc_guild` (builder
+`_sc_guild` in `tools/build_silk_city_rooms.gd`): the hall, a counter with the guild master, tables and the
+**job board** (an interactable that plays `data/dialogue/sc_guild_board.json`). The board shows one choice per
+city sidequest listed in `data/city_life.json` "job_board" while that quest is unknown; taking it sets
+`sc_job_<quest>`, which the quest's `start_if` reads (`sc_q_debts`, `sc_q_heresy`). Add a sidequest to the board:
+list it in job_board, add a choice that sets `sc_job_<id>`, and give the quest `start_if: "sc_job_<id>"` (the
+validator checks the first two).
+
+![guild](screens/silk/guild.png)
+
+New people (names from `CampaignGen.markov_name` through `--name-gen`, seeds recorded in each unit's
+`_name_source`):
+
+| Unit | Name (seed, draw) | Where | Worksheet ID | Talks through |
+|---|---|---|---|---|
+| sc_guild_master | Stahemount (5150, 0) | sc_guild | SC-033 | sc_sheet_033 |
+| sc_barkeep | Stor (5150, 2) | sc_tavern | SC-032 | sc_sheet_032 |
+| sc_regular_a | Stridge (5150, 3) | sc_tavern | SC-032 | sc_sheet_032 |
+| sc_regular_b | Belackrock (5150, 4) | sc_tavern | SC-032 | sc_sheet_032 |
+| sc_consul_nordheim | Otanna (5151, 2) | sc_consul_chambers | SC-035 | sc_sheet_035 |
+| sc_harbour_master | Rhome (5151, 3) | sc_harbour_office | SC-063 | sc_sheet_063 |
+
+Stat blocks copy the gate clerk. New factions: `sc_city` (city standing) and `sc_guild` (guild standing).
+
+## Cats
+
+`scripts/city/cats.gd`, data in `data/city_life.json` "cats" (one per worksheet cat row: SC-081 market,
+SC-082 waterfront, SC-083 weavers' streets) and "cat" (speed, ranges, timings).
+
+- A cat wanders round its start point, and every 12-25 s walks to the nearest `CatHole`, vanishes for 2-5 s and
+  comes out of another one in the same room. The builder's `_catdoor()` adds a small dark opening at the foot
+  of a wall plus a CatHole; three per city room (guild/ShopEN2/Exchange, two workshops and the dye house, two
+  warehouses and the harbour office). A CatHole can also go on any gap by hand (PSX Room dock or a builder).
+- **Petting**: click a cat; the leader walks up and pets it. Its `pet` bark plays (pool = its ID, optional) and
+  the flag `<flag>_petted` counts pets (`sc_cat_market_petted`...).
+- **Lead hook**: give a cat `"lead": {"if": "<condition>", "to": [x, z], "flag": "<flag>"}`. When petted while
+  the condition holds, it walks to the spot, waiting if the party falls 6 m behind, and sets the flag when the
+  leader arrives. All three ship with an empty lead.
+- Cats bark too (`cat` and their own pool), and guards nearby use the `cat_nearby` situation.
+
+**Sprite.** No cat sprite is in the repo and OpenGameArt is blocked here, so the cats are the LPC wolf
+(`lpc_wolf`, Stephen Challener/Redshrike, credited in `art/sprites/CREDITS_creatures.md`) scaled to 0.6 and
+tinted per cat. Swap in a CC0/CC BY cat sheet by adding it to `data/sprites.json` and setting `cat.sprite`.
+
+![cat](screens/silk/cat.png) ![bark](screens/silk/bark.png)
+
 ## Placeholder slots by ID
+
+Guild board: `[PLACEHOLDER SC-033 job board]`, `[PLACEHOLDER SC-033 job <quest>]`, `[PLACEHOLDER SC-033 job taken]`,
+`[PLACEHOLDER SC-033 back to the board]`, `[PLACEHOLDER SC-033 leave board]`. Cat petting:
+`[PLACEHOLDER SC-081|082|083 pet]` (barks.json, situation `pet`). Guild master and tavern people: SC-033 and
+SC-032 bark pools and `sc_sheet_033.json` / `sc_sheet_032.json`.
 
 Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 026, 030, 035, 039..045,
 047, 050, 052, 060, 061, 063, 068, 069, 071, 072, 076, 079, 081..083) has
@@ -117,3 +171,9 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
    the PS1 wobble.
 6. Ring stand-ins as in the music table; the palace hall shares the palace ring, the tavern and guild get their
    own rings (same stand-in) so a regional tavern tune can drop in alone.
+7. New NPC names: seeds 5150 and 5151; "Narrow" (5150 draw 1) was skipped as an English word.
+8. The barkeep and both regulars share SC-032 (the tavern row); the guild master uses SC-033 (the guild row).
+9. Cats: LPC wolf cut-down stand-in (no cat art reachable); scale 0.6; tints per cat.
+10. Cat doors are dark 0.45 x 0.4 m openings drawn on the wall face (the kit walls stay solid; cats vanish at
+    the hole rather than walking through).
+11. Taking a board job sets `sc_job_<quest>`; the two existing city quests now start on it (they had no start).

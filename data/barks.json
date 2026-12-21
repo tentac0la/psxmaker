@@ -47,6 +47,10 @@
 		{
 			"id": "arrest",
 			"if": "sc_arrest_now"
+		},
+		{
+			"id": "pet",
+			"if": "sc_pet_now"
 		}
 	],
 	"speakers": {
@@ -69,7 +73,13 @@
 		"sc_stonghmark": "SC-071",
 		"sc_mount": "SC-072",
 		"sc_woodfor": "SC-076",
-		"sc_karra": "SC-079"
+		"sc_karra": "SC-079",
+		"sc_guild_master": "SC-033",
+		"sc_barkeep": "SC-032",
+		"sc_regular_a": "SC-032",
+		"sc_regular_b": "SC-032",
+		"sc_consul_nordheim": "SC-035",
+		"sc_harbour_master": "SC-063"
 	},
 	"roles": {
 		"sc_gate_guard": "guard"
@@ -128,6 +138,16 @@
 		"SC-030": {
 			"party_passes": [
 				"[PLACEHOLDER SC-030 bark]"
+			]
+		},
+		"SC-032": {
+			"party_passes": [
+				"[PLACEHOLDER SC-032 bark]"
+			]
+		},
+		"SC-033": {
+			"party_passes": [
+				"[PLACEHOLDER SC-033 bark]"
 			]
 		},
 		"SC-035": {
@@ -233,21 +253,33 @@
 		"SC-081": {
 			"party_passes": [
 				"[PLACEHOLDER SC-081 bark]"
+			],
+			"pet": [
+				"[PLACEHOLDER SC-081 pet]"
 			]
 		},
 		"SC-082": {
 			"party_passes": [
 				"[PLACEHOLDER SC-082 bark]"
+			],
+			"pet": [
+				"[PLACEHOLDER SC-082 pet]"
 			]
 		},
 		"SC-083": {
 			"party_passes": [
 				"[PLACEHOLDER SC-083 bark]"
+			],
+			"pet": [
+				"[PLACEHOLDER SC-083 pet]"
 			]
 		},
 		"cat": {
 			"party_passes": [
 				"[PLACEHOLDER cat bark]"
+			],
+			"pet": [
+				""
 			]
 		},
 		"guard": {

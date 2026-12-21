@@ -8246,5 +8246,280 @@
 		},
 		"dialogue": "sc_bat_knight",
 		"draft": "CLAUDE-DRAFT"
+	},
+	"sc_guild_master": {
+		"name": "Stahemount",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#a07050",
+				"hair": "#8a8a8a",
+				"cloth1": "#5a3a2a",
+				"cloth2": "#3a5a3a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_guild",
+		"dialogue": "sc_sheet_033",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5150 draw 0 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_barkeep": {
+		"name": "Stor",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#c89070",
+				"hair": "#3a2a1a",
+				"cloth1": "#7a5a3a",
+				"cloth2": "#e0d8c0",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_city",
+		"dialogue": "sc_sheet_032",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5150 draw 2 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_regular_a": {
+		"name": "Stridge",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "plain",
+			"shirt": "shortsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#8a5a3a",
+				"hair": "#1a1a1a",
+				"cloth1": "#3a4a6a",
+				"cloth2": "#6a5a3a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_city",
+		"dialogue": "sc_sheet_032",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5150 draw 3 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_regular_b": {
+		"name": "Belackrock",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "bob",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#d0a888",
+				"hair": "#a06030",
+				"cloth1": "#6a2a2a",
+				"cloth2": "#4a4a4a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_city",
+		"dialogue": "sc_sheet_032",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5150 draw 4 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_consul_nordheim": {
+		"name": "Otanna",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "curtains_long",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#e0c0a8",
+				"hair": "#d0c080",
+				"cloth1": "#2a3a5a",
+				"cloth2": "#8a8a9a",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"dialogue": "sc_sheet_035",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5151 draw 2 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_harbour_master": {
+		"name": "Rhome",
+		"hp": 10,
+		"ac": 10,
+		"speed": 9,
+		"abilities": [
+			"dagger"
+		],
+		"color": "#3a9a8a",
+		"stats": {
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 12,
+			"wis": 12,
+			"cha": 14
+		},
+		"level": 1,
+		"xp": 0,
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "longsleeve",
+			"armor": "none",
+			"legs": "pants",
+			"feet": "shoes",
+			"colors": {
+				"skin": "#7a4a2a",
+				"hair": "#3a3a3a",
+				"cloth1": "#1a3a4a",
+				"cloth2": "#c0b090",
+				"armor": "#8a8a8a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"role": "cautious",
+		"allegiance": "sc_city",
+		"dialogue": "sc_sheet_063",
+		"_name_source": "CampaignGen.markov_name, --name-gen 5151 draw 3 (CC BY 4.0 Ironsworn name corpus)"
 	}
 }

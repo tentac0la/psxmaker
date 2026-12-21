@@ -3,7 +3,7 @@
 	"draft": "CLAUDE-DRAFT",
 	"name": "Worms in the Cheese",
 	"desc": "The archpriest's people are writing down what the cocoon boiler Mount says.",
-	"start_if": "",
+	"start_if": "sc_job_sc_q_heresy or sc_q_heresy >= 1",
 	"stages": [
 		{
 			"id": "hear",

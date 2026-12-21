@@ -8,7 +8,8 @@ Reads the owner's worksheet, as exported from the Sheet to .xlsx with the templa
     A line may start with a situation id and a colon ("idle_night: ...") to file it under that situation;
     other lines go under "party_passes". An empty cell keeps the "[PLACEHOLDER <ID> bark]" slot.
   * "Places and people", column "Dialogue / notes": free text -> data/dialogue/sc_sheet_<NNN>.json, a one-node
-    stub conversation (speaker = the row's Name) for every NPC / Guard / Wanderer / Cat row. "To write" or an
+    stub conversation (speaker = the row's Name) for every NPC / Guard / Wanderer / Cat row, and every row a
+    unit speaks for (barks.json "speakers": the guild master SC-033, the tavern people SC-032). "To write" or an
     empty cell keeps the "[PLACEHOLDER <ID> dialogue]" stub. Units point at these stubs only where data says so.
   * "Guard barks", column "Your line" (one per line) -> data/barks.json pools["guard"][<situation id>].
   * "Main quest beats", column "Your text" -> data/silk_main_text.json {"A1": text, ...} (quest stage slots).
@@ -103,11 +104,14 @@ def main(argv):
     barks = json.load(open(BARKS, encoding="utf-8")) if os.path.exists(BARKS) else {}
     sits = [s["id"] for s in barks.get("situations", [])] or list(GUARD_SITUATIONS.values())
     pools = barks.setdefault("pools", {})
+    units = json.load(open(os.path.join(ROOT, "data", "units.json"), encoding="utf-8"))
+    spoken = set(str(v) for v in barks.get("speakers", {}).values())   # rows a unit speaks for (guild, tavern)
     wrote, slots = 0, 0
     for p in people:
-        if str(p["Kind"] or "").strip() not in PERSON_KINDS:
-            continue
         sid = str(p["ID"]).strip()
+        kind = str(p["Kind"] or "").strip()
+        if kind not in PERSON_KINDS and sid not in spoken:
+            continue
         pool = {}
         for line in cell_lines(p["Barks"]):
             m = re.match(r"^([a-z_]+)\s*:\s*(.+)$", line)
@@ -120,11 +124,16 @@ def main(argv):
             slots += 1
         else:
             wrote += 1
+        if kind == "Cat" and "pet" not in pool:
+            pool["pet"] = [placeholder(sid, "pet")]
         pools[sid] = pool
         text = str(p["Dialogue"] or "").strip()
         if text.lower() in UNWRITTEN:
             text = placeholder(sid, "dialogue")
         name = re.sub(r"\s*\(.*\)\s*$", "", str(p["Name"] or "")).replace("[New] ", "").strip()
+        if kind not in PERSON_KINDS:   # a place row spoken for by a unit: that unit's name
+            uid = next((u for u, v in barks.get("speakers", {}).items() if str(v) == sid), "")
+            name = str(units.get(uid, {}).get("name", name))
         stub = {"format": 1, "_doc": "Worksheet %s (tools/import_silk_worksheet.py writes this file; edit the worksheet)." % sid,
                 "folder": "Silk city worksheet", "sheet_id": sid, "start": "a",
                 "nodes": {"a": {"speaker": name, "text": text, "choices": [{"text": "[PLACEHOLDER %s leave]" % sid, "next": ""}]}}}

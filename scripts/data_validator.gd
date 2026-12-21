@@ -499,6 +499,7 @@ static func validate() -> Array:
 	_check_sidequest_sources(p)
 	_check_monster_sprites(p)
 	_check_barks(p)
+	_check_city_life(p)
 	p.append_array(WorldgenLines.validate())
 	p.append_array(WorldgenPeople.validate_tables())
 	p.append_array(WorldgenPlay.validate_tables())
@@ -537,6 +538,36 @@ static func _check_barks(p: Array) -> void:
 		for m in rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
 			if m.get_string(1) != "" and not pools.has(m.get_string(1)):
 				p.append("room %s: crowd bark pool '%s' not in data/barks.json" % [rid, m.get_string(1)])
+
+
+## data/city_life.json: cats live in existing rooms with a known sprite; job boards are dialogues with a choice
+## per listed quest.
+static func _check_city_life(p: Array) -> void:
+	var c: Dictionary = GameState.load_json("res://data/city_life.json")
+	var cats: Dictionary = c.get("cats", {})
+	for id in cats:
+		var d: Dictionary = cats[id]
+		if not ResourceLoader.exists("res://rooms/%s.tscn" % str(d.get("room", ""))):
+			p.append("city_life.json cat %s: no room '%s'" % [id, d.get("room", "")])
+		var spr := str(d.get("sprite", c.get("cat", {}).get("sprite", "")))
+		if not GameState.sprites_db.has(spr):
+			p.append("city_life.json cat %s: sprite '%s' not in data/sprites.json" % [id, spr])
+		var ld = d.get("lead", {})
+		if ld is Dictionary and not ld.is_empty() and not (ld.get("to", null) is Array and ld["to"].size() == 2):
+			p.append("city_life.json cat %s: lead needs \"to\": [x, z]" % id)
+	for board in c.get("job_board", {}):
+		if str(board).begins_with("_"):
+			continue
+		var dlg := GameState.load_json("res://data/dialogue/%s.json" % board)
+		if dlg.is_empty():
+			p.append("city_life.json job_board: no dialogue '%s'" % board)
+			continue
+		var txt := JSON.stringify(dlg)
+		for q in c["job_board"][board]:
+			if not FileAccess.file_exists("res://data/quests/%s.json" % q):
+				p.append("city_life.json job_board %s: no quest '%s'" % [board, q])
+			if not txt.contains("sc_job_%s" % q):
+				p.append("job board %s: no choice sets sc_job_%s" % [board, q])
 
 
 static func _check_biomes(p: Array) -> void:

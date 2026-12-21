@@ -116,6 +116,10 @@ func speakers() -> Array:
 		var keys := unit_keys(u)
 		if keys.any(func(k): return pools.has(k)):
 			out.append({"id": u.get_instance_id(), "node": u, "keys": keys})
+	if main.city and main.city.cats:
+		for c in main.city.cats.cats:
+			if c["state"] != "hidden":
+				out.append({"id": c["node"].get_instance_id(), "node": c["node"], "keys": [c["id"], "cat"]})
 	for c in main.room.find_children("*", "CrowdSpawn", true, false):
 		if str(c.bark) == "":
 			continue

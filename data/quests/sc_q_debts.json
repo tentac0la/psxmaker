@@ -3,7 +3,7 @@
 	"draft": "CLAUDE-DRAFT",
 	"name": "The Patient House",
 	"desc": "House Longhhope wants small debts bought up quietly.",
-	"start_if": "",
+	"start_if": "sc_job_sc_q_debts or sc_q_debts >= 1",
 	"stages": [
 		{
 			"id": "buy",
