@@ -1,0 +1,107 @@
+# Worksheet rows: (ring, room, kind, name, enterable, purpose, suggestions, mq)
+# Suggestions are opportunity prompts for the owner, numbered by the BG3 checklist:
+# 1 city trait, 2 companion stance, 3 sidequest hint, 4 main quest info, 5 fun.
+R = []
+def r(*a): R.append(a)
+
+# ---------------- Merchant gate
+G="Merchant gate"
+r(G,"sc_merchant_gate","Building","North gate tower","No","Watch post; crest over the arch","1: the crest's anchor and skull get explained by whoever's on watch. 4: the watch saw the wrecked caravan's smoke on the road. 5: a cat on the battlements knocks a pebble onto a guard's helmet.","A")
+r(G,"sc_merchant_gate","Building","South gate tower","No","Signal tower (bell/flags)","1: flag signals for pirate and horde sightings. 3: a signal flag has gone missing, a hint at a smuggling ring.","B")
+r(G,"sc_merchant_gate","Building","Intake office","No","Toll and registration","1: paperwork pride (everything is stamped twice). 4: register as hired swords here (Path A) or be quietly waved through by a Longhhope man (Path B).","A/B")
+r(G,"sc_search_compound","Interior","Search compound","Yes","Customs search of cargo","1: fear of plague and necromancy, so they search for bones and grave dirt. 2: the rogue on being searched; the paladin on the rights of travellers. 3: a confiscated crate that hums.","B")
+r(G,"sc_merchant_gate","NPC","Gate clerk (sc_gate_clerk)","","Registers arrivals","4: points new arrivals to the new leader's hiring call. 5: has a running tally of the strangest declared goods.","A")
+r(G,"sc_merchant_gate","Guard","Gate guard (shared lines)","","City guard: endearing, aware of their lot","1: they know they're underpaid and the walls are older than they are. 5: bets among the guards on the Bat being real. 4: the vermin problem has reached the barracks' bread.","A")
+r(G,"sc_merchant_gate","NPC","Rook, the wall-wright (sc_bat_knight)","","The Bat of the Walls in day form","1: loves the walls like family. 2: a companion clocks that the wright knows too much about defences. 3: the 'who is mapping the knight' thread. 5: a mortar-fixing minigame.","both")
+r(G,"sc_merchant_gate","Wanderer","Queueing carter","","Bark only","1: impatience with tolls. 5: a cart full of complaining chickens.","")
+
+# ---------------- Outskirts west
+W="Outskirts west"
+r(W,"sc_outskirts_west","Building","War shrine","No","Shrine where the defenders are remembered","1: names of those who fell to the pirates and the hordes. 2: the paladin and cleric on honouring the dead. 4: an offering left by the new leader.","A")
+r(W,"sc_outskirts_west","Building","Trickery shrine","No","Shrine to a trickster patron","1: merchants pray here before a deal. 3: a coded offering points to a Longhhope dead drop. 5: the shrine 'steals' a coin and gives back a button.","B")
+r(W,"sc_outskirts_west","Building","Death shrine","No","Shrine where the city's dead are kept from rising","1: burial rites hardened by the hordes. 4: signs of necromancer interest (scratched sigils). 2: the warlock's or druid's view on death.","both")
+r(W,"sc_orphanage","Interior","Orphanage","Yes","Orphans of the raids","1: the city adopts its war orphans. 2: companions with orphan backstories open up. 3: a child saw something at the caravan. 5: children 'arrest' the party.","A")
+r(W,"sc_outskirts_west","NPC","Myrtield (sc_myrtield)","","[owner: role]","Pick 2 per the checklist.","")
+r(W,"sc_outskirts_west","NPC","Gridgezeen (sc_gridgezeen)","","[owner: role]","Pick 2 per the checklist.","")
+r(W,"sc_orphanage","NPC","Tebrow (sc_tebrow)","","Orphanage keeper","1: stretched thin, still kind. 3: missing supplies. 4: remembers the last caravan out.","A")
+
+# ---------------- Market square
+M="Market square"
+r(M,"sc_market_square","Building","Silk Exchange (the Lonja)","Yes (sc_silk_exchange)","Where silk is graded and traded","1: silk quality is a matter of honour. 4: graders confirm the vermin are ruining silk (Path A start). 3: a grader is being bribed.","A/B")
+r(M,"sc_silk_exchange","Interior","Silk Exchange trading floor","Yes","Trading floor","1: the houses watch each other openly. 4: Longhhope makes his offer here (Path B start). 2: the bard on spiral columns, the rogue on easy marks.","B")
+r(M,"sc_silk_exchange","NPC","Head of House Longhhope","","The schemer (Path B patron)","4: Path B offer and briefing. 1: charm hiding ambition. 2: who in the party trusts him.","B")
+r(M,"sc_silk_exchange","NPC","Head of House Teakmood","","House head","1: old money and old grudges. 3: wants proof Longhhope cheats.","B")
+r(M,"sc_market_square","Building","Exchange tower","No","Bell for the trading hours","5: the bell-ringer rings for cats. 1: the city runs on the trading bell.","")
+r(M,"sc_market_square","Building","Town hall","Yes (sc_town_hall)","City administration","4: the new leader's hiring notice (Path A). 1: queues and petitions.","A")
+r(M,"sc_town_hall","Interior","Town hall","Yes","Petitions, notices, the job board","4: collect the vermin contract and the meagre pay. 3: petition board with sidequest hooks. 5: a petition to make a cat an alderman.","A")
+r(M,"sc_market_square","Building","Town hall tower","No","Clock or archive","3: archives with old siege records. 1: civic pride.","")
+r(M,"sc_market_square","Building","Cathedral","Yes (sc_cathedral)","The city's great church","1: faith shaped by survival. 4: the archpriest backs the new leader. 2: the cleric and paladin vs the warlock.","A")
+r(M,"sc_cathedral","Interior","Cathedral (and crypt)","Yes","Nave and crypt","3: crypt noises, so are the necromancers back? 4: crypt records name the caravan's owner. 5: an echo game.","both")
+r(M,"sc_market_square","NPC","Archpriest Stongraver","","Head of the faith","4: blesses Path A, frowns on Longhhope. 1: piety and politics.","A")
+r(M,"sc_market_square","Building","Cathedral west tower (landmark)","No","Bell tower, seen from everywhere","5: climb it for a view and a cat. 1: city bells for raids.","")
+r(M,"sc_market_square","Building","Cathedral east tower","No","[owner: purpose]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","Building","Shop house (ShopWN)","Yes (sc_shop_house)","General goods; upstairs and downstairs","1: haggling as sport. 3: the cellar connects somewhere. 4: sells vermin traps.","A")
+r(M,"sc_shop_house","NPC","Iteakriven (sc_iteakriven)","","Shopkeeper","1: haggling. 4: notes vermin damage to stock. 5: shop cat with a job title.","A")
+r(M,"sc_market_square","Building","Tavern (ShopWS)","Yes (sc_tavern)","The tavern","1: songs of the walls. 3: rumours board. 4: the caravan driver's last drink. 2: every companion's drink order and opinion.","both")
+r(M,"sc_tavern","Interior","Tavern","Yes","Rumours, rest, recruitment","2: a companion banter hub. 5: a drinking game. 3: hooks. [Needs NPCs: barkeep, regulars.]","both")
+r(M,"sc_market_square","Building","Empty shop ShopWN2","[make enterable]","ADVENTURERS' GUILD (next to the tavern)","4: the guild posts the caravan salvage job. 3: the job board. 1: the city respects licensed swords. 5: guild initiation.","both")
+r(M,"sc_market_square","Building","Consul chambers (ShopEN)","Yes (sc_consul_chambers)","Foreign consuls (Nordheim, Zurn, Maaginen)","1: Seda as a crossroads. 3: Nordheim recruiting 'job opportunities'. 4: who would buy the magic item.","both")
+r(M,"sc_consul_chambers","NPC","[New] Consul of Nordheim","","Recruiter, evasive about the north","3: jobs in the north. 1: no talking about the war. 2: companions sense something off.","")
+r(M,"sc_market_square","Building","ShopEN2","No","[owner: purpose, e.g. moneylender]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","Building","ShopES","No","[owner: purpose, e.g. apothecary]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","Building","ShopWS2","No","[owner: purpose, e.g. scribe]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","NPC","Rood","","[owner: role]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","NPC","Gridge","","[owner: role]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","NPC","Hill","","[owner: role]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","NPC","Stone","","[owner: role]","Pick 2 per the checklist.","")
+r(M,"sc_market_square","Wanderer","Silk hawker","","Bark","1: brags about the thread count. 4: complains the bolts are moth-eaten (vermin).","A")
+r(M,"sc_market_square","Wanderer","Off-duty sailor","","Bark","3: pirates spotted down the coast. 1: sea superstitions.","")
+r(M,"sc_market_square","Wanderer","Pickpocket kid","","Bark plus an event","5: tries the rogue. 2: the rogue's reaction.","")
+
+# ---------------- Palace
+P="Palace"
+r(P,"sc_palace","Building","Palace hall","Yes (sc_palace_hall)","Seat of the new leader","4: Path A audience: offer your swords, get the vermin job, and later report the caravan. 1: court manners.","A")
+r(P,"sc_palace_hall","NPC","Lady Serena LaGuerra","","The new leader (Path A patron)","4: hires the party; rewards the end of Path A. 1: a new ruler proving herself. 2: companions weigh her.","A")
+r(P,"sc_palace","Building","Noble wing","No","Houses' apartments at court","3: overheard house plotting. 4: Longhhope's agent watches the party.","B")
+r(P,"sc_palace","Building","Clerical wing","No","Scribes and the treasury","1: bureaucracy. 4: where the pay comes from (it is meagre).","A")
+r(P,"sc_palace","Guard","Palace guard (shared lines)","","","Same pool as the gate guards, plus palace-only lines.","")
+
+# ---------------- Weavers' streets
+V="Weavers' streets"
+r(V,"sc_weavers_streets","Building","Weaving hall","Yes (sc_weaving_hall)","House Stann's looms","1: weavers' craft pride. 4: vermin damage to the cloth (Path A evidence).","A")
+r(V,"sc_weaving_hall","NPC","Head of House Stann","","House head","4: tracks the vermin to the groves. 3: a rival's sabotage?","A")
+for i,(n,s) in enumerate([("WorkshopN0","N"),("WorkshopS0","S"),("WorkshopN1","N"),("WorkshopS1","S"),("WorkshopN2","N"),("WorkshopS2","S")]):
+    r(V,"sc_weavers_streets","Building","Weaver house "+n,"No","[owner: family or trade]","Pick 2. Ideas: a dyer, a spinner, a widow's loom, a family feud, a cat-door house, a smuggler's back room.","")
+r(V,"sc_weavers_streets","Building","Dye house","No","Dyeing (colour-coded by house)","1: house colours. 3: a dye shipment from the pirates. 5: a companion gets dyed.","")
+r(V,"sc_weavers_streets","Wanderer","Apprentice weaver","","Bark","1: long hours. 4: 'something's chewing the cocoons.'","A")
+r(V,"sc_weavers_streets","Wanderer","Laundry gossip","","Bark","3: rumours about Longhhope's rise.","B")
+
+# ---------------- Waterfront
+F="Waterfront"
+r(F,"sc_waterfront","Building","Harbour office","Yes (sc_harbour_office)","Port authority","1: pirate-scarred caution. 3: privateer letters of marque. 4: the caravan's manifest.","both")
+r(F,"sc_harbour_office","NPC","[New] Harbour master","","Port authority","4: the caravan's cargo ties to the magic item. 3: smuggling.","")
+r(F,"sc_waterfront","Building","Warehouse 0","No","[owner: whose goods]","Pick 2 per the checklist.","")
+r(F,"sc_waterfront","Building","Warehouse 1","No","[owner: whose goods]","Pick 2 per the checklist.","")
+r(F,"sc_waterfront","Building","Warehouse 2","No","[owner: Longhhope's?]","3 and 4: Path B, where Longhhope stores leverage.","B")
+r(F,"sc_waterfront","Building","Watchtower","No","Sea watch for pirates and ooze","1: sea watch rituals. 3: 'the sea's been bringing up odd dead things' (necromancer hint).","")
+r(F,"sc_waterfront","Wanderer","Fishwife","","Bark","1: sharp tongue. 3: dead fish that twitch.","")
+r(F,"sc_waterfront","Wanderer","Dockhand","","Bark","5: a crate-stacking brag. 1: union pride.","")
+
+# ---------------- Outskirts east / groves
+E="Outskirts east and groves"
+r(E,"sc_outskirts_east","Building","Reeling house","Yes (sc_reeling_house)","House Stonghmark's silk reeling","4: the vermin nest under the reeling floor (Path A fight). 1: the work is hard.","A")
+r(E,"sc_reeling_house","NPC","Head of House Stonghmark","","House head","4: hires the party for vermin too, or wants them for Longhhope. 3: fears a rival.","A/B")
+r(E,"sc_reeling_house","NPC","Mount","","Worker voice","1: an ordinary life. 2: companions' views on labour.","")
+r(E,"sc_outskirts_east","Building","Tannery","No","Tannery (smelly, outside the walls)","5: the smell. 1: what the city pushes outside.","")
+r(E,"sc_outskirts_east","Building","Slaughterhouse","No","Slaughterhouse","3: missing carcasses (necromancers?).","")
+r(E,"sc_outskirts_east","Building","Fish market","No","Fish market","1: haggling. 3: twitching dead fish.","")
+r(E,"sc_outskirts_east","NPC","Woodfor","","[owner: role]","Pick 2 per the checklist.","")
+r(E,"sc_mulberry_groves","Building","Worm sheds 0–2","No","Silkworm sheds","4: vermin sign everywhere. 1: they sing to the worms.","A")
+r(E,"sc_counting_house","Interior","Counting house","Yes","House Karra's ledgers","3: cooked books. 4: who profits from bad silk (Path B twist).","B")
+r(E,"sc_counting_house","NPC","Head of House Karra","","House head","4: the money trail. 1: thrift.","B")
+r(E,"(road outside)","Event","Destroyed caravan","","Main quest: the party member found inside, plus the magic item","4: sell (become city players) or wield (become adventuring players). 2: the companion's reactions to the choice.","both")
+
+# ---------------- Cats
+C="Citywide"
+for n in ["Market cat","Waterfront cat","Weavers' cat"]:
+    r(C,"(roams)","Cat",n,"","Friendly; slips through holes in walls","5: pet it; it leads somewhere. 3: one leads to a hidden stash.","")
