@@ -290,6 +290,26 @@ static func validate() -> Array:
 		var ik = GameState.interactables_db[kid]
 		if ik is Dictionary and ik.has("prop") and not props.has(str(ik["prop"])):
 			p.append("interactable %s: prop '%s' not in data/props.json" % [kid, ik["prop"]])
+	# kit buildings (data/buildings.json, PSXBuilding nodes in rooms)
+	var bspecs := GameData.table("buildings")
+	for bid in bspecs:
+		if str(bid).begins_with("_") or not bspecs[bid] is Dictionary:
+			continue
+		var bs: Dictionary = bspecs[bid]
+		if not str(bs.get("walls", "plaster")) in PSXBuilding.WALL_SETS:
+			p.append("buildings '%s': walls must be one of %s" % [bid, ", ".join(PSXBuilding.WALL_SETS.keys())])
+		if not str(bs.get("roof", "tile")) in ["thatch", "tile", "flat", "crown", "none"]:
+			p.append("buildings '%s': roof must be thatch, tile, flat, crown or none" % bid)
+		if str(bs.get("band", "")) != "" and not ResourceLoader.exists(str(bs["band"])):
+			p.append("buildings '%s': band texture %s missing" % [bid, bs["band"]])
+		for gname in bs.get("ground", []):
+			if not props.has("town_" + str(gname).replace("-", "_")):
+				p.append("buildings '%s': ground piece '%s' not in data/props.json" % [bid, gname])
+	var spec_rx := RegEx.create_from_string("\\nspec = \"([^\"]+)\"")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		for m in spec_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			if not bspecs.get(m.get_string(1), null) is Dictionary:
+				p.append("room %s: building spec '%s' not in data/buildings.json" % [rid, m.get_string(1)])
 	# icons
 	for sh in GameState.icons_db:
 		if not sh.begins_with("_") and not ResourceLoader.exists(str(GameState.icons_db[sh].get("texture", ""))):
