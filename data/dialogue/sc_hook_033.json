@@ -1,0 +1,35 @@
+{
+	"format": 1,
+	"_doc": "Main quest hook for worksheet SC-033 (path both): plays when (quest_sc_main_a == 6 or quest_sc_main_b == 4). Text slots are the owner's.",
+	"folder": "Silk city main quest",
+	"sheet_id": "SC-033",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-033 main both]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-033 main continue]",
+					"next": "done",
+					"if": "has_sc_caravan_relic and !sc_item_sold and !sc_item_wielded"
+				},
+				{
+					"text": "[PLACEHOLDER SC-033 main not now]",
+					"next": ""
+				}
+			]
+		},
+		"done": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-033 main both done]",
+			"choices": [],
+			"set": {
+				"sc_item_wielded": true
+			},
+			"add": {
+				"faction_sc_guild": 15
+			}
+		}
+	}
+}

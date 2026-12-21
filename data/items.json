@@ -1261,5 +1261,16 @@
 		"rarity": "uncommon",
 		"draft": "CLAUDE-DRAFT",
 		"desc": "Holds far more than it should. The merchant gate's arch detects it."
+	},
+	"sc_caravan_relic": {
+		"name": "[PLACEHOLDER caravan item name]",
+		"price": 1000,
+		"slot": "accessory",
+		"passives": [
+			"regen"
+		],
+		"desc": "[PLACEHOLDER caravan item description]",
+		"srd": "SRD-style wondrous item (placeholder)",
+		"_stub": "STUB EFFECT: borrows the Ring of Regeneration's passive (regen) until the owner defines the item."
 	}
 }

@@ -718,7 +718,8 @@
 			"sc_outskirts_west",
 			"sc_orphanage",
 			"sc_guild",
-			"sc_jail"
+			"sc_jail",
+			"sc_caravan_road"
 		],
 		"flags": {
 			"chapter": 1
@@ -762,7 +763,8 @@
 			"sc_outskirts_west": "outskirts",
 			"sc_orphanage": "interiors",
 			"sc_guild": "guild",
-			"sc_jail": "interiors"
+			"sc_jail": "interiors",
+			"sc_caravan_road": "outskirts"
 		}
 	},
 	"cellar": {

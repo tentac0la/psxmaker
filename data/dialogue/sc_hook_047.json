@@ -1,0 +1,50 @@
+{
+	"format": 1,
+	"_doc": "Main quest hook for worksheet SC-047 (path A): plays when (quest_sc_main_a == 2) or quest_sc_main_a == 7. Text slots are the owner's.",
+	"folder": "Silk city main quest",
+	"sheet_id": "SC-047",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-047 main A]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-047 main report]",
+					"next": "report",
+					"if": "quest_sc_main_a == 7"
+				},
+				{
+					"text": "[PLACEHOLDER SC-047 main continue]",
+					"next": "done"
+				}
+			]
+		},
+		"done": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-047 main A done]",
+			"choices": [],
+			"set": {
+				"sc_a_hired": true,
+				"sc_vermin_active": true
+			},
+			"give": {
+				"gold": 25
+			}
+		},
+		"report": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-047 main A7 report]",
+			"set": {
+				"sc_a_reported": true
+			},
+			"add": {
+				"faction_sc_city": 15,
+				"faction_sc_palace": 10,
+				"faction_sc_pirates": -15,
+				"faction_sc_necromancers": -15
+			},
+			"choices": []
+		}
+	}
+}

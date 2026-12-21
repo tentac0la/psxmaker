@@ -1,0 +1,47 @@
+{
+	"format": 1,
+	"_doc": "Main quest hook for worksheet SC-018 (path B): plays when (sc_patron_b and quest_sc_main_b <= 1) or quest_sc_main_b == 5. Text slots are the owner's.",
+	"folder": "Silk city main quest",
+	"sheet_id": "SC-018",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-018 main B]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-018 main report]",
+					"next": "report",
+					"if": "quest_sc_main_b == 5"
+				},
+				{
+					"text": "[PLACEHOLDER SC-018 main continue]",
+					"next": "done"
+				}
+			]
+		},
+		"done": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-018 main B done]",
+			"choices": [],
+			"set": {
+				"sc_patron_b": true,
+				"sc_b_hired": true
+			}
+		},
+		"report": {
+			"speaker": "",
+			"text": "[PLACEHOLDER SC-018 main B4 rise]",
+			"set": {
+				"sc_b_reported": true
+			},
+			"add": {
+				"faction_sc_city": 15,
+				"faction_sc_palace": 10,
+				"faction_sc_pirates": -15,
+				"faction_sc_necromancers": -15
+			},
+			"choices": []
+		}
+	}
+}

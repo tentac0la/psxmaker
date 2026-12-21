@@ -576,6 +576,14 @@ static func _check_city_life(p: Array) -> void:
 		for sp in [cc.get("cell_spawn", "cell"), cc.get("yard_spawn", "yard")]:
 			if jail_txt != "" and not jail_txt.contains('spawn_name = "%s"' % sp):
 				p.append("%s: jail room has no spawn '%s'" % [where, sp])
+	for h in c.get("main_hooks", {}).get("hooks", []):
+		var hw := "city_life.json main hook %s" % h.get("id", "?")
+		if not FileAccess.file_exists("res://data/dialogue/%s.json" % str(h.get("dialogue", ""))):
+			p.append("%s: no dialogue '%s'" % [hw, h.get("dialogue", "")])
+		if str(h.get("room", "")).begins_with("(") == false and not ResourceLoader.exists("res://rooms/%s.tscn" % str(h.get("room", ""))):
+			p.append("%s: no room '%s'" % [hw, h.get("room", "")])
+		if h.has("unit") and not GameState.units_db.has(str(h["unit"])):
+			p.append("%s: unknown unit '%s'" % [hw, h["unit"]])
 	for board in c.get("job_board", {}):
 		if str(board).begins_with("_"):
 			continue

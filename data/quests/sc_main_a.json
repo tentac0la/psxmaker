@@ -1,0 +1,124 @@
+{
+	"format": 1,
+	"name": "[PLACEHOLDER main quest Path A name]",
+	"desc": "[PLACEHOLDER main quest Path A desc]",
+	"_doc": "Silk city main quest, Path A (worksheet 'Main quest beats' A1-A7; docs/SILK_CITY_SYSTEMS.md). Stage text comes from data/silk_main_text.json via tools/import_silk_worksheet.py (text_slot).",
+	"start_if": "visited_sc_merchant_gate and !sc_patron_b",
+	"fail_if": "sc_wanted or sc_patron_b",
+	"stages": [
+		{
+			"id": "arrive",
+			"text": "[PLACEHOLDER main A1]",
+			"text_slot": "A1",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A1 objective 1]",
+					"done_if": "sc_a_heard"
+				}
+			],
+			"on_complete": {
+				"next_stage": "audience"
+			}
+		},
+		{
+			"id": "audience",
+			"text": "[PLACEHOLDER main A2]",
+			"text_slot": "A2",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A2 objective 1]",
+					"done_if": "sc_a_hired"
+				}
+			],
+			"on_complete": {
+				"next_stage": "investigate"
+			}
+		},
+		{
+			"id": "investigate",
+			"text": "[PLACEHOLDER main A3]",
+			"text_slot": "A3",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A3 objective 1]",
+					"done_if": "sc_a_ev_exchange"
+				},
+				{
+					"text": "[PLACEHOLDER main A3 objective 2]",
+					"done_if": "sc_a_ev_weaving"
+				},
+				{
+					"text": "[PLACEHOLDER main A3 objective 3]",
+					"done_if": "sc_a_ev_sheds"
+				}
+			],
+			"on_complete": {
+				"next_stage": "nest"
+			}
+		},
+		{
+			"id": "nest",
+			"text": "[PLACEHOLDER main A4]",
+			"text_slot": "A4",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A4 objective 1]",
+					"done_if": "sc_reeling_house_cleared"
+				}
+			],
+			"on_complete": {
+				"next_stage": "caravan",
+				"gold": 20
+			}
+		},
+		{
+			"id": "caravan",
+			"text": "[PLACEHOLDER main A/B5]",
+			"text_slot": "A/B5",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A/B5 objective 1]",
+					"done_if": "sc_caravan_found"
+				}
+			],
+			"on_complete": {
+				"next_stage": "choose"
+			}
+		},
+		{
+			"id": "choose",
+			"text": "[PLACEHOLDER main A/B6]",
+			"text_slot": "A/B6",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A/B6 objective 1]",
+					"done_if": "sc_item_sold or sc_item_wielded"
+				}
+			],
+			"on_complete": {
+				"next_stage": "report"
+			}
+		},
+		{
+			"id": "report",
+			"text": "[PLACEHOLDER main A7]",
+			"text_slot": "A7",
+			"objectives": [
+				{
+					"text": "[PLACEHOLDER main A7 objective 1]",
+					"done_if": "sc_a_reported"
+				}
+			],
+			"on_complete": {
+				"next_stage": ""
+			}
+		}
+	],
+	"rewards": {
+		"set": {
+			"sc_path_a_done": true
+		},
+		"gold": 300,
+		"xp": 300
+	}
+}
