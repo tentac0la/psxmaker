@@ -1,0 +1,56 @@
+{
+	"format": 1,
+	"_doc": "Jail cell door: pick the lock (Sleight of Hand through the ruleset).",
+	"folder": "Silk city crime",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail cell door]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: pick the lock]",
+					"check": {
+						"skill": "sleight_of_hand",
+						"dc": 15,
+						"who": "best"
+					},
+					"success": "open",
+					"failure": "stuck"
+				},
+				{
+					"text": "[PLACEHOLDER jail: leave the door]",
+					"next": ""
+				}
+			]
+		},
+		"open": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: lock opens]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: slip out]",
+					"next": "open_ev0"
+				}
+			]
+		},
+		"stuck": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: lock holds]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: leave the door]",
+					"next": ""
+				}
+			]
+		},
+		"open_ev0": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: slip out (done)]",
+			"event": {
+				"type": "city_escape"
+			},
+			"choices": []
+		}
+	}
+}

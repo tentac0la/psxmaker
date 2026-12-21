@@ -1,0 +1,31 @@
+{
+	"format": 1,
+	"_doc": "The evidence chest: the confiscated gear and gold come back (event city_recover).",
+	"folder": "Silk city crime",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: evidence chest]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: take your gear]",
+					"if": "sc_escaped",
+					"next": "a_ev0"
+				},
+				{
+					"text": "[PLACEHOLDER jail: leave it]",
+					"next": ""
+				}
+			]
+		},
+		"a_ev0": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: take your gear (done)]",
+			"event": {
+				"type": "city_recover"
+			},
+			"choices": []
+		}
+	}
+}

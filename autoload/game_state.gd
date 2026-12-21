@@ -10,7 +10,7 @@ signal quest_announce(quest_id: String, text: String)   # data/quests/<id>.json:
 
 const SAVE_DIR := "user://saves/"
 const LEGACY_SAVE := "user://save.json"
-const SAVE_VERSION := 6   # v5: campaign context + the active system/pack; v6: quest_log (staged quests)
+const SAVE_VERSION := 7   # v5: campaign context + the active system/pack; v6: quest_log (staged quests); v7: crime
 const RULESET_TO_SYSTEM := {"shoes": "shoes", "ironsworn": "ironsworn", "brp": "brp", "fate": "msr", "fitd": "fitd", "lancer": "ln"}   # old ruleset id -> data/systems/<id> (migrate)
 const SLOTS := ["1", "2", "3", "4", "5", "6"]   # manual slots; plus "auto" and "quick"
 
@@ -63,6 +63,7 @@ var quests_db: Dictionary = {}
 var factions_db: Dictionary = {}  # data/factions.json (scripts/factions.gd)
 var quest_files: Dictionary = {}  # data/quests/<id>.json (staged quests, scripts/quest_book.gd)
 var quest_log: Dictionary = {}    # quest id -> {"stage": int index, "objectives": [bool...]}; saved
+var crime: Dictionary = {}        # city id -> {wanted, jailed, escaped, confiscated {items, gold}} (scripts/city/crime.gd); saved
 var _quest_guard := false
 var party_xp := 0                 # shared by the whole party (BG3-style)
 var party_ref: Array = []         # live party units (set by main) for party_level()
@@ -185,6 +186,7 @@ func reset(adv := "") -> void:
 	bench = {}
 	allies = []
 	quest_log = {}
+	crime = {}
 
 
 # --- Inventory ---------------------------------------------------------------
@@ -519,7 +521,7 @@ func save_game(party: Array, slot := "quick") -> void:
 			"equipment": u.equipment, "statuses": u.statuses, "progress": u.to_save()})
 	var data := {"version": SAVE_VERSION, "adventure": adventure, "ruleset": ruleset, "system": system_key(),
 		"campaign": {"id": campaign, "path": campaign_path, "done": campaign_done}, "player": player_def, "roster": roster, "active": active, "bench": bench, "allies": allies, "flags": flags, "room": current_room, "room_state": room_state, "party": p,
-		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp, "quest_log": quest_log,
+		"inventory": inventory, "gold": gold, "shop_stock": shop_stock, "party_xp": party_xp, "quest_log": quest_log, "crime": crime,
 		"meta": {"time": Time.get_datetime_string_from_system(false, true), "unix": Time.get_unix_time_from_system(),
 			"room": current_room, "level": party_level(), "playtime": int(playtime),
 			"campaign": campaign, "chapter": adventure}}
@@ -561,6 +563,7 @@ func load_game(slot := "quick") -> bool:
 	gold = int(d.get("gold", 0))
 	party_xp = int(d.get("party_xp", 0))
 	quest_log = d.get("quest_log", {})
+	crime = d.get("crime", {})
 	shop_stock = {}
 	var ss: Dictionary = d.get("shop_stock", {})
 	for sid in ss:
@@ -597,6 +600,9 @@ func migrate(d: Dictionary) -> Dictionary:
 	if v < 6:   # v6: staged quests (data/quests/<id>.json); older saves have started none
 		d["quest_log"] = d.get("quest_log", {})
 		v = 6
+	if v < 7:   # v7: city crime records (wanted, jailed, escaped, confiscated gear); older saves have none
+		d["crime"] = d.get("crime", {})
+		v = 7
 	# Coded rulesets that became data systems (docs/system_format.md): the save keeps playing under "custom";
 	# the adventure's "system" picks the system file. Not a format change, so no version bump.
 	if RULESET_TO_SYSTEM.has(str(d.get("ruleset", ""))):

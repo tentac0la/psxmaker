@@ -8521,5 +8521,52 @@
 		"allegiance": "sc_city",
 		"dialogue": "sc_sheet_063",
 		"_name_source": "CampaignGen.markov_name, --name-gen 5151 draw 3 (CC BY 4.0 Ironsworn name corpus)"
+	},
+	"sc_jail_guard": {
+		"name": "Jail guard",
+		"hp": 11,
+		"ac": 15,
+		"speed": 9,
+		"stats": {
+			"str": 13,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 11,
+			"cha": 10
+		},
+		"level": 1,
+		"xp": 25,
+		"abilities": [
+			"guard_spear"
+		],
+		"scale": 1,
+		"role": "cautious",
+		"sight": 7,
+		"srd": "SRD 5.2.1 (Guard), CR 0.125",
+		"appearance": {
+			"body_type": "a",
+			"hair": "buzzcut",
+			"shirt": "shortsleeve",
+			"armor": "legion",
+			"legs": "pants",
+			"feet": "boots",
+			"colors": {
+				"skin": "#9a6a4a",
+				"hair": "#2a1a1a",
+				"cloth1": "#7a2a2a",
+				"cloth2": "#4a3a2a",
+				"armor": "#9a9a9a",
+				"horns": "#e8dcc0"
+			},
+			"species": "human",
+			"head": "human",
+			"ears": "none",
+			"horns": "none",
+			"tail": "none",
+			"scale": 1
+		},
+		"allegiance": "sc_palace",
+		"dialogue": "sc_jail_guard"
 	}
 }

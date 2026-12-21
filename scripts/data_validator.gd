@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir", "cellar"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir", "cellar", "city_surrender", "city_resist", "city_escape", "city_recover"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 ## Condition names the game provides itself (autoload/rules.gd _value) and prefixes it resolves.
 const BUILTIN_NAMES := ["gold", "party_xp", "party_level", "party_passive_perception"]
@@ -555,6 +555,27 @@ static func _check_city_life(p: Array) -> void:
 		var ld = d.get("lead", {})
 		if ld is Dictionary and not ld.is_empty() and not (ld.get("to", null) is Array and ld["to"].size() == 2):
 			p.append("city_life.json cat %s: lead needs \"to\": [x, z]" % id)
+	var crime: Dictionary = c.get("crime", {})
+	for cid in crime:
+		if str(cid).begins_with("_"):
+			continue
+		var cc: Dictionary = crime[cid]
+		var where := "city_life.json crime %s" % cid
+		for r in cc.get("outside", []) + [cc.get("jail_room", "")]:
+			if not ResourceLoader.exists("res://rooms/%s.tscn" % str(r)):
+				p.append("%s: no room '%s'" % [where, r])
+		for uid in cc.get("guard_units", []) + [cc.get("guard_unit", "")]:
+			if not GameState.units_db.has(str(uid)):
+				p.append("%s: unknown unit '%s'" % [where, uid])
+		for fid in cc.get("standing", {}):
+			if not GameState.factions_db.has(str(fid)):
+				p.append("%s: standing faction '%s' not in data/factions.json" % [where, fid])
+		if str(cc.get("arrest_dialogue", "")) != "" and not FileAccess.file_exists("res://data/dialogue/%s.json" % cc["arrest_dialogue"]):
+			p.append("%s: no dialogue '%s'" % [where, cc["arrest_dialogue"]])
+		var jail_txt := FileAccess.get_file_as_string("res://rooms/%s.tscn" % str(cc.get("jail_room", "")))
+		for sp in [cc.get("cell_spawn", "cell"), cc.get("yard_spawn", "yard")]:
+			if jail_txt != "" and not jail_txt.contains('spawn_name = "%s"' % sp):
+				p.append("%s: jail room has no spawn '%s'" % [where, sp])
 	for board in c.get("job_board", {}):
 		if str(board).begins_with("_"):
 			continue

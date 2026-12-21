@@ -1,0 +1,39 @@
+{
+	"format": 1,
+	"_doc": "Arrest (scripts/city/crime.gd): surrender goes to jail, resist is a fight. Lines are the owner's (Guard barks sheet, Arrest).",
+	"folder": "Silk city crime",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Gate guard",
+			"portrait": "sc_gate_guard",
+			"text": "[PLACEHOLDER SC-006 arrest]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER arrest: surrender]",
+					"next": "a_ev0"
+				},
+				{
+					"text": "[PLACEHOLDER arrest: resist]",
+					"next": "a_ev1"
+				}
+			]
+		},
+		"a_ev0": {
+			"speaker": "",
+			"text": "[PLACEHOLDER arrest: surrender (done)]",
+			"event": {
+				"type": "city_surrender"
+			},
+			"choices": []
+		},
+		"a_ev1": {
+			"speaker": "",
+			"text": "[PLACEHOLDER arrest: resist (done)]",
+			"event": {
+				"type": "city_resist"
+			},
+			"choices": []
+		}
+	}
+}

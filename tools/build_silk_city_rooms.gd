@@ -38,7 +38,7 @@ const NAMES := {
 	"sc_merchant_gate": "Merchant gate", "sc_search_compound": "Search compound",
 	"sc_market_square": "Market square", "sc_silk_exchange": "Silk Exchange", "sc_cathedral": "Cathedral of Light",
 	"sc_town_hall": "Town hall and courthouse", "sc_shop_house": "Shop-house", "sc_tavern": "Tavern",
-	"sc_guild": "Adventurers' Guild",
+	"sc_guild": "Adventurers' Guild", "sc_jail": "Town jail",
 	"sc_consul_chambers": "Teakmood consul chambers",
 	"sc_palace": "Palace courtyard", "sc_palace_hall": "Palace hall",
 	"sc_weavers_streets": "Silk weavers' streets", "sc_weaving_hall": "Stann weaving hall",
@@ -755,6 +755,26 @@ func _sc_guild() -> void:
 		_prop("BenchA%d" % i, "graveyard_bench", c + Vector3(0, 0, -1.1))
 		_prop("BenchB%d" % i, "graveyard_bench", c + Vector3(0, 0, 1.1))
 	_prop("WeaponRack", "survival_workbench_anvil", Vector3(-7, 0, 0))
+
+
+## The town jail under the town hall (scripts/city/crime.gd): a walled cell (spawn "cell") with its barred door
+## (lockpick), the cats' gap in its wall (squeeze through) and the jail guard outside (bribe); the guardroom
+## ("yard" spawn, where an escape puts the party) with the evidence chest, and the stairs up to the square.
+func _sc_jail() -> void:
+	_interior("sc_jail", 18, 12, DUNGEON, ROCK, "sc_market_square", "from_town_hall")
+	_wall("CellE", Vector2(-2, -6), Vector2(-2, 0.5), LOW, ROCK)
+	_wall("CellS", Vector2(-9, 0.5), Vector2(-2, 0.5), LOW, ROCK)
+	_prop("CellBars", "castle_metal_gate", Vector3(-2, 0, -3), 90)
+	_spawn("Cell", "cell", Vector3(-5.5, 0, -3))
+	_talk("CellDoor", "sign", "sc_jail_door", "", Vector3(-2.8, 0, -3))
+	_talk("CatGap", "sign", "sc_jail_gap", "", Vector3(-8.2, 0, -1))
+	_catdoor("CellCatDoor", Vector3(-9, 0, -1), "e")
+	_prop("CellStraw", "survival_bedroll", Vector3(-6.5, 0, -5))
+	_person("JailGuard", "sc_jail_guard", Vector3(-0.8, 0, -2.2))
+	_spawn("Yard", "yard", Vector3(3, 0, 2))
+	_prop("GuardTable", "dungeon_table", Vector3(4, 0, -3))
+	_prop("GuardChair", "dungeon_chair", Vector3(4, 0, -4.2))
+	_talk("EvidenceChest", "sign", "sc_jail_evidence", "dungeon_chest", Vector3(7.5, 0, -4.5))
 
 
 ## A cat door (scripts/city/cats.gd): a small dark opening at the foot of a wall (on the wall line `at`, `side` =

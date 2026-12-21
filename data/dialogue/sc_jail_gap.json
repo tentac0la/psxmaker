@@ -1,0 +1,56 @@
+{
+	"format": 1,
+	"_doc": "The cats' gap in the cell wall: squeeze through (Acrobatics through the ruleset).",
+	"folder": "Silk city crime",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: cat gap]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: squeeze through]",
+					"check": {
+						"skill": "acrobatics",
+						"dc": 12,
+						"who": "all"
+					},
+					"success": "out",
+					"failure": "stuck"
+				},
+				{
+					"text": "[PLACEHOLDER jail: leave it]",
+					"next": ""
+				}
+			]
+		},
+		"out": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: through the gap]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: slip out]",
+					"next": "out_ev0"
+				}
+			]
+		},
+		"stuck": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: too tight]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: leave it]",
+					"next": ""
+				}
+			]
+		},
+		"out_ev0": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: slip out (done)]",
+			"event": {
+				"type": "city_escape"
+			},
+			"choices": []
+		}
+	}
+}

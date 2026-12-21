@@ -55,5 +55,35 @@
 			"sc_q_debts",
 			"sc_q_heresy"
 		]
+	},
+	"crime": {
+		"_doc": "Crime and jail per city, keyed by adventure id (scripts/city/crime.gd; docs/SILK_CITY_SYSTEMS.md).",
+		"silk_city": {
+			"rooms_prefix": "sc_",
+			"outside": [
+				"sc_outskirts_east",
+				"sc_outskirts_west",
+				"sc_mulberry_groves"
+			],
+			"guard_units": [
+				"sc_gate_guard",
+				"sc_jail_guard"
+			],
+			"guard_unit": "sc_gate_guard",
+			"guards": 3,
+			"standing": {
+				"sc_city": -25,
+				"sc_palace": -10
+			},
+			"jail_room": "sc_jail",
+			"cell_spawn": "cell",
+			"yard_spawn": "yard",
+			"arrest_dialogue": "sc_arrest",
+			"flags": {
+				"wanted": "sc_wanted",
+				"jailed": "sc_jailed",
+				"escaped": "sc_escaped"
+			}
+		}
 	}
 }

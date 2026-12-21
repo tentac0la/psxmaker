@@ -56,7 +56,9 @@ func run(m) -> void:
 	await main.get_tree().create_timer(1.0).timeout
 	await _shot("bark")
 	if ResourceLoader.exists("res://rooms/sc_jail.tscn"):
-		await main.load_room("sc_jail", "start")
-		main.camera_rig.camera.size = 9.0
+		await main.load_room("sc_jail", "cell")
+		main.camera_rig.anchor = Vector3(-2, 0, -2)
+		main.camera_rig.camera.size = 11.0
+		main.camera_rig.snap_to_target()
 		await _shot("jail")
 	main.get_tree().quit()

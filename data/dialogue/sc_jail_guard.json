@@ -1,0 +1,60 @@
+{
+	"format": 1,
+	"_doc": "Jail guard: bribe him (Persuasion through the ruleset) with the promise of the confiscated purse.",
+	"folder": "Silk city crime",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Jail guard",
+			"portrait": "sc_jail_guard",
+			"text": "[PLACEHOLDER jail guard]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: offer a bribe]",
+					"if": "sc_jailed",
+					"check": {
+						"skill": "persuasion",
+						"dc": 14,
+						"who": "best"
+					},
+					"success": "yes",
+					"failure": "no"
+				},
+				{
+					"text": "[PLACEHOLDER jail: say nothing]",
+					"next": ""
+				}
+			]
+		},
+		"yes": {
+			"speaker": "Jail guard",
+			"portrait": "sc_jail_guard",
+			"text": "[PLACEHOLDER jail guard takes the bribe]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: walk out]",
+					"next": "yes_ev0"
+				}
+			]
+		},
+		"no": {
+			"speaker": "Jail guard",
+			"portrait": "sc_jail_guard",
+			"text": "[PLACEHOLDER jail guard refuses]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER jail: say nothing]",
+					"next": ""
+				}
+			]
+		},
+		"yes_ev0": {
+			"speaker": "",
+			"text": "[PLACEHOLDER jail: walk out (done)]",
+			"event": {
+				"type": "city_escape"
+			},
+			"choices": []
+		}
+	}
+}
