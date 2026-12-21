@@ -17,6 +17,10 @@
 screenshot.png
 rooms/selftest_room.tscn*
 
+# Mobile Export
+*.apk
+*.idsig
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
