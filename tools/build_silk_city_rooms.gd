@@ -15,9 +15,18 @@ const GRAVEL := "res://art/textures/acg_gravel/000.png"
 const ROCK := "res://art/textures/acg_rock/000.png"
 const CWALL := "res://art/textures/lpc_castle_castlewalls/010.png"
 const CFLOOR := "res://art/textures/lpc_castle_castlefloors_outside/010.png"
+const ASHLAR := "res://art/textures/silk_city/ashlar.png"
+const WOOD := "res://art/textures/silk_city/wood.png"
+const GRASS_SC := "res://art/textures/silk_city/lpc_grass.png"
 const LOW := 2.4          # interior wall height (cutaway)
 const DOOR := 2.4         # door gap width
 const KERB := 0.6         # south and east interior walls (they face the default camera): a cutaway kerb
+
+## Interior room id -> data/buildings.json spec for its kit walls (default interior_plaster).
+const INTERIOR_SPEC := {"sc_silk_exchange": "interior_tiled", "sc_palace_hall": "interior_tiled",
+	"sc_consul_chambers": "interior_tiled", "sc_cathedral": "interior_stone", "sc_town_hall": "interior_stone",
+	"sc_harbour_office": "interior_stone", "sc_search_compound": "interior_stone", "sc_weaving_hall": "interior_wood",
+	"sc_reeling_house": "interior_wood"}
 
 ## Room id -> display name (exit labels and the room title). Order = build order.
 const NAMES := {
@@ -38,6 +47,8 @@ func _ready() -> void:
 	for id in NAMES:
 		if only.is_empty() or id in only:
 			call("_" + id)
+			if has_method("_dress_" + id):
+				call("_dress_" + id)
 			room_root.title = str(NAMES[id])
 			await _save(id)
 	get_tree().quit()
@@ -101,12 +112,17 @@ func _wall(n: String, a: Vector2, b: Vector2, h: float, tex: String, at := NAN, 
 		i += 1
 
 
-## A district building: walls `h` tall round a floor, one door gap (side, centred on `at`), stone door posts and a
-## lantern beside it. With `to_room` set, an exit just inside the door leads to that interior ("from_<spawn>").
+## A district building: a kit building (PSXBuilding, data/buildings.json `spec`) `h` tall round a floor, one
+## door gap (side, centred on `at`), stone door posts and a lantern beside it. With `to_room` set, an exit just
+## inside the door leads to that interior ("from_<spawn>"). Without a spec the wall texture picks one.
 func _shell(n: String, x0: float, z0: float, x1: float, z1: float, h: float, tex: String, side: String, at: float,
-		to_room := "", to_spawn := "from_street") -> void:
+		to_room := "", to_spawn := "from_street", spec := "") -> void:
 	_ground(n + "Floor", Vector3((x0 + x1) / 2.0, -0.2, (z0 + z1) / 2.0), Vector3(absf(x1 - x0) - 0.4, 0.44, absf(z1 - z0) - 0.4), FLOOR)
-	_walls(n, x0, z0, x1, z1, h, tex, side, at, DOOR)
+	if spec == "":
+		spec = {CWALL: "hall", ROCK: "shrine"}.get(tex, "plaster_house")
+	var cx := (x0 + x1) / 2.0
+	var cz := (z0 + z1) / 2.0
+	_kit(n, spec, x0, z0, x1, z1, h, side, at - (cx if side in ["n", "s"] else cz))
 	var door := _door_point(x0, z0, x1, z1, side, at)
 	var along := Vector3(1, 0, 0) if side in ["n", "s"] else Vector3(0, 0, 1)
 	_prop(n + "PostA", "town_pillar_stone", door - along * (DOOR / 2.0 + 0.3))
@@ -114,6 +130,106 @@ func _shell(n: String, x0: float, z0: float, x1: float, z1: float, h: float, tex
 	_prop(n + "Lamp", "town_lantern", door - along * (DOOR / 2.0 + 1.1) + _outward(side) * 0.8)
 	if to_room != "":
 		_pexit(n + "Door", to_room, to_spawn, door - _outward(side) * 0.9)
+
+
+## A kit building over the rectangle x0..x1, z0..z1, h metres tall (PSXBuilding under Geometry, so its
+## collision bakes into the navmesh). door_at is relative to the building's centre; side "none" = no door.
+func _kit(n: String, spec: String, x0: float, z0: float, x1: float, z1: float, h: float, side := "none", door_at := 0.0,
+		floors := 0, roof := "default") -> PSXBuilding:
+	var b := PSXBuilding.new()
+	b.name = n
+	b.spec = spec
+	b.size = Vector3(absf(x1 - x0), h, absf(z1 - z0))
+	b.position = Vector3((x0 + x1) / 2.0, 0, (z0 + z1) / 2.0)
+	b.door_side = side
+	b.door_at = door_at
+	b.door_gap = DOOR
+	b.floors = floors
+	b.roof = roof
+	_add(geo, b)
+	return b
+
+
+## Set dressing (PSXDressing): a crest banner (centre at pos, facing `yaw`), drying silk, a tiled patch.
+func _crest(n: String, pos: Vector3, yaw := 0.0, h := 1.8) -> void:
+	var d := PSXDressing.new()
+	d.name = n
+	d.kind = "banner"
+	d.size = Vector3(h * 0.75, h, 0.1)
+	d.position = pos
+	d.rotation_degrees.y = yaw
+	_add(room_root, d)
+
+
+func _silk(n: String, a: Vector3, b: Vector3, col: Color) -> void:
+	var d := PSXDressing.new()
+	d.name = n
+	d.kind = "cloth"
+	d.size = Vector3(1, 1.8, 1)
+	d.position = a
+	d.to = b - a
+	d.color = col
+	_add(room_root, d)
+
+
+func _tiles(n: String, center: Vector3, w: float, d: float, tiles := 0.7) -> void:
+	var t := PSXDressing.new()
+	t.name = n
+	t.kind = "tiles"
+	t.size = Vector3(w, 0.04, d)
+	t.position = center
+	t.tiles_per_meter = tiles
+	_add(room_root, t)
+
+
+## A scaled kit prop (models are 1 m kit units; city props read better at 1.5-2x).
+func _sprop(n: String, id: String, pos: Vector3, yaw := 0.0, sc := 1.0) -> void:
+	_prop(n, id, pos, yaw)
+	(geo.get_node(n) as Node3D).scale = Vector3.ONE * sc
+
+
+## Keep hand-placed owner items: every node this builder makes carries the "built" meta; any node in the
+## existing rooms/<id>.tscn without it (and not at a path the new build already uses) is copied into the rebuilt
+## room before it is saved. Rooms saved before the meta existed (Dec 2026, checked: no hand edits) count as
+## entirely built.
+func _add(parent: Node, n: Node) -> Node:
+	n.set_meta("built", true)
+	return super(parent, n)
+
+
+func _save(id: String) -> void:
+	var path := "res://rooms/%s.tscn" % id
+	if ResourceLoader.exists(path) and FileAccess.get_file_as_string(path).contains("metadata/built"):
+		var old: Node = (load(path) as PackedScene).instantiate()
+		var kept := 0
+		for parent_path in [".", Room.GEOMETRY, "Units", "Surfaces", "Interactables"]:
+			var op := old.get_node_or_null(parent_path)
+			if op == null:
+				continue
+			for c in op.get_children():
+				if c.owner != old or c.name.begins_with("_") or c.has_meta("built"):
+					continue
+				var rel := NodePath(str(parent_path) + "/" + str(c.name)) if parent_path != "." else NodePath(str(c.name))
+				if room_root.get_node_or_null(rel) != null or c.name in [Room.GEOMETRY, "Units", "Surfaces", "Interactables"]:
+					continue
+				var np := room_root.get_node_or_null(parent_path)
+				if np == null:
+					continue
+				var dup := c.duplicate()
+				np.add_child(dup)
+				_own(dup)
+				kept += 1
+		old.free()
+		if kept:
+			print("kept %d hand-placed node(s) in %s" % [kept, id])
+	await super(id)
+
+
+func _own(n: Node) -> void:
+	n.owner = room_root
+	for c in n.get_children():
+		if c.owner == null or not c.name.begins_with("_"):
+			_own(c)
 
 
 func _door_point(x0: float, z0: float, x1: float, z1: float, side: String, at: float) -> Vector3:
@@ -135,12 +251,16 @@ func _outward(side: String) -> Vector3:
 ## An interior room: floor w x d centred on the origin, low cutaway walls, the street door in the south wall at
 ## x = door_x. The door is the "from_street" spawn and an exit back to `out_room` / `out_spawn`.
 func _interior(id: String, w: float, d: float, floor_tex: String, wall_tex: String, out_room: String, out_spawn: String, door_x := 0.0) -> void:
+	var spec: String = INTERIOR_SPEC.get(id, "interior_plaster")
 	_begin(id)
 	_mood("explore", Color("#8a7a68"), 0.75, 0.35, Color("#ffe0b0"), Color("#100c0a"))
 	room_root.camera_size = 12.0
 	_ground("Ground", Vector3(0, -0.25, 0), Vector3(w + 6, 0.5, d + 6), GRAVEL)   # a strip of street outside
 	_ground("Floor", Vector3(0, -0.2, 0), Vector3(w, 0.44, d), floor_tex)
-	_walls("Outer", -w / 2.0, -d / 2.0, w / 2.0, d / 2.0, LOW, wall_tex, "s", door_x, DOOR, KERB)
+	# kit walls on the far (north, west) sides; the camera-facing south and east sides stay low kerbs
+	var k := _kit("KitWalls", spec, -w / 2.0, -d / 2.0, w / 2.0, d / 2.0, LOW, "s", door_x)
+	k.open_sides = "se"
+	_walls("Outer", -w / 2.0, -d / 2.0, w / 2.0, d / 2.0, KERB, wall_tex, "s", door_x, DOOR)
 	_spawn("FromStreet", "from_street", Vector3(door_x, 0, d / 2.0 - 1.6))
 	_spawn("Start", "start", Vector3(door_x, 0, d / 2.0 - 1.6))
 	_pexit("ToStreet", out_room, out_spawn, Vector3(door_x, 0, d / 2.0 + 1.0))
@@ -155,21 +275,21 @@ func _sc_merchant_gate() -> void:
 	_mood("explore", Color("#a0988a"), 0.6, 0.8, Color("#fff0d0"), Color("#4a5868"))
 	_ground("Ground", Vector3(0, -0.25, 0), Vector3(80, 0.5, 52), GRAVEL)
 	_ground("Road", Vector3(-31, -0.24, 0), Vector3(18, 0.5, 8), COBBLE)
-	_bldg("WallN", -23, -26, -21, -6, 7, BRICKS)
-	_bldg("WallS", -23, 6, -21, 26, 7, BRICKS)
-	_bldg("TowerN", -25, -9, -19, -3.5, 10, BRICKS)
-	_bldg("TowerS", -25, 3.5, -19, 9, 10, BRICKS)
+	_kit("WallN", "city_wall", -23, -26, -21, -6, 7)
+	_kit("WallS", "city_wall", -23, 6, -21, 26, 7)
+	_kit("TowerN", "tower", -25, -9, -19, -3.5, 10).door_side = "w"
+	_kit("TowerS", "tower", -25, 3.5, -19, 9, 10).door_side = "w"
 	_prop("GateFlagN", "castle_flag", Vector3(-22, 10, -6))
 	_prop("GateFlagS", "castle_flag", Vector3(-22, 10, 6))
 	_bldg("ArchPostN", -18, -3.6, -17.4, -3, 3, ROCK)
 	_bldg("ArchPostS", -18, 3, -17.4, 3.6, 3, ROCK)
 	_bldg("ArchBeam", -18, -3.6, -17.4, 3.6, 0.4, ROCK)
 	(geo.get_node("ArchBeam") as PSXBlock).position.y = 3.2
-	_shell("IntakeOffice", -18, -12, -10, -5, 4, BRICKS, "s", -14)
+	_shell("IntakeOffice", -18, -12, -10, -5, 4, BRICKS, "s", -14, "", "", "plaster_house")
 	_prop("IntakeDesk", "dungeon_table", Vector3(-14, 0, -9))
 	_prop("IntakeChair", "dungeon_chair", Vector3(-14, 0, -10.2))
 	_bldg("Scales", -8, -1, -5, 2, 0.6, ROCK)
-	_shell("Search", -17, -25, 13, -15, 4, BRICKS, "s", -3, "sc_search_compound")
+	_shell("Search", -17, -25, 13, -15, 5, BRICKS, "s", -3, "sc_search_compound", "from_street", "warehouse")
 	_prop("Trough", "town_fountain_edge", Vector3(0, 0, 10))
 	for i in 4:
 		_prop("Wagon%d" % i, "town_cart", Vector3(-38 + i * 4.5, 0, 2.2), 90)
@@ -195,13 +315,13 @@ func _sc_market_square() -> void:
 	room_root.camera_size = 20.0
 	_mood("explore", Color("#b0a890"), 0.65, 0.85, Color("#fff4d8"), Color("#506070"))
 	_ground("Ground", Vector3(0, -0.25, 0), Vector3(80, 0.5, 60), PAVING)
-	_shell("SilkExchange", -27, -30, -4, -19, 7, BRICKS, "s", -15, "sc_silk_exchange", "from_square")
-	_bldg("ExchangeTower", -27, -30, -22, -25, 18, BRICKS)
-	_shell("TownHall", 4, -30, 27, -19, 6, BRICKS, "s", 10, "sc_town_hall")
-	_bldg("TownHallTower", 22, -30, 27, -25, 12, BRICKS)
-	_shell("Cathedral", -14, 19, 14, 30, 8, CWALL, "n", 0, "sc_cathedral")
-	_bldg("CathedralTowerW", -14, 25, -9, 30, 24, CWALL)
-	_bldg("CathedralTowerE", 9, 25, 14, 30, 24, CWALL)
+	_shell("SilkExchange", -22, -30, -4, -19, 9, BRICKS, "s", -15, "sc_silk_exchange", "from_square", "lonja")
+	_kit("ExchangeTower", "tower", -27, -30, -22, -24, 15, "s", 0, 5)
+	_shell("TownHall", 4, -30, 22, -19, 7.5, BRICKS, "s", 10, "sc_town_hall", "from_street", "civic")
+	_kit("TownHallTower", "tower", 22, -30, 27, -24, 12)
+	_shell("Cathedral", -9, 19, 9, 30, 10, CWALL, "n", 0, "sc_cathedral", "from_street", "cathedral")
+	_kit("CathedralTowerW", "bell_tower", -14, 23, -9, 30, 26)
+	_kit("CathedralTowerE", "tower", 9, 23, 14, 30, 14)
 	_prop("CathedralFlagW", "castle_flag_pennant", Vector3(-11.5, 24, 27.5))
 	_prop("CathedralFlagE", "castle_flag_pennant", Vector3(11.5, 24, 27.5))
 	# Shop-houses (shops below, homes above): west and east rows, each a walled house with its own door.
@@ -250,10 +370,10 @@ func _sc_palace() -> void:
 	_begin("sc_palace")
 	_mood("explore", Color("#a8a8b0"), 0.6, 0.8, Color("#fff8e0"), Color("#404858"))
 	_ground("Ground", Vector3(0, -0.25, 0), Vector3(50, 0.5, 50), COBBLE)
-	_shell("Hall", -15, -25, 15, -12, 9, CWALL, "s", 0, "sc_palace_hall", "from_courtyard")
-	_shell("NobleWing", -25, -25, -16, 10, 7, CWALL, "e", -5)
-	_shell("ClericalWing", 16, -25, 25, 10, 7, CWALL, "w", -5)
-	_bldg("InnerGateW", -25, 18, -22, 25, 6, CWALL)
+	_shell("Hall", -15, -25, 15, -12, 9, CWALL, "s", 0, "sc_palace_hall", "from_courtyard", "palace")
+	_shell("NobleWing", -25, -25, -16, 10, 7, CWALL, "e", -5, "", "", "palace_wing")
+	_shell("ClericalWing", 16, -25, 25, 10, 7, CWALL, "w", -5, "", "", "palace_wing")
+	_kit("InnerGateW", "city_wall", -25, 22.5, -22, 25, 6)   # the gate gap (z 18-22.5) holds the exit
 	_prop("BannerW", "castle_flag_banner_long", Vector3(-6, 0, -11.4))
 	_prop("BannerE", "castle_flag_banner_long", Vector3(6, 0, -11.4))
 	for i in 4:
@@ -272,11 +392,11 @@ func _sc_weavers_streets() -> void:
 	_begin("sc_weavers_streets")
 	_mood("explore", Color("#a8a090"), 0.65, 0.8, Color("#fff0d8"), Color("#506070"))
 	_ground("Ground", Vector3(0, -0.25, 0), Vector3(70, 0.5, 44), COBBLE)
-	_shell("WeavingHall", -30, -20, -8, -6, 6, BRICKS, "s", -19, "sc_weaving_hall")
+	_shell("WeavingHall", -30, -20, -8, -6, 7, BRICKS, "s", -19, "sc_weaving_hall", "from_street", "workshop")
 	for i in 3:
-		_shell("WorkshopN%d" % i, -4 + i * 11, -20, 5 + i * 11, -8, 5, BRICKS, "s", 0.5 + i * 11)
-		_shell("WorkshopS%d" % i, -30 + i * 11, 8, -21 + i * 11, 20, 5, BRICKS, "n", -25.5 + i * 11)
-	_shell("DyeHouse", 6, 8, 30, 20, 4, ROCK, "n", 18)
+		_shell("WorkshopN%d" % i, -4 + i * 11, -20, 5 + i * 11, -8, 7.5, BRICKS, "s", 0.5 + i * 11, "", "", "weaver_house")
+		_shell("WorkshopS%d" % i, -30 + i * 11, 8, -21 + i * 11, 20, 7.5, BRICKS, "n", -25.5 + i * 11, "", "", "weaver_house")
+	_shell("DyeHouse", 6, 8, 30, 20, 5, ROCK, "n", 18, "", "", "workshop")
 	for i in 4:
 		_bldg("DyeVat%d" % i, 9 + i * 5, 12, 12 + i * 5, 15, 0.9, ROCK)
 	for i in 6:
@@ -296,9 +416,9 @@ func _sc_waterfront() -> void:
 	_mood("explore", Color("#98a0a8"), 0.65, 0.85, Color("#fff4e0"), Color("#5a6a7a"))
 	_ground("Quay", Vector3(0, -0.25, -12), Vector3(80, 0.5, 26), PAVING)
 	_ground("Sea", Vector3(0, -0.8, 13), Vector3(80, 0.5, 24), WATER)
-	_shell("HarbourOffice", -30, -24, -16, -12, 6, BRICKS, "s", -23, "sc_harbour_office")
+	_shell("HarbourOffice", -30, -24, -16, -12, 6, BRICKS, "s", -23, "sc_harbour_office", "from_street", "harbour_office")
 	for i in 3:
-		_shell("Warehouse%d" % i, -10 + i * 14, -24, 2 + i * 14, -14, 7, BRICKS, "s", -4 + i * 14)
+		_shell("Warehouse%d" % i, -10 + i * 14, -24, 2 + i * 14, -14, 7, BRICKS, "s", -4 + i * 14, "", "", "warehouse")
 	for i in 3:
 		_ground("Pier%d" % i, Vector3(-20 + i * 20, -0.15, 7), Vector3(4, 0.5, 14), ROCK)
 		_prop("Boat%d" % i, "pirate_boat_row_large", Vector3(-16.5 + i * 20, -0.4, 9), 90)
@@ -319,12 +439,12 @@ func _sc_outskirts_east() -> void:
 	_mood("explore", Color("#9a9070"), 0.55, 0.7, Color("#f0e0c0"), Color("#506060"))
 	_ground("Ground", Vector3(0, -0.25, -4), Vector3(80, 0.5, 52), DIRT)
 	_ground("Sea", Vector3(0, -0.6, 26), Vector3(80, 0.5, 8), WATER)
-	_shell("Tannery", 10, -10, 22, 0, 5, BRICKS, "s", 16)
+	_shell("Tannery", 10, -10, 22, 0, 4, BRICKS, "s", 16, "", "", "barraca")
 	for i in 3:
 		_bldg("TanPit%d" % i, 12 + i * 3.5, -7, 14.5 + i * 3.5, -4.5, 0.6, ROCK)
-	_shell("Slaughterhouse", 22.5, -12, 38, 4, 6, BRICKS, "w", -2)
-	_shell("ReelingHouse", -8, -22, 4, -12, 5, BRICKS, "s", -2, "sc_reeling_house")
-	_shell("FishMarket", 4, 10, 18, 18, 3, BRICKS, "n", 11)
+	_shell("Slaughterhouse", 22.5, -12, 38, 4, 5, BRICKS, "w", -2, "", "", "workshop")
+	_shell("ReelingHouse", -8, -22, 4, -12, 4, BRICKS, "s", -2, "sc_reeling_house", "from_street", "barraca")
+	_shell("FishMarket", 4, 10, 18, 18, 3.5, BRICKS, "n", 11, "", "", "barraca")
 	_bldg("Jetty", 18, 18, 20, 30, 0.4, ROCK)
 	for i in 4:
 		_prop("FishCrate%d" % i, "pirate_crate", Vector3(6 + i * 3, 0, 14))
@@ -349,8 +469,8 @@ func _sc_mulberry_groves() -> void:
 		for i in 8:
 			_prop("Mulberry%d_%d" % [row, i], "qnature_commontree_%d" % (1 + (row + i) % 3), Vector3(-34 + i * 5, 0, -24 + row * 7))
 	for i in 3:
-		_shell("WormShed%d" % i, 10 + i * 9, -26, 17 + i * 9, -18, 3, BRICKS, "s", 13.5 + i * 9)
-	_shell("CountingHouse", 14, -6, 32, 6, 6, BRICKS, "w", 0, "sc_counting_house")
+		_shell("WormShed%d" % i, 10 + i * 9, -26, 17 + i * 9, -18, 3.5, BRICKS, "s", 13.5 + i * 9, "", "", "barraca")
+	_shell("CountingHouse", 14, -6, 32, 6, 6, BRICKS, "w", 0, "sc_counting_house", "from_street", "plaster_house")
 	_prop("Vineyard", "qrts_farm_secondage_level1", Vector3(-20, 0, 14))
 	_prop("Wheat", "qrts_farm_firstage_level1_wheat", Vector3(-4, 0, 16))
 	for i in 5:
@@ -372,7 +492,7 @@ func _sc_outskirts_west() -> void:
 	_prop("TrickAltar", "nature_statue_obelisk", Vector3(-1.5, 0, -17.5))
 	_shell("DeathShrine", 9, -19, 16, -12, 3.5, ROCK, "s", 12.5)
 	_prop("DeathAltar", "graveyard_crypt_small", Vector3(12.5, 0, -16.5))
-	_shell("Orphanage", 14, -8, 26, 2, 5, BRICKS, "w", -3, "sc_orphanage")
+	_shell("Orphanage", 14, -8, 26, 2, 5, BRICKS, "w", -3, "sc_orphanage", "from_street", "plaster_house")
 	for i in 5:
 		_prop("Cottage%d" % i, "qrts_houses_firstage_%d_level1" % (1 + i % 3), Vector3(-21.5 + i * 9, 0, 14.5))
 	_person("Myrtield", "sc_myrtield", Vector3(-17.5, 0, -10.5))
@@ -395,6 +515,8 @@ func _sc_silk_exchange() -> void:
 	_ground("HallFloor", Vector3(-12, -0.2, 0), Vector3(36, 0.44, 26), PAVING)
 	_ground("Courtyard", Vector3(28.5, -0.24, 0), Vector3(21, 0.5, 26), GRASS)
 	_walls("Hall", -30, -13, 6, 13, LOW, BRICKS, "s", -12, DOOR, KERB)
+	var hk := _kit("HallKit", "interior_tiled", -30, -13, 6, 13, LOW, "s", 0)
+	hk.open_sides = "se"
 	# Tower (west): stair and the debtors' cell behind a barred door.
 	_ground("TowerFloor", Vector3(-35, -0.2, -5), Vector3(8, 0.44, 16), DUNGEON)
 	_walls("Tower", -39, -13, -31, 3, LOW, ROCK, "e", -9, 1.6, KERB)
@@ -630,3 +752,143 @@ func _sc_search_compound() -> void:
 		_prop("Seized%d" % i, "dungeon_chest", Vector3(12 + (i % 2) * 1.5, 0, -4 + i * 1.5))
 	_prop("PenFence", "town_fence", Vector3(-12, 0, 3.5))
 	_person("SearchGuard", "sc_gate_guard", Vector3(-4, 0, 1))
+
+
+# --- ring dressing (drafts/silk_city/concept/ring_*.jpg) -------------------------------------
+# Tile richness rises toward the palace: none outside the walls, crests at the gate, a band and a forecourt
+# at the Exchange, tile-clad walls and a tiled courtyard at the palace.
+
+const SILKS := [Color(0.75, 0.1, 0.15), Color(0.9, 0.75, 0.2), Color(0.2, 0.35, 0.7), Color(0.1, 0.55, 0.45),
+	Color(0.6, 0.2, 0.55), Color(0.95, 0.95, 0.9)]
+
+
+## The city wall seen from outside: a run of crowned wall with a crested tower.
+func _horizon_wall(n: String, x0: float, z0: float, x1: float, z1: float, tower_at: Vector2) -> void:
+	_kit(n, "city_wall", x0, z0, x1, z1, 6)
+	_kit(n + "Tower", "tower", tower_at.x - 2.5, tower_at.y - 2.5, tower_at.x + 2.5, tower_at.y + 2.5, 10)
+
+
+func _dress_sc_outskirts_east() -> void:
+	_tex("Ground", GRASS_SC)
+	_horizon_wall("CityWall", -40, -29.5, -26, -27.5, Vector2(-29, -26))
+	_kit("CityWall2", "city_wall", -14, -29.5, 40, -27.5, 6)
+	# irrigation ditches (walk-through water strips) and mulberry rows
+	_tiles("DitchA", Vector3(-16, -0.02, 4), 40, 0.8)
+	_tiles("DitchB", Vector3(-12, -0.02, -6), 0.8, 18)
+	for d in ["DitchA", "DitchB"]:
+		(room_root.get_node(d) as PSXDressing).texture = load(WATER)
+	for r in 3:
+		for t in 7:
+			_sprop("Mulberry%d_%d" % [r, t], "nature_tree_default_dark", Vector3(-34 + t * 3.2, 0, -2 + r * 3.6), t * 40, 0.7)
+	_sprop("WaterWheel", "town_watermill", Vector3(-12, 0, 8), 90, 2.0)
+	(geo.get_node("WaterWheel") as PSXProp).collision = "solid"
+	for i in 4:
+		_sprop("Fence%d" % i, "town_fence", Vector3(-32 + i * 2, 0, -9.5), 0, 2.0)
+	_sprop("Cart", "town_cart", Vector3(0, 0, 3), 70, 1.6)
+
+
+func _dress_sc_mulberry_groves() -> void:
+	_tiles("Ditch", Vector3(-12, -0.02, 18.5), 50, 0.8)
+	(room_root.get_node("Ditch") as PSXDressing).texture = load(WATER)
+	_sprop("Cart", "town_cart", Vector3(6, 0, 20), 70, 1.6)
+
+
+func _dress_sc_outskirts_west() -> void:
+	_kit("CityWallN", "city_wall", 27.5, -25, 29.5, 4, 6)
+	_kit("CityWallS", "city_wall", 27.5, 12, 29.5, 25, 6)
+	_kit("GateTowerN", "tower", 26.5, -1, 30.5, 4, 9).door_side = "w"
+	_kit("GateTowerS", "tower", 26.5, 12, 30.5, 17, 9).door_side = "w"
+
+
+func _dress_sc_merchant_gate() -> void:
+	_tex("ArchBeam", ASHLAR)
+	_tex("ArchPostN", ASHLAR)
+	_tex("ArchPostS", ASHLAR)
+	_crest("ArchCrest", Vector3(-18.3, 4.4, 0), -90, 1.8)
+	_crest("ArchCrestIn", Vector3(-17.1, 4.4, 0), 90, 1.4)
+	var pc := PSXProp.new()   # portcullis, raised into the arch
+	pc.name = "Portcullis"
+	pc.prop = "castle_metal_gate"
+	pc.collision = "walk_through"
+	pc.position = Vector3(-17.7, 3.0, 0)
+	pc.rotation_degrees.y = 90
+	pc.scale = Vector3(3.0, 1.2, 3.0)
+	_add(geo, pc)
+	_sprop("TollStall", "town_stall_red", Vector3(-13, 0, 4.5), 180, 1.6)
+	_sprop("TollBench", "town_stall_bench", Vector3(-13, 0, -3.5), 0, 1.6)
+	for i in 3:
+		_sprop("QueueCart%d" % i, "town_cart_high" if i % 2 else "town_cart", Vector3(-27 - i * 4, 0, -6.5), 90, 1.6)
+	_sprop("QueueCrate", "pirate_crate", Vector3(-27, 0, 4.5), 20, 0.8)
+	_sprop("QueueBarrel", "pirate_barrel", Vector3(-31, 0, 4.5), 0, 0.8)
+
+
+func _dress_sc_weavers_streets() -> void:
+	# silk drying across the lane: north houses -> pole line (z 0) -> south houses
+	for i in 12:
+		var x := -28.0 + i * 5.2
+		var y := 4.6 - (i % 2) * 0.6
+		_silk("SilkN%d" % i, Vector3(x, y, -7.6), Vector3(x + 0.6, y, -0.2), SILKS[i % SILKS.size()])
+		_silk("SilkS%d" % i, Vector3(x + 2.0, y - 0.3, 0.2), Vector3(x + 2.6, y - 0.3, 7.6), SILKS[(i + 3) % SILKS.size()])
+	for i in 4:
+		_sprop("LaneLantern%d" % i, "town_lantern", Vector3(-20 + i * 14, 0, -6.6), 0, 1.6)
+	_sprop("LaneBarrel", "pirate_barrel", Vector3(-6, 0, -6.6), 0, 0.8)
+	_sprop("LaneCrate", "pirate_crate", Vector3(12, 0, 6.6), 15, 0.8)
+
+
+func _dress_sc_market_square() -> void:
+	_tiles("ExchangeForecourt", Vector3(-13, 0, -16.5), 18, 5)
+	_tiles("FountainTiles", Vector3(0, 0, 0), 9, 9, 0.5)
+	_crest("SquareCrestW", Vector3(-13, 3.2, -13.9), 0, 1.6)
+	for i in 4:
+		_sprop("ForecourtPillar%d" % i, "town_pillar_stone", Vector3(-20 + i * 4, 0, -14.5), 0, 1.6)
+	(geo.get_node("Fountain") as Node3D).scale = Vector3.ONE * 1.6
+	for i in 6:
+		for side in ["W", "E"]:
+			(geo.get_node("Stall%s%d" % [side, i]) as Node3D).scale = Vector3.ONE * 1.6
+
+
+func _dress_sc_waterfront() -> void:
+	# battlemented sea wall along the quay edge, gaps at the three piers
+	var gaps := [-20.0, 0.0, 20.0]
+	var x := -40.0
+	var i := 0
+	for g in gaps + [42.0]:
+		var gx: float = g
+		if gx - 2.5 - x > 1.0:
+			_kit("SeaWall%d" % i, "sea_wall", x, 0.2, minf(gx - 2.5, 40.0), 1.2, 1.2)
+			i += 1
+		x = gx + 2.5
+	for c in 4:
+		_sprop("Cannon%d" % c, "pirate_cannon", Vector3(-30 + c * 20, 0, -0.6), 0, 1.4)
+	_kit("Watchtower", "tower", 30, -4, 34, 0, 11)
+	_sprop("ShipLarge", "pirate_ship_large", Vector3(-10, -0.6, 16), 90, 1.4)
+	_sprop("ShipMedium", "pirate_ship_medium", Vector3(12, -0.6, 19), 80, 1.4)
+	for p in 3:
+		_tex("Pier%d" % p, WOOD)
+
+
+func _dress_sc_palace() -> void:
+	_tiles("Courtyard", Vector3(0, 0, -1), 30, 20, 0.5)
+	for ax in [-12, -8, -4, 4, 8, 12]:
+		_sprop("Arcade%d" % (ax + 12), "town_pillar_stone", Vector3(ax, 0, -10.6), 0, 2.0)
+	(geo.get_node("Fountain") as Node3D).scale = Vector3.ONE * 2.0
+	for tp in [Vector3(-8, 0, 4), Vector3(8, 0, 4), Vector3(-8, 0, -6), Vector3(8, 0, -6)]:
+		_block("Tub%d%d" % [int(tp.x), int(tp.z)], tp + Vector3(0, 0.3, 0), Vector3(0.9, 0.6, 0.9))
+		_tex("Tub%d%d" % [int(tp.x), int(tp.z)], BRICKS)
+		_sprop("OrangeTree%d%d" % [int(tp.x), int(tp.z)], "nature_tree_default", tp + Vector3(0, 0.6, 0), 0, 0.7)
+		var fr := PSXDressing.new()
+		fr.name = "Oranges%d%d" % [int(tp.x), int(tp.z)]
+		fr.kind = "fruit"
+		fr.color = Color(1.0, 0.55, 0.05)
+		fr.size = Vector3(0.8, 2.0, 0.8)
+		fr.position = tp
+		_add(room_root, fr)
+	_crest("PalaceCrest", Vector3(0, 5.6, -11.85), 0, 2.2)
+
+
+func _dress_sc_silk_exchange() -> void:
+	_tiles("HallTiles", Vector3(-12, 0.05, 0), 34, 6, 0.6)
+
+
+func _dress_sc_palace_hall() -> void:
+	_tiles("Carpet", Vector3(0, 0.05, 0), 6, 16, 0.6)
