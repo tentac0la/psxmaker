@@ -172,6 +172,14 @@ func _ready() -> void:
 					set_sneaking(true)
 				if "tower" in args:
 					camera_rig.target = room.get_units()[0]
+		for arg in args:   # -- --shot room=<id> at=x,z zoom=<size>: party moved to x,z, camera size set
+			if arg.begins_with("at="):
+				var xz := arg.substr(3).split(",")
+				for i in party.size():
+					party[i].global_position = _snap_to_nav(Vector3(float(xz[0]) + (i % 2) * 0.9, 0, float(xz[1]) + (i / 2) * 0.9))
+			elif arg.begins_with("zoom="):
+				camera_rig.max_size = maxf(camera_rig.max_size, float(arg.substr(5)))
+				camera_rig.camera.size = float(arg.substr(5))
 		if "clash" in args or "ult" in args:
 			await load_room("room_b", "start")
 			GameState.set_flag("lt_duel_accepted")

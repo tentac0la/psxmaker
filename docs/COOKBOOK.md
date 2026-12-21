@@ -53,6 +53,14 @@ Props, Textures). If a "Generated room" warning appears when you open it, the ro
 `_block`/`_prop`/`_unit` line's position or size) and run it:
 `godot --headless --path . res://tools/<script>.tscn -- <room id>`.
 
+**Put up a kit building.** Add a `PSXBuilding` node under the room's Geometry (Add Child Node › PSXBuilding),
+pick a `spec` from `data/buildings.json` (barraca, weaver_house, lonja, palace, tower, city_wall, ...), set its
+`size` (metres; origin = centre of the footprint) and door side/offset. It is assembled from the Kenney kit
+pieces (orange trim kept, `tint` paints over it), has collision with a walkable door gap, and hides its upper
+storeys and roof while the leader is inside. New looks: add an entry to `data/buildings.json` (fields are
+listed in its `_doc`). Crest banners, drying silk and tiled patches are `PSXDressing` nodes (kind banner /
+cloth / tiles).
+
 **Connect two rooms.** PSX Room dock › Build › Exit, pick the target room and its spawn point. Keep spawn
 points at least 1.8 m from exits or the party bounces straight back.
 
