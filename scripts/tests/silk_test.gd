@@ -61,6 +61,7 @@ func run(m) -> void:
 				continue
 			ok("%s reach %s" % [id, u.name], _reach(from, u.global_position, 2.0))
 	await _barks()
+	await _music()
 	print("[silk] RESULT fails=%d" % fails)
 	main.get_tree().quit()
 
@@ -83,6 +84,15 @@ func _barks() -> void:
 	await _stand_near(crowd.people()[0])
 	await main.get_tree().create_timer(1.5).timeout
 	ok("bark: market crowd", b.shown > before and b.last_line.contains("SC-043"), b.last_line)
+
+
+## Regional music (adventures.json room_rings / ring_music): each room plays its ring's track.
+func _music() -> void:
+	var adv: Dictionary = GameState.adventure_data()
+	for room in ["sc_market_square", "sc_waterfront", "sc_tavern", "sc_outskirts_east"]:
+		await main.load_room(room, "start")
+		var want := str(adv["ring_music"][adv["room_rings"][room]])
+		ok("music %s" % room, Audio._music_id == want, "%s (want %s)" % [Audio._music_id, want])
 
 
 func _stand_near(n: Node3D) -> void:
