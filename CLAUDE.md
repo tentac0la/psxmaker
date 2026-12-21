@@ -1,6 +1,7 @@
 # psxmaker: notes for Claude sessions
 
 PS1-style tactical RPG (BG3/5e rules, visual-novel layer) in **Godot 4.6.2, GDScript**. Read `README.md` for the full system list.
+The owner's world (nations, factions, Seda's main quest) is in `docs/WORLD.md`: keep generated content consistent with it.
 
 ## Ground rules
 - **Claude authors no content.** Names, places, story, dialogue, descriptions, flavour text, cultures, plot and quest skeletons, line banks, example entries and art come either from an openly licensed source (CC0 / CC BY / CC BY-SA / OFL, verified on the source's page and credited in `data/assets.json` or the adventure's `credit`) and are then combined procedurally, or are left as `[PLACEHOLDER]` for the owner to write. Code, data structure (field names, empty tables, slots) and documentation are fine. List every unspecified decision under "Choices I made" in the PR body.
