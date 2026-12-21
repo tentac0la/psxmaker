@@ -6,7 +6,8 @@ Every line slot ships as `[PLACEHOLDER SC-0xx ...]`, keyed by the worksheet ID
 
 | Part | PR |
 |---|---|
-| Barks, worksheet importer | #178 |
+| Barks, worksheet importer | #179 |
+| Road blink fix | #180 |
 
 ## Filling the worksheet and running the importer
 
@@ -41,6 +42,32 @@ the party leader is within `range` metres. `cooldown` (per speaker), `room_coold
   `arrest` (played by the arrest sequence). The conditions are data.
 - The guard pool `guard` has one slot per row of the "Guard barks" sheet.
 
+## Road blink fix
+
+**Cause.** World map roads (`tools/build_campaign_rooms.gd`) were 0.18 m strips. The PSX shader snaps vertices
+to a 120-step grid in screen space (`shaders/psx.gdshader` `snap_resolution`); at the map's camera size one step
+is about 0.25 m on the ground, so a strip thinner than a step collapsed to nothing or jumped to a full step as
+the camera moved: roads blinked in and out in segments. Roads meeting at a town also shared one plane.
+
+**Fix.** Road width is now at least 1.5 snap steps at the map's camera size (`road_width()`: camera_size / 80,
+min 0.18), and each road sits `ROAD_STEP` (2 mm) above the previous one, border roads on top, so overlapping
+ends never share a plane. The example campaign's map (`rooms/gen_example_map.tscn`) was rebuilt with the
+builder. Generated campaigns pick it up when their rooms are rebuilt.
+
+**Check.** `--flicker-test` (scripts/tests/flicker_test.gd, needs a display) renders a view, steps the camera away
+and back to count order-dependent pixel flips, and saves a 4-frame slow pan:
+
+```
+xvfb-run -a godot --path . --rendering-driver opengl3 -- --adventure gen_example --flicker-test "gen_example_map@0,0,0@0" --out /tmp/shots
+```
+
+Before (four frames of a slow pan; roads drop out in different places each frame) and after:
+
+![before](screens/silk/road_before.png) ![after](screens/silk/road_after.png)
+
+Silk city rooms: the cobbled road at the gate and the groves track (1-2 cm above the ground) showed no flips and
+no speckling in the same test, so they were left alone. Generated town rooms have no road strips.
+
 ## Placeholder slots by ID
 
 Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 026, 030, 035, 039..045,
@@ -61,3 +88,5 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
    MarketE: SC-044, Fountain: SC-045, LaneW: SC-060, LaneE: SC-061, Quay: SC-068, Dockers: SC-069).
 3. Bark lines with no situation prefix go under `party_passes`.
 4. Placeholders are shown in game (so missing lines are visible while testing).
+5. Road width rule camera_size / 80 (about 1.5 snap steps), rather than turning snapping off for roads, to keep
+   the PS1 wobble.

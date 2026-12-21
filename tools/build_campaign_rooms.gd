@@ -12,6 +12,13 @@ extends "res://tools/room_builder_helpers.gd"
 ## Overwrites these generated rooms each run (regenerate = rebuild); never touches other rooms.
 
 const CELL := 8.0
+const ROAD_STEP := 0.002   # metres between stacked road strips on the world map
+
+
+## World map road width: at least 1.5 vertex-snap steps at the map's camera size (a ground strip across the screen
+## is foreshortened about 2x by the isometric pitch; one snap step is camera_size / (2 * snap_resolution 120)).
+func road_width() -> float:
+	return maxf(0.18, float(room_root.camera_size) / 80.0)
 
 
 func _ready() -> void:
@@ -130,7 +137,11 @@ func _build_map() -> void:
 		var a := Vector3(-half + float(tw[rd["from"]]["pos"][0]) * CELL, 0, -half + float(tw[rd["from"]]["pos"][1]) * CELL)
 		var b := Vector3(-half + float(tw[rd["to"]]["pos"][0]) * CELL, 0, -half + float(tw[rd["to"]]["pos"][1]) * CELL)
 		var nm := "Road%d" % rn
-		_block(nm, (a + b) / 2.0 + Vector3(0, -0.08, 0), Vector3(a.distance_to(b), 0.04, 0.18), "floor")
+		# Wide enough that the PSX vertex snap (shaders/psx.gdshader snap_resolution) never collapses the strip to
+		# nothing: thinner roads blinked in and out as the camera moved. Each road sits a few mm above the last
+		# (border roads on top), so roads overlapping at a town never share a plane.
+		var lift: float = ROAD_STEP * (rn + (_world.get("roads", []).size() if rd.get("border", false) else 0))
+		_block(nm, (a + b) / 2.0 + Vector3(0, -0.08 + lift, 0), Vector3(a.distance_to(b), 0.04, road_width()), "floor")
 		var blk := geo.get_node(nm) as PSXBlock
 		blk.rotation.y = -atan2(b.z - a.z, b.x - a.x)
 		var rc := Color("#b05050") if rd.get("border", false) else Color("#c8b890")
