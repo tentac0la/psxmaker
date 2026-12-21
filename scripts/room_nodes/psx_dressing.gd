@@ -100,7 +100,7 @@ func _rebuild() -> void:
 			for k in 12:
 				var f := MeshInstance3D.new()
 				var fb := BoxMesh.new()
-				fb.size = Vector3.ONE * 0.14
+				fb.size = Vector3.ONE * 0.22
 				f.mesh = fb
 				f.material_override = fm
 				var a := k * 2.4
