@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"_doc": "Worksheet SC-005 (tools/import_silk_worksheet.py writes this file; edit the worksheet).",
+	"folder": "Silk city worksheet",
+	"sheet_id": "SC-005",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Gate clerk",
+			"text": "[PLACEHOLDER SC-005 dialogue]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-005 leave]",
+					"next": ""
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"_doc": "Worksheet SC-079 (tools/import_silk_worksheet.py writes this file; edit the worksheet).",
+	"folder": "Silk city worksheet",
+	"sheet_id": "SC-079",
+	"start": "a",
+	"nodes": {
+		"a": {
+			"speaker": "Head of House Karra",
+			"text": "[PLACEHOLDER SC-079 dialogue]",
+			"choices": [
+				{
+					"text": "[PLACEHOLDER SC-079 leave]",
+					"next": ""
+				}
+			]
+		}
+	}
+}

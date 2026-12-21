@@ -17,6 +17,8 @@ const SLOTS := ["hair", "shirt", "legs", "feet"]
 ## Fraction of them who wander (the rest stand and turn).
 @export_range(0.0, 1.0) var wander := 0.5
 @export var seed := 1
+## Bark pool (data/barks.json "pools": a worksheet ID such as "SC-043", or a role such as "guard"); "" = silent.
+@export var bark := ""
 ## Armour pieces allowed in the mix (guards in a queue); empty = plain clothes only.
 @export var armor: PackedStringArray = []
 
@@ -77,6 +79,11 @@ func _room_budget() -> int:
 				break
 			used += mini((c as CrowdSpawn).count, MAX_PER_ROOM)
 	return maxi(0, MAX_PER_ROOM - used)
+
+
+## The spawned people (Node3D roots), for barks.
+func people() -> Array:
+	return _people.map(func(p): return p["node"])
 
 
 func _room() -> Node:
