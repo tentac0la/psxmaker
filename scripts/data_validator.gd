@@ -310,6 +310,15 @@ static func validate() -> Array:
 		for m in spec_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
 			if not bspecs.get(m.get_string(1), null) is Dictionary:
 				p.append("room %s: building spec '%s' not in data/buildings.json" % [rid, m.get_string(1)])
+	# ambient crowds (CrowdSpawn): armour pieces must be appearance.json options
+	var armor_ids: Array = GameState.appearance_db.get("options", {}).get("armor", []).map(func(o): return str(o.get("id", "")))
+	var crowd_rx := RegEx.create_from_string("\narmor = PackedStringArray\\(([^)]*)\\)")
+	for rid in GameData.file_ids("res://rooms", "tscn"):
+		for m in crowd_rx.search_all(FileAccess.get_file_as_string("res://rooms/%s.tscn" % rid)):
+			for a in m.get_string(1).split(",", false):
+				var aid := a.strip_edges().trim_prefix("\"").trim_suffix("\"")
+				if aid != "" and not aid in armor_ids:
+					p.append("room %s: crowd armor '%s' not in data/appearance.json options" % [rid, aid])
 	# icons
 	for sh in GameState.icons_db:
 		if not sh.begins_with("_") and not ResourceLoader.exists(str(GameState.icons_db[sh].get("texture", ""))):
