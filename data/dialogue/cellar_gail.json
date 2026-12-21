@@ -1,0 +1,258 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "A wiry man in a courier's coat is kneeling on a bedroll, smoothing it flat for the third time.",
+			"if": "loop < 2",
+			"next": "hello",
+			"else": "again"
+		},
+		"hello": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Oh good, a new face! I'm Gail. I run letters and parcels for the caravans out of Westreach, mostly, though once I ran a goat, which, long story...\" He pats his satchel twice, then a third time. \"Sorry, I count my seals when I'm somewhere new. Seven. Still seven. Good.\"",
+			"set": {
+				"cellar_met_gail": true
+			},
+			"choices": [
+				{
+					"text": "\"A goat?\"",
+					"next": "goat",
+					"if": "!cellar_gail_goat"
+				},
+				{
+					"text": "Ask about the road out of Westreach.",
+					"next": "road",
+					"if": "!cellar_gail_road"
+				},
+				{
+					"text": "Ask what he carries.",
+					"next": "letters",
+					"if": "!cellar_gail_letters"
+				},
+				{
+					"text": "Ask whether he's caught Martha's tune.",
+					"next": "hum",
+					"if": "cellar_met_martha and !cellar_gail_warned and !cellar_gail_hummed"
+				},
+				{
+					"text": "Ask him, kindly, not to repeat anything Martha hums.",
+					"next": "warn",
+					"if": "note_spread and !cellar_gail_warned"
+				},
+				{
+					"text": "Show him the word list in your notebook.",
+					"next": "puzzle",
+					"if": "loop >= 2 and loop < 4 and !cellar_gail_puzzle"
+				},
+				{
+					"text": "Leave him to his seals.",
+					"next": ""
+				}
+			]
+		},
+		"again": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Oh good, a new face! I'm Gail. I run letters and parcels for the caravans out of Westreach, mostly...\" He stops, one hand on the satchel. \"Funny. You've got the look of an address I've delivered to before. Have we met? No, I'd remember. I'm good with faces. Bad with keys, good with faces.\" Pat, pat, pat. \"Seven. Good.\"",
+			"set": {
+				"cellar_met_gail": true
+			},
+			"choices": [
+				{
+					"text": "\"A goat?\"",
+					"next": "goat",
+					"if": "!cellar_gail_goat"
+				},
+				{
+					"text": "Ask about the road out of Westreach.",
+					"next": "road",
+					"if": "!cellar_gail_road"
+				},
+				{
+					"text": "Ask what he carries.",
+					"next": "letters",
+					"if": "!cellar_gail_letters"
+				},
+				{
+					"text": "Ask whether he's caught Martha's tune.",
+					"next": "hum",
+					"if": "cellar_met_martha and !cellar_gail_warned and !cellar_gail_hummed"
+				},
+				{
+					"text": "Ask him, kindly, not to repeat anything Martha hums.",
+					"next": "warn",
+					"if": "note_spread and !cellar_gail_warned"
+				},
+				{
+					"text": "Show him the word list in your notebook.",
+					"next": "puzzle",
+					"if": "loop >= 2 and loop < 4 and !cellar_gail_puzzle"
+				},
+				{
+					"text": "Leave him to his seals.",
+					"next": ""
+				}
+			]
+		},
+		"menu": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Anyway! What were we... you were saying something. Or I was. Probably me.\"",
+			"choices": [
+				{
+					"text": "\"A goat?\"",
+					"next": "goat",
+					"if": "!cellar_gail_goat"
+				},
+				{
+					"text": "Ask about the road out of Westreach.",
+					"next": "road",
+					"if": "!cellar_gail_road"
+				},
+				{
+					"text": "Ask what he carries.",
+					"next": "letters",
+					"if": "!cellar_gail_letters"
+				},
+				{
+					"text": "Ask whether he's caught Martha's tune.",
+					"next": "hum",
+					"if": "cellar_met_martha and !cellar_gail_warned and !cellar_gail_hummed"
+				},
+				{
+					"text": "Ask him, kindly, not to repeat anything Martha hums.",
+					"next": "warn",
+					"if": "note_spread and !cellar_gail_warned"
+				},
+				{
+					"text": "Show him the word list in your notebook.",
+					"next": "puzzle",
+					"if": "loop >= 2 and loop < 4 and !cellar_gail_puzzle"
+				},
+				{
+					"text": "Leave him to his seals.",
+					"next": ""
+				}
+			]
+		},
+		"goat": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Right, so, the goat. A farmer out past the salt flats paid me to bring her to his daughter for a wedding present, and I said, sure, a goat's just a very wobbly parcel. She ate two letters and a corner of my map before the first milestone. I had to redeliver an apology to a magistrate. In person. With the goat.\" He grins. \"She was lovely, honestly. Better company than most clerks.\"",
+			"set": {
+				"cellar_gail_goat": true
+			},
+			"next": "goat2"
+		},
+		"goat2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"The daughter named her Second Breakfast. Which, fair. Oh! Speaking of breakfast, do you think Gloria will send down bread? She does a seeded loaf that's... sorry. The goat. That's the whole goat story. She's fine. She has a hat now.\"",
+			"next": "menu"
+		},
+		"road": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Westreach to the coast is eleven days if the weather likes you and fifteen if it doesn't. The waystations do a bean stew that's the same everywhere, which I find weirdly comforting? Same stew, different roof. I know every innkeeper by their stew.\"",
+			"set": {
+				"cellar_gail_road": true
+			},
+			"next": "road2"
+		},
+		"road2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "He's fiddling with a buckle on the satchel, open, shut, open. \"The drivers sing to keep the mules steady, and I've picked up maybe half of every song and the ending of none of them. I'll get to the last verse one day. I've been saying that for six years.\" He laughs. \"Where was I? Stew. No. Roads. Both. It's all one thing when you're on it.\"",
+			"next": "menu"
+		},
+		"letters": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Seven sealed, two loose, one parcel that rattles, which I'm choosing not to think about.\" He lays the letters out in a neat fan, then can't stop straightening them. \"I never read them. People think couriers read the post. The truth is I'm much nosier about the handwriting. Big loopy letters are always someone's gran. Tiny cramped ones are always money.\"",
+			"set": {
+				"cellar_gail_letters": true
+			},
+			"next": "letters2"
+		},
+		"letters2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"That one's to a lad's mother in the hill towns. He wrote 'please write back' on the outside. I'm going to put it in her hands myself, cellar or no cellar.\" He tucks it back in, very carefully, and counts again. \"Seven.\"",
+			"next": "menu"
+		},
+		"hum": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Oh, that tune! It's been going round my head since we came down. Catchy, isn't it? It goes...\" He hums, and halfway through the melody a few words slip out under his breath: \"{verse_1}\"",
+			"set": {
+				"cellar_gail_hummed": true
+			},
+			"rhyme": "verse_1",
+			"next": "hum2"
+		},
+		"hum2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "Across the cellar, the sending stone on the table gives a small dry click, like a knuckle cracking.",
+			"if": "cellar_stone_reacted",
+			"next": "hum3",
+			"else": "hum3"
+		},
+		"hum3": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "He blinks. \"Huh. Lost the thread. That happens. Did you hear something? I keep hearing something. It's probably the pipes. Do cellars have pipes?\"",
+			"next": "menu"
+		},
+		"warn": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "\"Don't sing along with Martha? Sure.\" He doesn't ask why, which you appreciate. \"I'll hum something of my own. I've got about forty half-songs. Nobody'll mind if none of them end.\"",
+			"set": {
+				"cellar_gail_warned": true
+			},
+			"next": "menu"
+		},
+		"puzzle": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "He takes the notebook, and something changes in him. The fidgeting stops. \"Oh. Oh, this is a pattern. You've got the words in the order they bite, haven't you? And these marks are who heard them?\" He's not looking at you any more. He's looking at the page like it's a map with one road missing.",
+			"set": {
+				"cellar_gail_puzzle": true
+			},
+			"next": "puzzle2"
+		},
+		"puzzle2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Gail",
+			"portrait": "cellar_gail",
+			"text": "Several quiet minutes pass. Then he taps the page. \"These ones only spread when they're said aloud, near something listening. If you wrote them, or said them in something that isn't Common, they'd just... sit there. Like an unaddressed letter.\" He hands it back. \"That's a guess. But I'm good at addresses.\"",
+			"add": {
+				"lexicon_notes": 1
+			},
+			"set": {
+				"note_gail": true
+			},
+			"next": "menu"
+		}
+	}
+}

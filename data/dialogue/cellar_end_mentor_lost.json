@@ -1,0 +1,18 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "You wait for the familiar tug on the thread. It doesn't come.",
+			"event": {
+				"type": "end_adventure",
+				"title": "The Tether Breaks",
+				"text": "The Mentor caught the rhyme. Nobody is left to pull the plug."
+			}
+		}
+	}
+}

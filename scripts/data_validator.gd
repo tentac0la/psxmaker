@@ -3,7 +3,7 @@ class_name DataValidator
 ## Runs at startup in debug builds (printed to Output), from F1 -> Validate data,
 ## and in the smoke test. Add a check here whenever you add a new kind of reference.
 
-const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir"]
+const DIALOGUE_EVENTS := ["start_combat", "open_shop", "camp", "clash", "open_door", "disarm_trap", "spring_trap", "cutscene", "recruit", "party_select", "allies", "dismiss_allies", "heal_party", "chapter", "travel", "end_adventure", "ruleset", "leave", "noir", "cellar"]
 const SLOTS := ["weapon", "ranged", "shield", "armor", "accessory", "consumable", "key"]
 ## Condition names the game provides itself (autoload/rules.gd _value) and prefixes it resolves.
 const BUILTIN_NAMES := ["gold", "party_xp", "party_level", "party_passive_perception"]
@@ -215,7 +215,7 @@ static func validate() -> Array:
 			for ch in node.get("choices", []):
 				appr.append_array(ch.get("approve", {}).keys())
 			for aid in appr:
-				if not GameState.units_db.has(str(aid)):
+				if not GameState.units_db.has(str(aid).trim_prefix("approval_")):
 					p.append("dialogue %s/%s: approve '%s' not in units.json" % [f, n, aid])
 			for fid in node.get("from", []):
 				if not GameState.units_db.has(str(fid)):
@@ -274,7 +274,7 @@ static func validate() -> Array:
 				p.append("assets pack '%s': missing file %s (re-run the importer (PSX Room panel → Import))" % [pn, f])
 	for dir in ["res://art/icons", "res://art/textures", "res://art/props", "res://art/models", "res://audio/sfx", "res://audio/music"]:
 		for f in _files_under(dir):
-			if not listed.has(f):
+			if not listed.has(f) and not _local_only(f):
 				p.append("%s: not in data/assets.json (import it with the importer (PSX Room panel → Import) so it is credited)" % f)
 	# props (scenery and object art)
 	var props := GameData.table("props")
@@ -315,6 +315,20 @@ static func validate() -> Array:
 		var ad: Dictionary = advs[aid]
 		if ad.has("ruleset") and not Ruleset.exists(str(ad["ruleset"])):
 			p.append("adventures.json %s: ruleset '%s' has no %s" % [aid, ad["ruleset"], Ruleset.path_for(str(ad["ruleset"]))])
+		if ad.has("xray"):
+			var xr = ad["xray"]
+			if not xr is Dictionary:
+				p.append("adventures.json %s: xray must be {enabled, radius, who}" % aid)
+			else:
+				for xk in xr:
+					if not XRay.DEFAULTS.has(xk):
+						p.append("adventures.json %s: xray has unknown key '%s'" % [aid, xk])
+				if xr.has("enabled") and not xr["enabled"] is bool:
+					p.append("adventures.json %s: xray.enabled must be true/false" % aid)
+				if xr.has("radius") and not (xr["radius"] is float or xr["radius"] is int) or float(xr.get("radius", 1.6)) <= 0.0:
+					p.append("adventures.json %s: xray.radius must be a positive number (metres)" % aid)
+				if xr.has("who") and not str(xr["who"]) in XRay.WHO:
+					p.append("adventures.json %s: xray.who must be one of %s" % [aid, XRay.WHO])
 		if not ResourceLoader.exists("res://rooms/%s.tscn" % str(ad.get("room", ""))):
 			p.append("adventures.json %s: start room '%s' doesn't exist" % [aid, ad.get("room", "")])
 		for adv_room in ad.get("rooms", []):
@@ -323,6 +337,8 @@ static func validate() -> Array:
 		for cid in ad.get("companions", []) + ad.get("roster", []):
 			if not GameState.units_db.has(str(cid)):
 				p.append("adventures.json %s: companion '%s' not in units.json" % [aid, cid])
+		if ad.has("player") and not GameState.units_db.has(str(ad["player"])):
+			p.append("adventures.json %s: player '%s' not in units.json" % [aid, ad["player"]])
 		for adv_item in ad.get("inventory", {}):
 			if not GameState.items_db.has(str(adv_item)):
 				p.append("adventures.json %s: unknown item '%s'" % [aid, adv_item])
@@ -360,10 +376,21 @@ static func validate() -> Array:
 		if FileAccess.file_exists(uf):
 			pids += GameState.load_json(uf).keys()
 	var room_ids: Array = Array(GameData.file_ids("res://rooms", "tscn"))
+	var verse_slots: Array = GameState.load_json("res://data/cellar_rhyme.json").get("verses", {}).keys()
 	for f in GameData.file_ids("res://data/dialogue/", "json"):
 		var dd: Dictionary = GameState.load_json("res://data/dialogue/%s.json" % f)
+		for rd in dd.get("redirect", []):   # [{"if", "to"}]: the other conversation exists
+			if not FileAccess.file_exists("res://data/dialogue/%s.json" % str(rd.get("to", ""))):
+				p.append("dialogue %s: redirect to unknown dialogue '%s'" % [f, rd.get("to", "")])
 		for nid in dd.get("nodes", {}):
 			var nd: Dictionary = dd["nodes"][nid]
+			for tagged in [nd] + Array(nd.get("choices", [])):   # the cellar's "rhyme" tags name a verse slot or a word
+				var rt := str(tagged.get("rhyme", "")) if tagged is Dictionary else ""
+				if rt != "" and not (rt in verse_slots or rt in ["word", "all"] or (rt.begins_with("word_") and rt.substr(5).is_valid_int())):
+					p.append("dialogue %s/%s: rhyme '%s' is not a verse slot in data/cellar_rhyme.json, word, word_N or all" % [f, nid, rt])
+				var cop := str(tagged.get("cellar", "")) if tagged is Dictionary else ""
+				if cop != "" and not cop in ["satiate", "slip", "strain"]:
+					p.append("dialogue %s/%s: unknown cellar op '%s'" % [f, nid, cop])
 			var ev: Dictionary = nd.get("event", {})
 			if ev.get("type", "") in ["open_door", "disarm_trap", "spring_trap"] and ev.has("uid"):   # uid = "<room id>_<node name>"
 				if not room_ids.any(func(rid): return str(ev["uid"]).begins_with(str(rid) + "_")):
@@ -378,6 +405,25 @@ static func validate() -> Array:
 					p.append("dialogue %s/%s: portrait '%s' unknown (add art/portraits/%s/ or an entry in data/portraits.json)" % [f, nid, psp, psp.split(":")[0]])
 				elif ":" in psp and not Portraits.expressions(psp.split(":")[0]).has(psp.split(":")[1]) and DirAccess.dir_exists_absolute(Portraits.DIR + psp.split(":")[0]):
 					p.append("dialogue %s/%s: no %s.png in art/portraits/%s/" % [f, nid, psp.split(":")[1], psp.split(":")[0]])
+	# the cellar module's conversations and cutscenes (data/rules.json modules.cellar)
+	var cm: Dictionary = GameState.load_json("res://data/rules.json").get("modules", {}).get("cellar", {})
+	if cm.get("enabled", false):
+		for key in ["reset_dialogue"]:
+			if not FileAccess.file_exists("res://data/dialogue/%s.json" % str(cm.get(key, ""))):
+				p.append("rules.json modules.cellar.%s: no dialogue '%s'" % [key, cm.get(key, "")])
+		for key in ["bad_end", "doomed"]:
+			if not FileAccess.file_exists("res://data/cutscenes/%s.json" % str(cm.get(key, ""))):
+				p.append("rules.json modules.cellar.%s: no cutscene '%s'" % [key, cm.get(key, "")])
+		if not FileAccess.file_exists("res://data/dialogue/cellar_shemshime.json"):
+			p.append("modules.cellar: data/dialogue/cellar_shemshime.json is missing")
+		if not FileAccess.file_exists("res://rooms/%s.tscn" % str(cm.get("room", ""))):
+			p.append("rules.json modules.cellar.room: no room '%s'" % cm.get("room", ""))
+		for tu in cm.get("travellers", {}):
+			if not GameState.units_db.has(str(tu)):
+				p.append("rules.json modules.cellar.travellers: '%s' not in units.json" % tu)
+		var cr := GameState.load_json("res://data/cellar_rhyme.json")
+		if not cr.get("trigger_words", []) is Array or not cr.get("verses", {}).has("verse_final"):
+			p.append("data/cellar_rhyme.json: needs a trigger_words list and a verse_final slot")
 	# world maps: adventures.json "world_map" names a room; WorldMapNode targets exist
 	for a in advs:
 		var wm := str(advs[a].get("world_map", "")) if advs[a] is Dictionary else ""
@@ -510,6 +556,15 @@ static func _check_monster_sprites(p: Array) -> void:
 		var a = advs[aid]
 		if a is Dictionary and str(a.get("sprite_style", "")) not in ["", "billboard", "cutout"]:
 			p.append("adventures.json %s: sprite_style must be billboard or cutout" % aid)
+
+
+## data/assets.json "local_only": glob patterns for files kept on the owner's machine and never committed
+## (e.g. personal music that can't be redistributed). They are not required to be credited.
+static func _local_only(path: String) -> bool:
+	for pat in GameState.assets_db.get("local_only", []):
+		if path.matchn(str(pat)):
+			return true
+	return false
 
 
 static func _check_animations(p: Array) -> void:

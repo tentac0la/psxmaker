@@ -1,0 +1,54 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"steps": [
+		{
+			"cinematic": true
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "The hatch is open. The quarantine is broken, and the song goes up the stairs ahead of you, out into the inn, out into the night."
+			}
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "The sending stone is screaming. Not words. Something underneath words."
+			}
+		},
+		{
+			"line": {
+				"speaker": "Mentor",
+				"text": "\"I can't... love, I can't find the thread. I can't find my own hands. It's so loud in here.\"",
+				"portrait": "cellar_mentor"
+			}
+		},
+		{
+			"line": {
+				"speaker": "Shemshime",
+				"text": "\"Shh. Shh. Let me sing you the whole thing. All of it. Right to the bottom.\"",
+				"portrait": "shemshime"
+			}
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "{verse_1} {verse_2} {verse_3} {verse_4} {verse_5} {verse_6} {verse_final}"
+			}
+		},
+		{
+			"line": {
+				"speaker": "DM",
+				"text": "Every word goes through the stone and into the one mind that was holding time open for you. You feel the thread go slack. You watch, because watching is all that's left."
+			}
+		},
+		{
+			"say": "cellar_end_doomed"
+		},
+		{
+			"cinematic": false
+		}
+	]
+}

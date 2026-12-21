@@ -16,7 +16,10 @@ extends Node
 ##   attack_resolved(ctx)  ctx.user, ctx.ability, ctx.target, ctx.hit, ctx.crit, ctx.damage, ctx.combat (after one swing)
 ##   ability_used(ctx)     ctx.user, ctx.ability_id, ctx.ability, ctx.target, ctx.combat (after the cost is spent, before it resolves)
 ##   ai_turn(ctx)          ctx.unit, ctx.combat (an AI unit's turn, after its openers; async ok)
-##   combat_end(ctx)       ctx.combat, ctx.party_alive (a fight just ended)
+##   combat_end(ctx)       ctx.combat, ctx.party_alive (a fight just ended); set ctx.defeat_handled to skip game over
+##   dialogue_line(ctx)    ctx.node (a dialogue line as it is shown)
+##   dialogue_choice(ctx)  ctx.choice (a dialogue choice as it is picked)
+##   dialogue_text(ctx)    ctx.text (line / choice text before display; rewrite it to fill slots)
 ##   combat_start(ctx)     ctx.combat, ctx.units (turn order, after initiative)
 ##   turn_start(ctx)       ctx.unit, ctx.combat (before a unit acts)
 ## Handlers receive one Dictionary they may modify. Async handlers are awaited in order.
@@ -183,6 +186,7 @@ func eval(condition: String) -> bool:
 	if condition == "":
 		return true
 	var src := condition.replace("&&", " and ").replace("||", " or ")
+	src = RegEx.create_from_string("(?<![=!<>])=(?!=)").sub(src, "==", true)   # "loop=1" reads as "loop == 1"
 	src = RegEx.create_from_string("!(?!=)").sub(src, " not ", true)
 	var names: Array = []
 	for m in _ident.search_all(src):

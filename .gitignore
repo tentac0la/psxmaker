@@ -26,3 +26,4 @@ Thumbs.db
 
 # Third-party checkouts used by tools (e.g. the LPC generator repo for tools/lpc_compose.py)
 /lpc/
+

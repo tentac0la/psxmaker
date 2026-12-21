@@ -222,6 +222,11 @@ func die_faces() -> int:
 
 
 ## How a check's difficulty reads on a dialogue choice ("DC 12").
+## A named difficulty ("easy", "medium", "hard"...) as this system's DC. Dialogue checks may say "dc": "hard".
+func difficulty_dc(level: String) -> int:
+	return {"very_easy": 5, "easy": 8, "medium": 10, "hard": 13, "very_hard": 16}.get(level, 10)
+
+
 func dc_text(dc: int) -> String:
 	return "DC %d" % dc
 

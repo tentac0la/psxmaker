@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/build_cellar_units.gd" id="1"]
+
+[node name="BuildCellarUnits" type="Node"]
+script = ExtResource("1")

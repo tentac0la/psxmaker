@@ -1,0 +1,48 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "The lanterns dip. Where the traveller fell, the shadows on the floor are standing up.",
+			"if": "cellar_deaths == 1",
+			"next": "s1",
+			"else": "two"
+		},
+		"s1": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "\"Ohhh. You let them sing.\" The voice is small and pleased with itself, a child who's found the biscuit tin. \"Every word is a door, and you keep opening doors. Shall we play? You be the one who's afraid.\"",
+			"event": {
+				"type": "start_combat",
+				"group": "shemshime"
+			}
+		},
+		"two": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "\"Two now. Two!\" He's taller, and his edges are sharper, as if someone has been drawing him in again with a firmer hand. \"Do you know what you are, little scholar? You're a mouth. Mouths are for saying.\"",
+			"if": "cellar_deaths == 2",
+			"event": {
+				"type": "start_combat",
+				"group": "shemshime"
+			},
+			"else": "three"
+		},
+		"three": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Shemshime",
+			"portrait": "shemshime",
+			"text": "\"All gone, all gone.\" He fills the cellar from wall to wall. \"Nobody left to hear but you, and the stone, and the one on the other side of the stone. Say it for me. Say it, and I'll let you sleep.\"",
+			"event": {
+				"type": "start_combat",
+				"group": "shemshime"
+			}
+		}
+	}
+}

@@ -193,6 +193,9 @@ func _new_game(adv: String) -> void:
 	var advs := GameState.adventures()
 	Rules.use_ruleset(str(advs.get(adv, {}).get("ruleset", "")) if adv != "" else "")   # its creator
 	var creator := Rules.ruleset.ui_path("creator")
+	if adv != "" and str(advs.get(adv, {}).get("player", "")) != "":   # a pregenerated protagonist: no creator
+		GameState.reset(adv)
+		creator = ""
 	get_tree().change_scene_to_file(creator if creator != "" else GAME)   # no creator: the ruleset's start party
 
 

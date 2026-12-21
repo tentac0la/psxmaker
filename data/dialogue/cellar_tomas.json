@@ -1,0 +1,217 @@
+{
+	"format": 1,
+	"draft": "CLAUDE-DRAFT",
+	"folder": "The Cellar",
+	"start": "start",
+	"nodes": {
+		"start": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "A quiet man has set his bedroll against the far wall, square to the hatch. A small leather roll of tools sits open beside him.",
+			"if": "loop < 2",
+			"next": "hello",
+			"else": "again"
+		},
+		"hello": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"Tomas. I fix things. Clocks, locks, the odd music box.\" A small nod at the hatch. \"I like to see the door. Old habit. I'm working on it, but it doesn't hurt anybody, so I let it be.\"",
+			"set": {
+				"cellar_met_tomas": true
+			},
+			"choices": [
+				{
+					"text": "Ask what he fixes.",
+					"next": "fix",
+					"if": "!cellar_tomas_fix"
+				},
+				{
+					"text": "Ask where home is.",
+					"next": "home",
+					"if": "!cellar_tomas_home"
+				},
+				{
+					"text": "Ask about the noise overhead.",
+					"next": "boards",
+					"if": "!cellar_tomas_boards"
+				},
+				{
+					"text": "Ask whether the tune sounds familiar to him.",
+					"next": "tune",
+					"if": "cellar_met_martha and !cellar_tomas_tune"
+				},
+				{
+					"text": "Ask him how a music box would play a rhyme like this.",
+					"next": "box",
+					"if": "loop >= 2 and loop < 4 and !cellar_tomas_box"
+				},
+				{
+					"text": "Leave him to the hatch.",
+					"next": ""
+				}
+			]
+		},
+		"again": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"Tomas. I fix things.\" He watches you a moment longer than he did... than he would. \"You looked at the hatch before you looked at me. Most people don't. Have you been down here before?\" He doesn't push it. \"Clocks, locks, the odd music box. Sit if you like.\"",
+			"set": {
+				"cellar_met_tomas": true
+			},
+			"choices": [
+				{
+					"text": "Ask what he fixes.",
+					"next": "fix",
+					"if": "!cellar_tomas_fix"
+				},
+				{
+					"text": "Ask where home is.",
+					"next": "home",
+					"if": "!cellar_tomas_home"
+				},
+				{
+					"text": "Ask about the noise overhead.",
+					"next": "boards",
+					"if": "!cellar_tomas_boards"
+				},
+				{
+					"text": "Ask whether the tune sounds familiar to him.",
+					"next": "tune",
+					"if": "cellar_met_martha and !cellar_tomas_tune"
+				},
+				{
+					"text": "Ask him how a music box would play a rhyme like this.",
+					"next": "box",
+					"if": "loop >= 2 and loop < 4 and !cellar_tomas_box"
+				},
+				{
+					"text": "Leave him to the hatch.",
+					"next": ""
+				}
+			]
+		},
+		"menu": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "He turns a tiny brass gear over in his fingers while he waits.",
+			"choices": [
+				{
+					"text": "Ask what he fixes.",
+					"next": "fix",
+					"if": "!cellar_tomas_fix"
+				},
+				{
+					"text": "Ask where home is.",
+					"next": "home",
+					"if": "!cellar_tomas_home"
+				},
+				{
+					"text": "Ask about the noise overhead.",
+					"next": "boards",
+					"if": "!cellar_tomas_boards"
+				},
+				{
+					"text": "Ask whether the tune sounds familiar to him.",
+					"next": "tune",
+					"if": "cellar_met_martha and !cellar_tomas_tune"
+				},
+				{
+					"text": "Ask him how a music box would play a rhyme like this.",
+					"next": "box",
+					"if": "loop >= 2 and loop < 4 and !cellar_tomas_box"
+				},
+				{
+					"text": "Leave him to the hatch.",
+					"next": ""
+				}
+			]
+		},
+		"fix": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"Whatever comes in. Last month a carter brought me a lock he'd swallowed the key to. Well, his dog had. I didn't ask for details.\" The ghost of a smile. \"Music boxes are my favourite. Every one of them is somebody's grandmother's. You open the lid and you get the whole kitchen back.\"",
+			"set": {
+				"cellar_tomas_fix": true
+			},
+			"next": "fix2"
+		},
+		"fix2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"People think the trick is the comb, the little steel teeth. It isn't. It's the cylinder. One bent pin and a lullaby turns into something you'd rather not hear at night. You fix the pin, and it's a lullaby again.\"",
+			"next": "menu"
+		},
+		"home": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"Two rooms over a bakery in a river town. The ovens start at four, so I've not needed a clock to wake up in years, which is a funny thing for a clockmaker to say.\" He breathes out slowly. \"It took me a long time to like a place with only one stair. I like it now. The bread helps.\"",
+			"set": {
+				"cellar_tomas_home": true
+			},
+			"next": "home2"
+		},
+		"home2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"The baker's girl leaves the heels of the loaves on my step. I've never told her I prefer the middle. Seems a poor way to repay kindness.\"",
+			"next": "menu"
+		},
+		"boards": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "His head is already turned toward the sound before you finish asking. Then he relaxes his shoulders, on purpose. \"That's just the floorboards settling. I checked twice. Once for me, once for the part of me that needs two.\"",
+			"set": {
+				"cellar_tomas_boards": true
+			},
+			"next": "boards2"
+		},
+		"boards2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"I used to be ashamed of that part. Now I just thank it and tell it we're fine. Usually we are.\" He glances at the hatch, then back at you. \"Usually.\"",
+			"next": "menu"
+		},
+		"tune": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"The tune? I noticed.\" He doesn't hum it. \"It's built like a box tune. Very even. The kind that loops back into itself so the box never has to stop.\" His hand has gone still on the gear. \"I don't much like it. I've not said so to Martha. She's enjoying herself.\"",
+			"set": {
+				"cellar_tomas_tune": true
+			},
+			"next": "menu"
+		},
+		"box": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "He thinks about it properly, which takes a while. \"If you wanted a box to stop playing a song, you'd not smash it. You'd play one note until it stopped meaning anything. Pins wear. Teeth go flat. After a thousand turns it's just a click.\"",
+			"set": {
+				"cellar_tomas_box": true
+			},
+			"next": "box2"
+		},
+		"box2": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "Tomas",
+			"portrait": "cellar_tomas",
+			"text": "\"Words might be like that. Say one enough times and it's only a shape in your mouth.\" He sets the gear down. \"I'd do it a long way from anything that's listening, mind. And I'd stop when it starts to hurt. Then a little after. Then stop.\"",
+			"add": {
+				"lexicon_notes": 1
+			},
+			"set": {
+				"note_tomas": true
+			},
+			"next": "menu"
+		}
+	}
+}

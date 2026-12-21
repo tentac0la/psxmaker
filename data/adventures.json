@@ -724,5 +724,43 @@
 		"inventory": {
 			"healing_potion": 2
 		}
+	},
+	"cellar": {
+		"name": "The Cellar",
+		"desc": "\"Shemshime's Pontypool Loop\" combines the locked-room nursery-rhyme curse of Shemshime's Bedtime Rhyme with the linguistic horror of Pontypool.",
+		"room": "5e_cellar",
+		"spawn": "start",
+		"level": 3,
+		"player": "lu_un",
+		"flags": {
+			"adventure_cellar": true,
+			"loop": 1,
+			"Stress": 0
+		},
+		"gold": 0,
+		"inventory": {},
+		"companions": [],
+		"roster": [],
+		"rooms": [
+			"5e_cellar"
+		],
+		"credit": "Story and design by the owner. Shemshime's stat blocks scale the SRD 5.2.1 Specter (CC-BY-4.0).",
+		"watch_flags": {
+			"cellar_infection": {
+				"label": "Cellar infection"
+			},
+			"mentor_infection": {
+				"label": "Mentor infection"
+			},
+			"lu_un_infection": {
+				"label": "Lu'un's infection"
+			},
+			"Stress": {
+				"label": "Stress"
+			},
+			"loop": {
+				"label": "Loop"
+			}
+		}
 	}
 }

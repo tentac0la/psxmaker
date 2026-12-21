@@ -10,10 +10,10 @@
 					"next": "line_1",
 					"text": "You have our thanks as usual, Gloria. Was anyone else caught in the scuffle?",
 					"approve": {
-						"approval_paladin": 1,
-						"approval_rogue": -1,
-						"approval_bard": -1,
-						"approval_sorcerer": 1
+						"paladin": 1,
+						"rogue": -1,
+						"bard": -1,
+						"sorcerer": 1
 					}
 				},
 				{
@@ -68,7 +68,10 @@
 			"speaker": "DM",
 			"portrait": "spy",
 			"text": "She she gently strikes you and you find that your body won't obey your commands. It is as if you are frozen in place. Gloria steps back and pretends that nothing happened as your eyes dart to the bolt, a cold resolute expression on her face. She softens and speaks loudly so that the other travelers can hear her words that you know all too well by now. ",
-			"next": "line_1"
+			"next": "line_1",
+			"set": {
+				"loop": 3
+			}
 		},
 		"line_5": {
 			"speaker": "DM",
@@ -80,13 +83,27 @@
 			"speaker": "Mentor",
 			"portrait": "cleric",
 			"text": "\"Not yet. They need you.\"",
-			"next": "line_7"
+			"next": "line_7",
+			"if": "loop < 4",
+			"else": "cellar_doom"
 		},
 		"line_7": {
 			"speaker": "DM",
 			"portrait": "spy",
 			"text": "Everything goes black, then, as color fills your vision again, you know precisely what comes next. ",
-			"next": "start"
+			"next": "start",
+			"add": {
+				"loop": 1
+			}
+		},
+		"cellar_doom": {
+			"draft": "CLAUDE-DRAFT",
+			"speaker": "DM",
+			"text": "No one pulls you back. The hatch stands open behind you, and the song goes up the stairs.",
+			"event": {
+				"type": "cellar",
+				"op": "doom"
+			}
 		}
 	},
 	"folder": "The Cellar"

@@ -156,6 +156,10 @@ func reset(adv := "") -> void:
 	inventory = start.get("inventory", {}).duplicate()
 	playtime = 0.0
 	set_player({})
+	if str(start.get("player", "")) != "" and units_db.has(str(start["player"])):   # a pregenerated protagonist (adventures.json "player")
+		var pd: Dictionary = units_db[str(start["player"])].duplicate(true)
+		pd["from_unit"] = str(start["player"])
+		set_player(pd)
 	for k in inventory:
 		inventory[k] = int(inventory[k])
 	gold = int(start.get("gold", 0))
@@ -381,11 +385,12 @@ func quest_stage(qid: String) -> int:
 func approve(changes: Dictionary) -> void:
 	var cfg: Dictionary = load_json("res://data/rules.json").get("approval", {})
 	var here: Array = party_ids()
-	for who in changes:
-		if str(who) not in here or str(who) == "player":
+	for key in changes:
+		var who := str(key).trim_prefix("approval_")   # tolerate flag-style keys ("approval_wizard")
+		if who not in here or who == "player":
 			continue
 		var cur := int(flags.get("approval_" + str(who), 0))
-		var nv := clampi(cur + int(changes[who]), int(cfg.get("min", -20)), int(cfg.get("max", 20)))
+		var nv := clampi(cur + int(changes[key]), int(cfg.get("min", -20)), int(cfg.get("max", 20)))
 		if nv != cur:
 			add_flag("approval_" + str(who), nv - cur)
 
