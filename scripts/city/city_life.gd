@@ -8,6 +8,7 @@ extends Node
 var main
 var barks: Barks
 var cats: CityCats
+var crime: CityCrime
 
 
 func _ready() -> void:
@@ -17,11 +18,15 @@ func _ready() -> void:
 	cats = CityCats.new()
 	cats.main = main
 	add_child(cats)
+	crime = CityCrime.new()
+	crime.main = main
+	add_child(crime)
 
 
 func room_loaded(id: String) -> void:
 	barks.room_changed()
 	cats.room_loaded(id)
+	crime.room_loaded(id)
 
 
 ## Something main can click besides units and interactables (a cat), or null.

@@ -10,6 +10,7 @@ Every line slot ships as `[PLACEHOLDER SC-0xx ...]`, keyed by the worksheet ID
 | Road blink fix | #180 |
 | Regional music | #181 |
 | Guild, new NPCs, cats | #182 |
+| Crime and jail | #183 |
 
 ## Filling the worksheet and running the importer
 
@@ -142,12 +143,44 @@ tinted per cat. Swap in a CC0/CC BY cat sheet by adding it to `data/sprites.json
 
 ![cat](screens/silk/cat.png) ![bark](screens/silk/bark.png)
 
+## Crime and jail
+
+`scripts/city/crime.gd`, data in `data/city_life.json` "crime" (per city, keyed by adventure id).
+
+1. **Incident.** Attacking a non-hostile person in a city room (`rooms_prefix` "sc_") calls
+   `CityCrime.on_provoked` from `main.explore_ability_on` before anyone turns hostile. Standing drops
+   (`standing`: sc_city -25, sc_palace -10), the `sc_wanted` flag goes up, `guards` (3) guards converge round the
+   party (existing guards plus spawned `guard_unit`s), the guard pool's `arrest` bark plays and the arrest
+   dialogue (`sc_arrest`) opens: **surrender** or **resist**.
+2. **City quests fail.** City quests carry `"fail_if": "sc_wanted"` (sc_q_debts, sc_q_heresy; the main quest
+   files in part 7 too), so every active one fails on the incident through the normal quest book.
+3. **Surrender** moves the bag and gold into the saved confiscation record and loads `sc_jail` at the cell.
+   **Resist** turns the guards hostile and starts the fight.
+4. **Jail** (`_sc_jail`, under the town hall): a walled cell; three ways out, each a ruleset check in
+   dialogue: pick the cell door (Sleight of Hand DC 15, `sc_jail_door`), squeeze through the cats' gap
+   (Acrobatics DC 12, whole party, `sc_jail_gap`), or bribe the jail guard (Persuasion DC 14,
+   `sc_jail_guard`). Each fires `city_escape`: the party is put in the guardroom (`yard`), where the evidence
+   chest (`sc_jail_evidence`, `city_recover`) gives the gear back. The stairs lead up to the square.
+5. **After an escape** guards (`guard_units`) in the walled rooms are hostile on sight (the `escape` and
+   `wanted` barks fit here). The rooms in `outside` (the outskirts and groves) are safe ground. The silk city has
+   no world map yet, so "flee" means getting outside the walls; re-entering the city finds the guards hostile.
+6. **Saved state**: `GameState.crime` {city: {wanted, jailed, escaped, confiscated {items, gold}}}, in
+   save/load, `SAVE_VERSION` 7 with a migrate step; standing is the faction flag `faction_sc_city`.
+   Condition flags `sc_wanted`, `sc_jailed`, `sc_escaped` are kept in step on every room load.
+7. **Hooks** for the worldgen reputation work: `CityCrime.incident(city, victims)`, `is_wanted(city)`,
+   `standing(city)`, `clear(city)`, and the `crime` table (any city: prefix, guards, jail, standing table).
+
+![jail](screens/silk/jail.png)
+
 ## Placeholder slots by ID
 
 Guild board: `[PLACEHOLDER SC-033 job board]`, `[PLACEHOLDER SC-033 job <quest>]`, `[PLACEHOLDER SC-033 job taken]`,
 `[PLACEHOLDER SC-033 back to the board]`, `[PLACEHOLDER SC-033 leave board]`. Cat petting:
 `[PLACEHOLDER SC-081|082|083 pet]` (barks.json, situation `pet`). Guild master and tavern people: SC-033 and
 SC-032 bark pools and `sc_sheet_033.json` / `sc_sheet_032.json`.
+
+Crime and jail: `[PLACEHOLDER SC-006 arrest]` and the arrest choices; `[PLACEHOLDER jail ...]` slots in
+`sc_jail_door`, `sc_jail_gap`, `sc_jail_guard`, `sc_jail_evidence`.
 
 Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 026, 030, 035, 039..045,
 047, 050, 052, 060, 061, 063, 068, 069, 071, 072, 076, 079, 081..083) has
@@ -177,3 +210,10 @@ Barks: every NPC, Guard, Wanderer and Cat row (SC-005..008, 013..015, 018, 019, 
 10. Cat doors are dark 0.45 x 0.4 m openings drawn on the wall face (the kit walls stay solid; cats vanish at
     the hole rather than walking through).
 11. Taking a board job sets `sc_job_<quest>`; the two existing city quests now start on it (they had no start).
+12. Crime: standing -25 city / -10 palace; 3 guards; DCs 15 (lock), 12 (gap, whole party), 14 (bribe); the
+    bribe is a promise (the purse is confiscated), so it is a Persuasion check.
+13. Only the bag and gold are confiscated; equipped weapons and armour stay on the characters.
+14. Failing the escape checks can be retried (no time pressure in the cell yet).
+15. Escaping puts the party in the guardroom; the outskirts and groves count as outside the walls.
+16. Wanted is set at the incident (so quests fail at once), and guards turn hostile on sight only after an
+    escape; surrendering keeps them neutral.

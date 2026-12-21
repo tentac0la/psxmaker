@@ -64,6 +64,7 @@ func run(m) -> void:
 	await _music()
 	await _guild()
 	await _cats()
+	await _crime()
 	print("[silk] RESULT fails=%d" % fails)
 	main.get_tree().quit()
 
@@ -145,6 +146,87 @@ func _cats() -> void:
 	for room in ["sc_waterfront", "sc_weavers_streets"]:
 		await main.load_room(room, "start")
 		ok("%s cat and holes" % room, cl.cats.size() == 1 and cl.holes().size() >= 2)
+
+
+## Plays a dialogue by picking the first choice until it ends.
+func _drive(id: String) -> void:
+	if id != "":
+		main.mode = main.Mode.DIALOGUE
+		Dialogue.start(id)
+	for i in 12:
+		await main.get_tree().create_timer(0.15).timeout
+		if not Dialogue.active:
+			break
+		Dialogue.debug_choose(0)
+	await main.get_tree().create_timer(0.3).timeout
+
+
+## Crime: attack a townsperson -> incident (standing, wanted, guards, arrest) -> surrender -> jail with the gear
+## confiscated -> escape through a ruleset check -> recover the gear -> guards hostile on sight, city quests failed.
+func _crime() -> void:
+	var cr: CityCrime = main.city.crime
+	await main.load_room("sc_market_square", "start")
+	await main.get_tree().create_timer(0.5).timeout
+	GameState.add_item("healing_potion", 1)
+	GameState.gold += 40
+	var bag := GameState.inventory.duplicate()
+	var gold := GameState.gold
+	var standing := Factions.affinity("sc_city")
+	var debts_before := int(GameState.get_flag("quest_sc_q_debts", 0))
+	var victim = main.room.get_units().filter(func(u): return u.unit_id == "sc_rood").front()
+	var lead = main.leader()
+	for p in main.party:
+		p.stop()
+		p.global_position = victim.global_position + Vector3(1.2, 0, 0)
+	var atk := ""
+	for a in lead.abilities:
+		var ad: Dictionary = GameState.abilities_db.get(a, {})
+		if ad.has("damage") and float(ad.get("range", 1.5)) <= 2.0:
+			atk = a
+			break
+	main.mode = main.Mode.EXPLORE
+	await main.explore_ability_on(lead, atk, victim)
+	ok("crime: incident", cr.incidents == 1 and GameState.get_flag("sc_wanted", false), "ability=%s" % atk)
+	ok("crime: standing drops", Factions.affinity("sc_city") < standing, "%d -> %d" % [standing, Factions.affinity("sc_city")])
+	var guards: Array = main.room.get_units().filter(func(u): return u.group_tag == "city_watch")
+	ok("crime: guards converge", guards.size() >= int(cr.cfg("silk_city").get("guards", 3)), str(guards.size()))
+	ok("crime: no fight yet", not main.combat.active)
+	for i in 30:
+		await main.get_tree().create_timer(0.1).timeout
+		if Dialogue.active:
+			break
+	ok("crime: arrest dialogue", Dialogue.active)
+	await _drive("")   # surrender
+	for i in 40:
+		await main.get_tree().create_timer(0.1).timeout
+		if GameState.current_room == "sc_jail":
+			break
+	ok("crime: jailed", GameState.current_room == "sc_jail" and GameState.get_flag("sc_jailed", false))
+	ok("crime: gear confiscated", GameState.inventory.is_empty() and GameState.gold == 0 and int(cr.state("silk_city")["confiscated"]["gold"]) == gold)
+	ok("crime: city quest failed", debts_before >= 1 and int(GameState.get_flag("quest_sc_q_debts", 0)) == -1, str(GameState.get_flag("quest_sc_q_debts", 0)))
+	# save / load keeps the record
+	GameState.save_game(main.party, "silk_test")
+	GameState.crime = {}
+	GameState.load_game("silk_test")
+	ok("crime: saved and loaded", bool(cr.state("silk_city").get("jailed", false)) and int(cr.state("silk_city")["confiscated"]["gold"]) == gold)
+	var tries := 0
+	for route in ["sc_jail_door", "sc_jail_gap", "sc_jail_door", "sc_jail_gap", "sc_jail_door", "sc_jail_gap", "sc_jail_door", "sc_jail_gap", "sc_jail_guard", "sc_jail_guard"]:
+		if GameState.get_flag("sc_escaped", false):
+			break
+		tries += 1
+		await _drive(route)
+	for i in 30:
+		await main.get_tree().create_timer(0.1).timeout
+		if main.exploring():
+			break
+	ok("crime: escaped through a check", GameState.get_flag("sc_escaped", false) and not GameState.get_flag("sc_jailed", false), "tries=%d" % tries)
+	await _drive("sc_jail_evidence")
+	ok("crime: gear recovered", GameState.gold == gold and GameState.inventory.size() == bag.size())
+	await main.load_room("sc_merchant_gate", "start")
+	var g = main.room.get_units().filter(func(u): return u.unit_id == "sc_gate_guard").front()
+	ok("crime: guards hostile on sight", g.faction == "enemy")
+	await main.load_room("sc_outskirts_west", "start")
+	ok("crime: outside the walls is safe", main.exploring())
 
 
 ## Regional music (adventures.json room_rings / ring_music): each room plays its ring's track.

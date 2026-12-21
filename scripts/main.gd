@@ -1182,6 +1182,8 @@ func _on_dialogue_event(ev: Dictionary) -> void:
 				caught_off = room.get_units().filter(func(u): return u.alive and u.group_tag == str(ev.get("group", "")))
 			start_combat(caught_off)
 		_:
+			if await city.crime.dialogue_event(ev):   # city_surrender / city_resist / city_escape / city_recover
+				return
 			# rule modules (e.g. clash) can handle their own event types
 			var ctx: Dictionary = await Rules.emit("dialogue_event", {"event": ev, "main": self, "handled": false})
 			if not ctx["handled"]:
@@ -1593,6 +1595,8 @@ func explore_ability_on(u: Unit, ab_id: String, target) -> void:
 		if is_instance_valid(e) and ((target is Unit and e == target) or e.hp < hp_before[e]):   # target may be a floor point
 			provoked.append(e)
 	if provoked.is_empty():
+		return
+	if await city.crime.on_provoked(provoked):   # attacking townsfolk in a city: guards, arrest (scripts/city/crime.gd)
 		return
 	for e in provoked:
 		_turn_hostile(e)

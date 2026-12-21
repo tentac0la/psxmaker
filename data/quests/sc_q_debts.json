@@ -28,5 +28,6 @@
 				}
 			]
 		}
-	]
+	],
+	"fail_if": "sc_wanted"
 }
