@@ -27,6 +27,7 @@ const TESTS := {
 	"--brp-test": "res://scripts/tests/brp_adventure_test.gd",        # -- --adventure brp_horror --brp-test
 	"--cellar-test": "res://scripts/tests/cellar_test.gd",            # -- --adventure cellar --cellar-test
 	"--worldgen-test": "res://scripts/tests/worldgen_test.gd",        # -- --worldgen-test (generates the example campaign, plays it)
+	"--silk-test": "res://scripts/tests/silk_test.gd",                # -- --adventure silk_city --silk-test (exits and people reachable)
 }
 
 var main: Main

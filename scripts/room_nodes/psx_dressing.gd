@@ -6,12 +6,13 @@ extends Node3D
 ##   banner   the city crest on a hanging cloth, `size.y` tall, facing +z
 ##   cloth    a strip of drying silk from this node to `to` (local offset), hanging at this node's height
 ##   tiles    a flat tiled patch (azulejo forecourt), size.x by size.z, just above the floor
+##   fruit    a dozen small fruit in `color` scattered round a crown of radius size.x at height size.y
 ## Walk-through: no collision, not baked into the navmesh.
 
 const CREST := "res://art/textures/silk_city/crest.png"
 const AZULEJO := "res://art/textures/silk_city/azulejo.png"
 
-@export_enum("banner", "cloth", "tiles") var kind := "banner":
+@export_enum("banner", "cloth", "tiles", "fruit") var kind := "banner":
 	set(v):
 		kind = v
 		_rebuild()
@@ -93,6 +94,19 @@ func _rebuild() -> void:
 			mi.position.y = 0.03
 			mi.material_override = Placeholder.psx_textured(t, tiles_per_meter) if t else Placeholder.psx_material(color, color)
 			n.add_child(mi)
+		"fruit":
+			n = Node3D.new()
+			var fm := Placeholder.psx_material(color, color.darkened(0.2))
+			for k in 12:
+				var f := MeshInstance3D.new()
+				var fb := BoxMesh.new()
+				fb.size = Vector3.ONE * 0.14
+				f.mesh = fb
+				f.material_override = fm
+				var a := k * 2.4
+				var r := size.x * (0.75 + 0.25 * sin(k * 1.7))
+				f.position = Vector3(cos(a) * r, size.y + (k % 3) * 0.3 - 0.3, sin(a) * r)
+				n.add_child(f)
 	if n:
 		n.name = "_dvisual"
 		add_child(n)   # no owner: rebuilt from the exports, never saved
